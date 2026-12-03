@@ -1,0 +1,38 @@
+
+where ${\mathcal K}(\cdot;\psi)$ is a continuous density function, for every $\psi \in \Psi$, and $G_{\x_i}^{(t)}$ is a random probability measure depending on the confounders $x_i$ associated to an observation assigned to treatment level $t$. A priori we assume $G_{\x_i}^{(t)}\sim \Pi_{\x_i}^{(t)}$ where $\Pi_{\x_i}^{(t)}$ is a treatment- and confounder-dependent nonparametric process. 
+Following a single-atom DDP \citep{quintana2020dependent} characterization of the random measure $G_{\x_i}^{(t)}$, we can write:
+
+
+\begin{equation}
+G_{\x_i}^{(t)} = \sum_{l \geq 1} \omega_{l}^{(t)}(\x_i) \delta_{\mathbb{\psi}^{(t)}_{l}},
+\label{eq:asdiscreteG}
+\end{equation}
+
+
+where $\{\omega_{l}^{(t)}(x_i)\}_{l\geq 1}$ and $\{\psi^{(t)}_{l}\}_{l\geq 1}$ represent infinite sequences of random weights and random kernel's parameters, respectively. Notably, both random sequences depend on treatment level $t$ while the weights also depend on the confounders values $\x_i$.
+
+Furthermore, the sequence of dependent weights is defined through a stick-breaking representation \citep{sethuraman1994constructive}, 
+
+
+\begin{equation}
+    \omega_{l}^{(t)}(\x_i)  = V^{(t)}_{l}(\x_i)\prod_{r<l}\{1-V_{r}^{(t)}(\x_i)\},
+\label{eq:model_omega}
+\end{equation}
+
+
+where
+$\{V_{l}^{(t)}(\x)\}_{l\geq 1}$ are $[0, 1]$-valued independent stochastic processes. The sequence of random parameters $\{\psi_{l}^{(t)}\}_{l\geq 1}$ are independent and identically distributed from a base measure $G_0^{(t)}$.
+
+The discrete nature of the random probability measure $G_{\x_i}^{(t)}$ allows us to introduce the latent categorical variables $S_{i}^{(t)}$, that identifies the cluster allocation for each unit $i \in \{1, \dots, n\}$, whose clusters are defined by heterogeneous responses to the treatment level $t$. Assuming $\P\{S_{i}^{(t)} = l \} = \omega_{l}^{(t)} (\x_i)$, we can write model in \eqref{eq:model1}, exploiting conditioning on $S_{i}^{(t)}$, as
+
+
+\begin{eqnarray}
+    &\{Y_i | \x_i, t, \psi^{(t)}, S_i^{(t)} = l\}  \sim{\mathcal K}( \cdot \mid\psi_{l}^{(t)}),\quad \psi_{l}^{(t)} \sim G_0^{(t)}.\notag
+      \label{eq:model2} 
+\end{eqnarray}
+
+
+where $\psi^{(t)}$ represents the infinite sequence $\{\psi_{l}^{(t)}\}_{l\geq 1}$, for $t=\{0,1\}$.
+
+Among the plethora of dependent nonparametric processes \citep[see the recent review by][for a detailed description]{quintana2020dependent}, we focused on the Dependent Probit Stick-Breaking (DPSB) process for its success in applications, good theoretical properties, and ease of computation \citep{rodriguez2011nonparametric}. Consistently with this, we specify: 
+

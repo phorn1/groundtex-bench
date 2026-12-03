@@ -1,0 +1,67 @@
+{
+  "markdown": "out/papers/2409.06524/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break artifact: 'High- Levels Triggers' has a spurious space after the hyphen. The page shows 'High-Levels'."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, e-mail, abstract and section 1 all appear in the extraction in reading order. The text matches the page, including the heading and the italic 'Artificial Retina'. The author superscripts use odd underscore markup ('1_,_2'), but they should render as the page shows them. One flaw: the page breaks 'High-Levels Triggers' across a line after 'High-', and the extraction renders it as 'High- Levels' with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The last paragraph has garbled markup: 'f_LHC=11_._245kHz' splits the number 11.245 with stray underscores, and 'N_bb' / 'f_LHC' use malformed emphasis or subscript markup instead of proper math notation. The page shows N_bb and f_LHC = 11.245 kHz."
+        }
+      ],
+      "analysis": "The headings, paragraphs, bullet list and figure caption all match the page in content and order. The figure is replaced by a placeholder, which is acceptable. The page itself prints 'scanss', so that is not an extraction error. The one real defect is in the last paragraph. '_N_bb' and '_f_LHC=11_._245kHz' carry stray underscore markup, and the decimal number is split as '11_._245'. On the page it reads 'f_LHC = 11.245 kHz', with N_bb and f_LHC as plain math subscripts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The unit exponent is garbled. The extraction has 's^{.1}' where the page shows s^-1 (cm^-2 s^-1).",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "The extraction matches the page's text and its order. Figure 2's caption, the paragraphs, the Figure 3 caption and the Section 5 text are all present. The one difference is in the luminosity unit. The page shows cm^-2 s^-1 (\"s·1\" in the image). The extraction gives \\(\\text{s}^{.1}\\), which is a garbled exponent with a period where the page has a minus sign or a dot. The \\< in the extraction is only an escaped less-than sign and is harmless. This is a minor transcription error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the page text with the extraction: the figure caption, the Section 6 conclusions paragraph, the acknowledgements and all ten references match. The figure is represented by a placeholder, which is acceptable. Reading order is correct and I found no missing, spurious or garbled text.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "extracted": 4,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

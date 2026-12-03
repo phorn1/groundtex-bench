@@ -1,0 +1,73 @@
+\section{Appendix}
+
+\subsection{Proof of Theorem 1}
+
+
+    On trying all possible combinations of binary vectors for the columns of $\mathbf{X}$, we are effectively checking all cases.
+    If the equations are consistent, the $\mathbf{u}$ vector obtained from the first column of $\mathbf{X}$ will match with the $\mathbf{u}$ vector obtained from the second column of $\mathbf{X}$.
+    To identify the $\mathbf{u}$ vector, we need to solve the n simultaneous equations
+    
+
+\begin{align*}
+        \mathbf{Y_{ij}} & = \sum_{k=1}^{n} \mathbf{H_{ik}}\mathbf{X_{kj}}  \forall i \in [n]
+    \end{align*}
+
+
+    Using the definition for $\mathbf{H} \ (\mathbf{H_{ij}}=\delta_{ij}-2u_iu_j)$, we get
+    
+
+\begin{equation}
+        \begin{aligned}
+            \mathbf{Y_{ij}} & = \sum_{k=1}^{n} \left(\delta_{ik}-2u_iu_k\right)\mathbf{X_{kj}} \ \forall i \in [n]
+        \end{aligned}
+        \label{eq:0}
+    \end{equation}
+
+    Here, $\delta_{ik}$ is the Kronecker delta function- its is $1$ for $i=k$ and $0$ otherwise. For any "guess" of the first column of $\mathbf{X}$, we can solve the above $n$ equations to get the $\mathbf{u}$ vector.
+    We will get $2^n$ such $\mathbf{u}$ vectors for the first and the second column. If any of the $\mathbf{u}$ vectors obtained
+    from the first column of $\mathbf{X}$ match with that of a $\mathbf{u}$ vector obtained from the second column of
+    $\mathbf{X}$, then we have found the correct $\mathbf{u}$ vector. Our goal is to show that there will be atmost one vector
+    $\mathbf{u}$ that works for both columns of $\mathbf{X}$. We prove this by contradiction. Assume that $(\mathbf{X_1}, \mathbf{u_1})$
+    and $(\mathbf{X_2}, \mathbf{u_2})$ satisfy \eqref{eq:0} (let the corresponding Householder matrices be
+    $(\mathbf{H_1}$ and $\mathbf{H_2})$ respectively). Define the sets (of non-supports) $S_{lj}=:\{k: \mathbf{X}_{lkj}=0\}$ for $j,l \in \{1,2\}$: this is the location of zeroes in the $j^{th}$ column of the $l^{th}$ solution.
+    From \eqref{eq:0}, we have \(\sum_{ k \notin S_{1j}}(\delta_{ik}-2u_{1i}u_{1k}) = \sum_{k \notin S_{2j}} (\delta_{ik}-2u_{2i}u_{2k})  \).
+    Define \(c_{lj} = \sum_{i \in S_{lj}} u_{li} \) for $l,j \in \{1,2\}$ as the sum of the entries in the $l^{th}$ solution for $\mathbf{u}$ at locations where the corresponding coefficient matrix is zero in the $j^{th}$ column. Likewise, let $c_{l} = \sum u_{li}$ be the sum of all entries in the $l^{th}$ solution for $\mathbf{u}$. (Thus, define $c_{s1}=c_{1j}$ and $c_{s2}=c_{2j}$).
+
+    \begin{lemma}
+        Following the notation from the previous paragraph, in case there are two solutions to \eqref{eq:0}, we can obtain the second solution from the first as
+        \begin{align*}
+            u_{2i} & = \frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}  \ \ \ \hspace{73pt}  i \notin S_{1j},  i \notin S_{2j}                             \\
+            u_{2i} & = \frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i} - \frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right)\quad i \notin S_{1j},\ i \in S_{2j}  \\
+            u_{2i} & = \frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i} \ \ \ \hspace{73pt}  i \in S_{1j},\ i \in S_{2j}                                    \\
+            u_{2i} & = \frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i} + \frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right) \quad i \in S_{1j},\ i \notin S_{2j}
+        \end{align*}
+        \label{lem:2}
+    \end{lemma}
+
+    \begin{proof}
+        Now, we have 4 cases:
+        \begin{enumerate}
+            \item $i \notin S_{1j}$ and $i \notin S_{2j}$
+            \item $i \notin S_{1j}$ and $i \in S_{2j}$
+            \item $i \in S_{1j}$ and $i \in S_{2j}$
+            \item $i \in S_{1j}$ and $i \notin S_{2j}$
+        \end{enumerate}
+        Define the 4 sets as $P_1, P_2, P_3, P_4$ respectively. We will now show that the $u_{2i}$'s can be expressed in terms of the $u_{1i}$'s for each case.
+        Here, $i \in [n]$ indictaes the $i^{th}$ entry of the $\mathbf{u}$ vector,
+        corresponding to the $i^{th}$ row of $\mathbf{X}$. This leads
+        to the following equality constraints:
+        \begin{align*}
+            \sum_{i \notin S_{1j}} \left(\delta_{ik}-2u_{1i}u_{1k}\right) & = \sum_{i \notin S_{2j}} \left(\delta_{ik}-2u_{2i}u_{2k}\right) \\
+            \sum_{i \notin S_{1j}} \left(\delta_{ik}-2u_{1i}u_{1k}\right) & = \sum_{i \in S_{2j}} \left(\delta_{ik}-2u_{2i}u_{2k}\right)    \\
+            \sum_{i \in S_{1j}} \left(\delta_{ik}-2u_{1i}u_{1k}\right)    & = \sum_{i \in S_{2j}} \left(\delta_{ik}-2u_{2i}u_{2k}\right)    \\
+            \sum_{i \in S_{1j}} \left(\delta_{ik}-2u_{1i}u_{1k}\right)    & = \sum_{i \notin S_{2j}} \left(\delta_{ik}-2u_{2i}u_{2k}\right)
+        \end{align*}
+        (Note that the summations are over $k$). These can be simplified as:
+        \begin{align*}
+            1-2u_{1i}(c_1-c_{s1}) & = 1-2u_{2i}(c_2-c_{s2}) \ \ \ i \notin S_{1j} \ and \ i \notin S_{2j} \\
+            1-2u_{1i}(c_1-c_{s1}) & = -2u_{2i}(c_2-c_{s2}) \ \ \ i \notin S_{1j} \ and \ i \in S_{2j}     \\
+            -2u_{1i}(c_1-c_{s1})  & = -2u_{2i}(c_2-c_{s2}) \ \ \ i \in S_{1j} \ and \ i \in S_{2j}        \\
+            -2u_{1i}(c_1-c_{s1})  & = 1-2u_{2i}(c_2-c_{s2}) \ \ \ i \in S_{1j} \ and \ i \notin S_{2j}
+        \end{align*}
+        On rearranging the terms, we get the required result. We assume that we do not divide by 0 in any case.
+    \end{proof}

@@ -1,0 +1,73 @@
+{
+  "markdown": "out/papers/2312.10711/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The heart-shaped affiliation marker for Han-Qing Zheng and the Sichuan University affiliation is rendered as the invalid `\\(^\\unknown\\)` in both places, instead of the proper symbol (e.g. ♡)."
+        }
+      ],
+      "analysis": "The body text, abstract, affiliations, title, date and footnote 1 all match the page in content and reading order. The one defect is the third author's affiliation marker, the heart symbol. The extraction renders it as the invalid LaTeX `\\(^\\unknown\\)` in both the author line and the affiliation line, so the symbol is garbled. Other details such as the odd spacing in 't=-1_._288GeV' and the 'Jψψ(3686)' wording follow the page and are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. The figure placeholder and caption are present. Equations (1) to (5) match the page: the Lagrangian, the amplitude with its denominators, the A^{μν} decomposition, B(t) with its ArcTan terms and log, and the decay width with 1/(6π). The definitions of Λ, Δ and Γ(ε) match, as do the surrounding text, the PDG value, g~12, and footnotes 2 and 3. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extracted text, equations (6)-(8), the figure captions and the figure placeholders with the page. The text matches the page, including the numbers (-1.28 GeV², -0.98 GeV², 6.96 GeV, 6.94 GeV) and the reading order. The equations are transcribed correctly. The calligraphic B is written as plain 'B', which is a trivial rendering difference. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The figure caption, Eq. (9), the paragraph after it, Eqs. (10)–(13) and the closing text all match the page. Eq. (9) has the same bracket groups, coefficients and helicity subscripts as the page. Eq. (10) has all nine terms with the correct primes. The reading order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [5] has 'etal.' with the space missing between 'et' and 'al.'; the page shows 'et al.'."
+        }
+      ],
+      "analysis": "I compared the extraction with the page image. The figure caption, paragraph, both tables, table caption, acknowledgements, references and page number all match the page. The only differences are small formatting ones: the extraction writes '_etal._' in reference 5, where the page shows 'et al.' with a space. That is a minor spacing artifact. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the page with the extraction entry by entry, for references [9] to [17] and the page number 6. The text, numbers, order and bold volume numbers all match. The page shows 'D104' and 'G44' with no space, and the extraction reproduces that. In [13] the volume '4' is not bold on the page, and it is not bold in the extraction. The italic 'et al.' in [16] matches too. I found no missing or spurious content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 6,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 4,
+    "flagged": 2,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

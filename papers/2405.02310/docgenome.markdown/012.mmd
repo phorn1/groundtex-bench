@@ -1,0 +1,40 @@
+
+where $\rho = 0.2$. Such the setup of the method parameters makes sure that this time integration scheme is of the second order ~\cite{generalized_alpha}.
+
+\section{Simulation of a tsunami caused by dam break}
+
+We present a numerical simulation of the aftermath of the hypothetical NEED failure, caused by either natural causes, structural failure, or terrorist attack. 
+While all these scenarios could cause slightly different initial conditions, we assume that in our initial configuration, the NEED has disappeared, including the Northern and Southern parts, and we perform a simulation of the aftermath.
+
+The simulation is performed on a model of the entire Earth, presented in Figure \ref{fig:Earth}, generated using composition graph grammar adapting the coastline and the seabed to the Global Multi-Resolution Topography Data Synthesis database \cite{GMRT}.
+We employ a spherical coordinate system since our numerical model describes the ocean water level with respect to a reference level which is shown in blue on the presented sphere.
+In our further pictures, we focus on the part of the adaptive mesh describing the Northern Sea, Baltic Sea, and the Northern European Enclosure Dam (NEED).
+
+\caption{The computational domain of Earth including the coastline, seabed, and the reference sea level. }
+
+The simulation performed with our homemade code takes around 2 hours on a laptop having an 11th Generation Intel(R) Core(TM) i5-11500H processor with a 2.92 GHz clock with 32 GB of RAM.
+In Section \ref{sec:parallel}, we also summarize the scalability of the parallel code executed on a multi-core node of Ares parallel machine \cite{Ares}.
+The simulated time period is 12500 minutes, or 8 days 16 hours and 20 minutes. 
+
+Subsequent snapshots from the computer simulation, summarized in Table \ref{tab:tab1} are shown in Figures \ref{fig:sim1}-\ref{fig:sim300}. 
+
+
+
+These figures show the systematic flooding of the North Sea basin and then the Baltic Sea by a diffusing wave with a speed of about 10 kilometers per hour. In this stage, the level of the North Sea and the Baltic Sea gradually rises to the initially assumed level of 6 meters above the original average sea level.
+
+\section{Parallel computations}
+
+We have run 20 time iterations of our simulator on a single node of ARES supercomputer \cite{Ares} equipped with 48 cores and 192 GB of RAM, measuring:
+
+
+\begin{itemize}
+\item "mesh loading" - mesh file loading time,
+\item "setup" - time to allocate memory, pre-process the mesh, initial state, etc.
+\item "assembly" - time spent generating matrices and right sides for the system of equations,
+\item "solver" - time of linear solver,
+\item "step update" - the updates of the velocity and wave shape fields, estimated from the accelerations solved,
+\item "file output" - saving the results to a file.
+\end{itemize}
+
+\includegraphics[width=0.5\textwidth]{terrain-final-water.png}
+

@@ -1,0 +1,81 @@
+{
+  "markdown": "out/papers/2409.06524/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 1,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The affiliation lines (1 Scuola Normale Superiore, Pisa; 2 INFN Sezione di Pisa; 3 Dipartimento di Fisica 'Enrico Fermi', Università di Pisa; 4 Institute of Physics, EPFL, Lausanne) are missing between the authors and the abstract.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The line 'E-mail: daniele.passaro@sns.it' is missing.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'HighLevels Triggers' is a possible line-break hyphen artifact. The page shows 'High-' at the end of a line followed by 'Levels'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, author line, abstract and section 1 text match the page. The affiliations block (four lines) and the E-mail line are missing from the extraction. The section number \"1\" is dropped from the heading, which is minor. \"HighLevels\" appears where the page breaks \"High-/Levels\" across a line. That is ambiguous and minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "A stray \"vis\" follows \"11.245 kHz\" in the last paragraph. It is a leftover fragment of the formula and is not on the page."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, headings, bullet list, figure caption and reading order. Section numbers are omitted from the headings, which is acceptable. The page itself spells \"scanss\", so that is not an extraction error. The one real discrepancy is in the last paragraph. After \"f_LHC = 11.245 kHz\" the extraction has a stray \"vis\", which is a leftover fragment of the formula and does not appear on the page. The missing space in \"\\mu\\sim 6during\" is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section headings lack their numbers: the page shows '5 Track-less luminous region position monitoring' and '6 Conclusions and Future prospects'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Unit exponent is rendered as 's^{.1}' instead of 's^{-1}'. The page shows a superscript minus one."
+        }
+      ],
+      "analysis": "The extraction matches the page text almost exactly: the Figure 2 caption, both body paragraphs, the Figure 3 caption, section 5 and the section 6 heading. The reading order is fine. Two small differences remain. The section numbers 5 and 6 are missing from the headings. The page shows 'Track-less' and 'Conclusions and Future prospects' as numbered section headings, and the extraction gives them as unnumbered '##' headings. The '¡0.1%' is a typo in the original, so reproducing it is faithful. The superscript '.1' for the luminosity unit mirrors the page's '-1' rendering. That rendering is odd but arguably follows the page. The Figure 2 and Figure 3 captions are present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page. It includes the figure caption, the body paragraph, the Acknowledgements and all 10 references, in the correct order. The only differences are minor: the inline bold numbering is written as '** 1.**' with stray spaces, and the figure's contents are omitted, which is allowed. The text is otherwise accurate, and the reference list is complete and correct.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "extracted": 4,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

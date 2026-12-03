@@ -1,0 +1,13 @@
+<graphics>
+
+Figure 4: Artificial example: the efficiency between each global QQ optimal design and combined design under different \(\unknown\) values: (a) \(\rho=0\) (b) \(\rho=0.3\).
+
+experiment to study the relationship between these factors and the two QQ responses.
+
+Because of the newly developed process, the historical data on similar processes are not directly applicable to this experiment. Based on some exploratory analysis, we set \(\rho=0.5\). Both domain knowledge and data have shown that the wafer appearance is the worst when both the rotating speed (_x_<sub>1</sub>) and bubble pressure (_x_<sub>2</sub>) are low. Accordingly, we set the prior of \(\unknown\) as follows. For intercept \(\eta_0\sim\text{Uniform}[0,6]\). The linear effects of rotating speed and bubble pressure follow Uniform[1_,_5]. The other linear effects follow Uniform[-1_,_1] and the second order interactions and quadratic effects Uniform[-0_._3_,_0_._3]. The experimental run size is set to be \(n=21\times 6=126\), 6 times the number of effects _q_=21.
+
+We generate a maximin Latin hypercube design of _B_=500 runs for \(\unknown\) values. For each \(\unknown\) value, we obtain the local optimal designs _D<sub>QQ</sub>_ and _D<sub>C</sub>_. Here the local combined design _D<sub>C</sub>_ has 2_/_3 of the runs generated from the local _D_-optimal design for logistic regression and 1_/_3 of the runs from the _D_-optimal design for linear regression. The efficiency between each pair of local designs _D<sub>QQ</sub>_ and _D<sub>C</sub>_ is reported in Figure 6(a). We can see that almost every local design _D<sub>QQ</sub>_ is better than _D<sub>C</sub>_. Moreover, we obtain the global optimal designs _d<sub>QQ</sub>_ and _d<sub>C</sub>_ by accumulating the frequencies of the local designs. To compare _d<sub>QQ</sub>_ and _d<sub>C</sub>_, we generate another 100-run maximin Latin hypercube design for \(\unknown\) values and compute the efficiencies between _d<sub>QQ</sub>_ and _d<sub>C</sub>_ under different \(\unknown\) values, which are shown in Figure 6 (b). Clearly, _d<sub>QQ</sub>_ is universally better and more robust to \(\unknown\) than _d<sub>C</sub>_.
+
+Fractional factorial design (Wu and Hamada, 2011) is another commonly used design in practice. We compare the proposed design with a 3<sup>5-2</sup> minimum aberration (MA) fractional factorial design by defining the contrast subgroup as _I_=_ABD_<sup>2</sup>=_AB_<sup>2</sup>_CE_<sup>2</sup>=_AC_<sup>2</sup>_DE_=_BCDE_<sup>2</sup>. Each design point is replicated 5 times and the overall run is \(3^{5-2}\times 5=135\). Figure 6(c) shows the histogram of the efficiencies between _d<sub>QQ</sub>_ and the MA design, and the proposed global optimal design is still superior.
+
+18

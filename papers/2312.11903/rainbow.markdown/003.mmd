@@ -1,0 +1,29 @@
+for 7 dynamic gestures and obtaining 95% average accuracy using the system of 5 flex sensors, one 3-axes accelerometer and 3 FSR sensorsto interpret words [14]. Electromyography (EMG) based sensors read the body muscle changes reaching 96.5% accuracy for 120 Chinese subwords and 86.7% for 200 Chinese sentences using 8 EMG sensors and 2 accelerometers [15] and in another article [16] that used MYO bracelet containing 8 EMG sensors, a 3-axes accelerometer and a 3-axes gyroscope achieved 90.05% accuracy in recognizing 200 words. Photoplethysmography (PPG) manipulated to reads the change in the blood volume through the signer’s wrist as they sign reaching 98% accuracy for static gestures [17]. Force sensors 
+
+Table 1: Existing Solutions 
+
+   \*\*Citation\*\*   \*\*Dataset Size\*\*           \*\*Type of Data\*\*                 \*\*Method\*\*               \*\*System size\*\*             \*\*Maximum Accuracy\*\*
+  ------------------ ---------------------- -------------------------------------- ---------------------------- --------------------------------- -----------------------------------
+                             31'200                    26 Static signs                     Vision based                        \-                               99.98%
+                             10'000                        40 words                        Vision based                        \-                                99.0%
+                              1200                         20 words                        Vision based                        \-                                 98%
+                              600                          20 words                        Vision based                        \-                               95.56%
+                             26200            72 words (22 one handed gestures)       Vision based (kinect)                    \-                  89.6% (98.2% one handed gestures)
+        , \[\]                520                     ASL alphabet (26)             Vision based (leap motion)                 \-                               96.15%
+                             12'500                        50 words                        Vision based                        \-                               95.86%
+                       840 (single hand)                                                   Vision based                        \-                               98.93%
+                        660 (both hands)              50 words(combined)                   Vision based                        \-                               95.91%
+                             20'000          Dynamic 250 sentences with 100 words        Wearable device         Smart watch and sensors armband                 99.3%
+                              4000                        200 words                      wearable device                10 sensors (MYO)                        90.05%
+                              1875                     75 static words                   Wearable device                   17 sensors                            93.4%
+                              2100                         7 words                       Wearable device                    9 sensors                            96.9%
+                             13'920                          120                         Wearable device                   10 sensors                            96.9%
+                              7000                 static letters & numbers              Wearable device                    5 sensors                             98%
+                               \-                  static letters & numbers              Wearable device                    6 sensors                           91.11%
+are reported to produce 91.11% accuracy for static words [18]. 
+
+Table 1 summarizes examples of research within both categories. In most cases, the problem tackled within the reported papers was to classify a selected subset of the whole sign language. Such a subset can cover several expressions, numbers, or letters. Still, the reported results are usually much lower than 99%. Unfortunately, the scalability of the reported solutions is challenging, as the problem complexity tends to rise exponentially with the increase of the number of classes to recognize. It is, therefore, crucial to design new solutions focusing on their scalability, with the end-goal being to reach the recognition of all of the expressions of the sign language in one decision system. To this end, the focus should now be put on finding solutions that can reach high sign recognition rates using as little hardware and sensor complexity as possible; as a result, ensuring space for further scalability of the system by adding more sources of information to recognize new gestures with a large safety margin. 
+
+The work presented in this paper falls within the wearable-device-based category. It consists of a scalable, low-cost, low-complexity system that incorporates just three flex sensors while already resulting in a very high overall performance. Data recorded by the system is used to compare five different decision algorithms, namely: Random Forest (RF), the k-Nearest Neighbor classifier (KNN), a Decision Tree (DT), Logistic Regression (LR), and Support Vector Machine (SVM). The comparison is made based on a 23-dynamic-gesture database. Solutions in this category use a set of sensors attached to the signer’s body to capture the motion and interpret the dynamic expressions. 
+
+### Flow of Sequence 

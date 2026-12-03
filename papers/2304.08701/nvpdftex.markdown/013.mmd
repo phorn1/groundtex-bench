@@ -1,0 +1,26 @@
+is outside of [0_._15_,_0_._85]. This range is used because the approximate variance of \(log\left(\frac{\pi_i}{1-\pi_i}\right)\) is nearly constant for \(\pi_i\in(0.2,0.8)\) but increases rapidly if \(\pi_i\) is outside that range (Wu, 1985). Denote the reduced candidate set as **_X_**_<sub>c</sub>_ with size \(N'\).
+
+Next we construct the initial design of size _n_, such that \(\mathbf{F}'\mathbf{W}_0\mathbf{F}\) is nonsingular, and so should be \(\mathbf{F}'\mathbf{W}_i\mathbf{F}\) if \(\rho=0\) for _i_=1_,_2. If \(N'\ge q\), we construct the initial design by reduction. Starting the initial design as **_X_**_<sub>c</sub>_, we remove the design points one by one until there are _q_ points left. The remaining _n_-_q_ design points are then sampled from these _q_ initial design points with probabilities proportional to the lower bounds in the sufficient condition in Proposition 1. For removing one design point, we select the one having the smallest deletion function _d_(**_x_**) defined in (31). Shortcut formulas are developed in Appendix for updating the inverse of the matrices \(\mathbf{F}'\mathbf{W}_0\mathbf{F}\) and \(\mathbf{F}'\mathbf{W}_i\mathbf{F}+\rho\mathbf{R}\) for _i_=1_,_2 after one design point is removed. If \(N'\le q\), we have to restore the candidate set back to the full factorial design and construct the initial design in the same reduction fashion.
+
+To simplify the notation for _d_(**_x_**), we define \(v_i(\mathbf{x}_1,\mathbf{x}_2)=\mathbf{f}(\mathbf{x}_1)'\mathbf{M}_i\mathbf{f}(\mathbf{x}_2)\) and \(v_i(\mathbf{x})=\mathbf{f}(\mathbf{x})'\mathbf{M}_i\mathbf{f}(\mathbf{x})\) for _i_=0_,_1_,_2, where \(\mathbf{M}_0=\left(\mathbf{F}^\prime\mathbf{W}_0\mathbf{F}\right)^{-1}\) and \(\mathbf{M}_i=\left(\mathbf{F}^\prime\mathbf{W}_i\mathbf{F}+\rho\mathbf{R}_i^{-1}\right)^{-1}\) for _i_=1_,_2. Denote **_X_** as the current design and **_X_**<sub>-_i_</sub> the design of **_X_** with the _i_th row removed. Then the deletion function can be derived as
+
+\(d(\mathbf{x}_i)=Q(\mathbf{X}|\unknown)-Q(\mathbf{X}_{-i}|\unknown)\) (31)
+
+\(=-\left\{log\left[1-\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))v_0(\mathbf{x}_i)\right]+\frac{1}{2}log\left[1-\pi(\mathbf{x}_i,\unknown)v_1(\mathbf{x}_i)\right]\right.\)<br>
+\(\left.+\frac{1}{2}log\left[1-(1-\pi(\mathbf{x}_i,\unknown))v_2(\mathbf{x}_i)\right]\right\}.\)
+
+The smaller _d_(**_x_**_<sub>i</sub>_) is, the less contribution the corresponding point makes for the overall objective \(Q(\mathbf{X}|\unknown)\).
+
+One key of the point-wise exchange algorithm is to compute \(\Delta(\mathbf{x},\mathbf{x}_i)=Q(\mathbf{X}^*|\unknown)-Q(\mathbf{X}|\unknown)\), the change in the criterion after the candidate design point **_x_** replaces **_x_**_<sub>i</sub>_ in the current design **_X_**. Here **_X_**<sup>∗</sup> is the new design matrix after the exchange. To compute \(\Delta(\mathbf{x},\mathbf{x}_i)\) efficiently, we can obtain the following formula.
+
+\(\Delta(\mathbf{x},\mathbf{x}_i)=Q(\mathbf{X}^*|\unknown)-Q(\mathbf{X}|\unknown)\) (32)
+
+\(=log\Delta_0(\mathbf{x},\mathbf{x}_i)+\frac{1}{2}\sum_{i=1}^2log\Delta_i(\mathbf{x},\mathbf{x}_i),\)
+
+where \(\Delta_i(\mathbf{x},\mathbf{x}_i)\) for _i_=0_,_1_,_2 are derived in Appendix. The matrices **_M_**_<sub>i</sub>_ for _i_=0_,_1_,_2 need to be updated after the exchange of design points. Denote the updated matrices as \(\mathbf{M}_i^*\) for the updated design **_X_**<sup>∗</sup>. We derive the shortcut formulas to easily compute \(\mathbf{M}_i^*\) for _i_=0_,_1_,_2 as shown in Appendix.
+
+Given the initial design, we can iteratively exchange the current design points with candidate design points to improve the objective \(Q(\mathbf{X}|\unknown)\). The details are listed in the following Algorithm 1.
+
+The Algorithm 1 can return different optimal designs due to different initial designs and the random sampling in Step 2. Thus, we run Algorithm 1 a few times and return the design with the best optimal value. We have several remarks regarding the algorithm. (1) The initial design generated via reduction does not have singularity issues. (2) The updated design from point- exchange does not have the singularity problem either, based on the way **_x_**<sup>∗</sup> is selected and \(\mathbf{M}_i^*\) for _i_=0_,_1_,_2 are computed. (3) To avoid being trapped in a local maximum, in Step 2 we randomly
+
+13

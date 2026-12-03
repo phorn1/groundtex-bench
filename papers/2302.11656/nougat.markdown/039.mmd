@@ -1,0 +1,19 @@
+D Sensitivity analysis
+
+Using a plain Dirichlet process, the total mass parameter determines the expected prior number of groups in the data: a prior influence that frequently carries over to the posterior distribution. The BNP literature addresses this issue by focusing on two solutions: i) perform sensitivity analyses checking the results obtained with different values of this parameter and ii) change the prior structure by resorting to the more flexible Pitman-Yor process or simply placing a hyperprior on the total mass parameter. All that said, in our settings, we do not have a total mass parameter, as our stick-breaking construction (which is directly connected to the number of groups) is that of a probit stick-breaking process where the weights depend, in a probit regression framework, by regression parameters \(\beta_{ql}^{(t)}\) which, in turn, have prior distribution
+
+\[\beta_{ql}^{(t)}\sim\mathcal{N}(0,\sigma^{2}_{\beta}),\]
+
+for \(t=0,1\), \(l\geq 1\),and \(q=0,1,\dots,p\). Despite we are already in case ii), i.e. where the stick-breaking process does not depend on a prior parameter but on a parameter that is assigned an additional layer of hyperpriors, we studied the effect of the scale parameter \(\sigma^{2}_{\beta}\) repeating the experiments for \(\sigma^{2}_{\beta}\in(1,20,100)\).
+
+The results, reported in Figure D.1 and Table D.1 below show no significative difference among the settings.
+
+
+
+
+
+## Appendix E Run time comparison
+
+We compared the run time for all simulated seven settings across different sample sizes (100,250,500,1000). Table E.1 below reports the comparison of the run time for BART, BCF, and CDBMM. BART has a superior performance in each scenario and sample size, while BCF and CDBMM have similar run times for the smaller sample size while the time difference increases with the sample size. However, the run times reported are measured in seconds for 1,000 iterations, which means that the complex time to run the models, including CDBMM, is not time-demanding and all the models have the sam
+
+Figure D.1: Comparison of estimation of ATE in settings of sensitivity analysis: bias and mean square error (MSE).

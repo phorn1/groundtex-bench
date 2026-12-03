@@ -1,0 +1,52 @@
+
+$\check \theta$ then solves
+
+
+\begin{equation}
+\begin{cases}
+\!&0 = \partial_t \check\theta(t,y, h, \xi) - \frac{\gamma}{2} (\lambda_\infty + h + \xi^2) {\bar \eta}^2 y^2 
+ -\kappa h\partial_h \check\theta(t,y,h,\xi) -\omega \xi\partial_\xi \check\theta(t,y,h,\xi)\\
+ &\quad + (\bar \lambda_\infty + h + \xi^2) \left(\int_{\eta >0}(\check\theta(t,y(1+\eta), h + \kappa \frak{n}_H, \xi +  \sqrt{2\frak{n}_Z \omega}) - \check\theta(t,y, \lambda)) \zeta(d\eta)\right.\\
+ &\quad \qquad\qquad\qquad  \left. + \int_{\eta <0}(\check\theta(t,y(1+\eta), h + \kappa \frak{n}_H, \xi -  \sqrt{2\frak{n}_Z \omega}) - \check\theta(t,y, \lambda)) \zeta(d\eta)\right)  \\
+\!& \quad + \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda^{0,1}\phi^{0,1}(z) \check H^{0,1} \left(z,\frac{\check \theta(t,y, h, \xi) -  \check \theta(t,y- z, h, \xi) }{z}\right) + z\lambda^{1,0}\phi^{1,0}(z) \check H^{1,0} \left(z,\frac{\check \theta(t,y, h, \xi) -  \check \theta(t,y+z, h, \xi) }{z}\right) \right)m(dz),\\
+\!&\check \theta(T,y, h, \xi) = 0.
+\end{cases}
+\label{eqn:quadHJBZH}
+\end{equation}
+
+As above, Eq. \eqref{eqn:quadHJBZH} has a quadratic solution of the form $\check \theta(t,y, h, \xi) = - A(t, h, \xi)y^2 -  B(t, h, \xi)y - C(t, h, \xi)$, where $(t,h, \xi) \mapsto A(t,h, \xi) \in \mathbb R$, $(t,h, \xi) \mapsto B(t,h, \xi) \in \mathbb R$ and $(t,h, \xi) \mapsto C(t,h, \xi) \in \mathbb R$ solve a system of PDEs with nonlocal terms. As the value of $C$ is irrelevant for what follows, we only report the equations for $A$ and~$B$:
+
+\begin{align}\label{PDEsysZH}
+\begin{cases}
+\partial_tA(t,h, \xi) &= 2A(t,h, \xi)^2 \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1} \phi^{0,1}(z)\alpha^{0,1}_2(z) + \lambda^{1,0} \phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz)  - \frac{\gamma}{2}(\lambda_\infty + h + \xi^2) {\bar \eta}^2\\
+&\quad + \kappa h\partial_h A(t,h, \xi) + \omega \xi\partial_\xi A(t,h, \xi)\\
+&\quad - (\lambda_\infty + h + \xi^2)\left( \left(\int_{\eta > 0}(1 +\eta)^2 \zeta(d\eta)\right) A(t,h + \kappa \frak{n}_H, \xi +  \sqrt{2\frak{n}_Z \omega})\right.\\
+&\qquad  \qquad  \qquad\qquad  + \left.\left(\int_{\eta < 0}(1 +\eta)^2 \zeta(d\eta)\right)A(t,h + \kappa \frak{n}_H, \xi -  \sqrt{2\frak{n}_Z \omega}) - A(t,h, \xi)\right),\\
+\partial_tB(t,h, \xi)  &= \kappa h\partial_h B(t,h, \xi) + \omega \xi\partial_\xi B(t,h, \xi)\\ 
+&\quad - (\lambda_\infty + h + \xi^2)\left( \left(\int_{\eta > 0}(1 +\eta) \zeta(d\eta)\right) B(t,h + \kappa \frak{n}_H, \xi +  \sqrt{2\frak{n}_Z \omega})\right.\\
+&\qquad  \qquad  \qquad\qquad \left. + \left(\int_{\eta < 0}(1 +\eta) \zeta(d\eta)\right)B(t,h + \kappa \frak{n}_H, \xi -  \sqrt{2\frak{n}_Z \omega}) - B(t,h, \xi)\right)\\
+&\qquad  + 2A(t,h, \xi)\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1} \phi^{0,1}(z)\alpha^{0,1}_1(z) - \lambda^{1,0} \phi^{1,0}(z)\alpha^{1,0}_1(z) \right)m(dz)\\
+&\qquad - 2A(t,h, \xi)^2\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z^2 \left(\lambda^{0,1} \phi^{0,1}(z)\alpha^{0,1}_2(z) - \lambda^{1,0} \phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz) \\
+&\qquad + 2A(t,h, \xi)B(t,h, \xi)\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1} \phi^{0,1}(z)\alpha^{0,1}_2(z) + \lambda^{1,0} \phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz),\\
+A(T,h, \xi) &= B(T,h, \xi) = 0.
+\end{cases}
+\end{align}
+
+The triangular system of PDEs with nonlocal terms \eqref{PDEsysZH} can be approximated using an implicit scheme. Once $A$ and $B$ are obtained, approximations of the optimal strategies can be computed by replacing $\theta$ by $\check \theta$ in Eqs. \eqref{optquotes01ZHawkes} and \eqref{optquotes10ZHawkes}. We thereby obtain 
+
+
+\begin{align}\label{quadoptquotes01ZH}
+ \check \delta^{0,1*}(t,z) = \bar \delta^{0,1} \Big(z, A(t, h_{t-}, \xi_{t-}) \left(z-2Y_{t-} \right) -B(t,h_{t-}, \xi_{t-}) \Big)
+ \end{align}
+
+
+ and
+
+
+\begin{align}\label{quadoptquotes10ZH}
+\check \delta^{1,0*}(t,z) = \bar \delta^{1,0} \Big(z, A(t,h_{t-}, \xi_{t-}) \left(z+2Y_{t-} \right) +B(t,h_{t-}, \xi_{t-}) \Big).   
+ \end{align}
+
+\subsection{Conclusion on advanced price dynamics models}
+
+In this section, we have addressed two stochastic volatility models from the derivatives pricing literature and two Hawkes-based models from the market microstructure literature. Utilizing these models to compute optimal quotes for a price-aware automated market maker (AMM) requires solving a partial differential equation (PDE). Once the quadratic Hamiltonian approximation technique is applied, for the first three models, these PDEs involve time and one spatial dimension, enabling the use of fast numerical methods. However, this task becomes more complex with models such as the quadratic Hawkes model, which presents greater computational challenges to be used in practice.\\

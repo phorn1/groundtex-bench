@@ -1,0 +1,59 @@
+\caption[]{NIKA2 intensity maps of the Taurus B211/B213 filament region in the 1.2~mm (left) and 2~mm (right) bands.}
+
+\section{NIKA2 observations and additional \emph{Herschel} data}
+
+The Taurus filament B211/B213 was observed from September 2021 to January 2023 using the New IRAM KID Arrays 2 (NIKA2) camera at the IRAM 30\,m-telescope. This project is part of the 200-hr large program GASTON (Galactic Star Formation with NIKA2; PI: N. Peretto). 
+NIKA2 is the new dual-band (150 and 240 GHz) Kinetic Inductance Detectors camera for continuum observations at the 30\,m-telescope \citep[]{Perotto2020}. 
+The average beam sizes are 11.1$^{\prime\prime} \pm0.2^{\prime\prime}$ at 1.2~mm and 17.6$^{\prime\prime}\pm0.1^{\prime\prime}$ at 2.0~mm.
+In total, we observed 37 hours in good sky conditions with atmospheric opacities ranging from $\tau_{225 \ \mathrm{GHz}}=0.08$ to 0.44 as measured by the IRAM 30-m taumeter. 
+The data were reduced using the PIIC/GILDAS pipeline. 
+As the resulting two high-sensitivity maps at 1.2~mm and 2.0~mm (Fig.~\ref{fig:Nika_images}) were obtained simultaneously with the same telescope, calibration errors due to differential atmospheric conditions are minimized, and the corresponding ratio map  (Fig.~\ref{fig:betamap}b) is more accurate than otherwise.
+We supplemented the NIKA2 data with 
+a dust temperature map at 36.3$^{\prime\prime}$ resolution obtained from HGBS data through spectral energy distribution (SED) fitting 
+to four {\it Herschel} bands between 160 and 500\,$\mu$m (\cite{palmeirim13,marsh16}, see http://gouldbelt-herschel.cea.fr/archives).
+
+\section{Dust Emissivity Index Map}
+
+\subsection{Deriving the Dust Emissivity Index $\beta$}
+
+\caption[]{
+        {\bf (a)}: Dust temperature ($T_{\rm d}$)  map derived from {\it Herschel} GBS data \cite{palmeirim13,marsh16}.
+        {\bf (b)}: Intensity ratio ($R_{1,2}=\frac{I_{1\rm mm}}{I_{2\rm mm}}$) map derived from the two NIKA2 bands. 
+        {\bf (c)}: Dust emissivity index ($\beta$) map derived from the ratio and the temperature map as explained in Sect.\,\ref{sect:derivebeta}.}
+
+First, we derived a ratio map $R_{1.2\_2} = \frac{I_{\nu_{1.2}} }{I_{\nu_{2}}}$ by dividing the the 1.2\,mm map by the 2.0\,mm map 
+on a pixel-by-pixel basis, after smoothing the former to the resolution of the latter and concentrating on those pixels with
+high signal-to-noise ratio (SNR > 5) in both maps. 
+Then, we smoothed the ratio map to the 36.3$^{\prime\prime}$ resolution of the 
+dust temperature map 
+and derived the $\beta$ index from the following equation assuming optically thin dust emission:  
+$\beta = \log \left( R_{1.2\_2} \frac{B_{\nu_{2}}\left( T_{\rm d}\right)}{B_{\nu_{1.2}}\left( T_{\rm d}\right)} \right) / \log \left( \frac{\nu_{\rm 1.2}}{\nu_{\rm 2}} \right).$
+Here, $B_{\nu_{1.2}}\left( T_{\rm d}\right)$ and ${B_{\nu_{2}}\left( T_{\rm d}\right)}$ are the Planck blackbody functions for temperature $T_{\rm d}$  
+at 1.2~mm and 2~mm, respectively. $T_{\rm d}$ is given by the {\it Herschel} dust temperature map.
+The maps are shown in Fig.~\ref{fig:betamap}.
+
+\subsection{Overall Dust Emissivity Index from Filament to T-Tauri Star}
+
+Using our $\beta$ map and the positions of the compact sources in the dense core catalog derived from 
+
+
+ GBS data in Taurus \cite{marsh16, andre10}, we estimated the corresponding $\beta$ values 
+averaged over a radius of 0.01~pc from each source center. 
+These compact sources are classified as objects at different evolutionary stages: (unbound) starless cores, prestellar cores, protostellar cores, T-Tauri disk.  
+By definition, starless cores do not contain any (proto)stellar object; prestellar cores are the subset of starless cores that are gravitationally bound and 
+are thus representative of the initial conditions for protostellar collapse \citep{konyves15,marsh16}. 
+Protostellar cores are gravitationally collapsing and host a Class~0 or Class~I YSO. 
+Class~II YSOs are embedded pre-main sequence (or T Tauri) stars which usually host a protoplanetary disk. 
+ As can be seen in Fig.~3, 
+the mean overall $\beta$ index at different evolutionary stages ranges from $\sim$0.9 to $\sim$2.   
+Our results for a sample of 105 objects in the B211/B213 filament region indicate that the mean dust emissivity index $\beta$ decreases 
+continuously from the parent filament and prestellar cores ($\beta \sim 2\pm0.5$) 
+to protostellar cores ($\beta \sim 1.2 \pm 0.2$) to T-Tauri protoplanetary disks ($\beta < 1$). This is consistent with the similar, pioneering study with NIKA-1 by \citep{bracco17} for a much smaller sample of only 5 objects.   
+While the numbers of protostellar cores and T-Tauri disks in our sample are very small, 
+the low $\beta$ values we find are consistent with the results of both the CALYPSO IRAM PdB survey on 12 protostellar cores at $\sim$500 AU scale 
+\citep{galametz19} and an ALMA survey of 36 T-Tauri disks in Lupus at $\sim$50 AU resolution \citep{Tazzari21}.
+Overall, our findings suggest that there is a continuous decrease of $\beta$ as star formation proceeds. 
+Since a marked decrease in $\beta$ only starts between the prestellar core and the protostellar core stage in our sample, 
+we suggest that dust grains begin to grow significantly in size only after the onset of gravitational contraction/collapse from prestellar cores to protostars, 
+eventually reaching big sizes in T Tauri protoplanetary disks. 
+This interpretation is consistent with model calculations of dust grain growth in star-forming regions due to coagulation \citep{Ossenkopf94, Stognienko95, Henning96}. 

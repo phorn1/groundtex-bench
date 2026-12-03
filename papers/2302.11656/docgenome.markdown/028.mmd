@@ -1,0 +1,39 @@
+
+where $1_n$ is a $n$ vector of ones, $W=I_{p}/\sigma^2_{\beta}+(\Tilde{\X})^T\Tilde{\X}$, $I_{p}$ is a  $p\times p$ diagonal matrix, $\Tilde{\X}$ is a matrix such that it is composed by the rows $i$ in $\X$, such that $S_{i}^{(t)}\leq l$, and $\Tilde{\bf Z}$ is a vector composed by the $z_{l}^{(t)}(x_i)$ for the units $i$ such that $S_{i}^{(t)}\leq l$.
+
+\begin{algorithm}
+\caption{Estimation Confounder-Dependent Mixture Model (CDBMM)}\label{alg:gibbs}
+\vspace{0.15cm}{\bf Inputs:} the observed data $(y,t,x)$.
+
+{\bf Outputs:} 
+
+\quad - posterior distributions of parameters: $\eta$, $\sigma$, and $\beta$;
+
+\quad -  posterior distribution over the space of partitions of the units.
+\vspace{0.05cm}
+
+{\bf Procedure:}
+\begin{algorithmic}
+\State Initialization of all parameters and latent variables.
+\For{$r \in \{1,\dots,R\}$}
+\For{$t\in \{0,1\}$}
+    \State Compute $\omega^{(t)}(x_i)$ for $i=1,\dots,n$;
+    \State Draw $S_{i}^{(t)}$ for $i=1,\dots,n$;
+    \State Draw $\eta^{(t)}$ and  $\sigma^{(t)}$;
+    \State Compute $\alpha^{(t)}(\x_i)$ for $i=1,\dots,n$;
+    \State Draw $z^{(t)}(\x_i)$ for $i=1,\dots,n$;
+    \State Draw $\beta^{(t)}$.
+\EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\caption{Estimation Confounder-Dependent Mixture Model (CDBMM)}
+
+\section{Simulated scenarios}
+
+
+In each scenario reported in Section 3, we assume that the treatment variable and the confounders are binary and, for $i =1, \dots, n$ we simulate them from $X_{1i} \sim \mbox{Be}(0.4)$, $X_{2i} \sim \mbox{Be}(0.6)$, $X_{3i} \sim \mbox{Be}(0.3)$, $X_{4i} \sim \mbox{Be}(0.5)$, $X_{5i} \sim \mbox{Be}(0.2)$ and  $T_i \sim \mbox{Be}(\mbox{logit}(0.4X_{1i}+0.6X_{2i}))$, for all scenarios except for Scenario 5 where the treatment is defined as $T_i \sim \mbox{Be}(\mbox{logit}(0.4X_{1i}+0.6X_{2i}-0.3X_{3i}+0.2X_{4i}X_{5i}))$, where $\mbox{Be}(\theta)$ represents a Bernoulli random variable with success probability $\theta$.
+
+Each scenario assumes a different conformation of the groups. Each group is obtained by introducing, for each unit, categorical variables $G_i$ with $k$ categories and allocating them according to covariates values.
+Note that we use the words \emph{group} and \emph{cluster} consistently with the previous section. Conditionally on $G_i=g$ we simulate both  potential outcomes as $Y_i(0)|G_i=g \sim \Norm(\eta_{g}^{(0)},\sigma^{(0)}_{g})$ under control and $Y(1)|G_i=g\sim \Norm(\eta^{(1)}_{g},\sigma^{(1)}_{g})$ under treatment.

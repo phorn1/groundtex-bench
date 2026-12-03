@@ -1,0 +1,33 @@
+		\subsection{Flow of Sequence}
+
+In the section 2 the methodology's details  for the work approach are provided, including the signs setup, data collection method, the hardware used, software concepts and classifier types. Section 3 contains the experimental setup, conditions and assumptions as well as the training models and the parameters chosen to measure the models' performances with the testing data. Section 4 provides discussion, conclusions and potential directions for further development of the method.
+
+\section{Materials and Methods}
+
+		\subsection{Method assumptions}	
+The system chosen for the sign language interpreter is oriented around fulfilling two core concepts:
+
+\begin{enumerate}
+  \item \textbf{Practicality, user accessibility, and convenience}: The system must simplify the signer's communication by being conveniently accessible at all times without depending on external setups and circumstances.
+  \item \textbf{System simplicity with the highest performance}: Since this is a proof of concept and doesn't contain the entire sign vocabulary of ASL, the aim is to make the complexity the least in both the hardware and the software of the system. 
+\end{enumerate}
+
+These concepts resulted in the following list of constraints for the final method:
+
+\begin{itemize}
+  \item The system is designed around interpretation of ASL only.
+  \item For simplicity, all ASL signs can be captured through 3 sensors only.
+  \item The system interprets words and expressions instead of the more common approach of letter interpretation.
+  \item All signed expressions take the same amount of time to be done.
+  \item A set of 23 words and expressions is chosen as a subset of the entire ASL - to demonstrate system's capabilities.
+  \item Data collection is done in the form of arrays of instances, not a single entry nor a single value extracted for a set of values.
+  \item The device is fitted to the user prior to data capture. Separate training for a new user is not required
+\end{itemize}
+
+		\subsection{The Language Setup}
+
+The system setup is performed based on a dataset containing 23 different dynamic signs. The chosen expressions are presented in Table \ref{tab:table1} to show the notation used to represent each sign and its corresponding meaning.
+
+		\subsection{Hardware Setup}
+Since the focus of the paper is to present research work on new ways of data processing and interpretation, the hardware setup is not production-ready and is prepared as a stationary laboratory setup based on Arduino architecture. The system consists of three Arduino Flex sensors (2 of 112*6.3mm and 1 of 73*6.3mm) and three constant resistors, one for each sensor, used as voltage dividers connected to the Arduino microcontroller using a breadboard and jumper wires.
+The elbow, thumb, and middle finger joints are chosen for the proof of concept. The elbow is included in the system because, in the performing of dynamic signs, the hand's shape can be similar in multiple words, but the extension or motion of the elbow differentiates between those signs. The vocabulary selected for this work focuses on words that would include at least one of those joints' distinct motions.\\

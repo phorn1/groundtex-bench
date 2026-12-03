@@ -1,0 +1,49 @@
+\begin{tabular}{c c c c c c c c c c c c c}
+\multirow{2}{*}{Dataset Model} & \multicolumn{3}{c}{UIE} & \multicolumn{3}{c}{REBEL} & \multicolumn{3}{c}{ER-Gen} & \multicolumn{3}{c}{Scenario-ER} \\
+ & E & A & R & E & A & R & E & A & R & E & A & R \\
+Question & 0.76 & 0.78 & 0.55 & 0.78 & 0.78 & 0.48 & 0.49 & 0.34 & 0.06 & 0.48 & 0.35 & 0.08 \\
+Requirement & 0.87 & 0.86 & 0.69 & 0.77 & 0.82 & 0.60 & 0.75 & 0.78 & 0.14 & 0.73 & 0.81 & 0.21 \\
+Scenario & 0.79 & 0.71 & 0.52 & 0.72 & 0.71 & 0.54 & 0.69 & 0.63 & 0.10 & 0.61 & 0.58 & 0.11 \\
+\end{tabular}
+
+Table 2: Main experimental results, where the scores in the table are _F_<sub>1</sub> scores, and E, A, and R represent entity, attribute, and relationship extraction, respectively.
+
+\begin{tabular}{c c c c c c c}
+ & \multicolumn{3}{c}{Requirement} & \multicolumn{3}{c}{Scenario} \\
+ & E & A & R & E & A & R \\
+UIE & 0.87 & 0.86 & 0.69 & 0.79 & 0.71 & 0.52 \\
+w/o & 0.35 & 0.10 & 0.04 & 0.26 & 0.08 & 0.02 \\
+REBEL & 0.77 & 0.82 & 0.60 & 0.72 & 0.71 & 0.54 \\
+w/o & 0.47 & 0.39 & 0.25 & 0.25 & 0.36 & 0.05 \\
+\end{tabular}
+
+Table 3: The results of the ablation study, where "w/o" denotes the model without training on our dataset, and the scores in the table are _F_<sub>1</sub> scores. For a fair comparison, the models are evaluated on only the requirement and scenario parts of the test dataset.
+
+\begin{tabular}{c c c c}
+ & P & R & _F_<sub>1</sub> \\
+Entity & 0.90 & 0.94 & 0.92 \\
+Attribute & 0.96 & 0.96 & 0.96 \\
+Relationship & 0.92 & 0.91 & 0.92 \\
+\end{tabular}
+
+Table 4: Human evaluation result for the dataset, where P, R, and _F_<sub>1</sub> are precision, recall, and _F_<sub>1</sub> score, respectively.
+
+<graphics>
+
+Figure 5: A sentence from a scenario description, where the ground truth entities and attributes are underlined in yellow and blue, and the relationships are labeled as arrows.
+
+### Dataset Evaluation
+
+To evaluate the annotation accuracy of our data transformation algorithm, we randomly select 50 NL utterances from Spider. We annotate the table names, column names, and relationships from the NL utterances. We compare the manual annotation result with our automatic schema linking result, and Table 4 shows the evaluation results. The results show that our data transformation algorithm achieves a high _F_<sub>1</sub> score on the entity, attribute, and relationship extraction, and our generated dataset is of sufficient quality to be used to train NL2ERM models.
+
+### Example Case
+
+We show an example case to illustrate the advantages of deep-learning-based models compared with existing rule- based approaches. For relationship extraction, some rule- based approaches use a rule: _the attributes must belong to the entity in the same sentence_ (Ahmed et al. 2021; Hettiarachchi et al. 2019; Omar, Hanna, and McKevitt 2004). This rule works based on the assumption that there is no sentence containing attributes or two or more entities, while in some compound sentences, the assumption does not hold. As shown in Figure 5, there are two entities "actor" and "author" in a sentence, with the attributes "name" and "date of birth". In this case, the UIE model identifies the entities/attributes and determines that both attributes belong to the entity "actor", while the baselines wrongly determine that the attributes belong to both entities "actor" and "movie" based on the rule. The failure of rule-based approaches shows that due to the various linguistic ways of describing the same requirement, the generalization ability of rule-based approaches is poor.
+
+## Conclusion
+
+In this paper, we have proposed a data transformation algorithm that can automatically transform text-to-SQL datasets to NL2ERM datasets. We have applied the algorithm on Spider, one of the most popular text-to-SQL datasets, to produce a large-scale NL2ERM dataset, which can be used to train deep-learning-based models for NL2ERM. We have collected software requirements, scenarios descriptions, and their corresponding ER models to complete the test dataset. To the best of our knowledge, we are the first to collect and release a large-scale dataset of NL2ERM. We have also trained two state-of-the-art IE models on our training dataset and evaluate them. The results show that our large-scale dataset is helpful for model training, and the two deep- learning-based models can achieve high performance on our test dataset.
+
+## Limitation
+
+Our work has three major limitations. First, the number of software requirements in the test dataset is small, because we can collect only two publicly released software requirements (BTS and LMS). Second, the two deep-learning- based models are not directly compared with previous NL2ERM work’s rule-based approaches. The authors of the previous rule-based approaches do not release their corresponding tools, and do not respond to our requests of their tools; thus, we reproduce/reimplement two very recent rule- based tools (Ahmed et al. 2021; Hettiarachchi et al. 2019) as baselines compared in our experiments. Third, the two deep- learning-based models cannot extract the cardinality of the relationships due to lacking annotations on cardinality.

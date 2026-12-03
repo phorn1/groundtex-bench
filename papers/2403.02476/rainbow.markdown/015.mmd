@@ -1,0 +1,35 @@
+\(\Sigma\)is positive definite with smallest eigenvalue
+ \(\omega.\) This completes the proof of Lemma  1 . 
+
+**Proof of Theorem** ** 3** . Our first goal is to get an estimate of \(e_{t}\) in Eq. ( 9 ) for \(t\in[\tau-1].\) To that end, fix any \(t\in[\tau-1]\), and observe that
+ 
+
+\[\langle\theta_{t}-\theta^{*},g_{t}(\theta_{t})-\bar{g}(\theta_{t})\rangle \leq\|\theta_{t}-\theta^{*}\|\left(\|g_{t}(\theta_{t})\|+\|\bar{g }(\theta_{t})\|\right)\] \[\leq 4\|\theta_{t}-\theta^{*}\|\left(\|\theta_{t}-\theta^{*}\|+ \sigma\right)\] \[\leq 8B,\]  
+
+where in the second inequality, we used equations (
+ 6 ) and ( 7 ), and for the last inequality, we used \(\|\theta_{t}-\theta^{*}\|\leq\sqrt{B},\forall t\in[\tau-1]\)from Lemma
+ . Thus, \(e_{t}\leq 8B,\forall t\in[\tau-1].\) Plugging this bound in Eq. ( 10 ), we obtain 
+
+\[d_{t+1}\leq(1-\alpha\omega(1-\gamma))d_{t}+O(\alpha B),\forall t\in[\tau-1],\] (25)  
+
+where we used the choice of the step-size in Eq. ( 15 ). To proceed, we note that for any \(\theta\in\mathbb{R}^{K}\), \(\|\hat{V}_{\theta}-\hat{V}_{\theta^{*}}\|^{2}_{D}=(\theta-\theta^{*})^{\top} \Sigma(\theta-\theta^{*})\leq\|\theta-\theta^{*}\|^{2}\)\(\Sigma\)is positive definite with largest eigenvalue
+ less than 1. Defining \(s_{t}\triangleq\mathbb{E}[\|\hat{V}_{\theta_{t}}-\hat{V}_{\theta^{*}}\|^{2}_{D }],\) recalling that \(A=0.5\omega(1-\gamma)\), and using Eq.
+ in
+ tandem with Theorem  2 , we then have 
+
+\[d_{t+1}\leq\begin{cases}(1-\alpha A)d_{t}-\alpha As_{t}+c\alpha B,&t\in[\tau-1 ]\\ (1-\alpha A)d_{t}-\alpha As_{t}+c\alpha^{2}\tau B,&t\geq\tau,\end{cases}\] (26)  
+
+where \(c\)is some universal constant. Let us define a sequence of weights as
+ \(\bar{w}_{t}\triangleq(1-\alpha A)^{-(t+1)},\forall t\geq 0\)\(\bar{w}_{t}\triangleq(1-\alpha A)^{-(t+1)},\forall t\geq 0\), and set
+ \(W_{T}=\sum_{t=0}^{T}\bar{w}_{t}.\) Using ( 26 ), we then have 
+
+\[A\left(\sum_{t=0}^{T}\frac{\bar{w}_{t}s_{t}}{W_{T}}\right) \leq\underbrace{\frac{1}{\alpha W_{T}}\sum_{t=0}^{T}\left(\bar{w} _{t}(1-\alpha A)d_{t}-\bar{w}_{t}d_{t+1}\right)}_{(*)}\] c⁢BWT⁢∑t=0τ−1w¯t⏟(∗∗)+c⁢α⁢τ⁢BWT⁢∑t=τTw¯t⏟(∗∗∗).  
+
+We now bound each term above. For
+ \((*)\), we use
+ \(w_{t}(1-\alpha A)=w_{t-1}\) to obtain a telescoping sum, yielding \[(*)\leq\frac{(1-\alpha A)\bar{w}_{0}d_{0}}{\alpha W_{T}}\leq\frac{d_{0}}{ \alpha}\left(1-\alpha A\right)^{T+1},\]  where in the last step, we used \(W_{T}\geq\bar{w}_{T}\geq(1-\alpha A)^{-(T+1)}.\)Next, it is easy to see that
+ (∗∗∗)≤cατB. Finally, we have (∗∗)≤c⁢Bα⁢A⁢WT(1−αA)−τ≤2⁢c⁢Bα⁢A(1−αA)T+1.  Here, we used that for \(\alpha\) satisfying Eq. ( 15 ), it holds that \(\alpha A\tau\leq 1/2.\) Thus, from Bernoulli’s inequality, we have
+ \((1-\alpha A)^{\tau}\geq(1-\alpha A\tau)\geq 1/2.\) Combining the bounds above, using \(d_{0}\leq B\), \(A\leq 1\), and setting
+ \(w_{t}=\bar{w}_{t}/W_{T},\) we have 
+
+\[\left(\sum_{t=0}^{T}w_{t}s_{t}\right)\leq\frac{3cB}{\alpha A^{2}}\exp\left(- \alpha A(T+1)\right)+\frac{c\alpha\tau B}{A}.\] (27)  

@@ -1,0 +1,93 @@
+{
+  "markdown": "out/papers/2312.13694/groundtex.markdown",
+  "source_pdf": "groundtex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 0,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Abstract' section heading shown above the abstract text is omitted, so the abstract paragraph is not marked as a heading-led section.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text closely: title, authors, affiliations, abstract body, the Introduction and both columns of body text, and both footnotes. The reading order is correct, and the footnotes sit at acceptable positions. The page's 'Abstract' heading is missing from the extraction, and the abstract body appears without it. The 'dataset.Because' spacing is on the page itself, so it is not an extraction error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page in reading order: left column, then right column. The paragraphs match the page text, including the citations, the numbers (200 databases, 10181 pairs, 24241 databases, 87726 pairs, 160 ER models, 140/20 split) and the bullet list. The figure is represented by a placeholder with its caption. The paragraph that runs from the left column into the right column is joined correctly, and the final bullet is truncated exactly where the page ends. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with both columns of the page. The text is complete and in the right order: the left column (bullets, Related Work, NL2ERM and IE paragraphs) is followed by the right column (differences paragraph, Data Transformation, Overview, Input, Output, and the Figure 2 paragraph). The wording matches the page, including its quirks such as 'Mc Kevitt 2006' and 'deep-leaning-based'. The headings are marked up as headings, and the math and the angle-bracket tuples are rendered acceptably. I found no missing or spurious content, and no wording or ordering errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text and found no discrepancies. The two figures and their captions are represented. The left column's two paragraphs run on into the right column's text, and the paragraph that spans the column break is joined correctly. The remaining paragraphs, the 'Schema Linking' heading and the final text that breaks off mid-sentence all match the page. The wording matches, there are no leftover hyphenation artifacts, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text in both columns. The left column's paragraphs, the Generating Final ER Model section, the Dataset heading and the Data Transformation on Spider section all match. The right column's Figure 4 captions, the three bullet points, the Table 1 sentence and the Example Case section also match. Figure 4's image placeholders and captions sit after the Spider paragraph, which is acceptable for a float. I found no missing, spurious or garbled text, and the heading levels and bullet list are reasonable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the table, both columns of body text, the equation and the headings against the page. The table values match the page, as does the caption. The left column is in order: the continuation paragraph, the Figure 4(b) paragraph, Experimental Setup, Model Training and Evaluation with equation (1). The right column follows: Implementation, Baselines, then Results and Discussion with Main Results. The text matches the page, including the source typo \"corresonding\". The equation is correct, although the equation number (1) is omitted, which is negligible. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The hyphenated compound 'entity-attribute' is rendered as 'entityattribute' ('the relation types contains as the entityattribute relationship for UIE'). The hyphen is lost at the line break.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The tables (2, 3 and 4), their captions, the section headings and the paragraphs all match the page, and the values I checked are correct. The two-column reading order is right, and the floats (Table 4, Figure 5) sit at acceptable positions. One text error: the page breaks 'entity-attribute' across a line, with the real hyphen kept ('entity-' then 'attribute'). The extraction renders it as 'entityattribute', which drops the hyphen.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The paragraph that continues from the previous page, the Conclusion, the Limitation section, and the references list all match the visible text. The page's two-column order is preserved, and the references stop at the same place, ending with the Huguet Cabot entry. The headings are marked as headings. I found no missing, spurious, or garbled text, and no hyphenation leftovers. The extraction keeps the page's wording, including 'attributes or two or more entities' and 'actor' and 'author'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page entry by entry. All references appear in the page's two-column reading order, and the Scholak entry correctly continues from the left column into the right. The text, authors, years, titles, page numbers and ISBNs match the page. Line-break hyphens are correctly rejoined, for example Architectures, Generation, Semantic and PICARD. No content is missing, added or reordered.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 7,
+    "flagged": 2,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

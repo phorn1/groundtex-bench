@@ -1,0 +1,39 @@
+\begin{tabular}{c c c c c c c c c}
+Dataset & \multicolumn{4}{c}{Sentinel-2} & \multicolumn{4}{c}{PlanetScope} \\
+ & train & val & test & avg. fields/img & train & val & test & avg. fields/img \\
+France & 4000 & 500 & 500 & 51.87 & 56880 & 7110 & 7110 & 4.56 \\
+South Africa & 143 & 18 & 18 & 41 & 9196 & 250 & 250 & 2.77 \\
+Kenya & - & - & 18 & 18.82 & - & - & 48 & 6.65 \\
+\end{tabular}
+
+Table 1: Number of images and average number of field instances per image in the Sentinel-2 and PlanetScope versions of each dataset.
+
+boundary segmentation results would be used in a practical application. We describe these metrics below.
+
+### Pixel-wise F1 score and overall accuracy
+
+The pixel-wise F1 score and overall accuracy provide a measure of how well the exact locations of the predicted field boundaries and interiors match the ground-truth masks. We computed these metrics for both the boundary and interior mask predictions.
+
+### Mean intersection over union
+
+Intersection over union (IoU) is a commonly used metric for evaluating segmentation performance. The IoU averaged over all images in the test set describes how well the shapes predicted in the predicted segmentation masks overlap with the ground-truth masks. We refer to this as the mean IoU (we note this is different from how mIoU is often defined as the mean IoU score across all classes), which we compute as follows:
+
+\(mIoU=\frac{1}{N}\sum_i^N\frac{TP_i}{TP_i+FP_i+FN_i}\) (1)
+
+where _N_ is the number of examples in the test set, TP<sub>_i_</sub> is the number of true positive pixels in test example _i_, FP<sub>_i_</sub> is the number of false positive pixels, and FN<sub>_i_</sub> is the number of false negative pixels. We computed mIoU for both the boundary and interior masks by comparing the predicted masks with the ground-truth mask pixel-wise.
+
+### Precision at 0.95 IoU
+
+In downstream use cases of field boundary delineation models, a very close match of the predicted field instance to the ground-truth field instance is very important. A typical end-user may want to use satellite measurements available within the predicted field boundary to estimate the planting date, harvesting date, expected yield, nutrient deficiency, or another characteristic of the crop growing in the field (e.g., Sadeh et al. (2019)). Another common use case is to quantify the distribution of the number of fields and field sizes present in a region, perhaps over time to track consolidation or fragmentation of farming operations (Estes et al. 2021). For these use cases, only very accurate matches are acceptable. This can be expressed in terms of IoU. An IoU score over 0.5 may be considered good for generic objects in typical computer vision datasets, but to end-users of field boundary delineation models, an IoU of 0.7 is just as bad as 0.4. Thus, average precision (AP), which averages the precision at a range of IoU thresholds, is not an ideal metric for comparing the utility of multiple field boundary delineation models for end-users. Precision at only a very high IoU threshold, for example 0.95, would provide a more useful measure of model utility for end-users. For this reason, we chose to report the precision at 0.95 threshold on IoU (\(P_{IoU\ge 0.95}\)) for the experiments in this study. To compute precision of detection of individual field instances, each field instance in the masks need to be compared to the ground-truth instances individually. This requires converting the semantic segmentation masks into instance segmentation masks. We used the Rasterio python library to convert the predicted and ground-truth interior masks to a set of polygons, where each polygon corresponds to a closed shape in the mask and has a unique instance id. Using the `rasterize()` function in Rasterio, we then converted the polygon shapes back to a mask with the pixel value written for each instance corresponding to the instance id. The \(P_{IoU\ge 0.95}\) was then computed as:
+
+\(P_{IoU\ge 0.95}=\frac{TP_{0.95}}{TP_{0.95}+FP_{0.95}}\) (2)
+
+In the Kenya dataset, image examples are only partially labeled. For each image, we have a no-label mask which indicates the pixels for which a label is not available. The no-label mask has the same dimension as the label mask but its values are 1 if there is a valid label and 0 if there is no label for each pixel. For the boundary/border mask, this means that the positive labels are the field borders and the negative labels are the field interiors; all other pixels have no label and are masked out in the metrics computation using the no- label mask. For the interior mask, the positive labels are the field interiors, the negative labels are the field borders, and all other pixels have no label and are masked out.
+
+## Experimental protocol
+
+We conducted experiments to evaluate model performance on each of the France, South Africa, and Kenya test sets under multiple transfer learning scenarios. For each transfer learning experiment, we evaluated the Spatio-temporal U-net (ST-U-net) described in Methods as well as a spatial- only U-net, which uses only the July-September composite image as input (i.e., no temporal dimension). In all experiments, the validation set was used for evaluating performance during training and hyperparameter tuning. We describe the experiments for each dataset below.
+
+### France
+
+We conducted two experiments for the France test set. In the first experiment, we trained a model using the France Sentinel-2 training set and evaluated it using the France Sentinel-2 test set. In the second experiment, we trained a model using the France Sentinel-2 training set, fine-tuned using the France PlanetScope dataset, and evaluated using the France PlanetScope test set. The goal of this

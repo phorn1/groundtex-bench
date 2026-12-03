@@ -1,0 +1,36 @@
+Supplementary Information For
+
+Integrating Quantum Algorithms Into Classical Frameworks: A Predictor-corrector Approach Using HHL
+
+[1em] Omer Rathore\({}^{1*}\), Alastair Basden\({}^{1}\), Nicholas Chancellor\({}^{1,2}\), Halim Kusumaatmaja\({}^{1,3}\)
+
+\({}^{1}\) Department of Physics, Durham University, Durham DH1 3LE, United Kingdom
+
+\({}^{2}\) School of Computing, Newcastle University, Newcastle upon Tyne NE4 5TG, United Kingdom
+
+\({}^{3}\) Institute for Multiscale Thermofluids, School of Engineering, University of Edinburgh,
+
+Edinburgh EH9 3FD, United Kingdom
+
+[2em]
+
+A brief summary of the supplementary material included here is as follows:
+
+* Supplementary A - Overview of HHL circuit
+* Supplementary B - Details on how HHL output was simulated
+* Supplementary C - Mathematical background on incompressible smoothed particle hydrodynamics (ISPH)
+* Supplementary D - Notes on asynchronous implementation of the proposed predictor-correctors
+
+## Supplementary A
+
+
+
+The goal of the HHL algorithm is to find the solution to a Quantum Linear System Problem (QLSP), which is given by:
+
+\[|x\rangle=A^{-1}|b\rangle.\] (8)
+
+By decomposing the matrix A into its eigenvalues \(\lambda_{i}\) and eigenvectors \(u_{i}\), as well as expressing \(\vec{b}\) in the basis formed by these eigenvectors, we can simplify Equation 8 to:
+
+\[|x\rangle=A^{-1}|b\rangle=\sum\lambda_{i}^{-1}b_{i}|u_{i}\rangle.\] (9)
+
+Figure 7: Summary circuit diagram for the HHL algorithm. The five main components are (a) State preparation, (b) Quantum phase estimation, (c) Controlled rotation, (d) Inverse quantum phase estimation and (e) Ancilla qubit measurement. Quantum phase estimation consists of Hadamard gates (H), controlled unitaries (U) and the inverse quantum Fourier transform (IQFT). Meanwhile, the input consists of three registers, referred to here as the ancilla, clock and input registers.

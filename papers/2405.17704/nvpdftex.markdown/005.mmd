@@ -1,0 +1,29 @@
+Published at 3rd Conference on Lifelong Learning Agents (CoLLAs), 2024
+
+<graphics>
+
+Figure 2: Overview of the approach. Initially, we sample two independent source domain images **x**<sub>_s,_1</sub> and **x**<sub>_s,_2</sub> along with one target domain image **x**_<sub>u</sub>_. This target domain image is then fed into two perturbation streams, in which independent augmentations are applied to the target image, denoted as \(\tilde{\mathbf{x}}_{u,1}\) and \(\tilde{\mathbf{x}}_{u,2}\). In total five samples are concatenated and fed into the depth estimation model \(f(\cdot)\). Afterwards, the predictions are chunked back into their initial shapes. The loss on the supervised domain is computed by enforcing consistency between the sum of predictions and the sum of the two ground truth samples. Finally, the unsupervised loss is calculated by enforcing consistency between generated perturbations. Yellow and blue colors correspond to the supervised source and the unsupervised target domain, respectively.
+
+we apply the RandAugment (Cubuk et al., 2019) algorithm to generate multiple perturbed views, or "streams", of the data. Each augmentation chain is applied independently to a target sample **x**_<sub>u</sub>_ to produce uniquely transformed versions of the input. In total, we generate two augmented versions of the image, in addition to the initial unlabelled target domain image **x**_<sub>u</sub>_:
+
+\(\tilde{\mathbf{x}}_{u,1}=RA_{Depth,1}(\mathbf{x}_u),\) (2)
+
+\(\tilde{\mathbf{x}}_{u,2}=RA_{Depth,2}(\mathbf{x}_u),\) (3)
+
+where _RA_<sub>_Depth,_1</sub> and _RA_<sub>_Depth,_2</sub> represent independent RandAugment operations. The multi-stream perturbed images \(\tilde{\mathbf{x}}_{u,1}\) and \(\tilde{\mathbf{x}}_{u,2}\) along with an initial sample **x**_<sub>u</sub>_ are then fed through the depth estimation model \(f(\cdot)\) to obtain three predicted depth maps. All three depth predictions should be consistent; therefore, we compute the L<sub>1</sub> loss between the predicted depth maps to enforce consistency:
+
+\(\mathcal{L}_{cons}^u=\sum_{i=1}^N\|f(\mathbf{x}_{u,i})-f(\tilde{\mathbf{x}}_{u,1,i})\|_1+\|f(\mathbf{x}_{u,i})-f(\tilde{\mathbf{x}}_{u,2,i})\|_1,\)
+
+where _N_ is the batch size. We empirically observed that two augmented versions of each unlabelled sample provided the best trade-off between boosting performance via view redundancy and managing memory costs. Moreover, prior work on semi-supervised learning has shown that generating multiple perturbed views of unlabelled data strengthens consistency regularisation (Berthelot et al., 2019; Caron et al., 2020).
+
+## 3.2 PAIRWISE LOSS
+
+While the unsupervised perturbation consistency adapts the model to the target domain without source supervision, there is no way to directly assess the quality and accuracy of pseudo-labels \(f(\mathbf{x}_u),f(\tilde{\mathbf{x}}_{u,1})\) and \(f(\tilde{\mathbf{x}}_{u,2})\). Errors can accumulate during training as the network learns potentially incorrect target predictions. For that reason, we regularise the training process, leveraging a pairwise loss \(\mathcal{L}_\Sigma^s\) in the source domain _D<sub>S</sub>_. Specifically, for each source domain batch we sample image pairs (**x**<sub>_s,_1</sub>_,_**x**<sub>_s,_2</sub>) along with their corresponding depth annotations (**y**<sub>_s,_1</sub>_,_**y**<sub>_s,_2</sub>), and then compute the L<sub>1</sub> distance between the sum of predictions and labels over a batch of size _N_:
+
+\(\hat{\mathbf{y}}_{s,1}=f(\mathbf{x}_{s,1}),\hat{\mathbf{y}}_{s,2}=f(\mathbf{x}_{s,2})\) (4)
+
+\(\hat{\mathbf{y}}_{\Sigma,s}=\hat{\mathbf{y}}_{s,1}+\hat{\mathbf{y}}_{s,2}\) (5)
+
+\(\mathbf{y}_{\Sigma,s}=\mathbf{y}_{s,1}+\mathbf{y}_{s,2}\) (6)
+
+5

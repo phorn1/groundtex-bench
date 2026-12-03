@@ -1,0 +1,22 @@
+**Self-similarity-based super-resolution of photoacoustic angiography from hand-drawn doodles**
+
+**YUANZHENG MA,**<sup>**1**</sup> **WANGTING ZHOU,**<sup>**2**</sup> **RUI MA,**<sup>**3**</sup> **SIHUA YANG,**<sup>**3,4**</sup> **YANSONG TANG,**<sup>**1**</sup> **AND XUN GUAN**<sup>**1,\***</sup>
+
+<sup>_1_</sup>_Tsinghua-Berkeley Shenzhen Institute, Tsinghua Shenzhen International Graduate School, Tsinghua University, Shenzhen, 518055, China_
+
+<sup>_2_</sup>_Engineering Research Center of Molecular & Neuro Imaging of the Ministry of Education, Xidian University, Xi’an, Shaanxi 710126, China_
+
+<sup>_3_</sup>_MOE Key Laboratory of Laser Life Science & Institute of Laser Life Science, College of Biophotonics, South China Normal University, Guangzhou, 510631, China_
+
+<sup>_4_</sup>_yangsh@scnu.edu.cn_
+
+<sup>_\*_</sup>_xun.guan@sz.tsinghua.edu.cn_
+
+**Abstract: Deep-learning-based super-resolution photoacoustic angiography (PAA) is a powerful tool that restores blood vessel images from under-sampled images to facilitate disease diagnosis. Nonetheless, due to the scarcity of training samples, PAA super-resolution models often exhibit inadequate generalization capabilities, particularly in the context of continuous monitoring tasks. To address this challenge, we propose a novel approach that employs a super-resolution PAA method trained with forged PAA images. We start by generating realistic PAA images of human lips from hand-drawn curves using a diffusion-based image generation model. Subsequently, we train a self-similarity-based super-resolution model with these forged PAA images. Experimental results show that our method outperforms the super-resolution model trained with authentic PAA images in both original-domain and cross-domain tests. Specially, our approach boosts the quality of super-resolution reconstruction using the images forged by the deep learning model, indicating that the collaboration between deep learning models can facilitate generalization, despite limited initial dataset. This approach shows promising potential for exploring zero-shot learning neural networks for vision tasks.<br>
+©** 2026 Optica Publishing Group
+
+## 1. Introduction
+
+Photoacoustic angiography (PAA) is a non-labeled vascular imaging method revealing the organ tissue structure with high optical contrast [1-5]. For oxygen saturation measurement, blood flow monitoring, and cancerous tumor diagnosis [6, 7], high spatial resolution PAA is usually necessary to visualize and measure vascular networks. To achieve high spatial resolution and visualize vascular networks in vivo, a small spatial sampling interval is required. However, high-resolution PAA often requires long imaging time, thus compromising imaging speed. The extremely time-consuming imaging process of PAA seriously impedes its clinical applications, while the real-time monitoring of dynamic events in living organs is even more prohibitively difficult [8].
+
+A new strategy speeds up the imaging process by taking low-resolution PAA images and boosting their quality by deep-learning-based super-resolution [9-11], hence eliminating the speed bottleneck of PAA. Yet, a data-driven super-resolution model usually requires a large training dataset size, which takes prohibitively long time to collect [12]. For example, provided the laser-detector-motor system runs faultlessly at 10 minutes per image [13], the establishment of a small dataset of human lips involving 10240 PAA images with a resolution of 10\(\mu m\) would take 71.1 days, and even the fastest MEMS-based sampling system will still takes 7.11 days [14]. While

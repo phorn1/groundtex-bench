@@ -1,0 +1,27 @@
+see [7, 17]. Both risk measures have been the subject of an intense research program that was aimed to uncover their relative merits and drawbacks both from a theoretical and empirical point of view; see, e.g., [1, 5, 10, 11, 13, 21, 22, 25, 26, 34, 35, 36, 38].
+
+A key difference at a theoretical level is that Expected Shortfall is a coherent risk measure in the sense of [4] whereas Value at Risk is not as it fails to satisfy the important property of subadditivity. Being coherent, Expected Shortfall can be equivalently described as a "robust expectation", i.e., as a supremum of expectations over a suitable family of probability measures. More precisely, let \((\Omega,\mathcal{F},P)\) be a probability space and denote by _L_<sup>1</sup> and \(L^\infty\) the space of _P_-integrable and _P_-almost surely bounded random variables, respectively. Following [18], we define the _Expected Shortfall_, also called _Average Value at Risk_, of \(X\in L^1\) at level \(\alpha\in(0,1)\) by
+
+\(\mathrm{ES}_\alpha(X):=\frac{1}{\alpha}\int_0^\alpha\mathrm{VaR}_\beta(X)\mathrm{d}\beta,\)
+
+where \(\mathrm{VaR}_\beta(X):=-\mathrm{inf}\{x\in\mathbb{R};P(X\le x)>\beta\}\) is the _Value at Risk_ of _X_ at level \(\beta\in(0,1)\), which coincides, up to a sign, with the upper quantile of _X_ at level \(\beta\). We denote by P the collection of all probability measures on F, and for \(\alpha\in(0,1)\) we set
+
+\(\mathcal{P}_\alpha:=\left\{Q\in\mathcal{P};Q\checkmark P,\frac{\mathrm{d}Q}{\mathrm{d}P}\le\frac{1}{\alpha}P\text{-a.s.}\right\}.\) (1.1)
+
+We can then express the Expected Shortfall of \(X\in L^1\) as a "robust expectation" over \(\mathcal{P}_\alpha\), namely
+
+\(\mathrm{ES}_\alpha(X)=\mathrm{sup}_{Q\in\mathcal{P}_\alpha} E_Q(-X).\) (1.2)
+
+This representation corresponds to the classical "Fenchel-Moreau-Rockafellar" dual representation from convex analysis applied to Expected Shortfall; see [37, Theorem 2.3.3] for a general formulation. The representation is informative _per se_ and becomes a useful tool in a variety of applications featuring Expected Shortfall, e.g., to pricing, hedging, portfolio selection; see [3, 12, 19, 24, 29, 30, 31, 32, 33].
+
+Historically, the intuition behind the dual representation of Expected Shortfall can be traced back to the link between Expected Shortfall and the Worst Conditional Expectation at level \(\alpha\in(0,1)\), which, following [4], is defined for every \(X\in L^1\) by
+
+\(\mathrm{WCE}_\alpha(X):=\mathrm{sup}_{A\in\mathcal{F},P[A]>\alpha} E_P(-X|A).\)
+
+In a nonatomic setting, the Worst Conditional Expectation admits a dual representation in the form of the right hand side of (1.2); this was established in [14, Example 4.2].<sup>1</sup> This result then automatically delivers the dual representation of Expected Shortfall for atomless probability spaces because the two risk measures coincide in this setting; see, e.g., [14, Theorem 6.10]. However, as shown in [2], the two risk measures (and their dual representations) do not coincide on general probability spaces, thereby requiring an independent study of Expected Shortfall in a general setting.
+
+To the best of our knowledge, the first complete derivation of the dual representation of Expected Shortfall was obtained in [18, Theorem 4.39] for bounded random variables. The proof is based on two steps. First, the equivalent formulation of Expected Shortfall as a tail conditional expectation, which was originally proved in [2, 27], is used to show that Expected Shortfall dominates
+
+<sup>1</sup>The result can already be found in the preprint version from March 2000.
+
+2

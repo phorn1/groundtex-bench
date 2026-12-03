@@ -1,0 +1,63 @@
+
+By decomposing the matrix {A} into its eigenvalues $\lambda_i$ and eigenvectors $u_i$, as well as expressing $\Vec{b}$ in the basis formed by these eigenvectors, we can simplify Equation \ref{e:1s} to:
+
+\begin{equation}\label{e:22s}
+    \ket{x}=A^{-1}\ket{b}=\sum \lambda_i^{-1}b_i\ket{u_i}.
+\end{equation}
+
+The HHL algorithm achieves this solution using the quantum circuit illustrated in Figure \ref{fig:1s}. This circuit involves three input registers: the ancilla, clock, and input registers. Together, they initially form the state:
+
+\begin{equation}
+   \Psi =\ket{0}^{\otimes b}\ket{0}^{\otimes n}\ket{0}.
+\end{equation}
+
+
+The total number of qubits is composed of one ancilla qubit, $n$ clock qubits (which determine the precision for the phase estimation step), and the $b$ qubits required to encode the vector state $\Vec{b}$. The first step is to rotate the components of the input register in order to encode $\Vec{b}$ into the amplitudes. Assuming this can be achieved via QRAM, the resultant state is:
+
+\begin{equation}
+   \Psi_a =\ket{b}^{\otimes b}\ket{0}^{\otimes n}\ket{0}.
+\end{equation}
+
+Given a unitary operator with eigenstates $\ket{\zeta_i}$, and eigenvalues $e^{i \phi_i}$, QPE facilitates the mapping,
+
+
+\begin{equation}
+\ket{0}\ket{\zeta_i} \rightarrow \ket{\Tilde{\phi}_i}\ket{\zeta_i},
+\end{equation}
+
+
+where $\Tilde{\phi}_i$ is an approximation of the eigenvalue phase. This approximation is due to the binary nature of basis encoding, which limits precision based on the number of qubits in the clock register.
+
+In HHL, the controlled unitary operation encodes the LSP matrix as its Hamiltonian ($U=e^{iAt}$), such that the eigenvalues of the gate are proportional to the eigenvalues of $A$. After QPE, the resultant state becomes:
+
+\begin{equation}
+    \Psi_b =\ket{b}^{\otimes b}\ket{\Tilde{\lambda}}^{\otimes n}\ket{0},
+\end{equation}
+
+
+where $\Tilde{\lambda}$ is an approximation to a scaled version of the eigenvalues of the LSP matrix. Subsequently a controlled rotation is applied to the ancilla qubit, conditioned on the clock register, resulting in the state,
+
+\begin{equation}
+    \Psi_c =\ket{b_i}^{\otimes b}\ket{\Tilde{\lambda_i}}^{\otimes n} \left(
+    \sqrt{1-\frac{C^2}{\Tilde{\lambda}_i^2}}\ket{0} +\frac{C}{\Tilde{\lambda}_i}\ket{1}
+    \right),
+\end{equation}
+
+
+with normalisation constant $C$.
+To disentangle the input and clock registers, inverse QPE is applied, removing the now redundant information stored in the clock register. The state then becomes:
+
+\begin{equation}
+    \Psi_d =\ket{b_i}^{\otimes b} \left(
+    \sqrt{1-\frac{C^2}{\Tilde{\lambda}_i^2}}\ket{0} +\frac{C}{\Tilde{\lambda}_i}\ket{1}
+    \right).
+\end{equation}
+
+Expressing $\ket{b}$ in the eigenbasis of $A$ (i.e. $\ket{b}=\sum b_i \ket{u_i}$, it is evident by only selecting the state corresponding to an ancilla bit measurement of 1, the final state is 
+
+\begin{equation}
+        \Psi_e =b_i\ket{u_i} \frac{C}{\Tilde{\lambda}_i}\ket{1},
+\end{equation}
+
+
+ which corresponds to the desired solution as defined in Equation \ref{e:22s}. For a more detailed walk-through the interested reader is refereed to relevant literature \cite{zaman2023step,dervovic2018quantum}.

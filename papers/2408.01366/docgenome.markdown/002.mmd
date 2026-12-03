@@ -1,0 +1,46 @@
+Completing sub-goals within a complex task may require different senses, with varying modality importance at each stage.
+Thus, stage transitions may entail changes in modality importance. 
+To illustrate this, we build a multi-sensory robot system (Fig.~\ref{fig:teaser}, left).
+We then use imitation learning to train a MULSA~\cite{li2022see} model with self-attention fusion to complete pouring task and record the testing confidence (Fig.~\ref{fig:teaser}, right). 
+We observe correlations between the confidence and task stages  after masking one modality. 
+For example, vision is most important in the aligning stage, and masking it causes a notable confidence drop. 
+We also note minor modality confidence changes inside stages. 
+These indicate that modality importance undergoes both inter-stage changes and intra-stage adjustments.
+We summarize this as a challenge in multi-sensory imitation learning: \textit{Modality Temporality}. 
+
+The key to addressing this challenge is understanding the current task stage and its concrete internal state, \textit{i.e.}, coarse-to-fine stage comprehension.
+Multi-sensory features should be dynamically fused to meet the needs of the coarse-grained stage and adjust to the fine-grained internal state.
+However, most of the existing works that utilize multiple sensors~\cite{han2021learning,guzey2023dexterity,liang2020robust,fu2023safe} essentially use static fusion like concatenating. They lack the adaptability to dynamic changes of modality importance in complex manipulation tasks. 
+Some recent works~\cite{sferrazza2023power,li2022see} attempt to use attention for dynamic fusion, but they still fail to break out the paradigm of fusion based solely on current observations. 
+They neglect the importance of stage understanding in multi-sensory fusion.
+
+In light of this key insight, we incorporate the stages divided by sub-goals into multi-sensory fusion.
+To perform coarse-to-fine stage understanding, we first encode current observations and historical actions into a state token and identify the current stage based on it.
+We then inject the stage information into the state token by weighting learnable stage tokens. 
+For fusion, we propose a dynamic \textbf{M}ulti-\textbf{S}ensory fusion method for ro\textbf{Bot} (MS-Bot) to allocate modality weights based on the state within current stage. 
+Using cross-attention~\cite{vaswani2017attention} with stage-injected state token as query, we dynamically select multi-sensory features of interest based on the fine-grained internal state. 
+The dynamic allocation of attention score to feature tokens ensures effective fusion aligned with requirements.
+
+To evaluate our MS-Bot method in the real world, we build a robot system that can perceive the environment with audio, visual and tactile sensors.
+We test it on two challenging manipulation tasks: \textit{pouring}, where the robot needs to pour tiny beads of specific quality, and \textit{peg insertion with keyway}, where robot needs to rotate the peg with a key to align the keyway during the insertion. 
+
+
+
+To summarize, our contributions are as follows:
+
+
+\begin{itemize}[leftmargin=1.2em]
+\item We summarize \textit{Modality Temporality} as a key challenge and identify the coarse-to-fine stage comprehension as a crucial point to handle the changing modality importance in complex tasks.
+\item Based on the above insight, we propose a dynamic multi-sensory fusion method guided by the prediction of fine-grained state within the identified task stage.
+\item We build a multi-sensory robot system and evaluate our method on two challenging robotic manipulation tasks: pouring and peg insertion with keyway.
+\end{itemize}
+
+Experimental results show that MS-Bot better comprehends the fine-grained state in current task stage and dynamically adjusts modality attention as needed, outperforming prior methods in both tasks. We hope this work opens up a new perspective on multi-sensor fusion, inspiring future works.
+
+\section{Related Work}
+
+\textbf{Multi-Sensory Robot Learning.}
+Recent works have extensively integrated visual, auditory, and tactile sensors into robot systems. The two common visual modalities, RGB and depth, are widely combined and applied in grasping~\cite{fang2020graspnet,yu2022se,song2022deep,qin2023rgb,pang2024depth}, navigation~\cite{wellhausen2020safe,huang2023visual}, and pose estimation~\cite{xu20206dof,tian2020robust,he2021ffb6d} tasks. In recent years, the development of tactile sensors has sparked interest in the study of tactile modality. Fine-grained tactile data can assist in tasks such as grasping~\cite{cui2020self,cui2020grasp,han2021learning,guzey2023dexterity}, shape reconstruction~\cite{smith20203d,wang2021elastic} and peg insertion~\cite{lee2019making,fu2023safe}. Audio modalities are typically applied in tasks such as pouring~\cite{li2022see,liang2020robust}, object tracking~\cite{wilson2020avot,qian2022audio}, and navigation~\cite{gan2020look,chen2020soundspaces,younes2023catch}. Some works even attempt to jointly use visual, audio, and tactile modalities to manipulate objects~\cite{gao2021objectfolder,gao2022objectfolder,li2022see}. 
+Based on these efforts, we further explore effective multi-sensory fusion in complex manipulation tasks.
+
+\textbf{Robot Learning for Multi-Stage Tasks.} Complex multi-stage tasks have always been a focal point of research in robot manipulation. Previous works hierarchically decompose the multi-stage tasks, where upper-level models predict the next sub-goal, and lower-level networks predict specific actions based on the sub-goal. Following this paradigm, many hierarchical reinforcement learning~\cite{nachum2018data,yang2021hierarchical,beyret2019dot,botvinick2012hierarchical,yang2018hierarchical,zhang2021explainable} and imitation learning~\cite{luo2024multi,sharma2019third,xie2020deep,li2021hierarchical,hakhamaneshi2021hierarchical} methods have demonstrated their effectiveness across various tasks. ~\cite{belkhale2024rt,huang2023inner, sermanet2023robovqa} use LLMs or VLMs to decompose long-horizon tasks. Recently, \cite{jia2023chain} introduces Chain-of-Thought into robot control. While these works primarily focus on uni-sensory scenarios, we aim to investigate the impact of stage changes on multi-sensory fusion.

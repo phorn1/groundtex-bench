@@ -1,0 +1,24 @@
+To avoid possible biases associated with the choice of linkage, we will use all four options in our analyses, performing HCA with [25]. However, this requires a way to compare the results of one option with those of the others. We chose our own concept of purity to perform such a comparison, which is defined as follows. Let \(C_{1}\) be one cluster identified with HCA with a linkage method \(L_{1}\). It is possible that \(C_{1}\) may not be identified as its own cluster within the tree \(T_{2}\) generated with another linkage method \(L_{2}\). To assess how well \(T_{2}\) recognises \(C_{1}\), we follow the following algorithm: 
+
+1) First, we choose a seed, \(S_{1}\), i.e. an object that belongs to \(C_{1}\). We initialise a list of objects \(O=\{S_{1}\}\). 2) We identify the leaf of \(T_{2}\) corresponding to \(S_{1}\), and add to the list \(O\) the object that has the same parent \(P_{1}\) in \(T_{2}\) as \(S_{1}\). 3) We find the parent \(P_{2}\) of \(P_{1}\) and add to \(O\) all objects that are in the sub-tree of \(T_{2}\) starting from \(P_{2}\). We then set \(P_{1}\gets P_{2}\). 4) We repeat step 3 until \(O\) contains all objects in \(C_{1}\)
+
+If the results with the linkage \(L_{2}\) match exactly the results with the linkage \(L_{1}\), \(O\) will be equal to \(C_{1}\). However, in general, \(O\) will be bigger because it will include objects that are found by \(L_{2}\) to be similar to objects in \(C_{1}\) that were not identified by \(L_{1}\). The _purity_ \(P(C_{1}/L_{2})\)of
+ \(C_{1}\) with respect to \(L_{2}\) is then defined as: 
+
+\[P(C_{1}/L_{2})=\frac{N-|O|}{N-|C_{1}|}\] (2)  
+
+where |⋅| stands for cardinality and \(N\) is the total number of objects. Note that \(P\) is between 0 and 1. The closer \(P\) is to one, the more consistent the two linkage strategies \(L_{1}\) and \(L_{2}\) are with respect to \(C_{1}\). 
+
+# Results and discussion 
+
+In this section, we report how our method for comparing the shapes of cells can be used to identify unusual cells (i.e., outliers) and subpopulations within a cell population. We consider both human mesenchymal stem cells (hMSCs) and HeLa cells. HeLa cells are a long-established, immortalised cancer cell line. They are a commonly used cell line for culturing in _ in vitro_  conditions, showing relatively consistent growth patterns and morphologies within a population, despite some heterogeneity. hMSCs are primary cells, on the other hand, derived from bone marrow directly from patients. They are not immortalised or further altered and exhibit an inherent natural heterogeneity, both in morphology and function, due to their preparation and selection method. 
+
+We analyse a population of hMSCs, \(X1\)(Section 4.1) and a population of HeLa cells,
+ \(Y1\)(Section 4.2), with the experimental setup and analysis pipeline described in
+ Section 3. 
+
+\(X1\): sub-populations of hMSCs 
+
+The set \(X1\)consists of
+ \(140\)cells. These cells have already been selected based on
+ manual inspection, as described in Section 3.4. To further analyse the homogeneity of this set of cells, we computed all pairwise distances between the cell contours using the persistence homology technique described above. The corresponding distance matrix is visualised as a heat map in Figure 3. The column/row of mostly bright yellow suggests that there is one cell that differs significantly from the others. This cell is shown in 

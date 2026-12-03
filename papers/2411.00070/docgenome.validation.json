@@ -1,0 +1,497 @@
+{
+  "markdown": "out/papers/2411.00070/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 17,
+    "spurious_content": 30,
+    "wrong_text": 10,
+    "wrong_structure": 3,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The date line '29 October, 2026', which sits between the affiliations and the abstract, is missing from the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The abstract contains stray double spaces, for example 'wt  accumulation' and 'responses.  This'."
+        }
+      ],
+      "analysis": "The six affiliations and the abstract text match the page. The page also shows the date '29 October, 2026' between the affiliations and the abstract, and the extraction omits it. The abstract's content, math and emphasis are otherwise faithful. The only other difference is a minor double-space artifact in 'wt  accumulation' and 'responses.  This'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The footnote text is duplicated. It appears inline and again as a standalone block after the second paragraph, but the page shows it only once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last sentence is extended beyond the page. The page ends at 'The studied model shows', but the extraction adds 'parameter conditions for which the phase space exhibits a quasi-neutral curve ... two subviral elements.' This text is not on the page."
+        }
+      ],
+      "analysis": "The extraction follows the page text closely and in order. Two differences. First, the footnote appears twice: once inline at the superscript marker and again as a separate block after the second paragraph. The page shows it once, at the bottom. Second, the extraction's final sentence continues past the page. It adds 'parameter conditions for which the phase space exhibits a quasi-neutral curve made up of equilibrium points allowing the coexistence of the HV and the two subviral elements.' The page ends at 'The studied model shows', so that continuation is not on the page. The rest of the text, including the citations, matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a block of text that is not on this page (from 'Despite the large number of examples...' through 'The studied model shows'). It belongs to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The model paragraph continues past the end of the page. The page ends at 'and the satellite', but the extraction adds text such as 'RNA ($S$). Let us also consider the viral RNA-dependent RNA polymerase ($p$)... ordinary differential equations:'. None of this is on the page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The extraction uses raw LaTeX \\section{Mathematical model} instead of a heading. It also leaves unrendered \\cite and \\ref commands in the text, where the page shows numbers (the section numbers are blank on the page)."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'parameter conditions for which the phase space exhibits a quasi-neutral curve...'. It then has the quasi-neutral manifold paragraph, the organization paragraph, the heading '2. Mathematical model', and the start of the model paragraph, which ends mid-sentence at 'and the satellite'. The extraction adds a block of text that is not on this page. This block runs from 'Despite the large number of examples...' through 'The studied model shows', and it comes from page 2. The extraction also stops after the model paragraph, which on the page ends with 'the satellite'. The extraction's version continues with 'RNA (S). Let us also consider...', and that continuation is not on this page. The extraction leaves raw LaTeX such as \\cite and \\ref in the text. It also uses \\section{Mathematical model} where the page has a heading. In the organization paragraph the section references are missing on the page, but the extraction supplies them as \\ref. That is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction reproduces the Figure 1 caption faithfully. The wording, the math (α(1−ω), ω, β, Γ, Q0, Q1, Q2) and the order of the sentences all match the page. The figure is an empty frame labelled with a filename, so leaving it out is acceptable. The page number and the 'FIGURE 1.' label are not included, but both are optional or handled by the caption markup. The double space in 'HV  genomes' is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the sentence 'Let us define x = (V,S,D) as the vector of state variables containing the population densities ... the helper virus (V), the defective interfering genomes (D), and the satellite' (ending 'satellite RNA ($S$)'). This text is not on the page. The page starts at 'RNA (S).'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'invariant subsets. Then, we present two main results outlining different conditions for the existence of equilibrium points different from the origin.' The page's text stops at 'and some', so this continuation is not on the page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'RNA (S). Let us also consider the viral RNA-dependent RNA polymerase...'. The extraction instead opens with a full sentence that is not on this page: 'Let us define x = (V,S,D) as the vector of state variables ... satellite RNA (S).' That sentence belongs to the previous page. The equations, the paragraphs on parameters and the paragraph beginning 'As we discuss below' match the page. The last paragraph on the page ends mid-sentence with '...the expression for the nullclines and some'. The extraction continues past that point with 'invariant subsets. Then, we present two main results outlining different conditions for the existence of equilibrium points different from the origin.' None of that continuation appears on this page. The remaining differences are notation only (raw LaTeX \\eps and \\ref commands, \\section for the '3. Results' heading), which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a sentence from the previous page ('We first carry out an analytical description of the vector field... some invariant subsets.'). It is not on this page, which starts at 'invariant subsets. Then, we present...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues past the page's final line 'for hypothetical'. The extraction adds 'initial conditions satisfying p_0 ≠ 0 ... less competition ...' and a satRNA hyperparasite footnote. All of this is on the next page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote about effective replication rate is duplicated. It appears inline in the paragraph and again as a standalone footnote block."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'invariant subsets. Then, we present two main results...'. It ends mid-sentence at 'for hypothetical', followed by footnote b. The extraction has three problems. (1) It opens with a sentence from the previous page ('We first carry out an analytical description... the expression for the nullclines and some invariant subsets.'). (2) It continues past the end of the page text, with 'initial conditions satisfying p_0 ≠ 0 ... fewer viral agents taking profit...' and the satRNA hyperparasite footnote, none of which appears on this page. (3) The footnote about effective replication rate appears twice, once inline and once standalone. The equations, lemma and remaining text otherwise match the page. The lemma's equation reference '\\eqref{eq1}-\\eqref{eq2}' differs from the page's '(1)-(4)'. That is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction begins with text from the previous page ('Subsets V=0 and S=0 are invariant... for hypothetical initial conditions satisfying p_0 ≠ 0 and thus') that does not appear on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote text is duplicated as a standalone line after the paragraph, in addition to the inline footnote."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition 1 (Non-existence of periodic orbits): 'There are no T-periodic solutions of system (1)-(4) for any T>0 with initial conditions in U' is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last sentence of the extraction ('coexistence equilibrium points). Propositions below identify...') continues past the page's last visible text, which ends at 'coexistence'. That content belongs to the next page."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph at 'initial conditions satisfying p_0 ≠ 0...'. The extraction begins earlier, with 'Subsets V=0 and S=0 are invariant... hypothetical initial conditions', which is on the previous page. It also repeats the footnote text as a standalone line. Proposition 1 (Non-existence of periodic orbits), which sits between the intro paragraph and the 'An analysis...' paragraph, is missing. The extraction ends with 'Propositions below identify the different parameter conditions...', which continues past the page's last visible line ('coexistence'), so that tail is also not on this page. Lemmas 2, 3 and 4 and equation (9) are present, and the equation reference style is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with 'giving rise to two different cases: equilibrium points such that S*=0, denoted Q_1 ... Q_2 (coexistence equilibrium points).' This text is not on page 8, which begins with 'equilibrium points). Propositions below...'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The proposition statements and connecting prose are missing. This covers the Proposition 2 heading and text ('Let us denote by Q1=(V1,0,D1,p1)...', 'a necessary condition for Q1 to exist is that'), the definition of the quadratic q(V)=T2V^2+T1V+T0 and the discriminant Δ=T1^2-4T0T2, the 'at most two points Q1 ∈ U, given by' sentence, and 'which are equilibrium points ... coincide when Δ vanishes'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Proposition 3 heading and text are missing: 'Let Q2=(V2,S2,D2,p2) be an equilibrium point ... From Lemma 2 we know V2≠0. Then, necessarily, we must have', 'Let us assume that conditions (12) hold...', 'and (V2,S2) belongs to the piece of the conic', and 'which falls in U'. The Remark 1 label is also missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction contains raw LaTeX source rather than rendered content. It has unresolved \\ref{Q1_prop}, \\ref{Q2_prop} and \\eqref{...} references, the undefined macro \\eps, equation labels, and '~'. The page shows the numbers Proposition 2 and 3 and equations (10)-(15). The equation numbers are not shown."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The structure is lost. The propositions and remark appear as bare equations and a loose paragraph, and the equation numbers (10)-(15) are replaced by LaTeX labels."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'equilibrium points). Propositions below identify...'. The extraction begins with an extra sentence that is not on this page, then reproduces the equations as raw LaTeX source. It uses unresolved macros and references (\\ref{Q1_prop}, \\eps, \\eqref{...}) instead of the rendered numbers. It drops most of the prose: the Proposition 2 and 3 headings and statements, the definition of q(V) and the discriminant, the 'at most two points' text, the 'These two points coincide when Δ vanishes' sentence, the Remark 1 label, the Proposition 3 intro text, 'and (V2,S2) belongs to the piece of the conic', and 'which falls in U'. The equation content that is present is mostly correct. The final inequality is cut off and its trailing comma is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Proposition 4 ('The plane Π_DV is invariant by the flow.') is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading and statement of Proposition 5 ('The function S/V is a first integral of system (1)-(4), that is,') are missing. Only the equation S(t)/V(t)=S(0)/V(0) is kept, with no lead-in."
+        }
+      ],
+      "analysis": "The extraction matches the page text and equations (16) and (17). It omits Proposition 4 (\"The plane Π_DV is invariant by the flow.\") and the Proposition 5 statement (\"The function S/V is a first integral of system (1)-(4), that is,\"). Only the displayed equation from Proposition 5 is kept, so it appears as an orphaned formula.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The main top-right paragraph ('The existence of the first integral S/V, together with the invariance of Π_DV ... homoclinic invariant manifold of the curve Γ to itself') is missing, along with its footnote marker d."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Figure 2 caption ('Projection of solutions of Eqs. (1)-(4) onto the plane (V,S) for α(1−ω)=β. The arrows indicate the direction of the orbits in positive time.') is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote 'with an improvement by Prof. Lluís Alsedà' is not on the page, and it is placed at the start of the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The page's actual footnote d ('Superscripts r and a stand for, respectively, repeller and attractor.') is not extracted."
+        }
+      ],
+      "analysis": "The extraction starts at the paragraph 'Consequently, the curve Γ splits...'. It omits the large paragraph at the top right of the page ('The existence of the first integral S/V... homoclinic invariant manifold of the curve Γ to itself'). It also omits the Figure 2 caption. The footnote it gives ('with an improvement by Prof. Lluís Alsedà') does not appear on the page. The page's actual footnote d reads 'Superscripts r and a stand for, respectively, repeller and attractor', and the extraction does not include it. The rest of the text, the matrix and the A1–A4 definitions match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "The page shows a figure placeholder (QNC_double_figure.png) and the Figure 3 caption. The extraction reproduces the caption text in full and in order: parts (a) and (b), the heteroclinic connections, the dark-green point, and Q_1^1 and Q_1^2. The figure placeholder is optional. The \\caption LaTeX wrapper is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the paragraph 'For any Q_2, the corresponding jacobian matrix ... The value of c^* can be analytically computed and is given by', which is not on this page. The page starts at 'computed and is given by'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'confined in a kind of bottleneck ... emergence of long transients.', which is not on this page. The page ends at 'will be'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Definition 1' heading and its text ('The critical replication rate of HV, denoted by α*, is the value of α satisfying') are missing before Eq. (21)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text between and after Eqs. (21) and (22) is missing: 'Thus, if α is taken as a bifurcation parameter we denote by' and 'the distance to this critical value. It satisfies μ>0 for α>α* and μ<0 for α<α*.'"
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'computed and is given by', then shows Eq. (19), Eq. (20), the eigenvalue discussion, the quasi-neutral curves sentence, and the equilibrium-points paragraph. Definition 1 follows, with Eqs. (21) and (22). The page ends with the QNC paragraph, which stops at 'will be'. The extraction has four discrepancies. It begins with a paragraph ('For any Q_2, the corresponding jacobian matrix...') that is not on this page; the page starts at 'computed'. It omits the 'Definition 1' heading and its text ('The critical replication rate of HV, denoted by α*, is the value of α satisfying'). It omits 'Thus, if α is taken as a bifurcation parameter we denote by' and 'the distance to this critical value. It satisfies μ>0 for α>α* and μ<0 for α<α*.' It also continues past the page's last words 'will be' with 'confined in a kind of bottleneck... long transients.', which is on the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text from the previous page: the paragraph 'The aim of this section is to study this global bifurcation ... will be' (everything before 'confined in a kind of bottleneck'). It does not appear on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last visible words ('non-existence of periodic'). It adds 'orbits, we assume hereafter ... total extinction' and the paragraph about the Runge-Kutta-Fehlberg-Simó method with its footnote. This text belongs to the next page."
+        }
+      ],
+      "analysis": "The page shows a figure placeholder, the Figure 4 caption, a paragraph fragment that begins at 'confined in a kind of bottleneck...', the H1/H2 display, and a paragraph that ends at 'non-existence of periodic'. The extraction has the caption and the H1/H2 display. It also has the first part of the paragraph, 'The aim of this section ... will be confined', which is not on this page because the page starts at 'confined in a kind of bottleneck'. It also continues past 'periodic' with 'orbits, we assume hereafter ... equilibrium point of satellite extinction ... total extinction'. It then adds a paragraph about Runge-Kutta-Fehlberg-Simó integration with a footnote. None of that text is on the page. The caption and the H1/H2 display are faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text from the previous page ('coincide at μ=0 ... curve of equilibria Γ ... To determine the role of the QNC bifurcation ... Proposition PO states the non-existence of periodic orbits, we assume hereafter that') that is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote text 'Superscripts r and a stand for, respectively, repeller and attractor.' is not on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Proposition 6 header and statement ('Let φ(t,y0) be the solution of (1)-(4) with initial condition φ(0,y0)=y0 ∈ U. Then, its ω-limit ω(φ) satisfies that') are missing. Only the bare equation remains."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The line 'where Q0 = (0,0,0,0).' after equation (24) is missing."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Lemma 5.' and 'Lemma 6.' labels are missing, so the lemma statements read as plain paragraphs. Equation numbers (23) and (24) are also dropped."
+        }
+      ],
+      "analysis": "The page begins mid-sentence at 'orbits, we assume hereafter...'. The extraction begins with text from the previous page ('coincide at μ=0 ... Numerical evidence discards chaotic behaviour... Proposition PO states the non-existence of periodic orbits, we assume'), which is not on this page. It also adds a footnote text, 'Superscripts r and a stand for...', that does not appear on this page. The Lemma 5 and Lemma 6 statements appear only as bare text, with no 'Lemma 5.' or 'Lemma 6.' labels. The Proposition 6 header and statement ('Let φ(t,y0) be the solution of (1)-(4) with initial condition y0 ∈ U. Then, its ω-limit ω(φ) satisfies that') are missing, so the equation (24) is left without its statement. The closing line 'where Q0 = (0,0,0,0).' is also missing. The remaining text (parameters, equation 23, Lemmas, the QNC paragraph) matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The Proposition 7 heading and statement are missing. This is the '(pΩ(x) scaling-law for μ<0). Let μ<0 and φ defined as above with initial conditions satisfying S(0),V(0)≠0 and D_{φ,y0} non-empty. Then, there exists a constant K̃, which depends on the parameters of the system but independent of μ, such that' text. Equation (28) is left orphaned."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark 2', 'Remark 3' and 'Lemma 7' labels are missing, so the remark and lemma statements are not marked as such."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Cross-references are left as unresolved LaTeX (Proposition~\\ref{omega_limit_mu_neg}, Lemma~\\ref{pOm_Q0}) and the undefined macro \\eps is used outside math. The page shows 'Proposition 6' and 'Lemma 5' and renders ε properly."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and reproduces the equations. It drops the Proposition 7 heading and statement, which the page shows before equation (28). The 'Remark 2', 'Remark 3' and 'Lemma 7' labels are also missing, so the italic statements run on as plain paragraphs. The cross-references appear as raw LaTeX (\\ref{...}, \\eps) where the page shows 'Proposition 6' and 'Lemma 5'. Equation (28) therefore appears with no statement introducing it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. After 'the time needed to' it continues with 'reach a fixed neighbourhood of Q_0 behaves like t ~ |mu|^{-1}. This scaling law is definitely determined by the proximity between the two nullclines... Additionally, some examples of the monostable scenario... Figure pOm_TS(a) displays...'. This is continuation text from the next page."
+        }
+      ],
+      "analysis": "The caption and the paragraphs through 'the time needed to' match the page. The extraction continues past the end of the page. It adds 'reach a fixed neighbourhood of Q_0 behaves like t ~ |mu|^{-1}. This scaling law is definitely determined by ... Figure pOm_TS(a) displays the time series evolution...'. None of that appears on page 16 and it belongs to the next page. The figure placeholder is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'Figure (a) also shows different transients ... Numerical results have revealed that for values of |μ|→0, the time needed to'. It belongs to the previous page. The page's text starts at 'reach a fixed neighbourhood'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure caption is placed after the body paragraph. On the page the figure and caption come first, followed by the paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The caption has a garbled '\\-\\mu' where the page shows 'μ' ('the distance to the bifurcation value μ')."
+        }
+      ],
+      "analysis": "The page shows a figure placeholder with its caption (Figure 6) above a short paragraph. That paragraph is the continuation of a sentence from the previous page, and it begins at 'reach a fixed neighbourhood of Q_0 behaves like t ~ |μ|^{-1}'. The extraction adds a long passage that is not on this page. It runs from 'Figure (a) also shows different transients...' to 'the time needed to'. It also puts the caption after the body text, but on the page the caption comes first. The caption has a stray '\\-\\mu' where the page shows a plain μ. The rest of the paragraph and caption match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The figure reference appears as unresolved LaTeX 'Fig.~\\ref{basins_attraction}(b)' instead of the rendered 'Fig. 10(b)'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 7 caption is placed after the paragraph, but on the page the figure and caption come before the paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction has a stray '\\\\' line-break artifact at the end of the paragraph, and the caption is wrapped in raw '\\caption{\\small ...}' LaTeX that the page does not show."
+        }
+      ],
+      "analysis": "The body paragraph matches the page text, except for the figure reference. The page shows 'Fig. 10(b)', but the extraction has the raw LaTeX '\\ref{basins_attraction}' with '~'. The extraction also ends the paragraph with a stray '\\\\'. The Figure 7 caption text is correct, but it is wrapped in a '\\caption{\\small ...}' command. On the page, the figure and its caption come first and the paragraph follows, so the extraction puts the caption after the paragraph, which is the wrong order. The figure placeholder 'Fig7.png' is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The Proposition 8 (Q_1 as ω-limit) statement is missing. This covers the heading, the hypotheses on the solution φ(t,y0), the 'for any arbitrarily small ξ>0 there exists T(ξ) such that p(t)Ω(x(t)) is confined in' clause, and the 'for t>T' conclusion. Only the bare formula is left, and its equation number (30) is dropped.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The formula uses the undefined macro \\eps instead of \\varepsilon, so it will not render as ε.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction omits the Proposition 8 statement (heading and text: 'Consider a solution φ(t,y0) of system (1)-(4)... Then, for any arbitrarily small ξ>0 there exists a time T... confined in', and 'for t>T'). Only the bare formula remains, without its equation number (30). This leaves the 'following result holds' sentence pointing at nothing. The rest of the text matches the page, apart from cross-reference label differences, which are acceptable. One small difference: the extraction writes 'α<α^*' and 'α_*', and the page does the same. The extracted formula uses \\eps where the page shows ε. That is a macro and is only a minor concern.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction carries on past the end of the page text ('This law has been'). It adds 'found numerically for orbits within the basin of attraction of Q_1^2 ... Furthermore, the result in Proposition ... p Ω(x) gets trapped between the nullclines H_1 and H_2 ...', which is not visible on this page."
+        }
+      ],
+      "analysis": "The page shows a figure placeholder, the Figure 8 caption, and a paragraph that ends mid-sentence with 'This law has been'. The extraction matches the caption and the paragraph up to that point. It then continues with 'found numerically for orbits within the basin of attraction of Q_1^2, see Fig. (c). Furthermore, the result in Proposition ... pOm_TS(b) ...'. None of that text is on this page, because it belongs to the next page. The figure placeholder is omitted, which is acceptable. The label references are rendered as macros, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction includes text from the previous page, from 'In this scenario, a hypothetical infection...' through 'This law has been found numerically for orbits...' (the start of the sentence). The page starts at 'found numerically for orbits'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Extraction runs past the end of the page. After 'or even worsen such', it adds 'symptoms [turnip, Rizzeto1988]. Considerable research has been performed on wt virus-DIPs...', which is not on this page."
+        }
+      ],
+      "analysis": "The page opens with a figure placeholder and the Figure 9 caption. The body text then starts mid-sentence at 'found numerically for orbits within the basin...'. After that come the 'Finally, a numerical study...' paragraph and the Discussion section, which ends at 'or even worsen such'. The extraction matches the caption, the 'Finally' paragraph and the Discussion heading. However, it adds a paragraph that is not on this page: 'In this scenario, a hypothetical infection... Orbits exhibiting long transients ... This law has been'. That text belongs to the previous page. The extraction also continues the Discussion past the page's last visible words ('or even worsen such'). It adds 'symptoms~\\cite{turnip,Rizzeto1988}. Considerable research has been performed... Sardanyes2010... Munoz2025.', which is on the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "The page is a figure page. The graphic is a placeholder showing the filename, and below it is the Figure 10 caption. The extraction reproduces the caption text faithfully. That covers the parameter values, the three regions β>γ, β=γ and β<γ, the colours, and the (a) and (b) parts, including the original 'with for' wording. The 'FIGURE 10.' label is carried by the \\caption wrapper. The page number and the placeholder filename are optional content. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a first paragraph portion ('Understanding the interaction among different viral agents ... or even worsen such symptoms') that is not on this page. The page starts at 'symptoms [18,46]'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text ('Future research should focus on the impact of space ... viral satellites.') that is not on this page. It belongs to the next page, and the page ends at '...viral agents [41].'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The bifurcation name is left as the unexpanded macro {\\QNC} instead of the rendered 'QNC'. Citations are raw \\cite keys, not the page's numeric references."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph with 'symptoms [18,46]. Considerable research has been performed...'. The extraction starts earlier, with text from the previous page: 'Understanding the interaction among different viral agents ... worsen such symptoms'. The page's last paragraph ends at 'viral replication factories could play a key role in promoting further coexistence of these viral agents [41].' The extraction continues past that point with 'Future research should focus on the impact of space...' through 'viral satellites.', which belongs to the next page. The rest of the middle text matches the page. Citations appear as raw \\cite keys and the bifurcation name as the macro {\\QNC}. The page shows these as numbered references and 'QNC'. This is a notation difference, but the QNC macro is left unexpanded.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'Our results suggest that HV-DIPs-satRNA coexistence ... Romero2014.' The page starts at 'Future research should focus...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last sentence is extended with 'equation may be written as', which is not on the page. The page ends at 'General solution for this linear differential'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading is shown as 'Equilibrium points and general dynamics' without the 'Appendix A.' label that appears on the page."
+        }
+      ],
+      "analysis": "The page opens with 'Future research should focus on...'. The extraction instead begins with three sentences that are not on this page: 'Our results suggest that HV-DIPs-satRNA coexistence...', 'It is known that virus replication...' and the \\cite{Romero2014} sentence. The acknowledgements match the page. The appendix heading on the page is 'Appendix A. Equilibrium points and general dynamics', and the extraction drops the 'Appendix A.' prefix. The equations and the periodic-solution proof match. The page ends mid-sentence at 'General solution for this linear differential', but the extraction continues with 'equation may be written as', which is not on the page. The equation references in the extraction are \\eqref{eq2} and (\\ref{eq1})-(\\ref{eq2}), while the page shows (4) and (1)-(4). This is probably only a label difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a sentence about a non-homogeneous 1st order linear ODE, with a(t) and b(t) defined. This text is not on the page. The page begins only with \"equation may be written as\", a continuation from the previous page. The extraction also does not reproduce that real opening fragment."
+        }
+      ],
+      "analysis": "From equation (33) onward the extraction matches the page. Equations 33–41, the two cases, and the closing paragraph are all present and in order. The problem is at the start. The page opens with the fragment \"equation may be written as\", a continuation from the previous page. The extraction replaces it with an invented opening: \"which is a non-homogeneous 1st order linear differential equation that can be expressed as p'(t)=a(t)p+b(t), where a(t)=..., b(t)=... General solution for this linear differential equation may be written as\". None of that text is on this page, so it is spurious. It also means the real opening fragment is not reproduced as shown. The equation numbers are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The reference range is wrong. The page says 'system (1)-(4)', but the extraction has \\eqref{eq1}-\\eqref{eq2}, which would render as (1)-(2)."
+        }
+      ],
+      "analysis": "The extraction matches the page in order and content: the opening paragraph, equations (42)-(48), the matrix, the eigenvalue statement and the conditions are all present. The one difference is in the sentence introducing the differential matrix. The page says 'system (1)-(4)', but the extraction cites \\eqref{eq1}-\\eqref{eq2}, which would render as (1)-(2). The other references (Lemma 2, (8) as pequilib, (45)-(46)) are acceptable as LaTeX cross-references.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no differences. The text, equations (49)–(53), the two list items a) and b), and the final discriminant formula all match the page. Equation numbers and reference numbers appear as \\label/\\ref constructs, which is acceptable. The reading order matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. These all match the page: the interval I, the biologically meaningful set I∩(0,1), the family 𝓔, the definition of H, the derivative computation, the evaluation on the surface H=0, the closing invariance statement, and the final equation pair. The extraction uses raw label macros (\\eqref{eq1}, \\eqref{eq5}, \\eps) in place of the rendered equation numbers. That is a notation difference, not a content error. The equation tags (54) and (55) are omitted, which is acceptable. The reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [],
+      "analysis": "The extraction matches the page text and equations in reading order. The heading shows 'Appendix B. The global bifurcation' on the page, but the extraction renders it as '\\section{The global bifurcation}'. That is a minor difference. The extraction keeps raw LaTeX macros such as \\eps, \\ref and \\eqref, which are unrendered source references, so they are not content errors. The page shows equation numbers (56)-(58); the extraction uses unnumbered equation environments, which is acceptable. The page's references to 'system (1)-(4)' and 'Lemma (6)' appear as \\eqref{eq1}-\\eqref{eq2} and \\eqref{lem:pOmega:Q1}, which are just source labels. No content is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "issues": [],
+      "analysis": "The extraction matches the page's text and equations in order. The equation numbers (59), (60) and (61) are replaced by labels and refs, which is acceptable. The first aligned block, the paragraph about S increasing and decreasing, the repeated block, the integrated inequalities and the final definition of K tilde all agree with the page. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 31,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'References' heading and the full bibliography entries [1]–[12] shown on the page are absent from the extraction."
+        }
+      ],
+      "analysis": "The extraction covers the body text and equations (62)–(65) accurately and in the right order. It leaves out the 'References' heading and the whole reference list [1]–[12]. The page shows these, so they count as missing content. Lemma~\\ref and the equation label markup are fine. Page number 31 is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 32,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 33,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 33,
+    "extracted": 31,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 7,
+    "flagged": 24,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,23 @@
+
+*  one component, \(\widetilde{\mathrm{RSS}}(\tilde{\mathbf{b}},\boldsymbol{\theta}|\mathbf{y}, \mathbf{X})\)\(\widetilde{\mathrm{RSS}}(\tilde{\mathbf{b}},\boldsymbol{\theta}|\mathbf{y}, \mathbf{X})\), is the posterior predictive residual sum
+ of squares for the full model, and 
+*  the other component, \(\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b}},\boldsymbol{\theta}|\mathbf{X})\)\(\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b}},\boldsymbol{\theta}|\mathbf{X})\), captures the sum of squared devia-
+ tions caused by the inclusion of excluded terms in the reduced model. 
+
+Thus, the ratio \[\frac{\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b}},\boldsymbol{\theta}| \mathbf{X})}{\widetilde{\mathrm{RSS}}(\tilde{\mathbf{b}},\boldsymbol{\theta}| \mathbf{y},\mathbf{X})+\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b}}, \boldsymbol{\theta}|\mathbf{X})}\]  \[\frac{\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b}},\boldsymbol{\theta}| \mathbf{X})}{\widetilde{\mathrm{RSS}}(\tilde{\mathbf{b}},\boldsymbol{\theta}| \mathbf{y},\mathbf{X})+\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b}}, \boldsymbol{\theta}|\mathbf{X})}\]  represents the amount of total posterior predictive variation not explained by the reduced model that can be attributed to the excluded terms from the full model. This ratio can be considered as a partial Bayesian \(R^{2}\)to quantify the contribution of the excluded terms. 
+
+Note that the above ratio is different than the ratio \[\frac{\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b}},\boldsymbol{\theta}| \mathbf{X})}{\widetilde{\mathrm{TSS}}(\tilde{\mathbf{b}},\boldsymbol{\theta}| \mathbf{y},\mathbf{X})}\]  \[\frac{\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b}},\boldsymbol{\theta}| \mathbf{X})}{\widetilde{\mathrm{TSS}}(\tilde{\mathbf{b}},\boldsymbol{\theta}| \mathbf{y},\mathbf{X})}\]  which measures the proportion of the total posterior predictive variation explained by the excluded terms in the full model. 
+
+The same approach can be repeated for any other term of the model by removing it from the conditional mean (1) to obtain the corresponding partial Bayesian \(R^{2}\). 
+
+## Application 
+
+To illustrate the applicability of the introduced \(R^{2}_{\mathrm{Bayes}}\)and its partial variant, we simulated a dataset with \(n=200\)y
+observations from a negative binomial
+ model with the shape (size) parameter \(\phi=2\). The conditional mean is defined
+ as \[\mu(\mathbf{x}_{i},\boldsymbol{\beta},\mathbf{b},\boldsymbol{\gamma})=\exp \left(\beta_{0}+\beta_{1}x_{i,1}+b_{1}z_{i,1}+b_{2}z_{i,2}+\mathsf{f}_{1}(u_{i ,1})\right),\]  where the covariates \(x_{i,1}\) and \(u_{i,1}\), for \(i=1,\ldots,n\), are drawn from a uniform distribution on the interval (0, 1), with \(\beta_{0}=3\)and
+ \(\beta_{1}=2\). The smooth function
+ \(\mathsf{f}_{1}(u)\)is constructed as
+ 𝖿1(u)=2250(20u11(1−u)6+u(1−u)103)−34.  The random effects \(b_{1}\) and \(b_{2}\) are sampled from a standard normal distribution. The variables \(z_{i,1}\) and \(z_{i,2}\) are defined as \(z_{i,1}=v_{i}\) and \(z_{i,2}=1-v_{i}\), where \(v_{i}\), for \(i=1,\ldots,n\), is drawn from a Bernoulli distribution with a success probability of
+ \(0.5\). This setup partitions the
+ \(n\) observations into two groups, one associated with random effect \(b_{1}\) and the other with \(b_{2}\). 

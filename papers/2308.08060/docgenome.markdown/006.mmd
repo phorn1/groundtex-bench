@@ -1,0 +1,25 @@
+The second term in Eqn. \eqref{ELBO} is called Evidence Lower Bound (ELBO). We know that the KL divergence is non-negative, therefore, $\log\left(P(\mathcal{X}, \mathcal{H} )\right) \geq~\text{ELBO}(q(Z))=\int q (Z) \log\left(\frac{P(Z,\mathcal{X}, \mathcal{H} }{ q (Z)}\right )dZ .$
+
+\begin{eqnarray}
+\text{ELBO}(q(Z)) & = &  \int  q(Z)  \log\left(P(Z,\mathcal{X}, \mathcal{H} )\right)dZ - \int q(Z) \log\left( q(Z)\right)dZ  \\ 
+& =& E_{q(Z)} [\log\left(P(\mathcal{X},Z, \mathcal{H}\right)]-E_{q(Z)}[\log q(Z)] .
+\end{eqnarray}
+
+
+The evidence lower bound serves as a transformative tool that converts intractable inference problems into optimization problems that can be tackled using gradient-based methods \cite{David}. 
+
+Coordinate ascent algorithms are frequently employed in maximizing the evidence lower bound (ELBO)\cite{David,Simchowitz}. However, these algorithms require tedious gradient calculations and may not scale well for very large datasets \cite{SVI, black-box}. Closed-form coordinate-ascent updates are applicable to conditionally conjugate exponential family models, but they necessitate analytic computation of various expectations for each new model\cite{SVI, black-box}.
+
+Stochastic Variational Inference (SVI) \cite{SVI} offers a more efficient algorithm by incorporating stochastic optimization \cite{Robbins}. This technique involves utilizing noisy estimates of the gradient of the objective function. To maximize the evidence lower bound (ELBO), we employ a stochastic optimization algorithm known as the \textit{Black Box Inference Algorithm} \cite{black-box}. This algorithm operates by stochastically optimizing the variational objective using Monte Carlo samples from the variational distribution to compute the noisy gradient (see Section 2, \cite{black-box} for details). By doing so, it effectively alleviates the burden of analytic computations and provides a more efficient approach to ELBO maximization.
+
+\caption{Overview of the consensus meta-analysis approach discussed in Section \ref{Section-consensus} for the 3-way tensor $\mathcal{X}$.}
+
+Selecting the number of components in tensor factorization is challenging \cite{Kolda, Acar}. The dependence on initial guesses for latent factors can lead to substantially different factor sets across repeated runs, making it difficult to interpret the results \cite{Kolda, Acar, Bro}. We typically select the minimum value of $R$ in Eqn. \eqref{decomp-cp} that maximizes the explained variance of the approximation, defined as follows:
+
+
+\begin{equation}\label{explained-variance}
+\text{explained variance}=1- \frac{||\mathcal{X}- \tilde{\mathcal{X}}||_{F}}{||\mathcal{X}||_{F}}.
+\end{equation}
+
+    \includegraphics[width=\linewidth]{Consensus3.png}\caption{{\color{Caption_color}Overview of the consensus meta-analysis approach discussed in Section \ref{Section-consensus} for the 3-way tensor $\mathcal{X}$.}}\label{fig:consensus}\end{figure*}\end{centering}
+

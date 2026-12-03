@@ -1,0 +1,33 @@
+We first provide a brief review on the classical MDS. Consider a set of $n$ objects $S=\{x_1,\ldots, x_n\}$ in a metric space $(X,d)$, where $d$ is a distance measure. To embed $S$ into $\mathbb{R}^\omega$ using the classical MDS, we compute the squared distance matrix $\Delta= [\Delta_{\ell\ell'}]$, where $\Delta_{\ell\ell'} = d^2(x_\ell,x_{\ell'})$. Next, we calculate the double mean-centered dot product matrix $D = -\frac{1}{2}H_n\Delta H_n$, where $H_n = I_n - \frac{1}{n}J_n$, $I_n$ is the $n\times n$ identity matrix, and $J_n$ is $n\times n$ matrix whose all entries are $1$. The embedding coordinate of $x_\ell$ is given by the $\ell$th column of the following $\omega\times n$ matrix:
+
+$$L_\omega= \begin{bmatrix} \sqrt{\lambda_1}v^{\top}_1\\ \vdots\\ \sqrt{\lambda_\omega}v^{\top}_\omega\end{bmatrix},$$
+
+where $\lambda_\ell$ is the $\ell$th largest (positive) eigenvalue of $D$, vector $v_\ell$ is the $\ell^2$-normalized right eigenvector associated with $\lambda_\ell$, and $^\top$ represents the transposition.
+
+The LMDS works by applying the MDS to a subset of the entire data set called landmarks. With the assistance of the landmarks, the LMDS efficiently determines the embedding coordinates of the other arbitrary points. We use $S$ as the set of landmarks and run the MDS on $S$ using Eq. (32). For an arbitrary point $x\in X\setminus S$, its embedding coordinate, $\psi(x)\in\mathbb{R}^\omega$, is given by
+
+$$\psi(x) = -\frac{1}{2}L'_\omega\left(\delta_x - \delta_\mu\right),$$
+
+where
+
+$$L'_\omega= \begin{bmatrix} \frac{1}{\sqrt{\lambda_1}}v^{\top}_1\\ \vdots\\ \frac{1}{\sqrt{\lambda_\omega}}v^{\top}_\omega\end{bmatrix}\in\mathbb{R}^{\omega\times n},$$
+
+$$\delta_x = \begin{bmatrix} d^2(x,x_1)\\ \vdots\\ d^2(x,x_n) \end{bmatrix},$$
+
+and
+
+$$\delta_\mu= \frac{1}{n}\sum_{\ell=1}^{n}\begin{bmatrix} d^2(x_1,x_\ell)\\ \vdots\\ d^2(x_n,x_\ell) \end{bmatrix}.$$
+
+#### 3.2.2 Network embedding by landmark multidimensional scaling
+
+In this section, we explain a method to embed tie-decay networks into $\mathbb{R}^\omega$ using LMDS, which we previously proposed [24]. The main idea is to use the tie-decay network at each time $t_\ell$ as a landmark. Recall that $t_\ell$ is the $\ell$th time at which an event occurs in the entire network. The method proceeds as follows. First, we use $\{B(t_1),\ldots, B(t_n)\}$ as the set of landmarks for the LMDS to embed $B(t)$ for $t\not\in\{t_1,\ldots, t_n\}$. Using Eq. (33), we obtain
+
+$$\psi(B(t)) = -\frac{1}{2}L'_\omega\left(\delta_{B}(t) - \delta_\mu\right),$$
+
+where
+
+$$\delta_{B} = \begin{bmatrix} d^2(B(t),B(t_1))\\ \vdots\\ d^2(B(t),B(t_n)) \end{bmatrix}$$
+
+and
+
+$$\delta_\mu= \frac{1}{n}\sum_{\ell=1}^{n}\begin{bmatrix} d^2(B(t_1),B(t_\ell))\\ \vdots\\ d^2(B(t_n),B(t_\ell)) \end{bmatrix}.$$

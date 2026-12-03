@@ -1,0 +1,38 @@
+### Design Criterion 
+
+For the parameters \(\bm{\beta}^{(1)}\)and \(\bm{\beta}^{(2)}\), the conjugate priors are normal distribution since \(Y|Z\) follows normal distribution. Thus we consider their priors as \[\bm{\beta}^{(1)}\sim N(\bm{0},\tau^{2}\bm{R}_{1}),\quad\bm{\beta}^{(2)}\sim N( \bm{0},\tau^{2}\bm{R}_{2}).\]  where \(\tau^{2}\)is the prior variance and \(\bm{R}_{i}\) is the prior correlation matrix of \(\bm{\beta}^{(i)}\)for \(i=1,2\). Here we
+ use the same prior variance \(\tau^{2}\)only for simplicity. The matrix \(\bm{R}_{i}\) can be specified flexibly such as using
+ \((\bm{F}^{\prime}\bm{F})^{-1}\), or those in  Joseph  ( 2006 ) for factorial designs. 
+
+For the parameters \(\bm{\eta}\), we choose the conjugate prior derived in  Chen and Ibrahim  ( 2003 ). It takes the form 
+
+\[\bm{\eta}\sim D(s,\bm{b})\propto\exp\left\{\sum_{i=1}^{n}s\left(b_{i}\bm{f}( \bm{x}_{i})^{\prime}\bm{\eta}-\log(1+e^{\bm{f}(\bm{x}_{i})^{\prime}\bm{\eta}}) \right)\right\},\] (22)  
+
+where \(D(s,\bm{b})\)is the distribution with parameters
+ \((s,\bm{b})\). Here
+ \(s\) is a scalar factor and \(\bm{b}\in(0,1)^{n}\)is the marginal mean of \(\bm{z}\) as shown in  Diaconis and Ylvisaker  ( 1979 ). The value of \(\bm{b}\) can be interpreted as a prior prediction (or guess) for \(\mathbb{E}(\bm{Z})\). Based on the priors for
+ \((\bm{\beta}^{(1)},\bm{\beta}^{(2)},\bm{\eta})\)we can
+ derive the posteriors as follows. 
+
+**Proposition 3.** _ For priors_ \(\bm{\beta}^{(i)}\sim N(\bm{0},\tau^{2}\bm{R}_{i})\)\(i=1,2\)and
+ \(\bm{\eta}\sim D(s,\bm{b})\)_, the posterior distributions_ _of_ \(\bm{\beta}^{(1)}\)_,_ \(\bm{\beta}^{(2)}\)_and_ \(\bm{\eta}\)_ are independent of each other with the following forms._ 
+
+\[\bm{\beta}^{(i)}|\bm{y},\bm{z},\mu_{0},\sigma^{2},\bm{X}\sim N \left(\bm{H}_{i}^{-1}\bm{F}^{\prime}\bm{V}_{i}(\bm{y}-\mu_{0}{\bf 1 }),\sigma^{2}\bm{H}_{i}^{-1}\right),\qquad\textrm{for }i=1,2.\] (23) \[\bm{\eta}|\bm{z},\bm{X}\sim D \left(1+s,\frac{\bm{z}+s\bm{b}}{1+s}\right),\] (24)  
+
+_where_ \(\bm{H}_{i}=\bm{F}^{\prime}\bm{V}_{i}\bm{F}+\rho\bm{R}_{i}^{-1}\)_with_ \(\rho=\frac{\sigma^{2}}{\tau^{2}}\)_ ._ 
+
+The proof of Proposition  3  can be derived following the standard Bayesian framework, thus is omitted. To derive the Bayesian \(D\)-optimal design criterion, we take the posterior distributions in Proposition  3  to ( 6 ) and set \(\psi(\cdot)=\log(\cdot)\). The derivation is very similar to that in (
+ 9 ), and thus we obtain the exact design criterion as 
+
+\[\Psi(\bm{X}|\mu_{0},\sigma^{2}) =\mathbb{E}_{\bm{z},\bm{\eta}}\left\{\log(p(\bm{\eta}|\bm{z},\bm{ X}))\right\}\] (25) \[+\frac{1}{2}\sum_{i=1}^{2}\mathbb{E}_{\bm{\eta}}\mathbb{E}_{\bm{z }|\bm{\eta}}\left\{\log\det(\bm{F}^{\prime}\bm{V}_{i}\bm{F}+\rho\bm{R}_{i}^{-1 })\right\}+\textrm{constant}.\]  
+
+As the integration of \(\mathbb{E}_{\bm{z},\bm{\eta}}\left\{\log(p(\bm{\eta}|\bm{z},\bm{X}))\right\}\) is not tractable, we adopt the same normal approximation of the posterior distribution \(p(\bm{\eta}|\bm{z},\bm{X})\)as in (
+ 10 ). A straightforward calculation leads to getting Fisher information matrix \(\bm{I}(\bm{\eta}|\bm{X})=(1+s)\bm{F}^{\prime}\bm{W}_{0}\bm{F}\) . Thus we have 
+
+\[\mathbb{E}_{\bm{z},\bm{\eta}}\left\{\log(p(\bm{\eta}|\bm{z},\bm{X}))\right\} \approx\mathbb{E}_{\bm{\eta}}\{\log\det(\bm{F}^{\prime}\bm{W}_{0}\bm{F})\}+ \textrm{constant}.\] (26)  
+
+Disregarding the constant, we can approximate the exact
+ \(\Psi(\bm{X}|\mu_{0},\sigma^{2})\)by
+ \[\Psi(\bm{X}|\mu_{0},\sigma^{2})\approx\mathbb{E}_{\bm{\eta}}\{\log\det(\bm{F}^ {\prime}\bm{W}_{0}\bm{F})\}+\frac{1}{2}\sum_{i=1}^{2}\mathbb{E}_{\bm{\eta}} \mathbb{E}_{\bm{z}|\bm{\eta}}\left\{\log\det(\bm{F}^{\prime}\bm{V}_{i}\bm{F}+ \rho\bm{R}_{i}^{-1})\right\},\]  The following Theorem  2 gives an upper bound of the approximated criterion
+ \(\Psi(\bm{X}|\mu_{0},\sigma^{2})\)to avoid
+ 

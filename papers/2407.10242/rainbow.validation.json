@@ -1,0 +1,99 @@
+{
+  "markdown": "out/papers/2407.10242/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 0,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The author affiliations block appears before the title, but on the page the title comes first, followed by the authors and the date. The date also appears before the title in the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page number '1' is bolded and attached to the date line ('Aug 5, 2014 **1**'), so it looks like content instead of a footer."
+        }
+      ],
+      "analysis": "The body text matches the page: the abstract and the introduction's first sentence are correct. The extraction puts the author block and date before the title, but on the page the title comes first, then the authors, then the date. The page number '1' is attached to the date line as '**1**', which is a minor artifact. The section numbers 1 and 2 are missing from the headings, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the original wording such as 'spatial solution' and 'missions close to each other'. The line-break hyphenation 'im-ages' is correctly joined as 'images'. The citations [10], [8], [1] and [6] are present. The figure caption sits between the paragraphs where the figure appears, so the reading order is correct. No content is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading lacks its section number '3'. The page shows '3 PROPOSED ARCHITECTURE FOR STA AND MSTA', but the extraction has only '## PROPOSED ARCHITECTURE FOR STA AND MSTA'."
+        }
+      ],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The body text matches the page, including the original typos such as 'maintained.When comes', 'beamformingwith' and 'Images(LRIs)'. The reading order is correct. One difference is in the heading. The page shows 'PROPOSED ARCHITECTURE FOR STA AND MSTA' as a numbered section heading, '3 PROPOSED ARCHITECTURE...'. The extraction renders it as a '##' heading without the number '3'. The omitted number is a minor loss. The page number and the citation [9] are handled acceptably.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'Brightness mode (B - mode)' is rendered as '(B mode)', dropping the hyphen shown on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The garbled glyph 'Â¯' after 'Single Element STA' is rendered as 'ˆ A ¯', with the accent split from the letter and the order and spacing changed.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page text in order: the opening paragraph, the Figure 2 caption, and the long paragraph through to the cut-off at 'pro-'. The figure itself may be omitted. Two small differences remain. The page reads 'Brightness mode (B - mode)', but the extraction has 'B mode', so the hyphen is missing. The page also shows a garbled accented character 'Â¯' after 'Single Element STA'. The extraction renders it as 'ˆ A ¯', with the accent separated from the letter. This mirrors a source artifact, so it is only a minor fidelity issue. The final word 'pro' drops the line-break hyphen, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the page text with the extraction. The opening line, the Figure 3 caption, the paragraph on transmit element locations, the Figure 4 caption and the final paragraph all match the page. The order is correct: the first line, then Figure 3, the paragraph, Figure 4, and the last paragraph. The extraction has no spurious text and omits nothing except the page number and the graphics, both optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section headings lose their numbers. The page shows '4 EXPERIMENTAL RESULTS' and '5 CONCLUSION', but the extraction has only 'EXPERIMENTAL RESULTS' and 'CONCLUSION'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text, figure caption, and the order of the page all match the image. The page's typo 'dessign' is reproduced as printed. The two headings are numbered '4 EXPERIMENTAL RESULTS' and '5 CONCLUSION' on the page, but the extraction gives them without the numbers 4 and 5. The figure is represented only by its caption, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 7,
+    "extracted": 6,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

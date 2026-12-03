@@ -1,0 +1,128 @@
+{
+  "markdown": "out/papers/2408.14476/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 3,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. The title, authors, support line, date, abstract, key words, Introduction heading and text, and footnotes all match the page. The footnote markers and emails are correct, and the reading order is fine. The abstract wording matches, including the original typos 'Nobel-price' and 'Marcowitz'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the typo \"ta evasion\", which the page also shows. The section heading \"2 Piecewise-linear tax in the standard setting\" is present but is marked up as \"## 2 ...\", which is acceptable. The displayed formula and the inline math are rendered correctly. The reading order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The extraction matches the page text and equations (1)–(4), Theorem 2.1, the proof, the key points n1–n3, and the closing paragraph, all in reading order. Two small things differ. In the extraction, the text 'y<y_1' is written as '_y\\<y_<sub>1</sub>', which is markup noise but renders as the same text. The theorem's mixed italic and math is acceptable. The page matches the extraction in the formulas, including l_{1m}=min and l_{2m}=max. No substantive issues found.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The piecewise systems for l_max, u_max and t_max have no row separators (\\\\ or an array/cases environment). The three equations run together, e.g. \"\\beta_1nu_{max}(n)=\\alpha+\\frac{1}{2}\\beta_1^2n^2t_{max}(n)=...\". The result is merged, garbled expressions instead of three separate rows. This affects every case block in (i) and (ii)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The \"when n < n1\" line has a stray escape and malformed markup (\"n\\<n_<sub>1</sub>_\")."
+        }
+      ],
+      "analysis": "The extraction has all the page's text and the same order: Lemma 2.1 parts (i) and (ii), the optimization recall, the utility integral, the constraint, and the α formula. The wording, inequalities and subscripts match the page. The main flaw is in the piecewise systems. Each is written as a single run-on line with no row separators, for example \"l_{max}(n)=\\beta_1nu_{max}(n)=\\alpha+...t_{max}(n)=...\". On the page, l_max, u_max and t_max are three separate rows. In the extraction they merge into one string, such as \"β1n u_max(n)\", and this garbles the formulas. There is also a small escape artifact, \"n\\<n_\", in the \"when n < n1\" line.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared each equation and sentence on the page with the extraction: equation (5), the β1≥β2 constraint (6), the U expression for β1≤β2, both derivative pairs, the U expression for β1≥β2, and the closing sentences. The integrals, limits, coefficients, signs and subscripts all match. The extraction omits the end-of-proof square, but that is decorative. The page number is included, which is allowed. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. It matches on all of these points. The heading is correct. Every paragraph is present and in order. Equations (7), (8) and (9) and the unnumbered formulas for u_max, t_max and alpha are transcribed correctly. The spelling 'Marcowitz' is the page's own. The page number is included. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Stray underscore emphasis markers corrupt inline fractions and intervals: '1_/_2', '1_/c_', and '[0_,_1]'. The page shows plain 1/2, 1/c and [0,1].",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page in text, equations, the section heading and reading order. The only problems are stray underscore markup around some inline text. '1_/_2' appears in 'The maximum of U is 1_/_2'. '1_/c_' appears in 'the growth of social inequality'. '[0_,_1]' appears in 'any value from [0,1]'. The page shows plain, non-italic math in these places, so the underscores are artifacts. Italic markup is also placed on 'c' in some spots, such as '_c_ is the key parameter', where the page shows math italics. That is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering the displayed formulas and each paragraph. The first block of σ_u² and U formulas matches, including the integral limits, the coefficients and the 'α given by formula (5)' line. The β1 ≥ β2 case also matches. That covers the three-term σ_u², the three-term U, the simplified form, and 'formula (6)'. The paragraphs on the Lagrange function, the uniform distribution f(n)=0.1, the 0.01 grid steps, the 10 x 100 x 100 grid, Table 1 and the final truncated sentence all match the page text. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Eq. (13): the two equations U = A ln(α)+F_1(...) and σ_u = F_2(...) are run together on one line with no separator or line break. This makes it look like F_1 multiplied by σ_u."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Eq. (15): the two equations U = A ln(α(A,β,s))+G_1(A,β) and σ_u = G_2(A,β) are merged into one expression with no separator, so it reads as G_1 multiplied by σ_u."
+        }
+      ],
+      "analysis": "I compared the page and the extraction line by line. The prose, the u_max formula, k(A), eq. (12) and eq. (14) match the page. The doubled '++' in (12) is on the page too, as a trailing '+' and a leading '+' across the line break. Equations (13) and (15) each show two separate equations on the page: U on one line and σ_u on the next. The extraction puts both on one line with no separator, so '+F_1(...)σ_u=F_2(...)' reads as F_1 multiplied by σ_u. The same happens in (15) with '+G_1(A,β)σ_u=G_2(A,β)'. The line break between the two equations is lost.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "The page has Figure 2, a paragraph, the formula (β,U)_max=(0.6138,25.4788), a second paragraph, Figure 3, a final paragraph and the page number. The extraction has all of these in the same order with the same text and numbers. The graphics are represented by placeholders, which is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has the Figure 4 caption, both paragraphs, the optimal-values formula and the page number. The graphic is shown as a placeholder, which is allowed. I found no missing, spurious or garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "I compared all 14 references, the 'References' heading and the page number 13 against the page image. The text matches, including the typos in the source ('wekfare', 'Sec Ed.'). The italic title in [4] is italic on the page too. The hyphenated line-break word 'Environment' is correctly rejoined. The order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 13,
+    "extracted": 12,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 9,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

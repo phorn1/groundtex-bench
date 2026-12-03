@@ -1,0 +1,56 @@
+\begin{algorithm}[h]
+    \caption{Finding $\theta$ for $\mathbf{Y=VX}$}
+    \label{find_theta}
+    \vspace{2pt}
+    \textbf{Input:} $\mathbf{Y}$ \\
+    \textbf{Output:} $\theta$
+    \vspace{10pt}
+    \begin{algorithmic}[1]
+        \State Set $\theta = \frac{\sum_{i=1}^{n}\sum_{j=1}^{p} \mathbf{Y}_{ij}^2}{(n)(p)}$
+        \vspace{10pt}
+        \State This is the estimate for $\theta$
+    \end{algorithmic}
+\end{algorithm}
+
+\caption{Finding $\theta$ for $\mathbf{Y=VX}$}
+
+\begin{algorithm}[!ht]
+    \caption{Finding $\mathbf{H, \ X}$ for $\mathbf{Y=HX}$ in polynomial time}
+    \label{find_V_X}
+    \vspace{2pt}
+    \textbf{Input:} $\mathbf{Y}$ \\
+    \textbf{Output:} $\mathbf{H, \ X}$
+    \vspace{10pt}
+    \begin{algorithmic}[1]
+        \State Algorithm 1 gives $\theta$
+        \State Set $(c^2) = \left(\frac{-1}{2}\right)\left(\frac{\sum_{i=1}^{n}\sum_{j=1}^{p} \mathbf{Y_{ij}}}{p\theta}-n\right) $
+        \While{$i$ in rows of $\mathbf{Y}$}
+        \vspace{4pt}
+        \State set $k_i= \frac{-1}{2}\left(\frac{\sum_{j=1}^{p}
+                \mathbf{(Y)_{ij}}}{\theta(1-2u_ic)}-1\right)$
+        \EndWhile
+        \While{$i$ in rows of $\mathbf{Y}$}
+        \vspace{4pt}
+        \State set $(u)_i= \frac{k_i}{ \sqrt{\sum_{j=1}^{n}
+                    k_j}}$
+        \EndWhile
+        \State Set $\mathbf{H} = \mathbf{I-2uu^T}$
+        \State Set $\mathbf{X'} = \mathbf{H}^T\mathbf{Y}$
+        \State Set $\mathbf{X} =$ $HT_{\zeta}$($\mathbf{X'}$)
+    \end{algorithmic}
+\end{algorithm}
+
+\caption{Finding $\mathbf{H, \ X}$ for $\mathbf{Y=HX}$ in polynomial time}
+
+\section{Simulations}
+
+ 
+Figure \ref{fig:inf_error} illustrates the $l_{\infty}$ error in $\mathbf{u}$ obtained from experimental results. The ground truth $\mathbf{H}$ and $\mathbf{X}$ matrices are generated arbitrarily as per the conditions specified above. The number of rows is set to $n=1000$ and the number of columns is varied from $2$ onwards. The $y$-axis denotes the $l_{\infty}$ error in $\mathbf{u}$, and the $x$-axis represents the number of columns in $\mathbf{Y}$. The plots are generated for two values of $\theta$, $0.1$ and $0.4$. The error decreases with an increase in the number of columns, as expected theoretically. The error when $\theta=0.1$ is slightly higher than the corresponding error for $\theta=0.4$, which is consistent with Theorem \ref{thm:2}.
+
+\caption{Infinity norm error for varying number of columns ($\theta=0.1, \theta=0.4$)}
+
+    \includegraphics[width=0.4\textwidth]{L_inf_error_diff_p_n1000_theta0.1.png} \hfill
+
+
+    \includegraphics[width=0.4\textwidth]{L_inf_error_diff_p_n1000_theta0.1.png} \hfill
+

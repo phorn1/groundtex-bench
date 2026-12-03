@@ -1,0 +1,383 @@
+{
+  "markdown": "out/papers/2408.07914/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 10,
+    "wrong_text": 19,
+    "wrong_structure": 10,
+    "reading_order": 14,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious duplicate 'Abstract' headings: a bold one at the start and two '##### Abstract' headings inserted mid-paragraph. The page has only one.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The abstract paragraph is split into fragments. The phrase 'the “condition number anomaly” ensure that double descent occurs' is broken across separate blocks.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The word 'the' and the quotation marks around “condition number anomaly” are missing. Empty quote marks (“ ”) are left stranded at the top.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The 'Keywords:' label is emitted as an empty, separate element at the top. The keyword list is detached from it and placed at the end, which leaves the label out of order and empty.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The abstract text is not one continuous paragraph. The 'condition number anomaly' fragment sits on its own line, so the heading structure is wrong.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has a '1 11' marker, an 'Abstract' heading, one abstract paragraph, and a keywords line. The extraction has the abstract text, but it is fragmented. It starts with a stray duplicate '**Abstract**' heading. It then has empty quote marks (“ ”) and an empty 'Keywords:' label. The paragraph then breaks at 'the asymptotes of the test error and', with another '##### Abstract' heading inserted. 'condition number anomaly' stands alone, with its quotation marks and the word 'the' lost. A third '##### Abstract' heading follows, and then 'ensure that double descent occurs...' continues. The keywords are placed at the end, which matches the page. The duplicate headings are spurious, the abstract is split into pieces, and the quote marks around 'condition number anomaly' are missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Fragments of the 'Recent work exploring increasing d...' paragraph ('second descent...', 'double descent by Belkin...', 'neural networks...') are placed before the Introduction heading and separated from the paragraph's opening, which appears near the end. The paragraph is scrambled and split."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated math: '\\hat{\\boldsymbol{\\beta}}\\in\\mathbb{R}^{d}' appears twice in a row, and '\\hat{\\boldsymbol{\\beta}}' is also repeated after 'We take'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '1' is detached from the heading and stuck after '11.9'. The heading is rendered as '## Introduction' without its number."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifacts around inline math: missing spaces before and after \\(...\\), and stray line breaks inside the paragraphs."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Word breaks within the split paragraph are lost ('overpa' / 'rameterized' hyphenation fragments), leaving truncated words such as '(in the overpa'."
+        }
+      ],
+      "analysis": "The extraction has the right text, but the order is scrambled. The 'Recent work ... exhibiting a' paragraph is split into pieces. Its continuation ('second descent...'), 'double descent by Belkin', and 'neural networks...' lines sit before the Introduction heading. The paragraph's opening is left after the other body text. The final line 'Double descent directly challenges...' comes last, which is correct. The heading number '1' is separated from 'Introduction'. Two formulas are duplicated: \\hat{\\beta}\\in R^d and the 'to be \\hat{\\beta}' expression each appear twice, and the spacing around the math is broken. The second-descent paragraph also loses its connecting 'over-' / 'rameterized' text, since it is cut into fragments.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Fragments of the later paragraph (') as in Bartlett et al. (2020) sofar as many predictors are “less important” (have non-zero but small coefficients), they') are placed at the start of the extraction, before the page's first line, instead of in their proper positions."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The paragraph 'As we are interested...' is truncated at '(i.e. both d,n→∞', and its continuation 'as in Bartlett et al. (2020)' is missing there. Later, 'Intuitively, inhave a similar effect' is garbled, with 'sofar as many predictors... they' missing and merged into 'in'+'have'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading is split: '**1.1**' is bold on its own at the top, while 'Our setting' appears much later as a separate '###' heading."
+        }
+      ],
+      "analysis": "The extraction mostly matches the page text, but it is badly scrambled in two places. It opens with a stray '**1.1**' heading, followed by fragments that belong to the later paragraph: ') as in Bartlett et al. (2020) sofar as many predictors are “less important” (have non-zero but small coefficients), they'. These fragments come before the top-of-page text 'optimal sparse models...'. The '1.1' number is also split from its heading 'Our setting'. Later, the paragraph 'As we are interested...' breaks off at '(i.e. both d,n→∞' and resumes at 'and Hastie et al. (2022)', so the 'as in Bartlett et al. (2020)' text is missing there. Further on, 'Intuitively, inhave a similar effect' has lost 'sofar as many predictors are ... they', which was moved to the top. The remaining content, including the math, is essentially intact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Severe reading-order scrambling. Fragments of the 'Although there are results relevant to sequence I...' paragraph, including 'sions for test errors...', 'predictors, Muthukumar...' and 'nign (Muthukumar...)', are placed before the page's first line and in the wrong positions. The paragraph's text is split and interleaved with other paragraphs, and the 'Although there are results' paragraph appears after the item-1 paragraph, with its pieces scattered."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading '1.2 Our results' is split. '**1.2**' is placed at the very top glued to body text, and 'Our results' appears later as a separate heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Text is garbled by broken fragments and mid-sentence cuts, for example 'discussed ‘ both Muthukumar...', 'be\\n\\nwell-specified', and 'expres' / 'sions' separated. The italic phrases 'signal bleeding' and 'overfitting of noise' are detached from their sentence, so sentences are truncated or wrongly merged."
+        }
+      ],
+      "analysis": "The extraction contains the right words but in a badly scrambled order. It begins with a stray '**1.2**' glued to the fragment 'sions for test errors in Hellkvist...', which belongs to the later paragraph 'Although there are results...'. Several fragments from the long paragraph that begins 'Although there are results' are then placed before the page's first line. These include 'predictors, Muthukumar et al. (2020) discussed ‘ both Muthukumar...' and 'nign (Muthukumar ...). Finally, for'. The page's first line ('sidered one of the cases...') comes after them. The heading is rendered as '**1.2**' near the top, and 'Our results' appears as a separate '###' heading, so the heading is split. The paragraph 'Although there are results relevant to sequence I...' is cut into pieces and interleaved with other text. The paragraph is also truncated and wrongly merged: 'similar expres' sits after the 'condition number anomaly' paragraph, and 'sions' appears at the start. The italic text 'signal bleeding' and 'overfitting of noise' is split from its surrounding sentence. The math is fine, but there is a stray newline and odd spacing in the \\(n\\to 0\\) expression. Overall the reading order is badly broken and the text is fragmented.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Extraction begins with displaced text fragments ('noise predictors or observations. Kobak et al. (2020) added additional normalized noise on ridge regression (Hoerl and Kennard 1970) showed that for', ' is random. Nakkiran et al. (2020) showed that') that belong mid-paragraph; these are out of order before the first paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The paragraph 'The interpretation of least squares...' is scrambled: 'Kobak et al. (2020) added additional normalized noise predictors, but ignored...' is split, and 'The seminal paper \\(d<n\\), a ridge estimator...' omits 'on ridge regression (Hoerl and Kennard 1970) showed that for', causing garbled text. Also '\\(\\lambda_{opt}\\) is positive when the orientation of β' is cut off and the 'is random. Nakkiran et al. (2020) showed that' is detached."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Stray '**2**' appears near the start, and the section heading '## Empirical results' lacks its number '2'; the page number shown is 5."
+        }
+      ],
+      "analysis": "The page has a continuous text with two paragraphs at the top, then more paragraphs and a heading '2 Empirical results'. The extraction begins with garbled fragments ('noise predictors or observations. Kobak et al. (2020) added additional normalized noise on ridge regression (Hoerl and Kennard 1970) showed that for', ' is random. Nakkiran et al. (2020) showed that', '**2**'), which are pieces of text pulled out of order and placed before the real start. The following paragraph is also scrambled: sentences are broken and fragments such as 'The seminal paper \\(d<n\\)...' appear mid-sentence, with segments displaced. The later text is mostly in order, but the extraction duplicates or misplaces the pieces, and the page number is rendered as '**2**' instead of 5. The 'Empirical results' heading is missing its number '2' (the '**2**' appears earlier). The core text is present but reading order is broken.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "A garbled stray line at the very start of the extraction is built from fragments that belong mid-page. Those fragments are the end of the 'signal-to-noise ratio' sentence and the 'bias and variance components ... plotted in' sentence. They are out of reading order and duplicated at the top."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'It is also known that the signal-to-noise ratio Figures 1a, 1b, and 1c with a higher...' is truncated. The text 'of the model affects double descent (Hastie et al. 2022). We demonstrate this by recreating' is missing from it."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'The bias Figure 2.' is truncated. The text 'and variance components of the test error shown in Figures 1a, 1b, and 1c are plotted in' is missing from it."
+        }
+      ],
+      "analysis": "The body text matches the page except for two sentences that are broken. The extraction opens with a stray line made of fragments from later in the page: 'of the model affects double descent (Hastie et al. 2022). We demonstrate this by recreating' and 'and variance components of the test error shown in Figures 1a, 1b, and 1c are plotted in'. These fragments are missing from where they belong. In the third paragraph, 'signal-to-noise ratio Figures 1a, 1b, and 1c with a higher...' has lost 'of the model affects double descent (Hastie et al. 2022). We demonstrate this by recreating'. In the fourth paragraph, 'The bias Figure 2.' has lost 'and variance components of the test error shown in Figures 1a, 1b, and 1c are plotted in'. The rest of the content is present and in order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The caption repeats the expression \\(\\hat{\\boldsymbol{\\beta}}^{(0)}=\\mathbf{0}\\) at its end. The page shows it once."
+        }
+      ],
+      "analysis": "The extraction matches the page's caption and body text, and the order is correct. The one difference is at the end of the caption. There the null-model expression \\(\\hat{\\boldsymbol{\\beta}}^{(0)}=\\mathbf{0}\\) appears twice in a row, but the page shows it only once.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'signal-tonoise' is a line-break hyphenation artifact. The page reads 'signal-to-noise', with the second hyphen at the line break, and the extraction lost it."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "There is no space between '\\(\\lambda>0\\)' and 'increases', which gives '\\(\\lambda>0\\)increases'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order, with the figure caption first and then the two paragraphs. The text matches the page except for two whitespace and hyphenation errors. The first is 'signal-tonoise'. The page breaks 'signal-to-noise' across a line after 'signal-to-', and the extraction dropped the hyphen. The second is '\\(\\lambda>0\\)increases', where the space after the math is missing. The figure panels are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Reading order is scrambled. The fragment 'occur in particular settings ... For independent' is placed first. The section numbers '3' and '3.1' are detached from their titles and placed before the caption. The paragraph 'It has been established ... more than two descents can' is split around the caption and the next paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Figure 3 caption is garbled. It has a duplicated fragment '50 variables were' and is missing 'randomly selected to predict the response. In the bottom three subplots, all 50 variables'. It also has spacing artifacts such as '=50and' and '50variables'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The headings 'Theoretical results' and 'The estimators' are separated from their numbers '3' and '3.1', which are emitted as bare bold lines. This breaks the heading structure."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The paragraph 'It has been established numerically in the literature that more than two descents can occur in particular settings (...) For independent predictors...' is split into disconnected pieces."
+        }
+      ],
+      "analysis": "The extraction scrambles the page's reading order and garbles the Figure 3 caption. The page starts with the figure and caption, then the paragraph 'to such specific cases...', then the paragraph 'It has been established...', then the section heading '3 Theoretical results' and '3.1 The estimators'.\n\nIn the extraction, a fragment of the second paragraph ('occur in particular settings ... For independent') comes first. The bare '**3**' and '**3.1**' follow it, and the figure caption comes after those. The paragraph 'It has been established numerically ... more than two descents can' is split, so its first half ends up after the caption, and the rest of it ('predictors, we found ...') comes at the end. The headings are also split, with the numbers detached from their titles.\n\nThe caption is corrupted. It has the odd text '\\(n_{0}=50\\)and' and a fragment '\\(50\\)variables were' that duplicates the end of the caption. It also lacks the 'randomly selected to predict the response. In the bottom three subplots, all 50 variables' text, and it has a stray line break.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The caption repeats the formula \\hat{\\beta}_{(n)}=0 twice. The page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The body paragraph repeats the formulas \\hat{\\beta}^{(d)}=M^{(d)}y and \\hat{\\beta}_{(n)}=M_{(n)}y. Each is duplicated back to back, but the page shows each once."
+        }
+      ],
+      "analysis": "The extraction matches the page text in order and content. The caption and body paragraph are all present. The only defects are duplicated math fragments. The caption ends with a duplicated '\\(\\hat{\\boldsymbol{\\beta}}_{(n)}=\\mathbf{0}\\)'. The body repeats \\(\\hat{\\beta}^{(d)}=M^{(d)}y\\) and \\(\\hat{\\beta}_{(n)}=M_{(n)}y\\). It also repeats \\(M^{(d)}\\) in a few other places, such as the 'depends on' phrase. These duplicates are not on the page. Missing spaces around inline math, like 'd=d_0=15and', are minor rendering artifacts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "The extraction has both captions, Figure 5 and Figure 6, and their wording matches the page. The Figure 5 caption has odd spacing and line breaks, such as \"15\\)and\" and \"(the\\n setting\". The spacing is only cosmetic and renders acceptably. The \"n=n_0\" and \"d_0=30\" details match the page. The figure graphics are omitted, and that is allowed. The page number is omitted, which is also allowed. I found no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The section number '3.2' is a stray bold line at the top of the page, before the first paragraph. The actual heading 'The test error' is later and lacks its number '3.2'. The heading is split and misplaced."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Many inline math expressions are duplicated back to back (e.g. \\hat{β}^{(d)} and \\hat{β}_{(n)} after 'shrinkage in', the β̂ decomposition, β̂_{d0}, β̂_{-d0}, and the ℝ^{d0} memberships). The page shows each only once."
+        }
+      ],
+      "analysis": "The body text and formulas match the page. Two problems stand out. First, the section number '3.2' appears as a stray bold line at the very top of the extraction. On the page it belongs to the heading '3.2 The test error', which sits mid-page, so the extracted heading '### The test error' has lost its number. Second, many inline formulas are emitted twice back to back, for example \\(\\hat\\beta^{(d)}\\)\\(\\hat\\beta^{(d)}\\) and the definitions of the d0 and -d0 coefficient pieces. The page shows each of these once. The displayed test-error formula is given as plain unicode text instead of LaTeX, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The 'Theorem 3.2.' label is placed right after the Theorem 3.1 heading, in the middle of Theorem 3.1. It splits the Theorem 3.1 heading from its body. The label should come before 'Suppose the training set is constructed as in sequence II'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The tilde-beta_0^{(d)} expression is repeated in the Theorem 3.1 text ('\\tilde{\\beta}_0^{(d)} \\tilde{\\beta}_0^{(d)} is replaced'). The page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The hat-beta^{(d)} expression is duplicated in two places in the paragraph after Eq. (1). The page shows it once in each place."
+        }
+      ],
+      "analysis": "The math and prose of the page are mostly reproduced correctly. There are three problems. First, the heading 'Theorem 3.2.' is placed immediately after the Theorem 3.1 heading, before the Theorem 3.1 body, so the heading sits in the wrong place. Its real position is just before 'Suppose the training set is constructed as in sequence II', further down the page. Second, the extraction duplicates the LaTeX for \\tilde{\\beta}_0^{(d)} in the Theorem 3.1 statement. Third, it duplicates \\hat{\\beta}^{(d)} twice in the paragraph after Eq. (1).",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Stray fragments ('**3.3**', '**Theorem 3.3.**', '**3.4**', 'Theorem (Horn and Johnson 2012, Theorem 4.3.4), for a fixed') are placed before the section 3.3 heading. The section numbers are detached from their headings, and the theorem label is detached from its statement."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The final sentence is broken. 'Theorem (Horn and Johnson 2012, Theorem 4.3.4), for a fixed' is moved to the top of the extraction. The sentence then reads 'Cauchy Interlacing' followed by 'n and d<n, the condition', which drops 'Theorem (...) for a fixed'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "E(y'^2) is garbled as 'E⁡(y2′)', with an invisible character and the prime and square misplaced and not in math markup."
+        }
+      ],
+      "analysis": "The body text of sections 3.3 and 3.4 is mostly present and correct. The extraction has three problems. (1) The fragments '**3.3**', '**Theorem 3.3.**', '**3.4**' and 'Theorem (Horn and Johnson 2012, Theorem 4.3.4), for a fixed' appear as stray lines before the section 3.3 heading. The section numbers are split from their titles, and the 'Theorem 3.3.' label is split from its statement. (2) The last paragraph is cut up. The sentence that should read 'Cauchy Interlacing Theorem (Horn and Johnson 2012, Theorem 4.3.4), for a fixed n and d<n, the condition' loses its middle part to the top of the extraction. It ends in the fragment 'n and d<n, the condition'. (3) E(y'^2) is rendered as 'E⁡(y2′)' with an invisible operator and the square misplaced. This is minor garbling.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Severe reading-order scrambling: the paragraph start '(the\"condition number' and the '3.5', 'Theorem 3.4.' and '3.6' fragments are placed at the top, away from their content. The text 'anomaly\", Dax 2022)' is detached from the paragraph that precedes it. The Kobak paragraph is split in two and starts before the main section text."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Section headings are split: the numbers '3.5' and '3.6' appear as separate bold lines, away from the titles 'The inclusion of noise and ridge regression' and 'Negative ridging'. 'Theorem 3.4.' is also separated from its statement."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Many formulas are duplicated verbatim, for example the ridge estimator, the difference formulas, the tilde Z and tilde W definitions and the theorem's beta-hat terms."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'Related results ... Specifi-ically, they normalized' is garbled: the extraction reads 'Specifily obtain the result...' and 'ically, they normalized ...'. The text is wrongly split and merged with the theorem statement and the other fragments, and the 'we can also eas-' / 'ily obtain' fragments are mismatched."
+        }
+      ],
+      "analysis": "The extraction contains the right pieces of text, but they are badly scrambled and partly duplicated. The page opens with the paragraph 'number of D increases monotonically ... (the \"condition number anomaly\", Dax 2022). This behavior is illustrated ...'. The extraction starts with the fragment '(the\"condition number', and then gives the heading numbers '3.5' and '3.6' and the label 'Theorem 3.4.' as bare lines. The 'Related results ... Specifi-' sentence comes before the paragraph it follows. The 'anomaly\", Dax 2022)' fragment appears after the paragraph body instead of inside it. The theorem statement is followed directly by 'ically, they normalized ...', with the Kobak paragraph run into it. 'Specifily' is garbled because the line-break hyphenation was mishandled ('Specifi-' / 'ically'). Many formulas, including the ridge estimator, the difference formulas and the tilde Z and W definitions, are emitted twice in a row, which is spurious. The theorem text sits inside an italic-underscore run. The headings '3.5 The inclusion of noise and ridge regression' and '3.6 Negative ridging' are split, with the numbers detached from the titles.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Text fragments are displaced to the top of the extraction and removed from their paragraphs: 'In Figure 6, this', 'instead of sequence II. Recall that Kobak et al. (2020) keep', '(Nakkiran et al. (2020))', 'accessions and 700,000 SNPs)...', 'to be highly associated...', 'strong correlations...'. This breaks reading order and leaves the paragraphs truncated."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '4' is merged into stray text instead of forming the heading '4 Data Application'. The 'Theorem 3.5.' label is also detached from its statement and appears at the top."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Math expressions are duplicated, for example the beta-hat estimators and the L_(n) equation. A garbled '\\mbox{\\boldmath$\\beta$}' is repeated, and the 'Theorem.' sentence is split awkwardly."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Paragraphs are cut off mid-sentence, for example '...described by McCouch et al. (2016) to illustrate our results' appears detached from 'We used publicly available data...(HDRA, featuring 1,568'. The Data Application paragraphs have words and clauses spliced in the wrong places."
+        }
+      ],
+      "analysis": "The extraction scrambles the page's reading order. Fragments from several paragraphs are pulled to the top, out of place: 'In Figure 6, this', 'Theorem 3.5. instead of sequence II. Recall that Kobak...', '(Nakkiran et al. (2020)). **4** accessions and 700,000 SNPs)...', 'to be highly associated...', and 'strong correlations...'. As a result the paragraphs are cut off mid-sentence and the fragments are misplaced. Examples: the 'Suppose that...' paragraph lost 'In Figure 6, this', the 'There is an analogous result' paragraph lost 'instead of sequence II. Recall that Kobak et al. (2020) keep', and the Data Application paragraphs are missing words in the middle. The 'Data Application' heading is correct, but its number '4' has been merged into the stray text. Several formulas are duplicated (for example the beta-hat expressions repeated twice). The page's first paragraph, 'including too much noise...', is present but sits after the stray fragments. The extraction also has an odd 'Theorem.' break and a 'which proves the following Theorem' placement. The theorem statement lost its 'Theorem 3.5.' label placement, since the label appears at the top.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The citation fragment '1994, Bishop 1995, Hastie et al. 2022).' is placed at the top of the extraction. It belongs at the end of the first Discussion paragraph, where the '(Webb' text is left unfinished."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '5' is split off as a stray bold '**5**' at the top. The heading is then rendered as '## Discussion' without its number."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text '\\(d=800\\)highlights a\\n SNP' has a missing space after the math and a spurious line break."
+        }
+      ],
+      "analysis": "The body text matches the page, but there are three problems. The extraction opens with '**5**' and the fragment '1994, Bishop 1995, Hastie et al. 2022).'. On the page, the '5' is the number of the 'Discussion' heading. The fragment is the end of the citation in the Discussion paragraph, so it is out of order at the top. The 'Discussion' heading has lost its number. There is also a whitespace artifact: '\\(d=800\\)highlights a\\n SNP' has no space after the math and a stray line break. The figure caption is placed after the paragraph instead of before it. This is acceptable for a float, though the figure itself is omitted.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Supplementary material labels, the URL and a stray '4' are placed before the main paragraph, which breaks reading order. The labels are detached from their descriptions."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The dataset item is fragmented and incomplete. 'available at http://...' is missing from the sentence, and 'R code to download the data and reproduce the analysis presented in section 4' is cut off. Leftover fragments such as '. The accompanying zipped file includes the' and '.' remain."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The formula \\hat{\\boldsymbol{\\beta}} is duplicated in the extraction."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'SUPPLEMENTARY MATERIAL' section heading and the 'References' heading are not marked as headings; the references are rendered as a bullet list under a bullet item."
+        }
+      ],
+      "analysis": "The main paragraph and the references match the page. The supplementary material section is garbled. The labels (Supplementary material, R code, High-density rice array dataset) and the URL are pulled out ahead of the paragraph. The \"SUPPLEMENTARY MATERIAL\" heading and the item descriptions then follow, with the dataset item broken into fragments. The text \"available at\" is missing, and so are \"R code to download the data and reproduce the analysis presented in section\" and the closing \"4\". The stray \"4\" appears before the paragraph. The beta-hat formula is duplicated. The labels are also detached from their descriptions, and the heading is not marked up as a heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 20,
+    "extracted": 18,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 17,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

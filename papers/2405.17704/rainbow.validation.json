@@ -1,0 +1,314 @@
+{
+  "markdown": "out/papers/2405.17704/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 7,
+    "spurious_content": 10,
+    "wrong_text": 20,
+    "wrong_structure": 1,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Title is placed after the author block and a stray \"A BSTRACT\" line. On the page the title comes first, then the authors, then the Abstract."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Duplicate stray \"A BSTRACT\" text appears before the title, in addition to the Abstract heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Umlauts are garbled into separate characters with spaces: \"Universit¨ at Erlangen-N¨ urnberg\" instead of \"Universität Erlangen-Nürnberg\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Small-caps headings are split into spaced letters (\"C ONSISTENCY  R EGULARISATION\", \"I NTRODUCTION\"). The section number \"1\" is dropped from the Introduction heading."
+        }
+      ],
+      "analysis": "The body text, abstract and the introduction match the page. There are three problems. (1) Reading order: the extraction puts the authors first, then a stray \"A BSTRACT\" line, and only then the title. On the page the title comes first, then the authors, then the Abstract heading. (2) Spurious content: \"A BSTRACT\" appears once as a stray fragment and again as \"##### Abstract\". The page shows the word once. (3) Text artifacts: the umlauts are broken into \"Universit¨ at\" and \"N¨ urnberg\", where the page has \"Universität\" and \"Nürnberg\". The title and heading small-caps are also split with spaces (\"C ONSISTENCY\", \"I NTRODUCTION\"). The section number \"1\" before Introduction is missing. This is minor, and the heading is otherwise present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first caption line is garbled. 'D_S' becomes '_ D_ _S_'. 'proposed(-120,-12) consistency-based training.' becomes 'proposed((\\n , Yun et al. 120,-12) consistency-based training. )'. The citation fragment 'Yun et al.' and the year '2019' are pulled out of the CutMix sentence and inserted into the first caption."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'Figure 1:' label is missing. The second caption is run together as 'Following pretraining ... CutMixi data ... we observei that', with stray 'i' characters and the citation '(Yun et al., 2019)' absent from its place after CutMix."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The extraction places the citation 'Yun et al.' and '2019' before the 'Following pretraining' text, which contradicts the order on the page, where they come after CutMix."
+        }
+      ],
+      "analysis": "The body paragraphs match the page text, with the same citations and order. The figure caption area is garbled. The page shows the caption as 'Input KITTI images. (-250,-2)Predictions after pretraining(-200,-12) in D_S. (-120,-2)Predictions after proposed(-120,-12) consistency-based training.' followed by 'Figure 1: Following pretraining ... using CutMix (Yun et al., 2019) data augmentation, we observe that ...'. In the extraction, the first caption line is scrambled, the 'Figure 1:' label is missing, and the second caption has stray characters and a misplaced citation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Contribution bullet 1 is truncated. The opening 'We present a semi-supervised approach for unsupervised domain adaptation by introducing a pairwise loss' is missing, and the bullet starts at 'that regularises'. The last words 'perturbation consistency' are also split mid-word on the page and the extraction does not carry the full text."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Contribution bullet 2 is truncated. The opening 'Importantly, we do not require any additional trainable models, making the proposed method simple and' is missing, and the bullet starts at 'effective.'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Contribution bullet 3 is truncated. The opening 'In the extensive evaluation based on the standard depth estimation benchmarks KITTI (' is missing, and the bullet starts at 'Geiger et al.'. The ending 'performance' is also cut to 'state-of-the-art demonstrates performance' form with the intermediate text lost."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation list after 'Cao et al.,' is split by a paragraph break, and 'Cao et al., 2016; Fu et al., 2018;' is dropped. The next paragraph begins at 'Peng Wang et al., 2015'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence in 2.2 is cut at 'Lopez-Rodriguez & Mikola', and the continuation 'jczyk, 2020; PNVR et al., 2020' is missing. The following fragment begins at ';  Zhao et al.' after a paragraph break."
+        }
+      ],
+      "analysis": "The extraction has several truncated passages. The three contribution bullets lose their opening text. Bullet 1 should begin 'We present a semi-supervised approach for unsupervised domain adaptation by introducing a pairwise loss', but the extraction starts at 'that regularises'. Bullet 2 should begin 'Importantly, we do not require any additional trainable models, making the proposed method simple and', but it starts at 'effective.'. Bullet 3 should begin 'In the extensive evaluation based on the standard depth estimation benchmarks KITTI (', but it starts at 'Geiger et al.'. The 'Cao et al.,' citation is cut off, and the next paragraph starts with 'Peng Wang et al.', so 'Cao et al., 2016; Fu et al., 2018;' is missing. The domain adaptation paragraph breaks at 'Mikola', and the continuation 'jczyk, 2020; PNVR et al., 2020' is missing. The rest of the text matches the page. The 'Rudolph' citation, 'SceneNet' and the other body text are fine. The T^2 Net math is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The formula \\hat{y}\\in R^{h×w×1} is duplicated in the first Method paragraph. The page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The headings contain whitespace artifacts from small caps ('S EMI SUPERVISED LEARNING', 'M ETHOD'). The section numbers 2.3 and 3 are missing."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and reading order closely. The one real discrepancy is in the Method section's first paragraph. The formula for the depth prediction \\hat{y} \\in R^{h×w×1} appears twice in a row in the extraction, but only once on the page. The headings are also slightly off. Small-caps splitting turns them into 'S EMI SUPERVISED LEARNING' and 'M ETHOD', and the section numbers 2.3 and 3 are dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (2) is duplicated: the same equation appears twice in a row, but the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (3) is duplicated: the same equation appears twice in a row, but the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The caption repeats symbols: 'x̃_{u,1} x̃_{u,1}' and 'x̃_{u,2} x̃_{u,2}' each appear twice. Spacing is also wrong in 'x_{s,2}along'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The body text repeats symbols: 'x̃_{u,1}x̃_{u,1} and x̃_{u,2}x̃_{u,2}' each appear twice in the sentence beginning 'The multi-stream perturbed images'."
+        }
+      ],
+      "analysis": "The extraction matches the page text and its reading order. The headings are present, though the section numbers 3.1 and 3.2 are missing. The extraction has two real defects. First, the caption duplicates the tilde-x symbols: 'x̃_{u,1}x̃_{u,1}' and 'x̃_{u,2}x̃_{u,2}' each appear twice in a row. Second, equations (2) and (3) are each emitted twice, and the same duplication appears in the in-text mention 'x̃_{u,1}x̃_{u,1} and x̃_{u,2}x̃_{u,2}'. The remaining text, the L_cons equation, and the pairwise loss paragraph look correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (4) is duplicated in the extraction; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (5) is duplicated in the extraction; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The inline math for \\tilde{x}_{cm,s} and \\tilde{y}_{cm,s} is repeated back-to-back in the pretraining paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Headings have broken small-caps spacing ('C OMPLETE LOSS FUNCTION', 'M ODEL P RETRAINING', 'E XPERIMENTS') and lack the section numbers 3.3, 3.4 and 4. The 'Model Pretraining' and 'Experiments' headings are also rendered at a different level from the page."
+        }
+      ],
+      "analysis": "The page text and equations 4–9 are all present and in the correct order. The extraction duplicates equation (4) and equation (5) as repeated blocks, and it duplicates the tilde-x and tilde-y symbols inline in the pretraining paragraph (\\tilde{x}_{cm,s}\\tilde{x}_{cm,s}). Section headings appear as 'C OMPLETE LOSS FUNCTION' and 'M ODEL P RETRAINING' (small-caps artifacts), and the section numbers 3.3, 3.4 and 4 are missing. Apart from these, the content matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading '4.1 DATASETS' extracted as '### D ATASETS': the number 4.1 is missing and the word is split by a stray space."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Figure label artifacts '(-360,-15)' and '(-110,-15)' appear as text and are interleaved with the caption. The caption is broken up by stray x_cm,s and y_cm,s fragments placed before 'Figure 3:'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Paragraphs for 'Implementation details' and 'Evaluation metrics' are merged into the preceding paragraphs on the same line instead of being separate paragraphs."
+        }
+      ],
+      "analysis": "The body text matches the page. Differences: (1) The figure artifacts \"(-360,-15) x_cm,s (-110,-15) y_cm,s\" are placed before the caption, so they are jumbled and interleaved with the caption text. On the page they are stray labels beneath the images, and the extraction splits the caption oddly. (2) The heading \"4.1 DATASETS\" is extracted as \"### D ATASETS\" with the number missing and a stray space in the word. (3) The Indoor, Implementation details and Evaluation metrics paragraphs run together, because Implementation details and Evaluation metrics are merged into the preceding paragraphs instead of starting new ones. This is minor. (4) The running header is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Table 1 is duplicated about 12 times in the extraction, but the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Table 2 is duplicated about 9 times in the extraction, but the page shows it once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Method column cells with citation names (Eigen et al. 2014, Liu et al. 2016, Zhou et al. 2017, Kundu et al. 2018, Zheng et al. 2018, Yen et al. 2022, Garg et al. 2016) are empty in both tables."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading \"4.2 Results\" is extracted as \"### R ESULTS\", which loses the number 4.2 and splits the word with a stray space."
+        }
+      ],
+      "analysis": "The extraction repeats each table many times over (Table 1 about 12 times, Table 2 about 9 times), but the page shows each table once. The method-name column is also missing from every row of both tables: the citation names such as Eigen et al., Liu et al., Zhou et al., Kundu et al., Zheng et al. and Yen et al. are blank. The extraction also drops the section heading number \"4.2\", leaving only \"RESULTS\" with odd spacing. The caption text, the 4.2 body text and the numeric values otherwise match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Table 3 is duplicated three times; the page has it only once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The N+S(DA) row has an empty Method cell. The page shows 'Zheng et al. (2018)' there."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The figure caption is fragmented and garbled. 'Figure 4:' is missing, the citation is split from the sentence, and the pieces are out of order."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading '4.3 ABLATION STUDIES' is rendered as '### A BLATION STUDIES', with a split word and the section number missing."
+        }
+      ],
+      "analysis": "The page has one table (Table 3), a figure with caption, a Limitations paragraph, section 4.3 Ablation studies, and two further paragraphs. The extraction repeats the table three times, which is spurious. It also drops the 'Zheng et al. (2018)' method name from the N+S(DA) row, leaving that cell empty. The figure caption is garbled. The 'Figure 4:' label is missing, 'Geiger et al., 2013' is split from the sentence, and 'Qualitative results on KITTI' is separated from the rest. The caption also lacks the 'Ground truth depth is linearly interpolated' wording in order, and 'linearly' is spelled 'linely' on the page, though the extraction's version is fine. The coordinate strings such as '(-445,-12)' are figure artifacts that appear on the page, so they are acceptable. The section heading is 'A BLATION STUDIES' where the page shows '4.3 ABLATION STUDIES'. The '4.3' number is missing and the small caps are split, 'A BLATION'. The remaining text is mostly faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The run-in heading 'Significance of combining L^s_Σ and L^t_cons' is garbled, with mangled math ('_ L_ _s_ P ** and** _ L_ _t_ _cons_'), stray underscores and misplaced bold markers. The earlier inline-math form of the same symbols was extracted correctly."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading 'C ONCLUSION' omits the section number '5' shown on the page and has a spurious space from small-caps splitting."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Bold table cells are written with escaped literal asterisks (\\*\\*0.161\\*\\*), so the bold emphasis would appear as literal asterisks."
+        }
+      ],
+      "analysis": "The table numbers in Tables 4, 5 and 6 all match the page. The body paragraphs match too. Three problems remain. The 'Significance of combining' run-in heading is garbled: the math is mangled into '_ L_ _s_ P ** and** _ L_ _t_ _cons_', with stray underscores and emphasis markers, where the page shows bold text with L^s_Σ and L^t_cons. The conclusion heading drops the section number '5' and has a small-caps spacing artifact ('C ONCLUSION'). Bold cells in the tables are written as escaped literal asterisks (\\*\\*...\\*\\*), so they would show as asterisks instead of bold.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Heading 'A CKNOWLEDGEMENTS' has a spurious space after the first letter, and the section number '6' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'R EFERENCES' heading has a spurious space after the first letter."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Universit¨ at ErlangenN¨ urnberg' is garbled: the umlaut is detached, there is a stray space, and the hyphen is lost. The page reads 'Universität Erlangen-Nürnberg'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'crossdomain' in the Crdoco reference should be 'cross-domain'; the hyphen was dropped at the line break."
+        }
+      ],
+      "analysis": "The body text and the references match the page in content and order. There are four defects. The section heading '6 Acknowledgements' loses its number '6' and becomes '## A CKNOWLEDGEMENTS', with a spurious space after the A. The 'R EFERENCES' heading has the same small-caps spacing artifact. The university name is garbled as 'Universit¨ at ErlangenN¨ urnberg', where the page reads 'Universität Erlangen-Nürnberg'. The reference title 'cross-domain consistency' is printed as 'crossdomain', so a line-break hyphen was dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 21,
+    "extracted": 11,
+    "not_extracted": 10
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 11,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

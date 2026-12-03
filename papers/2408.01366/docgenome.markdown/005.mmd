@@ -1,0 +1,26 @@
+\caption{\textbf{The pipeline of our method MS-Bot.} It consists of four parts: feature extractor, state tokenizer, stage comprehension module, and dynamic fusion module.}
+
+\textbf{Feature Extractor.} This component consists of several uni-modal encoders. Each encoder takes a brief history of observations $X_t^m \in \mathbb{R}^{T\times H_m \times W_m \times C_m}$ of the modality $m$ as input, where $T$ is the timestep number of the brief history and $H_m, W_m, C_m$ indicates the input shape of modality $m$. These observations are then encoded into feature tokens $\mathbf{f}_t \in \mathbb{R}^{M\times T \times d}$ where $d$ denotes dimension. 
+
+\textbf{State Tokenizer.} This component aims to encode the observations and action history $(a_1, a_2,...,a_{t-1})$ into a token that can represent the current state. Action history is similar to human memory and can help to indicate the current state within the whole task. 
+We input the action history as a one-hot sequence into an LSTM~\cite{hochreiter1997long}, then concatenate the output with the feature tokens and encode them into a state token $z^{state}_t$ through a Multi-Layer Perceptron (MLP).
+
+\textbf{Stage Comprehension Module.} Merely using the state token alone is insufficient for achieving a comprehensive understanding of task stages. This module aims to perform coarse-to-grained stage understanding by injecting stage information into the state token. For a task with $S$ stages, we use $S$ learnable stage tokens $[stage_1],...,[stage_S]$ to represent each stage. After warmup training, each stage token is initialized with the mean of all state tokens on samples within the stage.
+Next, we use a gate network (MLP) to predict the current stage, \textit{i.e.}, coarse-grained stage comprehension. The $S$-dimensional output scores $\mathbf{g}_t$ of the gate are softmax-normalized and multiplied by each of the $S$ stage tokens, followed by summing up the results to obtain the stage token $z^{stage}_t$ at timestep $t$ via:
+
+
+\begin{equation}
+\begin{gathered}
+ \mathbf{g}_t = (g^{1}_t,...,g^{S}_t) = softmax (MLP (z^{state}_t)),\\
+ z^{stage}_t = \frac{1}{S} \sum_{j=1}^S(g^{j}_t \cdot[stage_j]).
+\end{gathered}
+\end{equation}
+
+
+We use a softmax score instead of one-hot encoding because the transition of stages is a continuous and gradual process. 
+Finally, we compute the weighted sum of the state token $z^{state}_t$ and the current stage token $z^{stage}_t$ using a weight $\beta$ to obtain the stage-injected state token $z^{*}_t$:
+
+
+\begin{equation}
+z^{*}_t = \beta \cdot z^{state}_t + (1-\beta) \cdot z_t^{stage}.
+\end{equation}

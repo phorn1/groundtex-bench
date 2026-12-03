@@ -1,0 +1,180 @@
+{
+  "markdown": "out/papers/2407.11001/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 14,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title and author block are missing: the title, Jakub M. Tomczak, Department of Mathematics and Computer Science, Eindhoven University of Technology, and the email j.m.tomczak@tue.nl."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text after 'indicate their potential' that is not on this page: 'pitfalls, similar to control theory... Specifically, we are interested in the following questions:'."
+        }
+      ],
+      "analysis": "The abstract and the first introduction paragraph match the page. The extraction has two problems. It omits the title block, which is the title 'Generative AI Systems: A Systems-based Perspective on Generative AI', the author Jakub M. Tomczak, his affiliation and his email. It also continues past where the page ends. The page's last line stops at 'indicate their potential', but the extraction goes on through 'pitfalls, similar to control theory... following questions:', which belongs to the next page. The \\cite commands stand in for the page's unresolved '?' citations, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page (from 'The increasing complexity of GenAI systems...' through 'indicate their potential pitfalls,'). The page starts at 'pitfalls, similar to control theory'. The text also includes the cited references and 'Moreover, studying compositionality...', none of which appear on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('However, all these aspects show') with text from the next page: 'that the systems perspective is helpful because we can work with these two examples... verifying them for subsystems.'"
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'pitfalls, similar to control theory...' and ends mid-sentence at 'However, all these aspects show'. The extraction starts with a paragraph that is not on this page: 'The increasing complexity of GenAI systems ... can reveal their interesting traits or indicate their potential pitfalls'. It also continues past the page's last line with text from the next page: 'that the systems perspective is helpful ... verifying them for subsystems.' The rest of the extraction matches the page: the question list, the section heading, and the paragraphs on compositionality, the system definition, and the Figure 1 and Figure 2 examples. The citations are rendered as LaTeX \\cite commands, whereas the page shows '?', which is acceptable. The bullet list and the heading are structured correctly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The page shows a placeholder image box that contains the filename 'deep_learning_compositionality.png', followed by the caption 'Figure 1: An example of a Deep Learning system: An environment connected with a neural network consisting of three layers.' The page number is 3. The extraction has only the caption, wrapped in a \\caption{} LaTeX command. Its text matches the page, and 'consisting' is correctly joined across the line-break hyphen. It leaves out the 'Figure 1:' label, but the \\caption command can stand in for that. The graphic's content may be omitted. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page ('These two examples indicate very important differences ... However, all these aspects show'). It comes from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page, after 'e.g., sigmoid with'. It adds 'relu that results in relu covering outputs...' through 'reliability and security like in the given example.' This text is on the next page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'that the systems perspective is helpful...'. The extraction begins earlier, with 'These two examples indicate very important differences...' through 'However, all these aspects show'. That text is from the previous page. The page ends at 'e.g., sigmoid with'. The extraction continues past that point with 'relu that results in relu covering outputs...', through to 'reliability and security like in the given example.' That text belongs to the next page. The middle content matches the page: the continuing paragraph, the figure caption (the figure itself is a placeholder), and the start of the refinement paragraph. The \\caption markup is acceptable. The italic 'refinment' matches the page's own spelling.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text from the previous page, from 'An important aspect of compositionality is refinment...' up to 'For instance, two classifiers can output ... Another example is replacing activation functions, e.g., sigmoid with'. None of it is on this page, which starts at 'relu that results in...'. The extraction also has the typo 'refinment'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page, 'and their composition. Like in previous examples (see Figure ...) ... training/inference.' The page ends at 'highlight subsystems'."
+        }
+      ],
+      "analysis": "The page starts mid-paragraph at 'relu that results in relu covering outputs of sigmoid and more.' The extraction begins earlier, at 'An important aspect of compositionality is refinment...', and includes text that is not on this page. The page also ends mid-sentence at 'We highlight various blocks on purpose to highlight subsystems'. The extraction goes on past that point with 'and their composition. Like in previous examples ... training/inference.', which is not on this page. The rest matches: the section headings, the LLM paragraph, the caption and the enumerated list. The citations render as '?' on the page and appear as \\cite keys in the extraction, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a passage from the previous page: 'In Figure A, you can see a schematic representation of an encoder or a decoder, and in Figure B there is an encoder-encoder(decoder) presented. We highlight various blocks on purpose to highlight subsystems'. The page starts at 'and their composition.'"
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'and their composition. Like in previous examples...'. The extraction begins with an extra passage that is not on this page: 'In Figure A, you can see a schematic representation of an encoder or a decoder ... We highlight various blocks on purpose to highlight subsystems'. That text belongs to the previous page. The rest matches the page: the 3.2 heading, the paragraph, the three bullets (DEs, GeM, R/S), the GenAISys scheme paragraph, the 3.3 heading and its paragraph. The citation and figure references appear as LaTeX commands, which is acceptable. The page number is omitted, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "The page shows a placeholder box for a missing image (filename 'genai_system_complex_bw.png') followed by the Figure 4 caption and page number 7. The extraction contains the caption text, which matches the page. It uses a LaTeX \\caption wrapper in place of the 'Figure 4:' label, and that is acceptable notation. The graphic placeholder may be omitted, and the page number is optional. The caption text is faithful and complete.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph is extended beyond what is visible on the page. The page ends at 'Since', but the extraction adds 'the outcome is based on the decoder-LLM and real documents, there is a much lower chance of hallucinations. Moreover, with a bit of tweaking around, the RAG could rely heavily on facts provided during the retrieval stage.' This text belongs to the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page through the first part of the RAGs section. The foundation-model paragraph, the numbered Pre-training and Fine-tuning list, the Figure 5 sentence, the GPT/BERT paragraph, the PEFT/LoRA paragraph, the 3.4 and 3.4.1 headings, and the first RAG paragraph are all present and in order. The citations appear as \\cite commands where the page shows '?', which is acceptable. The page's last paragraph stops mid-sentence at 'Since'. The extraction continues past that point with 'the outcome is based on the decoder-LLM and real documents, there is a much lower chance of hallucinations. Moreover, with a bit of tweaking around, the RAG could rely heavily on facts provided during the retrieval stage.' None of that text is on this page, so it is spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The page shows a figure box that holds only a placeholder filename, 'learning_genaisys_bw.png', and below it the caption 'Figure 5: An example of a learning system with GenAISys: ...'. The extraction has the caption text, and the wording matches. It leaves out the 'Figure 5:' label, because it uses a \\caption{} wrapper. It also leaves out the placeholder filename text. The figure is a graphic, so a placeholder is optional. The caption's body text is complete and accurate. Dropping the label is a minor point and I don't count it as an issue. The page number and the header rule are optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the start of the RAG paragraph ('A huge breakthrough ... Since the outcome is based on...'). That text is on the previous page. This page begins at 'the outcome is based on the decoder-LLM'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The LVM paragraph ends with 'are DEs while a combination of a diffusion model and a decoder is a GeM. These models do not use any database or external tools, however, it is possible to use those to modify images.' That text is not on this page, which ends at '(for either training or reconstruction)'."
+        }
+      ],
+      "analysis": "The page has Figure 6 (a placeholder image plus caption), then the end of the RAG paragraph, which starts mid-sentence with 'the outcome is based on...'. After that come the Speech2Txt section and the LVMs section. The LVMs section ends mid-sentence at '(for either training or reconstruction)'. The extraction starts the RAG paragraph from 'A huge breakthrough...', but that text is on the previous page. The extraction also continues the LVM paragraph past the page end, with 'are DEs while a combination of a diffusion model and a decoder is a GeM. These models do not use any database...', which is on the next page. The Speech2Txt text and the remaining text match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the start of the paragraph from the previous page ('Beside LLMs, Large Vision Models ... (for either training or reconstruction)'). It is not on this page, which begins at 'are DEs while...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence 'In both cases though a human pilot can take over at any point.' is not on this page. It appears on the next page, after the page ends at 'a plane and a'."
+        }
+      ],
+      "analysis": "The page starts with a figure (Figure 7 caption), then the Figure 8 caption, then text beginning mid-sentence at 'are DEs while a combination of a diffusion model and a decoder is a GeM.' The extraction begins the paragraph with text from the previous page ('Beside LLMs, Large Vision Models ... a text encoder and an image encoder (for either training or reconstruction)'), which is not on this page. The extraction also ends with 'In both cases though a human pilot can take over at any point.' This sentence is not on this page; it continues on the next page. The remaining text matches. The citations appear as '?' on the page and as \\cite in the extraction, which is acceptable. The Figure 8 caption is placed after the first paragraph, which is tolerable for a float.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page. This is the first paragraph, from 'Nowadays, Generative AI meets Responsive AI...' to 'The analogy here corresponds to controlling a plane and a'. It comes from the previous page. The page itself starts at 'co-pilot helps to stabilize a flight...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The figure reference is the raw LaTeX \\ref{fig:genaisys_learning}. The page shows 'Figure 5'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Raw \\cite commands are left in the text: fong2018seven, swan2022road, roy2021machine and tripakis2016compositionality. The page shows '??' and '?' for these."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Unrendered LaTeX remains in the Acknowledgments. The heading is '\\subsubsection*{Acknowledgments}', and the names use escapes such as Zdzis\\l aw and \\'{S}wi\\k{a}tek. The page shows the rendered text."
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with 'co-pilot helps to stabilize a flight while...'. The extraction begins one paragraph earlier, with text that is not on this page: 'Nowadays, Generative AI meets Responsive AI ... co-pilots ... auto-pilots. The analogy here corresponds to controlling a plane and a'. The rest matches the page: the Second, Third, Fourth and Overall paragraphs and the Acknowledgments. The extraction also leaves raw LaTeX in the text (\\cite, \\ref, \\textit, \\subsubsection*, and escaped accents in the Acknowledgments). The page shows these as '??' or '?' for the unresolved citations and 'Figure 5' for the reference. Because of this, the citation commands and the figure reference do not match the visible text.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 12,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

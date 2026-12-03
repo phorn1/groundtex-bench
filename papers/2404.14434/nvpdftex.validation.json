@@ -1,0 +1,94 @@
+{
+  "markdown": "out/papers/2404.14434/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 7,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The whole abstract paragraph is wrapped in bold, but on the page only the 'Abstract' heading is bold and the body is regular text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The author superscripts contain stray underscores (e.g. '1_,_2_,_∗', '1_,_3', '1_,_4'). The page shows plain superscripts like '1,2,∗'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A line-break hyphenation artifact splits 'exception' into 'ex ception'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction has 'fine- tuning' with a stray space. The page shows 'fine-tuning', hyphenated across a line break."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all the content. It has a few text and markup artifacts. The abstract body is bolded, but the page shows it in regular weight. The affiliation superscripts contain stray underscores. Two line-break words are split with a space: 'ex ception' and 'fine- tuning'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "License name 'CC-BY-SA' is rendered as 'CC- BY-SA', with a spurious space left over from the line break."
+        }
+      ],
+      "analysis": "I compared the extraction with the page. It has the Figure 1 graphic and caption, the intro paragraph, section 2.2 with its four paragraphs, section 2.3, section 3 and 3.1, and the page number. The left-column and right-column text appears in the correct order, and the headings are right. The only discrepancy is 'CC- BY-SA'. The page breaks 'CC-BY-SA' across a line after the hyphen, and the extraction turned that break into a space. The other line-break hyphens (input/output, Image, and so on) were correctly rejoined.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The page has three figures with their captions, followed by the page number 3. The extraction has a graphics placeholder for each figure, then the captions in the correct order, then the page number. The caption text matches the page, including the original 'preproccesing' spelling. I found no missing or spurious content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The page holds one figure: a grid of image pairs with the column labels 'Transformed Source' and 'Target' and the row labels Level 0 to Level 4. Below it are the caption and the page number 4. The extraction uses a graphics placeholder, then the caption verbatim, then the page number. The placeholder may stand in for the graphic, so the missing labels are acceptable. The caption text matches the page. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page across both columns. Sections 3.2, 3.3, 3.4 and 4 appear in the left column and the first part of the right column, in the right order. The paragraph that starts in the left column continues at the top of the right column. After that come the future-updates paragraph, Acknowledgements, Declaration of competing interest, Data availability, and References [1] and [2]. The text matches the page, with line-break hyphens correctly removed, and no content is missing or added. The page number 5 is included, which is optional. The heading levels and the italic journal names are reasonable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break whitespace artifact: 'multi- gigapixel' in [3] should be 'multi-gigapixel'. Likewise '14- December-2023' in [8] should be '14-December-2023'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spaces were inserted into the URLs at line wraps: 'https://www. libvips.org/' in [8] and 'https:// github.com/MWod/DeeperHistReg/' in [12]."
+        }
+      ],
+      "analysis": "All references [3]–[15] and the page number appear in the correct order with the correct content. Italics match the page. The only differences are whitespace artifacts left over from line breaks. In [3], 'multi- gigapixel' has a space after the hyphen, but the page shows 'multi-gigapixel'. In [8], '14- December-2023' has a stray space. The URLs in [8] and [12] also have spaces inserted ('https://www. libvips.org/' and 'https:// github.com/...'). The URL spaces are probably from line wraps, so I count them as less clear-cut.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 6,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

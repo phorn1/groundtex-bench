@@ -1,0 +1,23 @@
+## Appendix
+
+## A Details of the Task Setup
+
+In Sec. 4.1 of the main paper, we briefly introduced the basic information of the pouring task and the peg insertion with keyway task, including the task objectives and stage divisions. In this section, we provide a more detailed introduction to the setup of these two tasks. We control the robot arm through a keyboard to complete the tasks and collect human demonstrations.
+
+### A.1 Pouring
+
+<graphics>
+
+Figure 5: **Illustration of the pouring task.** We randomly shift the fixed target cylinder sideways by 0∼3cm (indicated by the blue arrow) in training demonstrations, and shift by 0∼6cm (indicated by the orange arrow) during testing.
+
+**Setup Details.** For the pouring task, the robot needs to pour tiny steel beads of specific quality from the cylinder in the hand into another cylinder. In the demonstrations, we randomly shift the fixed target cylinder sideways by 0∼3cm, while during testing, this range expands to 0∼6cm, as illustrated in Fig. 5. Following the previous work [11], we use small beads with a diameter of 1mm to simulate liquids. The initial mass of the beads is 90g/120g, while the target mass for pouring out is 40g/60g, both indicated by prompts. Since the camera cannot capture the interior of the target cylinder, other modalities are needed to assess whether the poured-out quantity meets the target. Hence, we use vision (RGB), audio and touch modalities in this task.
+
+**Robot Action Space.** In this task, the robot can act in a 2-dimensional action space along the axis _x_ and \(\phi\), where _x_ represents the horizontal movement and \(\phi\) represents the rotation of the gripper. The action step size is \(\Delta x=0.5mm\) and \(\Delta\phi=0.12^\circ\). There are a total of 5 possible actions (\(\pm\Delta x\), \(\pm\Delta\phi\) and 0), corresponding to the two directions of the two dimensions of \((x,\phi)\) and holding still.
+
+**Stage Division.** This task consists of four stages [44]: 1) _Aligning_, where the robot needs to move a graduated cylinder containing beads and align it with the target cylinder, 2) _Start Pouring_, where the robot rotates the end effector to pour out the beads at an appropriate speed, 3) _Holding Still_, where the robot maintains its posture to continue pouring out beads steadily, and 4) _End Pouring_, where the robot rotates the end effector at the appropriate time to stop the flow of beads. In trajectories, we consider the timesteps of the first downward rotation of the gripper (\(-\Delta\phi\)), the first holding still after rotation, and the first upward rotation of the gripper (\(+\Delta\phi\)) as stage transition points.
+
+### A.2 Peg Insertion with Keyway.
+
+**Setup Details.** This task is an upgraded version of peg insertion, where the robot needs to first align a peg with a key to the keyway on the base by rotating, and then insert the peg fully. The alignment between the key and the keyway in this task primarily relies on tactile feedback, as the
+
+14

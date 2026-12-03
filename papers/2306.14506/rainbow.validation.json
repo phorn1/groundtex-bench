@@ -1,0 +1,143 @@
+{
+  "markdown": "out/papers/2306.14506/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 6,
+    "spurious_content": 1,
+    "wrong_text": 5,
+    "wrong_structure": 2,
+    "reading_order": 1,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote text is interleaved into the title/author block and split mid-word: 'We thank Hans F¨ ... ollmer' and 'comCosimo Munari ... ments.' The footnote is broken in two, with 'Cosimo Munari University of Zurich' and the date placed in the middle. The umlaut in Föllmer is garbled ('F¨ ollmer'), and 'comments' is split into 'com' and 'ments'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Author block and footnote are out of order. The footnote text should come at the end of the page, not between the title and the authors or between the two authors' names."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The footnote marker after the title appears as ' 1 1', a duplicated number, instead of a single superscript marker."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading is missing its number: it reads 'Introduction' instead of '1 Introduction'."
+        }
+      ],
+      "analysis": "The body text, abstract, classifications, keywords and the Introduction paragraph match the page. The main problem is the title block. The footnote text is spliced into the title and author lines in the wrong places: it is split mid-word ('Hans F¨' / 'ollmer', and 'com' / 'Cosimo Munari ... ments'), and the umlaut is garbled. Part of the footnote appears between the two authors' names. The footnote marker is rendered as ' 1 1' rather than a clean superscript. The Introduction heading lacks its number '1', which is a minor point. Everything else is in order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Citation '[4]' missing after 'following' in the Worst Conditional Expectation sentence, leaving 'following , is defined'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Footnote text ('The result can already be found in the preprint version from March 2000.') is spliced into the middle of the sentence 'This result then automatically delivers...', with a duplicated marker '1 1', garbling the text."
+        },
+        {
+          "kind": "other",
+          "description": "Equation numbers (1.1) and (1.2) are omitted, and the displayed math blocks for P_alpha and ES_alpha are not closed. The text later refers to (1.2)."
+        }
+      ],
+      "analysis": "The extraction mostly matches the page text. There are three discrepancies. (1) In the Worst Conditional Expectation sentence, the citation is missing: the page says 'following [4], is defined', but the extraction reads 'following\\n , is defined'. (2) The footnote is inserted in the middle of the sentence 'This result then automatically delivers...', so it reads 'This result then The result can already be found in the preprint version from March 2000. automatically delivers'. The footnote marker is also duplicated as '1 1'. This breaks the sentence and is not a valid move to either end of the paragraph. (3) The displayed equations for P_alpha and ES lack closing \\] delimiters and the equation tags (1.1) and (1.2). The missing tags and delimiters are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The items of Proposition 1 are merged into one run-on paragraph instead of a list. The labels (a)-(d) are missing, and only '(e)' appears, inline."
+        }
+      ],
+      "analysis": "The prose paragraphs and the section heading match the page. Proposition 1 has a problem. The page shows items (a) to (e) as a separate list. The extraction runs them together in one block. It drops the labels (a) to (d) and keeps only a stray '(e)'. The math content of the items is otherwise intact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Step 3 sentence is truncated: 'Below we additionally use that, by Proposition 1(e), there exists...' appears as 'Below we additionally (e), there exists', so 'use that, by Proposition 1' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "In Step 1(a) the references '(2.1) and (2.2)' are missing, leaving 'and give'. In Step 1(b) the text 'Then, (2.2) together with (2.1) give' is reduced to 'together with give'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation numbers (2.1) and (2.2) are missing from the displayed equations. The display environments end in stray '\\ ' fragments and are not properly closed."
+        }
+      ],
+      "analysis": "The extraction follows the page's structure and order: the proposition, then Steps 1–3. Several pieces of text are missing or damaged. In Step 1(a), the page says '(2.1) and (2.2) give', but the extraction says 'and give', with the equation references dropped. In Step 1(b), the page says 'Then, (2.2) together with (2.1) give', but the extraction says 'together with give', so both references and 'Then,' are lost. In Step 3, the page says 'Below we additionally use that, by Proposition 1(e), there exists...', but the extraction says 'Below we additionally (e), there exists', which drops 'use that, by Proposition 1'. The equation tags (2.1) and (2.2) are also absent, and the displayed equations are left with unterminated '\\ ' fragments.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The appendix heading's section label 'A' is missing. The extraction has only 'Some properties of quantile functions'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The equation number (2.3) is missing from the Theorem 3 representation formula, although the proof refers to (2.3)."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: the end of the proof of Proposition 2(b), Theorem 3 and its proof, Remark 4, and the appendix opening. The math and prose match the page. Two small omissions remain. The appendix heading is 'A  Some properties of quantile functions' on the page, but the extraction gives only '## Some properties of quantile functions' without the 'A'. The displayed formula in Theorem 3 also lacks its equation number (2.3), which the proof then cites ('yields (2.3)').",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Stray lines 'β β β' appear before 'To prove (d)'. They are not on the page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The lemma's items (a)–(d) are merged into one run-on paragraph and lose their labels. The page shows them as a separate enumerated list (a)–(e)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading reads 'Lemma' without its number 5."
+        }
+      ],
+      "analysis": "The proof text and the references match the page. The lemma statement has problems. The number 5 is missing from the heading. The enumerated items (a)–(d) are run together in one paragraph with their labels dropped, and only (e) keeps its label. The extraction also contains three stray 'β' lines before the proof of (d), which are not on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 6,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

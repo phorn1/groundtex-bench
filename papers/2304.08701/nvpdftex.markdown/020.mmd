@@ -1,0 +1,26 @@
+## 7 Discussion
+
+In this paper, we propose the Bayesian _D_-optimal design criterion for QQ responses. The adoption of the Bayesian approach allows us to consider both the non-informative priors as the frequentist approach and informative priors when domain knowledge or historical data are available. A new point-exchange algorithm is developed for efficiently constructing the proposed designs. This algorithm can also be used to construct non-factorial designs when the candidate set is not a full factorial design. Moreover, the proposed method can be directly generalized for the sequential design with the QQ response. In the following, we discuss some other scenarios for the proposed method that are not considered in detail previously.
+
+**Non-conjugate Prior for** \(\unknown\)
+
+Other than the conjugate prior \(p(\unknown)\), we can also use a non-conjugate prior distribution \(\unknown\sim N(\mathbf{0},\tau_0^2\mathbf{R}_0)\). In this situation, one can consider the normal approximation in the posterior distribution \(p(\unknown|\mathbf{z})\). Then the design criterion for the binary response becomes (Chaloner and Verdinelli, 1995) \(\mathbb{E}_{\mathbf{z},\unknown}\{log(p(\unknown|\mathbf{z})\}\approx\mathbb{E}_\unknown\left\{logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F}+\rho_0\mathbf{R}_0^{-1})\right\}\). The overall design criterion _Q_(**_X_**) can be updated as
+
+\(Q(\mathbf{X})=\sum_{i=0}^2\mathbb{E}_\unknown\left\{logdet\left(\mathbf{F}'\mathbf{W}_i\mathbf{F}+\tau_i\mathbf{R}_i^{-1}\right)\right\},\)
+
+where \(\rho_i=\sigma^2/\tau_i\), \(\tau_i\) and **_R_**_<sub>i</sub>_ are the prior variance and correlation of \(\unknown\), \(\unknown^{(1)}\), and \(\unknown^{(2)}\) respectively. The proposed design construction algorithm can still be applied with minor modifications.
+
+**Multiple QQ Responses**
+
+In this paper, we focus on optimal designs for one quantitative response and one qualitative response. The proposed method can also be generalized to accommodate the QQ models with multiple quantitative responses _Y_<sub>1</sub>_,...,Y<sub>l</sub>_ and binary responses _Z_<sub>1</sub>_,...,Z<sub>k</sub>_. For example, a multi- level qualitative response can be transformed into a set of dummy binary responses. One idea is to generalize the QQ models in (1) and (2) for both \(l\ge 1\) and \(k\ge 1\). For \(l\ge 1\) and _k_=1, we generalize the QQ model by introducing the correlation matrix between _Y_<sub>1</sub>_,...,Y<sub>l</sub>_ as in the standard multi-response regression (Breiman and Friedman, 1997). Then the corresponding optimal design can be established by studying its likelihood function. For \(l\ge 1\) and _k\>_1 with multiple binary responses, considering all 2_<sup>k</sup>_ conditional models for (_Y_<sub>1</sub>_,...,Y<sub>l</sub>_|_Z_<sub>1</sub>=1_,...,Z<sub>k</sub>_=1),..., (_Y_<sub>1</sub>_,...,Y<sub>l</sub>_|_Z_<sub>1</sub>=0_,...,Z<sub>k</sub>_=0) only works for a small _k_. Moreover, the construction algorithm can be more complicated as it needs to involve the multi-logit model (McCullagh, 1980) for modeling the multiple binary responses. When _k_ is relatively large, we are going to pursue an alternative QQ model and develop its corresponding optimal design method as a future research topic.
+
+**Continuous Design**
+
+The point-exchange algorithm is to construct the exact discrete optimal designs, which are different from the theoretical continuous optimal designs. As described in Sections 5 and 6, the way of generating the frequency as the local optimal design is heuristic. The rigorous definition of the local continuous _D_-optimal design criterion is the probability measure \(\xi\) on the design space \(\Omega\) that maximizes
+
+\(Q(\mathbf{X}|\unknown)=logdet\left(\int\pi(\mathbf{x})(1-\pi(\mathbf{x}))f(\mathbf{x})f(\mathbf{x})'d\xi(\mathbf{x})\right)+\)<br>
+\(logdet\left(\int(\pi\left(\mathbf{x})f(\mathbf{x})f(\mathbf{x})'+\rho\mathbf{R}_1^{-1}\right)d\xi(\mathbf{x})\right)+logdet\left(\int\left((1-\pi(\mathbf{x}))f(\mathbf{x})f(\mathbf{x})'+\rho\mathbf{R}_2^{-1}\right)d\xi(\mathbf{x})\right).\)
+
+Yang et al. (2013) developed a method to obtain the optimal \(\xi\) for the nonlinear models. It will
+
+20

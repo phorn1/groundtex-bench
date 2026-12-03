@@ -1,0 +1,41 @@
+*a diamond product $\diamond$ satisfies conjugate cancellation for the zeros of $f$ and $g$ if and only if*
+
+$$f\diamond g = \prod_{\mu=0}^{k-1}\prod_{\nu=0}^{\ell-1} f_0^{(\mu)}\diamond g_0^{(\nu)} \in\mathbb{F} _{q^{k\ell}}[X],$$
+
+*where the polynomials $f_0^{(\mu)}\diamond g_0^{(\nu)}$ are irreducible in $\mathbb{F} _{q^{k\ell}}[X]$ and the coefficients of $f_0^{(\mu)}\diamond g_0^{(\nu)}$ generate the field* $\mathbb{F} _{q^{k\ell}}$.
+
+*Proof*. Let $\alpha\in\mathbb{F} _{q^m}$ with $f_0 = \prod_{i=0}^{(m/k)-1}(X-\alpha^{q^{ki}})$, and let $\beta\in\mathbb{F} _{q^n}$ with $g_0 = \prod_{j=0}^{(n/\ell)-1}(X-\beta^{q^{\ell j}})$. Then
+
+$$f_0 \diamond g_0 = \prod_{i=0}^{(m/k)-1}\prod_{j =0}^{(n/\ell)-1}(X-\alpha^{q^{ki}} \diamond\beta^{q^{\ell j}}).$$
+
+Since $\gcd(k,\ell)=1$, the polynomials $f_0$ and $g_0$ remain irreducible over the extension field $\mathbb{F} _{q^{k\ell}}$.
+
+If $\diamond$ satisfies conjugate cancellation, then by Theorem 2.7, we have that $f_0 \diamond g_0$ is irreducible over $\mathbb{F} _{q^{k\ell}}$ and $f\diamond g$ is irreducible over $\mathbb{F} _q$. Then Lemma 2.8 implies
+
+$$f\diamond g = \prod_{\delta= 0}^{kl-1}(f_0\diamond g_0)^{(\delta)} = \prod_{\mu=0}^{k-1}\prod_{\nu=0}^{\ell-1} f_0^{(\mu)}\diamond g_0^{(\nu)},$$
+
+since
+
+$$(f_0\diamond g_0)^{(\delta)} = f_0^{(\delta)}\diamond g_0^{(\delta)} = f_0^{(\mu)}\diamond g_0^{(\nu)},$$
+
+with $\mu\equiv\delta{\pmod k}$ and $\nu\equiv\delta{\pmod\ell}$.
+
+To prove the opposite, we use again the Chinese Remainder Theorem
+
+$$f\diamond g = \prod_{\mu=0}^{k-1}\prod_{\nu=0}^{\ell-1} f_0^{(\mu)}\diamond g_0^{(\nu)} = \prod_{\delta= 0}^{kl-1}(f_0\diamond g_0)^{(\delta)},$$
+
+and then Lemma 2.8 completes the proof.
+
+Important special cases of the above result are the case $(k,l)=(1,n)$ or $(k,l)=(m,1)$, which yield the factorization of $f\diamond g$ over $\mathbb{F} _{q^n}$ and $\mathbb{F} _{q^m}$ respectively. We state here the corresponding statement for $(k,l)=(m,1)$:
+
+**Corollary 2.10**. *Let $f,g\in\mathbb{F} _q[X]$ be irreducible with $\deg(f) = m$ and $\deg(g) = n$, where $\gcd(m,n) = 1$. Let a diamond product $\diamond$ be defined on the zeroes of $f$ and $g$. Set*
+
+$$h = \prod_{j=0}^{n-1}(X-\alpha\diamond\beta^{q^j}).$$
+
+*Then $h\in\mathbb{F} _{q^m}[X]$ and $f\diamond g = \prod_{\mu=0}^{m-1} h^{(\mu)}$. Moreover, $\diamond$ satisfies conjugate cancellation if and only if $h$ is irreducible and its coefficients generate the field* $\mathbb{F} _{q^m}$.
+
+### 2.2 Decomposition of $f \diamond g$ over $\mathbb{F} _q$
+
+For a given diamond product and two elements $\alpha\in\mathcal{F} _q(m)$ and $\beta\in\mathcal{F} _q(n)$, Lemma 2.2 implies that over $\mathbb{F} _q$ the diamond product of their minimal polynomials is a product of minimal polynomials of $\alpha\diamond\beta^{q^j}$, where $0\leq j \leq\gcd(m,n)-1$. We denote by $m_\gamma$ the minimal polynomial of $\gamma$ over $\mathbb{F} _q$. Then we have
+
+$$m_\alpha\diamond m_\beta= \prod_{j=0}^{\gcd(m,n)-1}m_{\alpha\diamond\beta^{q^j}}^{\operatorname{lcm} (m,n)/r_j},$$

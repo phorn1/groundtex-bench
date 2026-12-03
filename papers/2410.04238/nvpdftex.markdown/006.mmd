@@ -1,0 +1,27 @@
+applies a nonlinear activation function. This process can be described as follows:
+
+\(z_j^{(l)}=\sum_{i=1}^nw_{ij}^{(l)}x_i^{(l-1)}+b_j^{(l)}\)
+
+where:
+
+• \(z_j^{(l)}\) is the value of neuron _j_ in layer _l_.
+
+• \(w_{ij}^{(l)}\) is the weight connecting neuron _i_ in the previous layer _l_-1 to neuron _j_ in the current layer _l_.
+
+• \(x_i^{(l-1)}\) is the output of neuron _i_ in the previous layer.
+
+• \(b_j^{(l)}\) is the bias of neuron _j_ in layer _l_.
+
+• _n_ is the number of neurons in the previous layer.
+
+Then, an activation function _g_ is applied to introduce nonlinearity, \(a_j^{(l)}=g(z_j^{(l)})\); for more details (15; 17). Depending on the type of study, selecting the appropriate activation function allows the network to learn more complex patterns and perform more sophisticated tasks. For reliability classification problems, activation functions such as ReLU (Rectified Linear Unit) or the sigmoid are commonly used:
+
+• ReLU: _g_(_z_)=max(0_,z_)
+
+• Sigmoid: \(g(z)=\frac{1}{1+e^{-z}}\)
+
+The sigmoid function is especially popular in the output layer for binary classification problems, as it generates an output in the form of a probability (18). This process is repeated in all the hidden layers. In the last layer (the output layer), the output value _Y_ , which represents the probability of failure at a given time, is generated using an activation function such as the sigmoid in the case of classification problems.
+
+The ANN requires a learning process to adjust the weights and biases of the connections, which incurs a computational cost. Algorithms such as gradient descent (GD), stochastic gradient descent (SGD), adaptive gradient descent (AdaGrad), and root mean square propagation (RMSprop) are commonly used to minimize the loss function (15; 19; 20).
+
+6

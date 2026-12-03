@@ -1,0 +1,92 @@
+\begin{tabular}{l|ccccccc}
+        \hline
+        ~&ER model&utterance&avg length&entity&attribute&relationship\\
+        \hline
+        Train dataset&140&7000&14.2&8068&10883&15810\\
+         Question part&20&1034&13.8&1103&1431&2022\\
+         Requirement part&2&18&8.7&28&24&31\\
+         Scenario part&6&37&17.1&52&80&98\\
+        \hline
+    \end{tabular}
+
+\caption{Statistical results of our dataset, where ``avg length'' indicates  the average number of tokens in an utterance.}
+
+\begin{itemize}
+\item \textbf{Question}. We generate the part of the question test dataset by applying the \dataaugmentation{} algorithm to the validation dataset of Spider. The NL utterances in Spider are usually the type of question.
+This part contains 20 ER models with 1034 NL utterances.
+\item \textbf{Software Requirement}. The part of the software requirement test dataset contains two requirements (18 NL utterances in total): the requirement for the Banking Transaction System (BTS) and the requirement for the Library Management System (LMS), both of which  are widely used in NL2ERM research \cite{Novel-Natural-Language, Generating-ER-Diagrams}.
+\item \textbf{Scenario Description}. The part of the scenario description test dataset contains 6 scenario descriptions (37 NL utterances in total) and their corresponding ER models. We follow the work of \citet{Scenario-based} to select these scenario descriptions and ER models from two well-known database books \cite{book_fundamental,book_database}.
+\end{itemize}
+
+
+The statistical results of our dataset are shown in Table \ref{tab:dataset}.
+
+\subsection{Example Case}
+
+\caption{A database and the corresponding $<$NL utterance, SQL query$>$ pairs in Spider, where we simplify the database and show the final ER model.}
+
+
+In this section, we discuss an example case to illustrate the result of our \dataaugmentation{} algorithm.
+
+As shown in Figure \ref{fig.case.1}, the NL utterances are annotated by schema linking with their corresponding SQL queries.
+The tables/columns that appear in SQL queries are matched with n-grams in utterances to get the labels for each token. 
+If a column belongs to a table, or there is a table joining between two tables in SQL queries, we treat them as an entity-attribute relationship and an entity-entity relationship, respectively. 
+Finally, we can get a token-level annotation that can be used to train deep-learning-based models.
+In the third utterance, there is an attribute with two entities.
+In the fourth utterance, there is no conjunction such as ``of'' between the attribute ``nominee'' and the entity ``musical''.
+In such cases, it is difficult for rule-based approaches to correctly distinguish the entity-attribute relationships.
+
+As shown in Figure \ref{fig.case.2}, some of the columns do not appear in any preceding utterances, so the final ER model prunes these columns (attributes).
+
+
+\section{Experimental Setup}
+
+
+In this section, we show the models that we use for NL2ERM, the evaluation metric, and the baselines. 
+
+
+\subsection{Model Training}
+
+
+To attain  NL2ERM models, we train two state-of-the-art IE models named UIE \cite{uie} and REBEL \cite{rebel} on our generated NL2ERM dataset.
+We treat both entities and attributes in the NL2ERM dataset as entities with entity types \textit{Entity} and \textit{Attribute} in IE.
+We also treat relationships in the NL2ERM dataset as relationships with two relation types ``entity-entity'' and ``entity-attribute''.
+In this way, our NL2ERM dataset can be seen as a special IE dataset, and the IE models UIE and REBEL can be trained on it.
+
+
+\subsection{Evaluation}
+
+
+The metrics to evaluate the performance of NL2ERM  approaches are precision, recall, and $F_1$-score.
+Considering that for each data entry, both the ground truth ER model and the inference ER model consist of three sets: the entity set, attribute set, and relationship set, we evaluate the three sets of the ER models separately.
+Given the ground truth entity set $E_g$ and the inference entity set $E_i$, we compute the metrics as follows:
+
+
+\begin{equation}
+\begin{aligned}
+&Precision = \frac{|E_g\cap E_i|}{|E_i|} \\
+&Recall = \frac{|E_g\cap E_i|}{|E_g|} \\
+&F_1 = \frac{2\times Precision\times Recall}{Precision + Recall}
+\end{aligned}
+\end{equation}
+
+
+where $|\cdot|$ represents the size of a set.
+The evaluation for the attribute set and relationship set is the same way.
+
+
+\subsection{Implementation}
+
+
+During \dataaugmentation{}, we use the spaCy package \cite{spacy} to preprocess NL utterances.
+
+We train the UIE model on our training dataset according to the UIE authors' script.
+We train it for 50 epochs, on a 3080 GPU for six hours.
+We use the Adam optimizer \cite{adam} with a learning rate of 1e-4.
+The training batch size is 16.
+
+\includegraphics[width=0.45\textwidth]{case_study_nl_sql.png}}
+
+
+\includegraphics[width=0.45\textwidth]{case_study_db2erm.png}}
+

@@ -1,0 +1,39 @@
+models have also been proposed in the market microstructure literature. Section 3.4 examines the stochastic optimal control problems (2) within the framework of a Hawkes model for price dynamics. Section 3.5 proposes an extension with Z-Hawkes processes following a microstructural model proposed in [10].
+
+### 3.2 Introducing stochastic volatility and jumps through the Heston-Bates model
+
+#### 3.2.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+In this section, we consider for the price process $(S_t)_{t\in\mathbb R_+}$ the following model:
+
+$$\begin{cases} dS_t = \mu S_t dt + \sqrt{\nu_t} S_t dW^S_t + S_t\int_{\eta\in\mathbb R} \eta\bar J(dt,d\eta)\\ d\nu_t = k (\bar\nu- \nu_t) dt + \sqrt{\nu_t} \xi dW^\nu_t \end{cases}$$
+
+where:
+
+• $\mu\in\mathbb R$ is a known deterministic drift;
+
+• $(\nu_t)_{t\in\mathbb R_+}$ is the instantaneous variance process with values in $\mathbb R_+$;
+
+• $\bar J$ is a marked point process with constant-in-time kernel $\bar\lambda\zeta(d\eta)$ where $\bar\lambda$ is the rate of jumps and $\zeta$ the probability measure of jump sizes in relative value (assumed to be such that $\int_{\eta\in\mathbb R} \eta\zeta(d\eta) = 0$);
+
+• $k>0$ is the rate of mean reversion of the instantaneous variance;
+
+• $\xi>0$ measures the stochasticity of the instantaneous variance process;
+
+• $\bar\nu>0$ is the long-term instantaneous variance;
+
+• $\left(W^S_t, W^\nu_t \right)_{t\in\mathbb R_+}$ is a 2-dimensional standard Brownian motion independent of $\bar J$ with $d\langle W^S, W^\nu\rangle_t = \rho dt$ for $\rho\in[-1,1]$.
+
+In this framework, it is interesting to introduce $Y_t = (q_t^1 - q_0^1) S_t$. We have indeed that $(Y_t, \nu_t)_{t \in\mathbb R_+}$ is Markovian since
+
+$$dY_t = \mu Y_t dt + \sqrt{\nu_t} Y_t dW^S_t + Y_t \int_{\eta\in\mathbb R} \eta\bar J(dt,d\eta)+ \int_{z \in\mathbb R_+^*} z \left(J^{1,0}(dt,dz) - J^{0,1}(dt,dz) \right)$$
+
+and (2) writes
+
+$$\begin{aligned}\sup_{\left(\delta^{0,1},\delta^{1,0}\right) \in\mathcal A}&\mathbb{E}\Bigg[\int\limits_{0}^{T}\Bigg\lbrace\int_{z \in\mathbb R_+^*} \Big(z\delta^{0,1}(t,z) \Lambda^{0,1}(z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z) \Lambda^{1,0}(z,\delta^{1,0}(t,z)) \Big)m(dz)\Bigg\rbrace dt\\ & + \int\limits_{0}^{T} \mu Y_t dt - \frac{\gamma}{2} \int\limits_{0}^{T}\left(\nu_t + \bar\lambda{\bar\eta}^2 \right) Y_t^2 dt \Bigg],\end{aligned}$$
+
+where $\bar\eta= \left(\int_{\eta\in\mathbb R} \eta^2 \zeta(d\eta)\right)^{\frac12}$.
+
+For a given $\gamma$, we associate with (3) a value function $\theta:[0,T]\times\mathbb R \times\mathbb R_+ \rightarrow\mathbb{R}$ and the following Hamilton-Jacobi-Bellman equation:
+
+$$\begin{cases} \!&0 = \partial_t \theta(t,y, \nu) + \mu y \left( 1 + \partial_y \theta(t,y, \nu) \right) - \frac{\gamma}{2} \left(\nu+ \bar\lambda{\bar\eta}^2\right) y^2 + \frac12 \nu y^2 \partial^2_{yy} \theta(t,y, \nu)\\ \!& \qquad+ k(\bar\nu- \nu)\partial_\nu\theta(t,y, \nu) + \frac12 \nu\xi^2 \partial^2_{\nu\nu} \theta(t,y, \nu) + \rho\nu y \xi\partial^2_{y\nu} \theta(t,y, \nu) \\ \!& \qquad+ \bar\lambda\int_{\eta\in\mathbb R}(\theta(t,y(1+\eta), \nu) - \theta(t,y, \nu)) \zeta(d\eta) \\ \!& \qquad+ \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda^{0,1}\phi^{0,1}(z)H^{0,1} \left(z,\frac{\theta(t,y,\nu) - \theta(t,y- z, \nu) }{z}\right) + z\lambda^{1,0}\phi^{1,0}(z)H^{1,0} \left(z,\frac{\theta(t,y,\nu) - \theta(t,y+z,\nu) }{z}\right) \right)m(dz),\\ \!&\theta(T,y,\nu) = 0, \end{cases}$$

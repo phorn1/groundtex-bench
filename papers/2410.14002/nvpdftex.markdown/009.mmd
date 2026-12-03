@@ -1,0 +1,47 @@
+• one component, \(\widetilde{\mathrm{RSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})\), is the posterior predictive residual sum of squares for the full model, and
+
+• the other component, \(\widetilde{\mathrm{ESS}}_1(\tilde{b},\theta|\mathbf{X})\), captures the sum of squared deviations caused by the inclusion of excluded terms in the reduced model.
+
+Thus, the ratio
+
+\(\frac{\widetilde{\mathrm{ESS}}_1(\tilde{b},\theta|\mathbf{X})}{\widetilde{\mathrm{RSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})+\widetilde{\mathrm{ESS}}_1(\tilde{b},\theta|\mathbf{X})}\)
+
+represents the amount of total posterior predictive variation not explained by the reduced model that can be attributed to the excluded terms from the full model. This ratio can be considered as a partial Bayesian _R_<sup>2</sup> to quantify the contribution of the excluded terms.
+
+Note that the above ratio is different than the ratio
+
+\(\frac{\widetilde{\mathrm{ESS}}_1(\tilde{b},\theta|\mathbf{X})}{\widetilde{\mathrm{TSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})}\)
+
+which measures the proportion of the total posterior predictive variation explained by the excluded terms in the full model.
+
+The same approach can be repeated for any other term of the model by removing it from the conditional mean (1) to obtain the corresponding partial Bayesian _R_<sup>2</sup>.
+
+## 5 Application
+
+To illustrate the applicability of the introduced \(R_\mathrm{Bayes}^2\) and its partial variant, we simulated a dataset with _n_=200 observations from a negative binomial model with the shape (size) parameter \(\phi=2\). The conditional mean is defined as
+
+\(\mu(\mathbf{x}_i,\beta,\mathbf{b},\gamma)=\mathrm{exp}\left(\beta_0+\beta_1x_{i,1}+b_1z_{i,1}+b_2z_{i,2}+\mathsf{f}_1(u_{i,1})\right),\)
+
+where the covariates _x_<sub>_i,_1</sub> and _u_<sub>_i,_1</sub>, for _i_=1_,...,n_, are drawn from a uniform distribution on the interval (0, 1), with \(\beta_0=3\) and \(\beta_1=2\). The smooth function f<sub>1</sub>(_u_) is constructed as
+
+\(\mathsf{f}_1(u)=2250\left(20u^{11}(1-u)^6+u^3(1-u)^{10}\right)-\frac{3}{4}.\)
+
+The random effects _b_<sub>1</sub> and _b_<sub>2</sub> are sampled from a standard normal distribution. The variables _z_<sub>_i,_1</sub> and _z_<sub>_i,_2</sub> are defined as _z_<sub>_i,_1</sub>=_v<sub>i</sub>_ and _z_<sub>_i,_2</sub>=1-_v<sub>i</sub>_, where _v<sub>i</sub>_, for _i_=1_,...,n_, is drawn from a Bernoulli distribution with a success probability of 0_._5. This setup partitions the _n_ observations into two groups, one associated with random effect _b_<sub>1</sub> and the other with _b_<sub>2</sub>.
+
+`n \<- 200`
+
+`u1 \<- runif(n, 0, 1)`
+
+`f1 \<- 2250 \* (20 \* u1^11 \* (1 - u1)^6 + u1^3 \* (1 - u1)^10) - 3/4`
+
+`b1 \<- rnorm(2, 0, 1)`
+
+`dat \<- data.frame(x1=runif(n, 0, 1),`
+
+`z1=sample(1:2, size=n, replace=TRUE), u1=u1, f1=f1)`
+
+`eta \<- 3 + 2 \* dat$x1 + b1[dat$z1] + dat$f1`
+
+`dat$y \<- rnbinom(n, mu=exp(eta), size=2)`
+
+9

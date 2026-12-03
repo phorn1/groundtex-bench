@@ -1,0 +1,309 @@
+{
+  "markdown": "out/papers/2403.02476/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 11,
+    "spurious_content": 10,
+    "wrong_text": 15,
+    "wrong_structure": 2,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The footnote's email address 'amitra2@ncsu.edu .' is misplaced into the middle of the abstract sentence ('linear function approximation amitra2@ncsu.edu . under Markovian sampling'). The footnote itself ends at 'Email:'. This is spurious text in the abstract and a broken footnote."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The title and the author name are merged into a single heading line, with the footnote marker appended."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A whitespace artifact and stray line break appear in the abstract: '\\(O(\\alpha^{2})\\)that\\n captures'."
+        }
+      ],
+      "analysis": "The extraction matches the page text for the title, abstract and introduction. One defect: the footnote text is split. The email address 'amitra2@ncsu.edu .' appears inside the abstract, after 'linear function approximation', instead of at the end of the footnote, which reads 'Email: '. That interrupts the abstract sentence. There is also a minor spacing artifact in 'O(\\alpha^{2})that'. The title and author are merged into a single heading, which is a small issue. Section numbering '1' is missing from the Introduction heading, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the Related Work, Our Contribution and Motivation and Applications sections. Reading order is correct. Citation spacing, italics and math (\\(B\\), \\(\\alpha\\), \\(O(\\alpha^{2})\\)) are acceptable. Minor whitespace oddities, such as the line break before 'perturbation', do not change the content. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section heading omits its number. The page shows '2 Background on TD Learning', but the extraction has '## Background on TD Learning'."
+        }
+      ],
+      "analysis": "The body text, both equations (1) and (2), and the footnote text all match the page. The footnote appears inline at the point of its marker, which is acceptable. The only discrepancy is the section heading: the page shows '2 Background on TD Learning', and the extraction drops the section number '2'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated formulas (V̂_θ approximation, the sum, Φθ, the inner product form, and equation (4)), which are spurious repetitions"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The phrase 'the s-th row of Φ by' is garbled into '\\(s\\)\\(\\Phi\\)by', with 'th row of' lost"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'To proceed, we will make the standard assumption that the columns of' is missing. The text starts mid-sentence at 'Φ are linearly independent', and the citation [9] is missing"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'with probability 1' is garbled to a stray '\\(1\\)', giving 'θ_t → θ* 1'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation [15] after 'unique stationary distribution π' is missing"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation (4) is repeated, and one copy is given as raw unicode text instead of LaTeX"
+        }
+      ],
+      "analysis": "The extraction has several problems compared with the page. (1) Many formulas are duplicated, for example V̂_θ, the sum formula, Φθ and the inner product. (2) The sentence 'Let us also denote the s-th row of Φ by φ(s)' is garbled to 'the \\(s\\)\\(\\Phi\\)by', with 'th row of' missing. (3) The sentence 'To proceed, we will make the standard assumption that the columns of' is missing. It starts mid-sentence at '\\(\\Phi\\)are linearly independent', and the citation [9] is dropped. (4) 'with probability 1' is garbled to a stray '\\(1\\)', which leaves 'θ_t → θ* 1'. (5) The citation [15] after 'unique stationary distribution π' is missing. (6) The final equation (4) is duplicated, and its second copy is raw unicode text. (7) There are minor whitespace artifacts around the emphasis markers.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The start of the paragraph after Lemma 1 is missing: 'Under the assumptions on the feature matrix' (and 'that' before Σ). The extraction begins abruptly at 'Φ in Section 2'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'direction, along with its steady-state version, are both' is missing from 'the TD(0) update ... 2-Lipschitz', so the sentence is broken."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "\\bar{g}(\\theta) is duplicated in the pseudo-gradient sentence ('\\bar{g}(\\theta)\\bar{g}(\\theta)')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading number '3' is missing from 'Convergence Analysis'."
+        }
+      ],
+      "analysis": "The extraction matches the page up to Lemma 1. After that it drops text. The paragraph after Lemma 1 begins 'Under the assumptions on the feature matrix', but the extraction starts at 'Φ in Section 2'. It also drops 'direction, along with its steady-state version, are both' from the sentence about 2-Lipschitz, which leaves the sentence ungrammatical ('the TD(0) update 2-Lipschitz'). The pseudo-gradient sentence repeats \\bar{g}(\\theta), which the page shows only once. The section number 3 is missing from the heading, which is minor. Equations (5)-(7) and the rest of the text are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The formula \\bar{g}(\\theta^*)=0 appears twice in a row in the first paragraph. The page shows it once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The references are missing from the first paragraph: '(see [2])' is cut to '(see )', and 'Lipschitz property in (5)' is cut to 'in'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Eq. (10) is output as garbled plain text, 'dt+1≤(1−2⁢α⁢ω⁢(1−γ)+8⁢α2)⁢dt⏟T1...', and not as LaTeX math. It contains invisible characters and flattened subscripts and superscripts."
+        }
+      ],
+      "analysis": "The extraction matches the page text and equations in order. One defect is in the first paragraph. The extraction reads 'Since \\(\\bar{g}(\\theta^{*})=0\\)\\(\\bar{g}(\\theta^{*})=0\\)(see ), the Lipschitz property in implies'. The formula is duplicated, and the reference numbers are missing: '[2]' after 'see' and '(5)' after 'in'. Eq. (10) is rendered as plain text with an underbrace instead of LaTeX; this is a notation difference and does not change the content. The 'big\\(O\\)' rendering drops the hyphen from 'big-O', which is minor. Everything else is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Lemma headings are missing their numbers: 'Lemma 2.' and 'Lemma 3.' appear as just 'Lemma'."
+        }
+      ],
+      "analysis": "The body text and equations (11) to (14) match the page in content and order. The only discrepancy is the lemma headings. The page shows 'Lemma 2.' and 'Lemma 3.', but the extraction has just 'Lemma' for both, with no number or period. The stray underscores around the italic text are only emphasis markup and do not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The T1 inequality chain appears three times in the extraction but only once on the page, so two copies are spurious."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The T3 inequality chain appears twice in the extraction but only once on the page, so one copy is spurious."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The lemma header reads \"Lemma\" without the number 4 shown on the page."
+        }
+      ],
+      "analysis": "The page shows the T1 derivation once and the T3 derivation once. The extraction repeats the T1 block three times and the T3 block twice, and these duplicates are not on the page. The extraction also drops the \"Lemma 4\" number and writes \"Lemma\" alone. The rest of the content matches the page: the decomposition, the T2 chain, and the (a), (b), (c) explanations.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference number is missing in the base case of the proof. The page says 'Lemma 2', but the extraction has 'Lemma  that', leaving a gap with no number."
+        }
+      ],
+      "analysis": "The extraction matches the page in order and content: the theorem statements, the proof, the displayed equations, Theorem 2, the closing paragraph and Remark 1 are all present and correct. One defect: in the proof's base case the reference number is dropped. The page reads 'established in Lemma 2 that d_k ≤ B', but the extraction reads 'Lemma  that d_k ≤ B'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The theorem heading reads \"Theorem\" without its number 3.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference \"Theorem 1\" is truncated to \"Theorem\" in \"same universal constant as in Theorem\".",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definition of \\bar{w}_t is duplicated in the extraction (\"\\bar{w}_t ≜ (1-αA)^{-(t+1)}, ∀t≥0\" appears twice), but the page shows it once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definition of \\bar{\\theta}_T = Σ w_t θ_t is duplicated in the extraction, but the page shows it once.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order. It has three defects. The Theorem 3 label is truncated to \"Theorem\" and the number 3 is missing. In the sentence \"same universal constant as in Theorem\" the reference number 1 is missing. Two inline formulas are duplicated: the \\bar{w}_t definition and the \\bar{\\theta}_T definition each appear twice, and the page shows each once.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Inline math is duplicated in the Nonlinear Stochastic Approximation paragraph. \\(\\bar{g}(\\theta^{*})=0\\), \\(\\bar{g}(\\theta)=\\mathbb{E}_{X\\sim\\pi}[g(\\theta;X)]\\) and \\(\\bar{g}(\\cdot)\\) each appear twice in a row, but the page shows each once."
+        }
+      ],
+      "analysis": "The prose, equation (17), equation (18) and the section structure match the page. The extraction repeats several inline formulas back to back, and the page shows each only once. The repeated formulas are \\(\\bar{g}(\\theta^{*})=0\\), \\(\\bar{g}(\\theta)=\\mathbb{E}_{X\\sim\\pi}[g(\\theta;X)]\\) and \\(\\bar{g}(\\cdot)\\). The heading drops its section number \"4\", which is a minor point. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated math fragments appear in the extraction: \\bar{g}(\\theta)=0 is repeated in Assumption 3, \\bar{g}(\\theta) is repeated in the paragraph after it, \\bar{\\beta}≜min{β,1/β} is repeated in Theorem 4, and \\tilde{g}_t and \\tilde{g}_t=g(\\theta_{t-\\tau_t};X_{t-\\tau_t}) are repeated near Eq. (21). The page shows each only once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Reference numbers are missing: the Assumption 2 heading has no number, and Theorem 4 reads \"Assumptions _ and_ 3\" with the 2 missing. Theorem 4 also says \"by Eq._ satisfy\" with the equation number (18) missing, and Definition 1 is cited without its number in places."
+        }
+      ],
+      "analysis": "The extraction matches the page text and its order. It has several duplicated LaTeX fragments: \\(\\bar{g}(\\theta)=0\\) appears twice in the Assumption 3 statement, and the same duplication occurs for \\bar{g}(\\theta) in the following paragraph, for \\bar{\\beta} in Theorem 4, for \\tilde{g}_t, and for the \\tilde{g}_t=g(...) definition. These look like OCR or accessibility-layer artifacts. The extraction also drops the label \"2\" in \"Assumption 2\" and in \"Assumptions 2 and 3\" in the theorem, and it drops \"(18)\" in \"Eq. (18)\". The Assumption 2 statement has a missing \"2\" after \"Assumption\". Equation (19) shows \\mathbb{R}^{d} with a stray space, which is harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Missing space in list item 2: 'It would beinteresting' should read 'It would be interesting'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Missing space in list item 3: 'can allowfor handling' should read 'can allow for handling'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's text, equation (22) and reading order. Two spacing errors appear in the list items: 'beinteresting' in item 2 and 'allowfor' in item 3 both lost a space. The heading omits its section number '5', which is trivial and I did not report it. Nothing else is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The words 'of the matrix' are missing from 'the smallest eigenvalue ω of the matrix Σ'. The extraction reads 'ω Σ' with no connecting words."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation [2] after the definition of b̄ = −Φ^T D R_μ is omitted."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Inline formulas are duplicated back to back (ḡ(θ)=Āθ−b̄, Ā=…, b̄=…, ḡ(θ*)=0, V̂_θ=Φθ), which is a leftover from an alt-text and LaTeX double render. The formulas therefore appear twice."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and its equations (23) and (24) are correct. There are three text-level problems. First, the phrase 'of the matrix' is missing from 'smallest eigenvalue ω of the matrix Σ' in item 4. Second, the citation [2] after the definition of b̄ is dropped. Third, several inline formulas are emitted twice back to back, for example ḡ(θ)=Āθ−b̄, Ā=…, b̄=…, ḡ(θ*)=0 and V̂_θ=Φθ. The paragraph 'Observe that (∗∗)=…' also has plain-text math that is unrendered.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The first sentence is truncated: the page begins 'where in the last step, we used that Σ is positive definite...', but the extraction starts at 'Σ is positive definite'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definition of the weights w̄_t ≜ (1−αA)^{-(t+1)}, ∀t≥0 appears twice in the extraction but only once on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference numbers are missing: 'from Lemma .' should be Lemma 2, and 'using Eq. in tandem' should be Eq. (25)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The word 'since' before 'Σ is positive definite with largest eigenvalue less than 1' is missing, and the text is run together with the preceding formula."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Parts of the display equations, namely the (**) and (***) terms and the (**) bound, are output as garbled plain unicode with invisible characters instead of proper LaTeX, and they are not set as display math."
+        }
+      ],
+      "analysis": "The extraction follows the page's math and structure, but it has several text defects. The opening sentence is truncated: 'where in the last step, we used that' is missing. The definition of w̄_t is duplicated. Some cross-reference numbers are dropped ('Lemma .' should be Lemma 2, and 'using Eq. in tandem' should be Eq. (25)). The word 'since' before 'Σ is positive definite with largest eigenvalue' is missing. The (**) and (***) lines and the (**) bound are rendered as garbled unicode text instead of LaTeX, though their content is roughly preserved.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "The extraction matches the page. The text, the equations, the case structure, the 'References' heading and the four reference entries are all present and in the right order. The only differences are LaTeX spacing artifacts, which are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 18,
+    "extracted": 16,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 14,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

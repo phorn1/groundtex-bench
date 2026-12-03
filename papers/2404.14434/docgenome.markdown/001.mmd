@@ -1,0 +1,23 @@
+\title{DeeperHistReg: Robust Whole Slide Images Registration Framework}
+
+\begin{abstract}
+DeeperHistReg is a software framework dedicated to registering whole slide images (WSIs) acquired using multiple stains. It allows one to perform the preprocessing, initial alignment, and nonrigid registration of WSIs acquired using multiple stains (e.g. hematoxylin \& eosin, immunochemistry). The framework implements several state-of-the-art registration algorithms and provides an interface to operate on arbitrary resolution of the WSIs (up to 200k x 200k). The framework is extensible and new algorithms can be easily integrated by other researchers. The framework is available both as a PyPI package and as a Docker container.
+
+\textbf{\textit{Index terms: } Digital Pathology, WSI Registration, Image Registration, Whole Slide Images}
+\end{abstract}
+
+\section{Motivation and significance}
+
+The automatic and robust registration of whole slide images (WSIs) is an important task in the digital pathology pipeline~\ref{fig:overview}. There are three major applications of WSI registration: (i) to fuse information from slides acquired using hematoxylin \& eosin (H\&E) and immunochemistry (IHC) stainings, (ii) to perform 3-D tissue reconstruction using the consecutive slides, (iii) to transfer annotations from one annotated slide to the remaining slides of a given tissue~\cite{borovec2020anhir}. All these applications are important from the perspective of diagnostic quality, as well as the appropriate use of resources. The importance of the task led researchers around the world to organize open scientific challenges dedicated to WSI registration, e.g. ANHIR~\cite{borovec2020anhir} and ACROBAT~\cite{weitz2023acrobat}.
+
+There are numerous scientific contributions addressing the WSI registration~\cite{lotz2015patch,marzahl2021robust,gatenbee2023virtual,solorzano2018whole,lotz2021comparison2,awan2023deep,wodzinski2021multistep,wodzinski2021deephistreg}. Nevertheless, their main limitation is related to the source code availability, quality, reproducibility, and practicality, with the exception of the VALIS software that is fully operational~\cite{gatenbee2023virtual}. Most of the researchers do not share the source code. Moreover, even if the source code is released, the convenient interface to perform the registration and save the results using the resolution and format desired by pathologists is unavailable. Based on the experience from our scientific contributions~\cite{wodzinski2021multistep,wodzinski2021deephistreg,wodzinski2024}, the interest of other researchers in having ready-to-use WSI registration is significant. To date, more than 80 researchers worldwide requested the pretrained models and support with running the aforementioned methods. Therefore, we decided to release an updated, ready-to-use software library that allows one to perform fully automatic and robust WSI registration.
+
+\textbf{Contribution: } The released software package enables one to automatically register any OpenSlide-compatible WSIs and save them in pyramid TIFF. We support both initial affine alignment, as well as detailed nonrigid registration. The library does not require any dedicated fine-tuning to a particular dataset and contains state-of-the-art algorithms that took high places in the ANHIR and ACROBAT competitions. We plan to maintain support and implement additional functionalities if requested by the library users. 
+
+\section{Software description}
+
+\subsection{Overview \& Software capabilities}
+
+The software aims to provide a convenient interface to load a pair of WSIs, perform the registration, and save the transformed moving image aligned to the fixed image. Optionally, it is possible to save the calculated displacement field together with the parameters required to transform the annotations: (i) landmarks, (ii) shapes, (iii) segmentation masks. Examples of how to use the library to transfer the annotations are available in the associated repository.
+
+The user configures the pipeline using a JSON file with the desired registration steps and algorithms. The configuration file should contain parameters required by the desired preprocessing, initial alignment, and nonrigid registration methods. Several pre-defined configurations are available in the method repository.

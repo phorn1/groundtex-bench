@@ -1,0 +1,51 @@
+\begin{tabular}{c c c c c c c}
+ & ER model & utterance & avg length & entity & attribute & relationship \\
+Train dataset & 140 & 7000 & 14.2 & 8068 & 10883 & 15810 \\
+Question part & 20 & 1034 & 13.8 & 1103 & 1431 & 2022 \\
+Requirement part & 2 & 18 & 8.7 & 28 & 24 & 31 \\
+Scenario part & 6 & 37 & 17.1 & 52 & 80 & 98 \\
+\end{tabular}
+
+Table 1: Statistical results of our dataset, where "avg length" indicates the average number of tokens in an utterance.
+
+rics as follows:
+
+\(Precision=\frac{|E_g\cap E_i|}{|E_i|}Recall=\frac{|E_g\cap E_i|}{|E_g|}F_1=\frac{2\times Precision\times Recall}{Precision+Recall}\) (1)
+
+where \(|\cdot|\) represents the size of a set. The evaluation for the attribute set and relationship set is the same way.
+
+### Implementation
+
+During data transformation, we use the spaCy package (Honnibal and Montani 2017) to preprocess NL utterances.
+
+We train the UIE model on our training dataset according to the UIE authors’ script. We train it for 50 epochs, on a 3080 GPU for six hours. We use the Adam optimizer (Diederik P. Kingma 2014) with a learning rate of 1e-4. The training batch size is 16.
+
+We also train the REBEL according to the REBEL authors’ script. We train it for 50 epochs too, on a 3080 GPU for five hours. We also use the Adam optimizer (Diederik P. Kingma 2014) with a learning rate of 1e-4. The training batch size is 16.
+
+### Baselines
+
+Because the authors of the previous NL2ERM approaches (Hettiarachchi et al. 2019; Ahmed et al. 2021; Btoush and Hammad 2015) do not release their corresonding tools and do not respond to our requests for their tools, we reproduce/reimplement two very recent rule-based tools.
+
+**ER-Gen**. Ahmed et al. (2021) propose a rule-based tool that relies on the help of the OpenNLP API. We reproduce this tool because it is the latest work in this field, so it can represent one of the state-of-the-art approaches in this field.
+
+**Scenario-ER**. Hettiarachchi et al. (2019) propose a rule- based tool that can extract an ER model from a given scenario. The tool uses six, four, and one rules for entity, attribute, and relationship extraction, respectively. We reproduce this tool because the heuristic rules used in this tool are also widely used in previous work (Btoush and Hammad 2015).
+
+## Results and Discussion
+
+### Main Results
+
+As shown in Table 2, two deep-learning-based models achieve high _F_<sub>1</sub>-scores and outperform all the baselines in all three parts of the test dataset.
+
+Among the three parts of the test dataset, the question part is the most difficult for both the deep-learning-based models and the baselines. A reason is that the formats of the questions in Spider vary substantially, while the formats of software requirements and scenario descriptions are relatively fixed. Despite the difficulty, our model still achieves high performance (around 80% F-1 score on entity/attribute) whereas the baselines achieve low performance.
+
+Although an NL utterance in the training dataset is of the type of question, the deep-learning-based models achieve a high _F_<sub>1</sub> score in the parts of software requirements and scenario descriptions. The success illustrates the effectiveness of our data transformation algorithm. The main reason for the success is that both questions and other types of NL utterances contain similar and sufficient information about the ER model, and the consistency in information helps the model to overcome the gap between different types of NL utterances in the training and test datasets.
+
+### Ablation on Generated Dataset
+
+To investigate the effect of our generated training dataset, we also conduct an ablation study by evaluating the IE models without training on our dataset. We train UIE and REBEL on some other IE datasets, according to their authors’ scripts. We train UIE on the NYT dataset (Riedel, Yao, and McCallum 2010) and REBEL on the REBEL dataset (Huguet Cabot and Navigli 2021).
+
+When evaluating the IE models without training on our NL2ERM dataset, there are two difficulties: (1) the outputs of IE models are _\<entity_<sub>1</sub>_,relation,entity_<sub>2</sub>_\>_, and we need to distinguish entities and attributes; (2) the set of relation types is different between the IE training datasets and our test dataset.
+
+To overcome the difficulties, we choose some special relation types as entity-attribute relationships, based on the semantics of the relation types. An entity-attribute relationship indicates that the two entities contained in the relationship can be seen as an entity and an attribute in an ER model. According to the IE datasets (NYT and REBEL) and our observation on models outputs, we choose the relation types _contains_ as the entity-attribute relationship for UIE and _part of_, _has part_, _subclass of_ , and _facet of_ as entity-attribute relationships for REBEL. Given a model output, we can first distinguish entities and attributes by these entity-attribute relationships, and then we treat all remaining relationships as entity-entity relationships in the ER model.
+
+As shown in Table 3, the IE models trained on our generated dataset perform better, and the results illustrate our dataset is essential.

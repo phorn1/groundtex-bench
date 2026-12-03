@@ -1,0 +1,23 @@
+    Given a nested sequence of graphs $G_0 \subseteq G_1 \subseteq \ldots \subseteq G_{\alpha}$ (in general $G_\alpha = G$ the full graph), we can track the changes in the connected components of the graphs as the filtering parameter varies. Consider some $G_{\beta}$, and let $C_{\beta}:=\left \{\left[v_j\right ]^{\beta} \right \}_{j=1}^{n_i}$ be the set of connected components in $G_{\beta}$. For each connected component of $G_{\beta}$ we choose a canonical representative vertex, namely the vertex with the lowest function value. We say that a connected component $\left[ v_j \right ]$ is \emph{born} at time $\beta$ if there is no vertex $v_k$ in the connected component $\left[v_j\right]$ such that $v_k$ is in $C_{\beta - 1}$. We say $\left[ v_j \right ]$ \emph{dies} in $\gamma$ if in $G_{\gamma}$, $[v_j]$ becomes a path connected to a component born before $v_j$. For any pair $\beta \leq \gamma$ we obtain a map $\mathfrak{A}_{\beta}^{\gamma}: C_{\beta} \rightarrow C_{\gamma}$, which is induced by the inclusion $\iota_{\beta}^{\gamma}: G_{\beta} \rightarrow G_{\gamma}$. 
+
+    \begin{remark}
+        The map $\mathfrak{A}_{\beta}^{\gamma}: C_{\beta} \rightarrow C_{\gamma}$is obtained from the inclusion $\iota_{\beta}^{\gamma}: G_{\beta} \rightarrow G_{\gamma}$ by
+        \begin{align*}
+            \mathfrak{A}_{\beta}^{\gamma}\left( \left[ v \right] \right) := \left[ \iota_{\beta}^{\gamma}(v) \right],
+        \end{align*}
+        which is a well-defined map.
+    \end{remark}
+
+    The births and deaths of the connected components can be visualised in a \emph{persistence diagram}. 
+    \begin{definition}[dimension $0$ Persistence Diagram]\label{def:persistencediagram}
+        Let $f$ be a function from a graph $G$ to $\mathbb{R}$, and let $\mathfrak{G} = \{G_a\}_{a \in \mathbb{R}}$. Let $C = \bigcup_{a \in \mathbb{R}} C_a$ be the set of connected components across the sequence of graphs $\mathfrak{G}$. The \emph{dimension $)$persistence diagram}, $\mathfrak{D}(\mathfrak{G})$ of $\mathfrak{G}$ is the multi-set of points $(b_j,d_j) \in \mathbb{R}^2$, where $b_j$ is the birth time of $[v_j] \in C$, and $d_j$ its death time. A point with $d_j = \infty$ is called an \emph{essential point}, and the corresponding equivalence class an \emph{essential class}.\end{definition}
+
+    \begin{remark}
+        Here, we have only defined the persistence diagram in dimension $0$. It can defined analogously for in dimension $n$ be replacing connected components with $n$-cycles.
+    \end{remark}
+
+    We can also define these filtrations and persistence diagrams algebraically, including persistence modules, as in \cite{chazalpersmods}. 
+
+\subsection{Illustration on a simple cell contour}
+
+The \textit{input contour} $C$ (see \Cref{fig:example-radial}A), with the centre of the nucleus marked, forms a graph. Using the centre as a reference point, we construct a \textit{radial distance function} to the graph as follows: for vertices, we use the standard Euclidean distance to the centre of the nucleus, and for edges, we take the maximum of the distances of their two endpoints. Vertices and edges whose radial distances are below a certain threshold (or `time step'), form a sub-graph of $C$ (\Cref{fig:example-radial}B). The \textit{persistence diagram }(\Cref{fig:example-radial}D), captures the changes in the connected components of the sequence or filtration of sub-graphs of $C$ obtained at increasing time values. 

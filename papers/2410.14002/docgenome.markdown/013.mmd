@@ -1,0 +1,60 @@
+
+However,
+
+
+\begin{align*}
+   \Var\left[  \tilde{y}_i - \bar{\tilde{y}} \big| \by, \bX,\tilde{\bb}, \btheta \right] &= \Var\left[  \tilde{y}_i \big| \by, \bX, \tilde{\bb}, \btheta \right] + \Var\left[ \bar{\tilde{y}} \big| \by, \bX, \tilde{\bb}, \btheta \right] \\
+   &- 2 \Cov\left[  \tilde{y}_i, \bar{\tilde{y}} \big| \by, \bX, \tilde{\bb}, \btheta \right] \\
+   &= \sigma^{2}(\bx_i, \bbeta, \bphi, \tilde{\bb},\bgamma) + \frac{1}{n^2} \sum_{i=1}^{n} \sigma^{2}(\bx_i, \bbeta, \bphi, \tilde{\bb}, \bgamma) \\
+   &- \frac{2}{n} \sigma^{2}(\bx_i, \bbeta, \bphi, \tilde{\bb}, \bgamma) \\
+   &= \frac{n-2}{n} \sigma^{2}(\bx_i, \bbeta, \bphi, \tilde{\bb}, \bgamma) + \frac{1}{n^2} \sum_{i=1}^{n} \sigma^{2}(\bx_i, \bbeta, \bphi, \tilde{\bb}, \bgamma).
+\end{align*}
+
+
+Therefore,
+
+
+\[
+  \widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta|\by, \bX) = (n-1) \frac{1}{n} \sum_{i=1}^{n} \sigma^{2}(\bx_i, \bbeta, \bphi, \tilde{\bb}, \bgamma)
+\]
+
+
+and
+
+
+\begin{align*}
+  R^{2}_{\mathrm{Bayes}} &= \frac{\widetilde{\mathrm{ESS}}(\tilde{\bb}, \btheta| \bX)}{\widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta|\by, \bX)} \\
+  &= \frac{\widetilde{\mathrm{ESS}}(\tilde{\bb}, \btheta| \bX)/(n-1)}{\widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta|\by, \bX)/(n-1) + \widetilde{\mathrm{ESS}}(\tilde{\bb}, \btheta| \bX)/(n-1)} \\
+    & = \frac{ \frac{1}{n-1}\sum_{i=1}^{n} \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2 }{ \frac{1}{n} \sum_{i=1}^{n} \sigma^{2}(\bx_i, \bbeta, \bphi, \tilde{\bb}, \bgamma) +  \frac{1}{n-1}\sum_{i=1}^{n} \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2 }.
+\end{align*}
+
+\cite{gelman2019r} considered the statistic
+
+
+\[
+  S(\by) = \frac{1}{n-1}\sum_{i=1}^{n}\left( y_i - \bar{y} \right)
+\]
+
+
+and argued that, since
+
+
+\[
+ R^{2}_{\mathrm{classic}} = \frac{S(\EE[\by|\bX,\bbeta])}{S(\by)},
+\]
+
+
+a Bayesian alternative for~\eqref{eq:classicalr2} in GLMs with Gaussian or binomial responses is
+
+
+\[
+  R_{\mathrm{Bayes}}^{2} = \frac{\varfit}{\varfit + \varres} = \frac{S\left( \EE[\tilde{\by} | \bX,\btheta] \right)}{ \EE\left[ S(\tilde{\by} - \EE[\tilde{\by} |\bX,\btheta]) \big| \bX,\btheta \right] + S\left( \EE[\tilde{\by} | \bX,\btheta] \right) },
+\]
+
+
+where
+
+
+\[
+  \varfit = S\left( \EE[\tilde{\by} | \bX,\btheta] \right) = \frac{1}{n-1} \sum_{i=1}^{n} \left( \mu(\bx_i, \bbeta) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta) \right)^2
+\]

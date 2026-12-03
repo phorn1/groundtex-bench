@@ -1,0 +1,20 @@
+where disagreement is minimized over all label permutations of the candidate assignment. Now, consider the estimated communities
+ \(\hat{c}_{i}\)\(\hat{c}_{i}\) from some community detection method. The community detection error is then defined as \(\xi_{n}(\hat{c})\). Two notions of community detection
+ consistency have been studied in the literature: weak consistency, where \[\xi_{n}(\hat{c})\stackrel{{ P}}{{\rightarrow}}0,\]  and strong consistency, where \[Prob[\xi_{n}(\hat{c})\neq 0]\to 0.\]  It is well-established that spectral clustering and BASC are strongly consistent under the SBM while Med-SC is consistent under the DCBM [67, 66]. Rate-optimal community detection methods under the SBM and the DCBM have been proposed by [33] and [34], respectively. Both papers point out that applying a clustering technique as an initialization step, followed by a refinement step, can lead to rate-optimal community detection as long as the initial clustering satisfies certain weak consistency conditions. We skip technical details in the interest of space. 
+
+### Hypothesis testing 
+
+Consider a set of \(n\)entities labeled as
+ \(1,\ldots,n\), and two undirected networks (with no multiple edges or self-loops) representing interactions between them. This is represented by two \(n\)by\(n\) symmetric adjacency matrices \(A_{1}\) and \(A_{2}\), where \(A_{1}(i,j)=1\)if entities
+ \(i\) and \(j\) interact in the first network and \(A_{1}(i,j)=0\)otherwise, and similarly for
+ \(A_{2}\). The statistical model is given by \(A_{1}\sim P_{1}\) (and \(A_{2}\sim P_{2}\)), which is short-hand for \(A_{1}(i,j)\sim\text{Bernoulli}(P_{1}(i,j))\)for
+ \(1\leq i<j\leq n\). Let \(\tau(P)\)represent a network feature of interest, i.e., a function of the
+ probability matrix and the model parameter of interest. The inference task of interest is to test whether the networks are similar in terms of the feature quantified by \(\tau(\cdot)\), i.e., whether
+ \(\tau(P_{1})=\tau(P_{2})\).
+ 
+
+This general setting covers a range of problems, depending on the definition of \(\tau\). Two special cases have been studied in the literature: equality and scaling. Under the equality problem, we want to test whether \(P_{1}=P_{2}\), akin to the classical paired sample testing problem. However, equality might be too restrictive as a notion of similarity. For example, consider the Aarhus network representing five pairwise interactions (coauthor, leisure, \(61\)researchers [95]. Due to the fundamentally different
+ frequencies of these activities, even if two interactions follow similar patterns, one might occur more commonly than the other (e.g., lunch vs. Facebook). This notion of similarity can be tested via the _ scaling_  problem, i.e., testing whether \(P_{1}=cP_{2}\) for some \(c>0\). Note
+ that equality is a special case (more restrictive version) of scaling. The equality problem corresponds to \(\tau(P)=P\) and the scaling problem corresponds to \(\tau(P)=P/||P||_{F}\) where ||⋅||F represents the Frobenius norm of a matrix. 
+
+We call this problem the _ matched_  network inference problem to emphasize the fact that the nodes in the two networks are matched, i.e., the \(i^{th}\)row of \(A_{1}\) and the \(i^{th}\)row of \(A_{2}\)represent the same entity. This helps us distinguish this problem from three closely related problems. First, one could have several networks from both distributions, i.e., \(A_{1},\ldots,A_{m_{1}}\sim P_{A}\) and \(B_{1},\ldots,B_{m_{2}}\sim P_{B}\), which is closer to the classical two-sample problem, studied in 

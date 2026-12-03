@@ -1,0 +1,63 @@
+**Proposition 2.** _ Let_ \(\alpha\in(0,1)\)_. For every_ \(X\in L^{1}\)_the following statements hold:_ 
+
+(a) _ If_ \(\mathop{\rm ES}\nolimits_{\alpha}(X)\leq 0\)_, then_ \(E_{Q}\left(X\right)\geq 0\)_ for every_ \(Q\in\mathcal{P}_{\alpha}\)_._ (b) _ If_ \(\mathop{\rm ES}\nolimits_{\alpha}(X)>0\)_, then_ \(E_{Q}\left(X\right)<0\)_ for some_ \(Q\in\mathcal{P}_{\alpha}\)_._ 
+
+_Proof._ ** Step 1: Discrete random variables** . Let \(X\) be a discrete random variable taking the values \(x_{1}<\cdots<x_{N}\) with probabilities \(p_{1},\ldots,p_{N}>0\). For
+ \(Q\in\mathcal{P}_{\alpha}\) set \(q_{k}:=Q(X=x_{k})\)and note
+ that \(\sum_{k=1}^{N}q_{k}=1\). Let
+ \(K=\min\{h\in\{1,\dots,N\}\,;\ \sum_{k=1}^{h}p_{k}\geq\alpha\}\). Then 
+
+\[\mathop{\rm ES}\nolimits_{\alpha}(X)=\frac{1}{\alpha}\left(\sum_{ k=1}^{K-1}-x_{k}p_{k}-x_{K}\bigg{(}\alpha-\sum_{k=1}^{K-1}p_{k}\bigg{)}\right) =\sum_{k=1}^{K-1}(x_{K}-x_{k})\frac{p_{k}}{\alpha}-x_{K},\  
+
+
+
+\[E_{Q}(X)=\sum_{k=1}^{N}x_{k}q_{k}=\sum_{k=1}^{K-1}-(x_{K}-x_{k}) q_{k}+x_{K}+\sum_{k=K+1}^{N}(x_{k}-x_{K})q_{k}.\  
+
+(a) Suppose that
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X)\leq 0\)and take
+ \(Q\in\mathcal{P}_{\alpha}\). As \(x_{K}-x_{k}>0\)and
+ 
+
+\(q_{k}\leq\frac{p_{k}}{\alpha}\)for every \(k\in\{1,\dots,K-1\}\) and \(x_{k}-x_{K}>0\)for every
+ \(k\in\{K+1,\dots,N\}\)and
+ give
+ \[E_{Q}(X)\geq E_{Q}(X)+\sum_{k=K+1}^{N}-(x_{k}-x_{K})q_{k}=\sum_{k=1}^{K-1}-(x_ {K}-x_{k})q_{k}+x_{K}\geq-\mathop{\rm ES}\nolimits_{\alpha}(X)\geq 0.\]  (b) Suppose that
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X)>0\). We always find
+ \(Q\in\mathcal{P}_{\alpha}\) such that 
+
+\(q_{k}=\frac{1}{\alpha}p_{k}\) for \(k\in\{1,\ldots,K-1\}\)and \(q_{k}=0\)for
+ \(k\in\{K+1,\ldots,N\}\)together with
+ give
+ 
+
+\[E_{Q}(X)=\sum_{k=1}^{K-1}-(x_{K}-x_{k})q_{k}+x_{K}=\sum_{k=1}^{K-1}-(x_{K}-x_{ k})\frac{p_{k}}{\alpha}+x_{K}=-\mathop{\rm ES}\nolimits_{\alpha}(X)<0.\]  
+
+**Step 2: Bounded random variables** . Let \(X\in L^{\infty}\). Below we use the elementary fact that \(X\) can be approximated uniformly from above by discrete random variables. 
+
+(a) Suppose that
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X)\leq 0\)but assume there is
+ \(Q\in\mathcal{P}_{\alpha}\) with \(E_{Q}(X)<0\). Then, we find a
+ discrete random variable \(X^{\prime}\)satisfying \(X-\frac{E_{Q}(X)}{2}\geq X^{\prime}\geq X\). This yields \(E_{Q}(X^{\prime})\leq\frac{E_{Q}(X)}{2}<0\)and
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X^{\prime})\leq\mathop{\rm ES}\nolimits_{ \alpha}(X)\leq 0\)by monotonicity of
+ \(\mathop{\rm ES}\nolimits_{\alpha}\), which contradicts point (a) in Step 1. 
+
+(b) If
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X)>0\), then there exists a discrete random variable
+ \(X^{\prime}\)with \(X+\frac{\mathop{\rm ES}\nolimits_{\alpha}(X)}{2}\geq X^{\prime}\geq X\). As a result,
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X^{\prime})\geq\frac{\mathop{\rm ES} \nolimits_{\alpha}(X)}{2}>0\)by monotonicity and cash invariance of
+ \(\mathop{\rm ES}\nolimits_{\alpha}\). It follows from point (b) in Step 1 that \(E_{Q}(X)\leq E_{Q}(X^{\prime})<0\)for some
+ \(Q\in\mathcal{P}_{\alpha}\). 
+
+**Step 3: Integrable random variables** . Let \(X\in L^{1}\)and for all \(m,n\in\mathbb{N}\) define \(X_{m,n}:=\max\{\min\{X,m\},-n\}\in L^{\infty}\). It follows from dominated convergence that \(E_{P}(|X-X_{m,n}|)\to 0\). As
+ for every \(Q\in\mathcal{P}_{\alpha}\), we have \(\frac{\mathrm{d}Q}{\mathrm{d}P}\leq\frac{1}{\alpha}\)\(P\)-a.s., this gives \(E_{Q}(|X-X_{m,n}|)\to 0\). Below we additionally
+ (e), there exists
+ \(k\in\mathbb{N}\)such that
+ \(\mathop{\rm ES}\nolimits_{\alpha}(\min\{X,m\})=\mathop{\rm ES}\nolimits_{ \alpha}(X)\)for every
+ \(m\in\mathbb{N}\) with \(m\geq k\). 
+
+(a) Assume that
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X)\leq 0\)and take any
+ \(Q\in\mathcal{P}_{\alpha}\). For all \(m,n\in\mathbb{N}\) with \(m\geq k\) we have \(\mathop{\rm ES}\nolimits_{\alpha}(X_{m,n})\leq\mathop{\rm ES}\nolimits_{\alpha }(\min\{X,m\})=\mathop{\rm ES}\nolimits_{\alpha}(X)\leq 0\)by monotonicity of
+ \(\mathop{\rm ES}\nolimits_{\alpha}\), whence \(E_{Q}(X_{m,n})\geq 0\)by
+ (a) in Step 2. This yields \(E_{Q}(X)\geq 0\)as well.
+ 

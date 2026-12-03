@@ -1,0 +1,29 @@
+to express $\mathcal{X}$ given $n$ as $Multinomial(n, \pi)$ where $(\pi)_{I}= \frac{\lambda_I}{\Lambda}$, and update variational parameters using this auxiliary distribution [5, 37, 8, 26]:
+
+$$\begin{aligned}\gamma^{(k)}_{jr} &=& \alpha+ \sum_{\substack{i_1 i_2 \ldots i_N \in\overline{I} \\ i_k=j}} \mathcal{X}_{i_1 i_2\ldots i_n} \frac{\mathbb{G}_{Q_V} \big[\prod_{s=1}^{N} a^{(s)}_{i_sr}\big]}{\sum_{t=1}^{R} \mathbb{G}_{Q_V}\big[\prod_{s=1}^{N} a^{(s)}_{i_st}\big]}, \\ \delta^{(k)}_{jr} & = & \alpha\beta^{(k)} + \sum_{i_1 i_2 \ldots i_N \in\overline{I}} E_{Q_V} \big[ \prod_{ 1\leq s \neq k \leq N}a^{(s)}_{i_sr}~\big],\end{aligned}$$
+
+where $E_{Q_V}[.]$ and $\mathbb{G}_{Q_V}=exp(E_{Q_V}[log(.)])$ denote arithmetic and geometric expectations. Since $Q_V$ is fully factorized, the expectations in Equations (3.4) and (3.5) can be expressed as a product of individual expectations [5]. Specifically, for $a^{(s)}_{i_sr},$
+
+$$E_{Q_V}[a^{(s)}_{i_sr}]=\frac{\gamma^{(s)}_{i_sr} }{\delta^{(s)}_{i_sr}}~~\text{and}~~\mathbb{G}_{Q_V}[a^{(s)}_{i_sr}]=\frac{exp(\Psi(\gamma^{(s)}_{i_sr} ))}{\delta^{(s)}_{i_sr}},$$
+
+where $\Psi$ is the digamma function (logarithmic derivative of the gamma function). An empirical Bayes approach can be used to update the hyperparameters $\beta^{(k)}, 1\leq k \leq N$, in conjunction with the variational parameters [8, 5]:
+
+$$\beta^{(k)}= \big( \sum_{j=1}^{I_j} \sum_{r=1}^{R} \mathbb{E}_{Q_V}[a^{(k)}_{jr}]\big)^{-1}.$$
+
+The variational inference algorithm for BPTF is fully specified by the set of update equations Equations (3.4), (3.5), and (3.7).
+
+### 3.2 Zero-inflated Poisson tensor factorization (ZIPTF)
+
+Poisson models may not always be sufficient to model count data with excess zeros, and zero-inflated models can often provide a better fit [27, 39]. The Zero-Inflated Poisson (ZIP) model assumes that the counts in the tensor $\mathcal{X}$ can be modeled as a mixture of a point mass at zero and a Poisson distribution with parameter $\lambda$. Let $\mathcal{X}$ be a count data in $\mathbb{R}^{I_1 \times I_2 \ldots\times I_N}.$ We define the index set $\overline{I}$ as the collection of all possible indices, i.e., $\overline{I}=\{ i_1i_2 \ldots i_N~:~1 \leq i_j \leq I_j,~1\leq j\leq N\}.$ We say $\mathcal{X}$ has Zero-inflated Poisson (ZIP) distribution if for every $I \in\overline{I}:$
+
+$$P(\mathcal{X}_{I}=x_{I})= p_I {\mathbb{1}_{x_{I}=0}} + (1-p_I) \frac{e^{-\lambda} \lambda^{x_{I}} }{x_{I}!},$$
+
+where the outcome variable $x_I$ has non-negative integer values, $\lambda_I$ is the expected Poisson count, and $p_I$ is the *probability of extra zeros* [27]. As an abbreviation, we write it as $\mathcal{X}_I \sim ZIP (\lambda_I, p_I).$ The ZIP can be considered as the *product* of a Poisson random variable $\mathcal{Y}_{I} \sim Poisson(\lambda_I)$ and an independent Bernoulli variable $\Phi_I \sim Bernoulli(p_I)$ [11]. The Bernoulli variable $\Phi_I$ takes the value of $1$ when $\mathcal{X}_{I}$ is equal to $0$, due to the Bernoulli component, and takes the value of $0$ otherwise.
+
+We consider the low rank $R \geq1$ decomposition of the zero-inflated count tensor $\mathcal{X} :$
+
+$$\mathcal{X} \approx\sum_{r=1}^{R} a^{(1)}_{r}\otimes a^{(2)}_{r} \otimes\dots\otimes a^{(N)}_{r}.$$
+
+Hence, for $I=i_1 i_2\ldots i_N$, the reconstruction $\sum_{r=1}^{R} a^{(1)}_{i_1r} a^{(2)}_{i_2r} \ldots a^{(N)}_{i{N}r}$ can be interpreted as the mean of the distribution from which the observed count $\mathcal{X}_{I}$ is assumed to be sampled. Then we have:
+
+$$\mathcal{X}_{I} \sim ZIP (\lambda_I= \sum_{r=1}^{R} a^{(1)}_{i_1r} a^{(2)}_{i_2r} \ldots a^{(N)}_{i{N}r}, p_{I}).$$

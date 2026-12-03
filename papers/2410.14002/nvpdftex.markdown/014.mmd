@@ -1,0 +1,29 @@
+Therefore,
+
+\(\widetilde{\mathrm{TSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})=\mathbb{E}\left[\sum_{i=1}^n\left(\tilde{y}-\bar{\tilde{y}}\right)^2|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]\)<br>
+\(=\mathbb{E}\left[\sum_{i=1}^n\left(\tilde{e}(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)^2|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]\)<br>
+\(+\sum_{i=1}^n\left(\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\mu(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)^2\)<br>
+\(=\widetilde{\mathrm{RSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})+\widetilde{\mathrm{ESS}}(\tilde{b},\theta|\mathbf{X}).\)
+
+## B Relation with the Gelman et al. (2019) _R_<sup>2</sup>
+
+Since
+
+\(\mathbb{E}\left[\left(\tilde{e}(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)^2\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]\)<br>
+\(=\mathbb{V}\mathrm{ar}\left[\tilde{e}(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta,\tilde{b},\gamma)\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]\)<br>
+\(=\mathbb{V}\mathrm{ar}\left[\tilde{y}-\bar{\tilde{y}}\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right],\)
+
+we have
+
+\(\widetilde{\mathrm{RSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})=\mathbb{E}\left[\sum_{i=1}^n\left(\tilde{e}(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)^2|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]\)<br>
+\(=\sum_{i=1}^n\mathbb{V}\mathrm{ar}\left[\tilde{y}-\bar{\tilde{y}}\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right].\)
+
+However,
+
+\(\mathbb{V}\mathrm{ar}\left[\tilde{y}-\bar{\tilde{y}}\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]=\mathbb{V}\mathrm{ar}\left[\tilde{y}\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]+\mathbb{V}\mathrm{ar}\left[\bar{\tilde{y}}\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]\)<br>
+\(-2\mathbb{C}\mathrm{ov}\left[\tilde{y},\bar{\tilde{y}}\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]\)<br>
+\(=\sigma^2(\mathbf{x}_i,\beta,\phi,\tilde{b},\gamma)+\frac{1}{n^2}\sum_{i=1}^n\sigma^2(\mathbf{x}_i,\beta,\phi,\tilde{b},\gamma)\)<br>
+\(-\frac{2}{n}\sigma^2(\mathbf{x}_i,\beta,\phi,\tilde{b},\gamma)\)<br>
+\(=\frac{n-2}{n}\sigma^2(\mathbf{x}_i,\beta,\phi,\tilde{b},\gamma)+\frac{1}{n^2}\sum_{i=1}^n\sigma^2(\mathbf{x}_i,\beta,\phi,\tilde{b},\gamma).\)
+
+14

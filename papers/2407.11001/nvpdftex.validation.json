@@ -1,0 +1,128 @@
+{
+  "markdown": "out/papers/2407.11001/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 6,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the title, author block, abstract, section heading and both body paragraphs against the page, and they match. The extraction keeps the italic emphasis on 'compositionality' and the page number. I found no missing, added, garbled or misordered text. The email and affiliation placement is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact: \"well- defined\" has a spurious space after the hyphen. The page shows \"well-defined\", hyphenated across a line break."
+        }
+      ],
+      "analysis": "The extraction matches the page text, bullets, heading, paragraphs and order. The one defect is in the first paragraph of section 2. The page breaks the word \"well-defined\" across a line, and the extraction renders it as \"well- defined\" with a stray space. Everything else is accurate, including the italics and the page number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The italic word 'refinement' is misspelled as '_refinment_' in the extraction. The page shows 'refinement'."
+        }
+      ],
+      "analysis": "The extraction matches the page in reading order: Figure 1, the paragraph, Figure 2 with its caption, the refinement paragraph, then the page number. The captions and body text are otherwise faithful. The one discrepancy is that the extraction spells the italic word 'refinment', while the page reads 'refinement'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text paragraph by paragraph. It matches: the opening paragraph, the compositionality paragraph, the section and subsection headings, the LLM paragraph, the figure caption, and the three numbered list items. The emphasis on tokenizer, embedding, byte pair encoding, generating and causal is preserved. The `<graphics>` placeholder with 'A B' stands in for the figure, which is acceptable. I found no missing, spurious, or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break artifact: \"task- specific\" has a stray space; it should be \"task-specific\"."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, headings, bullets, emphasis and reading order. The one defect is \"task- specific\". On the page this is \"task-\" at a line end followed by \"specific\" on the next line, so the extraction left a stray space inside the compound word. \"compute vision model\" also appears on the page, so it is not an extraction error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has the figure placeholder and caption, the continuation paragraph, the intro paragraph, the two numbered list items, the Figure 5 paragraph, and the final paragraph, all in the same order as the page. The text is accurate, and the page number is included, which is optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The figure is represented by a placeholder, which is acceptable. The caption, the PEFT/LoRA paragraph, the section 3.4 heading and text, the 3.4.1 heading and paragraph, and the page number all match the page text. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphen artifact: 'decoder- LLM' has a spurious space; it should be 'decoder-LLM'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphen artifact: 'encoder- decoder transformer' has a spurious space; it should be 'encoder-decoder transformer'."
+        }
+      ],
+      "analysis": "I compared the extraction with the page. The figure placeholder, caption, both RAG paragraphs, and the 3.4.2 and 3.4.3 sections are all present, in the right order, with matching headings. The only differences are two stray spaces where a line break fell after a hyphen on the page. 'decoder- LLM' should be 'decoder-LLM', and 'encoder- decoder transformer' should be 'encoder-decoder transformer'. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The extraction matches the page. Figure 7 and its caption are present. The paragraph, the Figure 8 caption, the ImaGen paragraph, the section 4 heading and both section paragraphs all match the page text. The only small difference is the hyphenated 'GenAISys- based', which the page breaks across a line as 'GenAISys-' and 'based'. That is a trivial artifact. The 'A B' labels from Figure 8 are included as graphic content. The reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The four body paragraphs (Second, Third, Fourth, Overall) match the page. The Acknowledgments section matches. All eight reference entries are present and in order, with the same wording, arXiv numbers and years. The italics on the venue names match the page. The running page number 10 is included. The only difference is that the Bereska title has a hyphen where the page has an en dash ('safety–a review'), which is trivial. Nothing is missing, added, or out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact in the Lewis et al. entry: 'knowledge- intensive nlp tasks' has a stray space. The page reads 'knowledge-intensive'."
+        }
+      ],
+      "analysis": "All 18 references and the page number appear in the extraction, in the same order as on the page. Italics for venue names and code formatting for URLs match. The one text error is in the Lewis et al. entry. The page shows the line-break compound 'knowledge-' / 'intensive' as 'knowledge-intensive'. The extraction has 'knowledge- intensive', with a stray space. The OpenAI URL also has a space after 'CorpusID:', which comes from the line break on the page, but this is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The page shows four reference entries and the page number 12. The extraction has all four entries with the same text, the same italics for titles and journals, and the page number. It uses a hyphen in 960-972 where the page shows an en dash, which is trivial. I found no missing, spurious, or misordered content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 12,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 7,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

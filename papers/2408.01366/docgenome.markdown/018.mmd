@@ -1,0 +1,23 @@
+\caption{\textbf{An example of automatic stage labeling by LLM.} We provide the \textcolor[RGB]{197,90,17}{task setup}, \textcolor[RGB]{84,130,53}{robot action space} and an \textcolor[RGB]{46,117,182}{compressed target action sequence} to the LLM to obtain the stage labels.}
+
+The results in Tab.~\ref{tab:diffusion-supp}  show that replacing the policy network in the Concat baseline with the Diffusion Policy leads to a significant performance improvement, but there is still a gap compared to MS-Bot. This is because the Diffusion Policy still lacks an explicit feature fusion module (apart from simple concatenation). The fusion of multi-sensory features in this baseline still occurs within the policy network, similar to the concat baseline, albeit with a more capable policy network. After further replacing its fusion module with our proposed stage-guided dynamic fusion, it achieves performance comparable to MS-Bot. This demonstrates that our proposed explicit stage understanding and stage-guided dynamic fusion are still effective for models with more powerful policy networks. Our proposed fusion module can help the policy network focus more on generating actions using the already fused multi-sensor features. However, under the same conditions of using stage-guided dynamic fusion, the model with diffusion policy as the policy network does not outperform the model with MLP. We think this may be due to the relatively small scale of data in this task, which does not allow the Diffusion Policy to fully leverage its advantages.
+
+\section{Comparison with Stage-Aware and Context-Aware Baselines}
+
+\begin{tabular}{cc}
+\toprule
+Method 	&Success Rate \\
+\midrule
+Concat & 7/15\\
+MULSA & 11/15 \\
+\midrule
+Concat + Stage Auxiliary Task & 9/15	 \\
+MULSA + Stage Auxiliary Task & 11/15	 \\
+MULSA + Observation Context	& 11/15	 \\
+\midrule
+MS-Bot & \textbf{13/15}\\
+\bottomrule
+
+\end{tabular}
+
+\caption{Comparison of performance with stage-aware and context-aware baselines on the peg insertion with keyway task. We introduced stage prediction auxiliary tasks and multi-sensory observation context into the Concat and MULSA baselines for a more comprehensive comparison.}

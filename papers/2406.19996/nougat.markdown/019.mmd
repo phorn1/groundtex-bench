@@ -1,0 +1,25 @@
+where \(W\) is the weighting (i.e. kernel) function within a zone of influence around the point \(x\), that is determined by the smoothing length \(h\). The value of a function at a point is thus given by an interpolation over neighbouring particles, weighted by the kernel function. Kernels are designed to have compact support as controlled by the smoothing length.
+
+The discrete approximation of Equation 25 is the standard SPH summation of the form
+
+\[\langle f(x)\rangle=\sum^{N}_{j}f(x_{j})W(x-x_{j},h)V_{j},\] (26)
+
+where \(\langle\rangle\) indicates an interpolated value. This can be further simplified to
+
+\[f(x_{i})=\sum_{j}^{N}\frac{m_{j}}{\rho_{j}}f_{j}W_{ij},\] (27)
+
+where the volume \(V_{j}\) is expressed in terms of mass and density, \(W_{ij}=W(x_{i}-x_{j},h)\), \(f_{j}=f(x_{j})\) and the \(\langle\rangle\) has been dropped for convenience. Using this summation it is possible to arrive at the following expressions for gradient and Laplacian operators [4, 5],
+
+\[\nabla\phi_{i}=-\sum_{j}^{N}V_{j}(\phi_{i}-\phi_{j})\nabla_{i}W_{ij},\] (28)
+
+\[(\nabla\cdot a\nabla\mathbf{b})_{i}=\sum_{j}^{N}\frac{m_{j}(a_{i}+a_{j})x_{ij} \cdot\nabla_{i}W_{ij}}{\rho_{j}(r_{ij}^{2}+\eta^{2})}\mathbf{b}_{ij},\] (29)
+
+where \(\eta\) is a small parameter used to avoid singularities. Substituting this expression for the laplacian into Equation 22 results in a LSP of the form \(\mathbf{A}\vec{P}=\vec{b}\), where the known vector \(\vec{b}\) contains the divergence of the velocity field and the matrix \(\mathbf{A}\) represents particle-particle interactions. Each row of this matrix correponds to a particular particle and each column for that row represents an interaction with a neighbour. As the particles keep on moving and their zone of influence changes, this matrix needs to be updated and solved again to ensure the correct pressure is being used for the projection in Equation 23.
+
+## Supplementary D
+
+
+
+An advantage of our proposed predictor-corrector approach lies in its ability to operate asynchronously across heterogeneous hardware configurations. This effectiveness stems from utilizing the quantum processing unit (QPU) as a specialized tool designated solely for specific tasks, while the main body of the algorithm continues to execute on classical processing units (CPUs). In practice, this could involve resolving Equations 20-24 on the CPUs, without concurrently updating the pressure per Equation 22. Consequently, the classical portion
+
+Figure 8: Illustration of asynchronous predictor-corrector framework. The CPU (blue) proceeds with the ISPH algorithm without updating pressure by default. At each time step, a QPU (red) asynchronously evaluates whether a pressure correction is needed or not and feeds forward the decision for the next time step to the CPU stack. This can then result in a subsequent recalculation of the pressure if needed, as indicated by the dotted arrows. As such, there is no need for the CPUs to wait on a decision from the _predictor_ component of our predictor-corrector.

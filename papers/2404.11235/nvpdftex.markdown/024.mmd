@@ -1,0 +1,41 @@
+## 4.1 Dividend Discount Model
+
+Before we move to the numerical results, we provide a brief review of the dividend discount model (DDM), which is useful for the numerical results. Let us assume that there are _m_ companies, and the companies will not default in the future. For DDM with default risk, we refer to Battulga et al. (2022). As mentioned before, the basic idea of all DDMs is that the market price of a stock equals the sum of the stock’s next period price and dividend discounted at the required rate of return. Therefore, for successive prices of _i_-th company, the following relation holds
+
+\(P_{i,t}=(1+k_{i,t})P_{i,t-1}-d_{i,t},i=1,\dots,m,t=1,2,\dots,\) (146)
+
+where _k<sub>i,t</sub>_ is the required rate of return on stock, _P<sub>i,t</sub>_ is the stock price, and _d<sub>i,t</sub>_ is the dividend, respectively, at time _t_ of _i_-th company. In vector form, the above equation is written by
+
+\(P_t=(i_m+k_t)\odot P_{t-1}-d_t,t=1,2,\dots,\) (147)
+
+where \(k_{s_t}:=(k_{1,t},\dots,k_{m,t})'\) is an \((m\times 1)\) vector of the required rate of returns on stocks at time _t_, \(P_t:=(P_{1,t},\dots,P_{m,t})'\) is an \((m\times 1)\) price vector at time _t_, and \(d_t:=(d_{1,t},\dots,d_{m,t})'\) is an \((m\times 1)\) dividend vector at time _t_ of the companies. On the other hand, we assume that a dividend of _i_-th company is proportional to stock price of the company. To price dividend paying option, Merton (1974) used the assumption. Consequently, dividends of the companies are modeled by
+
+\(d_t=\alpha_t\odot P_{t-1},t=1,2,\dots,\) (148)
+
+where \(\alpha_t=(\alpha_{1,t},\dots,\alpha_{m,t})'\) is an \((m\times 1)\) vector of dividend-to-price ratios at time _t_ of the companies. Consequently, by equation (147) and (148), the price vector at time _t_ is written by
+
+\(P_t=(i_m+k_t-\alpha_t)P_{t-1}.\) (149)
+
+To the vector of dividend-to-price ratios take positive values, instead of equation (148), we work a vector of log dividend-to-price ratios, which is given by the following equation
+
+\(\tilde{d}_t=\tilde{\alpha}_t-\tilde{P}_{t-1},\) (150)
+
+where \(\tilde{d}_t:=\mathrm{ln}(d_t)\) is an \((m\times 1)\) log dividend vector at time _t_, \(\tilde{P}_{t-1}:=\mathrm{ln}(P_{t-1})\) is an \((m\times 1)\) log price vector at time _t_-1, \(\tilde{\alpha}_t\) is the \((m\times 1)\) vector of log dividend-to-price ratios at time _t_. As a result, equation (149) becomes
+
+\(P_t=\big(i_m+k_t-\mathrm{exp}\{\tilde{\alpha}_t\}\big)P_{t-1}.\) (151)
+
+It follows from equations (147) and (150) that for _t_=1_,_2_,..._ , vectors of the required rate of returns and log dividend-to-price ratios of the companies are obtained by
+
+\(k_t=(P_t+d_t)\oslash P_{t-1}-i_m\) (152)
+
+and
+
+\(\tilde{\alpha}_t=\mathrm{ln}(d_t\oslash P_{t-1}),\) (153)
+
+respectively. By repeating equation (151), for _t_=0_,_1_,..._ and _r_=0_,_1_,...,_ we obtain the price vectors at time _t_+_r_ of the companies
+
+\(P_{t+r}=\prod_{j=1}^r\big(i_m+k_{t+j}-\mathrm{exp}\{\tilde{\alpha}_{t+j}\}\big)\odot P_t,\) (154)
+
+where for _q_=1_,_2_,..._ and generic (\(m\times 1\)) vectors _o_<sub>1</sub>_,...,o<sub>q</sub>_, \(\prod_{j=1}^qo_j=o_1\odot\cdots\odot o_q\) is an element-wise product of the vectors _o_<sub>1</sub>_,...,o<sub>q</sub>_ and with convention \(\prod_{j=q}^{q-1}o_j=i_m\).
+
+24

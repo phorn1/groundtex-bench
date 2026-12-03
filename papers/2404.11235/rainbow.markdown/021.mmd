@@ -1,0 +1,58 @@
+Similar to equation (37), for \(u=t+1,\dots,T\), we denote a position of the regime \(s_{u}(\ell)\)in the regime
+ vector  \(\hat{\beta}(\ell)\)\(\hat{\beta}(\ell)\)by
+ \(o_{\ell}(\ell)\). Let us define a matrix
+ Dβ^⁢(ℓ):=[jot+1⁢(ℓ):…:joT⁢(ℓ)]′, where \(j_{o}(\ell)\)is an (
+ \(r_{\beta(\ell)}\times 1\))
+ unit vector, whose \(o\)–th element 1 and others 0. Then, one revives the vector \(\pi_{\bar{s}_{t}^{c}(\ell)}=\big{(}D_{\hat{\beta}(\ell)}\otimes I_{nd}\big{)} \pi_{\hat{\beta}(\ell)}\)and matrix 
+
+\[\Sigma_{\bar{s}_{t}^{c}(\ell)}=\text{diag}\big{\{}\big{(}(D_{\hat{\beta}(\ell) }\otimes I_{n})\Sigma_{\hat{\beta}(\ell)}\big{)}_{1},\dots,\big{(}(D_{\hat{ \beta}(\ell)}\otimes I_{n})\Sigma_{\hat{\beta}(\ell)}\big{)}_{T}\big{\}}.\] (127)  
+
+Fourth, we consider a simulation method that generate the regime vector
+ \(\bar{y}_{t}^{c}(\ell)\)\(\bar{y}_{t}^{c}(\ell)\)from the density
+ function \(f(\bar{y}_{t}^{c}|\pi_{\beta},\Sigma_{\beta},s,\mathcal{F}_{t})\). Let us assume that
+ 
+
+\[\varphi_{s}=\begin{bmatrix}\varphi_{1,\bar{s}_{t}}\\ \varphi_{2,\bar{s}_{t}^{c}}\end{bmatrix}~{}~{}~{}\text{and}~{}~{}~{}\Psi_{s}= \begin{bmatrix}\Psi_{11,\bar{s}_{t}}&0\\ \Psi_{21,\bar{s}_{t}^{c}}&\Psi_{22,\bar{s}_{t}^{c}}\end{bmatrix}\] (128)  
+
+are partitions of the vector \(\varphi_{s}\)and matrix
+ \(\Psi_{s}\), corresponding to random sub vectors
+ \(\bar{y}_{t}\)\(\bar{y}_{t}\)and
+ \(\bar{y}_{t}^{c}\)\(\bar{y}_{t}^{c}\)of the random vector \(y\). Then, due to Battulga (2024b), a distribution of the random vector
+ \(\bar{y}_{t}^{c}\)\(\bar{y}_{t}^{c}\)is given by 
+
+\[\bar{y}_{t}^{c}~{}|~{}\pi_{\beta},\Sigma_{\beta},s,\mathcal{F}_{t} \sim \mathcal{N}\Big{(}\Psi_{22,\bar{s}_{t}^{c}}^{-1}\big{(}\varphi_{2 ,\bar{s}_{t}^{c}}-\Psi_{21,\bar{s}_{t}^{c}}\bar{y}_{t}\big{)},\Psi_{22,\bar{s} _{t}^{c}}^{-1}\Sigma_{\bar{s}_{t}^{c}}(\Psi_{22,\bar{s}_{t}^{c}}^{-1})^{\prime }\Big{)},\] (129)  \[\bar{y}_{t}^{c}~{}|~{}\pi_{\beta},\Sigma_{\beta},s,\mathcal{F}_{t} \sim \mathcal{N}\Big{(}\Psi_{22,\bar{s}_{t}^{c}}^{-1}\big{(}\varphi_{2 ,\bar{s}_{t}^{c}}-\Psi_{21,\bar{s}_{t}^{c}}\bar{y}_{t}\big{)},\Psi_{22,\bar{s} _{t}^{c}}^{-1}\Sigma_{\bar{s}_{t}^{c}}(\Psi_{22,\bar{s}_{t}^{c}}^{-1})^{\prime }\Big{)},\] (129)  
+
+where
+ \(\Sigma_{\bar{s}_{t}^{c}}=\text{diag}\{\Sigma_{s_{t+1}},\dots,\Sigma_{s_{T}}\}\)is an
+ \(([n(T-t)]\times[n(T-t)])\)block diagonal matrix, corresponding
+ to the regime vector
+ \(\bar{s}_{t}^{c}\)\(\bar{s}_{t}^{c}\). Thus, a simulation method that generate the vector of endogenous variables \(\bar{y}_{t}^{c}(\ell)\)\(\bar{y}_{t}^{c}(\ell)\)for given
+ \(\pi_{\bar{s}_{t}(\ell)}(\ell)\),
+ \(\Sigma_{\bar{s}_{t}(\ell)}(\ell)\),
+ \(s(\ell)\), and
+ \(\mathcal{F}_{t}\)as follows: 
+
+
+* generate
+ \(\bar{y}_{t}^{c}(\ell)\)\(\bar{y}_{t}^{c}(\ell)\)from
+ \(\mathcal{N}\Big{(}\Psi_{22,\bar{s}_{t}^{c}(\ell)}^{-1}\big{(}\varphi_{2,\bar{s }_{t}^{c}(\ell)}-\Psi_{21,\bar{s}_{t}^{c}(\ell)}\bar{y}_{t}\big{)},\Psi_{22, \bar{s}_{t}^{c}(\ell)}^{-1}\Sigma_{\bar{s}_{t}^{c}(\ell)}(\ell)\big{(}\Psi_{22 ,\bar{s}_{t}^{c}(\ell)}^{-1}\big{)}^{\prime}\Big{)},\)
+
+where the matrix
+ \(\Psi_{22,\bar{s}_{t}^{c}(\ell)}\) and vector \(\varphi_{\bar{s}_{t}^{c}(\ell)}-\Psi_{21,\bar{s}_{t}^{c}(\ell)}\bar{y}_{t}\) are given by 
+
+\[\Psi_{22,\bar{s}_{t}^{c}(\ell)}:=\begin{bmatrix}I_{n}&0&\dots&0&\dots&0&0\\ -A_{1,s_{t+2}(\ell)}&I_{n}&\dots&0&\dots&0&0\\ \vdots&\vdots&\dots&\vdots&\dots&\vdots&\vdots\\ 0&0&\dots&-A_{p-1,s_{T-1}(\ell)}&\dots&I_{n}&0\\ 0&0&\dots&-A_{p,s_{T}(\ell)}&\dots&-A_{1,s_{T}(\ell)}&I_{n}\end{bmatrix}\] (130)  
+
+and 
+
+\[\varphi_{2,\bar{s}_{t}^{c}(\ell)}-\Psi_{21,\bar{s}_{t}^{c}(\ell)}\bar{y}_{t}:= \begin{bmatrix}A_{0,s_{t+1}(\ell)}\psi_{t+1}+A_{1,s_{t+1}(\ell)}y_{t}+\dots+A_ {p,s_{t+1}(\ell)}y_{t+1-p}\\ A_{0,s_{t+2}(\ell)}\psi_{t+2}+A_{2,s_{t+2}(\ell)}y_{t}+\dots+A_{p,s_{t+2}(\ell )}y_{t+2-p}\\ \vdots\\ A_{0,s_{T-1}(\ell)}\psi_{T-1}\\ A_{0,s_{T}(\ell)}\psi_{T}\end{bmatrix}\] (131)  
+
+and they are obtained from the vector \(\pi_{\bar{s}_{t}^{c}(\ell)}(\ell)\). It should be noted that traditional methods that
+ generate the vector
+ \(\bar{y}_{t}^{c}\)\(\bar{y}_{t}^{c}\)are based on an iterative method for \(y_{t+1},\dots,y_{T}\)by generating \(\xi_{t+1},\dots,\xi_{T}\), see Karlsson (2013). As a result, if \(T-t\) is large, the simulation method reduces the computational burden that generates the random vector
+ \(\bar{y}_{t}^{c}\)\(\bar{y}_{t}^{c}\)as compared to the traditional algorithms. 
+
+#### Importance Sampling Method 
+
+Now, we consider the importance sampling method for the Bayesian MS–VAR process. We estimate a probability of a rare event, corresponding to the endogenous variables by the important sampling method. In the importance sampling method, one changes the real probability measure \(\mathbb{P}\). The new probability measure  \(\tilde{\mathbb{P}}\)\(\tilde{\mathbb{P}}\) must be chosen that the rare event more frequently comes from than the real probability measure \(\mathbb{P}\). Let \(f(y,\pi_{\hat{s}},\Sigma_{\hat{s}},s,\mathsf{P}|\mathcal{F}_{0})\)and
+ \(\tilde{f}(y,\pi_{\hat{s}},\Sigma_{\hat{s}},s,\mathsf{P}|\mathcal{F}_{0})\)\(\tilde{f}(y,\pi_{\hat{s}},\Sigma_{\hat{s}},s,\mathsf{P}|\mathcal{F}_{0})\)be joint density functions
+ 

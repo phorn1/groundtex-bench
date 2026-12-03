@@ -1,0 +1,25 @@
+\textbf{Motivation and Applications.} One might ask: \textit{Why care about this new proof technique?} Here are our reasons. First, each new analysis of TD learning - like ours - sheds new insights into the dynamics of a rather complex stochastic process. Second, as we discuss in Section~\ref{sec:applications}, the scope of our inductive proof technique extends well beyond \texttt{TD}(0) to a much broader class of general (potentially nonlinear) stochastic approximation schemes that include the \texttt{TD}($\lambda$) family (with linear function approximation) and variants of Q-learning as special cases. Finally, perhaps the most compelling reason is the following. Iterative optimization algorithms like SGD form the cornerstone of almost all large-scale machine learning applications for a reason: SGD is \emph{provably robust} to a variety of structured perturbations that invariably show up in these applications, e.g., delays, asynchrony, quantization and compression errors, and adversarial corruption~\cite{arjevani, stich2020comm}. However, it remains poorly understood whether even basic reinforcement learning (RL) algorithms like the TD methods are robust to similar perturbations. In principle, one can view the effect of these perturbations as a disturbance (potentially iterate-dependent) to the nominal dynamics, much like the effect of Markovian noise. Lumping all the disturbances together, a natural next step could then be to apply the inductive proof technique we outlined earlier. In a companion paper~\cite{delayedSA}, we show that this approach is essential to deriving tight rates for a broad class of stochastic approximation algorithms perturbed by time-varying delays and Markovian noise - a challenging setting that was previously unexplored. In Section~\ref{sec:applications}, we also explain that it is unclear whether the existing approach in~\cite{srikant2019finite} can handle such time-varying delays; in fact, this was precisely the motivation for developing the technique in this paper. Thus, we believe that the simplicity of our approach can help reason about the robustness of various complex stochastic approximation algorithms, beyond what we cover in this note. 
+
+\section{Background on TD Learning}
+
+
+In this section, we set up notation and provide the necessary technical background. Given a positive integer $n$, we use $[n]$ to denote the set $\{1, 2, \ldots, n\}.$ Unless otherwise stated, we will use $\Vert \cdot \Vert$ to denote the standard Euclidean norm. We consider a Markov Decision Process (MDP) 
+denoted by $\mc{M}=(\mc{S},\mc{A},\mc{P},\mc{R},\gamma)$,  where $\mc{S}$ is a finite state space of size $n$, $\mc{A}$ is a finite action space, $\mc{P}$ is a set of action-dependent Markov transition kernels, $\mc{R}$ is a reward function, and $\gamma \in (0,1)$ is the discount factor. A deterministic policy $\mu: \mc{S} \rightarrow \mc{A}$ is a mapping from the states to the actions. When a fixed policy $\mu$ interacts with the underlying MDP, it generates a Markov reward process (MRP) characterized by a transition matrix $P_{\mu}$, and a reward function $R_{\mu}$. At a given state $s$, upon playing the action $\mu(s)$, an agent receives an expected instantaneous reward denoted by $R_{\mu}(s)$, and its probability of transitioning from state $s$ to state $s'$ is given by $P_{\mu}(s,s')$. 
+The discounted expected cumulative reward obtained by playing policy $\mu$ starting from initial state $s$ is given by:
+
+
+\begin{equation}
+    V_{\mu}(s) = \mathbb{E}\left[ \sum_{t=0}^{\infty}\gamma^t R_{\mu}(s_t) | s_0 = s \right],
+\label{eqn:v_cum}
+\end{equation}
+
+
+where $s_t$ represents the state of the Markov chain (induced by $\mu$) at time $t$, when initiated from $s_0=s$. In essence, the value function $V_\mu$ measures the ``goodness" of the policy $\mu$, and the central goal in RL is to find an optimal policy that simultaneously maximizes $V_\mu(s), \forall s \in \mathcal{S}.$ For an MDP with finite state and action spaces, such a (deterministic) optimal policy is known to always exist~\cite{puterman}. We will primarily focus on the simpler task of \textit{policy evaluation}, where the goal is to evaluate the value function $V_{\mu}$ corresponding to a fixed policy $\mu$.\footnote{Later in Section~\ref{sec:applications}, we will comment on how our developments also aid the problem of finding the optimal policy.} It is well-known \cite{tsitsiklisroy} that $V_\mu$ is the fixed point of the policy-specific Bellman operator $\mathcal{T}_\mu:\mathbb{R}^{n} \rightarrow \mathbb{R}^{n}$, i.e., $\mathcal{T}_\mu V_\mu = V_\mu$, where for any $V \in \mathbb{R}^n$,
+
+
+\footnote{Later in Section~\ref{sec:applications}, we will comment on how our developments also aid the problem of finding the optimal policy.}
+
+\begin{equation}
+    (\mc{T}_\mu V) (s) = R_{\mu}(s)+\gamma \sum_{s'\in \mc{S}} P_{\mu}(s,s') V(s'), \hspace{1mm} \forall s \in \mc{S}.
+\label{eqn:Bellman_op}
+\end{equation}

@@ -1,0 +1,37 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+\begin{enumerate}
+		\item If $m$ and $n$ are odd, it follows that $X^{mn}-1$ and $X^s+X^t$ are coprime.
+		\item If $m$ is even, then so is $t$. Because $m,n$ are coprime it follows that $n$ and $\overline{n}$ are odd. In particular, $\nu_2(s) = \nu_2(k)$. Therefore, $\nu_2(t-s) = \min\{\nu_2(t), \nu_2(k)\}$ and $\nu_2(t) \geqslant \nu_2(m)$. Observe that
+		\begin{equation}\label{Equ:Thm47-1}
+			\begin{split}
+				\nu_2\left(\frac{mn}{\gcd(mn,t-s)}\right) &= \nu_2(m) - \min\{\nu_2(m),\nu_2(t-s)\} \\
+				&= \nu_2(m) - \min\{\nu_2(m),\nu_2(t),\nu_2(k)\} \\
+				&= \nu_2(m) - \min\{\nu_2(m),\nu_2(k)\}.
+			\end{split}
+		\end{equation}
+		From this it follows that \eqref{Equ:Thm47-1} becomes $0$ if and only if $\nu_2(m) \leqslant \nu_2(k)$.
+		\item The case $n$ even is done in the same way as (ii). In particular, $\nu_2(n) \leqslant \nu_2(\ell)$ is equivalent to $\nu_2\left(\frac{mn}{\gcd(mn,t-s)}\right) = 0$.
+	\end{enumerate}
+
+
+	Finally, the application of \Cref{Thm:Staircase-Normal} yields the desired result.
+
+
+
+	Let $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$ where $\gcd(m,n)=1$. Then $\alpha^{q^k}\beta-\alpha\beta^{q^\ell}$ is never normal over $\FF_q$.
+
+
+
+	As in the previous proof we may use that the staircase polynomial of the diamond product is given by $X^s-X^t$ for some integers $s,t$. Observe that both the staircase polynomial and $X^{mn}-1$ have a root at $1$.
+	Thus, the staircase polynomial always has a common divisor with $X^{mn}-1$.
+
+
+
+    As mentioned before, \cref{thm:albert} and \cref{prop:albert} in particular deal with the cases that the $\phi$-product is the multiplication of a semifield, which means that the binary operation $x \circ y :=\phi(x,y)$ distributes over addition and has no zero divisors; in our cases the specific semifield operation was that of a \emph{generalized twisted field}, see~\cite{albert1961generalized}. It is a natural question whether similar results are possible for other semifield multiplications. The general case is however not as straightforward: By \cref{Thm:Staircase-Normal}, we need to check if the staircase polynomial of the semifield multiplication is relatively prime to $X^{mn}-1$. For the generalized twisted fields we considered, this is comparatively easy since the staircase polynomial is a binomial and has thus a very simple structure. In the general case, the staircase polynomial of a semifield will be much more complicated. Indeed, the complexity of the staircase polynomial of a semifield multiplication is closely related to the matrix rank and BEL-rank of the semifield, for definitions see~\cite[Section 4]{lavrauw2017bel}. In~\cite{lavrauw2017bel} it is shown that the twisted fields have BEL-rank 2 (leading to a binomial for a $\phi$-product), and computational results in~\cite[Section 7]{lavrauw2017bel}  indicate that most other semifields have significantly higher matrix rank and BEL-rank, yielding more complex staircase polynomials that are harder to analyze.
+

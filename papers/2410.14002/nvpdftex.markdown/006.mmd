@@ -1,0 +1,29 @@
+### 2.3 Bayesian alternative
+
+In the Bayesian approach, the random effects **b** are treated as parameters, allowing the residual sum of squares (7) and the explained sum of squares (8) to be expressed in terms of the conditional mean \(\mu(\mathbf{x}_i,\beta,\mathbf{b},\gamma)\) and the residual \(e_i(\mathbf{x}_i,\beta,\mathbf{b},\gamma)\) instead of \(\mu(\mathbf{x}_i,\widehat{\beta})\) and \(e_i(\mathbf{x}_i,\widehat{\beta})\). In this approach, \(\mathrm{RSS}(\beta,\mathbf{b},\gamma)\) and \(\mathrm{ESS}(\beta,\mathbf{b},\gamma)\) are considered random quantities, while the total sum of squares TSS remains a constant. Within this framework, the coefficient of determination (9) can be replaced by the Bayesian version (Gelman and Pardoe, 2006)
+
+\(R_\mathrm{Bayes}^2=\mathbb{E}\left[R_\mathrm{classic}^2\big|\mathbf{y},\mathbf{X}\right]=\frac{\mathbb{E}\left[\mathrm{ESS}(\beta,\mathbf{b},\gamma)\big|\mathbf{y},\mathbf{X}\right]}{\mathrm{TSS}},\)
+
+where the numerator is the posterior mean of
+
+\(\mathrm{ESS}(\beta,\mathbf{b},\gamma)=\sum_{i=1}^n\left(\mu(\mathbf{x}_i,\beta,\mathbf{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\mu(\mathbf{x}_j,\beta,\mathbf{b},\gamma)\right)^2;\)
+
+i.e., expectation of \(\mathrm{ESS}(\beta,\mathbf{b},\gamma)\) with respect to the posterior density (5).
+
+However, as demonstrated in a toy example by Gelman et al. (2019), the posterior mean \(\mathbb{E}\left[\mathrm{ESS}(\beta,\mathbf{b},\gamma)\big|\mathbf{y},\mathbf{X}\right]\) can be larger than the total sum of squares TSS. This means that \(R_\mathrm{Bayes}^2\) can exceed one, making it impossible to interpret as the proportion of variations in the data explained by the model. In section 3 we use the posterior predictive density to provide a similar decomposition of the total sum of squares and a definition of \(R_\mathrm{Bayes}^2\) without the above limitation.
+
+## 3 Bayesian coefficient of determination
+
+The posterior predictive density
+
+\(p^\mathrm{pred}(\tilde{\mathbf{y}}|\mathbf{y},\mathbf{X})=\int\left(\prod_{i=1}^nf(\tilde{y}_i|\mathbf{x}_i,\beta,\phi,\tilde{\mathbf{b}})\right)\pi(\tilde{\mathbf{b}},\theta|\mathbf{y},\mathbf{X})\mathrm{d}\tilde{\mathbf{b}}\mathrm{d}\theta\)(10)
+
+represents the uncertainty about future observation \(\tilde{\mathbf{y}}\) for the response vector given the observed data **y** and **X**, after accounting for the uncertainty in random effects \(\tilde{\mathbf{b}}\) and model parameters \(\theta\) (see Gelman et al., 2013, Section 6.3). Note that the predictive posteior (10) assumes that given **X** and \(\theta\), the potential future response vector \(\tilde{\mathbf{y}}\) is conditionally independent of the observed response vector **y**; i.e.,
+
+\(p(\tilde{\mathbf{y}},\mathbf{y}|\mathbf{X},\theta)=p(\tilde{\mathbf{y}}|\mathbf{X},\theta)p(\mathbf{y}|\mathbf{X},\theta).\)
+
+### 3.1 Decomposition of posterior predictive variations
+
+If \(\tilde{\mathbf{y}}\) is generated from the posterior predictive distribution \(p^\mathrm{pred}(\tilde{\mathbf{y}}|\mathbf{y},\mathbf{X})\), it represents a potential new response vector with its associated random effects and parameter vector \((\tilde{\mathbf{b}},\theta)\sim\pi(\tilde{\mathbf{b}},\theta|\mathbf{y},\mathbf{X})\). In other words, \(\tilde{\mathbf{y}}\) imitates what new data might look like based on the considered model and the observed data **y** and **X**. Thus, variation of \(\tilde{\mathbf{y}}\) reflects the plausible variability in future observations, stemming not only from the randomness in the observed data but also from the uncertainty in the model’s structure.
+
+6

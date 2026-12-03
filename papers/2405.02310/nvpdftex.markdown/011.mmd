@@ -1,0 +1,41 @@
+boundary conditions, we can write the equivalent weak formulation of (4) as:
+
+\(\left(\frac{\partial^2u}{\partial t^2},v\right)+b(u,v)=0\forall v\in V,\) (5)
+
+for a bilinear form \(b(\cdot,\cdot)\) and trial space _V_ :
+
+\(b(u,v)=R^2g\left((u-h_b)\frac{\partial u}{\partial\phi},\frac{\partial v}{\partial\phi}\right)-R^2g\frac{1}{\text{cos}^2\phi_0}\left((u-h_b)\frac{\partial u}{\partial\lambda},\frac{\partial v}{\partial\lambda}\right)\forall v\in V,\) (6)
+
+Since we solve the whole Earth, there are no boundary conditions. To alleviate encountered stability issues, we also introduce a non-zero dampening term of the form \(c\frac{\partial u}{\partial t}\), where
+
+\(c=c_0\frac{h_0}{min\{h_0,h_b\}},\) (7)
+
+In deep regions of the ocean (\(h_b\checkmark h_0\)) we have _c_≈0, while in the shallow waters (_h<sub>b</sub>_≈_h_<sub>0</sub>) we have _c_≈_c_<sub>0</sub>, meaning that the damping effect is only meaningful near the shores, where we encountered numerical instabilities. In the numerical experiments presented in the paper, we used \(c_0=5\times 10^{-4}\) and _h_<sub>0</sub>=-5.
+
+Applying the Bubnov-Galerkin method results in a semi-discrete formulation,
+
+\(M\ddot{\mathbf{u}}+C\dot{\mathbf{u}}+B\mathbf{u}=0.\) (8)
+
+The first term involves the mass matrix, the second term involves the damping matrix, and the last term involves the matrix of our bilinear form. The solution vector **u** contains the coefficients of the discrete solution _u<sub>h</sub>_. We use the generalized-\(\alpha\) scheme with time step size \(\tau\). We introduce the acceleration \(\mathbf{a}=\ddot{\mathbf{u}}\) as well as we introduce the velocity \(\mathbf{v}=\dot{\mathbf{u}}\). Using this notation, we can rewrite our problem (8) into
+
+\(M\mathbf{a}+C\mathbf{v}+B\mathbf{u}=0,\) (9)
+
+The generalized-\(\alpha\) method parameterized with \(\alpha_1\), \(\alpha_2\), \(\beta\), \(\gamma\) involves the following sequence of steps
+
+\(M\mathbf{a}_{n+1-\alpha_1}+C\mathbf{v}_{n+1-\alpha_2}+B\mathbf{u}_{n+1-\alpha_f}=0,\) (10)
+
+where the symbols with fractional indices are defined as
+
+\(\mathbf{a}_{n+1-\alpha_1}=(1-\alpha_1)\mathbf{a}_{n+1}+\alpha_m\mathbf{a}_n,\mathbf{v}_{n+1-\alpha_2}=(1-\alpha_2)\mathbf{v}_{n+1}+\alpha_f\mathbf{v}_n,\mathbf{u}_{n+1-\alpha_2}=(1-\alpha_2)\mathbf{u}_{n+1}+\alpha_f\mathbf{u}_n,\) (11)
+
+and new values of **v**, **u** are given by
+
+\(\mathbf{v}_{n+1}=\mathbf{v}_n+\tau\left[(1-\gamma)\mathbf{a}_n+\gamma\mathbf{a}_{n+1}\right],\mathbf{u}_{n+1}=\mathbf{u}_n+\tau\mathbf{v}_n+\frac{\tau^2}{2}\left[(1-2\beta)\mathbf{a}_n+\beta\mathbf{a}_{n+1}\right].\) (12)
+
+In the numerical tests, their values are
+
+\(\alpha_1=\frac{2\rho-1}{\rho+1},\alpha_2=\frac{\rho}{\rho+1},\beta=\frac{1}{4}(1-\alpha_1-\alpha_2)^2,\gamma=\frac{1}{2}-\alpha_1-\alpha_2,\) (13)
+
+where \(\rho=0.2\). Such the setup of the method parameters makes sure that this time integration scheme is of the second order [27].
+
+11

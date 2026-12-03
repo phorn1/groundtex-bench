@@ -1,0 +1,25 @@
+and
+
+$$\varphi_s:=\begin{bmatrix} A_{0,s_1}\psi_1+A_{1,s_1}y_{0}+\dots+A_{p,s_1}y_{1-p}\\ A_{0,s_2}\psi_2+A_{2,s_2}y_{0}+\dots+A_{p,s_2}y_{2-p}\\ \vdots\\ A_{0,s_{T-1}}\psi_{T-1}\\ A_{0,s_T}\psi_T \end{bmatrix},$$
+
+respectively. To price default–free options, Battulga (2024b) used the conditional distribution of the random vector $y$. For a generic vector $o=(o_1',\dots,o_n')'$ with ($m\times1$) vector $o_i$, we introduce an $(m\times n)$ matrix notation $o^\circ:=[o_1:\dots:o_n]$. Then, the following Proposition holds.
+
+**Proposition 2**. *Let for $t=1,\dots,T-1$, $\pi_{s_t}~|~\Sigma_{s_t},s_t,\mathcal{F}_0\sim\mathcal{N}\big(\pi_{0,s_t},\Lambda_{0,s_t}\otimes\Sigma_{s_t}\big)$, and $\Sigma_{s_t}~|~s_t,\mathcal{F}_0\sim\mathcal{IW}(\nu_{0,s_t},V_{0,s_t})$. Then, first, conditional on the regime vector $\bar{s}_t$ and initial information $\mathcal{F}_0$, a joint density function of the random vector $\bar{y}_t$ is given by*
+
+$$\begin{aligned}f(\bar{y}_t|\bar{s}_t,\mathcal{F}_0)=\frac{1}{\pi^{nt/2}}\prod_{k=1}^{r_{\alpha}}\frac{|\Lambda_{0,\alpha_k}^{-1}|^{n/2}\Gamma_{n}\big((\nu_{0,\alpha_k}+q_{t,\alpha_k})/2\big)|V_{0,\alpha_k}|^{\nu_{0,\alpha_k}/2}}{|\Lambda_{0,\alpha_k|t}|^{n/2}\Gamma_{n}(\nu_{0,\alpha_k}/2)\big|\bar{B}_{t,\alpha_k}+V_{0,\alpha_k}\big|^{(\nu_{0,\alpha_k}+q_{t,\alpha_k})/2}},\end{aligned}$$
+
+*where $\Gamma_n(\cdot)$ is the multivariate gamma function, $\Lambda_{0,\alpha_k|t}:=\mathsf{Y}_{t,\alpha_k}^\circ(\mathsf{Y}_{t,\alpha_k}^\circ)'+\Lambda_{0,\alpha_k}^{-1}$ is a $(d\times d)$ matrix, and $\bar{B}_{t,\alpha_k}$ is an $(n\times n)$ positive semi–definite matrix and equals*
+
+$$\begin{aligned}\bar{B}_{t,\alpha_k}&:=&y_{t,\alpha_k}^{\circ}(y_{t,\alpha_k}^{\circ})'+\pi_{0,\alpha_k}^{\circ}\Lambda_{0,\alpha_k}^{-1}(\pi_{0,\alpha_k}^{\circ})'-C_{t,\alpha_k}\Lambda_{0,\alpha_k|t}C_{t,\alpha_k}'\\ &=&\big(y_{t,\alpha_k}^{\circ}-\pi_{0,\alpha_k}^{\circ}\mathsf{Y}_{t,\alpha_k}^\circ\big)\big(I_{q_{t,\alpha_k}}+(\mathsf{Y}_{t,\alpha_k}^\circ)'\Lambda_{0,\alpha_k}\mathsf{Y}_{t,\alpha_k}^\circ\big)^{-1}\big(y_{t,\alpha_k}^{\circ}-\pi_{0,\alpha_k}^{\circ}\mathsf{Y}_{t,\alpha_k}^\circ\big)'\end{aligned}$$
+
+*with $(n\times d)$ matrix $C_{t,\alpha_k}:=\big(y_{t,\alpha_k}^{\circ}(\mathsf{Y}_{t,\alpha_k}^\circ)'+\pi_{0,\alpha_k}^{\circ}\Lambda_{0,\alpha_k}^{-1}\big)\Lambda_{0,\alpha_k|t}^{-1}$. Second, conditional on the random covariance matrix $\Sigma_{\alpha}$, regime vector $\bar{s}_t$, and information $\mathcal{F}_t$, a joint density function of the random coefficient vector $\pi_\alpha$ is given by*
+
+$$\begin{aligned}&&f(\pi_{\alpha}|\Sigma_{\alpha},\bar{s}_t,\mathcal{F}_t)\\ &&= \frac{1}{(2\pi)^{ndr_{\alpha}/2}\prod_{k=1}^{r_{\alpha}}|A_{\alpha_k}|^{1/2}} \exp\bigg\{-\frac{1}{2}\sum_{k=1}^{r_{\alpha}}\Big(\pi_{\alpha_k}-A_{\alpha_k}b_{\alpha_k}\Big)'A_{\alpha_k}^{-1}\Big(\pi_{\alpha_k}-A_{\alpha_k}b_{\alpha_k}\Big)\bigg\},\end{aligned}$$
+
+*where for $k=1,\dots,r_{\alpha}$, $A_{\alpha_k}:=\big(\Lambda_{0,\alpha_k|t}^{-1}\otimes\Sigma_{\alpha_k}\big)$ is an $([nd]\times[nd])$ matrix and $b_{\alpha_k}:=\big(\mathsf{Y}_{t,\alpha_k}^\circ\otimes\Sigma_{\alpha_k}^{-1}\big)y_{t,\alpha_k}+\big(\Lambda_{0,\alpha_k}^{-1}\otimes\Sigma_{\alpha_k}^{-1}\big)\pi_{0,\alpha_k}$ is an $([nd]\times1)$ vector. Third, conditional on the regime vector $\bar{s}_t$ and information $\mathcal{F}_t$, a joint density function of the random coefficient matrix $\Sigma_{\alpha}$ is given by*
+
+$$\begin{aligned}f(\Sigma_{\alpha}|\bar{s}_t,\mathcal{F}_t)&=&\prod_{k=1}^{r_{\alpha}}\frac{\big|\bar{B}_{t,\alpha_k}+V_{0,\alpha_k}\big|^{(\nu_{0,\alpha_k}+q_{t,\alpha_k})/2}}{\Gamma_{n}\big((\nu_{0,\alpha_k}+q_{t,\alpha_k})/2\big)2^{n(\nu_{0,\alpha_k}+q_{t,\alpha_k})/2}}|\Sigma_{\alpha_k}|^{-(\nu_{0,\alpha_k}+q_{t,\alpha_k}+n+1)/2}\\ &\times&\exp\bigg\{-\frac{1}{2}\sum_{k=1}^{r_{\alpha}}\mathrm{tr}\Big(\big(\bar{B}_{t,\alpha_k}+V_{0,\alpha_k}\big)\Sigma_{\alpha_k}^{-1}\Big)\bigg\}.\end{aligned}$$
+
+*Finally, conditional on the regime vector $s$ and information $\mathcal{F}_t$, a joint density function of the random coefficient matrix $\pi_{\beta}^\circ$ is given by*
+
+$$\begin{aligned}f(\pi_{\beta}^\circ|s,\mathcal{F}_t)&=&\prod_{k=1}^{r_{\gamma}}\frac{|\Lambda_{0,\gamma_k|t}|^{n/2}\big|\bar{B}_{t,\gamma_k}+V_{0,\gamma_k}\big|^{-d/2}\Gamma_{n}\big((\nu_{0,\gamma_k}+q_{t,\gamma_k}+d)/2\big)}{\pi^{nd/2}\Gamma_{n}((\nu_{0,\gamma_k}+q_{t,\gamma_k})/2)}\\ &\times&\big|I_n+(\bar{B}_{t,\gamma_k}+V_{0,\gamma_k})^{-1}(\pi_{\gamma_k}^\circ-C_{t,\gamma_k})\Lambda_{0,\gamma_k|t}(\pi_{\gamma_k}^\circ-C_{t,\gamma_k})'\big|^{-(\nu_{0,\gamma_k}+q_{t,\gamma_k}+d)/2}\\ &\times&\prod_{\ell=1}^{r_{\delta}}\frac{|\Lambda_{0,\delta_\ell}|^{-n/2}|V_{0,\delta_\ell}|^{-d/2}\Gamma_{n}\big((\nu_{0,\delta_\ell}+d)/2\big)}{\pi^{nd/2}\Gamma_{n}(\nu_{0,\delta_\ell}/2)}\\ &\times&\big|I_n+V_{0,\delta_\ell}^{-1}(\pi_{\delta_\ell}^\circ-\pi_{0,\delta_\ell}^\circ)\Lambda_{0,\delta_\ell}^{-1}(\pi_{\delta_\ell}^\circ-\pi_{0,\delta_\ell}^\circ)'\big|^{-(\nu_{0,\delta_\ell}+d)/2}.\end{aligned}$$

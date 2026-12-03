@@ -1,0 +1,17 @@
+![](image)
+
+(a)
+
+![](image)
+
+(b)
+
+Figure 2: (a) Snapshot of the domain for the Taylor-Green vortex (TGV), with vector arrows representing velocity to highlight the lattice of decaying vortices. (b) Decay profile of max velocity for the analytical (ANL), full classical solve (FCS), quantum predictor-corrector (Q-PC) and hybrid predictor-corrector (H-PC) solutions.
+
+![](image)
+
+Figure 3: Scaling of the required number of samples with problem size in order to measure the desired output. This includes when using HHL to obtain a direct full solution (DFS) i.e. each of the probability amplitudes, as well as requirements for the quantum/hybrid predictor-correctors (H-PC/Q-PC).
+
+efficiency and practical utility.
+
+For determining the complete solution, the necessary number of samples was evaluated based on achieving an approximation of the true solution norm, as found by classical methods, within a $5\%$ error margin for a single time step. However, the H-PC necessitated a different criterion due to the distinct lack of a final discrete solution vector. This criterion was established as the requisite number of samples to identify a statistical divergence between two states, with a significance level (P-value) of less than 0.05. The comparison involved solution vectors separated by ten time steps, a decision heuristically motivated by the insight that such substantial intervals between pressure updates lead to simulation instability for the TGV. Thus, a proficient PC strategy should reliably discern statistical disparities and mandate a comprehensive pressure update for such a gap. For the Q-

@@ -1,0 +1,373 @@
+{
+  "markdown": "out/papers/2302.11656/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 3,
+    "wrong_text": 16,
+    "wrong_structure": 8,
+    "reading_order": 15,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious duplicate '**Abstract**' heading at the start, in addition to the real Abstract heading."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The 'Keywords:' label is separated from its content. It appears empty before the abstract, and the keyword list 'Bayesian nonparametric, causal inference, ...' is placed at the end, after the abstract text, instead of directly after the label following the abstract."
+        }
+      ],
+      "analysis": "The abstract body matches the page. The extraction has two problems. First, it has a spurious duplicate '**Abstract**' bold line before the keywords, which is not on the page. Second, the keywords are out of order: the 'Keywords:' label appears with empty content and the actual keyword list is placed at the very end, after the abstract. On the page, the keywords follow the abstract directly, on the same line as the label. The header '1 11' is on the page, so it is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Content is severely scrambled: line-end fragments of paragraphs (e.g. 'status as potential explanatory factors...', 'refer to Linero and Antonelli (2023).', 'conditional average treatment effects (CATE)...', 'egy. These techniques...') are placed before the heading and body text, and paragraphs are split into disconnected pieces."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '1' is detached from the heading and emitted as bold text next to '11.9'. The heading is '## Introduction' without its number."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Paragraph text is broken mid-sentence, so sentences are wrongly split. Examples: the first paragraph ends at 'social-economic' with the continuation placed at the top; 'Both causal estimands are' and 'special cases of CATE.' are separated and merged into other fragments; 'strat' and 'egy.' are split; 'for population:' is merged into a fragment."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace and markup artifacts: 'pm _2.5_' is not small-caps PM with a subscript, and '_ granularity_ ', '_ groups_ ', '_ a priori_ ' and '_ cherry-_ _picking_ ' carry stray spaces inside the emphasis markers."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The final paragraph is truncated at 'yet important, het' and omits the hyphenated word continuation. It appears to omit the page end, and the sentence 'Both causal estimands are special cases of CATE.' is not intact."
+        }
+      ],
+      "analysis": "The page has a header '11.9', the heading '1 Introduction', and then paragraphs. The extraction is badly scrambled. It starts with '11.9 **1**', then puts the trailing fragments of several paragraphs' lines (such as 'status as potential...', 'refer to Linero...', and 'conditional average treatment effects...') ahead of the body text. The heading appears as '## Introduction' with the number '1' detached and bolded at the top. The fragments are interleaved and out of order, and several paragraphs are broken into pieces that appear before and after the intact text. Some paragraphs are cut short: the first paragraph ends at 'social-economic', and the 'In causal inference' paragraph is split into fragments. The text 'Both causal estimands are' sits in a fragment at the top, and 'special cases of CATE.' lands in the middle of a later fragment. The last paragraph is truncated at 'het' and the end of the extraction is cut off. Whitespace artifacts also appear, such as 'pm _2.5_' and '_ granularity_ '. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Fragments 'discovery and estimation of heterogeneous groups (...)' and 'exposure on mortality rate ... We' are placed at the start, out of order. They are stray pieces of other paragraphs, and the first paragraph's text ('erogeneous groups...') appears much later."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'This paper is organized' paragraph is garbled and truncated. It jumps from 'proposed BNP' to 'and the mortality rate for Medicare enrollees', and the text between them ('model. We also derive a Gibbs sampling... In Section 4...') is displaced into the preceding paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'In our application, we estimate the causal effect of long-term fine particle pm 2.5' is broken. It runs into 'discover six mutually exclusive groups' with no connection, and the 'We' that should precede 'discover' is missing from that spot because it was moved elsewhere."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Section headings are split and misplaced. '2' appears alone, '2.1 .' is separated from its title 'Setup, Definitions, and Assumptions', and 'According to the Rubin Causal Model...' is detached from its sentence 'Let i be the study unit'. These fragments come before the body text they belong with."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 2.1 paragraph is fragmented. 'Let i ... with observed value t_i' is cut apart, and the extraction has 'with observed value \\(t_{i}\\)\\(i\\)are defined as', which loses 'unit i' and the surrounding words."
+        }
+      ],
+      "analysis": "The page text is all present, but the extraction scrambles the order and splits sentences into fragments. It opens with 'discovery and estimation of heterogeneous groups...' and 'exposure on mortality rate... We', which belong at the end of paragraph 1 and in the middle of paragraph 3 respectively. The paragraph that starts 'erogeneous groups.' comes after the section headings, although it is the first text on the page. The 'This paper is organized' paragraph is spliced with other fragments: 'proposed BNP and the mortality rate...' skips 'model. We also derive...'. The application sentence is cut at 'pm 2.5' and continues as 'discover six...'. The heading 'Confounder-Dependent Mixture Model' is split from its number '2', and '2.1' is split from its title 'Setup, Definitions, and Assumptions'. In the 2.1 paragraph, the opening text 'Let i be the study unit... observed value t_i' is cut apart and 'According to the Rubin Causal Model' is detached from it. The page's heading and paragraph text is therefore broken and out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The fragment 'make the following assumptions (Rubin, 1980).' and the headings 'Assumption 1' and 'Assumption 2' appear at the start of the page, before 'Conversely...'. On the page they come after 'As customary in causal inference... we have to'. The sentence 'we have to' is left dangling and the assumptions are detached from their content."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Assumption 2: Strong Ignorability.' heading is separated from its run-in paragraph 'Given the observed covariate vector...'. The SUTVA items (i)/(ii) are also detached from the Assumption 1 heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "There are missing spaces after inline math: '\\(Y_{i}^{mis}\\)defined' and 'vector \\({x}_{i}\\)can'."
+        }
+      ],
+      "analysis": "The extraction contains all the page's text and equations, but it has a reading-order error. The sentence 'As customary in causal inference, ... we have to' should be followed by 'make the following assumptions (Rubin, 1980).' and then the assumption headings and content. The extraction puts 'make the following assumptions (Rubin, 1980).' and the two assumption headings at the very beginning, before 'Conversely...'. It then places the SUTVA items (i) and (ii) after 'As customary ... we have to', so the sentence is cut off. The 'Assumption 2: Strong Ignorability.' heading is also separated from its text 'Given the observed covariate vector...'. Minor: 'Y_i^{mis}defined' is missing a space, and there is a stray \\mathds. Otherwise the content is present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The extraction opens with a stray '**2.2**' and a jumbled block of text fragments from later paragraphs ('Hill, 2011; Roy et al...', 'the Dependent Dirichlet process (DDP)...', 'Following a single-atom DDP...', 'tion (Sethuraman, 1994),'). These appear before the sentence that actually starts the page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading is split: the number '2.2' appears at the top, separately from the title 'Bayesian Nonparametric Model Specification'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Sentences are broken and merged across paragraphs. The citation list is cut off after 'Sivaganesan et al., 2017;' and its continuation is displaced. 'inspired by' is separated from 'the Dependent Dirichlet process (DDP)...', and 'Formally, we' from 'assume for each i'. 'Following a single-atom DDP ... random' is detached from 'measure G, we can write:'. 'representa' is detached from 'tion (Sethuraman, 1994)'. The result is garbled text."
+        }
+      ],
+      "analysis": "The page begins with the sentence 'and consequently also the statistical estimand of GATE (2)...', then equation (4), then the paragraph on extension to m>2 treatments, then the section heading 2.2, followed by body text. The extraction scrambles the order. It opens with a stray '**2.2**' and then a jumbled fragment of text from the middle of the page ('Hill, 2011; Roy et al., ... the Dependent Dirichlet process (DDP) ... Formally, we Following a single-atom DDP ... characterization of the random tion (Sethuraman, 1994),'). Those fragments are interleaved and merged from different paragraphs. Equation (4) and the m>2 paragraph come after that fragment. The heading is then given as '### Bayesian Nonparametric Model Specification' without its number, which was split off earlier. Paragraph 1 is cut off after 'Sivaganesan et al., 2017;' and its remainder is displaced. Paragraph 2 ('Here we propose...') is broken by inserted fragments ('inspired by assume for each', 'process. measure G...'). The sentence 'Furthermore... representa' is cut and 'tion (Sethuraman, 1994)' is displaced. The final text ('whose') is fine. The equations themselves are mostly correct, though they use \\mathds.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The page's opening sentence is fragmented and scrambled. Pieces \", we can write model in (5), exploiting conditioning on\" and \"in (9)\" appear as stray fragments before the section heading. The text 'clusters are defined by heterogeneous responses...' follows the heading and is cut off from its beginning."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading '2.3 Groups Identification and Causal Effects Estimation' is split. '**2.3**' sits near the top, and the title appears much later as an unnumbered ### heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The phrase 'in (9)' is missing after 'σ_l^(t)' in the prior sentence ('and for the parameters η and σ in (9)'). It appears instead as a stray fragment at the top. The sentence 'we can write model in (5)...as' is also missing its trailing 'S_i^(t), as'."
+        }
+      ],
+      "analysis": "The extraction opens with scrambled fragments. \", we can write model in (5), exploiting conditioning on\" and \"in (9)\" are stray pieces. The page's first sentence, \"clusters are defined by heterogeneous responses... Assuming P{S=l}=ω(x_i), we can write model in (5), exploiting conditioning on S_i^(t), as\", is split and reordered. The section number \"**2.3**\" is separated from its title and placed near the top. The title \"Groups Identification and Causal Effects Estimation\" appears later as an unnumbered ### heading, so the heading is broken. The \"in (9)\" that belongs after \"σ_l^(t)\" in the prior sentence is displaced to the top. The \"S_i^(t)\" and the formula for ψ are jumbled, with the equation placed after the Assuming clause in the wrong order. The remaining body text and equations (8), (9) and the priors match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The fragment 'given the data (Wade and Ghahramani, 2018).' appears at the very start, before the sentence it completes ('...reflects uncertainty in the clustering structure'). It should sit at the end of that sentence."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The fragment 'Information (Meilă, 2007).' appears at the top, before the paragraph it ends ('...Binder's loss (Binder, 1978) or Variation of')."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '3' appears as a stray bold '**3**' near the top of the page. The heading is rendered as 'Simulation Study' without its number, so the number is detached from the heading."
+        }
+      ],
+      "analysis": "The body text matches the page, but the first paragraph is scrambled. The line-end fragments 'given the data (Wade and Ghahramani, 2018).' and 'Information (Meilă, 2007).' are placed at the top, before the paragraphs they finish. The section number '3' is split from its heading and appears as a stray '**3**' near the top. The heading is rendered as '## Simulation Study' with no number. The rest of the text is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Fragments from later lines (e.g. 'model by Hill (2011)—using the', 'little hyper-parameter tuning…Also, results from Monte', 'adjusted Rand index (ARI)—using the') are placed at the start of the page, before 'of this decrease…'. This contradicts the page's reading order and duplicates text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Sentences are broken and spliced. 'with the need of no or' / 'little hyper-parameter tuning' and 'results from Monte' / 'Carlo simulations' are split apart, and 'adjusted Rand index (ARI)—using the' is detached from its sentence. The result is garbled text and a dangling 'using the'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Spurious duplicated and misplaced text fragments appear at the top. The extraction opens with a dangling 'model by Hill (2011)—using the' and later repeats it as the proper sentence 'The performance of the proposed approach … BART model by Hill…'. Related fragments are also repeated."
+        }
+      ],
+      "analysis": "The page opens with 'of this decrease varies across different groups…'. The extraction instead opens with stray fragments from later lines: 'model by Hill (2011)—using the', then 'little hyper-parameter tuning… Hill, 2011; Hahn et al., 2020). Also, results from Monte', then 'adjusted Rand index (ARI)—using the'. These are out of order and cut mid-sentence, and 'Hernández et al., 2018' is split by a stray blank line. The same text then appears again in the correct place, so some of it is duplicated. In the BART/BCF paragraph, 'with the need of no or' and 'Carlo simulations studies' are stitched in oddly: 'with the need of no or' is cut off and the closing 'Carlo simulations studies show…' ends up mid-paragraph. In the ARI paragraph, 'the adjusted Rand index (ARI)—using the' is missing from its sentence. The body text from 'of this decrease' onward is otherwise mostly present. Minor items: 'Section D e Section E' matches the page, and the math is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The figure caption, the table values, the column headers and the table caption all match the page. The page's first column shows stray LaTeX colour-name artifacts (\"lightGray\" and \"Gray2\") before the scenario labels. The extraction leaves them out, which is acceptable. The figure content is only a graphic, so omitting it is fine. The reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The first paragraph is broken and out of order. \"(see Carone... While previous studies have\" is followed by second-paragraph text (\"39% of the Texas population...\"). The sentence \"...lower levels of pm2.5\" is separated from \"(see Carone...)\", and \"made significant contributions...\" is detached."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Garbled sentence: \"low-income and and non-Hispanic communities Jbaily et al. (2022)\" has a duplicated \"and\", and the words \"Hispanic communities are more likely to be exposed to higher levels of pm2.5 compared to wealthier\" are displaced to a later spot. \"Hispanic residents make up over\" is also split from \"39% of the Texas population\"."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number and title are separated (\"**4**\", then \"**4.1**\" before the heading \"Heterogeneous Effects...\"). The \"4.1\" belongs to the \"Data\" subsection, whose heading is missing its number."
+        }
+      ],
+      "analysis": "The extraction scrambles the first two paragraphs. The \"(see Carone et al., 2020; Wu et al., 2020). While previous studies have\" fragment is placed before text from the middle of the second paragraph, so sentences are cut and merged. The sentence \"Hispanic residents make up over 39% of the Texas population\" is split in two. The sentence \"Studies have shown that low-income and Hispanic communities are more likely to be exposed to higher levels of PM2.5 compared to wealthier and non-Hispanic communities\" is garbled and partly displaced to the end of the paragraph. The heading numbers are wrong: \"4\" and \"4.1\" appear as separate lines before the section title, and the \"Data\" subsection heading has lost its number 4.1. Page 10's remaining paragraphs and the data list are otherwise present. The \"≤ 65\" symbol is rendered adequately.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Stray fragments appear before the first paragraph: '4.2 Protection Agency (EPA) ... On January 27, 2023, the', '(U.S. Environmental Protection Agency, of the ZIP codes—depicts an increment of'. These are pieces of other paragraphs, and the 'of the ZIP codes—depicts an increment of' piece is misplaced."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading number '4.2' is detached from the heading 'Results' and merged with body-text fragments."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The EPA proposal sentence is garbled. The text reads 'established by the Environmental EPA announced a proposal to lower the annual to reduce...'. The sentence 'Protection Agency (EPA) (U.S. Environmental Protection Agency, 2022). On January 27, 2023, the' is missing from its place and is split off elsewhere. The '(U.S. Environmental Protection Agency, 2022)' citation is cut off."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The group (d) sentence is garbled. The text reads 'the group (d)— including \\(13\\%\\)\\(0.039\\) of the mortality rate', so 'of the ZIP codes—depicts an increment of' is missing from it (it appears at the top of the extraction instead)."
+        }
+      ],
+      "analysis": "The extraction scrambles several passages. Fragments from the top of the page and from the middle of paragraphs are pulled out of order and placed before the first paragraph. The 4.2 heading is split from the word 'Results'. Part of the group (d) sentence is missing, and the EPA proposal sentence is broken up.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The 'PM2.5' in the caption is rendered as ' pm _2.5_', with a double space, lowercase, and a Markdown italic underscore. The page shows small-caps PM with a subscript 2.5, so the markup is garbled and has a whitespace artifact."
+        }
+      ],
+      "analysis": "The page shows three maps with (a), (b), (c) labels and the Figure 2 caption. The extraction contains only the caption, which is acceptable because graphic content is optional. The caption text matches the page. The PM2.5 markup is odd: it uses '_2.5_' as italics or subscript, with a double space before 'pm'. On the page it is small-caps PM with subscript 2.5. This is a minor markup artifact. The '100,000' is rendered as \\(100,000\\), which is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "A text fragment ('pollution. Exposure effects might accumulate... (e) and (f) are characterized') is displaced to the top of the page, before the figure, instead of sitting in the paragraph where it belongs. The paragraph body is left with a gap: '...air pm_2.5_ —leading by a young...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Words are lost and the sentence is garbled: 'as is likely the case with to increased mortality rates' drops 'PM2.5 —leading', and the main paragraph reads 'higher levels of air pm_2.5_ —leading by a young', dropping 'pollution. Exposure effects... The groups (e) and (f) are characterized'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "PM2.5 is rendered as 'pm _2.5_', in lowercase with italic markup, where the page shows small-caps PM with a subscript."
+        }
+      ],
+      "analysis": "The extraction contains most of the page text, but the paragraph beginning 'The groups where exposure...' is broken. The sentence run 'pollution. Exposure effects might accumulate over time—as is likely the case with PM2.5 —leading to increased mortality rates (see, e.g., Jbaily et al., 2022). The groups (e) and (f) are characterized' is pulled out and placed at the very top of the extraction, before the figure. It is also garbled there: 'PM2.5 —leading' is dropped, giving 'with to increased'. In the original paragraph, the extraction jumps from 'structurally exposed to higher levels of air pm_2.5_ —leading by a young...', which is ungrammatical. So the sentence order is broken and text is missing. In addition, 'The groups (c)...' text has 'The groups (e) and (f)' where the page has 'The groups where...' at the start of that paragraph. The page shows 'The groups where exposure' and the extraction has 'The groups (e)'. The figure labels appear only partially ('0.006', '0.039'), which is optional graphic content. The PM2.5 markup is rendered as italic 'pm _2.5_', which is a minor markup artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 4 caption is placed after the continuing paragraph and the Supplementary Materials sentence. On the page the figure and caption come first, before the paragraph that begins 'in the literature'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray '**5**' appears at the start of the extraction. It is the section number from the 'Discussion' heading, and it is detached from that heading."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading is rendered as 'Discussion' without its number '5', which the page shows as '5 Discussion'."
+        }
+      ],
+      "analysis": "The page has Figure 4 (spider plots plus caption) at the top, then the paragraph beginning 'in the literature…', the Supplementary Materials sentence, the heading '5 Discussion', and two paragraphs. The extraction has the body text correct. Three things differ from the page. (1) The figure caption comes after the 'in the literature' paragraph and the Supplementary Materials sentence, but on the page it comes before them. (2) The extraction begins with a stray '**5**', which is not at the top of the page. (3) The heading reads '## Discussion' and drops its section number '5', so the number is detached from the heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The fragment 'finding is consistent with previous literature (see, e.g., Jbaily et al., 2022). Conversely, for groups' is placed at the top of the page, before the first paragraph. On the page it sits inside the second paragraph, after 'exposure to PM2.5. This'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In the second paragraph, the text reads 'This characterized by a high percentage of Hispanics' and drops 'finding is consistent with previous literature (see, e.g., Jbaily et al., 2022). Conversely, for groups'. The sentence is garbled."
+        }
+      ],
+      "analysis": "The extraction matches the page except in the second paragraph. There, the sentence 'This finding is consistent with previous literature (see, e.g., Jbaily et al., 2022). Conversely, for groups characterized by a high percentage of Hispanics...' has been split. The fragment 'finding is consistent with previous literature (see, e.g., Jbaily et al., 2022). Conversely, for groups' is placed at the very start of the page, before the first paragraph. In the paragraph itself, the text then reads 'This characterized by a high percentage of Hispanics', which is garbled. The first paragraph and the remaining paragraphs are otherwise faithful. The 'pm _2.5_' markup is a minor stylistic difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 25,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 26,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 27,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 28,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 29,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 29,
+    "extracted": 15,
+    "not_extracted": 14
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 14,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

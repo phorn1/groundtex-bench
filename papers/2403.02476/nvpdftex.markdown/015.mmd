@@ -1,0 +1,36 @@
+less than 1. Defining \(s_t\unknown\mathbb{E}[\|\hat{V}_{\theta_t}-\hat{V}_{\theta^*}\|_D^2],\) recalling that \(A=0.5\omega(1-\gamma)\), and using Eq. (25) in tandem with Theorem 2, we then have
+
+\(d_{t+1}\le\left\{\begin{array}{ c c }
+(1-\alpha A)d_t-\alpha As_t+c\alpha B, & t\in[\tau-1] \\
+(1-\alpha A)d_t-\alpha As_t+c\alpha^2\tau B, & t\ge\tau,
+\end{array}\right.\) (26)
+
+where _c_ is some universal constant. Let us define a sequence of weights as \(\bar{w}_t\unknown(1-\alpha A)^{-(t+1)},\forall t\ge 0\), and set \(W_T=\sum_{t=0}^T\bar{w}_t.\) Using (26), we then have
+
+\(A\left(\sum_{t=0}^T\frac{\bar{w}_ts_t}{W_T}\right)\le\underbrace{\frac{1}{\alpha W_T}\sum_{t=0}^T\left(\bar{w}_t(1-\alpha A)d_t-\bar{w}_td_{t+1}\right)}_{(*)}\underbrace{\frac{cB}{W_T}\sum_{t=0}^{\tau-1}\bar{w}_t}_{(**)}+\underbrace{\frac{c\alpha\tau B}{W_T}\sum_{t=\tau}^T\bar{w}_t}_{(***)}.\)
+
+We now bound each term above. For (∗), we use \(w_t(1-\alpha A)=w_{t-1}\) to obtain a telescoping sum, yielding
+
+\((*)\le\frac{(1-\alpha A)\bar{w}_0d_0}{\alpha W_T}\le\frac{d_0}{\alpha}\left(1-\alpha A\right)^{T+1},\)
+
+where in the last step, we used \(W_T\ge\bar{w}_T\ge(1-\alpha A)^{-(T+1)}.\) Next, it is easy to see that \((***)\le c\alpha\tau B.\) Finally, we have
+
+\((**)\le\frac{cB}{\alpha AW_T}(1-\alpha A)^{-\tau}\le\frac{2cB}{\alpha A}(1-\alpha A)^{T+1}.\)
+
+Here, we used that for \(\alpha\) satisfying Eq. (15), it holds that \(\alpha A\tau\le 1/2.\) Thus, from Bernoulli’s inequality, we have \((1-\alpha A)^\tau\ge(1-\alpha A\tau)\ge 1/2.\) Combining the bounds above, using \(d_0\le B\), \(A\le 1\), and setting \(w_t=\bar{w}_t/W_T,\) we have
+
+\(\left(\sum_{t=0}^Tw_ts_t\right)\le\frac{3cB}{\alpha A^2}exp\left(-\alpha A(T+1)\right)+\frac{c\alpha\tau B}{A}.\) (27)
+
+The rest of the proof involves tuning \(\alpha\) carefully as in the proof of Lemma 25 in [12]. We provide details for completeness. Let us define
+
+\(\lambda\unknown max\{exp(1),A(T+1)^2/\tau\}.\)
+
+Now we consider two cases. **Case 1:** If
+
+\(\frac{ln(\lambda)}{A(T+1)}\le\frac{\omega(1-\gamma)}{C\tau},\text{set}\alpha=\frac{ln(\lambda)}{A(T+1)}.\)
+
+Here, _C_ is as in Eq. (15). **Case 2:** If
+
+\(\frac{\omega(1-\gamma)}{C\tau}<\frac{ln(\lambda)}{A(T+1)},\text{set}\alpha=\frac{\omega(1-\gamma)}{C\tau}.\)
+
+Observe that by choosing \(\alpha\) in the manner above, one meets the requirement on the step-size in Eq. (15) of Theorem 1 to ensure boundedness of the iterates. Now let us study how the choice of \(\alpha\)

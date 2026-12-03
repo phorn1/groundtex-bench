@@ -1,0 +1,33 @@
+plan to focus on the careful design of kernel functions that would enable us to effectively capture nonlinear patterns in the data. 
+
+## 6.  Supplementary Material 
+
+### Implementation of ZIPTF and C-ZIPTF
+ 
+
+6.1. 
+
+.
+  We present a Python implementation of a versatile Bayesian Tensor Factorization method using Variational Inference. Our implementation leverages Pyro [3], a probabilistic programming framework built on PyTorch. The BayesianCP class inherits from  torch.nn.Module  and offers functionalities for model fitting and summarizing the posterior distribution of factor matrices. During model fitting, Stochastic Variational Inference (SVI) is employed with an Adam optimizer [23, 18]. The current implementation supports three models: Zero Inflated Poisson model (ZIPTF), a Gamma Poisson model (GPTF) [37], and a Truncated Gaussian model (TGTF) [17]. 
+
+### Implementation of baseline methods
+ 
+
+6.2. 
+
+.
+  As mentioned in Section 6.1, we utilize the same implementation for the other Bayesian tensor factorization approaches (Gamma Poisson Bayesian Tensor Factorization and Truncated Gaussian Bayesian Tensor Factorization) as the ZIPTF method and the code is provided at  https://github.com/klarman-cell-observatory/scBTF  and  https:// github.com/klarman-cell-observatory/scbtf_experiments . For the remaining baselines used in our comparisons we use the following implementations: 
+
+_•_ ** Non-negative Matrix Factorization (NMF)** : We use the Python implementation provided in the scikit-learn package.  https://scikit-learn.org/stable/modules/generated/ sklearn.decomposition.non_negative_factorization.html . _•_ ** Consensus Non-negative Matrix Factorization (cNMF)** : We use the Python implementation described in [25], and provided on GitHub  https://github.com/dylkot/cNMF/ 
+
+_•_ ** Non-negative CP via Alternating-Least Squares (NNCP-ALS)** : We use the Python implementation provided in the Tensorly package.  http://tensorly.org/stable/modules/ 
+
+### Simulation details
+ 
+
+6.3. 
+
+.
+  We use a Python adaptation of the Splatter [45] statistical framework given in [25] to simulate single-cell RNA-Seq data. The core of the simulation is a Gamma-Poisson distribution used to generate a cell-by-gene count matrix. While the original Splatter framework supports the simulation of both expression outlier genes and technical dropout (random knockout of counts), the Python adaptation in [25] only keeps outlier expression simulation. Since our method is specifically adapted to handle dropout noise in single-cell data, we add back the modeling of dropout to the Python adaptation. Specifically, after sampling counts from a Poisson distribution, we simulate dropout noise by calculating the probability of a zero for each gene from its mean expression and using that to randomly replace some of the simulated counts with zeros employing a Bernoulli distribution as described in [45]. 
+
+The distribution of expression values prior to incorporating differential expression was determined based on parameters estimated from a random sample of 8000 cells from an organoid dataset as described in [25]. Specifically, the library size of a cell is sampled from a Lognormal distribution derived from a Normal distribution with a mean of 7.64 and a standard deviation of 0.78. The mean expression of a gene is sampled from a Gamma distribution with a mean of 7.68 and a shape of 0.34. With the probability of 0.00286, a gene will be an outlier from this Gamma distribution and will instead be sampled from a Lognormal distribution derived from a Normal distribution with a mean of 6.15 and standard deviation of 0.49. Additionally, we set a 5% doublet rate. Doublets are formed by randomly sampling a pair of cells, combining their gene counts, and downsampling such that the total count equals the larger of the two. 

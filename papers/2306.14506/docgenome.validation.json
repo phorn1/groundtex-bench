@@ -1,0 +1,127 @@
+{
+  "markdown": "out/papers/2306.14506/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 8,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Author names, affiliations (Martin Herdegen, University of Warwick; Cosimo Munari, University of Zurich) and the date 'October 29, 2026' are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote text is duplicated: it appears inside the title and again as a separate standalone footnote."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the Introduction beyond the end of the page ('Swiss Solvency Test; see ... Both risk measures have been the subject of ... Ziegel2016'). This text is not on this page, which ends at 'companies in the'."
+        }
+      ],
+      "analysis": "The title, abstract, classification lines, keywords and the first part of the Introduction match the page. Three discrepancies: (1) The authors (Martin Herdegen, University of Warwick; Cosimo Munari, University of Zurich) and the date (October 29, 2026) are missing. (2) The footnote appears twice, once inside the title and once on its own. The page has it once. (3) The page's last line ends with 'companies in the'. The extraction continues past that point with text from the next page ('Swiss Solvency Test; see ... Ziegel2016'). Citations appear as \\cite keys instead of numbers, which I treat as acceptable markup.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the first paragraph and the start of the second, up to 'Currently, Expected Shortfall has replaced Value at Risk ... Swiss Solvency Test; see'. This text is from the previous page and not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues after 'Expected Shortfall dominates' with text from the next page ('from above each expectation in ... where it is said ... point of interest'). None of it is on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote 'The result can already be found in the preprint version from March 2000.' appears twice, once inline and once as a standalone line, but the page shows it only once."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph at 'Swiss Solvency Test; see [7, 17]' and ends mid-sentence at 'Expected Shortfall dominates'. The extraction starts with the whole first paragraph from the previous page, which is not on this page, through 'Currently, Expected Shortfall has replaced Value at Risk...'. It also continues past the page's last line with text from the next page ('from above each expectation in (1.2)...' through the EmbrechtsWang2015 quote). The middle section matches the page: the paragraphs, the formulas, equations 1.1 and 1.2, and the WCE definition. The footnote text appears twice, once inline after the Delbaen2002 citation and again as a standalone line, but the page shows it once. Citations are left as raw \\cite keys, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'To the best of our knowledge... Expected Shortfall dominates' (the first part of the paragraph, from the previous page). The page's first line is 'from above each expectation in (1.2).'"
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'from above each expectation in (1.2). Second, a Neyman-Pearson...'. The extraction begins earlier, with 'To the best of our knowledge, the first complete derivation...' and continues through 'Expected Shortfall dominates', and that text is not on page 3. It comes from the previous page. The rest matches the page: the paragraph on the goal of the note, Section 2, Proposition 1 (a)-(e), the paragraph before Proposition 2, and the Proposition 2 lead-in. The citation and reference macros stand in for the numbered references. The 'Proposition 1' and 'Proposition 2' labels are missing, but that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The headings 'Proof.', 'Step 1: Discrete random variables.', 'Step 2: Bounded random variables.' and 'Step 3: Integrable random variables.' are omitted. The paragraphs start with a stray '.'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues past the end of the page. The page ends at '...by', but the extraction adds text from the next page, starting at 'Proposition~\\ref{prop:ES}(d). In particular...' and ending at 'It remains to observe that'."
+        }
+      ],
+      "analysis": "The math and the body text match the page. Two problems remain. The bold run-in headings are missing: 'Proof.', 'Step 1: Discrete random variables.', 'Step 2: Bounded random variables.' and 'Step 3: Integrable random variables.' Each paragraph starts with a stray '. Let ...' instead. The extraction also runs past the end of the page. The page stops mid-sentence at '...ES_α(min{X,m}+ε) by', but the extraction continues with text from the next page, from 'Proposition~\\ref{prop:ES}(d). In particular...' through 'It remains to observe that'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('(b) Suppose that ES_α(X)>0 and take any ε... Note that, for every m∈N, we have X_{m,n}+ε↓ ... by Proposition~\\ref{prop:ES}(d).'). This text is not on page 5, which starts at 'Proposition 1(d). In particular...'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'Proposition 1(d). In particular, for every m∈N with m≥k...'. The extraction starts earlier, with '(b) Suppose that ES_α(X)>0 and take any ε... Note that, for every m, we have X_{m,n}+ε↓... by Proposition~\\ref{prop:ES}(d).' None of that text is on this page. It belongs to the previous page. The rest matches the page in order: the displayed inequality, the sentence after it, Theorem 3 with its equation, the proof, Remark 4, Appendix A, and the start of Lemma 5. Labels such as 'Theorem 3', 'Remark 4', 'Lemma 5' and 'Proof.' are not rendered, but this looks like a LaTeX-source artifact (theorem environments), so I did not flag it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'References' heading and the three bibliography entries [1]–[3] at the bottom of the page are missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' label that starts the proof paragraph is omitted."
+        }
+      ],
+      "analysis": "The extracted list (a)–(e) and the proof text match the page. This includes the formulas, the Fubini display, and the arguments for (d) and (e). Two things are missing. The italic \"Proof.\" label that opens the proof is not extracted. The \"References\" heading and the three reference entries (Acerbi & Szekely 2014; Acerbi & Tasche 2002; Arduca & Munari 2023) at the bottom of the page are also not extracted. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 6,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

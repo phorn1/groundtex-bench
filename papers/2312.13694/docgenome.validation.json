@@ -1,0 +1,138 @@
+{
+  "markdown": "out/papers/2312.13694/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 7,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Title, author names, affiliations and emails at the top of the page are omitted."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The macro \\dataaugmentation{} appears in the abstract where the page reads 'data transformation' (twice). The macro is unexpanded and the wording is wrong."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote 'A data entry in NL2ERM includes some NL utterances and the corresponding ER model.' is duplicated. The page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues past the page's end. The text after 'a corresponding' ('database. Note that as a well-studied task... 87726 pairs') is not on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote 'The corresponding author is Tao Xie.' is missing."
+        }
+      ],
+      "analysis": "The abstract and introduction text mostly match the page. Problems found: (1) The title, authors, affiliations and emails at the top of the page are missing. (2) The abstract uses the unexpanded macro \\dataaugmentation{} where the page reads 'data transformation'. (3) The footnote text appears twice, once inline and once after the paragraph, but the page shows it only once. (4) The extraction continues past the end of the page. The page ends at 'a corresponding', but the extraction adds 'database. Note that as a well-studied task... 87726 pairs', which belongs to the next page. (5) The corresponding-author footnote ('The corresponding author is Tao Xie') is missing, which is minor. (6) Citations are rendered as \\cite commands where the page shows '(??)'. This is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with two sentences ('To construct a large-scale fine-grained annotated dataset with reasonable cost...' and 'A data entry of text-to-SQL includes three parts...') that are not on this page. The page begins mid-sentence with 'database. Note that...'. These sentences belong to the previous page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page opens with Figure 1 and its caption, then continues mid-sentence with 'database. Note that as a well-studied task...'. The extraction begins with two sentences that are not on this page: 'To construct a large-scale fine-grained annotated dataset...' and 'A data entry of text-to-SQL includes three parts: ... a corresponding database.' They come from the previous page. From 'Note that as a well-studied task' onward, the text matches the page in order. That covers the correspondence paragraph, the three steps, the Spider dataset, the IE models, the contributions list and Related Work. The figure caption and image are placed in the middle and at the end rather than at the top, but a float may move, so this is acceptable. Citations appear as LaTeX commands, which is acceptable. I found no other missing or garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on page 4. The page stops at 'In this way, the data', but the extraction completes the sentence with 'algorithm needs to match the tokens with only the tables/columns that appear in the corresponding SQL query, and the range of matches has been greatly narrowed.'"
+        }
+      ],
+      "analysis": "The extraction matches the page's text and reading order. That covers the IE paragraph, the NL2ERM/IE differences, the Data Transformation section, Overview, Input and Output, the raw ER model, and Schema Linking. Headings, citations and macros are acceptable. The page ends mid-sentence at 'In this way, the data'. The extraction continues past that point with 'transformation algorithm needs to match the tokens with only the tables/columns that appear in the corresponding SQL query, and the range of matches has been greatly narrowed.' That text is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the paragraph 'For our work, the goal of schema linking... There are some differences... In text-to-SQL... Our algorithm takes advantage of...' and the start of 'In this way...'. These sentences are not on this page. Only the tail 'transformation algorithm needs to match the tokens with only the tables/columns...' appears at the top of the left column.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Unresolved macros (\\dataaugmentation{}, \\DataAugmentation{}) stand in for the visible text 'data transformation' / 'Data Transformation'. This affects the Figure 2 caption, the subsection heading and the body text. The page shows 'Data Transformation on Spider', not 'Data Augmentation'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence beginning 'In this way, the \\dataaugmentation{} algorithm needs to match...' is split from the page's 'transformation algorithm needs to match...' fragment, so the page's actual opening fragment is not represented as a continuation.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction is mostly faithful to the page text from 'Our schema linking...' onward, including the Generating Final ER Model and Dataset sections. However, it begins with a long paragraph ('For our work, the goal of schema linking... greatly narrowed') of which only the last fragment appears on this page. The page's left column starts mid-sentence with 'transformation algorithm needs to match the tokens with only the tables/columns...'. The earlier sentences belong to the previous page. The extraction also leaves the macro \\dataaugmentation{} unexpanded, whereas the page shows 'data transformation'. The captions are placed before the text, which is acceptable for floats. The figures are represented by two identical includegraphics placeholders, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The figure sub-captions are missing: '(a) Some <NL utterance, SQL query> pairs. The tokens with the label Table or Column are underlined in yellow and blue. The relationships are labeled as arrows.' and '(b) The database queried by the SQLs in (a); our algorithm transform it into an ER model.'"
+        }
+      ],
+      "analysis": "The extraction matches the page's text, table values, bullets and equation. The table is correct. The raw LaTeX leaves macros such as \\dataaugmentation{} and unresolved \\ref and \\cite commands, but these stand for the rendered text and are acceptable. The figure sub-captions (a) and (b) are omitted, which is minor because the graphics are optional. The section headings 'Experimental Setup', 'Model Training', 'Evaluation' and 'Implementation' appear as \\section and \\subsection commands, which is fine. The 'Example Case' subsection is present. Reading order is acceptable: the figure caption is placed oddly but may float. Stray '}' characters follow the includegraphics commands, which is a harmless artifact. I found no content errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The Conclusion continues beyond where the page ends. The page stops at 'to produce a large-scale NL2ERM dataset,', but the extraction adds 'which can be used to train deep-learning-based models for NL2ERM.' and four more sentences ('We have collected software requirements...' through '...on our test dataset.'). This text is not on this page."
+        }
+      ],
+      "analysis": "The extraction matches the page through the Example Case section. This covers the training details, Baselines, Results and Discussion, Ablation, and Dataset Evaluation. The figure caption is placed before the Example Case, which is acceptable for a float. On the page, the Conclusion paragraph breaks off mid-sentence at 'to produce a large-scale NL2ERM dataset,'. The extraction carries on past that point with 'which can be used to train deep-learning-based models for NL2ERM.' and four further sentences: the software requirements collection, the first-to-release claim, the two IE models, and the results. None of that text is on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts the paragraph with text that is not on this page: 'In this paper, we have proposed a \\dataaugmentation{} algorithm ... to produce a large-scale NL2ERM dataset,'. The page's paragraph begins at 'which can be used to train deep-learning-based models for NL2ERM.'",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The three tables and their captions match the page: all numbers, the column layout and the caption text are correct. The conclusion paragraph on the page begins mid-sentence with 'which can be used to train deep-learning-based models for NL2ERM.' The extraction instead begins with two sentences that are not on this page. These are 'In this paper, we have proposed a \\dataaugmentation{} algorithm...' and 'We have applied the algorithm on Spider, ... to produce a large-scale NL2ERM dataset,'. They look like text from the previous page. The rest of the paragraph and the Limitation section match. The \\cite command stands in for the '(??)' unresolved reference on the page, which is acceptable.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 7,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,44 @@
+\caption{\textbf{Illustration of our proposed human-aware loss terms,} consisting of losses about human segmentation in the panoptic setting and keypoint detection.}
+
+To supervise the network training, the reconstruction error of the intermediate frame is used as the loss.
+For instance, in~\cite{jin2023enhanced}, the weighted sum of the Charbonnier loss \cite{charbonnier1994two} $L_{char}$ and census loss \cite{meister2018unflow} $L_{cen}$ between the ground truth intermediate frame $I_t$ and synthesized frame $\hat{I}_t$ are adopted
+
+
+\begin{equation}
+    \begin{aligned}
+        L_{basic} = L_{char}(I_t - \hat{I}_t) + \lambda_{cen} \cdot L_{cen}(I_t, \hat{I}_t),
+    \end{aligned}
+\end{equation}
+
+
+where $L_{char}(x) = (x^2 + \epsilon^2)^\alpha, \alpha = 0.5, \epsilon = 10^{-6}$. 
+
+Such reconstruction loss, however, may not provide enough supervision for human-centric VFI due to the challenges of highly deformable human motion and frequent occlusion. 
+To address these challenges, we propose to incorporate $L_{seg}$ and $L_{kpt}$ into the network supervision based on human segmentation in the panoptic setting and keypoint detection, respectively, enforcing the model to produce high-quality synthesis results over human boundaries and along the keypoint trajectories. 
+The final loss is
+
+
+\begin{align}
+L=L_{basic} + \lambda_{seg}L_{seg} + \lambda_{kpt}L_{kpt}.
+\end{align}
+
+
+It is worth noting that our proposed human-aware loss terms are flexible, which can be plugged into other flow-based (\eg, SuperSloMo~\cite{jiang2018superslomo} and EBME~\cite{jin2023enhanced}) or flow-agnostic VFI models (\eg, AdaCoF~\cite{lee2020adacof}), as shown in Section~\ref{sec:exp}.
+
+\subsection{Human Segmentation Loss}
+
+ 
+In human-cenrtic scenarios, 
+accurate estimation of human body boundaries is crucial.
+In regions where the body movement is complex or there are heavy occlusions,  
+inaccuracies in the estimated body boundaries may lead to visible artifacts in the synthesized video frame. 
+To this end, we propose to incorporate human segmentation as extra supervision to improve the synthesis of intermediate video frames.
+Human segmentation masks directly tell where human body boundaries are, as shown in Fig.~\ref{fig:kptseg}, helping to reduce ghost effects. 
+Though instance and panoptic segmentation could both serve for this purpose, we empirically find that the panoptic segmentation models tend to yield better interpolation results than instance segmentation counterparts.
+
+Specifically, we adopt state-of-the-art Mask2Former \cite{cheng2022masked} trained on COCO panoptic dataset \cite{kirillov2019panoptic} with the Swin-L backbone \cite{liu2021swin} from Detectron2 \cite{wu2019detectron2} to generate panoptic segmentation masks $M_t$ from the ground-truth intermediate frame $I_t$. 
+During training, the panoptic segmentation results $\hat{M}_t$ of the synthesized intermediate frame $\hat{I_t}$ obtained using the same Mask2Former model is compared with $M_t$.
+Ideally, if the synthesized intermediate frame $\hat{I}_t$ is identical to the ground truth $I_t$, $\hat{M}_t$ should be the same as $M_t$.
+By comparing their difference, the human segmentation loss enhances the consistency of the human body boundaries between $I_t$ and $\hat{I_t}$, which helps reduce the ghost effects. 
+We follow the loss function of Mask2Former and use the binary cross-entropy loss $L_{ce}$ and the dice loss $L_{dice}$ \cite{milletari2016v} for the human segmentation loss
+

@@ -1,0 +1,19 @@
+# Bayesian Markov-Switching Vector Autoregressive Process
+
+Battulga Gankhuu1
+
+Footnote 1: Department of Applied Mathematics, National University of Mongolia; E-mail: battulgag@num.edu.mn; Phone Number: 976–99246036
+
+###### Abstract
+
+This study introduces marginal density functions of the general Bayesian Markov-Switching Vector Autoregressive (MS-VAR) process. In the case of the Bayesian MS-VAR process, we provide closed-form density functions and Monte-Carlo simulation algorithms, including the importance sampling method. The Monte-Carlo simulation method departs from the previous simulation methods because it removes the duplication in a regime vector.
+
+**Keywords:** Bayesian MS-VAR process, Monte-Carlo simulation method, Stochastic DDM.
+
+## 1 Introduction
+
+Classic Vector Autoregressive (VAR) process was proposed by Sims80 who criticize large-scale macro-econometric models, which are designed to model interdependencies of economic variables. Besides Sims80, there are some other important works on multiple time series modeling, see, e.g., Tiao81, where a class of vector autoregressive moving average models was studied. For the VAR process, a variable in the process is modeled by its past values and the past values of other variables in the process. After the work of Sims80, VARs have been used for macroeconomic forecasting and policy analysis. However, if the number of variables in the system increases or the time lag is chosen high, then too many parameters need to be estimated. This will reduce the degrees of freedom of the model and entail a risk of over-parametrization.
+
+Therefore, to reduce the number of parameters in a high-dimensional VAR process, Litterman79 introduced probability distributions for coefficients that are centered at the desired restrictions but that have a small and nonzero variance. Those probability distributions are known as Minnesota prior in Bayesian VAR (BVAR) literature, which is widely used in practice. Due to over-parametrization, the generally accepted result is that the forecast of the BVAR model is better than the VAR model estimated by the frequentist technique. Research works have shown that BVAR is an appropriate tool for modeling large data sets; for example, see Banbura10.
+
+Sudden and dramatic changes in the financial market and economy are caused by events such as wars, market panics, or significant changes in government policies. To model those events, some authors used regime-switching models. The regime-switching model was introduced by seminal works of Hamilton89,Hamilton90 (see also books of Hamilton94 and Krolzig97), and the model is hidden Markov model with dependencies; see Zucchini16. However, Markov regime-switching models have been introduced before Hamilton (1989), see, Goldfeld73, Quandt58, and Tong83. The regime-switching model assumes that a discrete unobservable Markov process randomly switches among a finite set of regimes and that a particular parameter set defines each regime. The model fits some financial data well and has become popular in financial modeling, including equity options, bond prices, and others.

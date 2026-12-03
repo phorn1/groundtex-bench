@@ -1,0 +1,60 @@
+\(\Sigma_{s_{t}}\), \(s_{t}\), and \(\mathcal{F}_{0}\), \(A_{0},A_{1},\dots,A_{p}\)are jointly normally distributed, and for
+ \((i,j)\)–th element of the matrix
+ \(A_{\ell,s_{t}}\)\((\ell=0,\dots,p)\), it holds
+ 
+
+\[\mathbb{E}\big{(}(A_{\ell,s_{t}})_{i,j}\big{|}\Sigma_{s_{t}},s_{t},\mathcal{F} _{0}\big{)}=\begin{cases}\phi_{i}&\text{if}~{}~{}~{}i=j,~{}\ell=1,\\ 0&\text{if}~{}~{}~{}\text{otherwise}\end{cases},\] (109)  
+
+\[\text{Var}\big{(}(A_{0,s_{t}})_{i,j}\big{|}\Sigma_{s_{t}},s_{t},\mathcal{F}_{0 }\big{)}=(\sigma_{i,s_{t}}/\varepsilon_{s_{t}})^{2},\] (110)  
+
+and 
+
+\[\text{Var}\big{(}(A_{\ell,s_{t}})_{ij}\big{|}\Sigma_{s_{t}},s_{t},\mathcal{F}_ {0}\big{)}=\begin{cases}\bigg{(}\frac{\sigma_{i,s_{t}}}{\ell^{ \lambda_{2,s_{t}}}\lambda_{1,s_{t}}\tau_{i,s_{t}}}\bigg{)}^{2}&\text{if}~{}~{} ~{}i=j,\\ \bigg{(}\frac{\sigma_{i,s_{t}}}{\ell^{\lambda_{2,s_{t}}}\lambda_{ 1,s_{t}}\tau_{j,s_{t}}}\bigg{)}^{2}&\text{if}~{}~{}~{}\text{otherwise}\end{ cases}~{}~{}~{}\text{for}~{}\ell=1,\dots,p.\] (111)  
+
+The parameter \(\varepsilon_{s_{t}}^{2}\)is a small number and it corresponds to an uninformative diffuse prior for
+ \((A_{0,s_{t}})_{i,j}\), the parameter \(\lambda_{1,s_{t}}\) controls the overall tightness of the prior distribution, the parameter \(\lambda_{2,s_{t}}\) controls amount of information prior information at higher lags, and \(\tau_{i,s_{t}}\) is a scaling parameter, see MirandaAgrippino and Ricco (2018). Thus, the factor
+ \(1/\ell^{2\lambda_{2,s_{t}}}\)represents a rate at which prior variance decreases with increasing lag length. 
+
+According to Ba´ nbura et al. (2010), it can be shown that the following equation satisfies the prior conditions (109), (110), and (111) 
+
+\[\hat{y}_{s_{t}}^{\circ}=\Pi_{s_{t}}\hat{\mathsf{Y}}_{s_{t}}^{\circ}+\hat{\xi}^ {\circ},\] (112)  \[\hat{y}_{s_{t}}^{\circ}=\Pi_{s_{t}}\hat{\mathsf{Y}}_{s_{t}}^{\circ}+\hat{\xi}^ {\circ},\] (112)  
+
+where
+ \(\hat{y}_{s_{t}}^{\circ}\)\(\hat{y}_{s_{t}}^{\circ}\)and
+ \(\hat{\mathsf{Y}}_{s_{t}}^{\circ}\)\(\hat{\mathsf{Y}}_{s_{t}}^{\circ}\)are
+ \((n\times d)\)and
+ \((d\times d)\)matrices of dummy variables and are defined by
+ 
+
+y^st∘:=[0[n×l]:λ1,stdiag{ϕ1τ1,st,…,ϕnτn,st}:0[n×(n−1)⁢p]] (113)  y^st∘:=[0[n×l]:λ1,stdiag{ϕ1τ1,st,…,ϕnτn,st}:0[n×(n−1)⁢p]] (113)  
+
+and 
+
+\[\hat{\mathsf{Y}}_{s_{t}}^{\circ}:=\begin{bmatrix}\varepsilon_{s_{t}}I_{l}&0_{[ l\times np]}\\ 0_{[np\times l]}&\lambda_{1,s_{t}}\big{(}J_{s_{t}}\otimes\text{diag}\{\tau_{1, s_{t}},\dots,\tau_{n,s_{t}}\}\big{)}\end{bmatrix}\] (114)  \[\hat{\mathsf{Y}}_{s_{t}}^{\circ}:=\begin{bmatrix}\varepsilon_{s_{t}}I_{l}&0_{[ l\times np]}\\ 0_{[np\times l]}&\lambda_{1,s_{t}}\big{(}J_{s_{t}}\otimes\text{diag}\{\tau_{1, s_{t}},\dots,\tau_{n,s_{t}}\}\big{)}\end{bmatrix}\] (114)  
+
+with \(J_{s_{t}}:=\text{diag}\{1^{\lambda_{2,s_{t}}},\dots,p^{\lambda_{2,s_{t}}}\}\), respectively, and  ξ^∘:=[ξ1:…:ξd]ξ^∘:=[ξ1:…:ξd]is an
+ \((n\times d)\)matrix of
+ residual process. Note that one can add constraints for elements of the coefficient matrix
+ \(\Pi_{s_{t}}\) to the matrices of dummy variables, see Miranda-Agrippino and Ricco (2018). It is worth mentioning that the matrices of dummy variables
+ \(\hat{y}_{s_{t}}\)\(\hat{y}_{s_{t}}\) and  \(\hat{\mathsf{Y}}_{s_{t}}\)\(\hat{\mathsf{Y}}_{s_{t}}\)should not depend on the covariance matrix
+ \(\Sigma_{s_{t}}\). If the dummy variables depend on the covariance matrix, an OLS estimator
+ \(\hat{\pi}_{s_{t}}\)\(\hat{\pi}_{s_{t}}\), and matrix
+ \(\Lambda_{0,s_{t}}\) depend on the covariance matrix
+ \(\Sigma_{s_{t}}\), see below. Consequently, in this case, one can not use the results of Proposition 2. For this reason, we choose the prior condition (111). Equation (112), can be written by 
+
+\[\hat{y}_{s_{t}}=\big{(}(\hat{\mathsf{Y}}_{s_{t}}^{\circ})^{\prime}\otimes I_{n }\big{)}\pi_{s_{t}}+\hat{\xi},\] (115)  \[\hat{y}_{s_{t}}=\big{(}(\hat{\mathsf{Y}}_{s_{t}}^{\circ})^{\prime}\otimes I_{n }\big{)}\pi_{s_{t}}+\hat{\xi},\] (115)  
+
+where
+ \(\hat{y}_{s_{t}}\)\(\hat{y}_{s_{t}}\) and  \(\hat{\xi}\)\(\hat{\xi}\)are
+ \(([nd]\times 1)\)vectors and are vectorizations of the matrix of dummy variables
+ \(\hat{y}_{s_{t}}^{\circ}\)\(\hat{y}_{s_{t}}^{\circ}\)and matrix of the residual process  \(\hat{\xi}^{\circ}\)\(\hat{\xi}^{\circ}\), respectively, i.e.,
+ \(\hat{y}_{s_{t}}:=\text{vec}(\hat{y}_{s_{t}}^{\circ})\)\(\hat{y}_{s_{t}}:=\text{vec}(\hat{y}_{s_{t}}^{\circ})\)and
+ \(\hat{\xi}:=\text{vec}(\hat{\xi}^{\circ})\)\(\hat{\xi}:=\text{vec}(\hat{\xi}^{\circ})\). It follows
+ from equation (115) that 
+
+\[\pi_{s_{t}}\overset{d}{=}\big{(}((\hat{\mathsf{Y}}_{s_{t}}^{\circ}(\hat{ \mathsf{Y}}_{s_{t}}^{\circ})^{\prime})^{-1}\hat{\mathsf{Y}}_{s_{t}}^{\circ}) \otimes I_{n}\big{)}\hat{y}_{s_{t}}+\big{(}((\hat{\mathsf{Y}}_{s_{t}}^{\circ}( \hat{\mathsf{Y}}_{s_{t}}^{\circ})^{\prime})^{-1}\hat{\mathsf{Y}}_{s_{t}}^{ \circ})\otimes I_{n}\big{)}\hat{\xi},\] (116)  
+
+where \(d\) denotes equal distribution. It should be noted that the first term of the right–hand side of the above equation is a vecorization of the ordinary least square (OLS) estimator of the coefficient matrix
+ \(\Pi_{s_{t}}\), namely, \(\pi_{0,s_{t}}:=\text{vec}\big{(}\hat{\Pi}_{s_{t}}\big{)}=\text{vec}\big{(}\hat {y}_{s_{t}}^{\circ}(\hat{\mathsf{Y}}_{s_{t}}^{\circ})^{\prime}(\hat{\mathsf{Y} }_{s_{t}}^{\circ}(\hat{\mathsf{Y}}_{s_{t}}^{\circ})^{\prime})^{-1}\big{)}\). Consequently, conditional on \(\Sigma_{s_{t}}\), \(s_{t}\), and \(\mathcal{F}_{0}\), a distribution of the coefficient vector \(\pi_{s_{t}}\) is given by 
+
+\[\pi_{s_{t}}~{}|~{}\Sigma_{s_{t}},s_{t},\mathcal{F}_{0}\sim\mathcal{N}\Big{(} \pi_{0,s_{t}},\big{(}\Lambda_{0,s_{t}}\otimes\Sigma_{s_{t}}\big{)}\Big{)}.\] (117)  

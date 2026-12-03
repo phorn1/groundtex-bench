@@ -1,0 +1,245 @@
+{
+  "markdown": "out/papers/2308.08060/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 5,
+    "spurious_content": 19,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 3,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paper title is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The affiliation line (Department of Mathematics, University of Massachusetts Boston, Boston, MA) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote with the 2010 Mathematics Subject Classification is missing."
+        }
+      ],
+      "analysis": "The extraction's abstract and introduction text match the page. However, the title (\"ROBUST BAYESIAN TENSOR FACTORIZATION WITH ZERO-INFLATED POISSON MODEL AND CONSENSUS AGGREGATION\") is missing. The affiliation line (\"5 Department of Mathematics, University of Massachusetts Boston, Boston, MA\") is missing. The footnote (2010 Mathematics Subject Classification. Primary: 11E76,11P05,12D15,14N10.) is missing. The extraction also has a stray \".\" after the abstract, though the page shows a small dot there too. Author markup is odd LaTeX, but the names are present. Citations are rendered as \\cite commands instead of numbers, which is a notation choice.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'minimizing the following error:', which does not appear on the page. The page's text ends at 'which entails'."
+        }
+      ],
+      "analysis": "The extraction is LaTeX source, which is acceptable notation. Its \\cite and \\ref commands correspond to the page's rendered citations and section numbers. The intro paragraph, the three contribution bullets, the Tensor preliminaries section, equations 2.1 and 2.2, and the CP decomposition text all match the page. The page's ambiguous 'Yi1i2...iN = ui1' notation is reproduced as written, so it is not a discrepancy. The one difference is at the end. The page's last line stops at 'which entails', but the extraction continues with 'minimizing the following error:'. That text is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with content from the previous page: the A^(i) factor matrix definition, the CP decomposition remarks, the non-negativity constraint sentence and the start of the MLE sentence ('The primary method ... which entails'). None of it is on this page, which starts at 'minimizing the following error:'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence is extended with 'using this auxiliary distribution~\\cite{David, bayesian, Cemgil, Kurt}:'. The page ends at 'update variational parameters', so this text is not on the page."
+        }
+      ],
+      "analysis": "The page starts at 'minimizing the following error:' followed by Eq. 2.3. The extraction begins with a long block that is not on this page. It covers the factor-matrix definition, the CP decomposition remarks, the non-negativity sentence and the start of the MLE sentence. This block comes from the previous page. The extraction also ends with 'using this auxiliary distribution \\cite{...}', but the page ends at 'update variational parameters', so that tail comes from the next page. The rest of Section 3, the equations and the Iterative algorithms paragraph match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page. It runs from 'where H(Q_V) is the entropy for Q_V.' through 'Coordinate ascent algorithms...' and the Poisson-Multinomial discussion, up to 'update variational parameters'. This content belongs to the previous page. The page itself starts at 'using this auxiliary distribution'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'using this auxiliary distribution [5, 37, 8, 26]:' followed by Eqs. 3.4–3.10. The extraction starts with a block that is not on this page. That block covers the entropy H(Q_V), coordinate ascent, the Poisson-Multinomial connection, and the text up to 'update variational parameters'. It appears to belong to the previous page. The rest of the extraction (equations 3.4–3.10 and the surrounding text) matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text and equations in reading order. The citations are rendered as \\cite commands, which is acceptable. The hyperparameter set is written the same way as on the page, with the ellipsis. The extraction has a stray backtick after the first line of the KL derivation, a typo in the source markup. The page shows a small tick mark in that spot, so this is negligible. Nothing is missing and nothing is added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The figure caption appears twice: once as a standalone \\caption placed mid-text after the SVI paragraph, and again inside the figure environment at the end. The page has it only once."
+        }
+      ],
+      "analysis": "The body text, equations (3.19–3.21), and citations match the page. The figure and its caption are on the page once, at the top. The extraction gives the caption twice. One copy is a standalone \\caption after the SVI paragraph. The other is inside the figure environment at the end. The figure also sits at the end rather than the top, but a float may move, so that alone is acceptable. The duplicated caption is extra content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'capture biologically meaningful gene expression programs by applying it to a real single-cell RNA sequencing dataset of immune cells stimulated with interferon beta (Section ...)'. The page cuts off after 'our method to'."
+        }
+      ],
+      "analysis": "The extraction matches the page through the consensus-method text, equations 3.22 and 3.23, and the Experiments heading. Citations and cross-references are rendered as LaTeX commands, which is acceptable. The page's last line ends mid-sentence at 'Finally, we demonstrate the ability of our method to'. The extraction continues past that point with 'capture biologically meaningful gene expression programs by applying it to a real single-cell RNA sequencing dataset of immune cells stimulated with interferon beta (Section \\ref{section:single-cell}).' This text is not on the page. It most likely comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with content that is not on this page: 'Here we present results showing the superior performance of C-ZIPTF...' through 'We conduct three different evaluations...' up to the page's actual start at 'capture biologically meaningful gene expression programs'. This text belongs to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page with 'explained variance of 0.338, 95% CI [0.334, 0.342] achieved by the Gamma Poisson model. We also note that the difference ... appropriate noise model.' The page ends at 'second highest'. This text belongs to the next page."
+        }
+      ],
+      "analysis": "The page shows Figure 2 with its caption, then the tail of a paragraph that begins 'capture biologically meaningful gene expression programs...'. Next come the synthetic-data paragraph and the 'Zero-inflated Poisson model results...' paragraph, which ends at 'about 2.4× better than the second highest'. The extraction starts with text from the previous page ('Here we present results...', the C-ZIPTF Python/Pyro implementation, and the first part of the three-evaluations paragraph). None of that is on this page. The extraction also continues past where the page ends, adding 'explained variance of 0.338, 95% CI ... Gamma Poisson model. We also note ... noise model.' That text is on the next page. The figure is only a placeholder, which is acceptable. The caption and the middle content match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with content that is not on this page: the heading 'Zero-inflated Poisson model results in higher explained variance', the experiment description paragraph, and the first part of the ZIPTF results paragraph up to 'about 2.4× better than the second highest'. All of it comes from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence continues past where the page ends ('We then normalize the'). The extraction adds 'pseudobulk tensor to CPM and apply tensor factorization methods with rank 8 and perform 1000 iterations for each method.', which is on the next page."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'explained variance of 0.338, 95% CI ...' and ends mid-sentence with 'We then normalize the'. The extraction starts earlier than the page. It includes the heading 'Zero-inflated Poisson model results in higher explained variance' and the paragraphs before 'explained variance of 0.338'. Those come from the previous page. The extraction also finishes the last sentence with 'pseudobulk tensor to CPM and apply tensor factorization methods with rank 8 and perform 1000 iterations for each method.', which comes from the next page. The rest matches the page: the consensus sections, equation 4.1, and the scRNA-seq paragraphs.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the text from 'The simulation framework utilizes a Gamma-Poisson...' through '...We then normalize the', plus the first part of the pseudobulk sentence. This text is on the previous page, not on this one.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the PBMC paragraph past the page end, from '(14 × 6 × 9,276), where S, C and G denote...' to 'We select rank 8, ... 0.969'. This text is on the next page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder (includegraphics) is placed at the end of the extraction. The figure is at the top of the page, above its caption and before the text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page opens with Figure 3 and its caption. The text then begins mid-sentence at 'pseudobulk tensor to CPM and apply tensor factorization methods...'. It continues through the evaluation paragraph and the PBMC paragraph, and the PBMC paragraph ends at 'dimensions S × C × G'. The extraction has the caption and the text from 'To evaluate...' onward. It also has two stretches that are not on this page. The first is the earlier simulation-framework text, from 'The simulation framework utilizes...' to 'We then normalize the', which belongs to the previous page. The second is the PBMC text after 'S × C × G', from '(14 × 6 × 9,276)...' to 'explained variance of 0.969', which belongs to the next page. The figure placeholder comes at the end, but the figure is at the top of the page, before the text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a large block of text that is not on this page. It runs from \"We applied C-ZIPTF to a real-world single-cell RNA sequencing dataset...\" to \"...has dimensions S × C × G\". The page's text begins at \"(14 × 6 × 9,276), where...\"."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure (rank_metrics.png) is placed at the very end, after the Conclusion. It should be at the top of the page, before the caption and the body text. The caption also appears separated from its figure."
+        }
+      ],
+      "analysis": "The page opens with Figure 4 (three plots) and its caption. Below that, the body text starts mid-sentence at \"(14 × 6 × 9,276), where S, C and G denote...\". It continues through the rank selection and factor discussion, then the Conclusion section. The extraction begins with a long block that is not on this page: the PBMC dataset description, GEO accession, preprocessing, and the sentence up to \"dimensions S × C × G\". That block is carried over from the previous page. The extraction also puts the figure image after the Conclusion, with its caption before it, although on the page the figure is at the top. The rest of the text matches the page. The page's \"(14 × 6 × 9,276)\" fragment is present but joined to the extra preceding text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends the paragraph with 'plan to focus on the careful design of kernel functions that would enable us to effectively capture nonlinear patterns in the data.' The page's paragraph stops at 'In future work, we', so this continuation is not visible on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure graphic is placed at the end, after the caption and paragraph. On the page the figure is at the top, above its caption and the paragraph."
+        }
+      ],
+      "analysis": "The page has a figure at the top (a grid of factor plots), then the Figure 5 caption, then a paragraph. The paragraph ends mid-sentence at the bottom of the page with 'In future work, we'. The extraction's caption and first part of the paragraph match the page. However, the extraction continues with 'plan to focus on the careful design of kernel functions that would enable us to effectively capture nonlinear patterns in the data.' That text is not on this page. The extraction also puts the figure image after the caption and paragraph, but on the page the figure comes first.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a paragraph ('The Bayesian approach for tensor factorizations offers several other advantages... In future work, we plan to focus') that is not on this page. The page begins at 'plan to focus on the careful design...', so this text comes from the previous page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page. It adds 'will instead be sampled from a Lognormal distribution... Additionally, we set a 5% doublet rate. Doublets are formed...', which is not on this page. The page ends at 'a gene will be an outlier from this Gamma distribution and'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'plan to focus on the careful design of kernel functions...', then has Section 6 Supplementary Material, the implementation paragraph, the Splatter paragraph and the baseline list. It ends mid-sentence at 'a gene will be an outlier from this Gamma distribution and'. The extraction matches the middle of the page. However, it adds a long opening passage that is not on this page: the Bayesian-advantages text and 'In future work, we'. It also adds a closing passage that is not on this page: 'will instead be sampled from a Lognormal... Additionally, we set a 5% doublet rate...'. Both come from adjacent pages. The remaining content (the bullets, URLs and citations) is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The abstract (Tensor factorizations... ZIPTF... GitHub URLs) is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The start of the paragraph ('The distribution of expression values ... With the probability of 0.00286, a gene will be an outlier...') is not on this page. The page begins at 'will instead be sampled from a Lognormal'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The References section (entries [1]-[23]) is missing from the extraction."
+        }
+      ],
+      "analysis": "The page shows the end of a paragraph, which begins 'will instead be sampled from a Lognormal...' and ends '...the larger of the two.' Below it is a References section with 23 entries. The extraction does not match this. It opens with an abstract that is not on the page. It then gives a longer paragraph that starts earlier than the page's text, with content that isn't visible here. The whole References section is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction is an abstract (ZIPTF/C-ZIPTF) that is not on the page. The page shows a reference list."
+        },
+        {
+          "kind": "missing_content",
+          "description": "All reference entries [24]–[46] on the page are missing from the extraction."
+        }
+      ],
+      "analysis": "The page is a references page (refs [24]–[46]) with a running header and page number 15. The extraction contains only an abstract about ZIPTF and C-ZIPTF, which does not appear on this page. None of the references are in the extraction.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 15,
+    "extracted": 15,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 14,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

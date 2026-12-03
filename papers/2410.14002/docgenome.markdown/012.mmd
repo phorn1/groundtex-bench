@@ -1,0 +1,49 @@
+
+and hence
+
+
+\[
+  \EE\left[  \tilde{e}_i(\bx_i,\bbeta, \tilde{\bb}, \bgamma) \big| \by, \bX,\tilde{\bb}, \btheta \right] = 0
+\]
+
+
+implies that
+
+
+\begin{align*}
+  \EE & \left[ \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right) \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right) \big| \by, \bX, , \tilde{\bb}, \btheta \right] \\
+  &= \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right) \EE\left[ \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right) \big| \bX, \tilde{\bb}, \btheta \right]  \\
+  &= 0.
+\end{align*}
+
+
+Therefore,
+
+
+\begin{align*}
+   \widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta | \by, \bX) &=
+  \EE\left[ \sum_{i=1}^{n} \left( \tilde{y}_i - \bar{\tilde{y}} \right)^2 | \by, \bX, \tilde{\bb}, \btheta \right] \\
+  &= \EE\left[ \sum_{i=1}^{n} \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2 | \by, \bX, \tilde{\bb}, \btheta \right] \\
+  &+   \sum_{i=1}^{n} \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2  \\
+  &=  \widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta| \by, \bX)  + \widetilde{\mathrm{ESS}}(\tilde{\bb}, \btheta | \bX).
+\end{align*}
+
+\section{Relation with the \cite{gelman2019r} $R^2$}
+
+Since
+
+
+\begin{align*}
+  \EE & \left[  \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2 \big| \by, \bX, \tilde{\bb}, \btheta \right] \\
+  &= \Var \left[  \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \big| \by, \bX, \tilde{\bb}, \btheta \right] \\
+  &= \Var\left[  \tilde{y}_i - \bar{\tilde{y}} \big| \by, \bX, \tilde{\bb}, \btheta \right],
+\end{align*}
+
+
+we have
+
+
+\begin{align*}
+  \widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta|\by, \bX)  &= \EE\left[ \sum_{i=1}^{n} \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2 | \by, \bX, \tilde{\bb}, \btheta \right] \\
+  &= \sum_{i=1}^{n} \Var\left[  \tilde{y}_i - \bar{\tilde{y}} \big| \by, \bX, \tilde{\bb}, \btheta \right].
+\end{align*}

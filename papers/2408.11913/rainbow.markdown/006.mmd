@@ -1,0 +1,26 @@
+Algorithm 1 is justified because 
+
+\[b_{ij}(\tilde{t}_{n+1})= \sum_{\ell=1}^{n+1}\phi(\tilde{t}_{n+1}-\tilde{t}_{\ell})\] \[= \sum_{\ell;\tilde{t}_{n+1}-\tilde{t}_{\ell}\geq h}ke^{-\alpha( \tilde{t}_{n+1}-\tilde{t}_{\ell})}+\sum_{\ell;\tilde{t}_{n+1}-\tilde{t}_{\ell} <h}f(\tilde{t}_{n+1}-\tilde{t}_{\ell})\] \[= \sum_{\ell;\tilde{t}_{n}-\tilde{t}_{\ell}\geq h}ke^{-\alpha( \tilde{t}_{n+1}-\tilde{t}_{\ell})}+\sum_{\ell;\tilde{t}_{n+1}-\tilde{t}_{\ell} \geq h\text{ and }\tilde{t}_{n}-\tilde{t}_{\ell}<h}ke^{-\alpha(\tilde{t}_{n+1} -\tilde{t}_{\ell})}+\sum_{\ell;\tilde{t}_{n+1}-\tilde{t}_{\ell}<h}f(\tilde{t}_ {n+1}-\tilde{t}_{\ell})\] \[= e^{-\alpha(\tilde{t}_{n+1}-\tilde{t}_{n})}\sum_{\ell;\tilde{t}_{ n}-\tilde{t}_{\ell}\geq h}ke^{-\alpha(\tilde{t}_{n}-\tilde{t}_{\ell})}+\sum_{ \ell;\tilde{t}_{n+1}-\tilde{t}_{\ell}\geq h\text{ and }\tilde{t}_{n}-\tilde{t} _{\ell}<h}ke^{-\alpha(\tilde{t}_{n+1}-\tilde{t}_{\ell})}+\sum_{\ell;\tilde{t}_ {n+1}-\tilde{t}_{\ell}<h}f(\tilde{t}_{n+1}-\tilde{t}_{\ell})\] \[= e^{-\alpha(\tilde{t}_{n+1}-\tilde{t}_{n})}c_{ij}(\tilde{t}_{n})+ \sum_{\ell;\tilde{t}_{n+1}-\tilde{t}_{\ell}\geq h\text{ and }\tilde{t}_{n}- \tilde{t}_{\ell}<h}ke^{-\alpha(\tilde{t}_{n+1}-\tilde{t}_{\ell})}+\sum_{\ell; \tilde{t}_{n+1}-\tilde{t}_{\ell}<h}f(\tilde{t}_{n+1}-\tilde{t}_{\ell}).\] (19)  
+
+The sum of the first and second terms on the right-hand side of Eq. (19) is equal to \(c_{ij}(\tilde{t}_{n+1})\).
+ 
+
+Figure 1: Time courses of the edge weight in tie-decay networks. (a) Exponential tie-decay. (b) Spline tie-decay. The vertical ticks under each plotting box represent the times of input events on the edge (i.e., \(\tilde{t}_{1}=1,\tilde{t}_{2}=5\)\(\tilde{t}_{1}=1,\tilde{t}_{2}=5\), and
+ \(\tilde{t}_{3}=7\)\(\tilde{t}_{3}=7\)). We set
+ \(\alpha=0.7\)in both (a) and (b). In (b), we set
+ \(h=2\)and
+ \(k=1\).
+ 
+
+### A different parameterization of the spline tie-decay network 
+
+The spline tie-decay network has three parameters, \(\alpha\), \(h\), and \(k\). In this section, we relate them to three parameters that intuitively characterize \(\phi(t)\)in a different manner, i.e., the area under the curve,
+ \(\mathcal{A}\), the mean response delay time, \(\mu\), and the variance of the response delay time, \(\sigma^{2}\). Note that \(\mathcal{A}\) represents the total impact of an event on the edge weight over time. 
+
+We obtain 
+
+\[\mathcal{A}=\int_{0}^{\infty}\phi(t)\text{d}t=\int_{0}^{h}(rt^{3}+st^{2})\text {d}t+\int_{h}^{\infty}ke^{-\alpha(t-h)}\text{d}t=\frac{rh^{4}}{4}+\frac{sh^{3} }{3}+\frac{k}{\alpha}.\] (20)  
+
+Substitution of Eqs. (9) and (10) into Eq. (20) gives 
+
+\[\mathcal{A}=\frac{\alpha h^{2}k}{12}+\frac{hk}{2}+\frac{k}{\alpha}.\] (21)  

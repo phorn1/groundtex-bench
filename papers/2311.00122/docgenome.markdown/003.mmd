@@ -1,0 +1,33 @@
+He further proposed a theorem, now known as Euler's theorem, which states that a graph has an Eulerian circuit (a cycle that visits every edge exactly once and returns to the starting vertex) if and only if every vertex has an even degree. 
+On a historical note, while Euler discussed the necessary conditions for the existence of Eulerian paths and circuits, it was Carl Hierholzer who provided a detailed proof and algorithm for finding Eulerian paths and circuits in 1873 \citep{hierholzer1873moglichkeit}.
+
+\subsection{Sociograms}
+
+
+The first half of the twentieth century saw an important milestone in the development of modern network science: the use of \textit{sociograms} for visual and mathematical representation of networks.
+A sociogram is a graphical representation where individual entities (vertices) are connected by relationships (edges). Moreno and Jennings \citep{moreno1934shall} utilized this concept within a classroom setting, aiming to capture the interpersonal dynamics by asking a straightforward question: who preferred to sit next to whom? Each student's choices were then represented visually to display the relational dynamics within the group.
+
+In their analysis, Moreno and Jennings observed that interpersonal relationships within the classroom displayed certain evolving patterns. For instance, over time, the frequency of mutual choices between boys and girls decreased, potentially indicating the emergence of specific social norms. Additionally, the formation and dissolution of closely interconnected clusters of students were observed, underscoring the evolving nature of social relationships.
+Their study identified network motifs such as cliques—groups with dense interconnections—and stars, which indicated individuals frequently chosen by others but whose choosers weren't necessarily interconnected themselves. The study of these motifs later became instrumental in the field of social network analysis and more broadly, network science.
+
+Sociograms emphasized the importance of graphical representation in deciphering complex relational data. This approach facilitated the comprehension of higher-order connections and paved the way for future methodologies in network science.
+Sociograms can also be considered the precursors to adjacency matrices widely used in today's statistical network analysis.
+
+\subsection{Spectral Graph Theory}
+
+
+Spectral Graph Theory, the study of network properties from the perspective of eigenvalues, eigenvectors, and characteristic polynomials of network matrices such as adjacency matrices or Laplacian matrices,
+developed as a sub-discipline of random matrix theory in the 1950s and the 1960s \citep{wigner1958distribution}.
+We start by defining some key related concepts.
+A \textbf{walk} of length $k$ between nodes is defined as a sequence of $k$ edges connecting them. A \textbf{path} is a unique walk without repetitive vertices, whereas a \textbf{closed walk} returns to the initiating vertex. The \textbf{adjacency matrix} $A$ of dimension $n \times n$ is such that $A(i,j) = 1$ if nodes $i$ and $j$ are directly connected, and $0$ otherwise. A pivotal result from SGT is that the count of closed walks of length $k$ in a graph corresponds to $\sum_{j=1}^n \lambda_j^k$, where $\lambda_1, \ldots, \lambda_n$ are the eigenvalues of $A$ \citep{van2010graph}.
+This result provides a natural and elegant connection between network paths and eigenvalues.
+
+Next, we briefly describe three key results/concepts in spectral graph theory that are especially relevant to statistical network analysis.
+
+\subsubsection{Cheeger's Inequality and Fiedler Vector}
+
+
+Cheeger's inequality characterizes the relationship between the edge expansion of a graph and the second smallest eigenvalue of the graph Laplacian matrix  \citep{chung2005laplacians,van2010graph}. 
+Consider a graph $G$ whose set of vertices is given by $V$ and set of edges is given by $E$.
+The Laplacian matrix, denoted by $L$, is defined as
+

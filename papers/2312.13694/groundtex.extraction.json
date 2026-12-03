@@ -1,0 +1,2703 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            58.4,
+            92.9,
+            558.3,
+            129.1
+          ],
+          "content": [
+            "Data Transformation to Construct a Dataset for Generating Entity-Relationship Model from Natural Language"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            196.1,
+            137.8,
+            415.4,
+            154.6
+          ],
+          "content": [
+            "Zhenwen Li",
+            {
+              "label": "superscript",
+              "bbox": [
+                259.3,
+                138.0,
+                263.6,
+                149.3
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            ", Jian-Guang Lou",
+            {
+              "label": "superscript",
+              "bbox": [
+                354.2,
+                138.0,
+                358.5,
+                149.3
+              ],
+              "content": [
+                "2"
+              ]
+            },
+            ", Tao Xie",
+            {
+              "label": "superscript",
+              "bbox": [
+                406.4,
+                138.0,
+                410.7,
+                149.3
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            {
+              "label": "footnote_mark",
+              "bbox": [
+                411.2,
+                138.0,
+                415.4,
+                149.3
+              ],
+              "content": [
+                "∗"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            184.2,
+            155.3,
+            427.8,
+            169.6
+          ],
+          "content": [
+            {
+              "label": "superscript",
+              "bbox": [
+                184.2,
+                155.3,
+                188.2,
+                165.2
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            "School of Computer Science, Peking University, China;"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            215.2,
+            166.3,
+            396.8,
+            180.6
+          ],
+          "content": [
+            {
+              "label": "superscript",
+              "bbox": [
+                215.2,
+                166.3,
+                219.2,
+                176.1
+              ],
+              "content": [
+                "2"
+              ]
+            },
+            "Microsoft Research Asia, Beijing, China;"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            168.4,
+            177.4,
+            443.6,
+            191.6
+          ],
+          "content": [
+            "lizhenwen@pku.edu.cn, jlou@microsoft.com, taoxie@pku.edu.cn"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            64.0,
+            234.3,
+            285.6,
+            496.1
+          ],
+          "content": [
+            "In order to reduce the manual cost of designing ER models, recent approaches have been proposed to address the task of NL2ERM, i.e., automatically generating entity-relationship (ER) models from natural language (NL) utterances such as software requirements. These approaches are typically rule-based ones, which rely on rigid heuristic rules; these approaches cannot generalize well to various linguistic ways of describing the same requirement. Despite having better generalization capability than rule-based approaches, deep-learning-based models are lacking for NL2ERM due to lacking a large-scale dataset. To address this issue, in this paper, we report our insight that there exists a high similarity between the task of NL2ERM and the increasingly popular task of text-to-SQL, and propose a data transformation algorithm that transforms the existing data of text-to-SQL into the data of NL2ERM. We apply our data transformation algorithm on Spider, one of the most popular text-to-SQL datasets, and we also collect some data entries with different NL types, to obtain a large-scale NL2ERM dataset.Because NL2ERM can be seen as a special information extraction (IE) task, we train two state-of-the-art IE models on our dataset. The experimental results show that both the two models achieve high performance and outperform existing baselines."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            141.2,
+            510.1,
+            205.3,
+            527.0
+          ],
+          "level": "section",
+          "content": [
+            "Introduction"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            528.0,
+            295.8,
+            684.6
+          ],
+          "content": [
+            "Data modeling is the task to design a data model underlying a system under development. A commonly used type of data model is an entity-relationship (ER) model, which can be of great help in designing a database. An ER model consists of entities, attributes of entities, and relationships. There are two types of relationships: the relationship between a pair of entities (entity-entity relationship), and the relationship between an entity and an attribute (entity-attribute relationship). Given that manually designing an ER model is a daunting task (Omar, Hanna, and McKevitt 2004), recent approaches (Ahmed et al. 2021; Kashmira and Sumathipala 2018; Btoush and Hammad 2015; Omar, Hanna, and McKevitt 2004; Hettiarachchi et al. 2019) use two"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "footnote",
+          "bbox": [
+            67.8,
+            691.5,
+            229.6,
+            704.6
+          ],
+          "content": [
+            {
+              "label": "footnote_label",
+              "bbox": [
+                67.8,
+                691.5,
+                71.4,
+                700.0
+              ],
+              "content": [
+                "∗"
+              ]
+            },
+            "  The corresponding author is Tao Xie."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            214.7,
+            561.3,
+            261.7
+          ],
+          "content": [
+            "steps to automatically generate ER models from natural language (NL) utterances such as software requirements, by first extracting entities/attributes and then extracting their relationships."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            260.1,
+            561.3,
+            526.2
+          ],
+          "content": [
+            "The preceding existing NL2ERM approaches (typically rule-based ones that rely on rigid heuristic rules) face two major limitations, causing them not to generalize well to various linguistic ways of describing the same requirement. First, a large number of rules are needed to cover the possible synonyms of a word appearing in the NL utterances. For example, there is a widely used rule: if two nouns are separated by “have” or “has”, then the former is an entity, while the latter is an attribute (Hettiarachchi et al. 2019; Btoush and Hammad 2015). However, there are a lot of sentences that the rule cannot process because the sentences use synonyms of the verb “have” (such as “own”, “contain”, and “possess”) not covered by the rule. Second, a large number of rules are needed to cover the possible patterns of NL utterances, because these rules process the NL utterances based on templates or regular expressions, instead of semantics. For example, there is a widely used rule: consecutive nouns separated by commas or “and” are attributes (Ahmed et al. 2021; Hettiarachchi et al. 2019). However, the sentence “Students are described by name and age” can be written as “Students not only have the name, but have the age as well”, and the latter pattern of the sentence is not applicable to the rule."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            524.6,
+            561.3,
+            670.2
+          ],
+          "content": [
+            "Compared with rule-based approaches, deep-learning-based NL2ERM models can provide better generalization capability for various tasks (Edunov et al. 2018; Scholak, Schucher, and Bahdanau 2021; Pinter and Eisenstein 2018); however, there are two main reasons for lacking a large-scale dataset (needed by these models), which is not readily available from previous related work (Btoush and Hammad 2015; Ahmed et al. 2021; Omar, Hanna, and McKevitt 2004). First, there are only a small number of data entries",
+            {
+              "label": "footnote_mark",
+              "bbox": [
+                348.1,
+                634.0,
+                352.1,
+                643.8
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            " in the datasets from the previous work, and there is no publicly available dataset released by the authors of the previous work. Most of the previous"
+          ]
+        },
+        {
+          "label": "footnote",
+          "bbox": [
+            319.5,
+            681.5,
+            561.1,
+            704.6
+          ],
+          "content": [
+            {
+              "label": "footnote_label",
+              "bbox": [
+                333.3,
+                681.5,
+                336.9,
+                690.0
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            "A data entry in NL2ERM includes some NL utterances and the corresponding ER model."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            52.7,
+            295.8,
+            187.4
+          ],
+          "content": [
+            "work evaluates their proposed approaches based on only case studies (Btoush and Hammad 2015; Ahmed et al. 2021). One exception is ER-Converter (Omar, Hanna, and McKevitt 2004), which is evaluated on a dataset with 30 entries, but the dataset is not publicly released. Second, training a deep-learning-based model needs data entries with fine-grained annotations (not provided by the previous work). A token-level annotation can greatly improve the model’s performance. The data used in the previous work does not annotate which tokens in utterances correspond to specific entities/attributes."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            184.8,
+            295.8,
+            341.4
+          ],
+          "content": [
+            "To construct a large-scale fine-grained annotated dataset with reasonable cost, our insight is that the existing data of text-to-SQL (Wang et al. 2020; Guo et al. 2019) can be transformed into the data of NL2ERM. A data entry of text-to-SQL includes three parts: an NL utterance, a SQL query, and a corresponding database. Note that as a well-studied task, text-to-SQL has many datasets (Yu et al. 2018; Zhong, Xiong, and Socher 2017; Guo et al. 2020). For example, the Spider dataset (Yu et al. 2018) contains 200 databases and 10181 ",
+            {
+              "label": "formula",
+              "bbox": [
+                101.7,
+                298.7,
+                109.4,
+                307.6
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, SQL query",
+            {
+              "label": "formula",
+              "bbox": [
+                220.9,
+                298.7,
+                228.6,
+                307.6
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " pairs, and the wikisql dataset (Zhong, Xiong, and Socher 2017) contains 24241 databases and 87726 ",
+            {
+              "label": "formula",
+              "bbox": [
+                200.7,
+                320.7,
+                208.5,
+                329.5
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, SQL query",
+            {
+              "label": "formula",
+              "bbox": [
+                78.4,
+                331.6,
+                86.1,
+                340.5
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " pairs."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            338.9,
+            295.8,
+            528.3
+          ],
+          "content": [
+            "There is a correspondence between the data entry of text-to-SQL and NL2ERM. We illustrate this correspondence in Figure 1. First, a database can be transformed into an ER model because there is a high correlation between them (Yeh, Li, and Chu 2008). The tables, columns, and foreign keys in the database typically correspond to the entities, attributes, and entity-entity relationships in the ER model. Second, the NL utterances in text-to-SQL data can be used as the input of NL2ERM because these NL utterances contain information about the database/ER model. Third, the SQL queries correspond to fine-grained annotations in NL2ERM. We can automatically get the tables (corresponding to entities) and columns (corresponding to attributes) that appear in the NL utterances, so that we can obtain the annotation on which entities/attributes appear in the NL utterances."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            525.8,
+            295.8,
+            671.4
+          ],
+          "content": [
+            "Based on this insight, in this paper, we propose a novel data transformation algorithm to transform the existing data of text-to-SQL into the data of NL2ERM in three steps. The input to our algorithm is a database and the corresponding ",
+            {
+              "label": "formula",
+              "bbox": [
+                160.1,
+                573.9,
+                167.9,
+                582.8
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, SQL query",
+            {
+              "label": "formula",
+              "bbox": [
+                284.8,
+                573.9,
+                292.5,
+                582.8
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " pairs. First, we transform the database into a raw ER model. Second, we apply schema linking between NL utterances and corresponding SQL queries, and generate token-level annotations based on the raw ER model and the schema linking results. Third, we prune the entities and attributes that do not appear in NL utterances of the raw ER model to get the final ER model based on the schema linking results."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            668.9,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "We apply the data transformation algorithm on Spider (Yu et al. 2018), one of the most popular text-to-SQL datasets, to obtain a large-scale NL2ERM dataset,"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            319.5,
+            54.0,
+            571.5,
+            228.9
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            319.5,
+            238.6,
+            561.3,
+            263.7
+          ],
+          "content": [
+            "Figure 1: An overview of the correspondence between the data of text-to-SQL and the data of NL2ERM."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            279.9,
+            561.3,
+            337.9
+          ],
+          "content": [
+            "which contains 160 ER models, each corresponding to 50 sentences on average. We split this dataset into a training dataset (containing 140 data entries) and a test dataset (containing 20 data entries) according to the split of Spider."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            334.7,
+            561.3,
+            414.6
+          ],
+          "content": [
+            "Because the type of NL utterances in text-to-SQL is question, we also collect some data entries with different NL types (software requirement and scenario description) as a supplement to the test dataset. The final test dataset consists of three parts according to the types of NL utterances: the question part, requirement part, and scenario part."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            411.4,
+            561.3,
+            546.1
+          ],
+          "content": [
+            "Because NL2ERM can be seen as a special information extraction (IE) task, we train two state-of-the-art IE models, UIE (Lu et al. 2022) and REBEL (Huguet Cabot and Navigli 2021), on our dataset. An IE model can extract entities with different entity types and the relationships between entities from the given NL utterances. To apply IE models on NL2ERM, we treat both entities and attributes in NL2ERM as entities in IE with entity types Entity and Attribute, respectively. We also treat the entity-entity relationship and entity-attribute relationship in NL2ERM as two relationships in IE."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            542.9,
+            561.3,
+            600.9
+          ],
+          "content": [
+            "We conduct experiments on training and evaluating the IE models on our datasets. The experimental results show that the two deep-learning-based IE models achieve high performance and outperform existing baselines."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            597.7,
+            561.3,
+            622.8
+          ],
+          "content": [
+            "In summary, this paper makes the following main contributions:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.7,
+            622.9,
+            561.3,
+            658.9
+          ],
+          "content": [
+            "• We propose a novel data transformation algorithm to transform the data of text-to-SQL into the data of NL2ERM."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.7,
+            657.9,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "• We apply our data transformation algorithm on Spider (one of the most popular text-to-SQL datasets), and collect some data entries with different NL types to produce a dataset, which is the first large-scale"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            67.0,
+            52.7,
+            295.8,
+            77.8
+          ],
+          "content": [
+            "fine-grained dataset for NL2ERM, to the best of our knowledge."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.2,
+            78.4,
+            295.8,
+            103.5
+          ],
+          "content": [
+            "• The experimental results show that our dataset can help train deep-learning-based models on NL2ERM."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            137.9,
+            111.8,
+            208.6,
+            128.6
+          ],
+          "level": "section",
+          "content": [
+            "Related Work"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            129.9,
+            295.8,
+            176.9
+          ],
+          "content": [
+            "In this section, we first introduce previous work in NL2ERM, and then discuss the relationship and differences between NL2ERM and information extraction (IE)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            174.4,
+            295.8,
+            462.5
+          ],
+          "content": [
+            "NL2ERM. Most research efforts in this field of NL2ERM propose rule-based approaches (Tjoa and Berger 1994; Gomez, Segami, and Delaune 1999; Omar, Hanna, and Mc Kevitt 2006; Chen 1983). For example, ER-converter (Omar, Hanna, and McKevitt 2004) is a rule-based approach to generate ER models from NL utterances. ER-converter is not an automatic approach, and human intervention is needed. Btoush and Hammad (2015) propose a rule-based approach named ER generator, which improves the rules in ER-converter by including multiple new rules. Hettiarachchi et al. (2019) propose a rule-based approach that generates ER models from NL utterances and translates NL utterances into SQL. Ahmed et al. (2021) propose an approach named ER-Gen, which utilizes multiple NLP techniques such as sentence segmentation and POS tagging. Although these approaches include different heuristic rules to extract ER models from NL utterances, these rules are too rigid and cannot be generalized well to various linguistic ways of describing the same requirement. Kashmira and Sumathipala (2018) propose a machine-learning model that uses four types of classifier: Random Forest, Naive Bayes, Decision Table, and SMO. But this machine learning model can process only software descriptions and cannot extract relationships."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            460.0,
+            295.8,
+            627.5
+          ],
+          "content": [
+            "IE. The goal of IE is to extract (from NL utterances) relational tuples, each of which is in the format of ",
+            {
+              "label": "formula",
+              "bbox": [
+                54.0,
+                486.2,
+                137.0,
+                496.0
+              ],
+              "text": "<entity1,relation",
+              "latex": "$<entity_1, relation$"
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                141.4,
+                486.2,
+                207.3,
+                496.0
+              ],
+              "text": "type,entity2>",
+              "latex": "$type, entity_2>$"
+            },
+            ". Some research efforts in IE treat entity extraction as a sequence labeling task (Collobert et al. 2011; Huang, Xu, and Yu 2015; Lample et al. 2016). They annotate tokens with different labels, e.g., they annotate entity-corresponding tokens with their entity types. As for relationship extraction, Baldini Soares et al. (2019) propose a relationship extraction model that inserts four reserved word pieces to mark the beginning and the end of each entity mentioned in a sentence, and their model achieves high performance. Lu et al. (2022) propose a universal generation model to generate a structured extraction language to represent relationships."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            625.0,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "NL2ERM is similar to the IE task (Niklaus et al. 2018). Entities and attributes in NL2ERM can be seen as entities in IE with two different entity types, while the relationships in NL2ERM can be seen as relationships with different relation types in IE. The similarity between the two tasks inspires us to train IE models on our NL2ERM dataset to produce NL2ERM models."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            52.7,
+            561.3,
+            176.4
+          ],
+          "content": [
+            "Despite the similarity, there are two major differences between NL2ERM and IE, so existing IE models that are trained on IE datasets cannot be directly used for the NL2ERM task. First, an “entity” or “attribute” in NL2ERM is usually a common noun or concept, whereas an “entity” in IE can be a proper noun such as “sun” and “America”, and there is no entity type “attribute” in IE. Second, a “relationship” in NL2ERM can be between two entities or an entity and an attribute, whereas a “relationship” in IE must be between two entities."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            384.8,
+            188.8,
+            492.7,
+            205.6
+          ],
+          "level": "section",
+          "content": [
+            "Data Transformation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            210.9,
+            554.7,
+            236.0
+          ],
+          "content": [
+            "In this section, we introduce the detail of our data transformation algorithm."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            247.5,
+            364.1,
+            263.0
+          ],
+          "level": "subsection",
+          "content": [
+            "Overview"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            268.4,
+            554.7,
+            293.5
+          ],
+          "content": [
+            "We formulate the data transformation process as follows."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            292.3,
+            561.3,
+            361.2
+          ],
+          "content": [
+            "Input. The input consists of two parts: a database and a set of ",
+            {
+              "label": "formula",
+              "bbox": [
+                378.3,
+                307.6,
+                386.0,
+                316.4
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, SQL query",
+            {
+              "label": "formula",
+              "bbox": [
+                500.5,
+                307.6,
+                508.2,
+                316.4
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " pairs. The database ",
+            {
+              "label": "formula",
+              "bbox": [
+                362.6,
+                318.6,
+                370.8,
+                327.4
+              ],
+              "text": "D",
+              "latex": "$D$"
+            },
+            " contains ",
+            {
+              "label": "formula",
+              "bbox": [
+                416.4,
+                318.6,
+                421.6,
+                327.4
+              ],
+              "text": "k",
+              "latex": "$k$"
+            },
+            " tables ",
+            {
+              "label": "formula",
+              "bbox": [
+                457.1,
+                318.0,
+                510.5,
+                328.3
+              ],
+              "text": "{t1,t2,..,tk}",
+              "latex": "$\\{t_1, t_2, .., t_k\\}$"
+            },
+            ", and each table ",
+            {
+              "label": "formula",
+              "bbox": [
+                345.0,
+                329.5,
+                351.4,
+                339.3
+              ],
+              "text": "ti",
+              "latex": "$t_i$"
+            },
+            " has multiple columns ",
+            {
+              "label": "formula",
+              "bbox": [
+                453.0,
+                329.5,
+                463.4,
+                339.3
+              ],
+              "text": "cij",
+              "latex": "$c_{ij}$"
+            },
+            ". The set of ",
+            {
+              "label": "formula",
+              "bbox": [
+                520.0,
+                329.5,
+                527.7,
+                338.4
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, SQL query",
+            {
+              "label": "formula",
+              "bbox": [
+                402.3,
+                340.5,
+                410.1,
+                349.3
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " pairs is represented as ",
+            {
+              "label": "formula",
+              "bbox": [
+                319.5,
+                339.9,
+                558.0,
+                361.2
+              ],
+              "text": "{<n1,s1>,<n2,s2>,..<nm,sm>}",
+              "latex": "$\\{<n_1, s_1>, <n_2, s_2>, .. <n_m, s_m>\\}$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            360.0,
+            561.3,
+            527.6
+          ],
+          "content": [
+            "Output. The output also consists of two parts: a set of ",
+            {
+              "label": "formula",
+              "bbox": [
+                319.5,
+                375.3,
+                327.2,
+                384.2
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, Entity, Attribute, Relationship",
+            {
+              "label": "formula",
+              "bbox": [
+                521.8,
+                375.3,
+                529.6,
+                384.2
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " tuples and an ER model. The former part is the fine-grained annotations of the input NL utterance. The annotations are represented as ",
+            {
+              "label": "formula",
+              "bbox": [
+                319.5,
+                407.6,
+                558.0,
+                428.9
+              ],
+              "text": "{<l1,e1,a1,r1>,<l2,e2,a2,r2>,..,<lm,em,am,",
+              "latex": "$\\{<l_1, e_1, a_1, r_1>, <l_2, e_2, a_2, r_2>, .., <l_m, e_m, a_m,$"
+            },
+            {
+              "label": "formula",
+              "bbox": [
+                397.3,
+                418.6,
+                426.3,
+                428.9
+              ],
+              "text": "rm>}",
+              "latex": "$r_m>\\}$"
+            },
+            ", where ",
+            {
+              "label": "formula",
+              "bbox": [
+                462.9,
+                419.1,
+                468.7,
+                428.9
+              ],
+              "text": "li",
+              "latex": "$l_i$"
+            },
+            " is a token-level annotation to annotate entity/attribute tokens, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                547.3,
+                430.1,
+                554.7,
+                439.9
+              ],
+              "text": "ei",
+              "latex": "$e_i$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                319.5,
+                441.1,
+                327.6,
+                450.8
+              ],
+              "text": "ai",
+              "latex": "$a_i$"
+            },
+            ", and ",
+            {
+              "label": "formula",
+              "bbox": [
+                355.8,
+                441.1,
+                363.2,
+                450.8
+              ],
+              "text": "ri",
+              "latex": "$r_i$"
+            },
+            " are the sets of entities, attributes, and relationships in the NL utterance, respectively. The ER model is composed of three sets: the entity set ",
+            {
+              "label": "formula",
+              "bbox": [
+                529.6,
+                463.0,
+                537.0,
+                471.8
+              ],
+              "text": "E",
+              "latex": "$E$"
+            },
+            ", the attribute set ",
+            {
+              "label": "formula",
+              "bbox": [
+                376.0,
+                473.9,
+                383.4,
+                482.8
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            ", and the relationship set ",
+            {
+              "label": "formula",
+              "bbox": [
+                493.0,
+                473.9,
+                500.5,
+                482.8
+              ],
+              "text": "R",
+              "latex": "$R$"
+            },
+            ", where ",
+            {
+              "label": "formula",
+              "bbox": [
+                534.3,
+                473.9,
+                541.7,
+                482.8
+              ],
+              "text": "E",
+              "latex": "$E$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                547.8,
+                473.9,
+                555.2,
+                482.8
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            ", and ",
+            {
+              "label": "formula",
+              "bbox": [
+                339.0,
+                484.9,
+                346.5,
+                493.7
+              ],
+              "text": "R",
+              "latex": "$R$"
+            },
+            " are the union sets of ",
+            {
+              "label": "formula",
+              "bbox": [
+                442.7,
+                484.9,
+                450.2,
+                494.7
+              ],
+              "text": "ei",
+              "latex": "$e_i$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                456.9,
+                484.9,
+                464.9,
+                494.7
+              ],
+              "text": "ai",
+              "latex": "$a_i$"
+            },
+            ", and ",
+            {
+              "label": "formula",
+              "bbox": [
+                491.1,
+                484.9,
+                498.4,
+                494.7
+              ],
+              "text": "ri",
+              "latex": "$r_i$"
+            },
+            ", respectively. The token-level annotation will be used to train deep-leaning-based models, and the ER model is the ground truth in evaluation."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            526.4,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "Figure 2 illustrates the overview of our data transformation process. For each database in the dataset of text-to-SQL, we collect ",
+            {
+              "label": "formula",
+              "bbox": [
+                427.4,
+                552.6,
+                435.2,
+                561.5
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, SQL query",
+            {
+              "label": "formula",
+              "bbox": [
+                550.3,
+                552.6,
+                558.0,
+                561.5
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " pairs that correspond to the database from the dataset, and then the data transformation algorithm generates the data of NL2ERM in three steps: transforming the database into a raw ER model, conducting schema linking between NL utterances and corresponding SQL queries, and generating the final ER model. The motivation for schema linking is that the results show which tokens in NL utterances correspond to the entities and attributes. The difference between the raw ER model and the final ER model is that the final ER model contains only the entities/attributes and relationships that appear in the NL utterances, while the raw ER model may contain those that do not appear."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            54.0,
+            54.0,
+            558.0,
+            237.6
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            180.8,
+            247.3,
+            431.2,
+            261.4
+          ],
+          "content": [
+            "Figure 2: An overview of the data transformation process"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            54.0,
+            280.5,
+            306.0,
+            485.5
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            54.0,
+            495.1,
+            295.8,
+            542.1
+          ],
+          "content": [
+            "Figure 3: An example of a special case: the relationship between Teacher and Student has a cardinality of many-to-many, so the relationship corresponds to a table (teach) in the database."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            561.6,
+            286.9,
+            577.1
+          ],
+          "level": "subsection",
+          "content": [
+            "Transformation of Database into Raw ER Model"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            580.0,
+            295.8,
+            649.0
+          ],
+          "content": [
+            "There is a correspondence between ER models and databases. Typically, the entities, attributes, and entity-entity relationships in an ER model correspond to the tables, columns, and foreign keys in a database, respectively, and an entity-attribute relationship corresponds to a relationship that a table contains a column."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            646.9,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "However, an entity-entity relationship in the ER model can correspond to a table rather than a foreign key in the database in a special case. We name such tables that correspond to an entity-entity relationship as relation table. As shown in Figure 3, the special case"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            279.3,
+            561.3,
+            359.1
+          ],
+          "content": [
+            "is that the entity-entity relationship has a cardinality of many-to-many (an instance of one entity can correspond to many instances of the other entity, and vice versa), or only part of both entities participates in the relationship. Due to this special case, simply transforming databases according to the correspondence can lead to an inaccurate ER model."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            356.5,
+            561.3,
+            469.2
+          ],
+          "content": [
+            "We find that the relation tables typically contain exactly two columns, each of which has a foreign key connection with other tables, and sometimes the relation tables have an extra column as the primary key of the table. Based on our observation, we apply an algorithm to find the relation tables in the database. First, we count the number of foreign keys and the number of columns in each table. Second, we determine relation tables as the tables that contain no more than three columns and exactly two foreign keys."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            466.5,
+            561.3,
+            524.5
+          ],
+          "content": [
+            "After finding all the relation tables in the database, we transform the remaining part of the database into an ER model according to the preceding correspondences, and add the relation tables into the ER model as entity-entity relationships."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            531.4,
+            395.4,
+            546.8
+          ],
+          "level": "subsection",
+          "content": [
+            "Schema Linking"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            547.8,
+            561.3,
+            627.7
+          ],
+          "content": [
+            "Schema linking is a widely used technique in text-to-SQL (Wang et al. 2020; Guo et al. 2019). The goal of schema linking is to recognize which tokens in the NL utterances correspond to tables and columns. Previous work (Wang et al. 2020; Guo et al. 2019) typically uses string-match to match the tokens of the NL utterances with the names of tables/columns."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            625.0,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "For our work, the goal of schema linking is to recognize the entities, attributes, and relationships in an NL utterance. There are some differences between the previous work and ours. In text-to-SQL, the target SQL query is invisible to the model, so the schema linking algorithm needs to match the tokens with all the tables/columns in the database. Our data transformation"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            52.7,
+            295.8,
+            132.6
+          ],
+          "content": [
+            "algorithm takes advantage of the corresponding SQL query, which contains all potential tables/columns that may appear in the NL utterance. In this way, the data transformation algorithm needs to match the tokens with only the tables/columns that appear in the corresponding SQL query, and the range of matches has been greatly narrowed."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            130.3,
+            295.8,
+            385.5
+          ],
+          "content": [
+            "Our schema linking consists of three steps. First, we extract the tables/columns from the SQL query. To further narrow the range, we remove relation tables and their columns because these tables/columns do not correspond to any entities/attributes in the raw ER model. Second, we enumerate all n-grams of lengths 1 to 5 in the NL utterance in the descending order of length, and we match each of them with the candidate tables/columns names. If an n-gram exactly matches the name of a table/column, or it is a sub-sequence of the name of a table/column, we label the tokens in this n-gram as Table/Column. Once an n-gram is recognized, we remove other n-grams that overlap with it from the candidates, and doing so ensures that each token has at most one type of label. After string-matching, we label all the unlabeled tokens as Other. Third, we map all of the matched tables/columns into the raw ER model to get the corresponding entities/attributes. For all relationships between the matched tables/columns, if the relationship appears in the SQL query, such as table joining, or belonging relationship between tables and columns, we also map the relationship into the raw ER model to get the corresponding relationship."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            383.3,
+            295.8,
+            430.2
+          ],
+          "content": [
+            "After schema linking, we get a token-level annotation for each NL utterance, we can also get the set of entities, attributes, and relationships that appear in each NL utterance."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            438.4,
+            187.6,
+            453.8
+          ],
+          "level": "subsection",
+          "content": [
+            "Generating Final ER Model"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            456.0,
+            295.8,
+            568.7
+          ],
+          "content": [
+            "For a database in text-to-SQL, some tables/columns never appear in any corresponding NL utterances. So the transformed raw ER model cannot be directly used as the ground truth ER model for NL2ERM. We prune the raw ER model by deleting the unused tables/columns to produce the final ER model. The final ER model is composed of three sets: the entity set, attribute set, and relationship set; each of the sets is a union set of the corresponding set of each NL utterance."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            153.5,
+            577.7,
+            193.0,
+            594.5
+          ],
+          "level": "section",
+          "content": [
+            "Dataset"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            596.4,
+            203.7,
+            611.9
+          ],
+          "level": "subsection",
+          "content": [
+            "Data Transformation on Spider"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            614.1,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "To prepare the training data for NL2ERM models, we apply the data transformation algorithm on the training dataset of Spider (Yu et al. 2018), which is a widely used cross-domain benchmark for the text-to-SQL task. The data transformation algorithm generates 140 ER models and 7000 NL utterances with token-level annotations, and each ER model corresponds to 50 NL utterances on average."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            327.0,
+            54.0,
+            553.8,
+            103.0
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            323.7,
+            103.9,
+            556.9,
+            136.5
+          ],
+          "content": [
+            "(a) Some ",
+            {
+              "label": "formula",
+              "bbox": [
+                363.4,
+                107.8,
+                370.6,
+                115.7
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, SQL query",
+            {
+              "label": "formula",
+              "bbox": [
+                473.7,
+                107.8,
+                480.8,
+                115.7
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " pairs. The tokens with the label Table or Column are underlined in yellow and blue. The relationships are labeled as arrows."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            327.0,
+            141.6,
+            553.8,
+            174.9
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            323.7,
+            175.7,
+            550.7,
+            198.4
+          ],
+          "content": [
+            "(b) The database queried by the SQLs in (a); our algorithm transform it into an ER model."
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            319.5,
+            207.9,
+            561.3,
+            243.9
+          ],
+          "content": [
+            "Figure 4: A database and the corresponding ",
+            {
+              "label": "formula",
+              "bbox": [
+                519.8,
+                212.2,
+                527.6,
+                221.0
+              ],
+              "text": "<",
+              "latex": "$<$"
+            },
+            "NL utterance, SQL query",
+            {
+              "label": "formula",
+              "bbox": [
+                403.1,
+                223.1,
+                410.8,
+                232.0
+              ],
+              "text": ">",
+              "latex": "$>$"
+            },
+            " pairs in Spider, where we simplify the database and show the final ER model."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            259.9,
+            561.3,
+            328.8
+          ],
+          "content": [
+            "To evaluate the generalization ability of NL2ERM models, we conduct experiments on different types of NLs. The test dataset consists of three parts, each of which contains ER models and a different type of NL: the question, software requirement, and scenario description:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.7,
+            329.6,
+            561.3,
+            398.5
+          ],
+          "content": [
+            "• Question. We generate the part of the question test dataset by applying the data transformation algorithm to the validation dataset of Spider. The NL utterances in Spider are usually the type of question. This part contains 20 ER models with 1034 NL utterances."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.7,
+            397.8,
+            561.3,
+            477.7
+          ],
+          "content": [
+            "• Software Requirement. The part of the software requirement test dataset contains two requirements (18 NL utterances in total): the requirement for the Banking Transaction System (BTS) and the requirement for the Library Management System (LMS), both of which are widely used in NL2ERM research (Ahmed et al. 2021; Btoush and Hammad 2015)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.7,
+            477.0,
+            561.3,
+            567.8
+          ],
+          "content": [
+            "• Scenario Description. The part of the scenario description test dataset contains 6 scenario descriptions (37 NL utterances in total) and their corresponding ER models. We follow the work of Hettiarachchi et al. (2019) to select these scenario descriptions and ER models from two well-known database books (Elmasri and Navathe 2006; Ramakrishnan and Gehrke 2000)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            568.6,
+            561.3,
+            593.7
+          ],
+          "content": [
+            "The statistical results of our dataset are shown in Table 1."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            599.1,
+            387.3,
+            614.5
+          ],
+          "level": "subsection",
+          "content": [
+            "Example Case"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            614.1,
+            561.3,
+            639.1
+          ],
+          "content": [
+            "In this section, we discuss an example case to illustrate the result of our data transformation algorithm."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            636.0,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "As shown in Figure 4(a), the NL utterances are annotated by schema linking with their corresponding SQL queries. The tables/columns that appear in SQL queries are matched with n-grams in utterances to get the labels for each token. If a column belongs to a table, or there is a table joining between two tables in SQL"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "table",
+          "bbox": [
+            108.8,
+            50.8,
+            503.2,
+            109.2
+          ],
+          "latex": "\\begin{tabular}{l|ccccccc}\n        \\hline\n        ~&ER model&utterance&avg length&entity&attribute&relationship\\\\\n        \\hline\n        Train dataset&140&7000&14.2&8068&10883&15810\\\\\n         Question part&20&1034&13.8&1103&1431&2022\\\\\n         Requirement part&2&18&8.7&28&24&31\\\\\n         Scenario part&6&37&17.1&52&80&98\\\\\n        \\hline\n    \\end{tabular}",
+          "html": "<table><tr><th></th><th>ER model</th><th>utterance</th><th>avg length</th><th>entity</th><th>attribute</th><th>relationship</th></tr><tr><td>Train dataset</td><td>140</td><td>7000</td><td>14.2</td><td>8068</td><td>10883</td><td>15810</td></tr><tr><td>Question part</td><td>20</td><td>1034</td><td>13.8</td><td>1103</td><td>1431</td><td>2022</td></tr><tr><td>Requirement part</td><td>2</td><td>18</td><td>8.7</td><td>28</td><td>24</td><td>31</td></tr><tr><td>Scenario part</td><td>6</td><td>37</td><td>17.1</td><td>52</td><td>80</td><td>98</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            54.0,
+            116.7,
+            558.0,
+            130.9
+          ],
+          "content": [
+            "Table 1: Statistical results of our dataset, where “avg length” indicates the average number of tokens in an utterance."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            148.7,
+            295.8,
+            261.4
+          ],
+          "content": [
+            "queries, we treat them as an entity-attribute relationship and an entity-entity relationship, respectively. Finally, we can get a token-level annotation that can be used to train deep-learning-based models. In the third utterance, there is an attribute with two entities. In the fourth utterance, there is no conjunction such as “of” between the attribute “nominee” and the entity “musical”. In such cases, it is difficult for rule-based approaches to correctly distinguish the entity-attribute relationships."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            258.3,
+            295.8,
+            294.3
+          ],
+          "content": [
+            "As shown in Figure 4(b), some of the columns do not appear in any preceding utterances, so the final ER model prunes these columns (attributes)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            122.3,
+            300.2,
+            224.2,
+            317.0
+          ],
+          "level": "section",
+          "content": [
+            "Experimental Setup"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            316.0,
+            295.8,
+            341.1
+          ],
+          "content": [
+            "In this section, we show the models that we use for NL2ERM, the evaluation metric, and the baselines."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            346.2,
+            127.7,
+            361.6
+          ],
+          "level": "subsection",
+          "content": [
+            "Model Training"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            360.9,
+            295.8,
+            484.6
+          ],
+          "content": [
+            "To attain NL2ERM models, we train two state-of-the-art IE models named UIE (Lu et al. 2022) and REBEL (Huguet Cabot and Navigli 2021) on our generated NL2ERM dataset. We treat both entities and attributes in the NL2ERM dataset as entities with entity types Entity and Attribute in IE. We also treat relationships in the NL2ERM dataset as relationships with two relation types “entity-entity” and “entity-attribute”. In this way, our NL2ERM dataset can be seen as a special IE dataset, and the IE models UIE and REBEL can be trained on it."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            489.6,
+            105.4,
+            505.1
+          ],
+          "level": "subsection",
+          "content": [
+            "Evaluation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            504.3,
+            295.8,
+            595.1
+          ],
+          "content": [
+            "The metrics to evaluate the performance of NL2ERM approaches are precision, recall, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                216.9,
+                519.6,
+                227.3,
+                529.3
+              ],
+              "text": "F1",
+              "latex": "$F_1$"
+            },
+            "-score. Considering that for each data entry, both the ground truth ER model and the inference ER model consist of three sets: the entity set, attribute set, and relationship set, we evaluate the three sets of the ER models separately. Given the ground truth entity set ",
+            {
+              "label": "formula",
+              "bbox": [
+                202.7,
+                574.4,
+                214.0,
+                584.1
+              ],
+              "text": "Eg",
+              "latex": "$E_g$"
+            },
+            " and the inference entity set ",
+            {
+              "label": "formula",
+              "bbox": [
+                98.0,
+                585.3,
+                108.2,
+                595.1
+              ],
+              "text": "Ei",
+              "latex": "$E_i$"
+            },
+            ", we compute the metrics as follows:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            109.3,
+            600.6,
+            292.5,
+            678.4
+          ],
+          "latex": "$$\\begin{aligned} &Precision = \\frac{|E_g\\cap E_i|}{|E_i|} \\\\ &Recall = \\frac{|E_g\\cap E_i|}{|E_g|} \\\\ &F_1 = \\frac{2\\times Precision\\times Recall}{Precision + Recall} \\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            679.8,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                82.3,
+                683.6,
+                92.8,
+                693.0
+              ],
+              "text": "|·|",
+              "latex": "$|\\cdot|$"
+            },
+            " represents the size of a set. The evaluation for the attribute set and relationship set is the same way."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            147.6,
+            394.7,
+            163.1
+          ],
+          "level": "subsection",
+          "content": [
+            "Implementation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            163.1,
+            561.3,
+            199.2
+          ],
+          "content": [
+            "During data transformation, we use the spaCy package (Honnibal and Montani 2017) to preprocess NL utterances."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            196.2,
+            561.3,
+            254.1
+          ],
+          "content": [
+            "We train the UIE model on our training dataset according to the UIE authors’ script. We train it for 50 epochs, on a 3080 GPU for six hours. We use the Adam optimizer (Diederik P. Kingma 2014) with a learning rate of 1e-4. The training batch size is 16."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            251.1,
+            561.3,
+            309.1
+          ],
+          "content": [
+            "We also train the REBEL according to the REBEL authors’ script. We train it for 50 epochs too, on a 3080 GPU for five hours. We also use the Adam optimizer (Diederik P. Kingma 2014) with a learning rate of 1e-4. The training batch size is 16."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            315.0,
+            363.1,
+            330.4
+          ],
+          "level": "subsection",
+          "content": [
+            "Baselines"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            330.5,
+            561.3,
+            399.4
+          ],
+          "content": [
+            "Because the authors of the previous NL2ERM approaches (Hettiarachchi et al. 2019; Ahmed et al. 2021; Btoush and Hammad 2015) do not release their corresonding tools and do not respond to our requests for their tools, we reproduce/reimplement two very recent rule-based tools."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            396.4,
+            561.3,
+            454.4
+          ],
+          "content": [
+            "ER-Gen. Ahmed et al. (2021) propose a rule-based tool that relies on the help of the OpenNLP API. We reproduce this tool because it is the latest work in this field, so it can represent one of the state-of-the-art approaches in this field."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            451.4,
+            561.3,
+            531.2
+          ],
+          "content": [
+            "Scenario-ER. Hettiarachchi et al. (2019) propose a rule-based tool that can extract an ER model from a given scenario. The tool uses six, four, and one rules for entity, attribute, and relationship extraction, respectively. We reproduce this tool because the heuristic rules used in this tool are also widely used in previous work (Btoush and Hammad 2015)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            380.1,
+            537.9,
+            497.4,
+            554.7
+          ],
+          "level": "section",
+          "content": [
+            "Results and Discussion"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            554.5,
+            382.5,
+            570.0
+          ],
+          "level": "subsection",
+          "content": [
+            "Main Results"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            570.1,
+            561.3,
+            606.1
+          ],
+          "content": [
+            "As shown in Table 2, two deep-learning-based models achieve high ",
+            {
+              "label": "formula",
+              "bbox": [
+                375.6,
+                585.3,
+                386.0,
+                595.1
+              ],
+              "text": "F1",
+              "latex": "$F_1$"
+            },
+            "-scores and outperform all the baselines in all three parts of the test dataset."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            603.1,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "Among the three parts of the test dataset, the question part is the most difficult for both the deep-learning-based models and the baselines. A reason is that the formats of the questions in Spider vary substantially, while the formats of software requirements and scenario descriptions are relatively fixed. Despite the difficulty, our model still achieves high performance (around 80% F-1 score on entity/attribute) whereas the baselines achieve low performance."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "table",
+          "bbox": [
+            81.6,
+            50.8,
+            524.5,
+            109.2
+          ],
+          "latex": "\\begin{tabular}{l|ccc|ccc|ccc|ccc}\n        \\hline\n        \\multirow{2}*{\\diagbox{Dataset}{Model}}&\\multicolumn{3}{c}{UIE}&\\multicolumn{3}{c}{REBEL}&\\multicolumn{3}{c}{ER-Gen}&\\multicolumn{3}{c}{Scenario-ER}\\\\\n        \\cline{2-13}\n         ~&E&A&R&E&A&R&E&A&R&E&A&R\\\\\n         \\hline\n         Question&0.76&0.78&0.55&0.78&0.78&0.48&0.49&0.34&0.06&0.48&0.35&0.08 \\\\\n         Requirement&0.87&0.86&0.69&0.77&0.82&0.60&0.75&0.78&0.14&0.73&0.81&0.21 \\\\\n         Scenario&0.79&0.71&0.52&0.72&0.71&0.54&0.69&0.63&0.10&0.61&0.58&0.11 \\\\\n        \\hline\n    \\end{tabular}",
+          "html": "<table><tr><th rowspan=\"2\"><img> Dataset Model</th><th colspan=\"3\">UIE</th><th colspan=\"3\">REBEL</th><th colspan=\"3\">ER-Gen</th><th colspan=\"3\">Scenario-ER</th></tr><tr><td>E</td><td>A</td><td>R</td><td>E</td><td>A</td><td>R</td><td>E</td><td>A</td><td>R</td><td>E</td><td>A</td><td>R</td></tr><tr><td>Question</td><td>0.76</td><td>0.78</td><td>0.55</td><td>0.78</td><td>0.78</td><td>0.48</td><td>0.49</td><td>0.34</td><td>0.06</td><td>0.48</td><td>0.35</td><td>0.08</td></tr><tr><td>Requirement</td><td>0.87</td><td>0.86</td><td>0.69</td><td>0.77</td><td>0.82</td><td>0.60</td><td>0.75</td><td>0.78</td><td>0.14</td><td>0.73</td><td>0.81</td><td>0.21</td></tr><tr><td>Scenario</td><td>0.79</td><td>0.71</td><td>0.52</td><td>0.72</td><td>0.71</td><td>0.54</td><td>0.69</td><td>0.63</td><td>0.10</td><td>0.61</td><td>0.58</td><td>0.11</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            54.0,
+            116.9,
+            561.3,
+            141.9
+          ],
+          "content": [
+            "Table 2: Main experimental results, where the scores in the table are ",
+            {
+              "label": "formula",
+              "bbox": [
+                362.6,
+                121.2,
+                373.0,
+                130.9
+              ],
+              "text": "F1",
+              "latex": "$F_1$"
+            },
+            " scores, and E, A, and R represent entity, attribute, and relationship extraction, respectively."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            66.8,
+            157.9,
+            279.7,
+            227.6
+          ],
+          "latex": "\\begin{tabular}{l|ccc|ccc}\n        \\hline\n        ~&\\multicolumn{3}{c}{Requirement}&\\multicolumn{3}{c}{Scenario}\\\\\n        \\cline{2-7}\n        ~&E&A&R&E&A&R\\\\\n        \\hline\n         UIE&0.87&0.86&0.69&0.79&0.71&0.52\\\\\n        w/o &0.35&0.10&0.04&0.26&0.08&0.02\\\\\n        \\hline\n        REBEL&0.77&0.82&0.60&0.72&0.71&0.54\\\\\n         w/o &0.47&0.39&0.25&0.25&0.36&0.05\\\\\n        \\hline\n    \\end{tabular}",
+          "html": "<table><tr><th></th><th colspan=\"3\">Requirement</th><th colspan=\"3\">Scenario</th></tr><tr><td></td><td>E</td><td>A</td><td>R</td><td>E</td><td>A</td><td>R</td></tr><tr><td>UIE</td><td>0.87</td><td>0.86</td><td>0.69</td><td>0.79</td><td>0.71</td><td>0.52</td></tr><tr><td>w/o</td><td>0.35</td><td>0.10</td><td>0.04</td><td>0.26</td><td>0.08</td><td>0.02</td></tr><tr><td>REBEL</td><td>0.77</td><td>0.82</td><td>0.60</td><td>0.72</td><td>0.71</td><td>0.54</td></tr><tr><td>w/o</td><td>0.47</td><td>0.39</td><td>0.25</td><td>0.25</td><td>0.36</td><td>0.05</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            54.0,
+            235.6,
+            295.8,
+            293.5
+          ],
+          "content": [
+            "Table 3: The results of the ablation study, where “w/o” denotes the model without training on our dataset, and the scores in the table are ",
+            {
+              "label": "formula",
+              "bbox": [
+                168.5,
+                261.8,
+                178.9,
+                271.6
+              ],
+              "text": "F1",
+              "latex": "$F_1$"
+            },
+            " scores. For a fair comparison, the models are evaluated on only the requirement and scenario parts of the test dataset."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            312.3,
+            295.8,
+            436.0
+          ],
+          "content": [
+            "Although an NL utterance in the training dataset is of the type of question, the deep-learning-based models achieve a high ",
+            {
+              "label": "formula",
+              "bbox": [
+                117.8,
+                338.5,
+                128.2,
+                348.3
+              ],
+              "text": "F1",
+              "latex": "$F_1$"
+            },
+            " score in the parts of software requirements and scenario descriptions. The success illustrates the effectiveness of our data transformation algorithm. The main reason for the success is that both questions and other types of NL utterances contain similar and sufficient information about the ER model, and the consistency in information helps the model to overcome the gap between different types of NL utterances in the training and test datasets."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            443.0,
+            204.0,
+            458.4
+          ],
+          "level": "subsection",
+          "content": [
+            "Ablation on Generated Dataset"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            459.6,
+            295.8,
+            550.4
+          ],
+          "content": [
+            "To investigate the effect of our generated training dataset, we also conduct an ablation study by evaluating the IE models without training on our dataset. We train UIE and REBEL on some other IE datasets, according to their authors’ scripts. We train UIE on the NYT dataset (Riedel, Yao, and McCallum 2010) and REBEL on the REBEL dataset (Huguet Cabot and Navigli 2021)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            547.8,
+            295.8,
+            616.7
+          ],
+          "content": [
+            "When evaluating the IE models without training on our NL2ERM dataset, there are two difficulties: (1) the outputs of IE models are ",
+            {
+              "label": "formula",
+              "bbox": [
+                163.0,
+                574.0,
+                289.7,
+                583.8
+              ],
+              "text": "<entity1,relation,entity2>",
+              "latex": "$<entity_1, relation, entity_2>$"
+            },
+            ", and we need to distinguish entities and attributes; (2) the set of relation types is different between the IE training datasets and our test dataset."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            614.1,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "To overcome the difficulties, we choose some special relation types as entity-attribute relationships, based on the semantics of the relation types. An entity-attribute relationship indicates that the two entities contained in the relationship can be seen as an entity and an attribute in an ER model. According to the IE datasets (NYT and REBEL) and our observation on models outputs, we choose the relation types contains as the entity-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "table",
+          "bbox": [
+            366.8,
+            157.9,
+            510.7,
+            205.2
+          ],
+          "latex": "\\begin{tabular}{l|ccc}\n        \\hline\n        ~&P&R&$F_1$\\\\\n         \\hline\n         Entity&0.90&0.94&0.92 \\\\\n         Attribute&0.96&0.96&0.96 \\\\\n         Relationship&0.92&0.91&0.92 \\\\\n        \\hline\n    \\end{tabular}",
+          "html": "<table><tr><th></th><th>P</th><th>R</th><th>$F_1$</th></tr><tr><td>Entity</td><td>0.90</td><td>0.94</td><td>0.92</td></tr><tr><td>Attribute</td><td>0.96</td><td>0.96</td><td>0.96</td></tr><tr><td>Relationship</td><td>0.92</td><td>0.91</td><td>0.92</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            319.5,
+            212.8,
+            561.3,
+            248.8
+          ],
+          "content": [
+            "Table 4: Human evaluation result for the dataset, where P, R, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                363.6,
+                228.1,
+                374.0,
+                237.8
+              ],
+              "text": "F1",
+              "latex": "$F_1$"
+            },
+            " are precision, recall, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                486.3,
+                228.1,
+                496.7,
+                237.8
+              ],
+              "text": "F1",
+              "latex": "$F_1$"
+            },
+            " score, respectively."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            319.5,
+            260.7,
+            558.0,
+            291.2
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            319.5,
+            300.9,
+            561.3,
+            347.9
+          ],
+          "content": [
+            "Figure 5: A sentence from a scenario description, where the ground truth entities and attributes are underlined in yellow and blue, and the relationships are labeled as arrows."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            364.6,
+            561.3,
+            433.5
+          ],
+          "content": [
+            "attribute relationship for UIE and part of, has part, subclass of , and facet of as entity-attribute relationships for REBEL. Given a model output, we can first distinguish entities and attributes by these entity-attribute relationships, and then we treat all remaining relationships as entity-entity relationships in the ER model."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            430.7,
+            561.3,
+            466.7
+          ],
+          "content": [
+            "As shown in Table 3, the IE models trained on our generated dataset perform better, and the results illustrate our dataset is essential."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            473.3,
+            411.4,
+            488.8
+          ],
+          "level": "subsection",
+          "content": [
+            "Dataset Evaluation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            489.5,
+            561.3,
+            613.2
+          ],
+          "content": [
+            "To evaluate the annotation accuracy of our data transformation algorithm, we randomly select 50 NL utterances from Spider. We annotate the table names, column names, and relationships from the NL utterances. We compare the manual annotation result with our automatic schema linking result, and Table 4 shows the evaluation results. The results show that our data transformation algorithm achieves a high ",
+            {
+              "label": "formula",
+              "bbox": [
+                486.8,
+                570.5,
+                497.2,
+                580.3
+              ],
+              "text": "F1",
+              "latex": "$F_1$"
+            },
+            " score on the entity, attribute, and relationship extraction, and our generated dataset is of sufficient quality to be used to train NL2ERM models."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            619.8,
+            387.3,
+            635.3
+          ],
+          "level": "subsection",
+          "content": [
+            "Example Case"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            636.0,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "We show an example case to illustrate the advantages of deep-learning-based models compared with existing rule-based approaches. For relationship extraction, some rule-based approaches use a rule: the attributes must belong to the entity in the same sentence (Ahmed et al. 2021; Hettiarachchi et al. 2019; Omar, Hanna,"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            52.7,
+            295.8,
+            209.3
+          ],
+          "content": [
+            "and McKevitt 2004). This rule works based on the assumption that there is no sentence containing attributes or two or more entities, while in some compound sentences, the assumption does not hold. As shown in Figure 5, there are two entities “actor” and “author” in a sentence, with the attributes “name” and “date of birth”. In this case, the UIE model identifies the entities/attributes and determines that both attributes belong to the entity “actor”, while the baselines wrongly determine that the attributes belong to both entities “actor” and “movie” based on the rule. The failure of rule-based approaches shows that due to the various linguistic ways of describing the same requirement, the generalization ability of rule-based approaches is poor."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            145.3,
+            215.5,
+            201.2,
+            232.3
+          ],
+          "level": "section",
+          "content": [
+            "Conclusion"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            231.7,
+            295.8,
+            410.2
+          ],
+          "content": [
+            "In this paper, we have proposed a data transformation algorithm that can automatically transform text-to-SQL datasets to NL2ERM datasets. We have applied the algorithm on Spider, one of the most popular text-to-SQL datasets, to produce a large-scale NL2ERM dataset, which can be used to train deep-learning-based models for NL2ERM. We have collected software requirements, scenarios descriptions, and their corresponding ER models to complete the test dataset. To the best of our knowledge, we are the first to collect and release a large-scale dataset of NL2ERM. We have also trained two state-of-the-art IE models on our training dataset and evaluate them. The results show that our large-scale dataset is helpful for model training, and the two deep-learning-based models can achieve high performance on our test dataset."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            146.2,
+            416.4,
+            200.3,
+            433.2
+          ],
+          "level": "section",
+          "content": [
+            "Limitation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            432.6,
+            295.8,
+            589.2
+          ],
+          "content": [
+            "Our work has three major limitations. First, the number of software requirements in the test dataset is small, because we can collect only two publicly released software requirements (BTS and LMS). Second, the two deep-learning-based models are not directly compared with previous NL2ERM work’s rule-based approaches. The authors of the previous rule-based approaches do not release their corresponding tools, and do not respond to our requests of their tools; thus, we reproduce/reimplement two very recent rule-based tools (Ahmed et al. 2021; Hettiarachchi et al. 2019) as baselines compared in our experiments. Third, the two deep-learning-based models cannot extract the cardinality of the relationships due to lacking annotations on cardinality."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            146.3,
+            595.4,
+            200.2,
+            612.2
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            611.6,
+            295.8,
+            680.5
+          ],
+          "content": [
+            "Ahmed, M. A.; Ahsan, I.; Qamar, U.; and Butt, W. H. 2021.  A Novel Natural Language Processing approach to automatically Visualize Entity-Relationship Model from Initial Software Requirements.  In 2021 International Conference on Communication Technologies (ComTech), 39–43."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            679.8,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "Baldini Soares, L.; FitzGerald, N.; Ling, J.; and Kwiatkowski, T. 2019.  Matching the Blanks: Distri-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            52.7,
+            561.3,
+            99.7
+          ],
+          "content": [
+            "butional Similarity for Relation Learning.  In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, 2895–2905. Florence, Italy: Association for Computational Linguistics."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            100.1,
+            561.3,
+            147.1
+          ],
+          "content": [
+            "Btoush, E.; and Hammad, M. 2015.  Generating ER Diagrams from Requirement Specifications Based On Natural Language Processing.  International Journal of Database Theory and Application, 8: 61–70."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            147.5,
+            561.3,
+            183.6
+          ],
+          "content": [
+            "Chen, P. P.-S. 1983.  English sentence structure and entity-relationship diagrams.  Information Sciences, 29(2): 127–149."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            184.0,
+            561.3,
+            220.0
+          ],
+          "content": [
+            "Collobert, R.; Weston, J.; Bottou, L.; Karlen, M.; Kavukcuoglu, K.; and Kuksa, P. 2011.  Natural Language Processing (almost) from Scratch."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            220.4,
+            561.3,
+            245.5
+          ],
+          "content": [
+            "Diederik P. Kingma, J. B. 2014.  Adam: A Method for Stochastic Optimization."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            245.9,
+            561.3,
+            303.8
+          ],
+          "content": [
+            "Edunov, S.; Ott, M.; Auli, M.; and Grangier, D. 2018. Understanding Back-Translation at Scale.  In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, 489–500. Brussels, Belgium: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            304.2,
+            561.3,
+            340.3
+          ],
+          "content": [
+            "Elmasri, R.; and Navathe, S. B. 2006.  Fundamentals of Database Systems (5th Edition).  USA: Addison-Wesley Longman Publishing Co., Inc.  ISBN 0321369572."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            340.7,
+            561.3,
+            387.6
+          ],
+          "content": [
+            "Gomez, F.; Segami, C.; and Delaune, C. 1999.  A system for the semiautomatic generation of E-R models from natural language specifications.  Data & Knowledge Engineering, 29(1): 57–81."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            388.1,
+            561.3,
+            457.0
+          ],
+          "content": [
+            "Guo, J.; Liu, Q.; Lou, J.-G.; Li, Z.; Liu, X.; Xie, T.; and Liu, T. 2020.  Benchmarking Meaning Representations in Neural Semantic Parsing.  In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP), 1520–1540. Online: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            457.4,
+            561.3,
+            537.2
+          ],
+          "content": [
+            "Guo, J.; Zhan, Z.; Gao, Y.; Xiao, Y.; Lou, J.-G.; Liu, T.; and Zhang, D. 2019.  Towards Complex Text-to-SQL in Cross-Domain Database with Intermediate Representation.  In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, 4524–4535. Florence, Italy: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            537.6,
+            561.3,
+            595.6
+          ],
+          "content": [
+            "Hettiarachchi, S.; Sugandhika, C.; Kathriarachchi, A.; Ahangama, S.; and Weerasuriya, G. T. 2019.  A Scenario-based ER Diagram and Query Generation Engine.  In 2019 4th International Conference on Information Technology Research (ICITR), 1–5."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            596.0,
+            561.3,
+            643.0
+          ],
+          "content": [
+            "Honnibal, M.; and Montani, I. 2017.  spaCy 2: Natural language understanding with Bloom embeddings, convolutional neural networks and incremental parsing.  To appear."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            643.4,
+            561.3,
+            668.5
+          ],
+          "content": [
+            "Huang, Z.; Xu, W.; and Yu, K. 2015.  Bidirectional LSTM-CRF Models for Sequence Tagging."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            668.9,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "Huguet Cabot, P.-L.; and Navigli, R. 2021.  REBEL: Relation Extraction By End-to-end Language generation.  In Findings of the Association for Computational"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            52.7,
+            289.2,
+            88.8
+          ],
+          "content": [
+            "Linguistics: EMNLP 2021, 2370–2381. Punta Cana, Dominican Republic: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            88.0,
+            295.8,
+            146.0
+          ],
+          "content": [
+            "Kashmira, P. G. T. H.; and Sumathipala, S. 2018.  Generating Entity Relationship Diagram from Requirement Specification based on NLP.  In 2018 3rd International Conference on Information Technology Research (ICITR), 1–4."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            145.3,
+            295.8,
+            225.1
+          ],
+          "content": [
+            "Lample, G.; Ballesteros, M.; Subramanian, S.; Kawakami, K.; and Dyer, C. 2016.  Neural Architectures for Named Entity Recognition.  In Proceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, 260–270. San Diego, California: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            224.4,
+            295.8,
+            304.3
+          ],
+          "content": [
+            "Lu, Y.; Liu, Q.; Dai, D.; Xiao, X.; Lin, H.; Han, X.; Sun, L.; and Wu, H. 2022.  Unified Structure Generation for Universal Information Extraction.  In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 5755–5772. Dublin, Ireland: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            303.6,
+            295.8,
+            372.5
+          ],
+          "content": [
+            "Niklaus, C.; Cetto, M.; Freitas, A.; and Handschuh, S. 2018.  A Survey on Open Information Extraction.  In Proceedings of the 27th International Conference on Computational Linguistics, 3866–3878. Santa Fe, New Mexico, USA: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            371.8,
+            295.8,
+            462.6
+          ],
+          "content": [
+            "Omar, N.; Hanna, J.; and McKevitt, P. 2004.  Heuristic-based entity-relationship modelling through natural language processing.  In McGinty, L.; and Crean, B., eds., Unknown Host Publication, 302–313. Ireland: Artificial Intelligence Association of Ireland.  ISBN 1-902277-89-9.  Proc. of the 15th Artificial Intelligence and Cognitive Science Conference (AICS-04) ; Conference date: 01-09-2004."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            461.9,
+            295.8,
+            508.9
+          ],
+          "content": [
+            "Omar, N.; Hanna, P.; and Mc Kevitt, P. 2006.  Semantic analysis in the automation of ER modelling through natural language processing.  In 2006 International Conference on Computing & Informatics, 1–5."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            508.1,
+            295.8,
+            566.1
+          ],
+          "content": [
+            "Pinter, Y.; and Eisenstein, J. 2018.  Predicting Semantic Relations using Global Graph Properties.  In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, 1741–1751. Brussels, Belgium: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            565.4,
+            295.8,
+            601.4
+          ],
+          "content": [
+            "Ramakrishnan, R.; and Gehrke, J. 2000.  Database Management Systems.  USA: McGraw-Hill, Inc., 2nd edition. ISBN 0072440422."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            600.7,
+            295.8,
+            669.6
+          ],
+          "content": [
+            "Riedel, S.; Yao, L.; and McCallum, A. 2010.  Modeling Relations and Their Mentions without Labeled Text.  In Proceedings of the 2010 European Conference on Machine Learning and Knowledge Discovery in Databases: Part III, ECML PKDD’10, 148–163. Berlin, Heidelberg: Springer-Verlag.  ISBN 3642159389."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            668.9,
+            292.5,
+            704.9
+          ],
+          "content": [
+            "Scholak, T.; Schucher, N.; and Bahdanau, D. 2021.  PICARD: Parsing Incrementally for Constrained Auto-Regressive Decoding from Language Models.  In Pro-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            52.7,
+            561.3,
+            99.7
+          ],
+          "content": [
+            "ceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, 9895–9901. Online and Punta Cana, Dominican Republic: Association for Computational Linguistics."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            99.1,
+            561.3,
+            168.0
+          ],
+          "content": [
+            "Tjoa, A. M.; and Berger, L. 1994.  Transformation of requirement specifications expressed in natural language into an EER model.  In Elmasri, R. A.; Kouramajian, V.; and Thalheim, B., eds., Entity-Relationship Approach — ER ’93, 206–217. Berlin, Heidelberg: Springer Berlin Heidelberg."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            167.3,
+            561.3,
+            236.2
+          ],
+          "content": [
+            "Wang, B.; Shin, R.; Liu, X.; Polozov, O.; and Richardson, M. 2020.  RAT-SQL: Relation-Aware Schema Encoding and Linking for Text-to-SQL Parsers.  In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, 7567–7578. Online: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            235.5,
+            561.3,
+            282.5
+          ],
+          "content": [
+            "Yeh, D.; Li, Y.; and Chu, W. 2008.  Extracting entity-relationship diagram from a table-based legacy database.  Journal of Systems and Software, 81(5): 764–771.  Software Process and Product Measurement."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            281.9,
+            561.3,
+            372.7
+          ],
+          "content": [
+            "Yu, T.; Zhang, R.; Yang, K.; Yasunaga, M.; Wang, D.; Li, Z.; Ma, J.; Li, I.; Yao, Q.; Roman, S.; Zhang, Z.; and Radev, D. 2018.  Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task.  In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, 3911–3921. Brussels, Belgium: Association for Computational Linguistics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            372.0,
+            561.3,
+            408.1
+          ],
+          "content": [
+            "Zhong, V.; Xiong, C.; and Socher, R. 2017.  Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning.  CoRR, abs/1709.00103."
+          ]
+        }
+      ]
+    }
+  ]
+}

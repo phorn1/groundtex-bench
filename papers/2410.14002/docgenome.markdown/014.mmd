@@ -1,0 +1,62 @@
+
+and
+
+
+\begin{align*}
+  \varres &= \EE\left[ S\left(\tilde{\by} - \EE[\tilde{\by} |\bX,\btheta]\right) \big| \bX,\btheta \right] \\
+  &= \frac{1}{n-1} \sum_{i=1}^{n} \EE\left[  \left( \left( \tilde{y}_i  - \mu(\bx_i, \bbeta) \right) - \frac{1}{n} \sum_{j=1}^{n} \left(\tilde{y}_j - \mu(\bx_j, \bbeta) \right) \right)^2 \big| \bX,\btheta \right].
+\end{align*}
+
+\section{Decomposition of residual sum of squares}
+
+For the reduced model, the posterior predictive residuals are given by
+
+
+\[
+  \tilde{e}_{0,i}(\bx_i, \bbeta)= \tilde{y}_i - \mu_0(\bx_i, \bbeta), \quad i=1,\ldots,n,
+\]
+
+
+and its conditional expectation under the full model is
+
+
+\[
+  \EE\left[  \tilde{e}_{0,i}(\bx_i, \bbeta) \big| \by, \bX, \tilde{\bb}, \btheta \right] = \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_i, \bbeta).
+\]
+
+
+They are related to the posterior predictive residuals of the full model with
+
+
+\[
+  \tilde{e}_{0,i}(\bx_i, \bbeta) = \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) + \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_i, \bbeta) \right)
+\]
+
+
+and hence
+
+
+\begin{align*}
+  \sum_{i=1}^{n} &\left( \tilde{e}_{0,i}(\bx_i, \bbeta) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_{0,j}(\bx_j, \bbeta) \right)^2 = \sum_{i=1}^{n} \left( \tilde{e}_{i}(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_{j}(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2\\
+  &+ \sum_{i=1}^{n} \left( \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_i, \bbeta) \right) - \frac{1}{n} \sum_{j=1}^{n} \left( \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_j, \bbeta) \right) \right)^2 \\
+  &+2  \sum_{i=1}^{n} \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)  \\
+   & \hspace*{2cm} \times \left( \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_i, \bbeta, \bgamma) \right) - \frac{1}{n} \sum_{j=1}^{n} \left( \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_j, \bbeta) \right) \right).
+\end{align*}
+
+
+Since $\EE\left[  \tilde{y}_i \big| \by, \bX, \tilde{\bb}, \btheta \right] = m(\bx_i,\bbeta, \tilde{\bb})$, we have
+
+
+\begin{align*}
+  \EE \left[ \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)  \big| \by, \bX, \tilde{\bb}, \btheta \right] = 0
+\end{align*}
+
+
+and hence the posterior predictive residual sum of squares for the reduced model is
+
+
+\begin{align*}
+  \widetilde{\mathrm{RSS}}_0(\tilde{\bb}, \btheta| \by, \bX) &= \EE \left[ \sum_{i=1}^{n} \left( \tilde{e}_{0,i}(\bx_i, \bbeta) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_{0,j}(\bx_j, \bbeta) \right)^2 \big| \by, \bX, \tilde{\bb}, \btheta \right] \\
+  &= \widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta| \by, \bX) \\
+  &+ \sum_{i=1}^{n} \left( \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_i, \bbeta) \right) - \frac{1}{n} \sum_{j=1}^{n} \left( \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_j, \bbeta) \right) \right)^2.
+\end{align*}

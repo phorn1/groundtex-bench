@@ -1,0 +1,37 @@
+takes the form
+
+\(\unknown\sim D(s,\mathbf{b})\propto exp\left\{\sum_{i=1}^ns\left(b_i\mathbf{f}(\mathbf{x}_i)'\unknown-log(1+e^{\mathbf{f}(\mathbf{x}_i)^\prime\unknown})\right)\right\},\) (20)
+
+where _D_(_s,**b**_) is the distribution with parameters (_s,**b**_). Here _s_ is a scalar factor and \(\mathbf{b}\in(0,1)^n\) is the marginal mean of **_z_** as shown in Diaconis and Ylvisaker (1979). The value of **_b_** can be interpreted as a prior prediction (or guess) for E(**_Z_**). Based on the priors for \((\unknown^{(1)},\unknown^{(2)},\unknown)\) we can derive the posteriors as follows.
+
+**Proposition 3.** _For priors_ \(\unknown^{(i)}\sim N(\mathbf{0},\tau^2\mathbf{R}_i)\)_, i_=1_,_2 _, and_ \(\unknown\sim D(s,\mathbf{b})\)_, the posterior distributions of_ \(\unknown^{(1)}\)_,_ \(\unknown^{(2)}\) _and_ \(\unknown\) _are independent of each other with the following forms._
+
+\(\unknown^{(i)}|\mathbf{y},\mathbf{z},\mu_0,\sigma^2,\mathbf{X}\sim N\left(\mathbf{H}_i^{-1}\mathbf{F}'\mathbf{V}_i(\mathbf{y}-\mu_0\mathbf{1}),\sigma^2\mathbf{H}_i^{-1}\right),\text{\textit{for}}i=1,2.\)(21)
+
+\(\unknown|\mathbf{z},\mathbf{X}\sim D\left(1+s,\frac{\mathbf{z}+s\mathbf{b}}{1+s}\right),\)(22)
+
+_where_ \(\mathbf{H}_i=\mathbf{F}'\mathbf{V}_i\mathbf{F}+\rho\mathbf{R}_i^{-1}\) _with_ \(\rho=\frac{\sigma^2}{\tau^2}\)_._
+
+The proof of Proposition 3 can be derived following the standard Bayesian framework, thus is omitted. To derive the Bayesian _D_-optimal design criterion, we take the posterior distributions in Proposition 3 to (6) and set \(\psi(\cdot)=log(\cdot)\). The derivation is very similar to that in (9), and thus we obtain the exact design criterion as
+
+\(\Psi(\mathbf{X}|\mu_0,\sigma^2)=\mathbb{E}_{\mathbf{z},\unknown}\left\{log(p(\unknown|\mathbf{z},\mathbf{X}))\right\}\)(23)
+
+\(+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_\unknown\mathbb{E}_{\mathbf{z}|\unknown}\left\{logdet(\mathbf{F}'\mathbf{V}_i\mathbf{F}+\rho\mathbf{R}_i^{-1})\right\}+\text{constant}.\)
+
+As the integration of \(\mathbb{E}_{\mathbf{z},\unknown}\left\{log(p(\unknown|\mathbf{z},\mathbf{X}))\right\}\) is not tractable, we adopt the same normal approximation of the posterior distribution \(p(\unknown|\mathbf{z},\mathbf{X})\) as in (10). A straightforward calculation leads to getting Fisher information matrix \(\mathbf{I}(\unknown|\mathbf{X})=(1+s)\mathbf{F}'\mathbf{W}_0\mathbf{F}\). Thus we have
+
+\(\mathbb{E}_{\mathbf{z},\unknown}\left\{log(p(\unknown|\mathbf{z},\mathbf{X}))\right\}\approx\mathbb{E}_\unknown\{logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F})\}+\text{constant}.\) (24)
+
+Disregarding the constant, we can approximate the exact \(\Psi(\mathbf{X}|\mu_0,\sigma^2)\) by
+
+\(\Psi(\mathbf{X}|\mu_0,\sigma^2)\approx\mathbb{E}_\unknown\{logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F})\}+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_\unknown\mathbb{E}_{\mathbf{z}|\unknown}\left\{logdet(\mathbf{F}'\mathbf{V}_i\mathbf{F}+\rho\mathbf{R}_i^{-1})\right\},\)
+
+The following Theorem 2 gives an upper bound of the approximated criterion \(\Psi(\mathbf{X}|\mu_0,\sigma^2)\) to avoid the integration with respect to **_z_**, which plays the same role as Theorem 1.
+
+**Theorem 2.** _Assume that the prior distributions of_ \(\unknown^{(i)}\) _are_ \(\unknown^{(i)}\sim N(\mathbf{0},\tau^2\mathbf{R}_i)\) _for i_=1_,_2 _and_ \(\unknown\) _has either the conjugate prior_ \(\unknown\sim D(s,\mathbf{b})\) _or the noninformative prior_ \(p(\unknown)\propto 1\)_. If_ \(\mathbf{F}'\mathbf{W}_0\mathbf{F}\) _is nonsingular, an upper bound of the approximated_ \(\Psi(\mathbf{X}|\mu_0,\sigma^2)\) _is_
+
+\(Q(\mathbf{X})=\mathbb{E}_\unknown\left(logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F})+\frac{1}{2}\sum_{i=1}^2logdet(\mathbf{F}'\mathbf{W}_i\mathbf{F}+\rho\mathbf{R}_i^{-1})\right).\) (25)
+
+For the same argument as in Section 3, we use the upper bound in (25) as the optimal design criterion. Note that since \(\rho\mathbf{R}_i^{-1}\) is added to \(\mathbf{F}'\mathbf{V}_i\mathbf{F}\) and \(\mathbf{F}'\mathbf{W}_i\mathbf{F}\), \(\mathbf{F}'\mathbf{V}_i\mathbf{F}+\rho\mathbf{R}_i^{-1}\) and \(\mathbf{F}'\mathbf{W}_i\mathbf{F}+\rho\mathbf{R}_i^{-1}\)
+
+9

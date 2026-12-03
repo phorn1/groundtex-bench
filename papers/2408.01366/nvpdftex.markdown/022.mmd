@@ -1,0 +1,41 @@
+\begin{tabular}{c c}
+Method & Success Rate \\
+Concat & 7/15 \\
+MULSA & 11/15 \\
+Concat + Stage Auxiliary Task & 9/15 \\
+MULSA + Stage Auxiliary Task & 11/15 \\
+MULSA + Observation Context & 11/15 \\
+MS-Bot & **13/15** \\
+\end{tabular}
+
+Table 5: Comparison of performance with stage-aware and context-aware baselines on the peg insertion with keyway task. We introduced stage prediction auxiliary tasks and multi-sensory observation context into the Concat and MULSA baselines for a more comprehensive comparison.
+
+\begin{tabular}{c c}
+Method & Success Rate \\
+Concat & 9/15 \\
+MULSA & 12/15 \\
+MS-Bot & **14/15** \\
+\end{tabular}
+
+Table 6: Comparison under the setting of multiple cameras on the peg insertion with keyway task.
+
+from these two cameras already provide sufficient spatial information for this task. The results in Tab. 6 show that in the multi-camera setup, our MS-Bot method still outperforms the baselines. This demonstrates that our proposed stage-guided dynamic fusion can also be applied to fuse features from multiple cameras.
+
+## I Combination with Audio Modality
+
+\begin{tabular}{c c}
+Method & Success Rate \\
+Concat & 8/15 \\
+MULSA & 11/15 \\
+MS-Bot & **13/15** \\
+\end{tabular}
+
+Table 7: Comparison on the peg insertion with keyway task using RGB, depth, tactile and audio.
+
+For tasks involving using lock-picking tools to unlock in real life, audio can indeed serve as the basis for completing the task, as these locks typically have specific mechanical structures that produce distinct sounds. Similarly, audio can indicate whether the key and keyway are aligned, thereby assisting with the peg insertion with keyway task. To verify the effectiveness of our model after further incorporating audio, we conduct experiments on the peg insertion with keyway task using RGB, depth, tactile and audio modality. The results in Tab. 7 show that the addition of the audio modality only brings improvement to the weakest Concat baseline. For MULSA and our MS-Bot method, the benefits are minimal. This is because the audio in this task is short and minimal due to the 3D-printed materials and is vulnerable to noise disturbance.
+
+## J Detailed Experimental Results of Pouring
+
+In Sec. 4.4 and 4.5 of the main paper, we show the overall error on all settings of the pouring task. In this section, we comprehensively present the detailed result of the component ablation and the distractor experiment on all the settings of the pouring task in Tab. 8 and 9. As shown in Tab. 8, the contributions from both the state tokenizer and the stage comprehension module on all settings demonstrate the importance of the coarse-to-fine stage comprehension. The consistent lead of MS-
+
+22

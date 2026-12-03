@@ -1,0 +1,58 @@
+FACTORIZATION AND IRREDUCIBILITY OF COMPOSED PRODUCTS 15
+
+**Example 3.10.** Let _q_=3. We want to construct irreducible polynomials from _f_=_x_<sup>4</sup>+_x_<sup>2</sup>+2 and _g_=_x_<sup>3</sup>+2_x_+1. This leads to the Petr-Berlekamp matrices
+
+\(A=\left(\begin{array}{ c c c c }
+1 & 0 & 2 & 0 \\
+0 & 0 & 0 & 2 \\
+0 & 0 & 2 & 0 \\
+0 & 1 & 0 & 0
+\end{array}\right)\text{and}B=\left(\begin{array}{ c c c }
+1 & 2 & 1 \\
+0 & 1 & 1 \\
+0 & 0 & 1
+\end{array}\right).\)
+
+Now we may choose any suitable \(\phi\)-product. For this example we choose
+
+\(\phi(z_1,z_2)=z_1^2+z_2^2+z_1+2z_2.\)
+
+The corresponding coefficient matrix is given by
+
+\(C_\phi=\left(\begin{array}{ c c c }
+0 & 2 & 1 \\
+1 & 0 & 0 \\
+1 & 0 & 0 \\
+0 & 0 & 0
+\end{array}\right).\)
+
+Since _n_=3 is a prime, there are no subfields except the base field F<sub>3</sub>. We have \((B^1-I)C_\phi^T\neq 0\). For _m_=4 we need to test for the subfield of size 3<sup>2</sup>. By checking
+
+\((A^2-I)C_\phi=\left(\begin{array}{ c c c }
+0 & 0 & 0 \\
+1 & 0 & 0 \\
+0 & 0 & 0 \\
+0 & 0 & 0
+\end{array}\right)\neq 0\)
+
+we can confirm that \(\phi\) satisfies conjugate cancellation on \(\{\alpha,\alpha^3,\alpha^9\}\times\{\beta,\beta^3,\beta^9,\beta^{27}\}\). A direct computation yields the irreducible polynomial
+
+\(f\diamond_\phi g=x^{12}+x^{11}+x^{10}+x^8+2x^7+x^6+x^5+x^3+2x^2+x+2.\)
+
+On the other hand, if we use the product \(\zeta(z_1,z_2)=z_1^2+z_2^2+2z_2\) we get \((A^2-I)C_\zeta=0\), so the product does not satisfy conjugate cancellation. Indeed, we see that
+
+\(f\diamond_\zeta g=(x^6+2x^5+x^3+x^2+2x+1)^2\)
+
+is not irreducible.
+
+## 3.4. Sufficient criteria for conjugate cancellation.
+
+We consider two special cases in which we can easily verify conjugate cancellation using Theorems 3.4 and 3.6.
+
+**Proposition 3.11.** _Let m,n be coprime integers and let m_<sub>1</sub>_,n_<sub>1</sub> _be the respective smallest prime divisors. Let_ \(\phi(X,Y)=\sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^iY^j\)_. If the matrix_ \(C=(c_{ij})_{ij}\in\mathbb{F}_q^{m\times n}\) _has_ \(rank(C)>max\{\frac{m}{m_1},\frac{n}{n_1}\}\)_, then_ \(\phi\) _satisfies conjugate cancellation on_ \(\mathcal{F}_q(m)\times\mathcal{F}_q(n)\)_._
+
+_Proof._ As pointed out in Remark 3.5, we can always find linearly independent vectors polynomials \(u_1,\dots,u_r\in\mathbb{F}_q[X]\) and \(v_1,\dots,v_r\in\mathbb{F}_q[Y]\) such that we have \(\phi(X,Y)=\sum_{s=1}^ru_s(X)v_s(Y)\). In particular, the number of products in this representation is _r_=rank(_C_). Let \(\alpha\in\mathcal{F}_q(m)\) and _k_|_m_ such that
+
+\(\mathbb{F}_q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha))=\mathbb{F}_{q^k}.\)
+
+As pointed out in the proof of Theorem 3.4, the _r_ evaluations \(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)\) are linearly independent over F_<sub>q</sub>_. Hence, \(k=[\mathbb{F}_{q^k}:\mathbb{F}_q]\unknown r>m/m_1\). Since _m/m_<sub>1</sub> is the largest nontrivial divisor of _m_, and _k_|_m_, it follows that _k_=_m_. An identical argument holds for the _v<sub>i</sub>_ under the condition _r\>n/n_<sub>1</sub>. Conjugate cancellation on \(\mathcal{F}_q(m)\times\mathcal{F}_q(n)\) then follows by Theorem 3.4. □

@@ -1,0 +1,217 @@
+{
+  "markdown": "out/papers/2308.16876/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 6,
+    "spurious_content": 3,
+    "wrong_text": 11,
+    "wrong_structure": 2,
+    "reading_order": 5,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The footnote is split. 'Work mainly done when ... Northeastern' follows the author emails, and 'University.' is inserted in the middle of the abstract text after 'great po-'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption is interleaved with the body paragraph ('identify flaws in tech' / 'Figure 1: ... re-' / 'niques, highlight...' / 'coninterpolation accuracy'). The caption and the paragraph are each broken up and merged with the other."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A line-break hyphen is left in 'interpolation re-** niques', and the words 'tech' and 'niques' are split apart. The text 'con' + 'tribute' is also corrupted by the interleaving ('coninterpolation')."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The author block has an extra asterisk after 'UC San Diego', and the page shows only one asterisk, after 'Jiaben Chen'."
+        }
+      ],
+      "analysis": "The extraction has the right words, but the order is scrambled in three places. The footnote 'Work mainly done when Jiaben Chen was an intern at Northeastern University.' is split. The first part is attached to the author block, and 'University.' is dropped into the middle of the abstract's first line. The Figure 1 caption is interleaved line by line with the body paragraph ('re-** niques, highlight areas...', 'coninterpolation accuracy...'), which breaks both the caption and the paragraph. The caption's line-break hyphen ('re-') is left behind, and the body words 'tech' and 'niques' are separated. The author block also has stray asterisks, including 'UC San Diego *', which the page does not show.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Table 1 is duplicated six times in the extraction, but it appears only once on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption is split and interleaved mid-sentence with body text (\"we hope to encourage tech**78** **] and** ... nical advancement\"), and the Table 1 caption is interleaved with \"approach. Experimental results show that they can consis\". This breaks the paragraph flow and garbles the reading order.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The table citations are empty (\"UCF101 \\[\\]\" and so on) and the numbers 65, 66, 79, 14 and 64 are missing. The cells also contain raw `<!-- -->`{=html} artifacts.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Human Keypoints' and 'Segmentation Masks' labels on Figure 2 are omitted. This is optional graphic content, so it is minor.",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "The prose is mostly faithful, but the extraction has three kinds of problems. (1) Table 1 appears six times, but the page has it once. (2) Figure 2's caption is split into pieces that are interleaved with body-text fragments (\"dataset to the entire community, we hope to encourage tech**78**...\"), and Table 1's caption is interleaved with the text \"approach. Experimental results show that they can consis**...\", which garbles the reading order. (3) The table citations are rendered as empty \\[\\] instead of the numbers 65, 66, 79, 14 and 64. The table text is also marked up oddly, with `<!-- -->`{=html} artifacts. Other details match the page: the last bullet, 'Viemo90K' (a typo that is on the page), and the numbers. The bold markup in \"** SportsSloMo**\" is mildly off but acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The first bullet is truncated. The opening text 'We propose two human-aware loss terms, which take the' is missing, so the bullet starts at 'human priors into account'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: the left column, then the right column. Section headings are correct, and the paragraphs match the page text, including the citation numbers. The one defect is the first bullet. The page reads 'We propose two human-aware loss terms, which take the human priors into account...', but the extraction begins at 'human priors into account', so the opening clause is lost. The extraction also places 'aiming to foster research in human-centric VFI.' at the end of the 'As a result' paragraph, which is correct because that sentence carries over to the top of the right column.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The hyphenated compound 'human-aware' (split across a line break on the page) is rendered as 'humanaware', so the real hyphen is lost."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and order: the Figure 3 and Figure 4 captions, the left-column continuation and the Section 3 heading, then the right-column text. The text matches the page except for one word. The page has 'human-' at the end of a line and 'aware' at the start of the next, which is the hyphenated compound 'human-aware'. The extraction merges it into 'humanaware', dropping a real hyphen. The odd spacing in the bold markup and citations is minor. The duplicated words 'these them' and 'the the' are also on the page itself.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The symbol \\hat{I}_t is duplicated in the extraction ('\\(\\hat{I}_{t}\\)\\(\\hat{I}_{t}\\)'), while the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Hyphenated compounds are merged because the line-break hyphen was dropped: 'largedisplacement' (should be 'large-displacement'), 'flowbased' and 'flowagnostic' (should be 'flow-based' and 'flow-agnostic')."
+        }
+      ],
+      "analysis": "The extraction matches the page text, equations and headings in the correct order. The figure caption appears at the top of the extraction, which is fine. The typos on the page ('avarege', 'imagelevel') are kept as printed. One small defect: the extraction repeats the hat-I_t symbol ('\\(\\hat{I}_{t}\\)\\(\\hat{I}_{t}\\)') where the page shows it once. Another: the Charbonnier term is rendered as L_char(I_t - Î_t), which matches the page. The split 'large-displacement' is rendered as 'largedisplacement', but this is a leftover line-break hyphen artifact in the source text. The page shows 'large-' at the end of a line, so the correct reading is 'large-displacement'. The extraction drops the hyphen. Likewise 'flowagnostic' should be 'flow-agnostic' and 'flowbased' should be 'flow-based'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Text is missing and garbled. The page says ViTPose is used 'to estimate the keypoints heatmap K_t containing the locations of each joint. Similar to the human segmentaiton loss, we estimate the keypoints heatmap \\hat K_t using the same ViTPose model on...'. The extraction instead reads 'We then employ ViTPose to model on the synthesized intermediate frame', which loses the K_t definition and the sentence about estimating \\hat K_t."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Figure 6 caption ('VFI results with human-aware loss (HL) terms. We can see better human segmentation, keypoint detection, and interpolation result...') is omitted."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The headings '5. Experiments' and '5.1. Setup' are merged into a single heading line."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is duplicated, e.g. '\\hat{M}_{t}\\hat{M}_{t}' and '\\hat{I_{t}}\\hat{I_{t}}'."
+        }
+      ],
+      "analysis": "The left column and the right-column text are mostly reproduced. Three problems stand out. First, the sentence that begins at the bottom of the left column and continues at the top of the right column is cut off. The page says ViTPose is used 'to estimate the keypoints heatmap K_t containing the locations of each joint. Similar to the human segmentaiton loss, we estimate the keypoints heatmap \\hat K_t using the same ViTPose model on the synthesized intermediate frame'. The extraction instead reads 'We then employ ViTPose to model on the synthesized intermediate frame', which drops the K_t definition and garbles the sentence. Second, the Figure 6 caption ('VFI results with human-aware loss (HL) terms...') is missing. Third, the headings '5. Experiments' and '5.1. Setup' are merged into one heading line, and the inline math is duplicated, e.g. '\\hat{M}_{t}\\hat{M}_{t}'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Table 2 caption is garbled. The text 'these models are trained from scratch on our SportsSloMo dataset' is spliced into the caption, and the bold markers are misplaced and split ('** Quantitative results of different approaches on** dataset. **the SportsSloMo dataset.**')."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The table is repeated 8 times. Seven of these copies are spurious."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The bold values are rendered as literal escaped asterisks (\\*\\*30.24\\*\\*) instead of real bold markup. The citation numbers are also missing from the Method cells (e.g. 'SuperSlomo \\[\\]' where the page has [27])."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The fragment 'these models are trained from scratch on our SportsSloMo dataset.' belongs to the paragraph continuing below the table. It is misplaced in the caption instead of being a separate paragraph before 'We also incorporate...'."
+        }
+      ],
+      "analysis": "The page has a figure with its caption, Table 2 with its caption, and the body text. The body text matches the page. The extraction has three problems. First, the Table 2 caption is scrambled: the sentence 'these models are trained from scratch on our SportsSloMo dataset' (which continues at the bottom of the left column) is merged into the caption, and the bold markers sit in the wrong places. Second, the table is repeated 8 times, so seven of the copies are spurious. Third, the table cells contain literal escaped asterisks such as \\*\\*30.24\\*\\* instead of real bold markup, and the citation numbers are missing from the 'Method' cells (e.g. 'SuperSlomo \\[\\]' where the page shows [27]). The Figure 7 caption has stray spaces inside its bold markers, which is minor. The 'these models...dataset.' fragment is also separated from where it belongs.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Table 3 and its caption are placed in the middle of the 5.4 paragraph. On the page the table is at the top, before the 'benchmark and suggests...' text. The caption is also spliced into the sentence ('Table 3: can be obtained for both methods. Furthermore, from Fig. ** Effectiveness... ** 6 ,'), which scrambles the text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The bold best-result table cells appear as literal escaped asterisks (\\*\\*30.24\\*\\*, \\*\\*0.917\\*\\*, and so on) instead of bold text. The caption's bold markup is also broken."
+        }
+      ],
+      "analysis": "The body text matches the page: sections 5.3, 5.4, 5.5 and 6 are complete and the numbers are correct. The problems are with Table 3. On the page it sits at the top, before the 'benchmark and suggests...' paragraph. The extraction instead puts it in the middle of the 5.4 paragraph. The caption is spliced into the sentence ('Table 3: can be obtained for both methods. Furthermore, from Fig. ** Effectiveness ... ** 6 ,'), which breaks the sentence and leaves the text after the table to resume with 'we can clearly see'. The bold best-result cells are also written as literal escaped asterisks (\\*\\*30.24\\*\\*) rather than rendered bold.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Backlink page number '3' missing at end of reference [8]; the page shows 'arXiv:2307.12558, 2023. 3'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Backlink page number '8' missing at end of reference [18]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'structure-totexture' in [19]: the hyphen was lost at a line break, so the text should read 'structure-to-texture'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Doll´ ar' in [20] has a broken accent and a stray space; it should be 'Dollár'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Reference [10] is split into two bullets at the column break. The continuation 'transformer for universal image segmentation...' is a separate list item instead of part of [10]."
+        }
+      ],
+      "analysis": "The body text, the Acknowledgement and the reference entries are in the correct order and match the page. Differences found: the backlink page numbers for [8] (3) and [18] (8) are omitted, although other entries keep theirs. \"structure-to-texture\" in [19] is extracted as \"structure-totexture\", a line-break hyphen artifact. \"Doll´ ar\" in [20] is a broken accent encoding of \"Dollár\". Reference [10] is split across the two columns and extracted as two separate list items.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 9,
+    "not_extracted": 3
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

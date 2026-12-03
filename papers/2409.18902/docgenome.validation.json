@@ -1,0 +1,307 @@
+{
+  "markdown": "out/papers/2409.18902/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 25,
+    "spurious_content": 18,
+    "wrong_text": 2,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paper title and author names at the top of the page are missing from the extraction."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The theorem statement appears as plain text with no 'Theorem 1.1.' label or theorem environment, so the page's theorem structure is lost."
+        }
+      ],
+      "analysis": "The abstract, introduction text, both displayed formulas and the theorem statement match the page in content and order. The extraction leaves out the page title, 'GRAPH MINORS, EHRHART THEORY, AND A MONOTONICITY PROPERTY', and the author line, 'TAMÁS KÁLMÁN AND LILLA TÓTHMÉRÉSZ'. The theorem is also missing its 'Theorem 1.1.' label. The custom macros (\\tcQ, \\conv) are acceptable as LaTeX notation. Citation and reference placeholders ('?') are not an issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract is included that does not appear on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition 1.4 (h*_D = h*_{D-e} iff e is a loop, a bridge, or has a parallel edge) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition 1.5 (h*_D = h*_{D/e} iff x_e is contained in each facet of Q_D not containing 0) is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The acknowledgements add 'was also partially supported by the Counting in Sparse Graphs Lendület Research Group...', which is not on this page. The page ends at 'This work'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Theorem 1.3 title '(Stanley's monotonicity theorem, [?])' is missing."
+        }
+      ],
+      "analysis": "The extraction starts with an abstract that is not on page 2, since the page begins with Theorem 1.2. The theorem bodies, the proof of Theorem 1.1, and the paragraphs on projection and on the proof idea match the page. The extraction omits Proposition 1.4 and Proposition 1.5, which sit between 'We also characterize the cases when there is equality.' and 'The structure of the paper'. The Theorem 1.3 attribution '(Stanley's monotonicity theorem, [?])' is dropped. The acknowledgements continue past 'This work', where the page text stops, so the extraction adds text that belongs to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The abstract is not on this page. It belongs to an earlier page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The acknowledgements heading and the TK and LT funding sentences are not on this page. Only the final fragment, \"was also partially supported by... Mathematics.\", appears here."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Claim 2.1 is missing: \"If e is a loop edge, or e = th (arrow) and there is at least one more edge f = th, then Q̃_D = Q̃_{D-e}.\""
+        },
+        {
+          "kind": "missing_content",
+          "description": "The \"Proof.\" label and the end-of-proof box are missing before and after the proof text, so the proof text appears as an unlabeled paragraph."
+        }
+      ],
+      "analysis": "The page starts with the last two lines of the acknowledgements (\"was also partially supported by ... Mathematics.\"). Section 2 Preliminaries follows, then the Ehrhart definitions, then Claim 2.1 with its proof. The extraction begins with an abstract and the full acknowledgements, and neither is on this page except the last fragment. It reproduces the Preliminaries text correctly. It omits Claim 2.1, which is the statement the proof refers to, and it omits the \"Proof.\" label and the QED box.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Abstract text appears in the extraction but is not on page 4."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition 2.2 (dimension of Q_D) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Proposition 2.3 heading and its introductory line 'For any weakly connected digraph D, the facets of Q_D are as follows' are missing. The enumerated list appears with no enclosing statement."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition 3.1 (T a spanning tree gives a unimodular simplex) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Definition 3.2 (dissecting tree set) is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence 'To describe these passivities, we need some additional definitions.' and the parenthetical about 'passive' are not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction refers to 'Theorem \\ref{thm:h_of_contraction}' instead of the rendered 'Theorem 1.2', and it leaves other raw macros unrendered (\\tcQ_D, \\Z, \\cite)."
+        }
+      ],
+      "analysis": "The extraction does not match the page. It begins with an abstract that is not on page 4, so that text is spurious. It omits the Proposition 2.2 statement (dimension of Q_D), the Proposition 2.3 heading and its intro sentence, Proposition 3.1, and Definition 3.2. It also leaves out the final sentence's continuation, 'as the generating function of... over a dissecting tree set', in a garbled way. The text 'pointong' is copied from the page, so it is not an error. Macros such as \\tcQ_D, \\Z and \\ref are left unrendered, and the section title keeps raw LaTeX with a \\label. The page's last sentence ('To describe these passivities...') is not on the page either; the page ends at 'dissecting tree set.' The extraction therefore adds a spurious sentence.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract appears in the extraction that is not on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Definition 3.3 (internal semi-activity in digraphs), together with the paragraph defining internal semi-activity and semi-passivity, is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Example 3.5 is missing."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The \"Theorem 3.4\" label is missing, and the theorem statement is not marked as a theorem."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's first paragraph, \"We will use a formula that gives the h*-polynomial...\", is not on the page. The page opens mid-sentence with \"(We will generally use...\"."
+        }
+      ],
+      "analysis": "The extraction begins with an abstract that does not appear on this page, and it leaves out the page's later content. It also drops the first line of the page, \"We will use a formula...\", only partly: the first sentence is present, but the page itself starts at \"(We will generally use...\". Definition 3.3 is missing, including its text on internal semi-activity and semi-passivity. The Theorem 3.4 label is missing, and Example 3.5 is missing entirely. The paragraph about Postnikov and the theorem statement are present, but the theorem statement appears without its heading. The extraction also has the order wrong: the page puts Definition 3.3 between the fundamental cycle paragraph and the Postnikov paragraph.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract appears at the start of the extraction but is not on page 6."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Definition 4.1 is missing. It defines cir^w: a signed cycle is in the signature iff the sum of w over C^+ exceeds the sum over C^-."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition 4.2 is missing. It states that a signature σ is acyclic iff σ = cir^w for some generic weight function w."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentences ('However, in this case C_1∪e and C_2∪e are also cycles of D ... cycle of D.') are not on this page. They come from the next page."
+        }
+      ],
+      "analysis": "The extraction does not match page 6 in three ways. (1) It begins with an abstract that is not on this page. (2) It omits Definition 4.1 and Proposition 4.2, which the page shows between the acyclicity paragraph and the 'Let us also recall' paragraph. The sentence 'We can associate a circuit signature cir^w ... in the following way:' is followed directly by 'It is easy to see...', so the definition is missing. (3) The page ends at '(if both endpoints of e are on the cycle).' The extraction continues with 'However, in this case ... of D.', which is on the next page. The rest of the text, including the figure caption and the section heading, matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Abstract at the start is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph's opening sentences ('Recall how the cycles of D/e look like... still a cycle in D/e... or it might be that C becomes two cycles C1 and C2 glued at a vertex...') are not on the page, which begins at 'However, in this case'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition 4.3 statement is missing (If σ is an acyclic circuit signature of D, and e is a non-loop edge, then σ/e is an acyclic circuit signature of D/e)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' label and the end-of-proof box are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Definition 4.4 (tree(D,σ) = {T in SpT(D) | for all f not in T, f in σ(C(,T,f))^+}) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Example 4.5 is missing entirely (the digraph with σ = cir^w, w(e1)=w(e3)=1, w(e2)=3)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations are rendered as raw \\cite commands, and \\tree appears as a macro rather than tree(D,σ), so the text is garbled."
+        }
+      ],
+      "analysis": "The extraction does not match the page. It starts with an abstract that is not on this page, so that is spurious. It also includes a paragraph beginning 'Recall how the cycles of D/e look like...' whose first sentences ('If e in C... it might happen that C is still a cycle...') are not on the page, which starts at 'However, in this case...'. Proposition 4.3 and the 'Proof.' label are missing. Definition 4.4 (tree(D,σ)) is missing, and so is Example 4.5. The extraction leaves a blank where the definition should be. The remaining text is roughly faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious abstract text at the start that is not on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The statement of Proposition 4.6 (a directed graph D with an acyclic, long arc positive circuit signature σ makes tree(D,σ) a dissecting tree set) is missing between the first paragraph and the proof."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' label that begins the proof is missing."
+        }
+      ],
+      "analysis": "The extraction begins with an abstract (\"We study the extended root polytope...\") that does not appear on page 8. The page body is otherwise reproduced closely, from \"However, one can define dissecting tree sets...\" to \"We employ the same trick as before...\". The body omits the bold \"Proposition 4.6\" statement (\"Let D be a directed graph. If σ is an acyclic, long arc positive circuit signature, then tree(D,σ) is a dissecting tree set of D.\"). It also omits the \"Proof.\" lead-in. The remaining math and text match the page, with only macro-style notation differences such as \\tcQ for the tilde-Q symbol.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract that is not on this page is included at the start of the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The first paragraph includes text from the previous page: 'Now we have to deal with the case ... Let again p=... We employ the same trick as before, that is, let λ_f = 0'. This page starts at 'trick as before'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The final 'Claim 5.1. σ is an acyclic long arc positive circuit signature.' is missing."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'trick as before, that is, let λ_f = 0 ...'. The extraction adds an abstract and the paragraph's opening sentences ('Now we have to deal with the case if T∉tree(D,σ)...' and 'We employ the same trick as before'). None of that text is on this page. The rest of the proof, the note on the flat case, Section 5 and the proof setup match the page. The page ends with 'Claim 5.1. σ is an acyclic long arc positive circuit signature.' The extraction omits this claim. The extraction also leaves '\\tree' and '\\cir' as raw macros, but that is only notation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with an abstract environment ('We study the extended root polytope...') that is not on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' label at the start and the end-of-proof QED square after 'whence C is not in cir^w' are omitted."
+        }
+      ],
+      "analysis": "The page is page 10 of a paper. It starts with the proof ending, then the h* formula, the fundamental-cycle statement (5.1) and its justification, and then the D/e construction. The body text, formulas and order in the extraction match the page. The extraction opens with an abstract that does not appear anywhere on this page. It also leaves out the 'Proof.' label and the end-of-proof square after 'not in cir^w'. These two omissions are minor. Cross-references are given as \\ref macros, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text, the formulas, the Case 1 and Case 2 discussion, both enumerated sub-cases, the displayed inequalities, the closing paragraph and the h* formula all match the page, in the same order. The extraction is LaTeX-source style: it uses \\ref, \\cT, \\cir, \\tree and an enumerate environment. These stand in for the rendered numbers and symbols (Proposition 4.3, Theorem 3.4, the calligraphic T). The page's \"Section ,\" has a blank reference, and the extraction's unresolved \\ref there corresponds to it. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract ('We study the extended root polytope...') appears at the start of the extraction but is not on this page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The italic run-in heading 'Proof of Proposition 1.5.' is missing before 'By Claim 2.1 we can suppose...'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text and formulas match the page. Two discrepancies: the extraction opens with an abstract that is not on page 12, and it leaves out the run-in heading 'Proof of Proposition 1.5.' before 'By Claim 2.1...'. Section heading, references, and equations otherwise match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract is included that does not appear anywhere on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof of Proposition 1.4.' lead-in is missing from the start of the proof."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author affiliations and email addresses at the bottom of the page are omitted."
+        }
+      ],
+      "analysis": "The page has a running header, the proof of Proposition 1.4 (three paragraphs), and the author affiliations and email addresses. The extraction begins with an abstract that does not appear on this page, so it is spurious. The proof's three paragraphs are present and in order. They use unresolved \\ref commands and a \\tcQ macro, which is acceptable notation. The proof heading \"Proof of Proposition 1.4.\" is missing. The affiliations and emails are also missing, but they are arguably optional footer-like content. The abstract is the clear error.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 13,
+    "extracted": 13,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 12,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

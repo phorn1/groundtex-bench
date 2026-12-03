@@ -1,0 +1,103 @@
+{
+  "markdown": "out/papers/2306.14506/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 6,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The title has a missing space where the line break falls: 'thedual' should be 'the dual'."
+        }
+      ],
+      "analysis": "The extraction matches the page almost exactly. The abstract, classifications, keywords, introduction text and footnote are all present and in order. The one error is in the title. The page shows 'of the' on the first line and 'dual representation' on the second. The extraction runs them together as 'thedual', which is a missing space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In equation (1.1), the absolute continuity symbol 'Q ≪ P' was transcribed as '\\checkmark' (Q\\checkmark P), which is a wrong symbol."
+        }
+      ],
+      "analysis": "I compared the extraction with the page paragraph by paragraph and formula by formula. The text, citations, formulas (ES definition, VaR, 1.1, 1.2, WCE) and the footnote all match the page. The one exception is in (1.1). The page shows the absolute-continuity symbol Q ≪ P, but the extraction has \\checkmark (Q\\checkmark P). That is a garbled symbol, and it changes the meaning of the formula.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The opening paragraph, the goal paragraph, the Section 2 heading and intro, Proposition 1 (a)–(e), and the closing paragraph all match the page. The extraction reproduces the paragraph text, including the quotes and the 'ran-dom' and 'imple-mented' line-break hyphens, which it correctly rejoins. The page number is included, which is optional. I found no missing, spurious, or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: Proposition 2, Step 1 including equations (2.1) and (2.2), Steps 2 and 3, and the page number. The math, the claims, the order, and the final truncated sentence all match the page. The only flaws are cosmetic: some inline math uses messy markup such as E<sub>Q</sub>_(_X_)_\\<_0, but the content is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The opening paragraph and the displayed inequality match the page. Theorem 3 and its proof match, including the two implication chains. Remark 4 matches. Appendix A and Lemma 5 (a) and (b) match. The page's 'the the' typo is reproduced, which is faithful. The final inequality in the first display ends with '-ε<0', as on the page. The extraction omits the QED box, which is trivial. I found no meaningful discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The indicator function symbol (blackboard-bold 1) in the Fubini display is rendered as the invalid macro \\unknown_{[F_X(x),1]} and \\unknown_{[0,q_\\beta^+(X)]}, so the formula is garbled."
+        }
+      ],
+      "analysis": "I compared the extraction with the page section by section: items (c)–(e), the proof paragraphs, the displayed Fubini equation, and the reference list. The text, math and references match the page. The one exception is the indicator function in the Fubini display. The page shows a blackboard-bold 1 with a subscript set, and the extraction renders it as the invalid macro \\unknown_{...}, in both lines of the display. The extraction also uses a <br> inside the display, which is a harmless formatting choice.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Spurious spaces inside words and page ranges from line breaks: '389- 415' in [12] and 'law- invariant' in [22]. The page shows '389–415' and 'law-invariant'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spurious spaces inside URLs, from line-break splits: 'https: //www.bis.org' in [7] and [17], 'https://www. bis.org' in [8], 'europa.eu/ legal-content' in [16], and 'msci.com/ documents' in [20]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The [16] URL has a doubled backslash, 'celex\\\\%3A'. The page shows a single '\\%'."
+        }
+      ],
+      "analysis": "All 19 references ([6]–[24]) and the page number are present, in the correct order. Authors, years, titles, journals, volumes and page ranges match the page. The remaining differences are whitespace artifacts from line breaks and a doubled backslash. The extraction inserts spaces where the page's line breaks fell. In [12] it writes '389- 415' and in [22] 'law- invariant'. In both places the page has a continuous string, '389–415' and 'law-invariant'. The URLs in [8], [16], [20] and [17] also contain spurious spaces ('https://www. bis.org', 'eur-lex.europa.eu/ legal-content', 'msci.com/ documents'). The same applies to the 'https: //' split in [7] and [17], which is only a line-break split on the page. In [16] the extraction writes 'celex\\\\%3A' with a doubled backslash, while the page shows a single '\\%'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared each of the 14 reference entries, [25] to [38], with the page. Author names, years, titles, journal names, volume and page numbers, and italics all match. The diacritics in Ruszczyński and Zălinescu are preserved. Line-break hyphenations on the page, such as Prob-abilistic, Opti-mization and ran-domized, are correctly joined in the extraction. The page number 8 is included, which is optional. I found no missing, extra, or reordered content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 8,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 4,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

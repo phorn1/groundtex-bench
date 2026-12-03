@@ -1,0 +1,21 @@
+The $\widehat{AUC}$ value thus be used as an assesses the classifier’s discriminatory power (its ability to distinguish between the two classes). A perfect classifier would yield an $\widehat{AUC}$=1.
+
+### 3.1 Description
+
+Let $\{\textbf{X},Y\}$ be the observed data where $\bf X$ is a matrix of dimension $n \times p$. Each input into the matrix, for $i=1,\ldots, n$, represents a configuration of the components states of a system of dimension $p$. The state of each component is given by a random variable that is assumed to range in the interval $[0,1]$. The components of the system are not necessarily independent. $Y$ denotes a vector of dimension $n$. For $i=1,2,\ldots, n$, $Y_i=1$ if the system is operative, and $Y_i=0$ otherwise. Figure 3 represents the flowchart of the algorithm described below:
+
+1. Split the data in two sets: train ($80\%$ data, $n_1$) and test set ($20\%$ data, $n_2$).
+
+2. Working with train dataset:
+
+(a) Center the columns of matrix ${\bf X}_{\text{train}}$ that is, for each $j=1,2,\ldots, p$, define $U_j=(X_j-\mu_j)/\sigma_j$. Let ${\boldsymbol\Sigma}_0$ a diagonal matrix with $j$th element $\sigma_j$, and ${\bf M}_{\text{train}}={\bf1}_p (\mu_1, \mu_2, \ldots, \mu_p)$, with ${\bf1}_p$ a unitary column vector of size $p$. Let us denote ${\bf U}_{\text{train}}= \left({\bf X}_{\text{train}}- {\bf M}_{\text{train}}\right) {\boldsymbol\Sigma}_0^{-1}$, then ${\bf U}_{\text{train}}$ is a matrix with dimension $n_1 \times p$.
+
+(b) Apply an algorithm for factorial analysis (FA) to the scaled dataset ${\bf U}_{\text{train}}$ and transform the data to a reduced set denoted $\{{\bf Z}_{\text{train}}, Y_{\text{train}}\}_{ n_1 \times p_0}$, with $p_0 < p$, and ${\bf Z}_{\text{train}} = {\bf U}_{\text{train}} \boldsymbol{\Gamma}_{\text{train}}$, being $\boldsymbol{\Gamma}_{\text{train}}$ the FA coefficient-matrix of dimension $p \times p_0$.
+
+(c) Fit a local-logistic model based on reduced dataset $\{{\bf Z}_{\text{train}}, Y_{\text{train}}\}$ using the leave-one-out-cross-validation (LOOCV) criterion for bandwidth selection.
+
+i. Let $h$ a bandwidth varying in a grid $\{h_1,h_2,\ldots, h_m\}$.
+
+ii. Build the local-logistic model based on $\{{\bf Z}_{\text{train}}, Y_{\text{train}}\}$ and estimate $\widetilde{R}_h({\bf z}_i)$ for all $i=1,2,\ldots, n_1$.
+
+iii. For $i=1,2,\ldots, n_1$, let the leave-one-out ($loo$) dataset $\{{\bf Z}_{\text{train}}, Y_{\text{train}}\}^{(-i)}$, the dataset without the $i$th input. Let $\widetilde{R}_h^{(-i)}({\bf z}_{\text{train}})$ the fitted model using the $loo$ dataset and estimate $\widetilde{R}^{(-i)}_h({\bf z}_i)$ for all $i=1,2,\ldots, n_1$.

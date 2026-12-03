@@ -1,0 +1,21 @@
+& Gavves (2024); Cohen (2022); Swan et al. (2022); Tripakis (2016) of GenAISys, one can design reliable and verifiable (to some degree, at least) systems. Moreover, studying compositionality and other aspects of GenAISys can reveal their interesting traits or indicate their potential pitfalls, similar to control theory, or more broadly, systems science and engineering Bubnicki et al. (2005). In this paper, we want to start the discussion and highlight potential new research directions in the field of Generative AI Systems. Specifically, we are interested in the following questions: 
+
+
+* 
+* 
+* 
+* _ better_ GenAISys? 
+
+We believe that this paper sparks interest among solution architects and practitioners, but also brings theoreticians who could shed new light on Generative AI Systems. There are multiple aspects of designing new GenAI systems that require a more holistic approach. Moreover, there are many open questions about the inner workings of GenAI systems, and answering them requires cross-disciplinary approaches. 
+
+## Compositionality: The main principle behind building systems 
+
+Systems-based analysis seeks to understand complex systems by breaking them into manageable and welldefined subsystems. Similarly to the divide-and-conquer strategy, the premise is that defining and understanding smaller components leads to predictable behavior of the whole, and allows formulation of general designing principles. Moreover, the systems-based perspective opens an opportunity for analyzing the verifiability and reliability of complex systems. These aspects become crucial in contemporary Generative AI systems that go beyond individual modules or even hierarchical structures of neural networks. 
+
+Before we move further, we first look into the definition of a _ system_  Tripakis (2016). In general, we define an _atomic system_  by its _ state_  and _ dynamics_  (i.e., an evolution of the state). A _ composite system_  consists of a set of atomic systems and other composite systems and a set of rules defining how subsystems interact (i.e., _composition_ ). Then a _ system_  is either an atomic system or a composite system. The crucial part of composite systems is their _ composition_ . The basic rule of composition is _ compatibility_  which determines whether outputs of one subsystem are legal as inputs of another system. By _ legal_  we mean if they fit syntactically (e.g., the same data type, the same physical units) and semantically (e.g., variables representing the same quantities). 
+
+As an example, we can consider neural networks like in Figure 1. Here, we have three layers (two of them organized as a ResBlock) constituting our system (i.e., a neural network) that obtain some inputs from an environment and return outputs. The state of this system is defined by feature maps and dynamics depend on the environment. In this example, we can indicate all our definitions introduced so far. A single layer could be seen as an atomic system with inputs and outputs. The environment alone is a composite system. The dimensionality of inputs and outputs of all layers must be compatible, namely, they must fit with each other. Moreover, the output of the environment must be appropriate for the first layer, and the output of the last layer must be correct for the environment, i.e., they need to correspond to the same quantities (e.g., images). 
+
+The state of a system can represent different quantities, depending on a considered situation. If we take the neural network in Figure 1 but now consider it in a training system, we can get a system like in Figure 2 where we replace the environment with a data distribution, and we add a loss function and an optimizer. In such a system, the state of a neural network corresponds to weights, and dynamics is a training process. Additionally, the arrows connecting an optimizer and the layers represent weight updates. As a result, the interpretation of layer atomic systems is different than the corresponding blocks in Figure 1. 
+
+These two examples indicate very important differences but also challenges. First, the diagrams in Figure 1 and 2 are not self-explanatory. They require additional descriptions or standards determining the meanings 

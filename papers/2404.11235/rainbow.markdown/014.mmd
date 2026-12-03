@@ -1,0 +1,50 @@
+_Proof._  Since for \(t=2,\dots,T\), the random variable \(n_{ij}(\bar{s}_{t})\)represents a number of consequential ele-
+ ments, which equals
+ \((i,j)\)of the regime vector
+ \(\bar{s}_{t}\)\(\bar{s}_{t}\), we have that 
+
+\[f(\bar{s}_{t}|\mathsf{P},\mathcal{F}_{0})=\prod_{m=1}^{t}p_{s_{m-1}s_{m}}= \prod_{i=0}^{N}\prod_{j=1}^{N}p_{ij}^{n_{ij}(\bar{s}_{t})}.\] (88)  
+
+Consequently, it follows from the joint density function of the random transition probability matrix \(\mathsf{P}\), which is given by equation (75) that 
+
+\[f(\bar{s}_{t}|\mathcal{F}_{0})=\int_{\mathsf{P}}f(\bar{s}_{t}|\mathsf{P}, \mathcal{F}_{0})f(\mathsf{P}|\mathcal{F}_{0})d\mathsf{P}=\prod_{i=0}^{N}\frac{ \Gamma\big{(}\sum_{j=1}^{N}\alpha_{ij}\big{)}}{\prod_{j=1}^{N}\Gamma(\alpha_{ ij})}\frac{\prod_{j=1}^{N}\Gamma(\alpha_{ij}+n_{ij}(\bar{s}_{t}))}{\Gamma\big{ (}\sum_{j=1}^{N}(\alpha_{ij}+n_{ij}(\bar{s}_{t}))\big{)}}.\] (89)  
+
+On the other hand, as \(f(s_{t}|\bar{s}_{t},\mathcal{F}_{0})=f(\bar{s}_{t}|\mathcal{F}_{0})/f(\bar{s}_ {t-1}|\mathcal{F}_{0})\), one obtains
+ 
+
+\[f(s_{t}|\bar{s}_{t-1},\mathcal{F}_{0})=\prod_{i=0}^{N}\frac{\prod_{j=1}^{N} \Gamma(\alpha_{ij}+n_{ij}(\bar{s}_{t}))}{\Gamma\big{(}\sum_{j=1}^{N}(\alpha_{ ij}+n_{ij}(\bar{s}_{t}))\big{)}}\frac{\Gamma\big{(}\sum_{j=1}^{N}(\alpha_{ij}+ n_{ij}(\bar{s}_{t-1}))\big{)}}{\prod_{j=1}^{N}\Gamma(\alpha_{ij}+n_{ij}(\bar{s }_{t-1}))}.\] (90)  
+
+Consequently, since \(n_{ij}(\bar{s}_{t})=n_{ij}(\bar{s}_{t-1})+\delta_{ij}(s_{t})\)for
+ \(t=2,\dots,T\)and
+ \(\Gamma(x+1)=x\Gamma(x)\)for
+ \(x>0\), we
+ find that 
+
+\[f(s_{t}|\bar{s}_{t-1},\mathcal{F}_{0})=\frac{\alpha_{s_{t-1}s_{t}}+n_{s_{t-1}s _{t}}(\bar{s}_{t-1})}{\sum_{s_{t}=1}^{N}\big{(}\alpha_{s_{t-1}s_{t}}+n_{s_{t-1 }s_{t}}(\bar{s}_{t-1})\big{)}},\] (91)  
+
+where the random variable \(\delta_{ij}(s_{t})\)equals
+ 
+
+\[\delta_{ij}(s_{t})=\begin{cases}1&\mathrm{if}~{}~{}~{}s_{t-1}=i,~{}s_{t}=j,\\ 0&\mathrm{if}~{}~{}~{}\mathrm{otherwise}.\end{cases}\] (92)  
+
+That completes the proof. 
+
+It is worth mentioning that according to equation (85) in the above Proposition, conditional on \(\mathcal{F}_{0}\), the regime–switching process \(s_{t}\) is not a Markov chain. 
+
+#### Characteristic Function 
+
+By equation (62), for \(k=1,\dots,r_{\gamma}\), equation (73) can be written by 
+
+\[f(\pi_{\gamma_{k}}^{\circ}|\Sigma_{\gamma_{k}},\gamma_{k}, \mathcal{F}_{t}) = \frac{1}{(2\pi)^{nd/2}|\Lambda_{0,\gamma_{k}|t}|^{-n/2}|\Sigma_{ \gamma_{k}}|^{d/2}}\] (93) \[\times\] exp{−12tr(πγk∘−Ct,γk)Λ0,γk|t(πγk∘−Ct,γk)′Σγk−1)}.  
+
+To obtain characteristic function of the random coefficient matrix \(\pi_{\gamma_{k}}^{\circ}\)for given regime \(\gamma_{k}\)and information \(\mathcal{F}_{t}\), we use the matrix generalized inverse Gaussian (MGIG) distribution. For a positive definite
+ \((n\times n)\)matrix
+ \(\Sigma\), the density function of the MGIG distribution is given by
+ 
+
+\[f(\Sigma)=\frac{2^{n\lambda}}{|\mathsf{A}|^{\lambda}\mathcal{B}_{\lambda}\big{ (}\frac{1}{4}\mathsf{B}\mathsf{A}\big{)}}|\Sigma|^{\lambda-(n+1)/2}\exp\bigg{ \{}-\frac{1}{2}\mathrm{tr}\big{(}\mathsf{A}\Sigma^{-1}+\mathsf{B}\Sigma\big{)} \bigg{\}},\] (94)  
+
+where \(\mathcal{B}_{\lambda}(\cdot)\)is the matrix argument modified Bessel function of the second kind with index
+ \(\lambda\), which is defined by 
+
+\[\mathcal{B}_{\lambda}\bigg{(}\frac{1}{4}\mathsf{B}\mathsf{A}\bigg{)}:=\bigg{|} \frac{1}{2}\mathsf{B}\bigg{|}^{-\lambda}\int_{\Sigma>0}|\Sigma|^{-\lambda-(n+1 )/2}\exp\bigg{\{}-\frac{1}{2}\mathrm{tr}\big{(}\mathsf{A}\Sigma^{-1}+\mathsf{B }\Sigma\big{)}\bigg{\}}d\Sigma\] (95)  

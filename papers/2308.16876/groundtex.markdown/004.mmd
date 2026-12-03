@@ -1,0 +1,17 @@
+![](image)
+
+Figure 3: The SportsSloMo dataset. (a) Sampled frames, covering various sports categories and challenging human-centric content for VFI; (b) Histogram of flow magnitude of all pixels in the dataset; (c) Histogram of mean flow magnitude of all images in the dataset.
+
+![](image)
+
+Figure 4: Distribution of different sports categories in our SportsSloMo benchmark.
+
+assumptions have also been made to approximate intermediate motion. Recent work has explored various techniques to improve intermediate flow estimation and interpolation accuracy, including forward-warping via softmax splatting [52, 23], voxel flow [43], cycle consistency loss[61, 41], task-oriented flow distillation loss [35], Gram matrix loss [60], implicit neural function [9], occlusion mask [3], anchor points alignment [64], privileged distillation [25], and pyramid recurrent flow estimation [28]. Considering additional information like contextual maps [51], depth maps [2] and auxiliary visual information from event cameras [70, 21, 8] can also further improve interpolation accuracy. Park et al. employed symmetric bilateral motion field estimation, and further improved intermediate motion estimation accuracy through asymmetric bilateral motion field [55]. Lu et al. [44] leveraged Transformer architecture [71] to model long-term dependency. Jin et al. [29] proposed a novel bi-directional motion estimator in a pyramid structure. Zhang et al. [82] proposed a novel feature extraction strategy to combine motion and appearance information via a hybrid CNN and Transformer architecture.
+
+In a nutshell, although previous methods have proposed successful designs to handle complex motion and occlusion, none of them is carefully designed for human-centric scenes. As discussed in Sec. 1, human-centric VFI is confronted with various challenges including dynamic pose variation, complex human motion patterns and occlusion in crowded scenes. Additionally, accurately synthesizing fine details such as facial expressions and hand gestures can be challenging. To this end, we propose to consider human-aware loss terms through incorporating extra supervision to both human keypoints detection and segmentation in the panoptic setting.
+
+## 3. SportsSloMo Benchmark
+
+A myriad of benchmark datasets for video frame interpolation are available, including Middlebury [1], GoPro [50], UCF101 [65], DAVIS [57], Adobe240fps [66], Vimeo90K [79], SNU-FILM [14] and X4K1000FPS [64]. But none of these them focuses on human-centric VFI, e.g., in sports scenes. This limits the study of VFI methods targeted for human-centric applications such as enhanced entertainment experiences, commercial deployment, etc.
+
+To bridge this gap and to foster future research, we propose SportsSloMo, a challenging dataset consisting of high-resolution ($\geq$ 720p) sports videos crawled from YouTube under the Common Creative License. Careful

@@ -1,0 +1,36 @@
+Lemma
+ _ Suppose_ \(\alpha\leq 1/(8\tau).\)_ Define_ \(B\triangleq 10\max\{\|\theta_{0}-\theta^{*}\|^{2},\sigma^{2}\}.\)_ Then, we have:_ 
+
+\[\|\theta_{k}-\theta^{*}\|^{2}\leq B,\forall k\in[\tau].\] (11)  
+
+_Proof._  From the update rule ( 3 ), we have 
+
+\[\|\theta_{t+1}-\theta^{*}\| \leq\|\theta_{t}-\theta^{*}\|+\alpha\|g_{t}(\theta_{t})\|\] (12) \[\leq(1+2\alpha)\|\theta_{t}-\theta^{*}\|+4\alpha\sigma,\]  
+
+where we used ( 7 ) in the second step. Iterating the above inequality yields the following \(\forall k\in[\tau]\):
+ 
+
+\[\|\theta_{k}-\theta^{*}\| \leq(1+2\alpha)^{k}\|\theta_{0}-\theta^{*}\|+4\alpha\sigma\sum_{j =0}^{k-1}(1+2\alpha)^{j}\] \[\leq(1+2\alpha)^{\tau}\|\theta_{0}-\theta^{*}\|+4\alpha\tau(1+2 \alpha)^{\tau}\sigma\] \[\leq 2\|\theta_{0}-\theta^{*}\|+8\alpha\tau\sigma\] \[\leq 2\|\theta_{0}-\theta^{*}\|+\sigma,\]  
+
+where in the third step, we used
+ \((1+x)\leq\exp(x),\forall x\in\mathbb{R}\)to deduce that
+ \((1+2\alpha)^{\tau}\leq\exp(0.25)<2\),
+ for \(\alpha\leq 1/(8\tau).\) Squaring both sides of the final inequality above leads to the desired claim. 
+
+Our next goal is to show that a bound akin to that in the above lemma applies to time-steps greater than \(\tau\) as well. To that end, we need the following intermediate result. 
+
+Lemma
+ _ Consider any_ \(t\geq\tau.\)_ Suppose_ \(d_{k}\leq B,\forall k\in[t].\)_ Then, the following is true:_ \[\mathbb{E}[\|\theta_{t}-\theta_{t-\tau}\|^{2}]\leq O(\alpha^{2}\tau^{2}B).\]  
+
+_Proof._  Observe: 
+
+\[\|\theta_{t}-\theta_{t-\tau}\| \leq\sum_{k=t-\tau}^{t-1}\|\theta_{k+1}-\theta_{k}\|\] (13) \[\leq\alpha\sum_{k=t-\tau}^{t-1}\|g_{k}(\theta_{k})\|\] \[\leq O(\alpha)\sum_{k=t-\tau}^{t-1}\left(\|\theta_{k}-\theta^{*} \|+\sigma\right),\]  
+
+where in the last step, we used ( 7 ). Squaring both sides of the above inequality, and taking expectations, we obtain 
+
+\[\mathbb{E}[\|\theta_{t}-\theta_{t-\tau}\|^{2}] \leq O(\alpha^{2}\tau)\sum_{k=t-\tau}^{t-1}(d_{k}+\sigma^{2})\] (14) \[\leq O(\alpha^{2}\tau^{2}B),\]  
+
+where we used \(d_{k}\leq B,\,\forall k\in[t]\), and
+ \(\sigma^{2}\leq B\). 
+
+The final piece we need to complete our main inductive argument is the following lemma. 

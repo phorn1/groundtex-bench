@@ -1,0 +1,58 @@
+Introducing as above $Y_t = (q_t^1 - q_0^1) S_t$, we see that
+
+
+$$ 
+dY_t = Y_t \int_{\eta \in \mathbb R} \eta \bar J(dt,d\eta) +  \int_{z \in \mathbb R_+^*}\!\!\!\!\!\!\!\!  z \left(J^{1,0}(dt,dz) -  J^{0,1}(dt,dz) \right).$$
+
+ Subsequently, the triplet $(Y_t, h_t, \xi_t)_{t \in \mathbb R_+}$ is Markovian.\\
+
+The stochastic optimal control problems \eqref{sto_opt_cont} then write
+
+
+\begin{align}
+\sup_{\left(\delta^{0,1},\delta^{1,0}\right) \in \mathcal A}&\mathbb{E}\Bigg[\int\limits_{0}^{T}\Bigg\lbrace \int_{z \in \mathbb R_+^*} \Big(z\delta^{0,1}(t,z)  \Lambda^{0,1}(z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)  \Lambda^{1,0}(z,\delta^{1,0}(t,z))  \Big)m(dz)\Bigg\rbrace dt\nonumber\\
+&  - \frac{\gamma}{2} \int\limits_{0}^{T}(\bar \lambda_\infty + h_t + \xi_t^2) {\bar \eta}^2 Y_t^2 dt  \Bigg], \label{soc_ZH}
+\end{align}
+
+
+where $\bar \eta = \left(\int_{\eta \in \mathbb R} \eta^2 \zeta(d\eta)\right)^{\frac 12}$.\\
+
+For a given $\gamma$, we associate with \eqref{soc_ZH} a value function $\theta:[0,T]\times \mathbb R \times \mathbb R_+^* \times \mathbb R  \rightarrow \mathbb{R}$ and the following Hamilton-Jacobi-Bellman equation:
+
+
+\begin{equation}
+\begin{cases}
+ \!&0 = \partial_t \theta(t,y, h, \xi) - \frac{\gamma}{2} (\lambda_\infty + h + \xi^2) {\bar \eta}^2 y^2 
+ -\kappa h\partial_h \theta(t,y,h,\xi) -\omega \xi\partial_\xi \theta(t,y,h,\xi)\\
+ &\qquad + (\bar \lambda_\infty + h + \xi^2) \left(\int_{\eta >0}(\theta(t,y(1+\eta), h + \kappa \frak{n}_H, \xi +  \sqrt{2\frak{n}_Z \omega}) - \theta(t,y, \lambda)) \zeta(d\eta)\right.\\
+ &\qquad \qquad\qquad\qquad\quad  \left. + \int_{\eta <0}(\theta(t,y(1+\eta), h + \kappa \frak{n}_H, \xi -  \sqrt{2\frak{n}_Z \omega}) - \theta(t,y, \lambda)) \zeta(d\eta)\right)  \\
+\!& \qquad + \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda^{0,1} \phi^{0,1}(z)H^{0,1} \left(z,\frac{\theta(t,y, \lambda) -  \theta(t,y- z, \lambda) }{z}\right) + z\lambda^{1,0} \phi^{1,0}(z)H^{1,0} \left(z,\frac{\theta(t,y, \lambda) -  \theta(t,y+z, \lambda) }{z}\right) \right)m(dz),\\
+\!&\theta(T,y, \lambda) = 0,
+\end{cases}
+\label{eqn:HJBZH}
+\end{equation}
+
+ where $H^{0,1}$ and $H^{1,0}$ are defined as above.\\
+
+Using the same ideas as in \cite{gueant2017optimal} and with the same notations as above, we find that the optimal markups are given by 
+
+
+\begin{align}\label{optquotes01ZHawkes}
+ \delta^{0,1*}(t,z) = \bar \delta^{0,1} \left(z, \frac{\theta(t,Y_{t-}, h_{t-}, \xi_{t-}) -  \theta(t,Y_{t-}-z, h_{t-}, \xi_{t-}) }{z} \right)
+ \end{align}
+
+
+ and
+
+
+\begin{align}\label{optquotes10ZHawkes}
+\delta^{1,0*}(t,z) = \bar \delta^{1,0} \left(z, \frac{\theta(t,Y_{t-}, h_{t-}, \xi_{t-}) -  \theta(t,Y_{t-}+z, h_{t-}, \xi_{t-}) }{z} \right).   
+ \end{align}
+
+\subsubsection{Discussion and numerical methods}
+
+Under the specified dynamics for the price, computing the optimal markups largely entails solving the partial integro-differential equation \eqref{eqn:HJBZH} to determine the value function $\theta$, which is dependent on time and three state variables: the spread to Hodl $y$, and the intensity drivers $h$ and $\xi$.\footnote{Similar to the intensity in the classical Hawkes model, $h$ and $\xi$ can be regarded as observable variables.} Due to its high dimensionality, this equation poses significant challenges for numerical solutions. However, the dimensionality can be reduced by one using the quadratic Hamiltonian approximation technique, though this approach still results in more complex equations compared to those found in stochastic volatility models. Let us indeed define $\check \theta$ as the approximation of $\theta$ associated with the functions 
+
+\footnote{Similar to the intensity in the classical Hawkes model, $h$ and $\xi$ can be regarded as observable variables.}
+
+$$\check{H}^{0,1}: (z,p) \mapsto  \alpha^{0,1}_0(z) + \alpha^{0,1}_1(z) p + \frac 12 \alpha^{0,1}_2(z) p^2 \quad \textrm{and} \quad \check{H}^{1,0}: (z,p) \mapsto  \alpha^{1,0}_0(z) + \alpha^{1,0}_1(z) p + \frac 12 \alpha^{1,0}_2(z) p^2.$$

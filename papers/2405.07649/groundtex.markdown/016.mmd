@@ -1,0 +1,37 @@
+### A.4 Proof of Theorem 3
+
+*Proof*. Consider the matrices $\mathbf{Y} \in\mathbf{R^{n \times p}}$, $\mathbf{H} \in\mathbf{R^{n \times n}}$, $\mathbf{X} \in\mathbf{R^{n \times p}}$, such that $\mathbf{Y}=\mathbf{H}\mathbf{X}$
+
+$$\begin{aligned}\mathbf{Y_{ij}} & =\sum_{k=1}^{n} \mathbf{H_{ik}} \mathbf{X_{kj}} \\ &= \sum_{k=1}^{n}(\delta_{ik}-2u_iu_k)\mathbf{X_{kj}}\end{aligned}$$
+
+Note that
+
+$$\begin{aligned}\sum_{i=1}^{n}\sum_{j=1}^{p}\mathbb{E}(\mathbf{Y_{ij}}) & = \sum_{i=1}^{n}\sum_{j=1}^{p}\sum_{k=1}^{n}\mathbb{E}((\delta_{ik}-2u_iu_k)\mathbf{X_{kj}}) \\ &= \sum_{i=1}^{n}\sum_{k=1}^{n} p \theta(\delta_{ik}-2u_iu_k) \\ &= p\theta\sum_{i=1}^{n}(1-2u_ic) \\ &= p\theta(n-2c^2)\end{aligned}$$
+
+where $c=\sum_{i=1}^{n} u_i$. Now, define
+
+$$k_i = \frac{-1}{2}\left( \frac{\sum_{j = 1 }^{p} \mathbf{(Y)_{ij}}}{p\theta} - 1 \right) = u_{i}\left( \sum_{z=1}^{n} u_z \right),$$
+
+From this, we can take the ratio of terms to get
+
+$$\frac{k_z}{k_i} = \frac{u_z\left( \sum_{z=1}^{n} u_z \right)}{u_i\left( \sum_{z=1}^{n} u_z \right)}= \frac{u_z}{u_i}$$
+
+Thus, we have
+
+$$k_i = u_{i}\left( \sum_{z=1}^{n} u_i \frac{k_z}{k_i} \right)$$
+
+. Thus,
+
+$$k_i^2 = u_{i}^2\left( \sum_{z=1}^{n} k_z \right)$$
+
+which gives
+
+$$u_{i} = \frac{k_i}{\sqrt{\sum_{z=1}^{n} k_z}}$$
+
+For each $u_{1i}$, we take the sign of each $u_{1i}$ to be the same as that of $k_i$. The computational complexity involved in the calculation of $\mathbf{u}$ is $O(np)$. We get the desired result by applying Hoeffding’s inequality, once for the calculation of $c$ and once for the calculation of the $u_i$’s. Note that we find the variation from $c/\sqrt{n}$ and use this in finding a bound for the overall error. Hoeffding’s Inequality for $c$ calculation: Define $Z_m$ as $\mathbf((-1/2)({Y_{ij}}-\theta)/{np\theta})$ for $m=1,2,...,np$. This can be written as
+
+$$Z_m = \frac{-1}{2}\left( \frac{\left( \sum_{k=1}^{n}(\delta_{ik}-2u_iu_k)\mathbf{X_{kj}} \right)-\theta}{np\theta} \right)$$
+
+Define $S = \sum_{m=1}^{np} Z_m$
+
+$$\mathbb{E}[S] = \mathbb{E} \left[\sum_{m=1}^{np}Z_m \right] = \frac{c^2}{n} = \left(\frac{c}{\sqrt{n}} \right)^2$$

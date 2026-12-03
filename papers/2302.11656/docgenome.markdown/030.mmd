@@ -1,0 +1,19 @@
+In Scenario 5, We consider all the five confounders $\X_1,\dots, \X_5$ as well as characterization of the groups. Moreover, in this scenario we also increase the number of groups up to 5, describing a more complex and heterogeneous setting. The cluster-spesific parameters are set to $\eta^{(0)}=(2,2,3,4.5,6.5)$, $\eta^{(1)}=(0,1,2.5,5,7.5)$, $\sigma_{g}^{(0)}=\sigma_{g}^{(1)}=0.2$ for $g=1,2,3,4,5$. We obtain GATEs equal to $(-2, -1, -0.5, 0.5, 1)$. The units are allocated in the five groups according to the values of the five covariates: $g=1$ when $X_{1i}=X_{2i}=1$, $g=2$ when $X_{1i}=0$ and $X_{3i}=1$, $g=3$ when $X_{1i}=X_{3i}=0$ and $X_{4i}=1$, $g=4$ when $X_{1i}=X_{3i}=X_{4i}=0$, and $g=5$ otherwise.
+
+Scenario 6 is similar to Scenario 1 and Scenario 3, but with groups that are even closer and with bigger variance, such that the marginal distributions for the treated and control outcomes, respectively, are not multimodal. In particular, we have three groups with $\eta^{(0)}=(1.5,2,2.5)$, $\eta^{(1)}=(1,1.75,2.5)$, and $\sigma_{g}^{(0)}=\sigma_{g}^{(1)}=0.3$ for $g=1,2,3$. We obtain GATEs equal to $(-0.5, -0.25, 0)$. The group allocation is the same as Scenario 1.
+
+In scenario 7, we study the degenerative case of heterogeneity, such that we have only one group, with $\eta^{(0)}=2$, $\eta^{(0)}=3$, and $\sigma_{g}^{(0)}=\sigma_{g}^{(1)}=0.5$. The average treatment effect is equal to 1.
+
+In each setting, the sample size is fixed to $n=500$. For each scenario, we simulate $100$ samples. We set the number of groups as following: $k=3$ for Scenarios 1-2-3-6, $k=4$ for Scenario 4, $k=5$ for scenario 5, and $k=1$ for Scenario 7.
+
+The Figure \ref{fig:sim_iate} reports the simulated distribution of the causal effects of the seven simulated scenarios. The blue vertical lines show the values of the GATE for the groups of each scenario.
+
+For the estimation of CDBMM, we choose the same hyperparameters for each setting and such that the prior is non-informative. For the regression parameters in (8) and for the parameters $\eta_l^{(t)}$ and $\sigma_l^{(t)}$ in (9) we use the following conjugate priors
+
+
+\[
+\beta_{ql}^{(t)} \sim \Norm(0,20), \; \eta_l^{(t)} \sim \Norm(0,10), \mbox{ and } \sigma_l^{(t)} \sim \mbox{InvGamma}(5,1).
+\]
+
+
+for $t\in \{0,1\}$, $l\in\{1,\dots,20\}$---see the Supplementary Material for the choice of finite truncation of the DPSB process---, and $q$ according to the covariates considered in different settings.

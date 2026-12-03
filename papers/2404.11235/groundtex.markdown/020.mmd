@@ -1,0 +1,37 @@
+Collect $s_u(\ell)$ for $u=1,\dots,t$ into $(t\times1)$ vector $\bar{s}_t(\ell)$, namely, $\bar{s}_t(\ell):=(s_1(\ell),\dots,s_t(\ell))'$.
+
+Second, we consider a simulation method that generate the regime vector $\bar{s}_t^c(\ell)$ from the density function $f(\bar{s}_t^c|s_t(\ell),\mathsf{P}(\ell),\mathcal{F}_0)$. Note that conditional on the transition probability matrix $\mathsf{P}(\ell)$ and initial information $\mathcal{F}_0$, the regime–switching process $s_t$ is a Markov chain. Thus, to sample the regime vector $\bar{s}_t^c(\ell)$ from the density function $f(\bar{s}_t^c|s_t(\ell),\mathsf{P}(\ell),\mathcal{F}_0)$, we can use the Markov property. That is, we have that
+
+$$f(\bar{s}_t^c|s_t(\ell),\mathsf{P}(\ell),\mathcal{F}_0)=f(s_T|s_{T-1},\mathsf{P}(\ell),\mathcal{F}_0)\dots f(s_{t+1}|s_t(\ell),\mathsf{P}(\ell),\mathcal{F}_0).$$
+
+Thus, a simulation method that generate $\bar{s}_t^c(\ell)$ for given $s_t(\ell)$, $\mathsf{P}(\ell)$, and $\mathcal{F}_0$ as follows:
+
+• generate $s_{t+1}(\ell)$ from $f(s_{t+1}|s_t(\ell),\mathsf{P}(\ell),\mathcal{F}_0)$,
+
+• generate $s_{t+2}(\ell)$ from $f(s_{t+2}|s_{t+1}(\ell),\mathsf{P}(\ell),\mathcal{F}_0)$,
+
+• $\dots$
+
+• generate $s_{T}(\ell)$ from $f(s_{T}|s_{T-1}(\ell),\mathsf{P}(\ell),\mathcal{F}_0)$.
+
+Collect $s_u(\ell)$ for $u=t+1,\dots,T$ into $([T-t]\times1)$ vector $\bar{s}_t^c(\ell)$, namely, $\bar{s}_t^c(\ell):=(s_{t+1}(\ell),\dots,s_T(\ell))'$.
+
+Third, we consider a simulation method that generate the coefficient vector $\pi_{\bar{s}_t^c(\ell)}(\ell)$ and covariance matrix $\Sigma_{\bar{s}_t^c(\ell)}(\ell)$ from the density function $f\big(\pi_{\bar{s}_t^c(\ell)},\Sigma_{\bar{s}_t^c(\ell)}\big|s(\ell),\mathcal{F}_t\big)$. Let $\mathcal{A}_{{\bar{s}}_t(\ell)}=\big\{\alpha_1(\ell),\dots,\alpha_{r_{\alpha(\ell)}}(\ell)\big\}$ and $\mathcal{A}_{{\bar{s}}_t^c(\ell)}=\big\{\beta_1(\ell),\dots,\beta_{r_{\beta(\ell)}}(\ell)\big\}$ be the duplication removed sets, corresponding the regime vectors $\bar{s}_t(\ell)$ and $\bar{s}_t^c(\ell)$, respectively. To eliminate unnecessary simulations, instead of the regimes in the set $\mathcal{A}_{{\bar{s}}_t(\ell)}$, one should consider regimes in intersection set of the sets $\mathcal{A}_{{\bar{s}}_t(\ell)}$ and $\mathcal{A}_{{\bar{s}}_t^c(\ell)}$. Let us assume that the intersection set and a difference set of the sets are given by $\mathcal{A}_{{\bar{s}}_t(\ell)}\cap\mathcal{A}_{{\bar{s}}_t^c(\ell)}=\big\{\gamma_1(\ell),\dots,\gamma_{r_{\gamma(\ell)}}(\ell)\big\}$ and $\mathcal{A}_{{\bar{s}}_t^c(\ell)}\backslash\mathcal{A}_{{\bar{s}}_t(\ell)}=\big\{\delta_1(\ell),\dots,\delta_k(\ell)\big\}$, respectively. Then, according to equations (10), (73) and (74), a simulation method that generates $\big(\pi_{\gamma_k(\ell)}(\ell),\Sigma_{\gamma_k(\ell)}(\ell)\big)$ for $\ell=1,\dots,r_{\gamma(\ell)}$ as follows: for $k=1,\dots,r_{\gamma(\ell)}$,
+
+• generate $\Sigma_{\gamma_k(\ell)}(\ell)$ from $\mathcal{IW}\Big(\nu_{0,\gamma_k(\ell)}+q_{t,\gamma_k(\ell)},\bar{B}_{t,\gamma_k(\ell)}+V_{0,\gamma_k(\ell)}\Big),$
+
+• generate $\pi_{\gamma_k(\ell)}(\ell)$ from $\mathcal{N}\Big(A_{\gamma_k(\ell)}b_{\gamma_k(\ell)},A_{\gamma_k(\ell)}\Big)$.
+
+On the other hand, according to equations (10) and (15) and marginal density functions of equations (50) and (51), a simulation method that generates $\big(\pi_{\delta_k(\ell)}(\ell),\Sigma_{\delta_k(\ell)}(\ell)\big)$ for $\ell=1,\dots,r_{\delta(\ell)}$ as follows: if $r_{\delta(\ell)}>0$, then for $k=1,\dots,r_{\delta(\ell)}$,
+
+• generate $\Sigma_{\delta_k(\ell)}(\ell)$ from $\mathcal{IW}\Big(\nu_{0,\delta_k(\ell)},V_{0,\delta_k(\ell)}\Big)$,
+
+• generate $\pi_{\delta_k(\ell)}(\ell)$ from $\mathcal{N}\Big(\pi_{0,\delta_k(\ell)},\Lambda_{0,\delta_k(\ell)}\otimes\Sigma_{\delta_k(\ell)}(\ell)\Big)$.
+
+Let $\hat{\beta}(\ell):=\big(\gamma_1(\ell),\dots,\gamma_{r_{\gamma}(\ell)}(\ell),\delta_1(\ell),\dots,\delta_{r_{\delta(\ell)}}(\ell)\big)'$ be an $(r_{\beta(\ell)}\times1)$ regime vector. The regime vector $\hat{\beta}(\ell)$ has same elements as the duplication removed regime vector $\beta(\ell)$, but positions of the elements are different for the two regime vectors. Collect the realizations for $k=1,\dots,r_{\gamma(\ell)}$, $\Sigma_{\gamma_k(\ell)}(\ell)$ and $\pi_{\gamma_k(\ell)}(\ell)$ and for $k=1,\dots,r_{\delta(\ell)}$, $\Sigma_{\delta_k(\ell)}(\ell)$ and $\pi_{\delta_k(\ell)}(\ell)$ into $([ndr_{\beta(\ell)}]\times1)$ vector $\pi_{\hat{\beta}(\ell)}(\ell)$ and $(n\times[ndr_{\beta(\ell)}])$ matrix $\Sigma_{\hat{\beta}(\ell)}(\ell)$, namely,
+
+$$\pi_{\hat{\beta}(\ell)}(\ell):=\Big(\pi_{\gamma_1(\ell)}(\ell)',\dots,\pi_{\gamma_{r_{\gamma(\ell)}}(\ell)}(\ell)',\pi_{\delta_1(\ell)}(\ell)',\dots,\pi_{\delta_{r_{\delta(\ell)}}(\ell)}(\ell)'\Big)'$$
+
+and
+
+$$\Sigma_{\hat{\beta}(\ell)}(\ell):=\Big[\Sigma_{\gamma_1(\ell)}(\ell):\dots:\Sigma_{\gamma_{r_{\gamma(\ell)}}(\ell)}(\ell),\Sigma_{\delta_1(\ell)}(\ell):\dots:\Sigma_{\delta_{r_{\delta(\ell)}}(\ell)}(\ell)\Big].$$

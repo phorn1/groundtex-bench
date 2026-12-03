@@ -1,0 +1,155 @@
+{
+  "markdown": "out/papers/2309.14159/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 12,
+    "spurious_content": 0,
+    "wrong_text": 5,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The conference information block (38th International Cosmic Ray Conference (ICRC2023), 26 July - 3 August, 2023, Nagoya, Japan) is missing.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The '*Speaker' footnote that explains the asterisk on the first author is missing.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, authors, affiliations, e-mail and abstract text all match the page. The extraction leaves out the conference block (38th International Cosmic Ray Conference (ICRC2023), 26 July - 3 August, 2023, Nagoya, Japan) and the '*Speaker' footnote. It also omits the copyright/license notice, but that is footer material and optional. The 'Abstract' heading is added, which is a minor point and not an error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Table header cells contain literal escaped asterisks (\\*\\*Telescope\\*\\* etc.), so the bold markup is wrongly rendered as literal characters instead of real emphasis."
+        }
+      ],
+      "analysis": "The extraction matches the page text, the table, and the reading order. The headings lack their section numbers (1., 2., 3.), but this is a minor difference. Header text 'M. Molero' is included, which is optional. The table content is correct; the header cells carry stray escaped asterisks (\\*\\*), which is a markup artifact rather than a content error. No missing or spurious body content found.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section heading 'Results' is missing its number. The page shows '4. Results'."
+        }
+      ],
+      "analysis": "The body paragraphs, Table 2 (all values and the caption), the 4.1 subsection and the final paragraph all match the page, in the right order. The one difference is the section heading. The page shows '4. Results', but the extraction has '## Results' with no '4.', even though the subsection is numbered '4.1'. The running header is partly omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page text. It includes the opening paragraph, both figure captions, the section heading 4.2, and the paragraph with its formulas and values. The order is correct. The header is rendered as 'M. Molero' only, and the header is optional. The reference numbers [ 11 , 12 , 14 ] have slightly odd spacing, but this is minor. I found no significant discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text: the two opening paragraphs, the Figure 3 caption, the Conclusions section and the closing paragraphs are all present and in reading order. The header 'M. Molero' is optional. The section heading '5. Conclusions' is rendered as '## Conclusions' without the number, which is a minor difference. The extraction has some line-break whitespace artifacts around the math, but they do not change the content. The values and wording match the page, including the typo 'repectively'. No content is missing, and nothing spurious was added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The grant number \"PID2019-105510GB-C31\" appears in the extraction as \"PID2019105510GB-C31\". The hyphen was lost where the number broke across lines on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading is \"6. Acknowledgments\" on the page. The extraction gives \"## Acknowledgments\" and omits the section number \"6.\"."
+        }
+      ],
+      "analysis": "The extraction matches the page text and reading order. It has two discrepancies. First, the heading \"6. Acknowledgments\" loses its section number \"6.\". Second, the grant number \"PID2019-105510GB-C31\" is split across a line break on the page after \"PID2019-\", and the extraction writes it as \"PID2019105510GB-C31\", dropping the hyphen. The rest of the text, including the running header and the paragraphs, is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Reference [1] is truncated: the journal, volume, page and year ('The astrophysical Journey 655 144 (2007)') are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Reference [3] is missing its volume, page and year ('875 L1 (2019)')."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Reference [11] is missing its volume, page and year ('658 L23 (2008)')."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Reference [12] is missing its page and year ('397 (2008)')."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' heading is marked up as a list bullet item instead of a heading."
+        }
+      ],
+      "analysis": "The extraction keeps the references in the right order and gets most of the text right. Several entries are cut off after the title. The 'References' heading is rendered as a bullet item. The page shows [1] ending 'The astrophysical Journey 655 144 (2007)', but the extraction stops at the title. [3] is missing '875 L1 (2019)'. [11] is missing 'The Astrophysical Journal 658 L23 (2008)' beyond the journal name, so the volume, page and year are absent. [12] is missing '397 (2008)'. Reference [10]'s details are present. The header 'M. Molero' is included, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "[15] is truncated: it omits the trailing '4 (2020)' after 'MNRAS 492'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "[16] is missing the year '(2021)' at the end."
+        },
+        {
+          "kind": "missing_content",
+          "description": "[17] is missing the page range and year '76-94 (2016)' after 'Astroparticle Physics 72'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "[23] is truncated: the venue continuation '(ICRC 2017) 301 747 (2017)' is missing after 'Proceedings of the 35th International Cosmic Ray Conference'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "[24] is cut off at 'Proceedings of the 30th Inter'. The rest, 'national Cosmic Ray Conference (ICRC 2007) 3 1385 (2007)', is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "[25] is missing the final venue and details 'Proc. of the 35th ICRC, Busan 301 766 (2017)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "[16] title reads 'Event Horizon Telescope Campaign' in the extraction. The page title is 'Broadband Multi-wavelength Properties of M87 during the 2017 Event Horizon Telescope Campaign', so the wording differs from the page."
+        }
+      ],
+      "analysis": "The extraction cuts off the ends of several references and changes the wording of one title. Items [14] to [22] are mostly complete. [15] ends at '492' and omits '4 (2020)'. [16] ends at '911 L11' and omits '(2021)'. [16] also changes the title: the page says 'Event Horizon Telescope Campaign', but the extraction says 'Event Horizon Telescope Campaign' without the page's wording intact. [17] omits '76-94 (2016)'. [23] omits '(ICRC 2017) 301 747 (2017)'. [24] stops at 'Inter' and omits 'national Cosmic Ray Conference (ICRC 2007) 3 1385 (2007)'. [25] omits 'Proc. of the 35th ICRC, Busan 301 766 (2017)'. The running header 'Long-term monitoring of the radio-galaxy M87' is also missing, but headers are optional.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 8,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

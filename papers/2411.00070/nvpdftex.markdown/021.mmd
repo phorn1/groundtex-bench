@@ -1,0 +1,51 @@
+21
+
+## Appendix A. Equilibrium points and general dynamics
+
+### A.1. Proof of Lemma 1.
+
+Equation (4) at the equilibrium reads as \(\kappa V^*(1-p^*)-\varepsilon_pp^*=0\). Straightaway, it leads to expression
+
+(31) \(p^*=p^*(V^*)=1-\frac{\varepsilon_p}{\kappa V^*+\varepsilon_p}.\)
+
+On the one hand, \(\kappa V^*+\varepsilon_p\ge\varepsilon_p\), since \(\kappa>0\), \(\varepsilon_p>0\) and \(V^*\ge 0\). Therefore, \(0\le p^*<1\) and _p_<sup>∗</sup>(_V_<sup>∗</sup>)=0 if and only if _V_<sup>∗</sup>=0.
+
+### A.2. Proof of Proposition 1.
+
+We prove the result by _reductio ad absurdum_. Let us assume there exists a solution of system (1)-(4) that is _T_-periodic with period _T\>_0. This implies that all the variables of the solution must be _T_-periodic, _i.e._, _V_(_t_), _S_(_t_), _D_(_t_) and _p_(_t_) are _T_-periodic. Focusing on _p_(_t_), we can rewrite equation (4) as
+
+(32) \(\dot{p}(t)=-(\kappa V(t)+\varepsilon_p)p(t)+\kappa V(t),\)
+
+which is a non-homogeneous 1st order linear differential equation that can be expressed as \(\dot{p}(t)=a(t)p+b(t)\), where \(a(t)=-(\kappa V(t)+\varepsilon_p)\) and \(b(t)=\kappa V(t)\). General solution for this linear differential equation may be written as
+
+(33) \(p(t)=p_0\mathrm{exp}\left(\int_0^ta(s)ds\right)+\int_0^tb(r)\mathrm{exp}\left(\int_r^ta(s)ds\right)dr,\)
+
+and, plugging the values of _a_(_t_) and _b_(_t_), we obtain:
+
+(34) \(p(t)=p_0\mathrm{exp}\left(-\varepsilon_pt-\kappa\int_0^tV(s)ds\right)+\kappa\mathrm{exp}(-\varepsilon_pt)\int_0^tV(r)\mathrm{exp}\left(\varepsilon_pr-\kappa\int_r^tV(s)ds\right)dr.\)
+
+Defining
+
+(35) \(w(t)=p_0\mathrm{exp}\left(-\kappa\int_0^tV(s)ds\right)+\kappa\int_0^tV(r)\mathrm{exp}\left(\varepsilon_pr-\kappa\int_r^tV(s)ds\right)dr,\)
+
+we can rewrite _p_(_t_) as
+
+(36) \(p(t)=\mathrm{exp}\left(-\varepsilon_pt\right)w(t).\)
+
+Since _p_(_t_) is _T_-periodic, we have _p_(0)=_p_(_T_) where _p_(0)=_p_<sub>0</sub> and \(p(T)=\mathrm{exp}(-\varepsilon_pT)w(T)\). Then,
+
+\(p_0=e^{-\varepsilon_pT}w(T)\Longleftrightarrow w(T)=p_0e^{\varepsilon_pT}.\)
+
+Introducing the expression of _w_(_t_) given by equation (35) in the last equality and rearranging terms, we obtain:
+
+(37) \(p_0\left(e^{\varepsilon_pT}-\mathrm{exp}\left(-\kappa\int_0^TV(s)ds\right)\right)=\kappa\int_0^TV(r)\mathrm{exp}\left(\varepsilon_pr-\kappa\int_r^TV(s)ds\right)dr.\)
+
+We now consider two cases:
+
+\(\bullet\) Consider
+
+\(\text{(38)}\) \(e^{\varepsilon_pT}-\mathrm{exp}\left(-\kappa\int_0^TV(s)ds\right)\neq 0.\)
+
+Then _p_<sub>0</sub> has the following expression:
+
+\(\text{(39)}\) \(p_0=\frac{\kappa}{e^{\varepsilon_pT}-\mathrm{exp}\left(-\kappa\int_0^TV(s)ds\right)}\int_0^TV(r)\mathrm{exp}\left(\varepsilon_pr-\kappa\int_r^TV(s)ds\right)dr.\)

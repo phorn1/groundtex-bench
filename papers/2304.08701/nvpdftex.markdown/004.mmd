@@ -1,0 +1,30 @@
+\(y_i\in\mathbb{R}\) and \(z_i\in\{0,1\}\). The vectors \(\mathbf{y}=(y_i,\dots,y_n)'\) and \(\mathbf{z}=(z_1,\dots,z_n)'\) are the vectors of response observations. To jointly model the continuous response _Y_ and the binary response _Z_ given **_x_**, consider the joint probability of _Y_|_Z_ and _Z_. The conditional model on _Y_|_Z_ is assumed to be a linear regression model, while the model of _Z_ is a logistic regression model. Specifically, we consider joint modeling of _Y_ and _Z_ as follows,
+
+\(Z=\left\{\begin{array}{ c c }
+1, & \text{with probability}\pi(\mathbf{x}) \\
+0, & \text{with probability}1-\pi(\mathbf{x})
+\end{array}\right.\text{with}\pi(\mathbf{x},\unknown)=\frac{exp(\mathbf{f}(\mathbf{x})'\unknown)}{1+exp(\mathbf{f}(\mathbf{x})'\unknown)},\)(1)
+
+where **_f_**(**_x_**)=(_f_<sub>1</sub>(**_x_**)_,...,f<sub>q</sub>_(**_x_**)) contains _q_ modeling effects including the intercept, the main, interaction and quadratic effects, etc., and \(\unknown=(\eta_1,\dots,\eta_q)'\) is a vector of parameter coefficients. Conditioning on _Z_=_z_, the quantitative variable _Y_ has the distribution
+
+\(Y|Z=z\sim N(\mu_0+z\mathbf{f}(\mathbf{x})'\unknown^{(1)}+(1-z)\mathbf{f}(\mathbf{x})'\unknown^{(2)},\sigma^2),\) (2)
+
+where \(\unknown^{(i)}=(\beta_1^{(i)},\dots,\beta_q^{(i)})',i=1,2\) are the corresponding coefficients of the model effects. The parameter \(\mu_0\) is the mean and \(\sigma^2\) is the noise variance. The above conditional model (2) indicates that \(Y|Z=1\sim N(\mu_0+\mathbf{f}(x)'\unknown^{(1)},\sigma^2)\) and \(Y|Z=0\sim N(\mu_0+\mathbf{f}(\mathbf{x})'\unknown^{(2)},\sigma^2)\). We assume the same variance \(\sigma^2\) for the two conditional distributions of _Y_|_Z_=1 and 0. The design method developed in the paper can be easily adapted to the case with different variances.
+
+The association between the two responses _Y_ and _Z_ is represented using the conditional model _Y_|_Z_. When the two linear models for _Y_|_Z_=0 and _Y_|_Z_=1 are different, i.e., \(\unknown^{(1)}\neq\unknown^{(2)}\), then it is important to take account of the influence of the qualitative response _Z_ when modeling the quantitative response _Y_ . Let \(\mathbf{X}=(\mathbf{x}_1,\dots,\mathbf{x}_n)'\) be the \(n\times p\) design matrix with **_x_**_<sub>i</sub>_ as the _i_th design point. Based on the CB model, we can express the sampling distributions as
+
+\(\mathbf{y}|\mathbf{z},\unknown^{(1)},\unknown^{(2)},\mu_0,\sigma^2,\mathbf{X}\sim N(\mu_0\mathbf{1}+\mathbf{V}_1\mathbf{F}\unknown^{(1)}+\mathbf{V}_2\mathbf{F}\unknown^{(2)},\sigma^2\mathbf{I}_n),\)(3)
+
+\(\mathbf{z}|\unknown,\mathbf{X}\sim\text{Bernoulli}(\pi(\mathbf{x}_i,\unknown))\text{for}i=1,\dots,n,\text{and}\) (4)
+
+\(p(\mathbf{z}|\unknown,\mathbf{X})\propto exp\left\{\sum_{i=1}^n\left(z_i\mathbf{f}(\mathbf{x}_i)'\unknown-log(1+e^{\mathbf{f}(\mathbf{x}_i)^\prime\unknown})\right)\right\},\)
+
+where \(p(\cdot)\) denotes a general density function. Here **_V_**<sub>1</sub>=diag{_z_<sub>1</sub>_,...,z<sub>n</sub>_} is a diagonal matrix, **_I_**_<sub>n</sub>_ is the \(n\times n\) identity matrix and **_V_**<sub>2</sub>=**_I_**_<sub>n</sub>_-**_V_**<sub>1</sub>, **_F_** is the model matrix with the _i_th row as \(\mathbf{f}(\mathbf{x}_i)'\), and **1** is a vector of ones.
+
+Denote \(p(\unknown^{(1)})\), \(p(\unknown^{(2)})\), and \(p(\unknown)\) as the prior distributions of the parameters \(\unknown^{(1)}\), \(\unknown^{(2)}\), and \(\unknown\). Note that we focus on the estimation accuracy of the three groups of parameters. The mean \(\mu_0\) and variance \(\sigma^2\) are considered nuisance parameters and thus excluded from the optimal design criterion. In this work, we assume that the priors of \(\unknown^{(1)}\), \(\unknown^{(2)}\), and \(\unknown\) are independent. Under this assumption, the conditional posterior distribution of \(\unknown\), \(\unknown^{(1)}\), and \(\unknown^{(2)}\) are also independent as explained in Sections 3 and 4. Under the Bayesian framework, the conditional posterior distribution of the parameters \((\unknown^{(1)},\unknown^{(2)},\unknown)\) can be derived as
+
+\(p(\unknown^{(1)},\unknown^{(2)},\unknown|\mathbf{y},\mathbf{z},\mu_0,\sigma^2,\mathbf{X})\propto p(\mathbf{y}|\mathbf{z},\unknown^{(1)},\unknown^{(2)},\mu_0,\sigma^2,\mathbf{X})p(\unknown^{(1)})p(\unknown^{(2)})p(\mathbf{z}|\unknown,\mathbf{X})p(\unknown)\) (5)
+
+Using (5) we develop the general Bayesian optimal design criterion. Let \(\psi\) be a criterion function on the conditional posterior distribution of the parameters. For example, it can be the Shannon information (or equivalently, the Kullback-Leibler distance), _A_/_I_-optimality (Fedorov, 1972), or other design criteria. However, \(\psi(\cdot)\) cannot be directly used as the final optimal design criterion
+
+4

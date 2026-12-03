@@ -1,0 +1,45 @@
+\caption{\textbf{Comparisons of different benchmark datasets for video frame interpolation.} (\#inter. frames indicates the number of intermediate frames to synthesize.)}
+
+\begin{tabular}{c|c|c|c|c|c}
+    \toprule
+    \multirow{2}{*}{Dataset} & \multirow{2}{*}{\#clips} & \multirow{2}{*}{\#images} & \#inter. & \multirow{2}{*}{resolution} & human- \\
+     & & & frames & & centric \\
+    \midrule
+     UCF101 \cite{soomro2012ucf101} & 0.4K & 1K &1 & 256$\times$256 & \cmark\\
+     Adobe240fps \cite{su2017deep} & 0.1K   &  80K & 7 & 1280$\times720$ & \scalebox{0.85}[1]{\xmark}\\
+     Vimeo90K \cite{xue2019video} & 70K   &  220K & 1 & 448$\times$256 & \scalebox{0.85}[1]{\xmark} \\
+     SNU-FILM \cite{choi2020channel} & 1.2K & 3.6K & 1 & 1280$\times720$ & \scalebox{0.85}[1]{\xmark}\\
+     X4K1000FPS \cite{sim2021xvfi} & 4.4K & 286K & 7 & 4096$\times$2160 & \scalebox{0.85}[1]{\xmark}\\
+    \midrule
+    SportsSloMo & 130K & 1183K & 7 & 1280$\times$720 & \cmark\\
+    \bottomrule
+    \end{tabular}
+
+\begin{itemize}[topsep=0pt,itemsep=0.75pt]
+    \item We introduce SportsSloMo, a new benchmark dataset consisting of a large amount of slow-motion sports videos. To the best of our knowledge, this is the first high-resolution dataset tailored for human-centric video frame interpolation, supporting synthesis of multiple intermediate frames.
+    \item We benchmark state-of-the-art approaches on the new benchmark, 
+    highlighting the challenges of the human-centric video frame interpolation task.
+    \item We propose two human-aware loss terms, which take the human priors into account for video frame interpolation and can easily be plugged into existing video frame interpolation approaches. Experimental results validate that they can consistently improve existing models, yielding strong baseline models on our new benchmark.
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{Benchmark datasets}
+
+ 
+Existing publicly available datasets already provide a valuable resource for developing and evaluating video frame interpolation methods. We would briefly introduce these datasets and reveal some limitations in this section. Table. \ref{tab:dataset_statistics} shows a comparison between existing datasets and our proposed SportsSloMo dataset.
+
+The SNU-FILM \cite{choi2020channel} dataset is a widely-used benchmark for VFI evaluation, containing 1240 frame triplets of 1280 $\times$ 720 resolution. And it is divided into four different parts, namely, Easy, Medium, Hard, and Extreme according to motion magnitude. The Middlebury benchmark \cite{baker2011database} is another widely used dataset, image resolution in this dataset is around $640 \times 480$. However, it is commonly only used to evaluate VFI methods for 8 sequences. UCF101 \cite{soomro2012ucf101} is originally a dataset for human action recognition, containing a variety of human actions. With the test set constructed by \cite{liu2017video}, it is also used to evaluate VFI methods, containing 379 triplets of 256 $\times$ 256 frame size. Nevertheless, its scale is rather small and its resolution is also low. The Adobe240fps dataset \cite{su2017deep}, originally for video deblurring, is another widely used dataset for VFI. It is consisted of high frame-rate videos (240 fps) with a resolution of 1280 $\times$ 720, yet the videos are from only 118 clips. 
+
+The mostly used dataset for training and evaluating VFI methods is the Vimeo90K dataset \cite{xue2019video}. It contains 73171 frame triplets from 14777 video clips extracted from real-life video clips with a fps $\le 30$. Nevertheless, one of its main drawback is the low resolution of 448 $\times$ 256 obtained by downscaling the original high resolution frames. Moreover, as VFI methods have been rapidly improving in recent years, their performance on the widely-used Vimeo90K dataset has approached saturation. To further advance the state-of-the-art in video frame interpolation, a new dataset with bigger scale, higher resolution and more challenging scenarios is necessary. X4K1000FPS is a recently released high frame rate (1000 fps) with 4K spatial resolution to promote the study of VFI for very high resolution videos.
+
+As a result, none of existing datasets contains rich human-centric data with high resolution and big scale. To bridge this gap, we introduce the SportsSloMo dataset, a human-centric VFI dataset with 130K video clips and 1M video frames at 240 fps with a resolution of $1280 \times 720$, aiming to foster research in human-centric VFI.
+
+\subsection{Video frame interpolation methods \label{2.2}}
+
+  
+Existing VFI methods could be generally classified into flow-agnostic and flow-based methods.
+
+\textbf{Flow-agnostic approaches} model VFI without explicit intermediate motion  representation. \emph{Phase-based} methods \cite{meyer2015phase, meyer2018phasenet} directly predict the phase decomposition of the intermediate frame, but can only handle motion within a limited range. \emph{Kernel-based} methods are the mainstream approach in this category, which typically aims to estimate intermediate frames by learning adaptive kernels to convolve input frames \cite{niklaus2017video,niklaus2017video2}. Over the years, numerous improvements are proposed in this field, including using deformable convolution \cite{cheng2020video,cheng2021multiple}, formulating interpolated motion estimation as classification \cite{peleg2019net}, blending deep features \cite{gui2020featureflow}, introducing dual-frame adversarial loss \cite{lee2020adacof}, performing channel attention \cite{choi2020channel} and utilizing 3D space-time convolutions \cite{kalluri2023flavr}. Recently, Shi \textit{et al.} \cite{shi2022video} introduced a Transformer-based framework to model long-range dependencies with the aid of attention mechanisms. By directly hallucinating pixel values, these methods tend to generate blurry results and artifacts, especially in fast-moving scenes \cite{lu2022video}.
+
+\textbf{Flow-based approaches} currently serve as a promising direction in VFI. Generally speaking, flow-based method takes a paradigm of a two-stages pipeline: (1) flow estimation, and (2) frame synthesis. They first estimate optical flow between input frames, and then synthesize intermediate frames using image warping \cite{jaderberg2015spatial}. As a representative work, SuperSlomo \cite{jiang2018superslomo} by Jiang \textit{et al.} adopted a skip-connected U-Net to estimate bi-directional optical flows under the assumption of linear motion. Quadratic \cite{xu2019quadratic} and cubic \cite{chi2020all,tulyakov2022time} trajectory assumptions have also been made to approximate intermediate motion. Recent work has explored various techniques to improve intermediate flow estimation and interpolation accuracy, including forward-warping via softmax splatting \cite{niklaus2020softmax,hu2022manytomany}, voxel flow \cite{liu2017video}, cycle consistency loss\cite{reda2019unsupervised, liu2019deep}, task-oriented flow distillation loss \cite{kong2022ifrnet}, Gram matrix loss \cite{reda2022film}, implicit neural function \cite{chen2022videoinr}, occlusion mask \cite{bao2019memc}, anchor points alignment \cite{sim2021xvfi}, privileged distillation \cite{huang2022real}, and pyramid recurrent flow estimation \cite{jin2023unified}. Considering additional information like contextual maps \cite{niklaus2018context}, depth maps \cite{bao2019depth} and auxiliary visual information from event cameras \cite{tulyakov2021time,he2022timereplayer,chen2023revisiting} can also further improve interpolation accuracy. Park \textit{et al.} employed symmetric bilateral motion field estimation, and further improved intermediate motion estimation accuracy through asymmetric bilateral motion field \cite{park2021asymmetric}. Lu \textit{et al.} \cite{lu2022video} leveraged Transformer architecture \cite{vaswani2017attention} to model long-term dependency. Jin \textit{et al.} \cite{jin2023enhanced} proposed a novel bi-directional motion estimator in a pyramid structure. Zhang \textit{et al.} \cite{zhang2023extracting} proposed a novel feature extraction strategy to combine motion and appearance information via a hybrid CNN and Transformer architecture.

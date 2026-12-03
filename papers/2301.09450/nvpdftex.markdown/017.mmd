@@ -1,0 +1,49 @@
+_Proof of Lemma 5._ Consider \(t\ge 1\). Note that, by Lemma 1, there exists \(c'>0\), such that
+
+\(|\nu_t^n(z)|\le c'\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n=z].\)
+
+Hence,
+
+\(|\psi_t^n(z)|\le c'\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n=z]\)<br>
+\(+\gamma_t\mathrm{E}\big[\big(\big(c'\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n=z]-\psi_{t+1}^n(Z_{\le t+1}^n)\big)^+\big)^{\beta_t}|Z_{\le t}^n=z\big]^{1/\beta_t}.\)
+
+By Jensen’s inequality, the second summand above is bounded by
+
+\(\gamma_t\mathrm{E}\big[\big(c'\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n=z]-\psi_{t+1}^n(Z_{\le t+1}^n)\big)^+|Z_{\le t}^n=z\big]\)<br>
+\(\le\gamma_t\mathrm{E}\big[c'\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n=z]+|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n=z\big]\)<br>
+\(=(c'+1)\gamma_t\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n=z].\)
+
+Hence, the statement holds with \(c=c'+\gamma_t(c'+1)\). The inequality \(|\psi_0^n|\le c\mathrm{E}[|\psi_1^n(Z_1^n)|]\) is shown by the same arguments.
+
+_Proof of Theorem 2._ The proof proceeds in a similar manner as the proof of Theorem 1. For _t_=1_,...,T_, consider mappings \(\psi_t^n:\mathrm{supp}(\mathcal{L}(Z_{\le t}^n))\rightarrow\mathbb{R}\) given by
+
+\(\psi_t^n(z_{\le t}^n)=\left\{\begin{array}{ c c }
+\sum_{s=1}^Tx_s^n, & t=T, \\
+\mathrm{E}\big[\psi_{t+1}^n(Z_{\le t+1}^n)|Z_{\le t}^n=z_{\le t}^n\big]+c_t\mathrm{Var}\big(\psi_{t+1}^n(Z_{\le t+1}^n)|Z_{\le t}^n=z_{\le t}^n\big)^{1/2}, & t<T,
+\end{array}\right.\)
+
+and
+
+\(\psi_0^n=\mathrm{E}\big[\psi_1^n(Z_1^n)\big]+c_0\mathrm{Var}\big(\psi_1^n(Z_1^n)\big)^{1/2}.\)
+
+We define \(\psi_t:\mathbb{R}^t\rightarrow\mathbb{R}\) and \(\psi_0\) analogously without the superscript _n_. The proof is complete once we show the convergence \(\mathrm{lim}_{n\rightarrow\infty}\psi_0^n=\psi_0\).
+
+The argument of the proof is backwards induction. We will show that for _t_=_T,...,_1,
+
+U**I(**_t_**):** \((\mathcal{L}(\psi_t^n(Z_{\le t}^n)^2|Z_{\le s}^n=z_{\le s}^n))_n\) is uniformly integrable for each _s_=1_,...,t_-1 and \(z_{\le s}^n\rightarrow z_{\le s}\),
+
+**CC(**_t_**):** \((\psi_t^n)_n\) is continuously convergent, i.e. \(\psi_t^n(z_{\le t}^n)\rightarrow\psi_t(z_{\le t})\), whenever \(z_{\le t}^n\rightarrow z_{\le t}\).
+
+**Induction base: UI(**_T_**)** and **CC(**_T_**)** hold.
+
+For \(s\in\{1,\dots,T-1\}\) and \(z_{\le s}^n\rightarrow z_{\le s}\), **UI(**_T_**)** follows immediately from (28) since \(\psi_T^n(z_{\le T}^n)=\sum_{s=1}^Tx_s^n\). Moreover,
+
+\(\psi_T^n(z_{\le T}^n)=\sum_{s=1}^Tx_s^n\rightarrow\sum_{s=1}^Tx_s=\psi_T(z_{\le T})\)
+
+whenever \(z_{\le T}^n\rightarrow z_{\le T}\), yielding **CC(**_T_**)**.
+
+**Induction step:UI(**_t_+1**)**, **CC(**_t_+1**)** together imply **UI(**_t_**)**, **CC(**_t_**)**. Fix \(s\in\{1,\dots,t-1\}\) and a sequence \((z_{\le s}^n)_n\) with \(z_{\le s}^n\rightarrow z_{\le s}\). By the same argument as in the proof of Theorem 1,
+
+\(\mathcal{L}(\psi_{t+1}^n(Z_{\le t+1}^n)|Z_{\le s}^n=z_{\le s}^n)\rightarrow^w\mathcal{L}(\psi_{t+1}(Z_{\le t+1})|Z_{\le s}=z_{\le s})\) (42)
+
+17

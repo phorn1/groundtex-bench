@@ -1,0 +1,21 @@
+**SUPPLEMENTARY MATERIAL**
+
+## A Posterior computation
+
+Rodriguez and Dunson (2011) proves that the finite truncation of the DPSB process is a good approximation; therefore, we can rewrite Equation 5 as a finite mixture to \(L<\infty\) components with _L_ a reasonable conservative upper bound. Rodriguez and Dunson (2011)’s proof is a key point that allows us to provide a simpler algorithm without losing the robustness of the model.
+
+The Gibbs sampling algorithm for model fitting, which we define below, is inspired by the algorithm proposed by Rodriguez and Dunson (2011) to obtain draws from the posterior distribution. Following the steps in the algorithm 1, in each iteration _r_=1_,...,R_, we use the observed data (_y,t,x_) to update the parameters and the augmented variables and impute the missing potential outcomes _y<sup>mis</sup>_.
+
+_Cluster Allocation._ The latent variables \(S_i^{(t)}\) identifies the cluster allocation for each units \(i\in\{1,\dots,n\}\) at the treatment level _t_. Its posterior distribution is a multinomial distribution where
+
+\(\mathbb{P}\{S_i^{(t)}=l\}\propto\omega_l^{(t)}(x_i)\mathcal{N}(y_i;\eta_l^{(t)},\sigma_l^{(t)2}),\)
+
+for _i_=1_,...,n_ and _l_=1_,...,L_, with \(\omega_l^{(t)}\) defined as:
+
+\(\omega_l^{(t)}(x_i)=\Phi(\alpha_l^{(t)}(x_i))\prod_{r<l}(1-\Phi(\alpha_l^{(t)}(x_i))),\)
+
+for _l_=1_,...,L_-1 and with \(\Phi(\alpha_L^{(t)}(x_i))=1\).
+
+_Cluster Specific Parameters._ Thanks to the latent variables \(S_i^{(t)}\), that cluster the units by the value of their outcome for the treatment level _t_, we know for each cluster \(l\in\{1,\dots,L\}\), the allocated
+
+1

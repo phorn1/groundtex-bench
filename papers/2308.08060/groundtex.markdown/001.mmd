@@ -1,0 +1,27 @@
+# ROBUST BAYESIAN TENSOR FACTORIZATION WITH ZERO-INFLATED POISSON MODEL AND CONSENSUS AGGREGATION
+
+Daniel Chafamo <sup>1,2</sup>$^{*}$, Vignesh Shanmugam <sup>1,3,4</sup>$^{*}$, Neriman Tokcan<sup>1,5</sup>$^{*}$
+
+<sup>1</sup> Broad Institute of MIT and Harvard, Cambridge, MA, USA
+
+<sup>2</sup>Klarman Cell Observatory, Broad Institute of MIT and Harvard, Cambridge, MA, USA
+
+<sup>3</sup>Department of Pathology, Brigham and Women’s Hospital, Boston, MA
+
+<sup>4</sup>Harvard Medical School, Boston, MA, USA
+
+<sup>5</sup>Department of Mathematics, University of Massachusetts Boston, Boston, MA
+
+Abstract. Tensor factorizations (TF) are powerful tools for the efficient representation and analysis of multidimensional data. However, classic TF methods based on maximum likelihood estimation underperform when applied to zero-inflated count data, such as single-cell RNA sequencing (scRNA-seq) data. Additionally, the stochasticity inherent in TFs results in factors that vary across repeated runs, making interpretation and reproducibility of the results challenging. In this paper, we introduce Zero Inflated Poisson Tensor Factorization (ZIPTF), a novel approach for the factorization of high-dimensional count data with excess zeros. To address the challenge of stochasticity, we introduce Consensus Zero Inflated Poisson Tensor Factorization (C-ZIPTF), which combines ZIPTF with a consensus-based meta-analysis. We evaluate our proposed ZIPTF and C-ZIPTF on synthetic zero-inflated count data and synthetic and real scRNA-seq data. ZIPTF consistently outperforms baseline matrix and tensor factorization methods in terms of reconstruction accuracy for zero-inflated data. When the probability of excess zeros is high, ZIPTF achieves up to $2.4\times$ better accuracy. Additionally, C-ZIPTF significantly improves the consistency and accuracy of the factorization. When tested on both synthetic and real scRNA-seq data, ZIPTF and C-ZIPTF consistently recover known and biologically meaningful gene expression programs. All our data and code are available at: https://github.com/klarman-cell-observatory/scBTF and https://github.com/klarman-cell-observatory/scbtf\_experiments.
+
+.
+
+## 1 Introduction
+
+Tensors are multi-way arrays that extend matrices to higher dimensions and provide a natural way to represent multidimensional data. Traditional matrix methods *matricize* tensors, limiting their ability to exploit the intrinsic multi-way structure of the data [24]. Tensor factorization extends matrix factorization to higher dimensions while preserving the said intrinsic structure and enabling the discovery of complex interactions within the data. Several variants of tensor factorization methods exist, among which Candecomp/Parafac (CP) and Tucker are the most widely used [20]. Tensor factorizations have found applications in fields such as computer vision, neuroscience, genomics, recommender systems, and social network analysis [24, 32, 42, 14, 43, 20, 21].
+
+Classic tensor factorization methods using maximum likelihood estimation (MLE) can be unreliable when applied to sparse count data [10]. Bayesian Poisson Tensor Factorization (BPTF)—a higher-order extension of Poisson matrix factorization—is used to overcome the limitations of the MLE approach when dealing with high-dimensional count data. BPTF provides advantages such as
+
+2010 *Mathematics Subject Classification*.Primary: 11E76,11P05,12D15,14N10.
+
+<sup>\*</sup> These authors contributed equally to this work

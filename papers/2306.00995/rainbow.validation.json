@@ -1,0 +1,92 @@
+{
+  "markdown": "out/papers/2306.00995/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 1,
+    "wrong_text": 5,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Accented characters in the affiliation are garbled: 'Universit´ e Paris-Cit´ e' has stray acute accents and spaces instead of 'Université Paris-Cité'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definitions of X, Y, x and y are duplicated. The vector expressions appear twice (e.g. '\\vec{X}=(X_0,...,X_{n-1})' repeated, and the same for \\vec{Y}, \\vec{x} and \\vec{y}). The page shows each once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'Φ is an odd function of t, which is analytic around 0, in fact for |Re(t)|<1' is garbled. The extraction reads 'odd function of t 0, in fact for', which drops 'which is analytic around' and leaves a stray '0'."
+        }
+      ],
+      "analysis": "The extraction has three problems. (1) The author line renders 'Université Paris-Cité' as 'Universit´ e Paris-Cit´ e', which has stray accent characters and spaces. (2) Several formulas are duplicated. The vector definitions of X and x, Y and y, and y appear twice, once as inline math and again as a repeated copy. This text is not on the page. (3) The sentence 'Φ_{F,G}(t) is an odd function of t, which is analytic around 0, in fact for |Re(t)|<1' is garbled. The extraction gives 'is an odd function of t\\(0\\), in fact for', so the words 'which is analytic around' are missing and a stray '0' remains. The rest of the text, the equations (1) to (3), the title, and the date match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Theorem 1.' heading and the displayed conclusion 'Φ_{F,G}(i)/i > (2/π) ln(1+√2)' are missing. Only the italic first sentence of the theorem appears."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text 'ε is a positive real which decreases to 0' is garbled. It reads 'a positive real 0', which drops 'which decreases to'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Mathematica code and its output (0.561614475916681) are missing. Only the heading remains."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Maxima code lines and outputs (0.5616147985832746 and the quad_qag result list) are missing. Only the heading remains."
+        }
+      ],
+      "analysis": "The extraction omits the theorem heading and displayed inequality, garbles one sentence, and leaves out all the Mathematica and Maxima code and outputs. The formulas, the integral derivation and the numeric values match the page. The headings 'Computation in Mathematica' and 'Computations in Maxima' are present but have nothing under them.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [1] title is garbled: 'Résumé de la théorie métrique' appears as 'esum´ e de la th´ eorie m´ etrique'. The initial 'R' is missing and the accents are detached from their letters with spaces."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Accented characters in other references are broken into separate accent marks and spaces: 'K¨ onig', 'Birkh¨ auser', 'sph` eres'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' section heading is rendered as a bullet list item ('* References') instead of a heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The space is missing after the inline formula, giving '\\(\\Phi_{F,G}(t)\\)had'. There is also a stray line break and indent in the paragraph."
+        }
+      ],
+      "analysis": "The first paragraph matches the page apart from a minor spacing glitch around the formula. The references are all present and in order. However, several accented characters are garbled into a separate accent mark plus a space. The title of reference [1] also lost its initial 'R'. 'References' is rendered as a bullet item instead of a heading, and every reference is a bullet.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 3,
+    "extracted": 3,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

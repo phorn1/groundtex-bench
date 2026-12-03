@@ -1,0 +1,53 @@
+Note that the above ratio is different than the ratio
+
+
+\[
+  \frac{\widetilde{\mathrm{ESS}}_{1}(\tilde{\bb}, \btheta | \bX)}{\widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta | \by, \bX)}
+\]
+
+
+which measures the proportion of the total posterior predictive variation explained by the excluded terms in the full model.
+
+The same approach can be repeated for any other term of the model by removing it from the conditional mean~\eqref{eq:condmean} to obtain the corresponding partial Bayesian $R^{2}$.
+
+\section{Application}
+
+To illustrate the applicability of the introduced $R^{2}_{\mathrm{Bayes}}$ and its partial variant, we simulated a dataset with $n=200$ observations from a negative binomial model with the shape (size) parameter $\phi=2$. The conditional mean is defined as
+
+
+\[
+  \mu(\bx_i, \bbeta, \bb, \bgamma) = \exp\left(\beta_0 + \beta_1 x_{i,1} + b_{1}z_{i, 1} + b_{2} z_{i,2} + \mathsf{f}_1(u_{i,1}) \right),
+\]
+
+
+where the covariates $x_{i,1}$ and $u_{i,1}$, for $i=1, \ldots, n$, are drawn from a uniform distribution on the interval (0, 1), with $\beta_0=3$ and $\beta_1=2$.
+The smooth function $\mathsf{f}_1(u)$ is constructed as
+
+
+\[
+  \mathsf{f}_1(u) =  2250\left( 20 u^{11} (1 - u)^{6} + u{^3} (1 - u)^{10} \right) - \frac{3}{4}.
+\]
+
+
+The random effects $b_1$ and $b_2$ are sampled from a standard normal distribution. The variables $z_{i,1}$ and $z_{i,2}$ are defined as $z_{i,1} = v_i$ and $z_{i,2} = 1 - v_i$, where $v_i$, for $i = 1, \ldots, n$, is drawn from a Bernoulli distribution with a success probability of $0.5$. This setup partitions the $n$ observations into two groups, one associated with random effect $b_1$ and the other with $b_2$.
+
+\begin{verbatim}
+n <- 200
+u1 <- runif(n, 0, 1)
+f1 <- 2250 * (20 * u1^11 * (1 - u1)^6 + u1^3 * (1 - u1)^10) - 3/4
+b1 <- rnorm(2, 0, 1)
+dat <- data.frame(x1=runif(n, 0, 1),
+    z1=sample(1:2, size=n, replace=TRUE), u1=u1, f1=f1)
+eta <- 3 + 2 * dat$x1 +  b1[dat$z1] + dat$f1
+dat$y <- rnbinom(n, mu=exp(eta), size=2)
+\end{verbatim}
+
+We fit three models to the simulated data using the model-fitting functions from the \texttt{rstanarm} package in \texttt{R}: a model with only the fixed effect (\texttt{fit0}), a model with both fixed and random effects (\texttt{fit1}), and a model including the fixed and random effects and the smooth term (\texttt{fit2}).
+
+\begin{verbatim}
+library("rstanarm")
+fit0 <- stan_glm(y ~ x1, data=dat, family=neg_binomial_2)
+fit1 <- stan_glmer(y ~ x1 + (1|z1), data=dat, family=neg_binomial_2)
+fit2 <- stan_gamm4(y ~ x1 + s(u1), random= ~ (1|z1),
+                   data = dat, family=neg_binomial_2)
+\end{verbatim}

@@ -1,0 +1,21 @@
+In words, this lemma relates the change in the iterates over the interval \([t-\tau,t]\) to the current iterate. Versions of Lemma 3 from [24] have also appeared in follow-up works to study Q-learning with linear function approximation [8]. At a technical level, one of our main contributions is to show that one can analyze unprojected TD(0) _without this lemma._ We will revisit the significance of this point again in Section 4. To the best of our knowledge, the idea of first arguing uniform boundedness of the iterates via induction, and then using this fact to derive uniform bounds on the disturbance term \(T_{3}\) (due to Markov noise) has not appeared before. We also note that the main claim of boundedness in Theorem 1 does not require a decaying step-size; rather, the choice of constant step-size in Theorem 1 complies with the standard choice of step-size in [4] and [24]. Finally, we would like to draw attention to the works [11, 3, 23] that provide inductive arguments to establish boundedness of the iterates for constant step-size Q-learning. However, the analyses in these papers only apply to a _tabular_ setting without function approximation. Whether similar inductive arguments could be developed for contractive stochastic approximation algorithms with function approximation was unclear prior to our work.
+
+## 4 Applications of our Analysis Technique
+
+In this section, we briefly discuss a few applications to demonstrate that the scope of the inductive proof technique outlined in Section 3 extends well beyond the TD(0) algorithm with linear function approximation.
+
+\(\bullet\)**Nonlinear Stochastic Approximation.** In a typical non-linear stochastic approximation (SA) problem, the goal is to solve for a parameter \(\theta^{*}\) such that \(\bar{g}(\theta^{*})=0\), where \(\bar{g}(\theta)=\mathbb{E}_{X\sim\pi}[g(\theta;X)]\); one can interpret this as a root-finding problem. Here, \(X\) is a noise random variable that comes from a statistical sample space \(\mathcal{X}\), and has distribution \(\pi\). Importantly, \(\pi\) is assumed to be _unknown_ (hence, the learning aspect). The function \(g:\mathcal{X}\times\mathbb{R}^{d}\mapsto\mathbb{R}^{d}\) is a general nonlinear mapping. The learner has access to \(\bar{g}(\cdot)\) only through the noisy samples \(\{g(\cdot\,;X_{t})\}\), where \(\{X_{t}\}\) is generated from a finite-state Markov chain that is aperiodic and irreducible with stationary distribution \(\pi\). The celebrated SA protocol for finding \(\theta^{*}\) takes the form:
+
+\[\theta_{t+1}=\theta_{t}+\alpha_{t}g(\theta_{t};X_{t}),\] (18)
+
+where \(\{\alpha_{t}\}\) is the learning-rate (step-size) sequence. Algorithms within the TD(\(\lambda\)) family are instances of linear SA - a special case of the formulation above - where \(g(\theta;X_{t})\) is affine in the parameter \(\theta\). To extend our results beyond the linear SA setting, we make the following standard assumptions.
+
+**Assumption 2**.: _There exist \(L,\sigma\geq 1\) s.t. \(\|g(\theta_{1};X)-g(\theta_{2};X)\|\leq L\|\theta_{1}-\theta_{2}\|,\forall \theta_{1},\theta_{2}\in\mathbb{R}^{d}\), \(\forall X\in\mathcal{X}\), and_
+
+\[\|g(\theta;X)\|\leq L\left(\|\theta\|+\sigma\right),\forall\theta\in\mathbb{R} ^{d},\forall X\in\mathcal{X}.\] (19)
+
+**Assumption 3**.: _The equation \(\bar{g}(\theta)=0\) has a solution \(\theta^{*}\), and \(\exists\beta>0\) s.t._
+
+\[\langle\theta-\theta^{*},\bar{g}(\theta)-\bar{g}(\theta^{*})\rangle\leq-\beta \|\theta-\theta^{*}\|^{2},\forall\theta\in\mathbb{R}^{d}.\] (20)
+
+Assumption 2 tells us that \(g(\theta;X)\) is globally uniformly (w.r.t. \(X\)) Lipschitz in the parameter \(\theta\). This assumption is met by TD- and Q-learning with linear function approximation [4, 24, 8], and is typical in the analysis of stochastic optimization [10]. Assumption 3 is referred to as the strong monotone property of the operator \(\bar{g}(\theta)\), and is directly responsible for exponentially fast convergence (to \(\theta^{*}\)) of the steady-state version of (18). We note that this strong monotone property

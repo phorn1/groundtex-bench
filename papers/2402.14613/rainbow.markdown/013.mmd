@@ -1,0 +1,35 @@
+**Theorem 3.6.** _ Let integers_ \(m,n>1\)_ be coprime and let_ \(\phi\in\mathbb{F}_{q}[X,Y]\)_ have coeffi-_ _cient polynomials_ \(\chi_{i}\in\mathbb{F}_{q}[X],\leavevmode\nobreak\ \psi_{j}\in\mathbb{F}_{q}[Y]\)_ such that_ \[\phi(X,Y)=\sum_{i=0}^{m-1}\chi_{i}(Y)X^{i}=\sum_{j=0}^{n-1}\psi_{j}(X)Y^{j}.\]  _The_ \(\phi\)_-product satisfies conjugate cancellation on_ \((\alpha,\beta)\in\mathcal{A}^{\textnormal{p}}_{m}\times\mathcal{B}^{ \textnormal{p}}_{n}\)_if and only if_ _of the following properties hold_ 
+
+\(\mathbb{F}_{q}(\psi_{0}(\alpha),\psi_{1}(\alpha),\dots,\psi_{n-1}(\alpha))= \mathbb{F}_{q^{m}}\)_, and_ \(\mathbb{F}_{q}(\chi_{0}(\beta),\chi_{1}(\beta),\dots,\chi_{m-1}(\beta))= \mathbb{F}_{q^{n}}\)_._ 
+
+_Proof._  Note that the representation of \(\phi\)already implies that
+ \(\deg(\chi_{i})<n\) and \(\deg(\psi_{j})<m\). Let \(v_{s}(Y)=Y^{s}\)and \(u_{s}(X)=\psi_{s}(X)\)for
+ s=1,…,n−1=:r. Since \(1,\beta,\beta^{2},\dots,\beta^{n-1}\)are linearly independent over \(\mathbb{F}_{q^{m}}\), it follows form Lemma 3.2 that \(\phi\)satisfies right-sided conjugate cancellation from (3.2) on
+ \((\alpha,\beta)\)if and only if
+ \(\mathbb{F}_{q}(\psi_{0}(\alpha),\psi_{1}(\alpha),\dots,\psi_{n-1}(\alpha))= \mathbb{F}_{q^{m}}\). Again, the second part follows analogously. 
+
+### Algorithmic verification of conjugate cancellation
+ 
+
+3.3. 
+
+.
+  We now give an algorithm that verifies conjugate cancellation. We use the arithmetic in \(R=\mathbb{F}_{q}[X]/(f)\)for a polynomial
+ \(f\in\mathbb{F}_{q}[X]\). Let
+ \(\mathsf{M}(m)\)be the number of operations
+ in \(\mathbb{F}_{q}\) required to multiply two polynomials in \(\mathbb{F}_{q}[X]\)with degree less than
+ \(m\). For instance, classical multiplication requires \(\mathsf{M}(m)=\operatorname{\mathcal{O}}(m^{2})\)operations. Faster algo-
+ rithms only require \(\mathsf{M}(m)=\operatorname{\mathcal{O}}(m\log(m)\log(\log(m)))\)operations (see e.g., [18, Ch.
+ 8.3]). Multiplication in \(R\) can be implemented using \(\operatorname{\mathcal{O}}(\mathsf{M}(m))\)operations as well.
+ 
+
+To test conjugate cancellation, we use the criteria given by Theorem 3.4 or . Let
+ \(u_{1},\dots,u_{r}\in\mathbb{F}_{q}[X]\)be polynomials of degree less than
+ \(m\), and let \(\alpha\) be the root of a monic irreducible polynomial \(f\in\mathbb{F}_{q}[X]\)of degree
+ \(m\). The goal is to verify \(\mathbb{F}_{q}(u_{1}(\alpha),\dots,u_{r}(\alpha))=\mathbb{F}_{q^{m}}\). Since \(u_{s}(\alpha)\in\mathbb{F}_{q^{m}}\) for \(s=1,\dots,r\), we only need to check that \(u_{s}(\alpha)\)does not belong to any subfield of
+ \(\mathbb{F}_{q^{m}}\) of the form \(\mathbb{F}_{q^{d}}\), where \(d\mid m\). Notice that any such subfield is contained in a subfield \(\mathbb{F}_{q^{m/p}}\), where \(p\) is a prime divisor of \(m\). Thus, \(\mathbb{F}_{q}(u_{1}(\alpha),\dots,u_{r}(\alpha))=\mathbb{F}_{q^{m}}\) holds if and only if for every prime divisor \(p\) of \(m\) there exists an \(s\) such that \(u_{s}(\alpha)\notin\mathbb{F}_{q^{m/p}}\) or, equivalently, \(u_{s}(\alpha)\neq u_{s}(\alpha)^{q^{m/p}}\). **Require:** _ m, r_ _ ∈_ N , monic irreducible polynomial _ f_ _ ∈_ F _q_ [ _X_ ] with deg( _f_ ) = _ m_ , polynomials _ u_ 1 _, . . . , u_ _r_ _ ∈_ F _q_ [ _X_ ] with deg( _u_ _s_ ) _ < m_  for all _ s_  = 1 _, . . . , r_ . **Ensure:**  F _q_ ( _u_ 1 ( _α_ ) _, . . . , u_ _r_ ( _α_ )) =  F _q_ _m_ , where _ α_ _ ∈_ F _q_ _m_  is a root of _ f_ . 1:  Obtain the set of distinct prime factors _ M_  = _ {_ _p_ 1 _, . . . , p_ _k_ _}_  of _ m_ . 2:  Let _ R_  =  F _q_ [ _X_ ] _/_ ( _f_ ) and _ ξ_  = _ X_  + ( _f_ ) _ ∈_ _R_ . Compute _ ξ_ _q_ _m/p_ 1 _, . . . , ξ_ _q_ _m/pk_ using the square and multiply algorithm. 3: ** for** _ s_  = 1 _, . . . , r_ ** do** 4: Use Horner’s scheme to evaluate _ u_ _s_ ( _ξ_ _q_ _m/p_ ) for all _ p_ _ ∈_ _M_ . 5: If _ u_ _s_ ( _ξ_ _q_ _m/p_ ) = _ u_ _s_ ( _ξ_ ), remove _ p_  from _ M_ . 6: If _ M_  = _ ∅_ **return**  True. 7: ** end for** 8: ** return**  False 
+
+**Algorithm 1**  Verify degree of field extension 
+
+(i) If Algorithm 1 is called multiple times on the same polynomial \(f\in\mathbb{F}_{q}[X]\), then the values
+ \(\xi^{q^{m/p_{1}}},\dots,\xi^{q^{m/p_{k}}}\)can be reused. 

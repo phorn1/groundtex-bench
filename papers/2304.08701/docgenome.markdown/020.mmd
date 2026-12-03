@@ -1,0 +1,49 @@
+In this paper, we focus on optimal designs for one quantitative response and one qualitative response.
+The proposed method can also be generalized to accommodate the QQ models with multiple quantitative responses $Y_1,\ldots, Y_l$ and binary responses $Z_1,\ldots, Z_k$.
+For example, a multi-level qualitative response can be transformed into a set of dummy binary responses.
+One idea is to generalize the QQ models in \eqref{eq:model-Z} and \eqref{eq:model-Y} for both $l\geq 1$ and $k\geq 1$.
+For $l\geq 1$ and $k=1$, we generalize the QQ model by introducing the correlation matrix between $Y_1,\ldots, Y_l$ as in the standard multi-response regression \citep{breiman1997predicting}.
+Then the corresponding optimal design can be established by studying its likelihood function.
+For $l\ge1$ and $k>1$ with multiple binary responses,
+considering all $2^k$ conditional models for $(Y_1,\ldots, Y_l|Z_1=1, \ldots, Z_k=1)$,\ldots, $(Y_1,\ldots, Y_l|Z_1=0, \ldots, Z_k=0)$ only works for a small $k$.
+Moreover, the construction algorithm can be more complicated as it needs to involve the multi-logit model \citep{mccullagh1980} for modeling the multiple binary responses.
+When $k$ is relatively large, we are going to pursue an alternative QQ model and develop its corresponding optimal design method as a future research topic.
+
+The point-exchange algorithm is to construct the exact discrete optimal designs, which are different from the theoretical continuous optimal designs.
+As described in Sections 5 and 6, the way of generating the frequency as the local optimal design is heuristic.
+The rigorous definition of the local continuous $D$-optimal design criterion is the probability measure $\xi$ on the design space $\Omega$ that maximizes
+
+
+\begin{align*}
+&Q(\bm X|\bm \eta)=\log\det\left(\int\pi(\bm x)(1-\pi(\bm x))f(\bm x)f(\bm x)'d\xi(\bm x)\right) + \\
+&\log\det\left(\int(\pi\left(\bm x)f(\bm x)f(\bm x)'+\rho \bm R_1^{-1}\right)d\xi(\bm x)\right)+\log\det\left(\int\left((1-\pi(\bm x))f(\bm x)f(\bm x)'+\rho \bm R_2^{-1}\right)d\xi(\bm x)\right).
+\end{align*}
+
+
+\cite{yang2013optimal} developed a method to obtain the optimal $\xi$ for the nonlinear models.
+It will be interesting to extend their framework and develop the method to obtain the optimal $\xi$ for QQ models.
+
+ {\bf Different QQ Models}
+
+The proposed design is not restricted to the logit model for the binary response. 
+For example, if the probit model is used,
+the Bayesian $D$-optimal design criterion can be directly obtained by replacing the logit transformation with the probit transformation in both $p(\bm z|\bm \eta)$ and $p(\bm \eta)$.
+The design criterion can be derived similarly with minor modifications.
+The criterion formula remains the same with the following different diagonal matrices,
+
+
+\begin{align*}
+\bm W_0&=\diag\left\{\frac{\phi^2(\bm f(\bm x_1)'\bm \eta)}{\Phi(\bm f(\bm x_1)'\bm \eta)\left(1-\Phi(\bm f(\bm x_1)'\bm \eta)\right)}, \ldots, \frac{\phi^2(\bm f(\bm x_n)'\bm \eta)}{\Phi(\bm f(\bm x_n)'\bm \eta)\left(1-\Phi(\bm f(\bm x_n)'\bm \eta)\right)}\right\}, \\
+\bm W_1&=\diag\left\{\Phi\left(\bm f(\bm x_1)'\bm \eta\right), \ldots, \Phi\left(\bm f(\bm x_n)'\bm \eta\right)\right\},\quad \bm W_2=\bm I-\bm W_1,
+\end{align*}
+
+
+where $\Phi$ and $\phi$ are CDF and PDF of the standard normal distribution.
+
+It is worth pointing out that the design criterion in the work is based on the QQ model constructed by the joint model of $Y|Z$ in \eqref{eq:model-Z} and $Z$ in \eqref{eq:model-Y}.
+\cite{kang2021auxillary} created a new QQ model based on $Z|U$ where $U$ is a latent continuous variable that is assumed to be correlated with the observed continuous response variable $Y$. 
+Besides the conditional model structures, other model structures such as mixed graphical models \citep{yang2014mixed} can also be used as long as the $D$-optimality can be derived.
+
+
+The authors were partly supported by U.S. National Science Foundation for this research project. 
+Dr. Lulu Kang was supported by grants CMMI-1435902, DMS-1916467, and DMS-2153029, Dr. Xinwei Deng by CMMI-1233571 and CMMI-1435996, and Dr. Ran Jin by CMMI-1435996. 

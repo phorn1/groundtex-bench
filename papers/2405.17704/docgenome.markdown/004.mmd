@@ -1,0 +1,56 @@
+\subsection{Perturbation consistency}
+
+We seek to minimise the differences between predictions on augmented versions of the same input image. Due to the unsupervised domain adaptation setting where no depth annotation for the target domain is available, we rely on enforcing consistency between multi-stream perturbed image predictions in the target domain. For each input sample, we apply the RandAugment~\citep{cubuk_randaugment_2019} algorithm to generate multiple perturbed views, or "streams", of the data. Each augmentation chain is applied independently to a target sample $\mathbf{x}_u$ to produce uniquely transformed versions of the input. In total, we generate two augmented versions of the image, in addition to the initial unlabelled target domain image $\mathbf{x}_u$:
+
+
+\begin{equation}
+\tilde{\mathbf{x}}_{u,1} = RA_{Depth,1}(\mathbf{x}_u),
+\end{equation}
+
+\begin{equation}
+\tilde{\mathbf{x}}_{u,2} = RA_{Depth,2}(\mathbf{x}_u),
+\end{equation}
+
+
+where $RA_{Depth,1}$ and $RA_{Depth,2}$ represent independent RandAugment operations. 
+The multi-stream perturbed images $\tilde{\mathbf{x}}_{u,1}$ and $\tilde{\mathbf{x}}_{u,2}$ along with an initial sample $\mathbf{x}_u$ are then fed through the depth estimation model $f(\cdot)$ to obtain three predicted depth maps. All three depth predictions should be consistent; therefore, we compute the $\mathcal{L}_1$ loss between the predicted depth maps to enforce consistency:
+
+
+\begin{align*}
+\mathcal{L}_{cons}^u = \sum_{i=1}^N \lVert f(\mathbf{x}_{u,i}) - f(\tilde{\mathbf{x}}_{u,1,i})\rVert_1 + \lVert f(\mathbf{x}_{u,i})- f(\tilde{\mathbf{x}}_{u,2,i})\rVert_1,
+\end{align*}
+
+
+where $N$ is the batch size. We empirically observed that two augmented versions of each unlabelled sample provided the best trade-off between boosting performance via view redundancy and managing memory costs. Moreover, prior work on semi-supervised learning has shown that generating multiple perturbed views of unlabelled data strengthens consistency regularisation~\citep{berthelot2019remixmatch,caron2020unsupervised}.
+
+\subsection{Pairwise loss}
+
+While the unsupervised perturbation consistency adapts the model to the target domain without source supervision, there is no way to directly assess the quality and accuracy of pseudo-labels $f(\mathbf{x}_u), f(\Tilde{\mathbf{x}}_{u,1})$ and $f(\Tilde{\mathbf{x}}_{u,2})$. Errors can accumulate during training as the network learns potentially incorrect target predictions. For that reason, we regularise the training process, leveraging a pairwise loss $\mathcal{L}^s_{\Sigma}$ in the source domain $D_S$. Specifically, for each source domain batch we sample image pairs $(\mathbf{x}_{s,1},\mathbf{x}_{s,2})$ along with their corresponding depth annotations $(\mathbf{y}_{s,1},\mathbf{y}_{s,2})$, and then compute the $\mathcal{L}_1$ distance between the sum of predictions and labels over a batch of size $N$:
+
+
+\begin{equation}
+\hat{\mathbf{y}}_{s,1} = f(\mathbf{x}_{s,1}),\quad  \hat{\mathbf{y}}_{s,2} = f(\mathbf{x}_{s,2}) 
+\end{equation}
+
+\begin{equation}
+\hat{\mathbf{y}}_{\Sigma,s} = \hat{\mathbf{y}}_{s,1} + \hat{\mathbf{y}}_{s,2}
+\end{equation}
+
+\begin{equation}
+    \mathbf{y}_{\Sigma,s} = \mathbf{y}_{s,1}+\mathbf{y}_{s,2}
+\end{equation}
+
+\begin{equation}
+    \mathcal{L}_{\Sigma}^s = \sum_{i=1}^N||\mathbf{y}_{\Sigma,s,i} - \hat{\mathbf{y}}_{\Sigma,s,i}||_1.
+\end{equation}
+
+A key observation from our experiments is that the proposed pairwise source regularisation approach from the source domain labels requires using an extremely low learning rate for stable optimisation. Since already seen images are combined in new configurations during each summation, essentially, this approach ends up augmenting the training data online.
+
+\subsection{Complete loss function}
+
+In total, we propose a loss formulation that combines the multiple perturbation consistency constraints imposed on unlabelled target samples with the proposed summation-based pairwise loss computed on the labelled source samples. It is given by:
+
+
+\begin{equation}
+    \mathcal{L}_{total} = \frac{1}{2}\sum_i^{N}({\mathcal{L}^s_{\Sigma,i} + \mathcal{L}^u_{cons,i})\Big|_{r=2}}.
+\end{equation}

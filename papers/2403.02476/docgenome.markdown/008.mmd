@@ -1,0 +1,74 @@
+
+Consider any $t \geq \tau.$ Suppose $d_k \leq B, \forall k \in [t].$ Then, the following is true:
+$ e_t \leq O(\alpha \tau B).$
+
+
+
+Let us start with the following decomposition: $\langle \theta_t -\theta^*, g_t(\theta_t) - \bar{g}(\theta_t)\rangle=T_1+T_2+T_3+T_4$, where
+
+
+\begin{equation}
+\begin{aligned}
+T_1&=\langle \theta_t-\theta_{t-\tau}, g_t(\theta_t)-\bar{g}(\theta_t)\rangle,\\
+T_2&=\langle \theta_{t-\tau}-\theta^*, g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle,\\
+T_3&=\langle \theta_{t-\tau}-\theta^*, g_t(\theta_t)- g_t(\theta_{t-\tau})\rangle, \hspace{2mm} \textrm{and}\\
+T_4&=\langle \theta_{t-\tau}-\theta^*,\bar{g}(\theta_{t-\tau})-\bar{g}(\theta_t)\rangle.\\
+\end{aligned}
+\nonumber
+\end{equation}
+
+
+We will now argue that $\mathbb{E}[T_i] \leq O(\alpha \tau B), \forall i \in \{1,2,3,4\}.$ For $T_1$, observe that:
+
+
+\begin{equation}
+\begin{aligned}
+T_1 &\leq \Vert \theta_t - \theta_{t-\tau} \Vert \Vert g_t(\theta_t) - \bar{g}(\theta_t) \Vert \\
+& \leq \frac{1}{2\alpha \tau} \Vert \theta_t - \theta_{t-\tau} \Vert^2 + \frac{\alpha \tau}{2} \Vert g_t(\theta_t) - \bar{g}(\theta_t) \Vert^2 \\
+&\leq \frac{1}{2\alpha \tau} \Vert \theta_t - \theta_{t-\tau} \Vert^2 + \alpha \tau \left( \Vert g_t(\theta_t) \Vert^2 + \Vert \bar{g}(\theta_t) \Vert^2\right)\\
+&\overset{\eqref{eqn:nrmbnd}, \eqref{eqn:nrmbnd2}}\leq \frac{1}{2\alpha \tau} \Vert \theta_t - \theta_{t-\tau} \Vert^2 + O(\alpha \tau) \left( \Vert \theta_t-\theta^* \Vert^2 + \sigma^2 \right). 
+\end{aligned}
+\nonumber
+\end{equation}
+
+
+Now taking expectations on both sides of the above inequality, invoking Lemma~\ref{lemma:driftbnd}, and using $d_t \leq B$, we conclude that $\mathbb{E}[T_1] \leq O(\alpha \tau B).$ 
+
+Next, for $T_3$, we have 
+
+
+\begin{equation}
+\begin{aligned}
+T_3 &\leq \Vert \theta_{t-\tau} - \theta^*\Vert \Vert g_t(\theta_t) - {g}_t(\theta_{t-\tau}) \Vert\\
+&\overset{\eqref{eqn:Lipschitz}}\leq 2 \Vert \theta_{t-\tau} - \theta^*\Vert \Vert \theta_t - \theta_{t-\tau} \Vert\\
+&\leq \frac{1}{\alpha \tau} \Vert \theta_t -\theta_{t-\tau} \Vert^2 + \alpha \tau \Vert \theta_{t-\tau}-\theta^* \Vert^2. 
+\end{aligned}
+\nonumber
+\end{equation}
+
+
+Taking expectations on both sides of the above inequality and using Lemma~\ref{lemma:driftbnd} yields:
+
+
+$$
+\mathbb{E}[T_3] \leq O(\alpha \tau B) + \alpha \tau d_{t-\tau} \leq O(\alpha \tau B),
+$$
+
+
+where in the last step, we used $d_k \leq B, \forall k \in [t].$ The fact that $\mathbb{E}[T_4] \leq O(\alpha \tau B)$ follows exactly the same analysis as above. We are left to bound $T_2$; \emph{this is the only place in the entire proof where we will exploit the geometric mixing property of the underlying Markov chain.} We proceed as follows.
+
+
+\begin{equation}
+\begin{aligned}
+    \mathbb{E}\left[T_{2}\right] &= \mathbb{E}\left[\langle \theta_{t-\tau} -\theta^*, g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle\right]\\
+    &=\mathbb{E}\left[\mathbb{E}\left[\langle \theta_{t-\tau} -\theta^*, g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle | \theta_{t-\tau}, X_{t-\tau}\right]\right]\\
+    &=\mathbb{E}\left[\langle \theta_{t-\tau} -\theta^*, \mathbb{E}\left[ g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})| \theta_{t-\tau}, X_{t-\tau}\right]\rangle\right]\\
+    &\leq \mathbb{E}\left[\Vert \theta_{t-\tau} -\theta^*\Vert \Vert \mathbb{E}\left[ g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})| \theta_{t-\tau}, X_{t-\tau}\right]\Vert\right]\\
+    &\overset{(a)}\leq \alpha \mathbb{E}\left[\Vert \theta_{t-\tau} -\theta^*\Vert  \left(1+\Vert \theta_{t-\tau}\Vert\right)\right]\\
+    &\leq \alpha \mathbb{E}\left[\Vert \theta_{t-\tau} -\theta^*\Vert \left(1+\Vert \theta^* \Vert + \Vert \theta_{t-\tau}-\theta^*\Vert\right)\right]\\
+    &\overset{(b)}\leq \alpha \mathbb{E}\left[\Vert \theta_{t-\tau} -\theta^*\Vert \left(2\sigma+\Vert \theta_{t-\tau} -\theta^* \Vert\right)\right]\\
+    & \leq O(\alpha) \mathbb{E}\left[\Vert \theta_{t-\tau} -\theta^*\Vert^2 + \sigma^2\right]\\
+    &\overset{(c)} \leq O(\alpha) \left(d_{t-\tau}+\sigma^2\right)=O(\alpha B),\\
+\end{aligned}
+\nonumber
+\end{equation}

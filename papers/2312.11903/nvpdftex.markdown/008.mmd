@@ -1,0 +1,51 @@
+Table 3: Vocabulary used
+
+\begin{tabular}{c c c c c c c}
+**Criteria** & **RF** & **SVM** & **KNN (k=5)** & **KNN (k=3)** & **LR** & **DT** \\
+Accuracy & 99% & 99% & 98% & 98% & 93% & 90% \\
+Precision & 99% & 99% & 98% & 98% & 94% & 90% \\
+Recall & 99% & 99% & 98% & 98% & 93% & 90% \\
+F1 score & 99% & 99% & 98% & 98% & 94% & 90% \\
+\end{tabular}
+
+slightly based on authors’ expertise and trial-and-error approach. The final set of hyperparameter values is as follows:
+
+1. **RF**: RandomForestClassifier(n\_estimators=100, max\_depth=10, random\_state=0)
+
+2. **KNN Model 1**: KNeighborsClassifier(n\_neighbors=5)
+
+3. **KNN Model 2**: KNeighborsClassifier(n\_neighbors=3)
+
+4. **DT**: DecisionTreeClassifier(random\_state=0)
+
+### 3.2 Evaluation criteria
+
+The classifiers evaluation is statistic-based.
+
+• **Accuracy**: the model’s ability to correctly classify data.
+
+• **Precision**: the ratio of the correctly classified samples in a class among all the samples classified in that class.
+
+• **Recall**: the ratio of correctly classified samples in a certain class with respect to all data points belonging to that class.
+
+• **F1 Score**: Correct positive predictions percentage.
+
+• **Confusion Matrix**: to view the classification performance details for all the data points
+
+The weighted average of these parameters are the focus of the evaluation because that way if there are any imbalances in the tested data, they will be taken into account.
+
+### 3.3 Experimental results
+
+After testing all the trained classifiers, a comparison between them is drawn in Table 3 showing the weighted averages of the accuracy, precision, recall and f1 score.
+
+Figure 6 shows the confusion matrices for all the classifiers. They don’t show patterns of misclassifying specific signs nor random overall failure in the system.
+
+## 4 Discussion
+
+### 4.1 Results indications
+
+All the obtained accuracies are in the range of 90% to 99%. This reflects both a successful data acquisition method (from hardware setup to the method of collecting data) and well-constructed and fitted models to the provided dataset of 23 words despite using only three sensors for data acquisition. The confusion matrices showed that the misclassifications are distributed evenly in the whole matrix. Thus, they show there are no particular problematic words. This shows that even with only three sensors, the data collected are distinct enough from each other.
+
+The method of collecting arrays of time-domain data instead of a snapshots of sensor readings at a particular moment, following with a full-data analysis instead of feature calculation was
+
+8

@@ -1,0 +1,31 @@
+The following concept will be used to characterize the set $\mathcal{C}_{2p+i,3p+i}^{3}$ for each pair of nonnegative integers $p$ and $i$ such that $p\geq2$.
+
+**Definition 15**. A fair graph is *vertex-fair* if the sum-length of the chains that are incident to any fixed vertex is a fair tuple.
+
+**Remark 16**. Möbius graph $M_p$ has only vertex-trivial $3$-edge cuts thus $\mu_3(M_p)=2p$ and $M_p$ is a cubic min-$\mu_3$ graph in $\mathcal{C}_{2p,3p}$. For each nonnegative integer $i$ there exists some vertex-fair graph $G_{2p+i}$ in $\mathcal{C}_{2p+i,3p+i}$ whose distillation is $M_p$.
+
+The following technical lemma will give us all Type-V $3$-edge-cuts for each graph $G$ in $\mathcal{C}_{2p+i,3p+i}^{2}$.
+
+**Lemma 17**. *Let $p$ and $i$ be nonnegative integers such that $p\geq2$. Let $r$ and $s$ be the only integers such that $r\in\{0,1,\ldots,3p-1\}$ and $3p+i=3ps+r$. For each $j\in\{0,\ldots,3\}$, define $q_j$ such that $q_j(s)=(s+1)^js^{3-j}$. Denote $S_{p,r} = \{(x_1,\ldots,x_{2p}) \in\{0,\ldots,3\}^{2p}: x_1+\ldots+x_{2p}=2r\}$ and let*
+
+$$g_s(x_1,\ldots,x_{2p})= \sum_{j=1}^{2p}q_{x_j}(s) \qquad\text{for each }(x_1,\ldots,x_{2p})\in S_{p,r}.$$
+
+*Then, the inequalities $q_3(s)>q_2(s)>q_1(s)>q_0(s)$ hold and the function $g_s(x_1,\ldots,x_{2p})$ attains its minimum in $S_{p,r}$ precisely at those tuples $(x_1,\ldots,x_{2p})$ in $S_{p,r}$ which are fair*.
+
+Let $G$ be any graph in $\mathcal{C}_{2p+i,3p+i}^{2}$ and let $v_1,v_2,\ldots,v_{2p}$ be the $2p$ vertices that are endpoints of some chain in $G$. If we call $x_i$ to the number of incident chains of $v_i$ whose lengths are $s+1$, then $G$ has precisely $g_s(x_1,x_2,\ldots,x_{2p})$ Type-V $3$-edge-cuts. If $G$ has the least number of Type-V $3$-edge-cuts among all graphs in $\mathcal{C}_{2p+i,3p+i}^{2}$ and no Type-E neither Type-N $3$-edge-cuts, then $G$ will have the least value of $\mu_3^{\mathrm{I}}$ in $\mathcal{C}_{2p+i,3p+i}^{2}$. Lemma 18 then follows from Proposition 12.
+
+**Lemma 18**. *Let $p$ and $i$ be nonnegative integers such that $p\geq2$. The number $\mu_3(G)$ is minimum among all graphs $G$ in $\mathcal{C}_{2p+i,3p+i}^{2}$ if and only if $G$ is vertex-fair and $D(G)$ is a cubic graph in $\mathcal{C}_{2p,3p}$ having only vertex-trivial $3$-edge-cuts*.
+
+## 5 Main Result
+
+In this section we will prove that there are finitely many uniformly most reliable graphs of corank $5$. Let $n$ be any integer such that $n \geq8$. First, we will find the only graph $G_n$ in $\mathcal{C}_{n,n+4}$ such that $\mathcal{C}_{n,n+4}^{4}=\{G_n\}$. Then we will construct, for each integer $n$ such that $n\geq13$, a graph $H_n$ in $\mathcal{C}_{n,n+4}$. Finally, we will prove that there exists some integer $n_0$ such that $\mu_{5}(H_n)<\mu_5(G_n)$ for all $n\geq n_0$. The main theorem will then follow from Lemma 6.
+
+Now, let us find $\mathcal{C}_{n,n+4}^{3}$. Choosing $p=4$ and $i=n-2p$ in Lemma 18 gives that a graph $G$ belongs to $\mathcal{C}_{n,n+4}^{3}$ if and only if $G$ is vertex-fair and $D(G)$ is a cubic graph in $\mathcal{C}_{8,12}$ having only vertex-trivial $3$-edge-cuts. Bussemake [4] shows that there are only $5$ nonisomorphic cubic graphs in $\mathcal{C}_{8,12}$. There are precisely $2$ such graphs having only vertex-trivial $3$-edge-cuts, namely, Wagner graph $W$ and the cube graph $Q$ which are depicted in Figure 1. We obtained the following result.
+
+**Lemma 19**. *Let $n$ be an integer such that $n\geq8$. A graph $G$ belongs to $\mathcal{C}_{n,n+4}^{3}$ if and only if $G$ is vertex-fair and* $D(G) \in\{Q,W\}$.
+
+The following concept will be useful to define the only graph $G_n$ such that $\mathcal{C}_{n,n+4}^4=\{G_n\}$ for each $n\geq8$.
+
+**Definition 20**. Let $H$ be any $2$-connected simple cubic graph and let $Y$ be a set of edges of $H$. We denote $H\odot_s Y$ the graph that arises from $H$ by subdividing $s$ times each edge in $Y$ and $s-1$ times each edge not in $Y$. A *vertex-fair subdivision of* $H$ is any vertex-fair graph isomorphic to $H\odot_s Y$ for some $Y\subseteq E(H)$.
+
+**Definition 21**. Define, for each integer $n$ such that $n\geq8$, the vertex-fair subdivision $G_n$ of $W$ as follows. Label the edges of $W$ as in Figure 2. Let $r$ and $s$ be the unique integers such that $n+4=12s+r$ and $r\in\{0,\ldots,11\}$. If $r=0$, let $X_0=\emptyset$; if $r=8$, let $X_8=\{e_1,e_2,e_3,e_4,e_6,e_8,e_{10},e_{12}\}$; otherwise, $X_r=\{e_1,e_2,\ldots,e_r\}$. Then, $G_n$ is defined as $W\odot_s X_r$.

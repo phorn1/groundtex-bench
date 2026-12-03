@@ -1,0 +1,31 @@
+Bayesian optimal design criterion (6), we obtain the Bayesian \(D\)-optimal design criterion (9).
+
+\[\Psi(\bm{X}|\mu_{0},\sigma^{2}) =\mathbb{E}_{\bm{z},\bm{\eta}}\left\{\log(p(\bm{\eta}|\bm{z},\bm{ X}))\right\}\] (9) \[+\frac{1}{2}\sum_{i=1}^{2}\mathbb{E}_{\bm{\eta}}\mathbb{E}_{\bm{z }|\bm{\eta}}\left\{\log\det\{(\bm{F}^{\prime}\bm{V}_{i}\bm{F})\}\right\}+ \textrm{constants}.\]
+
+The derivation is in Appendix A1. The first additive term in (9) is exactly the Bayesian \(D\)-optimal design criterion for GLMs. Unfortunately, its exact integration is not tractable. The common approach in experimental design for GLMs is to use a normal approximation for the posterior distribution \(p(\bm{\eta}|\bm{z},\bm{X})\)(Chaloner and Verdinelli, 1995; Khuri et al., 2006). Such an approximation leads to
+
+\[\mathbb{E}_{\bm{z},\bm{\eta}}\left\{\log(p(\bm{\eta}|\bm{z},\bm{X}))\right\} \approx\mathbb{E}_{\bm{\eta}}\{\log\det\bm{I}(\bm{\eta}|\bm{X})\}+\textrm{ constant},\] (10)
+
+where \(\bm{I}(\bm{\eta}|\bm{X})\) is the Fisher information matrix. We can easily show that
+
+\[\bm{I}(\bm{\eta}|\bm{X})=-\mathbb{E}_{\bm{z}}\left(\frac{\partial^{2}l(\bm{z}, \bm{\eta}|\bm{X})}{\partial\bm{\eta}\partial\bm{\eta}^{T}}\right)=\sum_{i=1}^{ n}\bm{f}(\bm{x}_{i})\bm{f}(\bm{x}_{i})^{\prime}\pi(\bm{x}_{i},\bm{\eta})(1-\pi (\bm{x}_{i},\bm{\eta}))=\bm{F}^{\prime}\bm{W}_{0}\bm{F},\]
+
+where \(\bm{W}_{0}\) is a diagonal weight matrix
+
+\[\bm{W}_{0}=\mbox{diag}\{\pi(\bm{x}_{1},\bm{\eta})(1-\pi(\bm{x}_{1},\bm{\eta})) ,\ldots,\pi(\bm{x}_{n},\bm{\eta})(1-\pi(\bm{x}_{n},\bm{\eta}))\}.\]
+
+Omitting the irrelevant constant, we approximate the exact criterion \(\Psi(\bm{X}|\mu_{0},\sigma^{2})\) in (9) as follows.
+
+\[\Psi(\bm{X}|\mu_{0},\sigma^{2})\approx\mathbb{E}_{\bm{\eta}}\{ \log\det(\bm{F}^{\prime}\bm{W}_{0}\bm{F})\}+\frac{1}{2}\sum_{i=1}^{2}\mathbb{E }_{\bm{\eta}}\mathbb{E}_{\bm{z}|\bm{\eta}}\left\{\log\det(\bm{F}^{\prime}\bm{V }_{i}\bm{F})\right\}.\] (11)
+
+To construct the optimal design, we consider maximizing the approximated \(\Psi(\bm{X}|\mu_{0},\sigma^{2})\) in (11). But this is not trivial, because it involves the expectation on \(Z_{i}\)'s in the second additive term. To overcome this challenge, Hainy et al. (2013) constructed optimal designs by simulating samples from the joint distribution of responses and the unknown parameters. But this method can be computationally expensive for even slightly larger dimensions of experimental factors. Instead of simulating \(Z_{i}\)'s, we derive the following Theorem 1 that gives a tractable upper bound \(Q(\bm{X})\). Thus we propose using the upper bound \(Q(\bm{X})\) as the optimal criterion.
+
+**Theorem 1**.: _Assume that the matrices \(\bm{F}^{\prime}\bm{W}_{0}\bm{F}\), \(\bm{F}^{\prime}\bm{V}_{1}\bm{F}\), and \(\bm{F}^{\prime}\bm{V}_{2}\bm{F}\) are all nonsingular. Omitting the irrelevant constant, an upper bound of the approximated \(\Psi(\bm{X}|\mu_{0},\sigma^{2})\) is_
+
+\[Q(\bm{X})=\mathbb{E}_{\bm{\eta}}\left\{\log\det(\bm{F}^{\prime}\bm{W}_{0}\bm{F })+\frac{1}{2}\sum_{i=1}^{2}\log\det(\bm{F}^{\prime}\bm{W}_{i}\bm{F})\right\},\] (12)
+
+_where \(\bm{W}_{1}=\mbox{diag}\{\pi(\bm{x}_{1},\bm{\eta}),\ldots,\pi(\bm{x}_{n},\bm{ \eta})\}\) and \(\bm{W}_{2}=\bm{I}_{n}-\bm{W}_{1}\)._
+
+The proof of Theorem 1 is in Appendix A1. Note that Theorem 1 requires that \(\bm{F}^{\prime}\bm{W}_{i}\bm{F}\) for \(i=0,1,2\) are all nonsingular. Obviously \(\bm{W}_{0}=\bm{W}_{1}\bm{W}_{2}\). It is easy to see that \(\bm{F}^{\prime}\bm{W}_{0}\bm{F}\) is nonsingular if and only if both \(\bm{F}^{\prime}\bm{W}_{1}\bm{F}\) and \(\bm{F}^{\prime}\bm{W}_{2}\bm{F}\) are nonsingular.
+
+The matrices \(\bm{F}^{\prime}\bm{V}_{1}\bm{F}\) and \(\bm{F}^{\prime}\bm{V}_{2}\bm{F}\) involve the responses \(Z_{i}\)'s that are not yet observed at the experimental design stage. We can only choose the experimental run size and the design points to avoid the singularity problem with a larger probability for given values of \(\bm{\eta}\). Once the run size is

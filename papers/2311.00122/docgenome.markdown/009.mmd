@@ -1,0 +1,114 @@
+\begin{itemize}
+
+	\item \textbf{Stochastic Blockmodel (SBM):}
+ The stochastic blockmodel \citep{holland1983stochastic,fienberg1985statistical} is probably the most well-studied network model in the statistics literature.
+	Under an SBM with $K$ communities,
+	$$
+	P(i,j) = \omega_{c_i} \omega_{c_j},
+	$$
+	where $\omega$ is a $K$-by-$K$ symmetric matrix of community interaction probabilities, and ${c} = \{c_i\}_{i=1}^n$ are the communities of the nodes, with $c_i$ taking its value in $1, \ldots, K$ \citep{holland1983stochastic}.
+ A number of community detection methods \cite{rohe2011spectral,sengupta2015spectral,zhao2012consistency,gao2017achieving} can be used for estimating the communities $\{\hat{c}_i\}_{i=1}^n$.
+ The model parameters $\omega_{rs}$ are estimated as
+	$
+	\hat{\omega}_{rs} = \frac{\sum_{i,j: \hat{c}_i = \hat{c}_j = r} A(i,j)}{{\hat{n}_r(\hat{n}_r-1)}}${ when } $r=s$, { and } 
+	$\hat{\omega}_{rs} = \frac{\sum_{i,j: \hat{c}_i, \hat{c}_j = r} A(i,j)}{\hat{n}_r \hat{n}_s}$ { when } $r \neq s$.
+Here $\hat{n}_r$ is the size of the estimated $r^{th}$ community.
+		We estimate $P$ as
+		$\hat{P}(i,j) = \hat{\omega}_{\hat{c}_i\hat{c}_j}.$
+
+	\item \textbf{Chung-Lu (CL) model:}
+	Here
+	$$	P(i,j) = \theta_i \theta_j,
+ $$
+	where $\{\theta_i\}_{i=1}^n$ are the degree parameters \citep{chung2002average}.
+	We estimate $P$ as
+$\hat{P}(i,j) = \frac{d_id_j}{2m},$
+where $d_i$ is the degree of the $i^{th}$ node and $m=\sum_{i>j} A(i,j)$. 
+
+ \item \textbf{Random dot product graph (RDPG) model:}
+ The RDPG model is a generative model for graphs that assumes the existence of latent positions associated with each vertex, with edge probabilities determined by the dot product of these latent positions \cite{young2007random}. Under the RDPG, with dimension $d$, we have
+${P} = XX',$
+where $X_{n \times d}$ is a matrix of rank $d$ such that $[XX'](i,j) \in (0,1)$ for all pairs $(i,j)$.
+  Consistent parameter estimation can be achieved under certain conditions on the sparsity and the rank of the true latent position matrix \cite{athreya2017statistical}. Specifically, it has been shown that the adjacency spectral embedding (ASE) provides consistent estimates of the latent positions as the number of vertices grows \cite{sussman2012consistent}.
+	The ASE estimator is  given by 
+$$
+ \hat{X} = U_A S_A^{1/2}, 
+ $$
+where $S_A$ is the diagonal matrix of the $d$ largest eigenvalues of $(A'A)^{1/2}$ and $U_A$ is the 
+ 	$n$-by-$d$ 
+	matrix 
+ 	whose columns consist 
+	of the corresponding eigenvectors \citep{sussman2012consistent}.
+	We estimate $P$ as
+$	\hat{P} = \hat{X}\hat{X}'.$
+
+	\item \textbf{Latent Space Model (LSM):}
+ In the LSM, each vertex is associated with a latent position in a Euclidean space.
+ Edge probabilities are determined by $l_2$ distances between latent positions of the nodes, given by
+$$
+\text{logit}({P}({i,j}))=\alpha - |{z}_i-{z}_j|
+$$
+
+for $1\leq i<j\leq n$, where ${z}_i \in \mathbb{R}^d$ is the latent position of the $i^{th}$ and $\alpha$ is a parameter that controls overall sparsity.
+  For LSMs, consistency of parameter estimation is generally guaranteed when the latent positions are identifiable and when certain regularity conditions regarding the distribution of latent positions and the link function are satisfied \cite{handcock2007model}.
+One can estimate $P$ by using the maximum likelihood estimation strategy described in  \cite{hoff2002latent} as implemented in the R package \textit{latentnet} \citep{krivitsky2008fitting}.
+
+		\item \textbf{Degree Corrected Blockmodel (DCBM):} 
+Under the DCBM with $K$ communities,
+$P(i,j) = \theta_i\omega_{c_i} \omega_{c_j}\theta_j,$
+where $\omega$ is a $K$-by-$K$ symmetric matrix of community-community interaction probabilities, and $\{c_i\}_{i=1}^n$ are the communities of the nodes, and $\{\theta_i\}_{i=1}^n$ are degree parameters \citep{karrer2011stochastic}.
+	Several community detection methods \citep{qin2013regularized,sengupta2015spectral, zhao2012consistency,gao2018community} can be used for estimating the communities $\{\hat{c}_i\}_{i=1}^n$.
+ The remaining parameters are estimated as
+$\hat{\omega}_{rs} = \sum_{i,j: \hat{c}_i, \hat{c}_j = r} A(i,j)$, 
+ { and } $\hat{\theta}_i = \frac{d_i}{\delta_r},$
+	{ where } $\delta_r = \sum_{i: \hat{c}_i=r} d_i$
+is the degree of the estimated $r^{th}$ community.
+	We estimate $P$ as
+$\hat{P}(i,j) = \hat{\theta}_i\hat{\omega}_{\hat{c}_i \hat{c}_j} \hat{\theta}_j.$
+\item \textbf{Popularity Adjusted Blockmodel (PABM):} 
+Under the PABM with $K$ communities,
+	\[
+	P(i,j) = \theta_{ic_j} \theta_{jc_i},
+	\]
+	where $\theta_{ir}$ represents the popularity of the $i^{th}$ node in the $r^{th}$ community, and $\{c_i\}_{i=1}^n$ are the node communities \cite{senguptapabm}.
+	One can use the extreme points method of \cite{le2016optimization} or the sparse subspace clustering of \citep{pensky2019spectral} to estimate communities, and estimate the popularity parameters as
+$\hat{\theta}_{ir} = \frac{\sum_{j: \hat{c}_j=r} A(i,j)}{\sqrt{\sum_{i,j: \hat{c}_i, \hat{c}_j = r} A(i,j)}}.$
+\end{itemize}
+
+Furthermore, the exponential random graph models (ERGM) \citep{schweinberger2020exponential}
+were proposed to describe a network through a set of network statistics.
+There has also been substantial work on \textit{graphons}
+\citep{caron2017sparse},
+which are symmetric measurable functions that represent every convergent
+limit of a network sequence.
+
+\subsection{Community detection}
+
+
+One of the main inferential tasks on a network with an underlying community structure is to discover the community membership of each node.  
+Over the last decade or so, a methodologically versatile and theoretically deep statistical literature on community detection has emerged.
+A number of community detection algorithms have been studied in the literature.
+This includes
+spectral clustering and its variants that leverage the eigen structure of the network \citep{rohe2011spectral, lei2015consistency, sengupta2015spectral},
+likelihood based methods that maximize the model likelihood \citep{bickel2009nonparametric, amini2013, zhao2012consistency, senguptapabm}, as well as
+    optimization based methods \citep{le2016optimization}.
+
+Given the wide variety of community detection methods that have been studied in the literature, a description of all such methods is beyond the scope of this article.
+Instead, we provide brief descriptions of three popular community detection methods based on spectral graph theory.
+
+\begin{itemize}
+    \item \textbf{Spectral clustering:}
+    For spectral clustering, we compute 
+the $K$ orthonormal eigenvectors corresponding to the $K$ largest (in absolute value) eigenvalues of the adjacency matrix $A$, and put them in an $\times K$ matrix. K-means clustering is applied on the matrix rows to estimate the node communities \citep{rohe2011spectral}.
+
+\item \textbf{Bias-adjusted spectral clustering (BASC):}
+BASC has been recently proposed by \citep{lei2019}.
+ Let $D$ be the diagonal matrix of node degrees in $A$.
+Here, we use the $K$ dominant eigenvectors of the ``bias-adjusted'' matrix $A^TA-D$ instead of $A$, and apply $K$-means clustering to find communities.
+
+\item \textbf{Spherical $K$-median spectral clustering (MedSC):}
+MedSC, as proposed in \citep{lei2015consistency}, has a mechanism comparable to SC, where we compute the $K$ dominant eigenvectors of $A$, and put them in an $n\times K$ matrix. But unlike SC, here we first normalize the rows of the matrix with respect to the respective euclidean norms and then apply $K$-median clustering (instead of $K$-means) on the normalized rows to estimate the subsampled nodes' communities.
+Note that, it is also possible to use $K$-means clustering on the normalized rows, as done in \citep{lyzinski2014perfect}.
+However, \citep{lei2015consistency} and \citep{lyzinski2014perfect} considered two somewhat different parametric configurations to define the DCBM framework.
+
+\end{itemize}

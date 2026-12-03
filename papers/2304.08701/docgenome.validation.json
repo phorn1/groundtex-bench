@@ -1,0 +1,513 @@
+{
+  "markdown": "out/papers/2304.08701/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 22,
+    "spurious_content": 37,
+    "wrong_text": 4,
+    "wrong_structure": 2,
+    "reading_order": 5,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author list and affiliations (Lulu Kang, Illinois Institute of Technology; Xinwei Deng and Ran Jin, Virginia Tech) are omitted."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the second paragraph past where the page ends. The page's last line is 'An etching process is used to improve'. The extra text begins 'the surface finish, during which the wafers are submerged...' and runs through '...economic run size.' None of it is on the page, which also drops the paragraph's closing sentence."
+        }
+      ],
+      "analysis": "The title, abstract and keywords match the page. The author names and affiliations (Lulu Kang, Xinwei Deng, Ran Jin) are missing from the extraction. The introduction's first paragraph matches the page, apart from citations shown as raw LaTeX commands, which is acceptable. The page ends the second paragraph at 'An etching process is used to improve'. The extraction continues well past that, from 'the surface finish, during which...' to '...economic run size', and this text is not on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('This work is motivated by...', 'In the production of silicon wafers...', 'Inevitably...', 'An etching process is used to improve the surface finish,'). None of it is on this page, which starts at 'the surface finish, during which'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page, after 'shown in'. The text from 'Figure 1 (c), the quadratic model for Y|Z=0 is not estimable' through 'It becomes more difficult to spot a direct solution...' belongs to the next page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Example 1.' label is missing, and the example paragraph is not marked as a distinct italicised block. It runs on as plain text."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure caption comes before the figure placeholder, but on the page the figure (three panels) is above the caption."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations appear as raw \\cite{...} keys, while the page shows unresolved '?' marks."
+        }
+      ],
+      "analysis": "The page begins mid-sentence at 'the surface finish, during which...'. The extraction starts with page-1 material that is not on this page: 'This work is motivated by...', 'In the production of silicon wafers...', 'Inevitably...' and 'An etching process is used to improve'. The page body from 'the surface finish' through 'Figure 1 (a)-(c) show the data' is otherwise present. The 'Example 1.' label is dropped, and the extraction does not mark the example as a distinct, italicised block. The caption is placed before the figure placeholder, though the figure comes first on the page. The page ends at 'However, since there are no Y observations for Z=0 at x=1.0 shown in'. The extraction continues well past that point with text that is not on this page: 'Figure 1 (c), the quadratic model... Clearly, the combined design is not suitable... A simple solution...'. Raw \\cite commands stand in for the '?????' that the page renders. That is a tolerable loss, though it is not the visible text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'In this example, there is a strong dependency... In both designs for a single response... However, since there are no Y observations for Z=0 at x=1.0 shown in'. The page starts at 'Figure 1 (c), the quadratic model...'. This text appears to be carried over from the previous page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'Figure 1 (c), the quadratic model for Y|Z=0 is not estimable.' The extraction starts with three sentences that are not on this page: 'In this example, there is a strong dependency...', 'In both designs for a single response...', and the start of the 'However, since there are no Y observations...' sentence. They appear to come from the previous page. The rest of the extraction matches the page text and reading order. The citations and references are raw LaTeX commands where the page shows '?' or blanks, which is acceptable. The section heading is written as \\section, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with content that is not on this page. It repeats the previous page's text ('We first review the general Bayesian QQ model...', 'The input variable x...', 'Denote the data...', 'The vectors y and z...', 'To jointly model...', and the first half of the sentence about the linear regression model)."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page: 'mean E(E(psi|y,z)). Therefore, the general Bayesian optimal design criterion on the design matrix X is'. The page ends at 'by calculating the'."
+        }
+      ],
+      "analysis": "The page begins mid-sentence at 'model, while the model of Z is a logistic regression model. Specifically...'. The extraction starts earlier, with several sentences that are on the previous page: 'We first review...', the input variable definition, 'Denote the data...', the y and z vectors, and 'To jointly model...'. It also includes the first half of the 'conditional model on Y|Z is assumed to be a linear regression model' sentence. The page ends at 'removed by calculating the', but the extraction continues with 'mean E(E(psi|y,z)). Therefore, the general Bayesian optimal design criterion on the design matrix X is', which belongs to page 5. The equations (1)-(5) and the middle paragraphs match the page. The macros such as \\change are leftover source markup and are not a problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'Using \\eqref{eq:gnr_poster} we develop ... The uncertainty of (y,z) can be removed by calculating the' (it continues into the page's first line). This is leading content from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'distribution p(η|z,X) \\citep{chaloner1995bayesian, khuri2006design}. Such an approximation leads to'. The page ends at 'posterior', so this is trailing content from the next page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'mean E(E(ψ|y,z)). Therefore, the general Bayesian optimal design criterion...'. The extraction begins earlier, with five sentences that sit above this page's first line: 'Using eq gnr_poster we develop...', the ψ definition, the randomness of the parameters, and the start of the sentence about the uncertainty of (y,z). Those belong to page 4. At the end, the page stops at 'a normal approximation for the posterior'. The extraction continues past that with 'distribution p(η|z,X) ... Such an approximation leads to', which is from page 6. The equations, the section heading and the other body text match the page. The citations are rendered as raw citep commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('The derivation is in Appendix... The common approach in experimental design for GLMs is to use a normal approximation for the posterior distribution...'). None of this is on page 6."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('n_i be the number of') with text from the next page: 'repeated point x_i in X...', the rest of the regularity conditions, and the Woods and Dror citations. None of this is on page 6."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Theorem 1.' label is missing. The theorem statement is emitted as a plain paragraph with no theorem marker, and its italic styling is lost."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'distribution p(η|z,X) (??). Such an approximation leads to' and ends mid-sentence at 'n_i be the number of'. The extraction's equations, definitions and the Theorem 1 statement match the page. However, it adds text from the previous page at the start and text from the next page at the end. The 'Theorem 1.' heading is also missing, so the theorem statement reads as an ordinary paragraph.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Item (ii), the necessary condition with equations regcond2_weak and regcond2_weak_all, is not on this page. It appears to come from the next page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proposition 1.' and 'Proposition 2.' labels that start those paragraphs are missing. The extraction shows them as plain text with no label."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The stray LaTeX macro '\\change{,}' appears in 'or equivalently\\change{,}', which the page does not show."
+        }
+      ],
+      "analysis": "The extraction matches the page in the opening paragraph, in equations (13) to (17), and in item (i) of Proposition 2. It differs in four ways. First, it ends with item (ii), the necessary condition with two equations, but the page ends after item (i) with 'unique design points;', so item (ii) is not on this page. Second, the bold 'Proposition 1.' and 'Proposition 2.' labels are missing. Third, a stray '\\change{,}' macro appears in the text before the expectation formulas. Fourth, equation numbers (13) to (17) are rendered as labels, which is acceptable. The citations show as '?' on the page and as \\cite commands in the extraction, which is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Item (i), the sufficient condition with its two equations (eq:regcond2_suf and eq:regcond2_stg) and the definitions of n_0, π_min and π_max, is not on this page. The page starts at item (ii)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'If κ=0.9, then n_1 ≥ 5, n_2 ≥ 9, and n_3 ≥ 20.' is missing after the κ=0.5 example."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The stray '\\change{,}' macro appears after 'n_3\\geq 7'. The page shows a plain comma."
+        }
+      ],
+      "analysis": "The page opens with item (ii), the necessary condition, in Eqs. (18) and (19). The extraction begins with item (i), the sufficient condition, and its two equations. That item is not on this page; it belongs to the previous page. In the replication-count sentence, the page continues after 'n_3 ≥ 7, respectively.' with 'If κ = 0.9, then n_1 ≥ 5, n_2 ≥ 9, and n_3 ≥ 20.' The extraction drops that sentence. The extraction also inserts a '\\change{,}' macro after 'n_3\\geq 7', and the page shows only a comma there. The rest of the text (Proposition 2 discussion, Section 4, 4.1, the priors and Eq. 20) matches the page. The unresolved references appear as blanks or '?' on the page, so their omission or replacement in the extraction is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'Note that since ρR_i^{-1} is added to F'V_iF and F'W_iF, F'V_iF+ρR_i^{-1} and F'W_iF+ρR_i^{-1} are nonsingular.' is missing from the final paragraph."
+        }
+      ],
+      "analysis": "The extraction follows the page closely. It includes the opening paragraph, Proposition 3, equations (21)–(25), the approximation text, and Theorem 2. One sentence is missing from the final paragraph. After 'we use the upper bound in (25) as the optimal design criterion.' the page says 'Note that since ρR_i^{-1} is added to F'V_iF and F'W_iF, F'V_iF+ρR_i^{-1} and F'W_iF+ρR_i^{-1} are nonsingular.' The extraction skips this and goes straight to 'The derivation of Ψ ... and Q(X) only needs...'. The remaining differences are raw LaTeX macros such as \\change, \\cite and \\ref, which are artifacts of the source and do not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. It starts after '2-factor-interactions and' and covers the p-factor-interaction clause, the effects hierarchy principle sentence, the Kronecker product representation of τ²R, and the final sentence 'The model matrix for the 2-level factor and the correlation matrix are'. This text belongs to the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page through the equation (26) block and the sentence 'where β_j ... are main effects, β_j ... are 2-factor-interactions and'. On the page, that sentence is the last line, ending at 'and'. The extraction goes on past that point. It adds 'up to the p-factor-interaction β_{2^p-1}', the whole paragraph on effects hierarchy and the Kronecker product representation, and 'The model matrix for the 2-level factor and the correlation matrix are'. None of this is on page 10; it comes from the next page. Everything before that point is faithful, including the headings and the formula.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with 'where β_j i=1,…,p are main effects, β_j j=p+1,… are 2-factor-interactions and' before 'up to the p-factor-interaction'. This text is not on page 11, which begins at 'up to the p-factor-interaction'. It appears to come from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last words 'according to' with 'a meta-analysis of 113 data sets from published experiments \\citep{li2006regularities}. Thus we also use r=1/3 in all the examples. The readers can specify different values for r_1 and r_2 if needed.' None of this is on the page. It belongs to the next page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'up to the p-factor-interaction β_{2^p-1}' and ends mid-sentence at 'according to'. The extraction's formulas match the page: equations 27–30, the tau^2 definitions, and the R expression. The extraction adds text the page does not show at both ends. At the start it includes 'where β_j i=1,…,p are main effects, β_j j=p+1,… are 2-factor-interactions and' before 'up to the p-factor-interaction'. At the end it continues past 'according to' with the meta-analysis of 113 data sets and the sentences 'Thus we also use r=1/3 in all the examples. The readers can specify different values for r_1 and r_2 if needed.' This text is not on page 11. The sentence 'has used r=1/3 … according to' should stop at that point.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: the paragraph 'To specify different prior distributions for β(1) and β(2)...', the sentence 'If the prior knowledge assumes the two responses Z and Y are independent...', and the first part of the sentence 'kang2009bayesian has used r=1/3 (equivalently ζ=1/2) according to'. The page begins at 'a meta-analysis of 113 data sets'. This text comes from the previous page."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'a meta-analysis of 113 data sets...'. The extraction begins earlier, with text that is not on this page: 'To specify different prior distributions...', 'If the prior knowledge assumes...', and the start of the sentence 'kang2009bayesian has used r=1/3 ...'. Those belong to the previous page. The rest of the extraction matches the page in order and content, including the Q(X|η) formula, the point-exchange algorithm paragraphs, and the deletion-function setup. It uses raw LaTeX such as \\section, \\cite and \\emph. That is a notation choice and is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph ('To simplify the notation for d(x), we define v_i... Denote X as the current design...') that is not on this page. The page starts at 'can be derived as'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The algorithm caption 'Exchange-Point Algorithm for Local D-Optimal Design' appears a second time as a stray \\caption after the algorithm environment."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence continues past the page's last line ('It enables the'). The text 'resultant optimal design having replicated design points.' is from the next page."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'can be derived as', followed by Eq. 31, the text, Eq. 32, Algorithm 1, and the remarks paragraph. The remarks paragraph ends at 'It enables the'. The extraction adds a full opening paragraph (the definitions of v_i and M_i, and the X and X_{-i} notation) that is not on this page. It repeats the algorithm caption after the algorithm block. It also completes the last sentence with 'resultant optimal design having replicated design points', which is not on this page. The equations and algorithm steps otherwise match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with the previous page's paragraph and remarks (1)-(4), from 'The Algorithm ... can return different optimal designs' through 'It enables the resultant...'. Only the fragment 'resultant optimal design having replicated design points.' is on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: the x_{4,2}/x_{5,quad} value set, the 2-level factor sentence, the uniform distribution of eta_i, and the effect hierarchy sentence. The page ends at 'have values'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The algorithm caption is duplicated as a stray '\\caption{Algorithm for Global D-Optimal Design}' line after the algorithm environment."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Leftover '\\change{...}' macros wrap x_{5,quad} in the effects list and in the text. The page shows no such markup."
+        }
+      ],
+      "analysis": "The page opens with only the tail of a sentence, 'resultant optimal design having replicated design points.' It then has Section 5.2 with Algorithm 2, a paragraph after the algorithm, Section 6, and Section 6.1. The page ends at 'and x_{4,2} (2nd comparison) and x_{5,quad} (quadratic effect) have values'. The extraction starts with a long block of text from the previous page: the 'Algorithm can return different optimal designs' paragraph and remarks (1)-(4). It ends with content from the next page: the values {-sqrt(1/2), sqrt2, sqrt(1/2)}, the 2-level factor sentence, the uniform distribution sentences, and the effect hierarchy sentence. It also repeats the algorithm caption after the algorithm environment, and it leaves '\\change{}' macros in the text, which the page does not show. The algorithm steps, the section 5.2 text, and the Examples section otherwise match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'Here for the 3-level factors x4 and x5 ... values {-√(3/2),0,√(3/2)}, and x_{4,2} ... have values'. The page starts mid-set at '{-√(1/2), √2, √(1/2)}'. This text comes from the previous page. It also includes a leftover '\\change{}' macro."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "After 'obtain the' the extraction continues with the global D-optimal design paragraphs (Figure arti-global, d_QQ and d_C, the x5=0 points, and so on). None of this is on the page, which ends at 'obtain the'."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with the set {-√(1/2), √2, √(1/2)}, then covers the 2-level factors, the η distribution, Table 1, the run-size paragraph, the efficiency formula (33), Table 2, and the B=500 Latin hypercube paragraph. It ends with 'Based on Algorithm 2, we accumulate frequencies of locally optimal designs and obtain the'. The extraction starts earlier, with text that is not on this page: the 3-level factor sentence and the first half of the second sentence. It also leaves a stray '\\change{x_{5,quad}}' macro in that text. After the cut-off sentence, it continues with a long passage about the global D-optimal designs, Figure arti-global, d_QQ and d_C. That passage is not on the page. The tables and the middle text otherwise match. Equation (33) is shown without its number, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins the paragraph with 'Based on Algorithm \\ref{alg:global}, we accumulate frequencies of locally optimal designs and obtain the'. This text is not on page 16. The page starts at 'global D-optimal designs...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'universally better than $d_C$, thus the proposed design is more robust to different values of $\\bm \\eta$.' The page ends at 'It is clear that d_QQ'. The rest of the sentence is on the next page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure (includegraphics) is placed at the very end of the extraction. On the page it is at the top, above the caption and the text."
+        }
+      ],
+      "analysis": "The page has the figure (two histograms) at the top, then the Figure 2 caption, then body text, the Q(d|η) formula, and more text. The page's text begins mid-sentence with 'global D-optimal designs shown in Figure 3.' The page's last line ends with 'It is clear that d_QQ'. The extraction's body text and formula otherwise match. Three discrepancies: (1) the extraction adds an opening clause that is not on this page; (2) it adds a closing continuation that is not on this page; (3) it puts the figure graphic after all the text, although the figure is at the top of the page above its caption.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text from the previous page that is not on this page: 'for a global optimal design d given η value. Here d(x_i)... Figure shows the histograms... It is clear that d_QQ'. The page's first text line is only 'is universally better than d_C, thus...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page: 'Each design point is replicated 5 times and the overall run is 3^{5-2}×5=135. Figure shows the histogram of the efficiencies between d_QQ and the MA design...'. The page stops at 'Each design point is replicated'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure (the arti_global_doe image) is placed at the very end of the extraction. On the page it is at the top, before the caption and the text."
+        }
+      ],
+      "analysis": "The page opens with Figure 3 (three histograms) and its caption. Below that, a paragraph fragment begins 'is universally better than d_C...', then Section 6.2 follows. The page ends mid-sentence at 'Each design point is replicated'. The extraction begins with several sentences that are not on this page: 'for a global optimal design d given η value... Here d(x_i) is the probability frequency... Figure shows histograms...It is clear that d_QQ'. These come from the previous page. It also continues past the page end with '5 times and the overall run is 3^{5-2}×5=135. Figure ... shows the histogram of efficiencies ... still superior', which belongs to the next page. The figure image appears at the end of the extraction, but on the page it comes first, before the caption. Smaller points: the extraction drops the page's 'Section' reference number (the page renders 'Section ,' with a missing ref) and the '?' citation, which is acceptable. The rest of the text matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction begins with text from the previous page ('Fractional factorial design ... is another commonly used design ... Each design point is replicated') that is not on this page. The page text starts at '5 times and the overall run'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Extraction continues beyond the page end. The page stops at 'One idea is', but the extraction includes 'to generalize the QQ models... future research topic', which belongs to the next page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The subsection headings 'Non-conjugate Prior for η' and 'Multiple QQ Responses' are missing."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image is placed at the end of the extraction, but it is at the top of the page, above its caption. The caption and figure are therefore separated and out of order."
+        },
+        {
+          "kind": "other",
+          "description": "The 'Discussion' heading is rendered as an unnumbered \\section. The page shows it as '7 Discussion'. Also, the citation to chaloner1995bayesian appears as '(?)' on the page, a minor rendering difference."
+        }
+      ],
+      "analysis": "The page opens with Figure 4 (two histograms and a caption). Below it comes the tail of a paragraph that starts at '5 times and the overall run...'. Then come the '7 Discussion' section, the Non-conjugate Prior subsection with its display formula, and the start of the Multiple QQ Responses subsection. The page ends mid-sentence at 'One idea is'. The extraction has several problems. It includes the first part of the fractional-factorial paragraph, which is on the previous page. It continues past the end of this page, running from 'to generalize the QQ models...' through to the last paragraph about future research. It omits the two run-in subsection headings, 'Non-conjugate Prior for η' and 'Multiple QQ Responses'. It puts the figure image after all the text, although the figure is at the top of the page. The caption is at the top, so the caption and image are separated.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Both captions come before both image placeholders. On the page each figure's graphic comes before its caption (Fig 5 graphic, Fig 5 caption, Fig 6 graphic, Fig 6 caption)."
+        }
+      ],
+      "analysis": "The page has two figures. Figure 5 has two bar plots, (a) and (b), with its caption below. Figure 6 has three histograms, (a), (b) and (c), with its caption below. The extraction has both captions with the correct text, including the math. The graphics appear only as includegraphics placeholders, which is acceptable. The extraction puts both captions first and then both graphics. On the page each graphic comes before its own caption, and Figure 5 comes before Figure 6. Because the graphics are placeholders, this misordering is a minor issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'In this paper, we focus… / The proposed method can also be generalized… / For example, a multi-level qualitative response… / One idea is'. The page begins at 'to generalize the QQ models'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Continuous Design' section heading is missing before 'The point-exchange algorithm…'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Acknowledgement' section heading is missing before the funding paragraph."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'to generalize the QQ models in (1) and (2)…'. The extraction opens with several sentences that are not on this page: 'In this paper, we focus…', 'The proposed method can also be generalized…', 'For example, a multi-level qualitative response…' and 'One idea is'. These come from the previous page. The rest of the body text and the equations match the page. The page has a bold 'Continuous Design' heading before 'The point-exchange algorithm…', and the extraction omits it. The page also has an 'Acknowledgement' heading above the funding paragraph, and the extraction omits that too. 'Different QQ Models' is kept as bold text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: \"b=(b_1,...,b_n)'∈[0,1]^n. We assume that F'AF is nonsingular, thus positive definite. For any scalar value of t, define function g(t)\". The page stops at \"Denote B = diag{b1,...,bn} for\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The page's \"Proof of (9)\" and \"Proof of Theorem 1\" headings are missing. The \"Proof.\" labels and the end-of-proof square after the expectation formula are missing too. As a result the Theorem 1 proof text runs straight on from the Proof of (9) derivation."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The page title \"Appendix: Proofs, Derivations, and Extra Table\" is missing."
+        }
+      ],
+      "analysis": "The derivation equations and the expectation form match the page. The extraction omits the page's \"Appendix: Proofs, Derivations, and Extra Table\" title, the \"Proof of (9)\" and \"Proof of Theorem 1\" headings, and the \"Proof.\" labels. It also leaves out the end-of-proof box. The page's last visible line stops at \"Denote B = diag{b1,...,bn} for\". The extraction then adds a continuation that is not on this page: \"b=(b_1,...,b_n)' in [0,1]^n. We assume that F'AF is nonsingular, thus ... positive definite. For any scalar value of t, define function g(t)\". That continuation is spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page ('First we need to show that log det(F'AF)=... concave function of a for a in [0,1]^n. Denote B=diag{...} for b...'). The page starts mid-sentence at 'b = (b1,...,bn)′ ∈ [0,1]^n'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'and a ≤ 1. Then', but the page ends at 'denote a ='. The text after that is not on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading 'Proof of Proposition 1' and the 'Proof.' label are missing from the extraction."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'b = (b_1,...,b_n)′ ∈ [0,1]^n. We assume...'. The extraction instead begins with two sentences that are not on this page ('First we need to show...' and 'Denote B=...'). These look like they come from the previous page. The g(t) derivation, the Jensen's inequality display and 'So we have proved (12)' match the page. The extraction leaves out the heading 'Proof of Proposition 1' and the 'Proof.' label. The math display for m and the Pr derivation match. The page ends at 'denote a =', but the extraction continues with '(1-π)/π and a ≤ 1. Then', which is not on this page. The end-of-proof square is also omitted, though that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'Next develop an upper bound for ...' and 'If π ≥ 1/2, denote a=' (the page starts mid-sentence at '(1 − π)/π and a ≤ 1')."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading 'Proof of Proposition 2' is missing, along with the 'Proof.' lead-in before 'If m>q'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof QED square after the necessary-condition formula is missing."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with '(1 − π(x_i,η))/π(x_i,η) and a ≤ 1. Then'. The extraction starts earlier, with two sentences that are not on this page ('Next develop an upper bound…' and 'If π ≥ 1/2, denote a=…'). The formulas that follow match the page. The extraction omits the QED box at the end of the first proof. It also omits the heading 'Proof of Proposition 2' and the italic 'Proof.' lead-in before 'If m>q'. Raw \\eqref labels replace the rendered equation numbers, which is acceptable. The final chain of inequalities matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof of Theorem 2' heading and the 'Proof.' label are missing from the extraction. The end-of-proof square after the preceding derivation is also missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'with A=diag{a_1..a_n} is a concave function of a ... in [0,1]^n.', 'Denote B=diag{...} ... K=F'AF+ρR_i^{-1}.' and 'Define g(t) as follows.' The page ends after the first line of the proof, at the formula's closing parenthesis."
+        }
+      ],
+      "analysis": "The equations and sentences from 'Thus one sufficient condition for (34)' through the final displayed sum match the page. That includes the 'sum_{i=1}^n' in the necessary condition, which the page also shows. The page then has a 'Proof of Theorem 2' heading and the start of the proof, which breaks off mid-formula after 'log det(sum a_i f(x_i) f(x_i)' + rho R_i^{-1})'. The extraction drops the heading and the 'Proof.' label. It also merges the first proof line into a sentence that continues with text not on this page: 'with A = diag{...} is a concave function...', 'Denote B = ...', and 'Define g(t) as follows.' That text comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with 'We only need to show that log det(F'AF+ρR_i^{-1}) = log det(sum ... + ρR_i^{-1})', which is not on this page. The page starts at 'with A = diag{...} is a concave function of a'. This sentence appears to come from the previous page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading 'Proof of the deletion function (31)' is missing between the first proof and the second."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' label that starts the second proof is missing, and so is the end-of-proof square (□) closing the first proof."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'with A = diag{...} is a concave function of a...'. The extraction instead begins with 'We only need to show that log det(F'AF+ρR_i^{-1}) = log det(sum ...)', a sentence from the previous page that this page does not show. The g(t) derivation, the eigenvalue expression and the deletion-function determinant formulas match the page. The extraction drops the section heading 'Proof of the deletion function (31)', the 'Proof.' label that opens the next proof, and the end-of-proof square after the first proof.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The heading 'Shortcut formulas for M_{i,-j}.' is missing. The extraction goes from 'The deletion function ... obtained.' straight to the 'Denote M_{i,-j}...' paragraph."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading 'Proof of Δ(x, x_i) in (32).' is missing before the 'Denote F^* ...' paragraph."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' labels at the start of both proofs are missing, as are the end-of-proof square symbols (after the deletion function sentence and after the shortcut formula)."
+        }
+      ],
+      "analysis": "The page has two section headings, 'Shortcut formulas for M_{i,-j}.' and 'Proof of Δ(x,x_i) in (32).', plus 'Proof.' labels and end-of-proof squares. The extraction leaves out all of these. The body text and equations otherwise match the page. The equation reference appears as \\eqref{eq:deletion}, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading 'Proof of update formulas M_i^* for i=0,1,2' is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' label that begins the new proof is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof square (QED) after 'Thus Δ(x,x_i) is computed as in (32)' is missing."
+        }
+      ],
+      "analysis": "The equations match the page, including the Δ1 and Δ2 definitions, the S_i definitions, the M_0^* inversion and the final update expression. The extraction leaves out the QED square after 'Thus Δ(x,x_i) is computed as in (32)'. It also leaves out the bold section heading 'Proof of update formulas M_i^* for i = 0,1,2' and the italic 'Proof.' that starts the next proof. The extraction does include the sentence 'Use the same notation...', 'It is straightforward to derive' and the 'For simpler notation' sentence.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The QED square (□) shown at the end of the formula block is missing from the extraction."
+        }
+      ],
+      "analysis": "The intro sentence, both update formulas for M_1^* and M_2^* and the section heading all match the page. The terms, signs and arguments agree, and the line breaks fall at the same places. The page also shows a QED square (□) at the right end of the formula block, and the extraction omits it. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [],
+      "analysis": "I compared the extracted table with the page row by row. The 72 rows, the x1–x5 design columns and the five frequency columns (D_QQ ρ=0, D_QQ ρ=0.3, D_G, D_L, D_n) all match the page, including the spot-checked zeros and twos. The caption text matches. The 'Table A1:' label is replaced by a LaTeX caption with a label, which is acceptable. I found no missing or spurious content and no ordering problems.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 29,
+    "extracted": 29,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 28,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

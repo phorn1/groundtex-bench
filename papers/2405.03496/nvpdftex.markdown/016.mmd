@@ -1,0 +1,41 @@
+## 4 Efficient market making strategies with varying liquidity
+
+### 4.1 Introduction
+
+In most academic papers on market making, liquidity at the bid and the offer is assumed to be constant. However, this simplification can be detrimental when fluctuations in liquidity are significant. In reality, liquidity experiences fluctuations: there are periods of high liquidity as well as periods of low liquidity. Moreover, there may be times when buyers significantly outnumber sellers, or vice versa, underscoring the fundamental role of market makers. Despite the practical relevance of these variations, they have largely been overlooked in the existing literature on market making. Notable exceptions include the MRR model discussed in [11], which explores autocorrelation in the signs of trades, and the more recent paper [9], which employs a Markov- modulated Poisson process to capture these dynamics.
+
+Our objective in this section is twofold. First, we examine the use of Hawkes processes for modeling liquidity dynamics - an approach that might seem natural to many scholars and practitioners. However, this method leads to equations of high dimensionality, thereby making the use of Hawkes processes for modeling liquidity impractical for the stochastic optimal control problems at hand. Second, we suggest that Markov-modulated Poisson processes represent a compelling alternative, capable of capturing the stochastic dynamics of liquidity while avoiding the dimensionality issues that hamper models based on Hawkes processes.<sup>12</sup>
+
+### 4.2 Hawkes models for liquidity and the curse of dimensionality
+
+#### 4.2.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+Throughout Section 3, we assumed \(\lambda_t^{0,1}\) and \(\lambda_t^{1,0}\) were constant. Instead, it is natural to assume that \((\lambda_t^{0,1})_{t\in\mathbb{R}+}\) and \((\lambda_t^{1,0})_{t\in\mathbb{R}+}\) are stochastic processes impacted by trades themselves. In a typical Hawkes setting,<sup>13</sup> we can assume that
+
+\(\left\{\begin{array}{ c }
+d\lambda_t^{0,1}=-\kappa(\lambda_t^{0,1}-\lambda_\infty^{0,1})dt+\kappa\mathfrak{m}\int_{z\in\mathbb{R}}J^{0,1}(dt,dz) \\
+d\lambda_t^{1,0}=-\kappa(\lambda_t^{1,0}-\lambda_\infty^{1,0})dt+\kappa\mathfrak{m}\int_{z\in\mathbb{R}}J^{1,0}(dt,dz)
+\end{array}\right.\)
+
+with \(\kappa>0\) and 0_\<_m_\<_1.
+
+Assuming that the price process is a geometric Brownian motion with drift,<sup>14</sup> i.e. \(dS_t=\mu S_tdt+\sigma S_tdW_t\), \(Y_t=(q_t^1-q_0^1)S_t\) has the dynamics
+
+\(dY_t=\mu Y_tdt+\sigma Y_tdW_t+\int_{z\in\mathbb{R}_+^*}z\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right)\)
+
+and we see therefore that \((Y_t,\lambda_t^{0,1},\lambda_t^{1,0})_{t\in\mathbb{R}_+}\) is Markovian.
+
+The stochastic optimal control problems (2) write therefore
+
+\(sup_{\left(\delta^{0,1},\delta^{1,0}\right)\in\mathcal{A}}\mathbb{E}\big[\int_0^T\big\{\int_{z\in\mathbb{R}_+^*}\big(z\delta^{0,1}(t,z)\Lambda^{0,1}(t,z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)\Lambda^{1,0}(t,z,\delta^{1,0}(t,z))\big)m(dz)\big\}dt\)<br>
+\(+\int_0^T\mu Y_tdt-\frac{\gamma}{2}\sigma^2\int_0^TY_t^2dt\big].\)(35)
+
+For a given \(\gamma\), we associate with (35) a value function \(\theta:[0,T]\times\mathbb{R}\times\mathbb{R}_+^*\times\mathbb{R}_+^*\rightarrow\mathbb{R}\) and the following
+
+<sup>12</sup>Deterministic fluctuations of liquidity, such as those linked to intraday patterns, can be incorporated without increasing modeling complexity.
+
+<sup>13</sup>More complex settings can be considered but they all suffer from the curse of dimensionality.
+
+<sup>14</sup>The extensions of Section 3 can of course be considered but we go back to the simplest price model for the sake of parsimony.
+
+16

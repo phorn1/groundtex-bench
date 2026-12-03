@@ -1,0 +1,35 @@
+The ANN requires a learning process to adjust the weights and biases of the connections, which incurs a computational cost. Algorithms such as gradient descent (GD), stochastic gradient descent (SGD), adaptive gradient descent (AdaGrad), and root mean square propagation (RMSprop) are commonly used to minimize the loss function Aggar (2018); Duchi (2011); Kingma (2917).
+
+Loss functions are critical in the training and validation stages, as they minimize the difference between the system state predicted by the model and the actual state, allowing for correct fit of the model parameters, i.e., weights and biases. For regression problems, the mean square error is typically used, while binary cross-entropy is an appropriate cost function for binary classification problems.
+
+### K-Nearest Neighbors
+
+The K-Nearest Neighbors (KNN) algorithm is a supervised learning technique commonly used in classification and regression problems. In the context of reliability, KNN can be applied to make predictions related to the probability of failure or lifetime of a system based on historical data of similar failures. An example would be the prediction of the remaining lifetime of electronic devices under accelerated stress conditions, where machine learning models such as KNN are used to estimate the reliability of electronic components with high levels of accuracy [21].
+
+Using KNN, a system is classified based on data from other similar systems (neighbors). If a majority of the nearby neighbors have failed under similar conditions, the algorithm predicts that the system is also at risk of failure. The aim is to assign an unclassified point \({\bf x}\), i.e., a given configuration of component states, to the class state of the system represented by a majority of its \(K\)-nearest neighbors. To do this, the distance between the point of interest \({\bf x}\) and each point \({\bf x}_{i}\) in the data set, \(d({\bf x},{\bf x}_{i})\) is calculated. The \(K\) nearest neighbors are selected, that is, those points that minimize the distance \(d({\bf x},{\bf x}_{i})\). Finally, the majority class of the state of the system is determined among the nearest neighbors; the system state, \(\hat{Y}\in Y\), for point \({\bf x}\) will be the one that appears most frequently among the \(K\) neighbors.
+
+The choice of the parameter \(K\) has a significant influence on the performance of the model [22; 23; 24]. The importance of normalizing the data is also highlighted since the KNN algorithm is sensitive to the scale of the variables. This algorithm is simple to implement and easy to understand [25], but it can have a high computational cost if working with large datasets due to the calculation of distances.
+
+To choose the parameter \(K\) correctly, there are several alternatives, such as opting for an odd value of \(K\), which would avoid possible ties in the proportions of membership in each class. The leave-one-out or \(K\)-fold cross-validation technique consists of dividing the data set into \(K\) subsets, using \(K-1\) of these to train the model and the remaining subset to evaluate performance. This process is repeated \(K\) times and the model performance is averaged for different values of \(K\). Another option is to try different values of \(K\), apply the method to sample points whose classification is known and select the value of \(K\) that minimizes the classification error.
+
+Empirically, one can highlight the square root rule of the data set size, which suggests that \(K\) should be approximately equal to the square root of the total size of the dataset. In KNN algorithms, the choice of the distance metric directly affects how the proximity between points in the feature space is calculated, which in turn influences classification decisions. The Euclidean distance is the most common metric; however, the Manhattan distance can also be used. Finally, we can mention the Minkowski distance, which generalizes the two previous ones and whose expression is given by
+
+\[d({\bf x},{\bf x}_{i})=\left(\sum_{i=1}^{n}|{\bf x}-{\bf x}_{i}|^{q}\right)^{1 /q}.\]
+
+When \(q=2\), it is equivalent to the Euclidean distance, and when \(q=1\), it is equivalent to the Manhattan distance.
+
+### Random Forest
+
+Random Forest (RF) is a powerful ML technique that has been applied in the field of reliability engineering to improve failure prediction, risk assessment, and maintenance decision-making. Its ability to handle complex, high-dimensional data, as well as providing insight into the most relevant factors affecting system reliability, makes it a particularly valuable tool in real-world applications. Several scientific studies have explored the use of RF in reliability engineering; for example, to predict failures in semiconductor manufacturing equipment, demonstrating the high accuracy and robustness of the algorithm in handling complex operational data [26], and to estimate product failures and warranty costs, highlighting the effectiveness of the model in analyzing warranty claims data and in projecting future costs based on historical failure data [27].
+
+In the reliability domain, RF is based on the construction of multiple independent and uncorrelated decision trees Breiman (2001). Each tree is trained using a random portion of the training dataset and a random subset of component states at each split of the tree. This process, known as bagging or bootstrap aggregating, helps reduce model variance and prevent overfitting. Once all decision trees are trained, the RF algorithm makes predictions by combining the individual predictions from each tree. In classification problems, a majority voting strategy is used: the system state that receives the most votes among all trees is selected as the final prediction. The RF predictor is defined as the average of the predictions from \(B\) independent decision trees, each trained on a randomly selected dataset:
+
+\[\hat{Y}=\frac{1}{B}\sum_{i=1}^{B}T_{b}({\bf x}_{i}),\]
+
+where \(B\) is the total number of trees in the forest, and \(T_{b}\) is the \(b\)-th decision tree. In the computational implementation, each tree is built following a detailed procedure:
+
+1. Subset selection: Training samples of component states are randomly selected, with replacement, for each tree.
+2. Node splitting: Nodes in each tree are split using the best possible partition within a random subset of component states, optimizing a purity criterion. The most common measure for classification is the Gini impurity or information gain (based on entropy) \[G(p)=1-\sum_{k=1}^{K}p^{2}_{k},\] where \(p_{k}\) is the proportion of examples at the node that belongs to class \(k\), and \(K\) is the total number of classes. Splitting of each node is done in such a way as to minimize impurity.
+3. Tree growth: Trees are expanded to the maximum allowed size, without pruning except for explicit constraints such as maximum depth or minimum number of samples per leaf.
+
+The component state importance is based on the sum of the Gini impurity reduction, weighted by the number of samples arriving at each node, and averaged across all trees.

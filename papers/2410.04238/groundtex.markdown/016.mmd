@@ -1,0 +1,25 @@
+(b) Transform the data to a reduced set denoted $\{{\bf Z}_{\text{test}}, {Y_{\text{test}}}\}_{ n_2 \times p_0}$, with $p_0 < p$, and ${\bf Z}_{\text{test}} = {\bf U}_{\text{test}} \boldsymbol{\Gamma}_{\text{train}}$, where $\boldsymbol{\Gamma}_{\text{train}}$ is $p \times p_0$.
+
+(c) Let ${\bf x}_{0,\text{test}}$, a particular configuration of states of the components of the system in the test dataset. Let ${\bf z}_{0,\text{test}}=\left({\bf x}_{0,\text{test}}-(\mu_1, \mu_2, \ldots, \mu_p)\right){\boldsymbol\Sigma}_0^{-1}{\boldsymbol\Gamma}_{\text{train}}$, and let us build a local-logistic model. Then, for ${\bf z}_{\text{test}}$ such that $\|{\bf z}_{\text{test}}- {\bf z}_{0,\text{test}}\| < h_{CV}$, the fitted model is given by
+
+$$\widetilde{R}_{CV}({\bf z}_{\text{test}})= \frac{e^{ (1,({\bf z}_{\text{test}}-{\bf z}_{0,\text{test}})^t){\bf\widehat{b}}_{\text{test}}}}{1+e^{ (1,({\bf z}_{\text{test}}-{\bf z}_{0,\text{test}})^t){\bf\widehat{b}}_{\text{test}}}},$$
+
+with ${\bf\widehat{b}}_{\text{test}} =(\widehat{b}_0,\widehat{b}_1,\ldots, \widehat{b}_{p_0})^t$ vector of coefficients obtained using $h_{CV}$.
+
+(d) Let ${\bf x}_{0,\text{test}}$ such that $\|({\bf x_{\text{test}}- {\bf x}_{0,\text{test}}) {\boldsymbol\Sigma}_0^{-1} {\boldsymbol\Gamma}_{\text{train}}}\| < h_{CV}$, then the local-logistic model in the state space of components is estimated by
+
+$$\widehat{R}^*_{CV}({\bf x}_{\text{test}})= \frac{e^{(1,({\bf x}_{\text{test}}-{\bf x}_{0,\text{test}})^t){\widehat{\beta}_{\text{test}}}}}{1+e^{(1,({\bf x}_{\text{test}}-{\bf x}_{0,\text{test}})^t){\widehat{\beta}_{\text{test}} }}},$$
+
+where the vector of estimated coefficients $\widehat{\beta}_{\text{test}}$ is
+
+$$\begin{aligned}\widehat{\beta}_0&=&\widehat{b}_0,\\ \widehat{\beta}_j&=&\sigma_j^{-1}\boldsymbol{\Gamma}_{j\cdot} \widehat{\bf b}_{-0}, \hspace{0.5cm} j=1,2,\ldots, p;\end{aligned}$$
+
+where we denote $\boldsymbol{\Gamma}_{j\cdot}$ the $j$th row of matrix $\boldsymbol{\Gamma_{\textbf{train}}}$, and $\widehat{\bf b}_{-0}=(b_1,\ldots, b_{p_0})^t$.
+
+(e) Define $\widehat{R}_{CV}^*({\bf x}_{i,\text{test}})=\frac{e^{b_0}}{1+e^{b_0}}$, for $i=1,2, \ldots, n_2$. Use the isotonization algorithm described in (30) to isotonize these estimated values and then obtain the estimated reliability for the $i$th configuration of states of components, that is $\widehat{R}_{CV}({\bf x}_{i,\text{test}})$, $i=1,2,\ldots, n_2$.
+
+(f) Labeled train data analyzed using the ROC curve to compute the ($AUC$) as in (1), and evaluate the model.
+
+## 4 Numerical Results
+
+In this section, we present a simulation study of several systems, along with an application to a real data set. These analyses demonstrate the strong performance of the FA-LR-IS

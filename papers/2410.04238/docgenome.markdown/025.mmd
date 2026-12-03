@@ -1,0 +1,42 @@
+\begin{enumerate}
+	\item We split the sample into training and test sets (Step 1.).
+	\item Using the training data, we proceeded as follows:
+	\begin{enumerate}
+		\item{\bf Data normalization} (Step 2(a)). Since the scales of the sensor measurements vary, it was necessary to normalize the data to avoid the influence of variables with larger scales and ensure comparability.
+		\item{\bf Factor analysis} (Step 2(b)): This step involved:
+		\begin{enumerate}
+			\item Examining possible correlations. The correlation matrix with all variables is shown in Figure \ref{cormat}. Some sensor groups, such as the intermediate group, show high positive correlations within the group.
+			\begin{figure}[ht!]
+\centering
+					\includegraphics[width=0.7\textwidth]{correlationmatrix.png}
+\caption{Correlation matrix.\label{cormat}}
+			\end{figure}
+			\item Determining the appropriate number of factors. Using the R package {\it psych} \cite{Revelle}, we determined the number of factors to extract, based on a {\it scree} plot (Figure \ref{screeplot.png}).
+			\begin{figure}[ht!]
+\centering
+					\hspace*{-10pt} \includegraphics[width=0.7\textwidth]{screeplot.png}
+\caption{Scree plot. \label{screeplot.png}}
+			\end{figure}
+			\item Conducting the factor analysis. We used the {\it fa} function from the {\bf \it psych} package to perform an exploratory factor analysis of latent variables using maximum likelihood. The correlation matrix was decomposed into eigenvalues and eigenvectors, estimating the commonalities for each variable across the first five factors. Factor loadings and interfactor correlations were also obtained. 
+		\end{enumerate}
+		\item{\bf Local-logistic estimation}. We then fitted a local-logistic model in the space of the first five factors, $p_0=5$ (Step 2(d)), and back-transformed the results to the original feature space, $p=50$ (Step 2(e)). The bandwidth parameter was estimated through cross-validation (Step 2(c)). We now had a model that predicts the probability that the machine is functioning (reliability function) based on the sensor values. 
+		\item{\bf Classification} (Step 2(g)). After estimating the probabilities with the logistic regression model, we translated these probabilities into classes or categories. For this, we used the classification obtained via the $\widehat{AUC.png}$, see (\ref{eq:AUC.png}).
+
+	\end{enumerate}
+	\item Working with the test dataset:
+	\begin{enumerate}
+		\item{\bf Normalize the data} (Step 3(a)). 
+		\item{\bf Transform the data to a reduced set} (Step 3(b)).
+		\item{\bf Local-logistic estimation}. Steps 3(c-d-e).
+
+		We applied the same model used to predict the reliability function to the test dataset.
+		\item{\bf Classification} (Step 3(f)). We classified the observations in the test set using the same method as with the training set.
+
+	\end{enumerate}
+
+	\item{Metrics}: All previous steps generated results to compute error metrics on the training dataset. We calculated these error metrics using the test dataset, fitting the local logistic model and applying the bandwidth obtained in Step 2(c) on the training data. The test set was classified following the procedure in Step 3(f).
+
+\end{enumerate}
+
+In addition to the proposed algorithm, we also executed the ANN, KNN, and RF algorithms using the same sample split and parameters as in the simulations. Table \ref{realestest} shows the error metrics calculated on the test dataset. We observe that the ANN algorithm yields the highest sensitivity, accuracy, and F1-score, while KNN and RF show the highest Specificity and TPV. The proposed algorithm shows high values comparable to the other ML algorithms, except for specificity, where it underperforms relative to ANN.
+

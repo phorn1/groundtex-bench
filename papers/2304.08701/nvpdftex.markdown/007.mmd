@@ -1,0 +1,33 @@
+## 3.2 Regularity Conditions
+
+Let _m_ be the number of distinct design points in the design matrix **_X_**, _n<sub>i</sub>_ be the number of repeated point **_x_**_<sub>i</sub>_ in **_X_** for _i_=1_,...,m_. Thus \(n=\sum_{i=1}^mn_i\) and \(n_i\ge 1\) for _i_=1_,...,m_. First, it is necessary that \(m\ge q\) for the linear regression model to be estimable under the noninformative priors. The if-and-only-if condition for \(\mathbf{F}'\mathbf{W}_0\mathbf{F}\) to be nonsingular is that \(\text{rank}(\mathbf{F}'\mathbf{W}_0\mathbf{F})\ge q\). If \(m\ge q\) and \(\pi(\mathbf{x}_i,\unknown)\in(0,1)\) for _i_=1_,...,m_, then \(\mathbf{F}'\mathbf{W}_i\mathbf{F}\) for _i_=0_,_1_,_2 are all nonsingular and thus positive definite. To make sure \(\pi(\mathbf{x}_i,\unknown)\in(0,1)\) for _i_=1_,...,m_, it is sufficient to assume that \(\unknown\) is finitely bounded. This condition is typically used for the frequentist _D_-optimal design for GLMs. For instance, Woods et al. (2006) suggested using the centroids of the finite bounded space of \(\unknown\) to develop the local _D_-optimal design for GLMs. Dror and Steinberg (2006) clustered different local _D_-optimal designs with \(\unknown\) randomly sampled from its bounded space.
+
+The if-and-only-if condition for \(\mathbf{F}'\mathbf{V}_1\mathbf{F}\) and \(\mathbf{F}'\mathbf{V}_2\mathbf{F}\) being nonsingular is
+
+\(\sum_{i=1}^mI(\sum_{j=1}^{n_i}Z_{ij}>0)\ge q\text{and}\sum_{i=1}^mI(\sum_{j=1}^{n_i}Z_{ij}<n_i)\ge q,\) (13)
+
+where _Z<sub>ij</sub>_ is the _j_th random binary response at the unique design point **_x_**_<sub>i</sub>_ and \(I(\cdot)\) is the indicator function. In the following, we discuss how to choose sample sizes _n<sub>i</sub>_ and _n_ under two scenarios (i) _m_=_q_ and (ii) _m\>q_.
+
+**Proposition 1.** _Assume m_=_q. Both_ \(\mathbf{F}'\mathbf{V}_1\mathbf{F}\) _and_ \(\mathbf{F}'\mathbf{V}_2\mathbf{F}\) _are nonsingular if and only if_ \(I(0<\sum_{j=1}^{n_i}Z_{ij}<n_i)=1\) _for i_=1_,_2_,...,m. For any given_ \(\kappa\in(0,1)\)_, a sufficient condition on n<sub>i</sub> for_ \(Pr(0<\sum_{j=1}^{n_i}Z_{ij}<n_i)\ge\kappa\) _is_
+
+\(n_i\ge 1+\left\lceil\frac{log(1-\kappa)}{log\left(max\left\{\pi(\mathbf{x}_i,\unknown),1-\pi(\mathbf{x}_i,\unknown)\right\}\right)}\right\rceil\text{\textit{for}}i=1,2,\dots,m,\) (14)
+
+_and a necessary condition is_
+
+\(n_i\ge\left\lceil\frac{2log\left(\frac{1-\kappa}{2}\right)}{log\pi(\mathbf{x}_i,\unknown)+log(1-\pi(\mathbf{x}_i,\unknown))}\right\rceil\text{\textit{for}}i=1,2,\dots,m.\) (15)
+
+**Proposition 2.** _Assume m\>q. To make both_ \(\mathbf{F}'\mathbf{V}_1\mathbf{F}\) _and_ \(\mathbf{F}'\mathbf{V}_2\mathbf{F}\) _nonsingular with large probability, or equivalently,_
+
+\(\mathbb{E}\left\{\sum_{i=1}^mI(\sum_{j=1}^{n_i}Z_{ij}>0)\right\}\ge q\text{\textit{and}}\mathbb{E}\left\{\sum_{i=1}^mI(\sum_{j=1}^{n_i}Z_{ij}<n_i)\right\}\ge q,\)
+
+(_i)_ _a sufficient condition is_
+
+\(n_0\ge max\left\lceil\left\{1,\frac{log(1-q/m)}{log(1-\pi_{min})},\frac{log(1-q/m)}{log\pi_{max}}\right\}\right\rceil,\) \(\text{(16)}\)
+
+_which is the same as_
+
+\(n\ge\left\lceil m\cdot max\left\{1,\frac{log(1-q/m)}{log(1-\pi_{min})},\frac{log(1-q/m)}{log\pi_{max}}\right\}\right\rceil,\) \(\text{(17)}\)
+
+_where n_<sub>0</sub>=min{_n_<sub>1</sub>_,...,n<sub>m</sub>_}_,_ \(\pi_{min}=min_{i=1}^m\pi(\mathbf{x}_i,\unknown)\)_,_ \(\pi_{max}=max_{i=1}^m\pi(\mathbf{x}_i,\unknown)\) _and **x**<sub>i</sub>’s are_
+
+7

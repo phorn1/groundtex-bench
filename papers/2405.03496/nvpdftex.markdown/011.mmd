@@ -1,0 +1,41 @@
+## 3.4 Beyond stochastic volatility models: the use of a simple Markovian Hawkes framework
+
+### 3.4.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+Beyond stochastic volatility models, there exists a rich landscape of alternative frameworks for price dynamics, especially those emerging from the field of market microstructure. One prominent category of these models extensively utilizes Hawkes processes to capture the self-exciting nature of market events and their influence on asset prices. These models provide a distinct perspective on price evolution in financial markets and can more effectively capture certain stylized facts, like time reversal asymmetries, compared to traditional stochastic volatility models (see [11]).
+
+In what follows, we propose one of the simplest pure jump models, which relies on Hawkes processes for the price dynamics. Mathematically, the dynamics of \((S_t)_{t\in\mathbb{R}_+}\) writes as follows:<sup>7</sup>
+
+\(dS_t=S_t\int_{\eta\in\mathbb{R}}\eta\bar{J}(dt,d\eta)\)
+
+where \(\bar{J}\) is a marked point process with dynamic kernel \(\bar{\lambda}_t\zeta(d\eta)\) with \(\zeta\) the probability measure of jump sizes in relative value (assumed to be such that \(\int_{\eta\in\mathbb{R}}\eta\zeta(d\eta)=0\)) and \((\bar{\lambda}_t)_{t\in\mathbb{R}_+}\) following the dynamics<sup>8</sup>
+
+\(d\bar{\lambda}_t=-\beta(\bar{\lambda}_t-\bar{\lambda}_\infty)dt+\beta\mathfrak{n}\int_{\eta\in\mathbb{R}}\bar{J}(dt,d\eta)\)
+
+with \(\bar{\lambda}_0\) higher than the long-term limit \(\bar{\lambda}_\infty\) in the absence of jumps, \(\beta>0\) controlling the memory of the process and \(\mathfrak{n}\in(0,1)\) corresponding to the percentage of price moves that are purely endogenous.
+
+As above, we introduce \(Y_t=(q_t^1-q_0^1)S_t\) and observe that the pair \((Y_t,\bar{\lambda}_t)_{t\in\mathbb{R}_+}\) is Markovian since
+
+\(dY_t=Y_t\int_{\eta\in\mathbb{R}}\eta\bar{J}(dt,d\eta)+\int_{z\in\mathbb{R}_+^*}z\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right).\)
+
+and (2) writes therefore as
+
+\(sup_{\left(\delta^{0,1},\delta^{1,0}\right)\in\mathcal{A}}\mathbb{E}\big[\int_0^T\big\{\int_{z\in\mathbb{R}_+^*}\big(z\delta^{0,1}(t,z)\Lambda^{0,1}(z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)\Lambda^{1,0}(z,\delta^{1,0}(t,z))\big)m(dz)\big\}dt\)<br>
+\(-\frac{\gamma}{2}\int_0^T\bar{\lambda}_t\bar{\eta}^2Y_t^2dt\big],\)(19)
+
+where \(\bar{\eta}=\left(\int_{\eta\in\mathbb{R}}\eta^2\zeta(d\eta)\right)^\frac{1}{2}\).
+
+For a given \(\gamma\), we associate with (19) a value function \(\theta:[0,T]\times\mathbb{R}\times\mathbb{R}_+^*\rightarrow\mathbb{R}\) and the following Hamilton- Jacobi-Bellman equation:
+
+\(\left\{\begin{array}{ c }
+0=\partial_t\theta(t,y,\bar{\lambda})-\frac{\gamma}{2}\bar{\lambda}\bar{\eta}^2y^2-\beta(\bar{\lambda}-\bar{\lambda}_\infty)\partial_\bar{\lambda}\theta(t,y,\bar{\lambda})+\bar{\lambda}\int_{\eta\in\mathbb{R}}(\theta(t,y(1+\eta),\bar{\lambda}+\beta\mathfrak{n})-\theta(t,y,\bar{\lambda}))\zeta(d\eta) \\
+\theta(T,y,\lambda)=0,
+\end{array}\right.\) (20)
+
+where _H_<sup>0_,_1</sup> and _H_<sup>1_,_0</sup> are defined as above.
+
+<sup>7</sup>In this model, we consider zero drift.
+
+<sup>8</sup>Power law kernels may be more realistic than exponential ones, but they do not lead to Markovian setups.
+
+11

@@ -1,0 +1,29 @@
+_the unique design points;_
+
+_(ii)_ _a necessary condition is_
+
+\(n_0\ge\left\lceil max\left\{1,\frac{log(1-q/m)}{log(1-\pi_{max})},\frac{log(1-q/m)}{log\pi_{min}}\right\}\right\rceil\) \(\text{(18)}\)
+
+_which is the same as_
+
+\(n\ge\left\lceil m\cdot max\left\{1,\frac{log(1-q/m)}{log(1-\pi_{max})},\frac{log(1-q/m)}{log\pi_{min}}\right\}\right\rceil.\) \(\text{(19)}\)
+
+Proposition 1 gives a sufficient condition on the lower bound of _n<sub>i</sub>_ when saturated design (_m_=_q_) is used. Under the sufficient condition, the nonsingularity of **_FV_**<sub>1</sub>**_F_** and **_FV_**<sub>2</sub>**_F_** holds with a probability larger than \(\kappa^m\). For Example 1 in Section 1, suppose that if the possible values of _x_ can only be -1_,_0_,_1, then _m_=_q_=3. Let \(\unknown=(1,1)'\). If \(\kappa=0.5\), then the numbers of replications for _x_=-1_,_0_,_1 need to satisfy \(n_1\ge 2\), \(n_2\ge 4\), and \(n_3\ge 7\), respectively. If \(\kappa=0.9\), then \(n_1\ge 5\), \(n_2\ge 9\), and \(n_3\ge 20\). Proposition 1 is useful in Step 1 to construct the initial design in Algorithm 2 in Section 5.
+
+Proposition 2 provides one sufficient condition and one necessary condition when _m\>q_ on the smallest number of replications and the overall run size. But these conditions only examine the nonsingularity of the two matrices with large probability, which is weaker than Proposition 1. For given \(\unknown\) value, Algorithm 2 in Section 5.1 can return the local _D_-optimal design. Proposition 2 can be useful to check the local _D_-optimal design, as \(\pi_{min}\) and \(\pi_{max}\) depend on \(\unknown\). Take the artificial example in Section 6.1 for instance. The local _D_-optimal design for \(\rho=0\) (Table A1 in Appendix A2) has _m_=50 unique design points and there are _q_=22 effects. According to Proposition 2, the sufficient condition requires \(n_0\ge 7\) and the necessary condition requires \(n_0\ge 1\). The local _D_- optimal design in Table A1 only satisfies the necessary condition. To meet the sufficient condition _n_ has to be much larger. For the global optimal design considering all possible \(\unknown\) values, Proposition 2 can provide some guidelines for the design construction when \(\unknown\) is varied in a relatively small range.
+
+## 4 Optimal Design under Conjugate Priors
+
+When prior information for parameters \(\unknown^{(1)}\), \(\unknown^{(2)}\), and \(\unknown\) is available, it would be desirable to consider the optimal design under the informative priors. In this section, we detail the proposed Bayesian _D_-optimal design using the conjugate priors.
+
+### 4.1 Design Criterion
+
+For the parameters \(\unknown^{(1)}\) and \(\unknown^{(2)}\), the conjugate priors are normal distribution since _Y_|_Z_ follows normal distribution. Thus we consider their priors as
+
+\(\unknown^{(1)}\sim N(\mathbf{0},\tau^2\mathbf{R}_1),\unknown^{(2)}\sim N(\mathbf{0},\tau^2\mathbf{R}_2).\)
+
+where \(\tau^2\) is the prior variance and **_R_**_<sub>i</sub>_ is the prior correlation matrix of \(\unknown^{(i)}\) for _i_=1_,_2. Here we use the same prior variance \(\tau^2\) only for simplicity. The matrix **_R_**_<sub>i</sub>_ can be specified flexibly such as using \((\mathbf{F}'\mathbf{F})^{-1}\), or those in Joseph (2006) for factorial designs.
+
+For the parameters \(\unknown\), we choose the conjugate prior derived in Chen and Ibrahim (2003). It
+
+8

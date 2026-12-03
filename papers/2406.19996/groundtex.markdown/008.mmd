@@ -1,0 +1,21 @@
+![](image)
+
+(a)
+
+![](image)
+
+(b)
+
+Figure 4: (a) Heat map colorized to represent the number of skips for particular combinations of sample size and P-Value. Results were averaged across 25 repetitions for each configuration. (b) Approximate Pareto front when treating each simulation as a multi-objective optimisation problem, seeking to minimize error and maximise skips. Pareto inferior combinations are included in grey as candidates and an inset that ignores outliers is provided.
+
+PC, taking each ancilla bit measurement as an independent Bernoulli trial and then approximating the Binomial distribution with a normal distribution, it is possible to rearrange the expression for margin of error into,
+
+$$n=\frac{Z^2 p(1-p)}{E^2},$$
+
+where $n$ is the required number of samples, $Z$ refers to the Z-score for a particular confidence interval, $p$ is the probability of measuring $0$ for the ancilla and $E$ is the acceptable error margin. The worst case scenario of $p=0.5$ was then used in conjunction with a $95\%$ confidence interval and $5\%$ error margin.
+
+Figure 4a demonstrates how variations in user-defined parameters affect skip frequencies for the TGV, averaging results over 25 iterations for each setup. Notably, by definition setting a higher P-value threshold inherently increases the risk of erroneously dismissing the null hypothesis, this manifests as a lower frequency of skips. Consequently, the highest frequency of skips is typically observed for the lowest P-value. This can be accompanied with some degree of instability, where there is a small but non-zero chance of the simulation terminating early due to large oscillations, unless using a very large sample size. Similarly, as indicated by the collection of lower skips at the top of Figure 4a, increasing sample size generally decreases skips, likely due to a more representative sample improving the detection of statistical anomalies.
+
+However, these trends are not strictly linear and may include some localised deviations. Adjusting parameters to increase skip frequency does not always produce a directly proportional rise in skips, likely due to the intricate interplay between the PC scheme and underlying fluid dynamics. For example, introducing a higher number of initial skips initially can result in increased flow fluctuations, which may subsequently require increased pressure recalculations. Nevertheless, precisely defining this correlation is not entirely relevant as the key insight here is that variations in skip count tend to be minor, suggesting that the method is resilient to changes in parameter settings.
+
+This is further demonstrated by exploring the problem state space and approximating the Pareto front as done in Figure 4b. This approach frames the task as a multi-objective optimization problem, aiming to maximize the number of skips while concurrently minimizing error. The tight clustering of points in the low error region close to the Pareto front suggest that large oscillations are rare. Indeed significantly large errors occur for only approximately 4 candidate solutions out of 1500 total simulations (i.e. 25 iterations each for 60 combinations of sam

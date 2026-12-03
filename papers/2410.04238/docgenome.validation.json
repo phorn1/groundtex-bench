@@ -1,0 +1,468 @@
+{
+  "markdown": "out/papers/2410.04238/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 36,
+    "wrong_text": 4,
+    "wrong_structure": 3,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author names (María Luz Gámiz, Fernando Navas-Gómez, Rafael Nozal-Cañadas, Rocío Raya-Miranda *) and their affiliations are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The date 'October 29, 2026' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote 'Corresponding author: rraya@ugr.es' is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Stray LaTeX leftovers ('\\maketitle', '} \\fi') appear in the extraction and are not on the page."
+        }
+      ],
+      "analysis": "The page shows the title, four authors with affiliations, the date (October 29, 2026), the abstract, the keywords and a footnote with the corresponding author's email. The extraction has the title, the abstract and the keywords. It leaves out the author names, the affiliations, the date and the corresponding-author footnote. It also contains stray LaTeX commands (\\maketitle, \\fi), which are artifacts. The abstract and keyword text match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. It starts at 'Interdisciplinary collaboration and hybrid approaches also show promise...' and runs to the end, covering the Gupta2022, Sudiana2023, Gamizetal2023 and Daya24 sentences. The page ends at 'Interdis-'."
+        }
+      ],
+      "analysis": "The page ends mid-sentence at 'Interdis-' at the bottom of the page. The extraction continues past that point and includes text that is not on this page. It covers 'disciplinary collaboration and hybrid approaches also show promise...' and the rest, through the Daya24 sentence. The visible text up to 'and references therein).' matches the extraction. The extraction also begins with the heading, which is fine. The extra text is spurious for this page, and the word 'Interdisciplinary' is not hyphenated or split on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'ML offers several advantages ... Studies like XuSaleh21 ... Gamizetal2023 and references therein). Interdisciplinary'. It comes from the previous page. The page itself begins mid-word with 'ciplinary collaboration'."
+        }
+      ],
+      "analysis": "The page starts mid-word with 'ciplinary collaboration and hybrid approaches...'. The extraction begins with an extra block of text that is not on this page: 'ML offers several advantages ... Studies like ... Interdisciplinary collaboration'. That text comes from the previous page. From 'hybrid approaches also show promise' onward, the extraction matches the page. The citations are rendered as \\cite commands, which is acceptable. The remaining paragraphs (NFL theorem, Industry 4.0, paper structure) match the page in order and wording.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence is completed with text not on the page ('reliability of a complex system with multiple components and possible correlations between them.'). The page ends mid-sentence at 'predict the'."
+        }
+      ],
+      "analysis": "The page text matches the extraction paragraph by paragraph: the heading, the three paragraphs, and the citations (rendered as \\cite). The only difference is the end. The page's last line is cut off after 'Below are some of the ML methods that can be applied to predict the'. The extraction adds 'reliability of a complex system with multiple components and possible correlations between them.', which does not appear on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text from the previous page: 'ML methods have to be adapted ... applied to predict the'. This text is not visible on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page: 'applies a nonlinear activation function. This process can be described as follows:'. This text is not visible on this page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'reliability of a complex system with multiple components...'. The extraction begins earlier, with 'ML methods have to be adapted ... Below are some of the ML methods that can be applied to predict the', which is not on this page. The page ends mid-sentence at 'Each neuron takes a linear combination of the inputs and then'. The extraction continues past that with 'applies a nonlinear activation function. This process can be described as follows:', which is also not on this page. The middle paragraphs and the subsection heading match the page. Citations and the section reference appear as raw LaTeX commands, which is acceptable. The page shows the 'Section .' reference as blank, and the extraction's \\ref is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a long paragraph ('ANNs are made up of units called neurons ... Each neuron takes a linear combination of the inputs and then') that is not on this page. The page starts at 'applies a nonlinear activation function.' This content comes from the previous page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'applies a nonlinear activation function. This process can be described as follows:'. The extraction begins with a whole paragraph that is not on this page. That paragraph starts 'ANNs are made up of units called neurons...' and runs through 'Each neuron takes a linear combination of the inputs and then...'. It looks like it comes from the previous page. The rest matches the page: the equation, the 'where' list, the activation text, the ReLU and sigmoid list, and the final two paragraphs. Citations appear as \\cite keys instead of the rendered bracketed labels. That is a notation choice and is acceptable. The page's own typos, such as 'Kingma(2917)', are not reproduced, which is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph is cut off on the page after 'such as opting for'. The extraction continues with text from the next page: 'an odd value of K, which would avoid possible ties... select the value of K that minimizes the classification error.'"
+        }
+      ],
+      "analysis": "The extraction matches the page through the end of the fourth paragraph. The heading, the citations (mapped to cite keys) and the math are all faithful. The page's last paragraph breaks off mid-sentence at 'such as opting for', which is where page 8 ends. The extraction continues the paragraph well past that point, with text about an odd K value, leave-one-out and K-fold cross-validation, and choosing K by minimizing classification error. That text is not on this page, so it is spurious. The heading is written as \\subsection, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with 'To choose the parameter K correctly, there are several alternatives, such as opting for', which is not on this page. The page starts at 'an odd value of K'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The text after 'multiple independent' is not on this page. The extraction continues the paragraph, adding about the rest of the paragraph through 'randomly selected dataset:', and the page ends at 'multiple independent'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading '2.3 Random Forest' is output as a raw LaTeX \\subsection{Random Forest} command. The section number 2.3 is missing and the heading is not in Markdown or proper heading form."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citations appear as raw \\cite{Cheng2013}, \\cite{Tiwari2017} and \\cite{Breiman2001}. The page shows numbered references [14] and [15]. The text 'Breiman2001' is not on this page."
+        }
+      ],
+      "analysis": "The extraction starts with a sentence fragment, 'To choose the parameter K correctly, there are several alternatives, such as opting for', which is not on this page. The page begins at 'an odd value of K'. The extraction also continues past the page's last line, 'In the reliability domain, RF is based on the construction of multiple independent'. It adds the rest of that paragraph, which belongs to the next page, and a final sentence ending in a colon that introduces a formula. The section heading '2.3 Random Forest' appears as a raw LaTeX \\subsection command with no number, so the heading is not properly marked up. The citations appear as raw \\cite{...} keys, where the page shows [14] and [15]. The Minkowski formula and the rest of the body text match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with 'In the reliability domain, RF is based on the construction of multiple independent', which does not appear on page 10. The page starts at 'and uncorrelated decision trees'. This text belongs to the previous page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'and uncorrelated decision trees [Breiman(2001)].' The extraction begins with 'In the reliability domain, RF is based on the construction of multiple independent', which is not on this page. It was probably carried over from the previous page. The rest matches the page: the paragraph, the formula, the three-item list with the Gini formula, the importance paragraph and the closing paragraph. The reading order is correct and the citations are rendered as \\cite, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Text 'measurements the error metrics can be calculated as follows:' is not on this page. The page's paragraph stops at 'Based on these' (continuing on the next page). The extraction also moves the text after the figure caption.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Two duplicated \\includegraphics{ConfMatrix.png} placeholders appear at the end. The page has only one confusion-matrix figure, which is already captioned above, so these lines are spurious and misplaced.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The heading, the first paragraph and the second paragraph match the page. The Figure 1 and Figure 2 captions are present, and omitting the figure graphics is acceptable. Problems: (1) The page ends the paragraph with 'Based on these' before Figure 2. The extraction instead adds 'measurements the error metrics can be calculated as follows:', which is not on this page, and places it after the figure. (2) The extraction ends with two identical includegraphics lines for ConfMatrix.png. The page has one confusion-matrix figure, and the Figure 1 split-datasets diagram has no placeholder. Both lines are spurious and duplicate the figure.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with 'Based on these', which does not appear on the page. The page's first line is 'measurements the error metrics can be calculated as follows:'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'measurements the error metrics can be calculated as follows:'. The extraction begins 'Based on these measurements...', which adds words that are not on this page. The five bullets (Sensitivity, Specificity, Accuracy, TPV, F1-Score), their formulas and their descriptions all match the page in content and order. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on page 13: 'the systems of the sample in one of the two classes, 0 and 1, based on the predicted system reliability \\hat{R}(x). So we define the following statistic'. The page stops at 'The linear regression model also classifies'. This text appears to come from the next page."
+        }
+      ],
+      "analysis": "The page shows section 3 and its paragraphs, ending mid-sentence at 'The linear regression model also classifies'. The extraction matches the body text. The \\cite{Gamiz2021} stands in for the citation [16], and the odd '(AUC.png)' is in the page itself. However, the extraction continues past the end of the page with 'the systems of the sample in one of the two classes, 0 and 1, based on the predicted system reliability R(x). So we define the following statistic'. None of that text is on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page ('Finally, the estimated probabilities ... we split the sample into failed systems ... The linear regression model also classifies'). The page begins at 'the systems of the sample in one of the two classes'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Items 2(c)iii through 2(c)v and steps 2(d) to 2(g) are not on this page. They include the cross-validation score Q(h), h_CV, the fitted local-logistic models, the beta coefficients, the isotonization step and the ROC step. They belong to the following page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "All of step 3 ('Working with test dataset', items a to e) is not on this page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'the systems of the sample in one of the two classes...'. It ends at item 2(c)ii, 'Build the local-logistic model...'. The extraction contains much more than this. It begins with an earlier paragraph ('Finally, the estimated probabilities...', and 'The linear regression model also classifies...') that is not on this page. It continues past 2(c)ii with items iii, iv and v, then 2(d) to 2(g), and all of step 3 (test dataset). None of that appears on the page. The portion that is visible (equation 1, the AUC paragraph, the 3.1 Description heading and paragraph, step 1, and steps 2(a) to 2(c)ii) matches. The extraction therefore includes a large amount of spurious content from other pages.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains a large amount of content that is not on this page. This includes the full algorithm steps 1-3, the train and test procedures, the formulas for R_CV, beta, and so on, and sub-items a-f. The page only shows the flowchart plus items iii and iv."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The caption appears before the content, but on the page it sits below the flowchart. The figure placeholder is at the end instead of before the caption and text."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The page's visible text, items iii and iv ending with 'Define the cross-validation score as', is not represented as a page-end fragment. The extraction has it embedded in a different, fully enumerated list, with iv followed by the Q(h) formula that is not on this page."
+        }
+      ],
+      "analysis": "The page shows a flowchart (Figure 3: FA-LR-IS algorithm) followed by only items iii and iv of a nested list, ending with 'Define the cross-validation score as'. The extraction instead reproduces a full algorithm listing. It covers steps 1 to 3 with all their sub-items and formulas, most of which are not on this page. It includes the caption at the top, but the page shows the caption below the figure. It also gives the figure only as an image placeholder at the end. It omits the page's own text for items iii and iv as a standalone fragment. Most of the extracted content is therefore spurious, and the figure content is not represented in order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes content from earlier pages: item 1 (data split), 2(a), 2(b), and 2(c) with sub-items i to iii. None of it is on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the full body of item 3 (test dataset sub-items (a) to (e)), which would be on the next page. Only the heading \"3. Working with test dataset:\" is visible on this page."
+        }
+      ],
+      "analysis": "The page starts at the Q(h) formula and runs through item 3's heading, \"Working with test dataset:\". The extraction instead includes the content of the earlier pages (items 1, 2(a) to 2(c)(iii)). It also includes all of the test-dataset sub-items (3(a) to 3(e)). None of that is on page 16. The part that is on the page (Q(h), h_CV, items (d) to (g), and the heading of item 3) appears in the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a large block that is not on the page: item 1 (train/test split), item 2 (the full train-dataset procedure with FA, LOOCV bandwidth selection, Q(h), h_CV, the train fitted models and so on) and the 'Working with test dataset' header. The page starts at test item (a)."
+        }
+      ],
+      "analysis": "The page shows only the tail of the 'Working with test dataset' sub-list, items (a) to (f), plus the page number 17. The extraction does contain these items, and they match the page. But it also begins with item 1 (the train/test split) and item 2, the whole train-dataset section including the LOOCV sub-steps (a) to (g). None of that is on this page. It looks like content from earlier pages. The extraction also keeps the '3. Working with test dataset:' header, which is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes content that is not on this page: the System 1 structure-function formula and its 'where' clause, plus the full System 2, System 3 and System 4 descriptions and formulas. The page ends mid-sentence at 'In this context,'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows the section heading, the intro, subsection 4.1, three paragraphs of text, and the start of the System 1 bullet. The page ends at 'In this context,'. The extraction matches the visible text through that point. It then continues with the System 1 formula, the 'where x_j...' sentence, and the full System 2, 3 and 4 bullets with formulas. None of that appears on page 18. It belongs to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the System 1 heading and its introductory text ('We consider a series-parallel system with p=9 components... In this context,'), which is not on this page. The page begins at 'the structure function of the system is given by...'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'the structure function of the system is given by the following expression' and the System 1 formula. The extraction adds a full System 1 item before that: the heading and the description of the three-block series-parallel system with p=9 components. None of this is on page 19, because it belongs to the previous page. The System 1 formula, Systems 2, 3 and 4, and their formulas and text match the page. Figure and citation references are rendered as LaTeX refs, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes list items 3 (K-Nearest Neighbors with 20 neighbors, Minkowski distance) and 4 (Random Forest with 100 estimators). These are not on page 20, which ends after item 2 about the ANN."
+        }
+      ],
+      "analysis": "Page 20 shows the opening paragraph, the two equations, the paragraph on estimated reliability, and list items 1 and 2. It ends after item 2, with the page number 20. The extraction matches all of that, including the LaTeX citation and reference commands that render as on the page. It then adds item 3 (KNN) and item 4 (Random Forest). Neither appears on this page, so they are probably from the next page. The text is otherwise faithful and in the right order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction includes list items 1 (FA-LR-IS) and 2 (ANN) that are not on this page. The page starts at item 3.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence is completed with 'the FA-LR-IS and ANN perform similarly concerning MSE for the four systems considered.' The page ends at 'As seen in Figure 6,' and does not contain this continuation.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page opens at list item 3 (KNN), followed by item 4 (RF), the intro sentence, the AUC paragraph, Table 1, the Figure 6 paragraph and Equation (2). It ends mid-sentence at 'As seen in Figure 6,'. The extraction matches all of this and the table values are correct. It also adds two things the page does not show. Items 1 and 2 (the FA-LR-IS and ANN descriptions) come from the previous page. The final clause, 'the FA-LR-IS and ANN perform similarly concerning MSE for the four systems considered.', is also not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a paragraph ('where R_S(x_j^m) represents the true reliability function... Table presents the average values and standard deviations...') and the sentence beginning 'As seen in Figure ...'. The page does not show this text. The page starts with 'the FA-LR-IS and ANN perform similarly concerning MSE...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Steps 2, 3 and 4 of the bootstrap procedure are in the extraction but not on the page. The page ends after step 1."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Cross-references and captions are left as raw LaTeX (\\ref{tab:ASE}, \\caption{...}). The page shows the resolved 'Table 2', 'figure 7', 'equation (2)', and so on, so the numbers are not rendered."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'the FA-LR-IS and ANN perform similarly...'. It ends after step 1 of the bootstrap procedure. The tables match the page in every number and bold marking. The extraction has two problems. It opens with a paragraph ('where R_S(x_j^m) represents the true reliability function... Table presents the average values...') that is not on this page and belongs to the previous page. It also includes steps 2, 3 and 4 of the procedure, which are not on this page and would be on the next one. The extraction also leaves cross-references unresolved (\\ref{...}), whereas the page shows 'Table 2', 'figure 7', and so on. This is a markup artifact and a minor problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Item 1 ('For the 500 sample realizations... calculate the difference between the means') is not on this page. The page starts at item 2, so this was probably carried over from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The text after 'among' is not on the page: 'others, every minute from April 1st, 2018 to August 31th, 2018. In total, there are 220.320 observations.' The page ends at 'among'."
+        }
+      ],
+      "analysis": "The page opens at list item 2 and ends mid-sentence with 'among'. The extraction adds an item 1 that is not on this page. It also continues past 'among' with text the page does not contain. The remaining content is faithful: items 2–4, the paragraph, the table, the 4.2 heading and the first part of the dataset paragraph. The '¡' in the page's table and '<' in the extraction is a rendering artifact, so I did not count it as an error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph from the previous page ('We analyze a dataset ... 50 sensors measured parameters ... among others,'). This text is not on page 24."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "After '...back-transformed the results', the extraction continues with content from the next page: the rest of item (c), Classification, the test-dataset steps, and Metrics. None of it is on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction includes two figure environments with images and captions ('Correlation matrix.', 'Scree plot.'). They do not appear on this page. Citation and reference keys appear as raw markup instead of the rendered 'Figure 8', 'Figure 9' and '[Revelle(2024)]'. The file-name artifact 'AUC.png' also appears."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'others, every minute from April 1st...' and ends mid-sentence at 'back-transformed the results' in item (c). The extraction begins with a full paragraph that is not on this page ('We analyze a dataset ... 50 sensors measured parameters such as temperature, ...'), and that text belongs to the previous page. The extraction also continues well past the page's last line. It includes the rest of item (c), item (d) Classification, item 3 on the test data, and item 4 Metrics, all from the following page. The extraction is raw LaTeX source rather than the rendered page. It has unresolved references such as \\ref{sec:algorithm}, which the page renders as a blank 'Section'. Figure environments, with images and captions, appear in the extraction but not on this page. The page shows 'Figure 8' and 'Figure 9' only as in-text references. Text such as '$\\widehat{AUC.png}$' and '\\ref{screeplot.png}' contains file-name artifacts that are not on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a large block that is not on this page: item 1, item 2(a) data normalization, item 2(b) factor analysis with its three sub-items, the two figures (correlation matrix, scree plot) with captions, and the first part of 2(c) up to 'p_0=5 ... back-transformed the results'. The page begins mid-sentence at 'to the original feature space, p = 50'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction ends with 'Table \\ref{realestest}' and '(\\ref{eq:AUC.png})' as unresolved LaTeX references. The page shows 'Table 5' and '(1)'. The extraction also does not match the page's text for the start of 2(c), which is cut off at the top."
+        }
+      ],
+      "analysis": "The page starts mid-sentence, with the end of item 2(c): 'to the original feature space, p = 50 ...'. It then shows 2(d) Classification, item 3 with (a)–(d), item 4 Metrics, and the closing paragraph. The extraction starts earlier, at item 1. It also includes 2(a), 2(b) with its sub-items, two figures with captions, and the first part of 2(c). None of this is on page 25. The part of the extraction that does match the page (2(d) onward) is accurate. The extraction is raw LaTeX source rather than rendered text. It has unresolved references, such as Table \\ref{realestest} where the page shows 'Table 5', and (\\ref{eq:AUC.png}) where the page shows '(1)'. The nesting also differs from the page, which shows a flat list for 2(c). The main problem is the large amount of content that belongs to earlier pages.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph ends with 'great difficulty.', but the page cuts off after 'can only tackle with'. The extraction added text that is not on this page."
+        }
+      ],
+      "analysis": "The table values and bolding match the page. The caption is correctly placed above the table, and the Discussion heading and the first four paragraphs match. The last paragraph is the problem. On the page it stops mid-sentence at 'feedforward networks can only tackle with', and the sentence continues on the next page. The extraction completes it with 'great difficulty.', which is not visible on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a long RNN paragraph that is not on the page. Only the fragment 'great difficulty.' appears at the top."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The References heading and all four reference entries (Gámiz 2023, Li & Wang 2020, Heaton/Goodfellow 2018, Murphy 2012) are missing."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading is rendered as a raw '\\section{Conclusions}' command and drops the section number '6'."
+        }
+      ],
+      "analysis": "The page begins with the tail of a paragraph ('great difficulty.'), then the '6 Conclusions' heading and four paragraphs, then a References section with four entries. The extraction has the conclusions text correct. It prepends a full paragraph about RNNs that is not on this page; only 'great difficulty.' is. It writes the heading as '\\section{Conclusions}' without the number 6, which is a LaTeX command rather than Markdown. It omits the whole References section: the heading and the four entries (Gamiz, LiWang, Goodfellow, Murphy).",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 29,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 30,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 31,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The caption is placed before the four graphics in the extraction, but on the page it appears after (below) them."
+        }
+      ],
+      "analysis": "The page shows four reliability block diagrams (Systems 1-4) stacked vertically, followed by the caption 'Figure 4: Reliability Block Diagrams for the simulated systems.' The extraction gives four includegraphics placeholders and the caption. Graphics may be replaced by placeholders, and the caption text is present. The caption appears before the images instead of after them. The image placeholder filenames are repeated (Sist_4 three times), but that is only a placeholder detail. The caption position is an ordering discrepancy: on the page it is below the figures. Because a LaTeX caption inside a figure is commonly placed either way, this is minor. The 'Figure 4:' label is missing, but \\caption would generate it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 32,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figures and captions are out of order. Both captions come before both images. The page shows image 1, caption 1, image 2, caption 2."
+        }
+      ],
+      "analysis": "The page shows two figures, each with a boxplot above and a caption below: Figure 5 (AUC.png) and Figure 6 (MSE). The extraction has both captions first, then both includegraphics lines. Each figure's image should come before its caption. The captions are in LaTeX \\caption form, so the 'Figure 5/6' labels are not shown, which is acceptable. The sequence caption, caption, image, image contradicts the page order of image, caption, image, caption.",
+      "status": "judged"
+    },
+    {
+      "page_no": 33,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The captions are placed before both graphics. On the page each figure sits above its caption (image 1, caption 1, image 2, caption 2). The extraction lists caption 1, caption 2, image 1, image 2, so the order does not match the page."
+        }
+      ],
+      "analysis": "The page shows two figures, a boxplot (Figure 7) and a correlation matrix (Figure 8), each with a caption, plus the page number 33. The extraction is LaTeX with two captions and two includegraphics placeholders. The captions are the right text. Graphics may be represented by placeholders. The caption order is the one oddity: both captions come first and both images after. A caption and its graphic are one unit, so the sequence should be image, caption, image, caption. The extracted order separates each caption from its figure, which contradicts the page layout.",
+      "status": "judged"
+    },
+    {
+      "page_no": 34,
+      "issues": [],
+      "analysis": "The page shows a scree plot figure with the caption 'Figure 9: Scree plot.' and the page number 34. The extraction gives LaTeX code, with a \\caption and an \\includegraphics, instead of rendered text. The caption text 'Scree plot.' is present. The figure is represented by the includegraphics placeholder, which is acceptable. The raw LaTeX includes the label 'screeplot.png', which is not visible on the page. It is markup, not displayed content. The 'Figure 9:' prefix is generated by LaTeX from the caption command, so it is acceptable. The page content is represented faithfully overall.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 34,
+    "extracted": 30,
+    "not_extracted": 4
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 29,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

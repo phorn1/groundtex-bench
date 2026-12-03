@@ -1,0 +1,33 @@
+Let _G_ be a graph with no loops. An edge _e_ is _incident_ to a vertex _v_ if _v_ is an endpoint of _e_. The _degree d<sub>G</sub>_(_v_) of a vertex _v_ of _G_ is the number of edges incident to it. We say _G_ is _cubic_ if all its vertices have degree 3. Two edges are _nonincident_, _incident_, or _parallel_ if they share precisely 0, 1, or 2 endpoints, respectively. By _subdividing k times_ an edge with endpoints _x_ and _y_, we mean replacing the edge _xy_ by _k_+1 edges _xv_<sub>1</sub>_,v_<sub>1</sub>_v_<sub>2</sub>_,...,v_<sub>_k_-1</sub>_v<sub>k</sub>,v<sub>k</sub>y_, where _v_<sub>1</sub>_,v_<sub>2</sub>_,...,v<sub>k</sub>_ are _k_ new vertices of degree 2 each.
+
+A simple graph _G_ is _2-connected_ if it has at least 3 vertices, it is connected, and _G_-_v_ is connected for all _v_ in _V_(_G_). Let _G_ be a 2-connected simple graph having more edges than vertices. A _chain_ \(\gamma\) _of G_ is the edge set of a path _P_ in _G_, where all internal vertices of _P_ (if any) have degree 2 in _G_ and _P_ has two distinct endpoints of degree greater than 2 in _G_ each. The _endpoints_ of \(\gamma\) are those of _P_ and \(\gamma\) is _incident_ to a vertex _v_ if _v_ is one of its endpoints. The _internal vertices_ of \(\gamma\) are those of _P_. By _removing_ \(\gamma\) from _G_, we mean removing the edges and internal vertices of \(\gamma\) (but not its endpoints). The graph that results by removing \(\gamma\) from _G_ is denoted \(G\ominus\gamma\). If H is a set of chains of _G_, we denote \(G\ominus\mathcal{H}\) the graph that arises from _G_ by removing all the chains in H. By _collapsing_ \(\gamma\) we mean removing \(\gamma\) and adding an edge with the same endpoints as \(\gamma\). We denote \(\Gamma(G)\) the set of all chains of _G_. The _distillation of G_, denoted _D_(_G_), is the graph that arises from _G_ by collapsing all of its chains. Clearly, _G_ arises from _D_(_G_) by a sequence of (possibly zero) subdivisions.
+
+Let _G_ be in C_<sub>n,m</sub>_. If \(k\in\{0,1,\dots,m\}\), we say _G_ is _min-_\(\mu_k\) if \(\mu_k(G)\le\mu_k(H)\) for every _H_ in C_<sub>n,m</sub>_. Theorem 7 restricts our study to 2-connected graphs.
+
+**Theorem 7** (Wang [9])**.** _Let G be a simple graph on n vertices and m edges such that m\>n. If G is min-_\(\mu_k\) _for some_ \(k\in\{\lambda(G),\lambda(G)+1,\dots,m-n+1\}\)_, then G is 2-connected._
+
+If _c_ is a positive integer, [_c_] denotes the set {1_,_2_,...,c_}. If _k_ is a nonnegative integer, then the family of all the subsets of a set _S_ with cardinality _k_ is denoted \(\genfrac(){pt}{2}{S}{k}\). Let _G_ be a 2-connected simple graph having more edges than vertices. Let \(\Gamma(G)\) be the set of all chains of _G_. Moreover, if _k_ is a nonnegative integer, let \(\Gamma^{(k)}(G)\) be the family of all subsets of \(\Gamma(G)\) of size _k_; i.e., \(\Gamma^{(k)}(G)=\genfrac(){pt}{2}{\Gamma(G)}{k}\). We also let
+
+\(\Gamma_-^{(k)}(G)=\{\mathcal{H}\in\Gamma^{(k)}(G):G\ominus\mathcal{H}\text{is disconnected}\}.\)
+
+The following lemma gives a closed form for the number of _k_-edge-cuts of any 2-connected simple graph having more edges than vertices.
+
+**Lemma 8** ([8])**.** _For each_ 2_-connected graph G in_ C_<sub>n,m</sub> such that m\>n and each_ \(k\in\{0,1,\dots,m\}\)_,_
+
+\(\mu_k(G)=\genfrac(){pt}{2}{m}{k}-\sum_{\mathcal{H}\in\Gamma^{(k)}(G)}\prod_{\gamma\in\mathcal{H}}\ell(\gamma)+\sum_{\mathcal{H}\in\Gamma_-^{(k)}(G)}\prod_{\gamma\in\mathcal{H}}\ell(\gamma).\) (1)
+
+If the graph _G_ in Lemma 8 has precisely _t_ chains and the lengths of all its chains are \(\ell_1,\ell_2,\dots,\ell_t\), then the second term of the right-hand side of (1) is
+
+\(\sum_{\mathcal{H}\in\Gamma^{(k)}(G)}\prod_{\gamma\in\mathcal{H}}\ell(\gamma)=\sum_{J\in\genfrac(){pt}{2}{[t]}{k}}\prod_{i\in J}\ell_i.\) (2)
+
+If \(\ell_1+\ell_2+\cdots+\ell_t\) equals to a fixed value _m_, the right-hand side of (2) is maximized when the tuple \((\ell_1,\ell_2,\dots,\ell_t)\) is fair as defined below. This maximality result is stated in Lemma 10.
+
+**Definition 9** ([8])**.** A tuple \((x_1,x_2,\dots,x_t)\in\mathbb{Z}_+^t\) is _fair_ if \(|x_i-x_j|\le 1\) for all \(i,j\in\{1,2,\dots,t\}\). A graph _G_ is _fair_ if it is a 2-connected simple graph having more edges than vertices such that the tuple whose entries are the lengths of all the chains in _G_ is fair.
+
+**Lemma 10** ([8])**.** _Let k and t be integers such that_ \(2\le k\le t\) _and let_
+
+\(\phi_t^{(k)}(\ell_1,\ell_2,\dots,\ell_t)=\sum_{J\in\genfrac(){pt}{2}{[t]}{k}}\prod_{i\in J}\ell_i\text{\textit{for each}}(\ell_1,\ell_2,\dots,\ell_t)\in\mathbb{Z}_+^t.\)
+
+_Let m be any integer such that_ \(m\ge t\) _and let_ \(L_{t,m}=\{(\ell_1,\ell_2,\dots,\ell_t)\in\mathbb{Z}_+^t:\ell_1+\ell_2+\cdots+\ell_t=m\}\)_. The following assertions hold._
+
+3

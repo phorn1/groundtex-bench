@@ -1,0 +1,41 @@
+ER-converter by including multiple new rules. Hettiarachchi et al. (2019) propose a rule-based approach that generates ER models from NL utterances and translates NL utterances into SQL. Ahmed et al. (2021) propose an approach named ER-Gen, which utilizes multiple NLP techniques such as sentence segmentation and POS tagging. Although these approaches include different heuristic rules to extract ER models from NL utterances, these rules are too rigid and cannot be generalized well to various linguistic ways of describing the same requirement. Kashmira and Sumathipala (2018) propose a machine-learning model that uses four types of classifier: Random Forest, Naive Bayes, Decision Table, and SMO. But this machine learning model can process only software descriptions and cannot extract relationships.
+
+**IE**. The goal of IE is to extract (from NL utterances) relational tuples, each of which is in the format of \(<entity_{1},relation\)\(type,entity_{2}>\). Some research efforts in IE treat entity extraction as a sequence labeling task Collobert et al. (2011); Huang et al. (2015); Lample et al. (2016). They annotate tokens with different labels, e.g., they annotate entity-corresponding tokens with their entity types. As for relationship extraction, Baldini Soares et al. (2019) propose a relationship extraction model that inserts four reserved word pieces to mark the beginning and the end of each entity mentioned in a sentence, and their model achieves high performance. Lu et al. (2022) propose a universal generation model to generate a structured extraction language to represent relationships.
+
+NL2ERM is similar to the IE task Niklaus et al. (2018). Entities and attributes in NL2ERM can be seen as entities in IE with two different entity types, while the relationships in NL2ERM can be seen as relationships with different relation types in IE. The similarity between the two tasks inspires us to train IE models on our NL2ERM dataset to produce NL2ERM models.
+
+Despite the similarity, there are two major differences between NL2ERM and IE, so existing IE models that are trained on IE datasets cannot be directly used for the NL2ERM task. First, an "entity" or "attribute" in NL2ERM is usually a common noun or concept, whereas an "entity" in IE can be a proper noun such as "sun" and "America", and there is no entity type "attribute" in IE. Second, a "relationship" in NL2ERM can be between two entities or an entity and an attribute, whereas a "relationship" in IE must be between two entities.
+
+## Data Transformation
+
+In this section, we introduce the detail of our data transformation algorithm.
+
+### Overview
+
+We formulate the data transformation process as follows.
+
+**Input**. The input consists of two parts: a database and a set of \(<\)NL utterance, SQL query\(>\) pairs. The database \(D\) contains \(k\) tables \(\{t_{1},t_{2},..,t_{k}\}\), and each table \(t_{i}\) has multiple columns \(c_{ij}\). The set of \(<\)NL utterance, SQL query\(>\) pairs is represented as \(\{<n_{1},s_{1}>,<n_{2},s_{2}>,..<n_{m},s_{m}>\}\).
+
+**Output**. The output also consists of two parts: a set of \(<\)NL utterance, Entity, Attribute, Relationship\(>\) tuples and an ER model. The former part is the fine-grained annotations of the input NL utterance. The annotations are represented as \(\{<l_{1},e_{1},a_{1},r_{1}>,<l_{2},e_{2},a_{2},r_{2}>,..,<l_{m},e_{m},a_{m},\)\(r_{m}>\}\), where \(l_{i}\) is a token-level annotation to annotate entity/attribute tokens, and \(e_{i}\), \(a_{i}\), and \(r_{i}\) are the sets of entities, attributes, and relationships in the NL utterance, respectively. The ER model is composed of three sets: the entity set \(E\), the attribute set \(A\), and the relationship set \(R\), where \(E\), \(A\), and \(R\) are the union sets of \(e_{i}\), \(a_{i}\), and \(r_{i}\), respectively. The token-level annotation will be used to train deep-leaning-based models, and the ER model is the ground truth in evaluation.
+
+
+
+Figure 2 illustrates the overview of our data transformation process. For each database in the dataset of text-to-SQL, we collect \(<\)NL utterance, SQL query\(>\) pairs that correspond to the database from the dataset, and then the data transformation algorithm generates the data of NL2ERM in three steps: transforming the database into a raw ER model, conducting schema linking between NL utterances and corresponding SQL queries, and generating the final ER model. The motivation for schema linking is that the results show which tokens in NL utterances correspond to the entities and attributes. The difference between the raw ER model and the final ER model is that the final ER model contains only the entities/attributes and relationships that appear in the NL utterances, while the raw ER model may contain those that do not appear.
+
+
+
+### Transformation of Database into Raw ER Model
+
+There is a correspondence between ER models and databases. Typically, the entities, attributes, and entity-entity relationships in an ER model correspond to the tables, columns, and foreign keys in a database, respectively, and an entity-attribute relationship corresponds to a relationship that a table contains a column.
+
+However, an entity-entity relationship in the ER model can correspond to a table rather than a foreign key in the database in a special case. We name such tables that correspond to an entity-entity relationship as _relation table_. As shown in Figure 3, the special case is that the entity-entity relationship has a cardinality of many-to-many (an instance of one entity can correspond to many instances of the other entity, and vice versa), or only part of both entities participates in the relationship. Due to this special case, simply transforming databases according to the correspondence can lead to an inaccurate ER model.
+
+We find that the _relation tables_ typically contain exactly two columns, each of which has a foreign key connection with other tables, and sometimes the _relation tables_ have an extra column as the primary key of the table. Based on our observation, we apply an algorithm to find the _relation tables_ in the database. First, we count the number of foreign keys and the number of columns in each table. Second, we determine _relation tables_ as the tables that contain no more than three columns and exactly two foreign keys.
+
+After finding all the _relation tables_ in the database, we transform the remaining part of the database into an ER model according to the preceding correspondences, and add the _relation tables_ into the ER model as entity-entity relationships.
+
+### Schema Linking
+
+Schema linking is a widely used technique in text-to-SQL Wang et al. (2020); Guo et al. (2019). The goal of schema linking is to recognize which tokens in the NL utterances correspond to tables and columns. Previous work Wang et al. (2020); Guo et al. (2019) typically uses string-match to match the tokens of the NL utterances with the names of tables/columns.
+
+For our work, the goal of schema linking is to recognize the entities, attributes, and relationships in an NL utterance. There are some differences between the previous work and ou

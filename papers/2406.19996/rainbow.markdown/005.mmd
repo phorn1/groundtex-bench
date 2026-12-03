@@ -1,0 +1,27 @@
+Figure 1: (a) Interface of the proposed predictor-corrector (PC) with the global algorithm. At each time step (separated by red dotted lines), the last known solution is fed into the PC to determine whether a full classical solve is needed at the current time step or if previous values for the solution can be carried forwards. The PC black box consists of either HHL and a classical statistical test for the hybrid PC (b) or HHL and a swap test for the quantum PC (c). 
+
+ties and subsequently advance particle positions in space as outlined in Supplementary C. Of particular importance 
+
+\[\nabla\cdot\left(\frac{1}{\rho}\nabla P\right)_{i}=\frac{1}{\Delta t}\nabla \cdot\mathbf{u}_{i}^{*},\] (4)  
+
+tem of equations. This LSP is traditionally solved at every time step to compute the pressure correction needed to provide a divergence free velocity field. The authors propose that for many flows of interest this pressure correction does not need to be evaluated at every time step and proceed to evaluate this claim using the novel PC. 
+
+Furthermore, SPH employs kernels with compact support (i.e. particles cannot influence particles that are far away). As a result, the matrix for this LSP is sparse and large. In addition, it forms a key bottleneck for classsical ISPH, making it an ideal candidate for the proposed PC strategy. 
+
+The Vlasov-Poisson system of equations is fundamental for describing the evolution of particles in a self-consistent field, with applications spanning plasma physics [41], astrophysics [42], and nuclear dynamics 
+
+[43]. In plasma physics, the Vlasov equation [44] captures the evolution of the plasma distribution function in multidimensional phase space. In the absence of strong magnetic fields, this is coupled with the Poisson equation which defines the relationship between the electrostatic potential ( \(\Phi\)) and charge density ( \(q\)), as shown in Equation 5. 
+
+\[\nabla^{2}\cdot\Phi=\frac{q}{\epsilon_{o}}.\] (5)  
+
+Discretisation of this Poisson equation results in another sparse LSP. 
+
+Alternatively, in reactive flow simulations the NavierStokes are supplemented with an equation for the reactive scalar of the form 
+
+\[\frac{\partial Y_{k}}{\partial t}+\nabla\cdot(\mathbf{u}Y_{k})=\nabla\cdot(D_{ k}\nabla Y_{k})+R_{k},\] (6)  
+
+where \(Y_{k}\) represents the mass fraction of the \(k\)-th species, with velocity \(\mathbf{u}\), some diffusion coefficient \(D_{k}\) and the reactive source term \(R_{k}\). The reactive source term for a particular species is a function of other species in the system and is generally solved as a separate system of ordinary differential equations (ODEs), prior to inclusion in the global transport equation. It is possible to linearise this set of ODEs into a LSP, as demonstrated by recent attempts to solve similar systems using HHL [15, 45]. 
+
+## Results and Discussion 
+
+As an initial proof of concept, we first apply our predictorcorrector to the Taylor-Green Vortex (TGV), a canonical benchmark configuration for validating computational 

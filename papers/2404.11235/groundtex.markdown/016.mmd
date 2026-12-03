@@ -1,0 +1,33 @@
+where the conditional expectations $\mathbb{E}\big[A_{k,s_{t+2}}\big|\bar{s}_{t+2},\mathcal{F}_t\big]$ for $k=0,2,\dots,p$ are calculated by equations (75) and (76) and the conditional expectations $\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}\big|\bar{s}_{t+2},\mathcal{F}_t\big]$ for $k=0,\dots,p$ are calculated equation (100). To illustrative purpose, we assume that $s_{t+1},s_{t+2}\in\mathcal{A}_{\bar{s}_t}\cap\mathcal{A}_{\bar{s}_t^c}$ and positions of the regimes $s_{t+1}$ and $s_{t+2}$ in the regime vector $\gamma$ are $k_{1*}$ and $k_{2*}$, respectively, that is,
+
+$$k_{i*}=\{k\in\{1,\dots,r_\gamma\}|\gamma_k=s_{t+i},k=1,\dots,r_\gamma\}$$
+
+for $i=1,2$. Then, we have that for $i=1,\dots,n$, $j=1,\dots,l$, and $k=0$,
+
+$$\Big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\Big)_{i,j}=- \sum_{\ell=1}^n\frac{\partial\varphi(Z_{\gamma_{k_{2*}}}|\gamma_{k_{2*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{2*}}})_{i,l+\ell}}\frac{\partial\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{\ell,j}},$$
+
+for $s_{t+1}=s_{t+2}$, $i=1,\dots,n$, and $k=1$,
+
+$$\begin{aligned}&&\Big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\Big)_{i,i}\\ &&=- \sum_{\ell=1,\ell\neq i}^n\frac{\partial\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{i,l+\ell}}\frac{\partial\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{l+\ell,i}}-\frac{\partial^2 \varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{i,l+i}^2},\end{aligned}$$
+
+and for other cases ($i,j=1,\dots,n$ and $k=1,\dots,p$),
+
+$$\begin{aligned}\Big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\Big)_{i,j}=-\sum_{\ell=1}^n\frac{\partial\varphi(Z_{\gamma_{k_{2*}}}|\gamma_{k_{2*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{2*}}})_{i,l+\ell}}\frac{\partial\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{l+(k-1)p+\ell,j}}.\end{aligned}$$
+
+Because the exact calculation of forecast of the process of endogenous variables is complicated, we consider an approximation, which is used to calculate the forecast of the endogenous variables in Bańbura et al. (2010). For $u=t+1,\dots,T$, by the iterated expectation formula, conditional on the regime vector $s$, the exact forecast is given by the following equation
+
+$$\mathbb{E}\big[y_u\big|s,\mathcal{F}_t\big]=\mathbb{E}\big[\Pi_{s_u}\mathsf{Y}_u\big|s,\mathcal{F}_t\big]=\mathbb{E}\big[\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathsf{Y}_u\big|s,\mathcal{F}_t\big].$$
+
+Bańbura et al. (2010) approximate the last expression by $\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathbb{E}\big[\mathsf{Y}_u\big|s,\mathcal{F}_t\big].$ Consequently, the forecast is approximated by
+
+$$\mathbb{E}\big[y_u\big|s,\mathcal{F}_t\big]\approx\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathbb{E}\big[\mathsf{Y}_u\big|s,\mathcal{F}_t\big].$$
+
+For $t=u-1$, the approximation becomes exact, namely,
+
+$$\mathbb{E}\big[y_u\big|s,\mathcal{F}_{u-1}\big]=\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathsf{Y}_u.$$
+
+However, for $u=t+2,\dots,T$, one should study the quality of the very simple approximation.
+
+#### 3.1.3 Minnesota Prior
+
+In practice, one usually adopts Minnesota prior to estimating the parameters of the VAR$(p)$ process. The first version of Minnesota prior was introduced by Litterman (1979). Also, Bańbura et al. (2010) used Minnesota prior for large Bayesian VAR and showed that the forecast of large Bayesian VAR is better than small Bayesian VAR. However, there are many different variants of the Minnesota prior, we consider a prior, which is included in Miranda-Agrippino and Ricco (2018). The idea of Minnesota prior is that it shrinks diagonal elements of the matrix $A_1$ toward $\phi_i$ and off–diagonal elements of $A_{1,s_t}$ and all elements of other matrices $A_{0,s_t},A_{2,s_t},\dots,A_{p,s_t}$ toward 0, where $\phi_i$ is 0 for a stationary variable $y_{i,t}$ and 1 for a variable with unit root $y_{i,t}$. For the prior, it is assumed that conditional

@@ -1,0 +1,21 @@
+sample the design point for an exchange instead of deterministically picking the "worst" point. (4) Different from some other point-exchange algorithms, the candidate set here remains the same through Steps 1-4 since no points are deleted if they are selected in the design. It enables the resultant optimal design having replicated design points.
+
+### Global Optimal Design
+
+Based on Algorithm 1 for local \(D\)-optimal design, we can use the following Algorithm 2 to construct global optimal design.
+
+**Step 0**: If \(p(\bm{\eta})\) is informative, simulate \(\bm{\eta}_{j}\sim p(\bm{\eta})\) for \(j=1,\ldots,B\). Otherwise, \(\bm{\eta}\) is uniformly distributed in a rectangular high-dimensional space.
+
+**Step 1**: For each \(\bm{\eta}_{j}\), call _Algorithm 1_ to construct the local optimal design \(\bm{X}_{j}\).
+
+**Step 2**: For each point in the candidate set, count its frequency of being selected in the local optimal designs. The continuous optimal design is formed by the normalized frequency as a discrete distribution.
+
+**Step 3**: To obtain a discrete optimal design, sample \(n\) design points from the continuous optimal design.
+
+**Algorithm 2** Algorithm for Global \(D\)-Optimal Design
+
+In Step 1 of generating \(\bm{\eta}\) uniformly, we can use uniform design (Fang et al., 2000), maximin Latin hypercube design (Morris and Mitchell, 1995), or other space filling design methods (Joseph and Hung, 2008; Lin et al., 2010; Qian, 2012) to select samples \(\bm{\eta}_{j}\) for \(j=1,\ldots,B\). From Algorithm 2, it is likely that the discrete design obtained in Step 3 has some design points with \(n_{i}=1\). When experimenters prefer to have replications at every design point, they can choose a saturated design by sampling \(m=q\) unique design points in Step 3. Then sample some \(\bm{\eta}\) values as in Step 0. Compute the lower bounds for \(n_{i}\) for every \(\bm{\eta}\) sample according to Proposition 1 and use the averaged lower bounds to set \(n_{i}\). If \(\sum_{i=1}^{m}n_{i}\) exceeds \(n\), the experimenters have to either increase the experiment budget or reduce the \(\kappa\) value.
+
+## 6 Examples
+
+In this section, we use two examples to demonstrate the proposed Bayesian \(D\)-optimal design and the construction method. For both examples, we set \(r=1/3\) (equivalently \(\zeta=1/2\)) as explained in Section 4.3. Since there are few existing works on experimental design for continuous and binary

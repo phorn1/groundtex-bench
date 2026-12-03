@@ -1,0 +1,31 @@
+partially-labeled images in that dataset. Though only some fields in the center of the image are labeled, both models predict many more fields that can also be seen in the input images. The performance of the border prediction task is substantially lower for the Kenya dataset compared to the France and South Africa datasets for both models.
+
+## Discussion
+
+The experimental results summarized in Results show that multi-region transfer learning and multi-temporal image input sequences can significantly improve field boundary segmentation performance, particularly when the goal is to make predictions for a region lacking labeled datasets for training. In this study we incorporated temporal information by stacking images from three time periods in the input and reducing the dimension in the first layer of the ST-U-net. It is possible that these results could be further improved by using other recent models that more explicitly model the temporal patterns in the time series, such as Garnot and Landrieu (2021). In addition, differences in growing seasons between the regions used for multi-region transfer learning could negatively impact performance of our approach. Future studies may improve performance by considering the different growing seasons of crops in the regions captured in the datasets, for example by defining the input time periods by growth stage instead of specific months as in Kerner et al. (2022).
+
+Even though all labels in the Kenya dataset were used for evaluating test set performance, the dataset is still very small (48 images for the PlanetScope dataset; see Table 1). It is not feasible or sustainable for future efforts to address this limited labeled data challenge by creating new labeled datasets alone; since abundant unlabeled data can be obtained from remote sensing data sources, future work could instead investigate methods for evaluating performance of models for segmentation and other tasks using unlabeled data.
+
+Agriculture in Kenya is predominantly smallholder farming where fields are typically smaller than 5 hectares Nakalembe and Kerner (2022), thus the size of field instances is substantially smaller in the Kenya dataset compared France and South Africa. The high 3 m/pixel resolution of commercial PlanetScope images is necessary for resolving these small field sizes for segmentation, while the coarser 10 m/pixel resolution of freely-available Sentinel-2 images is sufficient for France and South Africa. An important benefit of our multi-region transfer learning approach for end-users is that we make efficient use of commercial data by leveraging free data for pre-training, which is the majority of the total data used, and use paid data only for fine-tuning and/or inference.
+
+## Conclusion
+
+We introduced an approach for segmentation of crop field boundaries in satellite images in regions lacking labeled data that uses multi-region transfer learning to adapt model weights for the target region. Using three datasets from three countries (France, South Africa, and Kenya), we showed that multi-region transfer learning substantially boosts performance for multiple model architectures. Our implementation is available on Github: https://github.com/kerner-lab/transfer-field-delineation.
+
+#### Acknowledgments.
+
+This work was supported by the NASA Harvest Consortium (Award Number 80NSSC17K0625), the USDA-Foreign Agricultural Service, and USAID (Award Number FX22TA10960R004, project title Earth Observations for Field Level Agricultural Resource Mapping (EO-Farm): Pilot in Rwanda in Support of NISR).
+
+## References
+
+* H. L. Aung, B. Uzkent, M. Burke, D. Lobell, and S. Ermon (2020)Farm parcel delineation using spatio-temporal convolutional networks. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops, pp. 76-77. Cited by: Introduction, Related work, Figure 2, Model architecture, Baselines, Table 2.
+* V. Badrinarayanan, A. Kendall, and R. Cipolla (2017)SegNet: a deep convolutional encoder-decoder architecture for image segmentation. IEEE Transactions on Pattern Analysis and Machine Intelligence39 (12), pp. 2481-2495. Cited by: Related work.
+* J. Bush and C. House (1993)The area frame: a sampling base of establishment surveys. SRB research report (USA). Cited by: Introduction.
+* T. F. Chan and L. A. Vese (2001)Active contours without edges. IEEE Transactions on Image Processing10 (2), pp. 266-277. Cited by: Related work.
+* J. Cotter, C. Davies, J. Nealon, and R. Roberts (2010)Area frame design for agricultural surveys. Agricultural Survey Methods, pp. 169-192. Cited by: Introduction.
+* L. D. Estes, S. Ye, L. Song, B. Luo, J. R. Eastman, Z. Meng, Q. Zhang, D. McRitchie, S. R. Debats, J. Muhando, et al. (2021)High resolution, annual maps of field boundaries for smallholder-dominated croplands at national scales. Frontiers in Artificial Intelligence4. Cited by: Related work, Precision at 0.95 IoU.
+* France Services and Payment Agency (ASP) (2019)Registre parcellaire graphique: contours des ilots culturaux et leur groupe de cultures majoritaire des exploitations. External Links: Link Cited by: Instance labels.
+* V. S. F. Garnot and L. Landrieu (2021)Panoptic segmentation of satellite image time series with convolutional temporal attention networks. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 4872-4881. Cited by: Introduction, Related work, Discussion.
+* N. Gorelick, M. Hancher, M. Dixon, S. Ilyushchenko, D. Thau, and R. Moore (2017)Google Earth Engine: planetary-scale geospatial analysis for everyone. Remote Sensing of Environment. External Links: Document, Link Cited by: Satellite data.
+* H. R. Kerner, R. Sahajpal, D. B. Pai, S. Skakun, E. Puricelli, M. Hosseini, S. Meyer, and I. Becker-Reshef (2022)Phenological normalization can improve in-season classification of maize and soybean: a case study in the central us corn belt. Science of Remote Sensing, pp. 100059. Cited by: Discussion.
+* L. Meyer, F. Lemarchand, and P. Sidiropoulos (2020)A deep learning architecture for batch-mode fully automated field boundary detection. The International Archives of Photogrammetry, Remote Sensing and Spatial Information Sciences43, pp. 1009-1016.

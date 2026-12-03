@@ -1,0 +1,32 @@
+ 
+Take $d\in\mathcal{D}_c$ and notice that $d=c+x$ for $x\in\mathcal{X}$. Since $g$ is concave, 
+
+
+\begin{align*}
+g(d)-g(c)\leq \nabla g(c)^{\trans}x
+=\sum_{k=1}^{t_0-1}\lambda_k\nabla g(c)^{\trans}b_k
+=\frac{1}{2}\sum_{k=1}^{t_0-1}\lambda_k(c_k^{-1/2}-c_{k+1}^{-1/2})\leq 0,
+\end{align*}
+
+
+where the last inequality holds since, for every $k$, $\lambda_k\geq 0$ and $c_k^{-1/2}-c_{k+1}^{-1/2}\leq 0$. 
+Hence, we have shown that $g(d)\leq g(c)$ and the proof is complete. 
+
+
+
+For $t=1,\dots,T$, set 
+
+
+\begin{align*}
+c_t&=\Var\bigg(\sum_{s=1}^TX_s\bigg)^{-1}\bigg(\Var\bigg(\sum_{s=1}^TX_s\mid \calF_{t-1}\bigg)-\Var\bigg(\sum_{s=1}^TX_s\mid \calF_t\bigg)\bigg),\\
+d_t&=\Var\bigg(\sum_{s=1}^TX_s\bigg)^{-1}\bigg(\Var\bigg(\sum_{s=1}^TX_s\mid \calG_{t-1}\bigg)-\Var\bigg(\sum_{s=1}^TX_s\mid \calG_t\bigg)\bigg). 
+\end{align*}
+
+
+By construction, $\sum_{t=1}^Tc_t=\sum_{t=1}^Td_t=1$. Since $\calF_t\subseteq \calG_t$ for every $t$, $\sum_{s=t+1}^Tc_s\geq \sum_{s=t+1}^Td_s$ which is equivalent to $\sum_{s=1}^t d_s \geq \sum_{s=1}^t c_s$ for every $t$ since $\sum_{t=1}^Tc_t=\sum_{t=1}^Td_t$. Applying Lemma \ref{lem:V0monotonicity} completes the proof.   
+
+
+\section*{Acknowledgements}
+
+
+F.~Lindskog would like to acknowledge financial support from the Swedish Research Council, Project 2020-05065, and from L\"ansf\"ors\"akringars Forskningsfond, Project P9.20.

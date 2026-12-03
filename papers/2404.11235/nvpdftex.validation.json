@@ -1,0 +1,242 @@
+{
+  "markdown": "out/papers/2404.11235/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 7,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break artifact: 'over- parametrization' has a stray space. The page shows 'over–parametrization', one word broken across two lines."
+        }
+      ],
+      "analysis": "The extraction matches the page in title, author, abstract, keywords, all three introduction paragraphs, the footnote and the page number. The page's en dashes (for example 'Markov–Switching' and 'large–scale') appear as hyphens, which is only a typographic difference. The one real defect is in the second paragraph. The page breaks 'over–parametrization' across a line, and the extraction renders it as 'over- parametrization' with a stray space. That is a line-break artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifacts leave a space after the hyphen: 'closed- form' (page: closed-form) and 'regime- switching' (page: regime–switching)."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, order, heading and equation (1). It has two whitespace artifacts at line breaks: 'closed- form' and 'regime- switching'. On the page these are 'closed-form' and 'regime–switching', split across lines. Dash styles such as MS–VAR are normalized, which is acceptable. Nothing is missing and nothing is spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including equations (2) to (5), the σ-field definitions and the Markov chain paragraph. Reading order is preserved. The mixed math and markdown formatting is acceptable, and the page number is included. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In equation (6), the 'not in' symbol (∉) is rendered as the invalid LaTeX command '\\unknown' (o_t \\unknown \\in A...), which garbles the formula."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, equations (6)-(14), Proposition 1 and reading order. The one real error is in equation (6): the page shows the 'not in' symbol (∉), but the extraction has the invalid LaTeX command \\unknown, so the formula is garbled. The empty-set symbol after A_{ō0} = is blank on the page, so the extraction's blank there matches. Some inline math uses odd HTML/italic markup, such as A_<sub>o</sub>_, but this does not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared each equation, (15) to (26), and each prose paragraph with the page. The wording, subscripts, hats, bars, superscripts, equation numbers and the italic 'and' and 'Proof.' all match. The multi-line equation (22) is represented correctly. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the page and the extraction line by line. The text, equations (27)–(34), the section heading, and the order all match. The only differences are the omitted end-of-proof square and inline markup differences such as F<sub>0</sub> instead of a calligraphic F. These are minor and acceptable. I found no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section, from the heading and equations (35)–(42) to the page number. The text and the equations match the page. Equation (37) ends with 't=1,…,t', as it does on the page, so that is not an extraction error. Equation (42), the matrix, is also reproduced. I found no missing or spurious content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering equations (43) to (48) and the surrounding text. The matrix entries in (43) match the page, including the A_{2,s_2} entry in the second row. The proposition statement, the definitions of Λ_{0,α_k|t}, B̄ and C, and the densities in (44) to (48) all agree with the page. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, going through the text and equations (49)–(56). The proof intro, the density formulas, the normalizing constants c1 and c2, the sentence about integrating over π_α, and the vec/trace identity all match the page. The order is the same. The only differences are cosmetic: F<sub>0</sub> versus a math-italic F_0, and a hyphen versus an en dash in 'well-known'. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared each element of the extraction with the page: the paragraph text, equations (57) to (65), and the page number. The text and all formulas match the page, including exponents, subscripts, the normalizing coefficients in (59) and (64), the two-line layouts of (60), (63) and (65), and the Σ_α_k^{-1} in (63). I found no missing or extra content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the page with the extraction from top to bottom. Equations (66) through (73) match the page, including their subscripts, primes and inverses. The prose paragraphs are complete and in the right order. The Proposition-ending box, the page number and the other surrounding text are either present or optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In equation (77), the denominator Gamma function argument is mis-transcribed as ((ν_{0,α_k}+q_{t,α_k}/2) instead of ((ν_{0,α_k}+q_{t,α_k})/2). The parenthesis is misplaced, so the argument changes meaning and the LaTeX is unbalanced."
+        }
+      ],
+      "analysis": "The extraction follows the page closely. The text, equations (74)–(80), reading order and the italic markup all match. One transcription error is in equation (77). In the first product's denominator, the page shows Γ_n((ν_{0,α_k}+q_{t,α_k})/2). The extraction writes Γ_n((ν_{0,α_k}+q_{t,α_k}/2), so the parenthesis is misplaced and only q is divided by 2. Everything else I compared matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "I compared the extraction with the page line by line. The prose, equations (81)–(87), Proposition 3 with parts (i) and (ii), the definitions and the page number all match the page. The wording is the same, including the 'Lemma' wording and the 'followings are hold' phrasing. The only differences are cosmetic, such as the equation-number markup, and they don't change the content. I found no missing or spurious content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering the proof text, equations (88)–(95), the closing sentence, the section heading and the MGIG definition. All the text and equations match the page, and the reading order is correct. The only oddities are cosmetic LaTeX spacing, such as `\\mathrm{if}s_{t-1}`, and they do not change the content. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found it faithful. The equations (96)–(101) match the image in structure and content. The prose matches, including 'well-known fact' and the reading order. The markup in F_<sub>t</sub>_ is a minor artifact, and the one-dimensional description is rendered correctly. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text and equations (102)–(108), the Minnesota Prior heading and paragraph, and the page number. The wording, indices and equation content all match the page. The only differences are formatting, such as the line break in (104) and the sub/superscript markup. I found no missing or spurious content, and the reading order matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Typo: the extraction has \"vecorization\", but the page reads \"vectorization\" (\"is a vectorization of the ordinary least square (OLS) estimator\").",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "I compared the extraction with the page line by line. The equations (109)–(117) match the page, including the cases in (109) and (111), the block matrix in (114), and the vectorized forms in (115)–(117). The prose also matches, apart from one word. The extraction has \"vecorization\" where the page has \"vectorization\" in the sentence before the definition of π_{0,s_t}. The inline markup is odd, for example the italic and subscript HTML around s_t and A_0, but it renders the same content. I found no missing or spurious content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is garbled with stray underscores and HTML sub tags instead of proper math. Examples: 'F_<sub>t</sub>_' (in several places), 'F<sub>0</sub>', '_s<sub>t</sub>_', and '_i_=0_,...,N_'. The page shows plain math, not italic or subscript text markup."
+        }
+      ],
+      "analysis": "The extraction matches the page in content and reading order. This covers equations 118 to 120, the two-item list, the bullets, the headings and the page number. The only problem is garbled inline markup. Math symbols such as F_t and the index range i=0,...,N are written as plain text with stray underscores and <sub> tags, for example 'F_<sub>t</sub>_' and '_i_=0_,...,N_'. The page shows these as ordinary math, so the markup is wrong. The hyphen in 'Monte-Carlo' is a trivial difference from the page's en dash.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. It covers the opening bullet, the P(ℓ) and P̂(ℓ) definitions, and equations (121)–(124). It also covers the surrounding prose, the two bullets and the closing sentence. The text follows the page's reading order. The equations match the page, including the η vector description, which reads \"(n×1) vector η_t\" on the page as well. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. It covers the bullets, the paragraphs about the simulation method, equations (125)–(128), and the page number. The order is the same as on the page. The math matches: the IW and N bullets, the sets A, the regime vector β̂, π_β̂ and Σ_β̂, D_β̂, the diag expression, and the φ_s and Ψ_s matrices. I found no missing or spurious content and no wrong text or structure.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. It matches the page. The text before and after equation 129 is the same. Equations 129 to 134 are transcribed correctly, including the matrix in 130 and the vector in 131. The heading and the bullet are present, and the content is in reading order. The only differences are minor markup oddities, such as the HTML subscripts and underscores around F_t and y_{t+1},...,y_T. They render acceptably and don't change the meaning.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "I compared the page with the extraction section by section. This covers equations 135–140, the surrounding paragraphs, and the page number. All the equations match the page, including subscripts, tildes, the Kronecker products, the cases in ψ, and the inequalities. The prose also matches: the θ=0 remark, the unit-vector and portfolio-weight remark, the Glasserman citation, and the closing sentence. The reading order is correct. I found no missing or spurious content and no garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In equation (142), the covariance matrix is written A_{s_u}(ℓ). The page shows A_{s_u(ℓ)}(ℓ), so the (ℓ) in the subscript was dropped."
+        }
+      ],
+      "analysis": "The extraction follows the page in reading order. It covers the intro sentence, equation (141), the bullet list, equations (142)–(145), the closing 'where' sentence, the Section 4 heading and paragraph, and the page number. The prose matches the page. The equations match apart from one subscript. In equation (142), the covariance in the extraction is A_{s_u}(ℓ), but the page shows A_{s_u(ℓ)}(ℓ).",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [],
+      "analysis": "The extraction matches the page's text, equations (146)-(154), heading and page number in order. I found no missing or spurious content. The odd 'k_{s_t}' appears on the page itself, so it is reproduced faithfully. Hyphen/dash differences such as 'i–th' and 'dividend–to–price' are minor. Equation wording and math markup are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 26,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text, numbers (0.22, 0.384, 0.395, 0.099, 0.645, 0.256, 0.232, 0.768, 1.285, 2.814, 1.000, 0.146, 0.634, 0.220, 3.58%, 2.24%, 4.92%), equation references, the section heading 4.3, equation (156) and the page number all match the page. The math is marked up correctly and the reading order is right. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The figure caption comes first, then a graphics placeholder, then the paragraph text, which is the page's order. The text matches the page, including the diagonal matrices in equation (157), the equation number, and the vectors c1, c2 and c3 with their values. The hyperparameters (ε_j = λ_{1,j} = 20, λ_{2,i} = τ_{i,j} = 1) and the trailing 'and' also match. I found no missing, spurious or garbled content. The only differences are dash and hyphen styling, which are harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The equations (158) and (159) match the page, including the dimensions (6×25) and (25×25). All three companies' table values match the page, as do the table caption and the explanatory paragraph. The Conclusion section is complete and in the right order, and the page number is present. The only differences are small formatting ones: the calligraphic L is written as a plain L, and a few emphasis underscores are stray. These do not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The two closing paragraphs, the References heading and all 19 reference entries match the page in order and wording. That includes the authors, years, titles, journals, volumes, pages, DOIs and URLs. The extraction writes hyphens where the page has en dashes (for example \"Monte-Carlo\" and page ranges). This is a typographic difference only. The italics on journal titles and the page number 29 are consistent with the page. I found no missing, spurious, garbled or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "issues": [],
+      "analysis": "I compared all 12 reference entries on the page with the extraction. They match in order, wording, and italics. Page ranges are written with plain hyphens instead of en dashes, which is only a minor typographic difference. The page number 30 is included, which is acceptable. I found no missing or spurious content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 30,
+    "extracted": 29,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 22,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,68 @@
+
+Here for the 3-level factors $x_{4}$ and $x_{5}$, the effects $x_{4,1}$ (1st comparison) and $x_{5, l}$ (linear effect) have values $\left\{-\sqrt{\frac{3}{2}}, 0, \sqrt{\frac{3}{2}}\right\}$,
+and $x_{4,2}$ (2nd comparison) and \change{$x_{5, \text{quad}}$} (quadratic effect) have values $\left\{-\sqrt{\frac{1}{2}}, \sqrt{2}, \sqrt{\frac{1}{2}}\right\}$.
+For the 2-level factors, the effects $x_i$ $i=1, 2, 3$ have the same values as the design settings $\{-1,1\}$.
+We consider independent uniform distribution for each $\eta_i$. Specifically, $\eta_i\sim \textrm{Uniform}[-1, 1]$ for the intercept and the first order effects and Uniform$[-0.5,0.5]$ for the second order effects.
+The ranges of $\eta_i$'s satisfy the effect hierarchy principle.
+
+
+\caption{An example of $\bm\eta$ value for the local $D$-optimal design.\label{tab:eta-local}}
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+Effect & $\eta$ & Effect & $\eta$ &Effect & $\eta$ & Effect & $\eta$ \\\hline
+Intercept & -0.0153 & $x_1$ & -0.6067  & $x_2$ & 0.7212 & $x_1x_2$ &  0.0080 \\\hline
+$x_3$ & -0.1682  & $x_1x_3$ & 0.0010  & $x_2x_3$ & 0.1349 & $x_{4,1}$ & 0.0283 \\\hline
+$x_1x_{4,1}$ & 0.0594 & $x_2x_{4,1}$ & -0.1719  & $x_3x_{4,1}$ & 0.1492 & $x_{4,2}$ & -0.1468\\\hline
+$x_1x_{4,2}$ & 0.0553 & $x_2x_{4,2}$ & -0.0634 & $x_3x_{4,2}$ & -0.2629  & $x_{5,l}$ & -0.0660\\\hline
+$x_1x_{5,l}$ & -0.1054 & $x_2x_{5,l}$ & -0.0857 & $x_3x_{5,l}$ & -0.0807 & $x_{4,1}x_{5,l}$ & -0.1198\\\hline
+$x_{4,2}x_{5,l}$ & -0.0292 & $x_{5,\text{quad}}$ &  -0.1336 & \multicolumn{4}{c|}{}\\\hline
+\end{tabular}
+
+We set the experimental run size to be $n=66$. Table \ref{tab:eta-local} illustrates the values of a randomly chosen $\bm \eta$.
+Using Algorithm \ref{alg:global} with this $\bm \eta$, we construct the proposed local $D$-optimal designs for QQ model $D_{QQ}$ for $\rho=0$ and $\rho=0.3$, respectively.
+For comparison, we also generate three alternative designs via R package \emph{AlgDesign} developed by \cite{AlgDesign}.
+Specifically, they are (i) the 66-run classic $D$-optimal design for linear regression model, denoted as $D_L$,
+(ii) the 66-run local $D$-optimal design for logistic regression model given the $\bm \eta$, denoted as $D_G$,
+(iii) and the naively combined design of $44$-run local $D$-optimal design for logistic regression model and 22-run $D$-optimal design for the linear regression model, denoted as $D_C$.
+The details of these designs can be found in Table \ref{tab:arti-fix} in Appendix.
+
+To evaluate the performance of the proposed design in comparison with alternative designs,
+we consider the efficiency between two designs \citep{woods2006designs} as
+
+
+\begin{align}\label{eq: efficiency}
+\textrm{eff}(D_{1},D_{2}|\bm\eta)=\exp\left\{\frac{1}{q}\left(Q(D_{1}|\bm \eta)-Q(D_{2}|\bm \eta)\right)\right\}.
+\end{align}
+
+
+Table \ref{tab:arti-fix-opt} reports the efficiency of $D_{QQ}$ compared with $D_L$, $D_G$, and $D_C$, respectively.
+The proposed QQ optimal design $D_{QQ}$ gains the best efficiency over the three alternative designs.
+It appears that the combined design $D_C$ has the second-best design efficiency.
+
+
+\caption{Design efficiency between the proposed local design $D_{QQ}$ and three alternative designs. \label{tab:arti-fix-opt}}
+
+\begin{tabular}{|c|c|c|c|}\hline
+$\rho$ & $\textrm{eff}(D_{QQ},D_{L}|\bm\eta)$ & $\textrm{eff}(D_{QQ},D_{G}|\bm\eta)$ & $\textrm{eff}(D_{QQ},D_{C}|\bm\eta)$ \\ \hline
+0 & 1.08 & 1.11 & 1.05 \\
+\hline
+0.3 & 1.10 & 1.14 & 1.07\\
+\hline
+\end{tabular}
+
+Next, we focus on the comparison of $D_{QQ}$ with $D_C$ under different $\bm \eta$ values.
+We generate a maximin Latin hypercube design of $B=500$ runs (R package \emph{lhs} by \cite{lhs}) for $\bm \eta$ with the lower and upper bounds specified earlier.
+For each of the $\bm\eta$ values, we construct a local QQ optimal design $D_{QQ}$ and the combined design $D_C$.
+Figure \ref{fig:arti-eff-local} shows the histogram of the $\textrm{eff}(D_{QQ}, D_C|\bm \eta)$ for different $\bm \eta$ value.
+All $\textrm{eff}(D_{QQ}, D_C|\bm \eta)$ values are larger than 1, indicating that the local QQ optimal design outperforms the combined design.
+
+Based on Algorithm \ref{alg:global}, we accumulate frequencies of locally optimal designs and obtain the global $D$-optimal designs shown in Figure \ref{fig:arti-global}.
+Denote $d_{QQ}$ and $d_{C}$ are the proposed global optimal design for the QQ model and the global optimal combined design, respectively.
+The bar plots show the normalized frequencies for all the candidate points with the largest 22 frequencies colored blue.
+From Figure \ref{fig:arti-global}, for $d_{QQ}$, the points in the middle have much smaller frequencies than the other points.
+It is known that these points in the middle correspond to the points with $x_5=0$ in Table \ref{tab:arti-fix}.
+Note that these points are only necessary for estimating the coefficient for $x_{5,q}$, whose variances are the smallest in the prior for $\bm \beta^{(i)}$'s based on the effects hierarchy principle.
+In contrast, such a pattern is not observed for points with $x_4=0$. 
+The reason is that $x_4$ is a categorical variable and $x_4=-1, 0, 1$ are equally necessary to estimate the effects $x_{4,1}$ and $x_{4,2}$.
+For $d_C$, the points with the largest 22 frequencies correspond to the 22-run $D$-optimal design for the linear regression model, which is independent of $\bm \eta$ and remains the same every time.
+The points with $x_5=1$ and $-1$ only have slightly higher frequencies than the ones with $x_5=0$, due to the way we specify the prior distribution of $\bm \eta$.

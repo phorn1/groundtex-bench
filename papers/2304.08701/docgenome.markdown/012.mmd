@@ -1,0 +1,54 @@
+To specify different prior distributions for $\bm \beta^{(1)}$ and $\bm \beta^{(2)}$, we only need to use different values $r_1$ (or $\zeta_1$) and $r_2$ (or $\zeta_2$) to construct the prior correlation matrix.
+If the prior knowledge assumes that the two responses $Z$ and $Y$ are independent, one can set $r_1=r_2=r$ so that the two correlation matrices $\bm R_i$'s are the same, denoted as $\bm R$.
+\cite{kang2009bayesian} has used $r=1/3$ (equivalently $\zeta=1/2$) according to a meta-analysis of 113 data sets from published experiments \citep{li2006regularities}.
+Thus we also use $r=1/3$ in all the examples.
+The readers can specify different values for $r_1$ and $r_2$ if needed.
+
+In computation, we construct $\bm R$ using the Kronecker product in \eqref{eq:prior-R2}.
+But such $\bm R$ is for $\bm f(\bm x)$ containing effects of all possible orders.
+Usually, we would assume the model just contains lower-order effects.
+So we just pick the rows and columns that correspond to the lower-order effects assumed in the model as the correlation matrix.
+
+\section{Design Search Algorithm}
+
+In this work, we focus on the construction of optimal design based on factorial design, which is suited for the prior distribution introduced in Section \ref{subsec:prior_para}.
+For optimizing the design criterion $Q(\bm X)$ we consider two cases.
+First, for fixed $\bm \eta$ value, we develop a point-exchange algorithm to construct a \emph{local optimal design} that maximizes the criterion $Q(\bm X|\bm \eta)$.
+Second, we construct a \emph{global optimal design} based on the prior distribution of $\bm \eta$.
+Specifically, we construct the local optimal designs for different $\bm \eta$'s sampled from its prior distribution. Then the global optimal continuous design is obtained by accumulating the frequencies of design points selected into those local optimal designs.
+
+\subsection{Local Optimal Design for Fixed $\eta$}
+
+
+For a fixed $\bm \eta$, we adapt the point-wise exchange algorithm to maximize the criterion
+
+
+\[
+Q(\bm X|\bm \eta)=\log \det(\bm F'\bm W_0\bm F)+\frac{1}{2}\sum_{i=1}^n \log\det(\bm F'\bm W_i\bm F+\rho\bm R_{i}^{-1}).
+\]
+
+
+The point-wise exchange algorithm is commonly used to construct $D$-optimal designs.
+It was first introduced by \cite{fedorov1972theory} and then widely used in many works  \citep{cook1980comparison, nguyen1992review}.
+
+The point-wise exchange algorithm finds the optimal design from a candidate set.
+Here the candidate set is chosen to be the full factorial design without replicates.
+For now, we develop the method for 2- and 3-level factors, but it can be generalized to factors of more levels.
+Use previous notation that $p_2$, $p_{3, c}$, $p_{3,q}$ as the number of 2-level, 3-level categorical, and 3-level quantitative factors.
+The total number of full factorial design points is $N=2^{p_2}3^{p_{3,c}+p_{3,q}}$, which can be large if the experiment involves many factors.
+To make the algorithm efficient, we filter out the candidate points that are unlikely to be the optimal design points. Following the suggestion from \cite{dror2005approximate}, we exclude the candidate design points whose corresponding probabilities $\pi(\bm x, \bm \eta)$ is outside of $[0.15, 0.85]$. This range is used because the approximate variance of $\log\left(\frac{\pi_i}{1-\pi_i}\right)$ is nearly constant for $\pi_i \in (0.2, 0.8)$ but increases rapidly if $\pi_i$ is outside that range \citep{wu1985efficient}.
+Denote the reduced candidate set as $\bm X_{c}$ with size $N'$.
+
+Next we construct the initial design of size $n$, such that $\bm F'\bm W_0\bm F$ is nonsingular,
+and so should be $\bm F'\bm W_i\bm F$ if $\rho=0$ for $i =1, 2$.
+If $N'\geq q$, we construct the initial design by reduction.
+Starting the initial design as $\bm X_{c}$, we remove the design points one by one until there are $q$ points left.
+The remaining $n-q$ design points are then sampled from these $q$ initial design points with probabilities proportional to the lower bounds in the sufficient condition in Proposition \ref{prop:cond1}.
+For removing one design point, we select the one having the smallest deletion function $d(\bm x)$ defined in \eqref{eq:deletion}.
+Shortcut formulas are developed in Appendix for updating the inverse of the matrices $\bm F'\bm W_0\bm F$ and $\bm F'\bm W_i\bm F+\rho \bm R$ for $i=1, 2$ after one design point is removed.
+If $N'\leq q$, we have to restore the candidate set back to the full factorial design and construct the initial design in the same reduction fashion.
+
+To simplify the notation for $d(\bm x)$, we define $v_i(\bm x_1, \bm x_2)=\bm f(\bm x_1)'\bm M_i\bm f(\bm x_2)$ and $v_i(\bm x)=\bm f(\bm x)'\bm M_i\bm f(\bm x)$ for $i=0, 1, 2$, where $\bm M_0=\left(\bm F'\bm W_0\bm F\right)^{-1}$ and $\bm M_i=\left(\bm F'\bm W_i\bm F+\rho\bm R_i^{-1}\right)^{-1}$ for $i=1,2$.
+Denote $\bm X$ as the current design and $\bm X_{-i}$ the design of $\bm X$ with the $i$th row removed.
+Then the deletion function can be derived as
+

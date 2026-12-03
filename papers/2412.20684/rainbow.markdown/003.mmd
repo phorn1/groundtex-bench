@@ -1,0 +1,57 @@
+edge-cut is _ nontrivial_  if it is neither vertex-separating nor edge-separating. If \(S\) induces a graph \(H\) in \(G\), we say \(F\) is \(H\)_-separating_ . 
+
+Let \(G\) be a graph with no loops. An edge \(e\) is _ incident_  to a vertex \(v\) if \(v\) is an endpoint of \(e\). The _ degree_ \(d_{G}(v)\)of a vertex
+ \(v\) of \(G\) is the number of edges incident to it. We say \(G\) is _ cubic_  if all its vertices have \(3\). Two edges are
+ _ nonincident_ , _ incident_ , or _ parallel_  if they share precisely 0, 1, or 2 endpoints, respectively. By _ subdividing_ \(k\)_ times_  an edge with endpoints \(x\) and \(y\), we mean replacing the edge \(xy\) by \(k+1\)edges
+ \(xv_{1},v_{1}v_{2},\ldots,v_{k-1}v_{k},v_{k}y\), where \(v_{1},v_{2},\ldots,v_{k}\) are \(k\)\(2\)each.
+ 
+
+A simple graph \(G\) is _ 2-connected_ \(3\)vertices, it is connected, and
+ \(G-v\) is connected for all \(v\) in \(V(G)\). Let
+ \(G\)\(2\)-connected simple graph having more edges than vertices. A
+ _ chain_ \(\gamma\)_ of_ \(G\) is the edge set of a path \(P\) in \(G\), where all internal vertices of \(P\)\(2\)in
+ \(G\) and \(P\) has \(2\)in
+ \(G\) each. The _ endpoints_  of \(\gamma\) are those of \(P\) and \(\gamma\) is _incident_  to a vertex \(v\) if \(v\) is one of its endpoints. The _ internal vertices_  of \(\gamma\) are those of \(P\). By _ removing_ \(\gamma\) from \(G\), we mean removing the edges and internal vertices of \(\gamma\) (but not its endpoints). The graph that results by removing \(\gamma\) from \(G\) is denoted \(G\ominus\gamma\). If \(\mathcal{H}\) is a set of chains of \(G\), we denote \(G\ominus\mathcal{H}\) the graph that arises from \(G\) by removing all the chains in \(\mathcal{H}\). By _ collapsing_ \(\gamma\) we mean removing \(\gamma\) and adding an edge with the same endpoints as \(\gamma\). We denote
+ \(\Gamma(G)\)the set of all chains of
+ \(G\). The _ distillation of_ \(G\), denoted \(D(G)\), is the graph that arises from
+ \(G\) by collapsing all of its chains. Clearly, \(G\) arises from \(D(G)\)by a sequence of (possibly zero) subdivisions.
+ 
+
+Let \(G\) be in \(\mathcal{C}_{n,m}\). If \(k\in\{0,1,\ldots,m\}\), we say \(G\) is _ min-_ \(\mu_{k}\) if \(\mu_{k}(G)\leq\mu_{k}(H)\)for every
+ \(H\) in \(\mathcal{C}_{n,m}\). Theorem  7 \(2\)-connected graphs.
+ 
+
+**Theorem 7**  (Wang [ 9 ]) **.** _ Let_ \(G\)_ be a simple graph on_ \(n\)_ vertices and_ \(m\)_ edges such that_ \(m>n\)_. If_ \(G\)_ is_ _min-_ \(\mu_{k}\)_ for some_ \(k\in\{\lambda(G),\lambda(G)+1,\ldots,m-n+1\}\)_, then_ \(G\)_ is 2-connected._ 
+
+If \(c\)is a positive integer,
+ \([c]\)denotes the set
+ \(\{1,2,\ldots,c\}\). If \(k\) is a nonnegative integer, then the family of all the subsets of a set \(S\) with cardinality \(k\) is denoted \(\binom{S}{k}\). Let \(G\)\(2\)-connected simple graph
+ having more edges than vertices. Let
+ \(\Gamma(G)\)be the set of all chains of
+ \(G\). Moreover, if \(k\) is a nonnegative integer, let
+ \(\Gamma^{(k)}(G)\)be the family of all subsets of
+ \(\Gamma(G)\)of size
+ \(k\); i.e.,
+ \(\Gamma^{(k)}(G)=\binom{\Gamma(G)}{k}\). We also let \[\Gamma^{(k)}_{-}(G)=\{\mathcal{H}\in\Gamma^{(k)}(G):\,G\ominus\mathcal{H}\text { is disconnected}\}.\]  
+
+The following lemma gives a closed form for the number of \(k\)\(2\)-connected simple
+ graph having more edges than vertices. 
+
+**Lemma 8**  ([ 8 ]) **.** _ For each_ \(2\)_-connected graph_ \(G\)_ in_ \(\mathcal{C}_{n,m}\)_ such that_ \(m>n\)_ and each_ \(k\in\{0,1,\ldots,m\}\)_,_ 
+
+\[\mu_{k}(G)=\binom{m}{k}-\sum_{\mathcal{H}\in\Gamma^{(k)}(G)}\prod_{\gamma\in \mathcal{H}}\ell(\gamma)+\sum_{\mathcal{H}\in\Gamma^{(k)}_{-}(G)}\prod_{\gamma \in\mathcal{H}}\ell(\gamma).\] (1)  
+
+If the graph \(G\) in Lemma  8  has precisely \(t\) chains and the lengths of all its chains are \(\ell_{1},\ell_{2},\ldots,\ell_{t}\), then the second term of the right-hand side of ( 1 ) is 
+
+\[\sum_{\mathcal{H}\in\Gamma^{(k)}(G)}\prod_{\gamma\in\mathcal{H}}\ell(\gamma)= \sum_{J\in\binom{[t]}{k}}\prod_{i\in J}\ell_{i}.\] (2)  
+
+If \(\ell_{1}+\ell_{2}+\cdots+\ell_{t}\) equals to a fixed value \(m\), the right-hand side of ( 2 ) is maximized when the tuple \((\ell_{1},\ell_{2},\ldots,\ell_{t})\)is fair as defined below. This maximality result is stated in Lemma
+  10 . 
+
+Definition
+ A tuple
+ \((x_{1},x_{2},\ldots,x_{t})\in\mathbb{Z}_{+}^{t}\)is _ fair_  if \(|x_{i}-x_{j}|\leq 1\)for all
+ \(i,j\in\{1,2,\ldots,t\}\). A graph \(G\) is _ fair_ \(2\)-connected simple graph having more edges than vertices such that the tuple
+ whose entries are the lengths of all the chains in \(G\) is fair. 
+
+**Lemma 10**  ([ 8 ]) **.** _ Let_ \(k\)_ and_ \(t\)_ be integers such that_ \(2\leq k\leq t\)_ and let_ \[\phi^{(k)}_{t}(\ell_{1},\ell_{2},\ldots,\ell_{t})=\sum_{J\in\binom{[t]}{k}} \prod_{i\in J}\ell_{i}\qquad\text{for each }(\ell_{1},\ell_{2},\ldots,\ell_{t} )\in\mathbb{Z}_{+}^{t}.\]  _Let_ \(m\)_ be any integer such that_ \(m\geq t\)_ and let_ \(L_{t,m}=\{(\ell_{1},\ell_{2},\ldots,\ell_{t})\in\mathbb{Z}_{+}^{t}:\ell_{1}+ \ell_{2}+\cdots+\ell_{t}=m\}\)_. The_ _following assertions hold._ 

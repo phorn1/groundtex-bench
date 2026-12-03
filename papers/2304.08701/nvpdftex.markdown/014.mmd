@@ -1,0 +1,35 @@
+**Algorithm 1** Exchange-Point Algorithm for Local _D_-Optimal Design
+
+**Step 0**: Generate the candidate design set from full factorial design. Filter out the points with probabilities \(\pi(\mathbf{x},\unknown)\) outside of [0_._15_,_0_._85].
+
+**Step 1**: Generate the initial design. Based on the initial design **_X_**, update the matrices **_F_**, **_W_**_<sub>i</sub>_, and **_M_**_<sub>i</sub>_ for _i_=0_,_1_,_2. Compute the current objective value \(Q(\mathbf{X}|\unknown)\).
+
+**Step 2**: Compute the deletion function _d_(**_x_**_<sub>i</sub>_) for each **_x_**_<sub>i</sub>_ in **_X_**. Randomly sample one design point with probability inversely proportional to _d_(**_x_**_<sub>i</sub>_)’s. Denote it as **_x_**<sub>_i_<sub>0</sub></sub>.
+
+**Step 3**: Find **_x_**<sup>∗</sup> as the candidate point having the largest \(\Delta(\mathbf{x},\mathbf{x}_{i_0})\). If \(\Delta(\mathbf{x}^*,\mathbf{x}_{i_0})>0\), exchange **_x_**<sup>∗</sup> with **_x_**<sub>_i_<sub>0</sub></sub> in **_X_** and update the objective function value to \(Q(\mathbf{X}|\unknown)+\Delta(\mathbf{x}^*,\mathbf{x}_{i_0})\).
+
+**Step 4**: Repeat _Step 2_ and _3_ until the objective function has been stabilized or the maximum number of iterations is reached.
+
+sample the design point for an exchange instead of deterministically picking the "worst" point. (4) Different from some other point-exchange algorithms, the candidate set here remains the same through Steps 1-4 since no points are deleted if they are selected in the design. It enables the resultant optimal design having replicated design points.
+
+### 5.2 Global Optimal Design
+
+Based on Algorithm 1 for local _D_-optimal design, we can use the following Algorithm 2 to construct global optimal design.
+
+**Algorithm 2** Algorithm for Global _D_-Optimal Design
+
+**Step 0**: If \(p(\unknown)\) is informative, simulate \(\unknown_j\sim p(\unknown)\) for _j_=1_,...,B_. Otherwise, \(\unknown\) is uniformly distributed in a rectangular high-dimensional space.
+
+**Step 1**: For each \(\unknown_j\), call _Algorithm 1_ to construct the local optimal design **_X_**_<sub>j</sub>_.
+
+**Step 2**: For each point in the candidate set, count its frequency of being selected in the local optimal designs. The continuous optimal design is formed by the normalized frequency as a discrete distribution.
+
+**Step 3**: To obtain a discrete optimal design, sample _n_ design points from the continuous optimal design.
+
+In Step 1 of generating \(\unknown\) uniformly, we can use uniform design (Fang et al., 2000), maximin Latin hypercube design (Morris and Mitchell, 1995), or other space filling design methods (Joseph and Hung, 2008; Lin et al., 2010; Qian, 2012) to select samples \(\unknown_j\) for _j_=1_,...,B_. From Algorithm 2, it is likely that the discrete design obtained in Step 3 has some design points with _n<sub>i</sub>_=1. When experimenters prefer to have replications at every design point, they can choose a saturated design by sampling _m_=_q_ unique design points in Step 3. Then sample some \(\unknown\) values as in Step 0. Compute the lower bounds for _n<sub>i</sub>_ for every \(\unknown\) sample according to Proposition 1 and use the averaged lower bounds to set _n<sub>i</sub>_. If \(\sum_{i=1}^mn_i\) exceeds _n_, the experimenters have to either increase the experiment budget or reduce the \(\kappa\) value.
+
+## 6 Examples
+
+In this section, we use two examples to demonstrate the proposed Bayesian _D_-optimal design and the construction method. For both examples, we set _r_=1_/_3 (equivalently \(\zeta=1/2\)) as explained in Section 4.3. Since there are few existing works on experimental design for continuous and binary
+
+14

@@ -1,0 +1,23 @@
+*nonsingular, an upper bound of the approximated $\Psi(\bm X|\mu_0, \sigma^2)$ is*
+
+$$Q(\bm X)=\mathbb{E}_{\bm\eta}\left(\log\det(\bm F'\bm W_0\bm F)+\frac{1}{2}\sum_{i=1}^2\log\det(\bm F'\bm W_i\bm F+\rho\bm R_i^{-1})\right).$$
+
+For the same argument as in Section 3, we use the upper bound in (25) as the optimal design criterion. Note that since $\rho\bm R_i^{-1}$ is added to $\bm F'\bm V_i\bm F$ and $\bm F'\bm W_i\bm F$, $\bm F'\bm V_i\bm F+\rho\bm R_i^{-1}$ and $\bm F'\bm W_i\bm F+\rho\bm R_i^{-1}$ are nonsingular. The derivation of $\Psi(\bm X|\mu_0, \sigma^2)$ and $Q(\bm X)$ only needs $\bm F'\bm W_0\bm F$ to be nonsingular, which requires $m\geq q$ and $\bm\eta$ to be finitely bounded as in Section 3.
+
+### 4.2 Interpretation
+
+Note that the criterion in (25) has a similar formulation with $Q(\bm X)$ in (12). The only difference is that (12) does not involve $\rho\bm R_i^{-1}$. For consistency, we use the formula (25) as the design criterion $Q(\bm X)$ for both cases. When noninformative priors for $\bm\beta^{(1)}$ and $\bm\beta^{(2)}$ are used, we set $\rho=0$. From another point of view, as $\tau^2\rightarrow\infty$, $\rho\rightarrow0$, the variances in the priors $p(\bm\beta_1)$ and $p(\bm\beta_2)$ diffuse and result in a noninformative priors.
+
+The criterion $Q(\bm X)$, consisting of three additive terms, can be interpreted intuitively. The first additive term $\mathbb{E}_{\bm\eta}\{\log\det(\bm F'\bm W_0\bm F)\}$ is known as the Bayesian $D$-optimal criterion for logistic regression and $\mathbb{E}_{\bm\eta}\{\log\det(\bm F'\bm W_i\bm F+\rho\bm R_i^{-1})\}$ is the Bayesian $D$-optimal criterion for the linear regression model of $Y$. To explain the weights, we rewrite $Q(\bm X)$ as follows.
+
+$$Q(\bm X)=1\cdot\mathbb{E}_{\bm\eta}\left(\log\det(\bm F'\bm W_0\bm F)\right)+1\cdot\left(\frac{1}{2}\sum_{i=1}^2\mathbb{E}_{\bm\eta}(\log\det(\bm F'\bm W_i\bm F+\rho\bm R_i^{-1}))\right)$$
+
+Since there are equal numbers of binary and continuous response observations, the design criterion should put the same weight (equal to 1) on both design criteria for $Z$ and $Y$. For the two criteria for the linear regression models, the same weight 1/2 is used. This is also reasonable because we assume $\pi_i\in(0, 1)$. Then none of the diagonal entries of $\bm W_1$ and $\bm W_2$ are zero, so the two terms should split the total weight 1 assigned for the entire linear regression part. Therefore, even though $Q(\bm X)$ are derived analytically, all the additive terms and their weights make sense intuitively.
+
+### 4.3 Prior Parameters
+
+Note that the conjugate prior $p(\bm\eta)$ requires prior parameters $(s, \bm b)$ to be specified. Moreover, the prior distribution (20) contains $f(\bm x_i)$, which depends on the design points. When sampling $\bm\eta$ from the prior (20), it does not matter whether $f(\bm x_i)$’s are actually from the design points. If relevant historical data is available, we can simply sample $\bm\eta$ from the likelihood of the data. Alternatively, one can adopt the method in Chen and Ibrahim (2003) to estimate the parameters $(s, \bm b)$. Without the relevant data, we would use the noninformative prior for $\bm\eta$, i.e., $p(\bm\eta)\propto1$ in the bounded region for $\bm\eta$.
+
+The design criterion $Q(\bm X)$ contains some unknown parameters, including the noise-to-signal ratio $\rho=\sigma^2/\tau^2$ and the correlation matrices $\bm R_i$’s for $i=1,2$. The value of $\rho$ has to be specified either from the historical data or from the domain knowledge. Typically we would assume $\rho<1$ such that the measurement error has a smaller variance than the signal variance.
+
+The setting of $\bm R_i$ can also be specified flexibly. If historical data are available, $\bm R_i$ can be set as the estimated correlation matrix of $\bm\beta^{(i)}$. Otherwise, we can use the correlation matrix in Joseph (2006) and Kang and Joseph (2009), which is targeted for factorial design. Specifically, let $\bm\beta$ be the

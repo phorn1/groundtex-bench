@@ -1,0 +1,48 @@
+\(\Sigma_{s_t}\), _s<sub>t</sub>_, and F<sub>0</sub>, _A_<sub>0</sub>_,A_<sub>1</sub>_,...,A<sub>p</sub>_ are jointly normally distributed, and for (_i,j_)-th element of the matrix \(A_{\ell,s_t}(\ell=0,\dots,p)\), it holds
+
+\(\mathbb{E}\big((A_{\ell,s_t})_{i,j}\big|\Sigma_{s_t},s_t,\mathcal{F}_0\big)=\left\{\begin{array}{ c c }
+\phi_i & \text{if}i=j,\ell=1, \\
+0 & \text{if otherwise}
+\end{array}\right.,\) (109)
+
+\(\text{Var}\big((A_{0,s_t})_{i,j}\big|\Sigma_{s_t},s_t,\mathcal{F}_0\big)=(\sigma_{i,s_t}/\varepsilon_{s_t})^2,\) (110)
+
+and
+
+\(\text{Var}\big((A_{\ell,s_t})_{ij}\big|\Sigma_{s_t},s_t,\mathcal{F}_0\big)=\left\{\begin{array}{ c c }
+\big(\frac{\sigma_{i,s_t}}{\ell^{\lambda_{2,s_t}}\lambda_{1,s_t}\tau_{i,s_t}}\big)^2 & \text{if}i=j, \\
+\big(\frac{\sigma_{i,s_t}}{\ell^{\lambda_{2,s_t}}\lambda_{1,s_t}\tau_{j,s_t}}\big)^2 & \text{if otherwise}
+\end{array}\right.\text{for}\ell=1,\dots,p.\) (111)
+
+The parameter \(\varepsilon_{s_t}^2\) is a small number and it corresponds to an uninformative diffuse prior for (_A_<sub>0_,s<sub>t</sub>_</sub>)_<sub>i,j</sub>_, the parameter \(\lambda_{1,s_t}\) controls the overall tightness of the prior distribution, the parameter \(\lambda_{2,s_t}\) controls amount of information prior information at higher lags, and \(\tau_{i,s_t}\) is a scaling parameter, see Miranda- Agrippino and Ricco (2018). Thus, the factor \(1/\ell^{2\lambda_{2,s_t}}\) represents a rate at which prior variance decreases with increasing lag length.
+
+According to Bańbura et al. (2010), it can be shown that the following equation satisfies the prior conditions (109), (110), and (111)
+
+\(\hat{y}_{s_t}^\circ=\Pi_{s_t}\hat{\mathsf{Y}}_{s_t}^\circ+\hat{\xi}^\circ,\) (112)
+
+where \(\hat{y}_{s_t}^\circ\) and \(\hat{\mathsf{Y}}_{s_t}^\circ\) are \((n\times d)\) and \((d\times d)\) matrices of dummy variables and are defined by
+
+\(\hat{y}_{s_t}^\circ:=\big[0_{[n\times l]}:\lambda_{1,s_t}\text{diag}\{\phi_1\tau_{1,s_t},\dots,\phi_n\tau_{n,s_t}\}:0_{[n\times(n-1)p]}\big]\) (113)
+
+and
+
+\(\hat{\mathsf{Y}}_{s_t}^\circ:=\left[\begin{array}{ c c }
+\varepsilon_{s_t}I_l & 0_{[l\times np]} \\
+0_{[np\times l]} & \lambda_{1,s_t}\big(J_{s_t}\otimes\text{diag}\{\tau_{1,s_t},\dots,\tau_{n,s_t}\}\big)
+\end{array}\right]\) (114)
+
+with \(J_{s_t}:=\text{diag}\{1^{\lambda_{2,s_t}},\dots,p^{\lambda_{2,s_t}}\}\), respectively, and \(\hat{\xi}^\circ:=[\xi_1:\cdots:\xi_d]\) is an \((n\times d)\) matrix of residual process. Note that one can add constraints for elements of the coefficient matrix \(\Pi_{s_t}\) to the matrices of dummy variables, see Miranda-Agrippino and Ricco (2018). It is worth mentioning that the matrices of dummy variables \(\hat{y}_{s_t}\) and \(\hat{\mathsf{Y}}_{s_t}\) should not depend on the covariance matrix \(\Sigma_{s_t}\). If the dummy variables depend on the covariance matrix, an OLS estimator \(\hat{\pi}_{s_t}\), and matrix \(\Lambda_{0,s_t}\) depend on the covariance matrix \(\Sigma_{s_t}\), see below. Consequently, in this case, one can not use the results of Proposition 2. For this reason, we choose the prior condition (111). Equation (112), can be written by
+
+\(\hat{y}_{s_t}=\big((\hat{\mathsf{Y}}_{s_t}^\circ)'\otimes I_n\big)\pi_{s_t}+\hat{\xi},\) (115)
+
+where \(\hat{y}_{s_t}\) and \(\hat{\xi}\) are \(([nd]\times 1)\) vectors and are vectorizations of the matrix of dummy variables \(\hat{y}_{s_t}^\circ\) and matrix of the residual process \(\hat{\xi}^\circ\), respectively, i.e., \(\hat{y}_{s_t}:=\text{vec}(\hat{y}_{s_t}^\circ)\) and \(\hat{\xi}:=\text{vec}(\hat{\xi}^\circ)\). It follows from equation (115) that
+
+\(\pi_{s_t}=^d\big(((\hat{\mathsf{Y}}_{s_t}^\circ(\hat{\mathsf{Y}}_{s_t}^\circ)')^{-1}\hat{\mathsf{Y}}_{s_t}^\circ)\otimes I_n\big)\hat{y}_{s_t}+\big(((\hat{\mathsf{Y}}_{s_t}^\circ(\hat{\mathsf{Y}}_{s_t}^\circ)')^{-1}\hat{\mathsf{Y}}_{s_t}^\circ)\otimes I_n\big)\hat{\xi},\) (116)
+
+where _d_ denotes equal distribution. It should be noted that the first term of the right-hand side of the above equation is a vecorization of the ordinary least square (OLS) estimator of the coefficient matrix \(\Pi_{s_t}\), namely, \(\pi_{0,s_t}:=\text{vec}\big(\hat{\Pi}_{s_t}\big)=\text{vec}\big(\hat{y}_{s_t}^\circ(\hat{\mathsf{Y}}_{s_t}^\circ)'(\hat{\mathsf{Y}}_{s_t}^\circ(\hat{\mathsf{Y}}_{s_t}^\circ)')^{-1}\big)\). Consequently, conditional on \(\Sigma_{s_t}\), _s<sub>t</sub>_, and F<sub>0</sub>, a distribution of the coefficient vector \(\pi_{s_t}\) is given by
+
+\(\pi_{s_t}|\Sigma_{s_t},s_t,\mathcal{F}_0\sim\mathcal{N}\big(\pi_{0,s_t},\big(\Lambda_{0,s_t}\otimes\Sigma_{s_t}\big)\big).\) (117)
+
+where \(\Lambda_{0,s_t}:=(\hat{\mathsf{Y}}_{s_t}(\hat{\mathsf{Y}}_{s_t}^\circ)')^{-1}\) is a \((d\times d)\) diagonal matrix. Consequently, conditional on \(\Sigma_{s_t}\), _s<sub>t</sub>_, and F<sub>0</sub>, columns of the random coefficient matrix \(\Pi_{s_t}\) are independent. For the moment conditions (109), (110), and (111), we can use the results of Proposition 2.
+
+17

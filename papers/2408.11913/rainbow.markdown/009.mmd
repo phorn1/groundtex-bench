@@ -1,0 +1,37 @@
+#### Landmark multidimensional scaling 
+
+To embed the tie-decay network, we use the landmark multidimensional scaling (LMDS) [42–44], which is an out-of-sample extension of the classical multidimensional scaling (MDS). The MDS and LMDS seek to find low-dimensional representations of arbitrary objects in a high-dimensional space such that the pairwise dissimilarity is preserved as much as possible. In mathematical terms, the LMDS is a map \(X\mapsto\mathbb{R}^{\omega}\), where the dimension of \(X\) is much larger than that of the embedding space, \(\omega\). 
+
+We first provide a brief review on the classical MDS. Consider a set of \(n\) objects \(S=\{x_{1},\ldots,x_{n}\}\) in a metric space
+ \((X,d)\), where
+ \(d\) is a distance measure. To embed \(S\) into \(\mathbb{R}^{\omega}\)using the classical MDS, we compute the squared distance matrix
+ \(\Delta=[\Delta_{\ell\ell^{\prime}}]\), where
+ \(\Delta_{\ell\ell^{\prime}}=d^{2}(x_{\ell},x_{\ell^{\prime}})\). Next, we calculate the double
+ mean-centered dot product matrix \(D=-\frac{1}{2}H_{n}\Delta H_{n}\), where \(H_{n}=I_{n}-\frac{1}{n}J_{n}\), \(I_{n}\) is the \(n\times n\) identity matrix, and \(J_{n}\) is \(n\times n\)\(1\). The embedding coordinate of
+ \(x_{\ell}\)is given by the \(\ell\)th column of the following \(\omega\times n\) matrix: 
+
+\[L_{\omega}=\begin{bmatrix}\sqrt{\lambda_{1}}v^{\top}_{1}\\ \vdots\\ \sqrt{\lambda_{\omega}}v^{\top}_{\omega}\end{bmatrix},\] (32)  
+
+where \(\lambda_{\ell}\)is the \(\ell\)th largest (positive) eigenvalue of \(D\), vector \(v_{\ell}\)is the \(\ell^{2}\)-normalized right eigenvector associated with \(\lambda_{\ell}\), and ⊤represents the transposition. 
+
+The LMDS works by applying the MDS to a subset of the entire data set called landmarks. With the assistance of the landmarks, the LMDS efficiently determines the embedding coordinates of the other arbitrary points. We use \(S\) as the set of landmarks and run the MDS on \(S\) using Eq. (32). For an arbitrary point \(x\in X\setminus S\), its embedding coordinate, \(\psi(x)\in\mathbb{R}^{\omega}\), is given by 
+
+\[\psi(x)=-\frac{1}{2}L^{\prime}_{\omega}\left(\delta_{x}-\delta_{\mu}\right),\] (33)  
+
+where 
+
+\[L^{\prime}_{\omega}=\begin{bmatrix}\frac{1}{\sqrt{\lambda_{1}}}v^{\top}_{1}\\ \vdots\\ \frac{1}{\sqrt{\lambda_{\omega}}}v^{\top}_{\omega}\end{bmatrix}\in\mathbb{R}^{ \omega\times n},\] (34)  
+
+\[\delta_{x}=\begin{bmatrix}d^{2}(x,x_{1})\\ \vdots\\ d^{2}(x,x_{n})\end{bmatrix},\] (35)  
+
+and 
+
+\[\delta_{\mu}=\frac{1}{n}\sum_{\ell=1}^{n}\begin{bmatrix}d^{2}(x_{1},x_{\ell}) \\ \vdots\\ d^{2}(x_{n},x_{\ell})\end{bmatrix}.\] (36)  
+
+#### Network embedding by landmark multidimensional scaling 
+
+In this section, we explain a method to embed tie-decay networks into \(\mathbb{R}^{\omega}\)using LMDS, which we previously proposed [24]. The main idea is to use the tie-decay network at each time \(t_{\ell}\)as a landmark. Recall that \(t_{\ell}\)is the \(\ell\)th time at which an event occurs in the entire network. The method proceeds as follows. First, we use \(\{B(t_{1}),\ldots,B(t_{n})\}\) as the set of landmarks for the LMDS to embed \(B(t)\)for
+ \(t\not\in\{t_{1},\ldots,t_{n}\}\),
+ we obtain 
+
+\[\psi(B(t))=-\frac{1}{2}L^{\prime}_{\omega}\left(\delta_{B}(t)-\delta_{\mu} \right),\] (37)  

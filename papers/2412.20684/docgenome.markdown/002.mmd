@@ -1,0 +1,66 @@
+\section{Proof strategy}
+
+
+Let $G$ be a graph in $\mathcal{C}_{n,m}$. An \emph{edge-cut} of $G$ is a set $F$ of edges of $G$ such that $G-F$ is disconnected. A \emph{$k$-edge-cut} is an edge-cut of size $k$. 
+We denote $\mu_k(G)$ the number of $k$-edge-cuts in $G$. Clearly, for each $\rho\in [0,1]$,
+
+
+\begin{equation*}
+R_G(\rho) = 1-\sum_{k=0}^{m}\mu_k(G)\rho^k(1-\rho)^{m-k}.    
+\end{equation*}
+
+The following theorem can be proved using elementary calculus.
+
+
+
+Let $G$ and $H$ be graphs in $\mathcal{C}_{n,m}$.
+
+
+\begin{enumerate}[label=(\roman*)]
+    \item\label{it1:optlocal} If there exists $i\in \{0,1,\ldots,m\}$ such that $\mu_{k}(G)=\mu_k(H)$ for all $k\in\{0,1,\ldots,i-1\}$ and $\mu_i(G)<\mu_i(H)$, then there exists some $\delta>0$ such that $R_G(\rho)>R_H(\rho)$ for every $\rho \in (0,\delta)$.
+    \item\label{it2:optlocal} If there exists $j\in \{0,1,\ldots,m\}$ such that $\mu_k(G)=\mu_k(H)$ for all $k\in\{j+1,j+2,\ldots,m\}$ and $\mu_j(G)<\mu_j(H)$, then 
+    there exists some $\delta>0$ such that $R_G(\rho)>R_H(\rho)$ for every $\rho \in (1-\delta,1)$.
+\end{enumerate}
+
+
+Consider any nonempty class $\mathcal{C}_{n,m}$ and any graph $G$ in $\mathcal{C}_{n,m}$. 
+If $k>m-n+1$ then, clearly, $\mu_k(G)=\binom{m}{k}$. Let $t(G)$ be the number of spanning trees of $G$. Observe that $\mu_{m-n+1}(G)=\binom{m}{m-n+1}-t(G)$.  
+
+
+
+A graph $H$ in $\mathcal{C}_{n,m}$ is \emph{$t$-optimal} if $\mu_{m-n+1}(H)\leq \mu_{m-n+1}(G)$ for each $G$ in $\mathcal{C}_{n,m}$.    
+
+
+
+The following remark is essential for our proof strategy of nonexistence. It is just an application of Theorem~\ref{theorem:optlocal}\ref{it2:optlocal} using $j=m-n+1$.
+
+
+
+Each uniformly most reliable graph in $\mathcal{C}_{n,m}$ is $t$-optimal.    
+
+
+Now, consider any nonempty class $\mathcal{C}_{n,m}$. Sort all graphs $G$ in $\mathcal{C}_{n,m}$ using the lexicographic order among all tuples $(\mu_0(G),\mu_1(G),\ldots,\mu_m(G))$. Define $\mathcal{C}_{n,m}^{0}$ as $\mathcal{C}_{n,m}$ and $\mathcal{C}_{n,m}^{i+1}=\{G:G\in \mathcal{C}_{n,m}^{i}, \, \forall H\in \mathcal{C}_{n,m}^{i}, \,\, \mu_{i+1}(G)\leq \mu_{i+1}(H)\}$ for each $i\in \{0,1,\ldots,m-1\}$. As $\mathcal{C}_{n,m}$ is finite and nonempty, each set  $\mathcal{C}_{n,m}^{i}$ is finite and nonempty as well. Our proof strategy is  summarized in the following lemma.
+
+
+
+If $\mathcal{C}_{n,m}$ is nonempty, $\mathcal{C}_{n,m}^{j}=\{G\}$ for some positive integer $j$ and $G$ is not $t$-optimal, then there is no UMRG in $\mathcal{C}_{n,m}$.
+
+
+
+As $G$ is not $t$-optimal, by Remark~\ref{remark:toptimality} we know that $G$ is not UMRG. 
+Let $H$ be any other graph in $\mathcal{C}_{n,m}$. 
+As $\mathcal{C}_{n,m}^{j}=\{G\}$, there exists some integer $i\in \{0,1,\ldots,j-1\}$ such that $\mu_k(G)=\mu_k(H)$ for all $k\in\{0,1,\ldots,i-1\}$ but $\mu_i(G)<\mu_i(H)$. By Theorem~\ref{theorem:optlocal}\ref{it1:optlocal}, there exists some $\delta>0$ such that $R_{G}(\rho)>R_{H}(\rho)$ for every $\rho\in (0,\delta)$. Consequently, $H$ is not UMRG. 
+The lemma follows. \qed
+
+
+In Section~\ref{section:main} we will find the only graph $G_n$ in $\mathcal{C}_{n,n+4}$ such that $\mathcal{C}_{n,n+4}^{4}=\{G_n\}$. Then we will 
+find a graph $H_n$ in each set $\mathcal{C}_{n,n+4}$ such that $\mu_{5}(H_n)<\mu_5(G_n)$ for all $n\geq n_0$. The main theorem will then follow from Lemma~\ref{lemma:strategy}. 
+
+\section{Background}
+
+
+In this section we include some concepts that already appeared in~\cite{2023-RomeroSafe} as well as some preliminary results that will be useful for our purpose.
+
+All graphs in this work are finite and undirected. We denote the path, the cycle, and the complete graph on $n$ vertices by $P_n$, $C_n$, and $K_n$, respectively. The Wagner graph $W$ and the cube graph $Q$ are depicted in Figure~\ref{figure:cubicosB}. For each positive integer $p$ such that $p\geq 2$, the M\"obius graph, denoted $M_p$, consists of $C_{2p}$ plus $p$ edges each one joining opposite vertices in $C_{2p}$. 
+
+The \emph{edge-connectivity} of a graph $G\neq K_1$, denoted  $\lambda{(G)}$, is the minimum $k$ such that $G$ has a $k$-edge-cut. Let $F$ be an edge-cut of $G$. We say $F$ \emph{separates} a set $S$ of vertices of $G$ if $F$ contains all edges with precisely one endpoint in $S$ and no edge with both endpoints in $S$. Notice that $F$ may also contain some edges with no endpoints in $S$. If $S=\{v\}$ for some vertex $v$ of $G$, we say that $F$ is \emph{vertex-separating}. If $S=\{u,v\}$ where $u$ and $v$ are the endpoints of an edge $e$ of $G$, we say that $F$ is \emph{edge-separating}. An edge-cut is \emph{nontrivial} if it is neither vertex-separating nor edge-separating. If $S$ induces a graph $H$ in $G$, we say $F$ is \emph{$H$-separating}.

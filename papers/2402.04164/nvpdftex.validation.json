@@ -1,0 +1,97 @@
+{
+  "markdown": "out/papers/2402.04164/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The sentence after equation (1) has corrupted math markup. The extraction has '0_\\<s\\<_1', '_C_<sup>1_,_1</sup>', 'R_<sup>n</sup>_' and '_n\\>_2_s_'. These contain stray underscores and escaped angle brackets, and the superscripts are broken. The page shows clean math: 0 < s < 1, C^{1,1}, ℝ^n, n > 2s. The ℝ is also reduced to a plain R.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, authors, abstract, the section heading, equation (1), the weak-formulation sentence, the footnotes and the page number all match the page. The line after equation (1) is garbled by stray markup. It reads '0_\\<s\\<_1' and '_C_<sup>1_,_1</sup> ... R_<sup>n</sup>_, with _n\\>_2_s_'. This leaves stray underscores and escaped angle brackets, and the inequalities and the superscripts are wrongly marked up. The page shows plain math: 0 < s < 1, C^{1,1}, ℝ^n, and n > 2s. The rest of the page is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. The H^s definition, the quadratic form, the eigenfunction identity, the eigenvalue sequence, the norm, and the paragraph citing [6] all match the page. Problems (2) and (3), the surrounding prose, Theorem 1.1, the functional (4) and the footnote also match. The eigenvalue sequence shows λ_{1,s} where λ_{k,s} would be expected, but the page has the same typo, so the extraction is faithful. The footnote marker appears inline after 'eigenvalues', as it does on the page. I found no missing, spurious, garbled or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: the perturbed-problem statement, the set H, the map G and the manifold codimension claim, Theorem 1.2 with functional (5), the domain-perturbation problem and its H, and the closing paragraph. The text and formulas match the page. This includes the page's own C^1(R^ν,R^ν) in the final manifold statement of Theorem 1.2, which the extraction reproduces. Reading order is correct. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. The intro paragraph, the Section 2 heading and paragraph, Theorem 2.1, equation (6), the set H, the map G, the codimension formula and the closing paragraph of Section 2 all match. The Section 3 heading, the quadratic form, the norm in (7) and the surrounding text also match. The extraction keeps the page's own typos: 'Let Let', 'ot', 'on n', and '[9, ,Th. 1]'. Reading order is correct. Only the running header is formatted differently, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is garbled with stray emphasis underscores and sup/sub HTML instead of proper math. Examples: 'B_<sup>a</sup>_,' for the scalar product 𝓑^a; 'B<sup>_a_+_b_</sup>' for 𝓑^{a+b}; 'B_<sup>a</sup>_=_B_<sub>0</sub>' for 𝓑^a = B_0; '_E<sub>b</sub>_'; '_a_(_x_)'; '_L_<sup>2</sup>'. The page shows none of this emphasis, and the calligraphic B is lost."
+        }
+      ],
+      "analysis": "The extraction follows the page in content and reading order. All displayed equations, including (8) and (9), match the page, and so does the final definition of gamma_ij. The page's typo 'if f' is kept. The only problems are in some inline math. Where the page shows calligraphic B^a, B^{a+b} and B_0, and the function a(x), the extraction uses broken plain-text and HTML markup with stray underscores, such as 'B_<sup>a</sup>_,' and 'B<sup>_a_+_b_</sup>'. The page does not show this emphasis or italic markup.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The word \"embedding\" is split as \"embed ding\", an artifact of the line-break hyphenation."
+        }
+      ],
+      "analysis": "The extraction matches the page in section structure, formulas and reading order. The only discrepancy is the word \"embedding\", which the page breaks across a line as \"embed-/ding\". The extraction renders it as \"embed ding\", which is a whitespace artifact from the line break. Other quirks, such as \"if f\" and \"λ^q\", are on the page as printed. The page ends on the same formula the extraction ends on.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, paragraph by paragraph and formula by formula. The header, the opening paragraph, the displayed integral identity, Lemma 5.1, the τ/t argument with equation (10), the c1/c2 cases, the piecewise definition of t, the concluding paragraph, the Section 6 heading and text, and equation (11) all match the page. The source's own oddities, such as 'the an eigenvalue' and 'τt, τt are t² are', are reproduced as printed. The reading order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page line by line. It matches the visible content: the opening sentence, the definition of γ_ψ, equation (12), the recast of (8), the definition of T_ψ, equation (13), the two formulas using eigenfunctions φ_i and φ_j, and the final γ_ij(ψ) display. The order is correct. I found no missing or spurious content, and no garbled math.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The Remark 6.1 text, including the repeated phrase \"that φ̄≡0 on Ω\", matches the page. All ten references match in authors, titles, volumes, years and pages, and the page's own odd \"354–39\" in [4] is reproduced. The three author addresses and email addresses match. The running header and page number appear at the start, which is acceptable. I found no missing or spurious content and no reading-order or markup problems.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 6,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "markdown": "out/papers/2410.14002/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 0,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The date line 'October 20, 2026' beneath the author block, before the Abstract, is missing from the extraction."
+        }
+      ],
+      "analysis": "The extraction follows the page closely. It has the title, the three authors with their affiliations, the abstract, the keywords, the AMS classification and the Introduction paragraph, all in the right order and with the right text. The math (R^2) is marked up correctly, and the heading levels are reasonable. The one omission is the date line 'October 20, 2026', which appears between the author block and the abstract. The extraction also writes the page range as 307-309 with a hyphen where the page shows an en dash, which is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches in content and order, including the Section 2 heading and the final formula. The extraction has u_{m_3} where the page shows u_{m_3} too, so that part is faithful. The page-number footer is omitted, which is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The first displayed equation is truncated. It should read μ(x_i,β)=E[y_i|x_i,β]=η(x_i,β)=x_i^T β, but the extraction gives only μ(x_i,β), so the conditional mean expression is missing."
+        }
+      ],
+      "analysis": "The extraction matches the page except for the first displayed equation. On the page it reads μ(x_i,β) = E[y_i|x_i,β] = η(x_i,β) = x_i^T β. The extraction keeps only \\mu(\\mathbf{x}_{i},\\boldsymbol{\\beta}) and drops the rest of that line. The variance line, the later equations (6)–(9) and the prose all match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (10) is truncated. Only the left-hand side p^pred(ỹ|y,X) is given. The right-hand side, ∫ (∏ f(ỹ_i|x_i,β,φ,b̃)) π(b̃,θ|y,X) db̃ dθ, is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers 2.3, 3 and 3.1 are missing from the headings. For example, 'Bayesian alternative' should be '2.3 Bayesian alternative'."
+        }
+      ],
+      "analysis": "The extraction matches the page text, the displayed equations for R²_Bayes and ESS, and the reading order. The exception is equation (10). The page shows the full posterior predictive density: p^pred(ỹ|y,X) = ∫ (∏_{i=1}^n f(ỹ_i|x_i,β,φ,b̃)) π(b̃,θ|y,X) db̃ dθ. The extraction keeps only the left-hand side, p^pred(ỹ|y,X), with the label (10). The integral and product on the right-hand side are missing. The section numbers 2.3, 3 and 3.1 are also dropped from the headings. The 'posteior' typo is in the original page, so it is not an error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 16,
+    "extracted": 4,
+    "not_extracted": 12
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

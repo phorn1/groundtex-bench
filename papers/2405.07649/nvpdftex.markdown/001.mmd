@@ -1,0 +1,31 @@
+# Efficient Matrix Factorization Via Householder Reflections
+
+\begin{tabular}{c c}
+Anirudh Dash & Aditya Siripuram \\
+Department of Electrical Engineering & Department of Electrical Engineering \\
+Indian Institute of Technology, Hyderabad & Indian Institute of Technology, Hyderabad \\
+Hyderabad, Telangana, India & Hyderabad, Telangana, India \\
+`ee21btech11002@iith.ac.in` & `staditya@ee.iith.ac.in` \\
+\end{tabular}
+
+**Abstract**
+
+Motivated by orthogonal dictionary learning problems, we propose a novel method for matrix factorization, where the data matrix **Y** is a product of a Householder matrix **H** and a binary matrix **X**. First, we show that the exact recovery of the factors **H** and _X_ from **Y** is guaranteed with \(\Omega(1)\) columns in **Y**. Next, we show approximate recovery (in the \(l_\infty\) sense) can be done in polynomial time(_O_(_np_)) with \(\Omega(logn)\) columns in **Y**. We hope the techniques in this work help in developing alternate algorithms for orthogonal dictionary learning.
+
+**Keywords: Orthogonal Dictionary Learning, Matrix Factorization, Householder Matrices, Guaranteed Recovery, Reduced Complexity, Non-Iterative Approach**
+
+### 1 Introduction
+
+The orthogonal dictionary factorization problem is posed as follows: Given a matrix \(\mathbf{Y}\in\mathbb{R}^{n\times p}\), can we find an orthogonal matrix \(\mathbf{V}\in\mathbb{R}^{n\times n}\) and a coefficient matrix \(\mathbf{X}\in\mathbb{R}^{n\times p}\) such that **Y**=**VX**. Variants of this problem appear in standard sparse signal processing literature [4] and signal processing-based graph learning approaches [3], [8]. In the latter, the orthogonal matrix **V** is known to be an eigenvector matrix of a suitable graph; in particular, we note that the orthogonal matrix has some additional structure. The goal of this work is to investigate recovery guarantees on **V** and **X** under strong structural assumptions on the orthogonal matrix.
+
+The standard unstructured dictionary learning problem (**Y**=**DX**) has been well investigated in literature. The seminal work of Olshausen et. al in 1997 [9] involved recovering sparse representations of an image. Since then, extensive research has led to several fascinating methods to solve the aforementioned problem. Engan et al. [10] proposed the method of optimal directions (MOD), while Aharon et al. [11] proposed the K-SVD method for sparse representations of signals. Mairal et. al provided an online dictionary learning method for sparse coding [12], which was further improved by adding sparsity constraints. It has been shown [20] that recovering **D** and **X** under the assumption of a Bernoulli-Gaussian model on **X** for an arbitrary dictionary can be reduced to the orthogonal dictionary learning problem (**Y**=**VX**).
+
+New algorithms for orthogonal dictionary learning, based on alternate minimization, were proposed by Arora et. al [14], [13], while some results obtained on studying local identifiability [15], [16] have also been in the mix. Li et. al [19] used alternating gradient descent for non-negative matrix factorization with strong correlations. Traditionally, _l_<sub>0</sub> minimization and its convex relaxation- _l_<sub>1</sub> minimization have been widely used in this field (Spielman et al. [22]). Recently, Zhai et al. [21] developed an iterative approach for complete dictionary learning via _l_<sub>4</sub> minimization over an orthogonal group.
+
+Theoretical results pertinent to the above problem are usually of two kinds: proving the validity of proposed algorithms, and identifying fundamental conditions (i.e. number of columns _p_ required) for any algorithm to recover the factors **V** and **X**.
+
+This work focuses on the problem of orthogonal dictionary learning and is motivated by the following observations:
+
+1. Some applications, specifically graph learning, place additional structural assumptions on the orthogonal dictionary
+
+1

@@ -1,0 +1,21 @@
+under the assumption that a pressure update is not immediately necessary. However, at each time step, the necessary inputs are dispatched to the QPU, which then determines whether a pressure update is required. This decision is made in coordination with the CPUs, and the results are fed back at a subsequent time step. This division of labor between QPUs and CPUs, as illustrated in Figure 8, could potentially enhance the system’s efficiency by leveraging the unique capabilities of each type of processor.
+
+As a preliminary demonstration, this asynchronous implementation was emulated using the Taylor-Green Vortex (TGV), where the decision regarding whether to skip or evaluate the LSP was made based on the known information at the previous time step. For example, the decision to skip at time _t<sub>n</sub>_ was made at _t_<sub>_n_-1</sub> using the predicted distribution at _t_<sub>_n_-1</sub> and the last known solution (e.g. at _t_<sub>_n_-2</sub>). As a result of this, the CPU stack is aware whether to skip the LSP or not at the start of step _t<sub>n</sub>_ and does not need to wait for a decision. Figure 9 illustrates how there is still very good agreement with the predicted decay profiles. There are some small oscillations following the initial SPH kink as there is delay between determining the need for a pressure update and actually evaluating this update. However, this quickly self-corrects, resulting in excellent overall agreement. A more detailed investigation of parameter requirements or the effects of further staggering the process is left for future works.
+
+<graphics>
+
+Figure 9: Decay profiles for maximum velocity in the domain for the Taylor-Green Vortex. Results shown include those for the analytical (ANL), full classical solve (FCS) i.e. solving for pressure at every time step and asynchronous predictor-corrector (A-PC).
+
+## References
+
+[1] Zaman, A., Morrell, H. J. & Wong, H. Y. A Step-by-Step HHL Algorithm Walkthrough to Enhance Understanding of Critical Quantum Computing Concepts. _IEEE Access_ (2023).
+
+[2] Dervovic D. _et al._ Quantum linear systems algorithms: a primer, _arXiv preprint arXiv:1802.08227_ (2018).
+
+[3] Cummins, S. J. & Rudman, M. An SPH projection method. _Journal of Computational Physics_, **152**, 584-607 (1999).
+
+[4] Lind, S. J., Rogers, B. D. & Stansby, P. K. Review of smoothed particle hydrodynamics: towards converged Lagrangian flow modelling. _Proceedings of the Royal Society A_, **476**, 20190801 (2020).
+
+[5] Morris, J. P., Fox, P. J., & Zhu, Y. Modeling low Reynolds number incompressible flows using SPH. _Journal of Computational Physics_, **136**, 214-226 (1997).
+
+20

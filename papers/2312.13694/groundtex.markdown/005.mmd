@@ -1,0 +1,41 @@
+algorithm takes advantage of the corresponding SQL query, which contains all potential tables/columns that may appear in the NL utterance. In this way, the data transformation algorithm needs to match the tokens with only the tables/columns that appear in the corresponding SQL query, and the range of matches has been greatly narrowed.
+
+Our schema linking consists of three steps. First, we extract the tables/columns from the SQL query. To further narrow the range, we remove relation tables and their columns because these tables/columns do not correspond to any entities/attributes in the raw ER model. Second, we enumerate all n-grams of lengths 1 to 5 in the NL utterance in the descending order of length, and we match each of them with the candidate tables/columns names. If an n-gram exactly matches the name of a table/column, or it is a sub-sequence of the name of a table/column, we label the tokens in this n-gram as Table/Column. Once an n-gram is recognized, we remove other n-grams that overlap with it from the candidates, and doing so ensures that each token has at most one type of label. After string-matching, we label all the unlabeled tokens as Other. Third, we map all of the matched tables/columns into the raw ER model to get the corresponding entities/attributes. For all relationships between the matched tables/columns, if the relationship appears in the SQL query, such as table joining, or belonging relationship between tables and columns, we also map the relationship into the raw ER model to get the corresponding relationship.
+
+After schema linking, we get a token-level annotation for each NL utterance, we can also get the set of entities, attributes, and relationships that appear in each NL utterance.
+
+### Generating Final ER Model
+
+For a database in text-to-SQL, some tables/columns never appear in any corresponding NL utterances. So the transformed raw ER model cannot be directly used as the ground truth ER model for NL2ERM. We prune the raw ER model by deleting the unused tables/columns to produce the final ER model. The final ER model is composed of three sets: the entity set, attribute set, and relationship set; each of the sets is a union set of the corresponding set of each NL utterance.
+
+## Dataset
+
+### Data Transformation on Spider
+
+To prepare the training data for NL2ERM models, we apply the data transformation algorithm on the training dataset of Spider (Yu et al. 2018), which is a widely used cross-domain benchmark for the text-to-SQL task. The data transformation algorithm generates 140 ER models and 7000 NL utterances with token-level annotations, and each ER model corresponds to 50 NL utterances on average.
+
+![](image)
+
+(a) Some $<$NL utterance, SQL query$>$ pairs. The tokens with the label Table or Column are underlined in yellow and blue. The relationships are labeled as arrows.
+
+![](image)
+
+(b) The database queried by the SQLs in (a); our algorithm transform it into an ER model.
+
+Figure 4: A database and the corresponding $<$NL utterance, SQL query$>$ pairs in Spider, where we simplify the database and show the final ER model.
+
+To evaluate the generalization ability of NL2ERM models, we conduct experiments on different types of NLs. The test dataset consists of three parts, each of which contains ER models and a different type of NL: the question, software requirement, and scenario description:
+
+• Question. We generate the part of the question test dataset by applying the data transformation algorithm to the validation dataset of Spider. The NL utterances in Spider are usually the type of question. This part contains 20 ER models with 1034 NL utterances.
+
+• Software Requirement. The part of the software requirement test dataset contains two requirements (18 NL utterances in total): the requirement for the Banking Transaction System (BTS) and the requirement for the Library Management System (LMS), both of which are widely used in NL2ERM research (Ahmed et al. 2021; Btoush and Hammad 2015).
+
+• Scenario Description. The part of the scenario description test dataset contains 6 scenario descriptions (37 NL utterances in total) and their corresponding ER models. We follow the work of Hettiarachchi et al. (2019) to select these scenario descriptions and ER models from two well-known database books (Elmasri and Navathe 2006; Ramakrishnan and Gehrke 2000).
+
+The statistical results of our dataset are shown in Table 1.
+
+### Example Case
+
+In this section, we discuss an example case to illustrate the result of our data transformation algorithm.
+
+As shown in Figure 4(a), the NL utterances are annotated by schema linking with their corresponding SQL queries. The tables/columns that appear in SQL queries are matched with n-grams in utterances to get the labels for each token. If a column belongs to a table, or there is a table joining between two tables in SQL

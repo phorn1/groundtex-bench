@@ -1,0 +1,31 @@
+be interesting to extend their framework and develop the method to obtain the optimal $\xi$ for QQ models.
+
+**Different QQ Models**
+
+The proposed design is not restricted to the logit model for the binary response. For example, if the probit model is used, the Bayesian $D$-optimal design criterion can be directly obtained by replacing the logit transformation with the probit transformation in both $p(\bm z|\bm\eta)$ and $p(\bm\eta)$. The design criterion can be derived similarly with minor modifications. The criterion formula remains the same with the following different diagonal matrices,
+
+$$\begin{aligned}\bm W_0&=\mbox{diag} \left\{\frac{\phi^2(\bm f(\bm x_1)'\bm\eta)}{\Phi(\bm f(\bm x_1)'\bm\eta)\left(1-\Phi(\bm f(\bm x_1)'\bm\eta)\right)}, \ldots, \frac{\phi^2(\bm f(\bm x_n)'\bm\eta)}{\Phi(\bm f(\bm x_n)'\bm\eta)\left(1-\Phi(\bm f(\bm x_n)'\bm\eta)\right)}\right\}, \\ \bm W_1&=\mbox{diag} \left\{\Phi\left(\bm f(\bm x_1)'\bm\eta\right), \ldots, \Phi\left(\bm f(\bm x_n)'\bm\eta\right)\right\},\quad\bm W_2=\bm I-\bm W_1,\end{aligned}$$
+
+where $\Phi$ and $\phi$ are CDF and PDF of the standard normal distribution.
+
+It is worth pointing out that the design criterion in the work is based on the QQ model constructed by the joint model of $Y|Z$ in (1) and $Z$ in (2). Kang et al. (2021) created a new QQ model based on $Z|U$ where $U$ is a latent continuous variable that is assumed to be correlated with the observed continuous response variable $Y$. Besides the conditional model structures, other model structures such as mixed graphical models (Yang et al., 2014) can also be used as long as the $D$-optimality can be derived.
+
+**Acknowledgement**
+
+The authors were partly supported by U.S. National Science Foundation for this research project. Dr. Lulu Kang was supported by grants CMMI-1435902, DMS-1916467, and DMS-2153029, Dr. Xinwei Deng by CMMI-1233571 and CMMI-1435996, and Dr. Ran Jin by CMMI-1435996.
+
+## References
+
+Breiman, L., and Friedman, J. H. (1997), “Predicting multivariate responses in multiple linear regression,” *Journal of the Royal Statistical Society: Series B (Statistical Methodology*), 59(1), 3–54.
+
+Carnell, R. (2012), *lhs: Latin Hypercube Samples*.  R package version 0.10. **URL**: *http://CRAN.R-project.org/package=lhs*
+
+Chaloner, K., and Verdinelli, I. (1995), “Bayesian experimental design: A review,” *Statistical Science*, 10(3), 273–304.
+
+Chen, M. H., and Ibrahim, J. G. (2003), “Conjugate priors for generalized linear models,” *Statistica Sinica*, 13(2), 461–476.
+
+Cook, R. D., and Nachtrheim, C. J. (1980), “A comparison of algorithms for constructing exact D-optimal designs,” *Technometrics*, 22(3), 315–324.
+
+Denman, N., McGree, J., Eccleston, J., and Duffull, S. B. (2011), “Design of experiments for bivariate binary responses modelled by Copula functions,” *Computational Statistics & Data Analysis*, 55(4), 1509–1520.
+
+Diaconis, P., and Ylvisaker, D. (1979), “Conjugate priors for exponential families,” *The Annals of Statistics*, 7(2), 269–281.

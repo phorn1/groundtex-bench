@@ -1,0 +1,37 @@
+LUKAS KÖLSCH, LUCAS KROMPHOLZ, AND GOHAR KYUREGHYAN 
+
+(ii) The evaluation of \(u_{s}(\xi)\)comes at no additional cost as
+ \(u_{s}\in\mathbb{F}_{q}[X]\)is the
+ canonical representation of \(u_{s}(\xi)\)in
+ \(R\). (iii) If \(M\) becomes empty in the execution of Algorithm 1, we can prematurely terminate the for-loop. 
+
+**Proposition 3.8.** _ Algorithm 1 is correct and requires the following number of_ _operations._ 
+
+(i) _ The cost for the pre-computation in step 2 is_ \(\operatorname{\mathcal{O}}(m\log(m)\log(q)\mathsf{M}(m))\)_operations in_ \(\mathbb{F}_{q}\)_._ (ii) _ Not considering the cost for the pre-computation, the cost for the algorithm_ _is_ \(\operatorname{\mathcal{O}}(rm\log(m)\mathsf{M}(m))\)_ operations in_ \(\mathbb{F}_{q}\)_._ (iii) _ Assuming that the inputs_ \(u_{1},\dots,u_{r}\)_ are independent and identically uni-_ _formly distributed, the average case only needs_ \(\operatorname{\mathcal{O}}(m\log(m)\mathsf{M}(m))\)_ opera-_ _tions._ 
+
+_Proof._  The correctness is clear form the discussion preceding Algorithm 1. 
+
+The cost for computing the elements \(\xi^{q^{m/p}}\)for a \(p\in M\) using square and multiply is bounded by \(\operatorname{\mathcal{O}}(m\log(q)\mathsf{M}(m))\).
+ Since \(|M|=k=\operatorname{\mathcal{O}}(\log(m))\), step 2 requires
+ \(\operatorname{\mathcal{O}}(m\log(m)\log(q)\mathsf{M}(m))\)operations in
+ \(\mathbb{F}_{q}\). 
+
+The evaluation of \(u_{s}\) at \(k=\operatorname{\mathcal{O}}(\log(m))\)points using Horner’s scheme takes
+ \(\operatorname{\mathcal{O}}(m\log(m))\)operations in
+ \(R\), and thus \(\operatorname{\mathcal{O}}(m\log(m)\mathsf{M}(m))\)operations in
+ \(\mathbb{F}_{q}\). The total cost for the for-loop is \(\operatorname{\mathcal{O}}(rm\log(m)\mathsf{M}(m))\).
+ 
+
+Now consider the average case. The estimate
+ \(1/2\leqslant|\mathcal{F}_{q}(m)|/q^{m}\)can be shown in the same way as [16, Lemma 2]. As a result, the probability of picking \(u_{1}\) such that \(u_{1}(\xi^{q^{m/p}})\neq u_{1}(\xi)\)for all
+ \(p\in M\) is \(\geqslant 1/2\). Hence, the algorithm terminates on
+ average after two iterations which cost \(\operatorname{\mathcal{O}}(m\log(m)\mathsf{M}(m))\)operations in
+ \(\mathbb{F}_{q}\). 
+
+The next algorithm uses Algorithm 1 to compute an arbitrary number of random \(\phi\)-products that satisfy conjugate cancellation on the roots of fixed polynomials \(f,g\). We can use those to generate large amounts of irreducible polynomials \(f\diamond_{\phi}g\). This last step of computing the composed product can be achieved through the algorithms from [3], see also [2, 5]. Letting \(E=\max\{m,n\}\), it is clear that each requires
+ \(\operatorname{\mathcal{O}}(E\log(E)\mathsf{M}(E))\)operations in
+ \(\mathbb{F}_{q}\). **Require:** _ m, n, k_ _ ∈_ N , polynomials _ f, g_ _ ∈_ F _q_ [ _X_ ] with deg( _f_ ) = _ m_ , deg( _g_ ) = _ n_ . **Ensure:** _ ϕ_ 1 _, . . . , ϕ_ _k_ _ ∈_ F _q_ [ _X, Y_  ] that satisfy conjugate cancellation on ( _α, β_ ), where _α_  is a root of _ f_  and _ β_  is a root of _ g_ . 1: ** while** _ k >_  0 ** do** 2: Select _ ϕ_ _ ∈_ F _q_ [ _X, Y_  ] uniformly random with deg _X_ ( _ϕ_ ) _ < m_  and deg _Y_  ( _ϕ_ ) _ < n_ . 3: Obtain coefficient polynomials _ ψ_ 0 _, . . . , ψ_ _n_ _−_ 1  and _ χ_ 0 _, . . . , χ_ _m_ _−_ 1  from _ ϕ_ . 4: Call Algorithm 1 with inputs _ f_  and _ ψ_ 0 _, . . . , ψ_ _n_ _−_ 1 . 5: Call Algorithm 1 with inputs _ g_  and _ χ_ 0 _, . . . , χ_ _m_ _−_ 1 . 6: **if**  both calls return True ** then** 7: _ϕ_ _k_  = _ ϕ_ 8: _k_ _ ←_ _k_ _ −_ 1 9: **end if** 10: ** end while** 11: ** return** _ ϕ_ 1 _, . . . , ϕ_ _k_ . 
+
+**Algorithm 2**  Compute many \(\phi\)-products satisfying conjugate cancellation for fixed \(\alpha,\beta\in\mathcal{F}_{q}(m)\times\mathcal{F}_{q}(n)\)
+
+It is also possible to formulate the test for conjugate cancellation using matrices. This test, however, is slower than the one given above due to the relatively high cost of matrix-matrix multiplication. We mention it here for its illustrative nature. 

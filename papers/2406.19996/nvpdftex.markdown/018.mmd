@@ -1,0 +1,45 @@
+system classically _a priori_, we can construct a probability distribution whose weights are directly proportional to these probability amplitudes squared. We then perform random sampling from this pre-computed distribution to simulate the outcomes of individual measurements on the HHL solution vector.
+
+For example, consider the simple case of two variables with an output state from HHL being described by,
+
+\(\Psi=a_1|0\rangle+a_2|1\rangle.\) (17)
+
+The probability amplitudes are in the same ratios as the solution of the LSP (_x<sub>i</sub>_),
+
+\(\frac{a_1}{a_2}=\frac{x_1}{x_2}.\) (18)
+
+Thus, we first calculate the solution components, _x<sub>i</sub>_, using classical methods. This enables us to establish a probability distribution weighted according to \(x_i^2\) . Sampling from this distribution effectively simulates measuring the quantum state, which probabilistically collapses to a basis state with probabilities \(a_i^2\).
+
+One challenge with this approach is the inability to distinguish between positive and negative probability amplitudes since we are sampling from a distribution corresponding to probability amplitudes _squared_. This is addressed here by decomposing the initial LSP into two separate component LSP systems, each representing different scenarios of amplitude sign combinations. These are given by
+
+\(A\vec{x}_1=\vec{b}_1,A\vec{x}_1=\vec{b}_2,\) (19)
+
+where \(\vec{b}_1\) and \(\vec{b}_2\) contain only the negative and positive components of the original \(\vec{b}\) vector as non-zero values. This ensures that components of \(\vec{x}_1\) and \(\vec{x}_2\) are always positive.
+
+## Supplementary C
+
+Incompressible SPH (ISPH) is a particle based method that evolves the Navier-Stokes in Lagrangian form. To enforce incompressibility, a projection method [3] is commonly employed in order to ensure a divergence free velocity field. The algorithm first advects particles to an intermediate position (**x**<sup>∗</sup>) using the velocity at the current time step (**u**_<sup>n</sup>_),
+
+\(\mathbf{x}_i^*=\mathbf{x}_i^n+\mathbf{u}_i^n\Delta t.\) (20)
+
+An intermediate velocity is then calculated at this position using the contribution of viscous forces,
+
+\(\mathbf{u}_i^*=\mathbf{u}_i^n+\nu\nabla^2\mathbf{u}_i^n\Delta t.\) (21)
+
+The pressure at the next time step is obtained by solving an implicit pressure-Poisson equation,
+
+\(\nabla\cdot\left(\frac{1}{\rho}\nabla P^{n+1}\right)_i=\frac{1}{\Delta t}\nabla\cdot\mathbf{u}_i^*.\) (22)
+
+The velocity is then computed by projecting the intermediate velocity onto a divergence free space to ensure incomprehensibility,
+
+\(\mathbf{u}_i^{n+1}=\mathbf{u}_i^*-\left(\frac{1}{\rho}\nabla P_i^{n+1}+g\right)\Delta t.\) (23)
+
+Lastly, the particles are advected to their positions for the subsequent time step,
+
+\(\mathbf{x}_i^{n+1}=\mathbf{x}_i^n+\left(\frac{\mathbf{u}_i^{n+1}+\mathbf{u}_i^n}{2}\right)\Delta t.\) (24)
+
+Of particular importance to this work is Equation 22, as when discretised it results in the LSP used as a target for our predictor-corrector. Central to discretisation in SPH is the integral approximation to a function over domain \(\Omega\) at location _x_, as given by
+
+\(f(x)\approx\int_\Omega f(x')W(x-x',h)dx',\) (25)
+
+18

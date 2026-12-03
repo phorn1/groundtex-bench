@@ -1,0 +1,42 @@
+the exponent using the parameter \(\theta_{s_t}\). The minimizer of the right-hand side of the above equation is given by
+
+\(\theta_{s_u}(x_u):=\left\{\begin{array}{ c c }
+\frac{x_u-z'_uC_{u,s_u}\mathsf{Y}_u}{\big(1+\mathsf{Y}'_u\Lambda_{0,s_u|u}^{-1}\mathsf{Y}_u\big)z'_u\Sigma_{s_u}z_u} & \text{if}s_u\in\gamma, \\
+\frac{x_u-z'_u\Pi_{s_u}\mathsf{Y}_u}{\big(1+\mathsf{Y}'_u\Lambda_{0,s_u}\mathsf{Y}_u\big)z'_u\Sigma_{s_u}z_u} & \text{if}s_u\in\delta
+\end{array}\right.\) (141)
+
+for _u_=_t_+1_,...,T_. Therefore, an importance sampling method that estimates the conditional probabilities P(_X<sub>u</sub>\>x<sub>u</sub>_|F_<sub>t</sub>_) for _u_=_t_+1_,...,T_ as follows: for \(\ell=1,\dots,\mathcal{L}\),
+
+• generate \(\big(\bar{y}_t^c(\ell),\pi_{\bar{s}_t^c(\ell)}(\ell),\Sigma_{\bar{s}_t^c(\ell)}(\ell),\bar{s}_t^c(\ell)\big)\) using the general simulation method,
+
+• for _u_=_t_+1_,...,T_,
+
+– calculate \(\theta_{s_u(\ell)}^*(x_u,\ell)\) using equation (141),
+
+– if \(s_u(\ell)\in\gamma(\ell)\), generate \(\pi_{s_u(\ell)}^*(\ell)\) from
+
+\(\mathcal{N}\big(A_{s_u(\ell)}(\ell)b_{s_u(\ell)}(\ell)+\theta_{s_u(\ell)}^*(x_u,\ell)(\mathsf{Y}_u(\ell)\otimes I_n)z_u,A_{s_u}(\ell)\big),\) \(\text{(142)}\)
+
+**–** if \(s_u(\ell)\in\delta(\ell)\), generate \(\pi_{s_u(\ell)}^*(\ell)\) from
+
+\(\mathcal{N}\big(\pi_{0,s_u(\ell)}+\theta_{s_u(\ell)}^*(x_u,\ell)(\Lambda_{0,s_u(\ell)}\mathsf{Y}_u(\ell)\otimes\Sigma_{s_u(\ell)}(\ell))z_u,\Lambda_{0,s_u(\ell)}\otimes\Sigma_{s_u(\ell)}(\ell)\big),\) \(\text{(143)}\)
+
+**–** generate \(y_u^*(\ell)\) from
+
+\(\mathcal{N}\big(\Pi_{s_u}^*\mathsf{Y}_u(\ell)+\theta_{s_u(\ell)}^*(x_u,\ell)\Sigma_{s_u(\ell)}z_u,\Sigma_{s_u(\ell)}(\ell)\big),\) \(\text{(144)}\)
+
+where \(\pi_{s_u(\ell)}^*(\ell)=\text{vec}(\Pi_{s_u(\ell)}^*(\ell))\),
+
+**–** calculate \(L_u^*(\ell)\) using equation (137), where \(X_u^*(\ell)=z'_uy_u^*(\ell)\),
+
+• and for _u_=_t_+1_,...,T_, estimate the probabilities P(_X<sub>u</sub>\>x<sub>u</sub>_|F_<sub>t</sub>_) by
+
+\(\hat{\mathbb{P}}(X_u>x_u|\mathcal{F}_t)=\frac{1}{\mathcal{L}}\sum_{\ell=1}^\mathcal{L}1_{\{X_u^*(\ell)>x_u\}}L_u^*(\ell),\) \(\text{(145)}\)
+
+where calculations of the matrix \(A_{s_u(\ell)}(\ell)\) and vectors \(b_{s_u(\ell)}(\ell)\) and \(\mathsf{Y}_u(\ell)\) are based on the vectors \(\bar{y}_t\) and \(\bar{y}_t^c(\ell)\).
+
+## 4 Numerical Results
+
+Now we consider numerical results. For means of illustration, we have chosen three companies, listed in the S&P 500 index from different sectors. In order to increase the number of price and dividend observation points, we take quarterly data instead of yearly data. Our data covers a period from Q1, 1985 to Q4, 2023. That leads to _t_=156 observations for Johnson & Johnson (J&J), PepsiCo, and Walmart. All quarterly price and dividend data have been collected from Yahoo Finance.
+
+23

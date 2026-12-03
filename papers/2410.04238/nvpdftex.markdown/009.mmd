@@ -1,0 +1,17 @@
+In the reliability domain, RF is based on the construction of multiple independent and uncorrelated decision trees (28). Each tree is trained using a random portion of the training dataset and a random subset of component states at each split of the tree. This process, known as bagging or bootstrap aggregating, helps reduce model variance and prevent overfitting. Once all decision trees are trained, the RF algorithm makes predictions by combining the individual predictions from each tree. In classification problems, a majority voting strategy is used: the system state that receives the most votes among all trees is selected as the final prediction. The RF predictor is defined as the average of the predictions from _B_ independent decision trees, each trained on a randomly selected dataset:
+
+\(\hat{Y}=\frac{1}{B}\sum_{i=1}^BT_b(\mathbf{x}_i),\)
+
+where _B_ is the total number of trees in the forest, and _T<sub>b</sub>_ is the _b_-th decision tree. In the computational implementation, each tree is built following a detailed procedure:
+
+1. Subset selection: Training samples of component states are randomly selected, with replacement, for each tree.
+
+2. Node splitting: Nodes in each tree are split using the best possible partition within a random subset of component states, optimizing a purity criterion. The most common measure for classification is the Gini impurity or information gain (based on entropy)
+
+\(G(p)=1-\sum_{k=1}^Kp_k^2,\) where _p<sub>k</sub>_ is the proportion of examples at the node that belongs to class _k_, and _K_ is the total number of classes. Splitting of each node is done in such a way as to minimize impurity.
+
+3. Tree growth: Trees are expanded to the maximum allowed size, without pruning except for explicit constraints such as maximum depth or minimum number of samples per leaf.
+
+The component state importance is based on the sum of the Gini impurity reduction, weighted by the number of samples arriving at each node, and averaged across all trees.
+
+9

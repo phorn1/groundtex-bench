@@ -1,0 +1,25 @@
+### 3.3 Variational Inference for ZIPTF
+
+For given position $I=i_1 i_2 \ldots i_N,$ we consider the rank $R$ decomposition in Eqn. (3.10). In Bayesian Poisson factorizations, the Gamma distribution is utilized as a prior to induce sparsity, and it is assumed that each latent factor matrix $A^{(k)} = [a^{(k)}_{1} \ldots a^{(k)}_{R}] \in\mathbb{R}_{+}^{I_k \times R},~1 \leq k \leq N$, follows a Gamma distribution [8, 37]. Therefore, for each $a^{(k)}_{jr}$ in Eqn. (3.10), we have:
+
+$$a^{(k)}_{jr} \sim Gamma(\alpha^{(k)}, \beta^{(k)}), \quad1\leq k \leq N,$$
+
+where $\alpha^{(k)} >0$ and $\beta^{(k)}> 0$ represent the shape and rate parameters of the distribution, with the expectation $E[a^{(k)}_{jr}]=\frac{\alpha^{(k)} }{\beta^{(k)}}$ and $Var[a^{(k)}_{jr}]=\frac{\alpha^{(k)}}{{\beta^{(k)}}^2}$. Additionally, for ZIP models a latent variable $\xi$ is introduced to capture the hidden state of the probability of extra zeros which specify $\Phi\sim Bernoulli (p_I)$ [39, 5]. Let $S(.)$ denote the *logistic sigmoid* function, given by $S(x)=\frac{1}{1 + e^{-x}}$, then:
+
+$$\xi= S(\zeta)~~\text{where}~~\zeta\sim Normal(\mu, \sigma).$$
+
+Let $Z= \{A^{(1)}, A^{(2)}, \ldots, A^{(N)}, \Phi\},$ consider the posterior distribution $P(Z | \mathcal{X}, \mathcal{H}),$ given a model hyperparameter set $\mathcal{H} = \{\alpha^{(1)}, \beta^{(1)}, \alpha^{(2)}, \ldots, \beta^{(2)}, \ldots, \alpha^{(N)}, \beta^{(N)}, \mu, \sigma\}.$
+
+Variational inference approximates the true posterior distribution using a family of probability distributions $\mathcal{Q}$ over hidden variables [5]. This family of distributions is characterized by free parameters, and the key assumption is that each latent variable is independently distributed given these parameters. We assume a variational family of distributions $\mathcal{Q}$ indexed by a set of variational parameters $V=\{\gamma^{(1)}, \delta^{(1)},\gamma^{(2)}, \delta^{(2)}, \dots, \gamma^{(N)}, \delta^{(N)}, \overline{\mu}, \overline{\sigma}\}$ where $(\gamma^{(k)}, \delta^{(k)})$ are variational shape and rate parameters of the Gamma distribution for the latent factor along the $k-$th mode, and $(\overline{\mu}, \overline{\sigma})$ are the variational parameters for $\zeta$. We use a fully factorized mean-field approximation [5] and the variational distribution factors as the following:
+
+$$\mathcal{Q} (A^{(1)},A^{(2)},\ldots, A^{(N)}, \Phi)= \mathcal{Q}( \Phi; \overline{\mu}, \overline{\sigma}) \prod_{k=1}^{N} \mathcal{Q}(A^{(k)};\gamma^{(k)}, \delta^{(k)}).$$
+
+where $a^{(k)}_{jr} \sim Gamma( \gamma^{(k)}_{jr},\delta^{(k)}_{jr})$ and $\Phi_{I} \sim Bernoulli(S(\zeta))~\text{for}~\zeta\sim Normal(\overline{\mu}, \overline{\sigma})$. The goal is to choose a member $q^{*}$ of the variational family variational distributions which minimizes the Kullback-Leibler (KL) divergence of the exact posterior from $\mathcal{Q}$:
+
+$$q^{*}(Z) = \arg\min_{q(Z) \in\mathcal{Q}} D_{KL} \left(q(Z)\middle\| P(Z| \mathcal{X}, \mathcal{H})\right) .$$
+
+Upon examining the KL divergence, we encounter a significant challenge: it involves the true posterior distribution $P(Z| \mathcal{X}, \mathcal{H})$, which is not known. Nevertheless, we can rewrite the KL divergence as follows:
+
+$$\begin{aligned}D_{KL} \left(q(Z)\middle\| P(Z| \mathcal{X}, \mathcal{H} ) \right) & = & \int q(Z) \log\left(\frac{q(Z) } {P(Z | \mathcal{X}, \mathcal{H} )} \right)dZ~~~~~~~~`\\ &=& \int q(Z) \log\left(\frac{q(Z) P(\mathcal{X}, \mathcal{H} )} {P(Z,\mathcal{X}, \mathcal{H})} \right)dZ\\ ~~&=&\log\left(P(\mathcal{X}, \mathcal{H} )\right) \int q (Z) dZ- \int q (Z) \log\left(\frac{P(Z,\mathcal{X}, \mathcal{H} )}{ q(Z)}\right)dZ~~~~~~~~\\ &=& \log\left(P(\mathcal{X}, \mathcal{H} )\right) - \int q (Z) \log\left(\frac{P(Z,\mathcal{X}, \mathcal{H} )}{ q(Z)}\right)dZ. ~~~\end{aligned}$$
+
+The second term in Eqn. (3.18) is called Evidence Lower Bound (ELBO). We know that the KL divergence is non-negative, therefore, $\log\left(P(\mathcal{X}, \mathcal{H} )\right) \geq~\text{ELBO}(q(Z))=\int q (Z) \log\left(\frac{P(Z,\mathcal{X}, \mathcal{H} }{ q (Z)}\right)dZ .$

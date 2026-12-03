@@ -1,0 +1,30 @@
+
+with the $N\times N$ matrix of coefficients $\mathbf{A}$, the known vector $\mathbf{b}$ and vector of unknown solutions $\mathbf{x}$. 
+If the matrix is invertible, a set of solutions is readily obtained as $\mathbf{x=A^{-1}b}$. Several classical methods for achieving this exist \cite{saad2020iterative} and include direct methods such as Gaussian elimination or LU decomposition as well as Krylov methods such as the conjugate gradient approach \cite{shewchuk1994introduction}. 
+In contrast to this, HHL addresses the quantum counterpart to Equation \ref{e:1}, where $A$ is now Hermitian and the vectors $\ket{x}$, $\ket{b}$ are valid (i.e. subject to normalisation) quantum states, 
+
+
+\begin{equation}\label{e:2}
+    A\ket{x}=\ket{b}.
+\end{equation}
+
+In the context of this quantum LSP, HHL seeks the quantum state $\ket{x}$. The associated circuit and a more detailed explanation of the process is provided in Supplementary A. Briefly, HHL consists of five main components, namely state preparation, quantum phase estimation (QPE), controlled rotation, inverse quantum phase estimation (IQPE) and measurement. State preparation involves encoding the entries of $\ket{b}$ into the quantum computer, followed by QPE to estimate the eigenvalues of $A$. These eigenvalues are then inverted using controlled rotations where the angle is inversely proportional to the corresponding eigenvalue. This forms an efficient simulation of the effect of $A^{-1}$ on the quantum state without explicit evaluation of the matrix. IQPE is then needed to disentangle the system and measurement of the ancilla determines whether a particular run was successful.
+
+HHL scales as $\mathcal{O}(\text{log}(N)s^2\kappa ^2 /\epsilon)$ for precision $\epsilon$, matrix condition number $\kappa$ and matrix sparsity $s$. Thus, it solves the system in logarithmic time with respect to problem size, exponentially faster than classical methods \cite{harrow2009quantum}. Moreover, later works exponentially improved the dependency on precision \cite{childs2017quantum} and improvements have lead to the development of sparsity independent alternatives \cite{wossnig2018quantum}. The methods proposed in this paper are readily compatible with the different variations and so no further distinctions are made here.
+However, achieving this exponential advantage with HHL is contingent on the following caveats \cite{aaronson2015read}: 
+
+\begin{itemize}
+
+    \item The quantum computer must be able to apply unitary transformations of the form $\exp(-iAt)$ efficiently. This usually requires the matrix $A$ to be sparse and well conditioned. The requirement of this matrix being Hermitian is not limiting, as a non-Hermitian matrix can be readily padded into Hermitian form.
+    \item The quantum state, $\ket{b}$, needs to be prepared efficiently. This might involve encoding the entries of vector $\mathbf{b}$ into the amplitudes using quantum random access memory (QRAM), or directly constructing the state according to an explicit formula.  
+    \item On successful completion of HHL, the final output is $\ket{x}$ and it is assumed that meaningful post-processing can be done efficiently.  
+\end{itemize}
+
+It is very challenging to satisfy all of these conditions for practical configurations of interest. Often, when actually including the budgeting for any associated complexities of state preparation and solution post-processing there is no longer any net exponential speedup to leverage. However, we endeavour to tackle some of these bottlenecks in the hopes of \rev{obtaining} a useful polynomial advantage. 
+The final caveat, addressed here, is particularly troublesome and commonly referred to as the \emph{readout problem}, in that determining the vector $\ket{x}$ is not directly equivalent to determining its components $x_i$, which are commonly the desired result in classical frameworks. This is a consequence of the inherent quantum nature of Equation \ref{e:2} that encodes a solution in an amplitude basis and is also a crux for many other quantum algorithms. 
+HHL is thus fundamentally different to classical methods in that it facilitates effectively finding the state $\ket{x}$, but does not \emph{a priori} guarantee effective readout of the complete solution. There is currently no available approach to extract the complete solution without annihilating any quantum speedup due to the need for repeated measurements. 
+
+This study introduces a novel approach to tackle this challenge, by adapting the HHL algorithm into a predictor-corrector framework, designed to complement rather than supplant classical computational strategies. 
+This approach leverages the algorithm's capacity for sampling from a solution distribution without necessitating complete solution disclosure. In doing so, we refocus the efforts from just computing outputs via HHL to strategically employing these outputs in synergy with classical algorithms. 
+This paradigm shift strives towards mitigating the readout problem and enhancing the practical utility of quantum algorithms in solving classical challenges.
+To circumvent the limitations of current quantum hardware, the desired quantum state is simulated, as detailed in Supplementary B. This approach is justified since the novelty of our work lies in how to utilize the quantum state once it is obtained, rather than in improving the generation of the state itself. 

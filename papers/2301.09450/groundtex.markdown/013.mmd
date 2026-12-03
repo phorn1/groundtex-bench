@@ -1,0 +1,37 @@
+Let
+
+$$\begin{aligned}\nu^n_{0}=\int F^{-1}_{-\psi^n_{1}(Z^n_{1})}(p)\mu_0(dp),\quad\psi^n_{0}=\nu^n_{0}-\gamma_0\operatorname{E} \Big[\Big(\big(\nu^n_{0}-\psi^n_{1}(Z^n_{1})\big)^+\Big)^{\beta_0}\Big]^{1/\beta_0}.\end{aligned}$$
+
+Define $\nu_t,\psi_t:\mathbb{R} ^t\to\mathbb{R} $ and $\nu_0,\psi_0$ analogously without the superscript $n$. The proof is complete once we show the convergence $\lim_{n\to\infty}\psi^n_0=\psi_0$.
+
+The argument of the proof is backwards induction. We will show that for $t = T, \dots, 1$,
+
+**UI**(*t*): $(\mathcal{L} (\psi^n_t(Z^n_{\leq t}) \mid Z^n_{\leq s} = x^n_{\leq s}))_n$ is uniformly integrable for each $s = 1, \dots, t-1$ and $z^n_{\leq s} \to z_{\leq s}$,
+
+**CC**(*t*): $(\psi^n_t)_n$ is continuously convergent, i.e. $\psi^n_t(z^n_{\leq t}) \to\psi_t(z_{\leq t})$, whenever $z^n_{\leq t} \to z_{\leq t}$.
+
+**Induction base: UI**($T$) and **CC**($T$) hold. The argument verifying the induction base is identical to that in the proofs of Theorem 1 assuming (21) and (22).
+
+**Induction step: UI($t+1$), CC**($t+1$) together imply **UI($t$), CC**($t$). The argument verifying that
+
+$$\begin{aligned}\mathcal{L} (\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq s} = z^n_{\leq s}) \stackrel{w}{\to} \mathcal{L} (\psi_{t+1}(Z_{\leq t+1}) \mid Z_{\leq s} = z_{\leq s}).\end{aligned}$$
+
+holds is identical to that in the proofs of Theorem 1 assuming (21) and (22). By Lemma 5, there exists a constant $c > 0$, such that
+
+$$|\psi^n_{t}(z)| \leq c \operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z].$$
+
+Hence, to verify **UI**($t$) it is sufficient to show uniform integrability of
+
+$$\Big(\mathcal{L} \Big(\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t}] \mid Z^n_{\leq s} = z^n_{\leq s} \Big)\Big)_{n\in\mathbb{N} }$$
+
+and after setting $W^n = |\psi^n_{t+1}(Z^n_{\leq t+1})|$, $\widetilde{W}^n = \operatorname{E} [|\psi^n_{t+1}(Z_{\leq t+1}^n)| \mid Z^n_{\leq t}]$, **UI**($t$) follows from **UI**($t+1$) and (38) by applying Lemma 4.
+
+We proceed by showing **CC**($t$), i.e. the convergence of (36). We first consider (35). If $\mu_t$ admits a bounded density, convergence $\rho_t^n(z^n_{\leq t}) \to\rho_t(z_{\leq t})$ can be shown by Pratt’s Lemma, together with (38) and **UI**($t+1$) (cf. Proof of Theorem 1 assuming (21) and (22)). If $\mu_t$ satisfies $\operatorname{supp} (\mu_t) \subset[a, b]$ with $0<a<b<1$, we first note that we have pointwise convergence $F^{-1}_{-\psi^n_{t+1}(Z^n_{\leq t})\mid Z^n_{\leq t} = z^n_{\leq t}}(p) \to F^{-1}_{-\psi_{t+1}(Z_{\leq t})\mid Z_{\leq t} = z_{\leq t} }(p)$ for all $p \in(0,1)$ since the limiting distribution in (38) is Gaussian (cf. Lemma 3). There exists $c > 0$ such that
+
+$$\begin{aligned}\sup_n\sup_{p \in[a,b]}|F^{-1}_{-\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t}}(p)| \leq\sup_n c \operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1}) | \mid Z^n_{\leq t} = z^n_{\leq t}]\end{aligned}$$
+
+and the right-hand side is finite. The inequality is due to properties of quantile functions (cf. Proof of Lemma 2). The finiteness is because of the convergence of the conditional expectation which is due to (38) and **UI**($t+1$). Hence, dominated convergence yields $\nu^n_t(z^n_{\leq t}) \to\nu_t(z_{\leq t})$.
+
+We now show convergence of the conditional expectation in (36) which can be written in terms of
+
+$$\begin{aligned}\operatorname{E} \Big[h_n\big(\psi^n_{t+1}(Z^n_{\leq t+1})\big) \mid Z^n_{\leq t} = z^n_{\leq t}\Big],\end{aligned}$$

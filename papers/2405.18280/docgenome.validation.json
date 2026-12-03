@@ -1,0 +1,148 @@
+{
+  "markdown": "out/papers/2405.18280/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 9,
+    "spurious_content": 7,
+    "wrong_text": 0,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paper title 'Diameter Estimates in Kähler Geometry II: Removing the Small Degeneracy Assumption' is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author list (Bin Guo, Duong H. Phong, Jian Song and Jacob Sturm, with their footnote markers) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote about National Science Foundation and Simons Foundation support is missing."
+        }
+      ],
+      "analysis": "The extraction has the abstract, the introduction and equation (1.1) in the correct order, and the text matches the page. It omits the title, the author list and the funding footnote. The title and authors are required content, and the footnote is page content too. Everything else is faithful: the citations are rendered as keys, and the equation matches. The abstract is wrapped in \\footnotesize, which is only styling.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Proposition 1.1.' heading label is missing before the statement 'Suppose ω ∈ V(...)'. The statement appears as plain text with no marker."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Definition 1.1.' heading label is missing before 'Let X be an n-dimensional compact normal Kähler space...'."
+        }
+      ],
+      "analysis": "The extraction matches the page text and formulas in reading order. Two small differences: the 'Proposition 1.1.' label is missing before the statement, and the 'Definition 1.1.' label is missing before 'Let X be...'. The references appear as \\cite and the equation numbers as \\label, which is acceptable. The \\ref{mainprop} stands in for 'Proposition 1.1'. The label omissions are minor and could be treated as formatting, but the headings are on the page and absent from the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Theorem item (4), on the eigenvalues of the Laplacian with the bound λ_k ≥ c k^{(q-1)/q}, does not appear on the page. The page ends after item (3)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Theorem 1.1.' heading is omitted. The theorem statement appears as plain text with no label."
+        }
+      ],
+      "analysis": "The page runs from the list items (1)–(4) of the definition through Theorem 1.1 items (1)–(3). It ends after the trace formula in item (3), with the line 'on X̄ × (0,∞).'. The extraction reproduces the definition items, the AK-space formula, the paragraphs and Theorem items (1)–(3) correctly. It then adds a Theorem item (4) about the eigenvalues λ_k ≥ c k^{(q-1)/q}, which is not on this page. The 'Theorem 1.1.' label is also not marked in the extraction, though that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Items (1), (2) and (3) of the theorem (diameter bound, Sobolev inequality, heat kernel trace formula) are in the extraction but not on page 4. The page starts at item (4)."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on the page: 'of v_+ as in [GPSS1] and then take limits. For simplicity, we work with v_+ directly. There exists C>0 such that'. The page ends at 'positive smoothing'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Lemma 2.1' and 'Proposition 2.1' headings and the equation numbers (2.5) and (2.6) are missing. The lemma and proposition appear as unlabeled paragraphs, and the 'Proof.' label is also missing."
+        }
+      ],
+      "analysis": "The page opens with item (4) of the theorem, then the remark, Section 2 heading, Lemma 2.1, Proposition 2.1 and the start of its proof. The page ends mid-sentence at 'One can easily replace v_+ by a positive smoothing'. The extraction matches this content but adds material from other pages. It begins with items (1)-(3) of the theorem (diameter bound, Sobolev inequality, heat kernel trace), none of which are on page 4. It also continues past the page end with 'of v_+ as in [GPSS1] and then take limits. For simplicity, ... There exists C>0 such that', which belongs to the next page. The lemma, proposition and proof text otherwise match. The equation numbers and 'Lemma 2.1' / 'Proposition 2.1' labels are dropped, which is a minor omission.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with an abstract ('In this short note, we remove the small degeneracy assumption...'). It is not on this page, which is page 5 of the paper."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The sentences 'In fact, (1/V_ω)∫|v|ω^n = 2B ... Therefore we can assume B≥1 ... One can easily replace v_+ by a positive smoothing of' come before the page's first visible text ('of v_+ as in [10]'). They are not on this page and belong to the previous page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'of v_+ as in [10] and then take limits.' The extraction starts with an abstract environment. It also adds the sentences 'In fact, ... = 2B ... Therefore we can assume B≥1, otherwise the proposition automatically holds. One can easily replace v_+ by a positive smoothing of'. None of this text is on page 5. It comes from the title page and the previous page. From 'v_+ as in [10]' onward, the extraction matches the page. That covers the equations, the inequality chains for (2.7)–(2.9), and the final paragraph. Citations and references appear as macros, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract environment appears at the start of the extraction. It is not on this page, which starts with Section 3."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The References section is on the page (entries [1]–[5]: Cheng-Li, Cheng-Li-Yau, Demailly-Pali, Eyssidieux-Guedj-Zeriahi, Guedj-Guenancia-Zeriahi) but is missing from the extraction."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Theorem 3.1.' heading is missing, and the statement is not marked up as a theorem. It appears as plain text followed by an enumerate list."
+        }
+      ],
+      "analysis": "The page is page 6 of the paper. It has Section 3 with Theorem 3.1 (items 1–4), a closing paragraph, the Acknowledgements, and a References list with entries [1]–[5]. The extraction reproduces the section heading, the theorem content, the closing paragraph and the acknowledgements, and the formulas look correct. It also contains an abstract that is not on this page. It omits the References list. The theorem is not marked as 'Theorem 3.1': its label and statement are plain text, and the heading is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The abstract text (about removing the small degeneracy assumption) is not on the page. It is fabricated or comes from a different page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference list entries [6]-[17] are missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author affiliations and email addresses (Rutgers, Columbia) are missing from the extraction."
+        }
+      ],
+      "analysis": "The page is a references page (items [6]-[17]) followed by author affiliations and email addresses. The extraction contains only an abstract about removing a small degeneracy assumption. That abstract does not appear on this page, so it is spurious. All of the actual page content, namely the references, affiliations and emails, is missing.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 7,
+    "extracted": 7,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

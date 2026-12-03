@@ -1,0 +1,49 @@
+In~\cite{bhandari_finite}, it was shown that the \emph{deterministic} steady-state recursion $\theta_{t+1}= \theta_{t}+\alpha \bar{g}(\theta_t)$ converges \emph{linearly} to $\theta^*$ with a suitable constant step-size $\alpha$. To extend this result to the stochastic recursion in~\eqref{eqn:TD(0)update}, we will require the notion of a mixing time.
+
+ 
+Define
+$\tau_{\epsilon} \triangleq \min\{t\geq1: \Vert \mathbb{E}\left[g(\theta; X_k)|X_0\right]-\bar{g}(\theta)\Vert \leq \epsilon\left(\Vert \theta \Vert +1 \right), \forall k \geq t, \forall \theta \in \mathbb{R}^K, \forall X_0\}.$ 
+
+
+A key implication of Assumption \ref{ass:aperiodic} is that the total variation distance between the conditional distribution $\mathbb{P}\left(s_t=\cdot|s_0=s\right)$ and the stationary distribution $\pi$ decays geometrically fast, regardless of the initial state $s\in\mc{S}$~\cite{levin2017markov}. This, in turn, immediately implies that $\tau_{\epsilon}$ in Definition \ref{def:mix} is $O\left(\log(1/\epsilon)\right)$ \cite{chenQ}. For our purpose, we will set the precision $\epsilon=\alpha$, and henceforth simply use $\tau$ as a shorthand for $\tau_{\alpha}$. By exploiting the geometric mixing property above, and by making elegant connections to smooth and strongly convex optimization using (stochastic) gradient descent, the authors in~\cite{bhandari_finite} were able to provide a finite-time convergence rate for \texttt{TD}(0). However, as explained in the Introduction, the analysis in~\cite{bhandari_finite} crucially relies on a projection step to control the effect of temporal correlations in the data tuples - a consequence of Markovian sampling. \emph{Can we continue to leverage the insights from optimization in~\cite{bhandari_finite}, while analyzing the \texttt{TD}(0) update rule in~\eqref{eqn:TD(0)update} without projection?} The next section answers this question in the affirmative. 
+
+\section{Convergence Analysis}
+
+
+We start by compiling a few basic results that will aid our subsequent analysis. 
+The first such result provides the connection to optimization: it shows that the steady-state \texttt{TD}(0) update direction $\bar{g}(\theta)$ acts like a ``pseudo-gradient", driving the \texttt{TD}(0) iterates towards the solution $\theta^*$ of the projected Bellman equation. A proof of this result was provided in~\cite{bhandari_finite}. We provide an alternate proof in the Appendix to keep the paper self-contained.
+
+
+The following holds $\forall \theta \in \mathbb{R}^K$:
+
+
+$$ \langle \theta^* - \theta, \bar{g}(\theta) \rangle \geq \omega (1-\gamma) \Vert \theta^* -\theta \Vert^2,$$
+
+ 
+ where $\omega$ is the smallest eigenvalue of the matrix $\Sigma = \Phi^\top D \Phi$.
+
+
+ Under the assumptions on the feature matrix $\Phi$ in Section~\ref{sec:model}, and Assumption~\ref{ass:aperiodic}, it is easy to see that $\Sigma$ is positive definite with $\omega \in (0,1).$ We will make use of the fact that the \texttt{TD}(0) update direction, along with its steady-state version, are both $2$-Lipschitz, i.e., $\forall t \in \mathbb{N}$, and $\forall \theta_1, \theta_2 \in \mathbb{R}^K$, 
+
+
+\begin{equation}
+\max\{\Vert \bar{g}(\theta_1)-\bar{g}(\theta_2) \Vert, \Vert{g}_t(\theta_1)- {g}_t(\theta_2) \Vert\} \leq 2 \Vert \theta_1 - \theta_2 \Vert. 
+\label{eqn:Lipschitz}
+\end{equation}
+
+Next, at several points in our analysis, we will invoke the following bound on the norm of the \texttt{TD}(0) update direction: 
+
+
+\begin{equation}
+    \Vert g_t(\theta) \Vert \leq 2 \Vert \theta \Vert + 2 \bar{r} \leq 2\Vert \theta \Vert + 2 \sigma, \forall t\in \mathbb{N}, \forall \theta \in \mathbb{R}^K, 
+    \label{eqn:nrm}
+\end{equation}
+
+
+where $\sigma=\max\{1,\bar{r},\Vert \theta^* \Vert\}.$ This immediately yields:
+
+
+\begin{equation}
+ \Vert g_t(\theta) \Vert \leq 2 \Vert \theta - \theta^* \Vert + 4 \sigma, \forall t\in \mathbb{N}, \forall \theta \in \mathbb{R}^K.
+ \label{eqn:nrmbnd}
+\end{equation}

@@ -1,0 +1,29 @@
+clusters are defined by heterogeneous responses to the treatment level $t$. Assuming $\mathds{P} \{S_{i}^{(t)} = l \} = \omega_{l}^{(t)} ({x} _i)$, we can write model in (5), exploiting conditioning on $S_{i}^{(t)}$, as
+
+$$\begin{aligned}&\{Y_i | {x} _i, t, \psi^{(t)}, S_i^{(t)} = l\} \sim{\mathcal K}( \cdot\mid\psi_{l}^{(t)}),\quad\psi_{l}^{(t)} \sim G_0^{(t)}.\end{aligned}$$
+
+where $\psi^{(t)}$ represents the infinite sequence $\{\psi_{l}^{(t)}\}_{l\geq1}$, for $t=\{0,1\}$.
+
+Among the plethora of dependent nonparametric processes (see the recent review by Quintana et al., 2022, for a detailed description), we focused on the Dependent Probit Stick-Breaking (DPSB) process for its success in applications, good theoretical properties, and ease of computation (Rodriguez and Dunson, 2011). Consistently with this, we specify:
+
+$$\begin{aligned}V_{l}^{(t)}(x_i) = \Phi(\alpha_{l}^{(t)}(x_i)), \quad\alpha_{l}^{(t)}(x_i) \sim\mathcal{N} ( \beta_{0l}^{(t)} + x_i^T\beta_{l}^{(t)},1),\end{aligned}$$
+
+where $\Phi(\cdot)$ is the Probit function and $\{\alpha_{l}^{(t)}(x_i) \}_{l\geq1}$ has Gaussian distributions with mean a linear combination of the $p$ covariates $x_i$.
+
+As commonly done, we assume the kernel $\mathcal{K}$ to be a Gaussian, so that model (5)–(6) specifies to
+
+$$\begin{aligned}\{Y_i | {x} _i,t, S_{i}^{(t)}=l, \eta^{(t)}, \sigma^{(t)} \}\sim\mathcal{N} (\eta^{(t)}_{l},\sigma^{2(t)}_{l}).\end{aligned}$$
+
+where $\eta^{(t)}$ and $\sigma^{(t)}$ represent the infinite sequences $\{\eta_{l}^{(t)}\}_{l\geq1}$ and $\{\sigma_{l}^{(t)}\}_{l\geq1}$, respectively.
+
+Prior elicitation is completed by assuming for the regression parameters in (8) the conjugate priors
+
+$$\beta_{ql}^{(t)} \sim\mathcal{N} (\mu_\beta, \sigma^2_\beta),$$
+
+for $t=0,1$, $l\geq1$,and $q=0, 1, \dots,p$ and for the parameters $\eta_l^{(t)}$ and $\sigma_l^{(t)}$ in (9)
+
+$$\eta_l^{(t)} \stackrel{iid}{\sim} \mathcal{N} (\mu_\eta,\sigma_\eta^2), \mbox{ and } \sigma_l^{(t)} \stackrel{iid}{\sim} \mbox{InvGamma}(\gamma_1,\gamma_2).$$
+
+where InvGamma($\gamma_1, \gamma_2$) represents the inverse-gamma distribution with shape parameter $\gamma_1 \in\mathbb{R}^+$ and scale parameter $\gamma_2 \in\mathbb{R}^+$, and mean equal to $\frac{\gamma_2}{\gamma_1-1}$ and variance $\frac{\gamma_2^2}{(\gamma_1-1)^2(\gamma_1-2)}$.
+
+Sampling from the posterior distribution is straightforward via Gibbs sampling. Details are reported in the Supplementary Material.

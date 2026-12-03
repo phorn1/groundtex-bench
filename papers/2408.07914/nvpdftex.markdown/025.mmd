@@ -1,0 +1,13 @@
+negative ridge parameter. Theorem 3.5 below which extends Theorem 3.4 for sequence II supports this intuition.
+
+Suppose that for sequence II, we set \(n_0=n\nu\) with \(0<\nu<1\). In Figure 6, this corresponds to making an approximation along the line \(n-n_0=n_0\nu^{-1}(1-\nu)\) which passes through the origin and has slope \(\nu^{-1}(1-\nu)\). Let \(\hat{\beta}_{(n),\lambda}\) denote the ridge regression estimator computed along sequence II. Then write \(\hat{\beta}_{(n),n\lambda}-\hat{\beta}_{n(1-\nu+\lambda)}=L_{(n)}X^Ty\), where the \(d_0\times d_0\) matrix \(L_{(n)}=(X^TX+W^TW+n\lambda I_{d_0})^{-1}\{(n-n_0)I_{d_0}-W^TW\}\{X^TX+n(1-\nu+\lambda)I_{d_0}\}^{-1}\). We have **_L_**<sub>(_n_)</sub>=_O<sub>p</sub>_(_n_<sup>-3_/_2</sup>) and \(\|\hat{\beta}_{(n),n\lambda}-\hat{\beta}_{n(1-\nu+\lambda)}\|=O_p(n^{-1/2})\), which proves the following Theorem.
+
+**Theorem 3.5.** _Let_ \(\hat{\beta}_{(n_0),\lambda}=(X^TX+\lambda I_{d_0})^{-1}X^Ty\) _be the ridge regression estimator applied to the data_ (**_y_**_,**X**_)_. Under sequence II with_ \(n_0=n\nu\)_,_ \(\|\hat{\beta}_{(n),n\lambda}-\hat{\beta}_{n(1-\nu+\lambda)}\|=O_p(n^{-1/2})\) _as_ \(n\rightarrow\infty\)_._
+
+The optimal choice of \(n(1-\nu+\lambda)\) for the approximating ridge regression estimator \(\hat{\beta}_{n(1-\nu+\lambda)}\) is \(\|\beta_0\|^{-2}d_0\sigma^2\) (Nakkiran et al. 2020) so the optimal choice of \(\lambda\) is \(\lambda_{opt}=n^{-1}\|\beta_0\|^{-2}d_0\sigma^2-(1-\nu)\) which can be zero or negative as we showed in Figure 6.
+
+There is an analogous result for the normalized predictors used by Kobak et al. (2020) instead of sequence II. Recall that Kobak et al. (2020) keep _n_<sub>0</sub> fixed and replace **_W_** in the training set D<sub>(_n_)</sub> by \(\tilde{W}=(n-n_0)^{-1/2}\lambda_w^{1/2}W\). Then we can show that \(\|\hat{\beta}_{(n),\lambda}-\hat{\beta}_{\lambda+\lambda_w}\|=O_p(n^{-1/2})\). The optimal ridge parameter in the approximating ridge regression estimator is \(\lambda_{opt}=\|\beta_0\|^{-2}d_0\sigma^2-\lambda_w\) which can also be zero or negative, but does not explicitly depend on _n_. Figure 6 shows empirically that the optimal \(\lambda\) should depend on _n_, as shown in our theorem.
+
+Theorem 3.5 does not hold for sequence I because the noise predictors are independent (Nakkiran et al. (2020)).
+
+25

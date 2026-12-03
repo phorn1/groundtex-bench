@@ -1,0 +1,39 @@
+ (the“condition number 
+
+**3.5** 
+
+**Theorem 3.4.** 
+
+Related results were given by Kobak et al. (2020) for normalized noise variables. Specifily obtain the result of Kobak et al. (2020) that 
+
+**3.6** 
+
+number of \(\mathbf{D}\) increases monotonically as \(d\to n\); if \(\mathbf{D}\) is of full rank, it reaches its maximum value when \(d=n\). The increasing condition number of \(\mathbf{D}\) causes the variance and the bias of the estimated coefficients to increase, with the maximum variance and maximum bias and hence maximum test error at the interpolation point. If this maximum is above the asymptote, we observe a second descent in the overparameterized regime. For \(d>n\), the condition number of \(\mathbf{D}\) is itself likely to decrease as we increase \(d\)
+
+anomaly”, Dax 2022). This behavior is illustrated in Figure S2 in the Supplementary Material. The shape of the curves is strikingly similar to that of the variance curves in the second row of Figure 2. 
+
+### The inclusion of noise and ridge regression 
+
+We can obtain additional insight into the estimators by approximating them by the ridge regression estimator  \(\hat{\boldsymbol{\beta}}_{\lambda}=(\mathbf{X}^{T}\mathbf{X}+\lambda\mathbf{I} _{d_{0}})^{-1}\mathbf{X}^{T}\mathbf{y}={\mathbf{X}}^{T}(\mathbf{X}\mathbf{X}^{ T}+\lambda\mathbf{I}_{n_{0}})^{-1}{\mathbf{y}}\)\(\hat{\boldsymbol{\beta}}_{\lambda}=(\mathbf{X}^{T}\mathbf{X}+\lambda\mathbf{I} _{d_{0}})^{-1}\mathbf{X}^{T}\mathbf{y}={\mathbf{X}}^{T}(\mathbf{X}\mathbf{X}^{ T}+\lambda\mathbf{I}_{n_{0}})^{-1}{\mathbf{y}}\). For sequence I, write  \(\hat{\boldsymbol{\beta}}^{(d)}_{d_{0}}-\hat{\boldsymbol{\beta}}_{\lambda}= \mathbf{X}^{T}{\mathbf{L}}^{(d)}(\lambda)\mathbf{y}\)\(\hat{\boldsymbol{\beta}}^{(d)}_{d_{0}}-\hat{\boldsymbol{\beta}}_{\lambda}= \mathbf{X}^{T}{\mathbf{L}}^{(d)}(\lambda)\mathbf{y}\), where \({\mathbf{L}}^{(d)}(\lambda)=(\mathbf{X}\mathbf{X}^{T}+{\mathbf{Z}}{\mathbf{Z}} ^{T})^{-1}(\lambda\mathbf{I}_{n_{0}}-{\mathbf{Z}}{\mathbf{Z}}^{T})(\mathbf{X} \mathbf{X}^{T}+\lambda\mathbf{I}_{n_{0}})^{-1}\)is an \(n_{0}\times n_{0}\) matrix. Let \(d^{-1}d_{0}\rightarrow\delta\), with
+ \(0\leq\delta<1\), as
+ \(d\rightarrow\infty\). Then \((d-d_{0})^{-1}{\mathbf{Z}}{\mathbf{Z}}^{T}-{\mathbf{I}}_{n_{0}}=O_{p}((d-d_{0} )^{-1/2})\)as
+ \(d\rightarrow\infty\)and hence, \({\mathbf{L}}^{(d)}(d-d_{0})=O_{p}(d^{-3/2})\),
+ so \(\|\hat{\boldsymbol{\beta}}^{(d)}_{d_{0}}-\hat{\boldsymbol{\beta}}_{d-d_{0}}\|= O_{p}(d^{-1})\)and, from above,
+ \(\|\hat{\boldsymbol{\beta}}^{(d)}_{-d_{0}}\|=O(d^{-1/2})\)a.s., so all the elements
+ converge to zero. For sequence II, let \(n^{-1}n_{0}\rightarrow\nu\)with
+ \(0\leq\nu<1\). Then write
+ \(\hat{\boldsymbol{\beta}}_{(n)}-\hat{\boldsymbol{\beta}}_{(n_{0}),n-n_{0}}={ \mathbf{L}}_{(n)}(\lambda){\mathbf{X}}^{T}{\mathbf{y}}\)\(\hat{\boldsymbol{\beta}}_{(n)}-\hat{\boldsymbol{\beta}}_{(n_{0}),n-n_{0}}={ \mathbf{L}}_{(n)}(\lambda){\mathbf{X}}^{T}{\mathbf{y}}\), where the \(d_{0}\times d_{0}\) matrix \({\mathbf{L}}_{(n)}(\lambda)=(\mathbf{X}^{T}\mathbf{X}+{\mathbf{W}}^{T}{\mathbf {W}})^{-1}\{\lambda\mathbf{I}_{d_{0}}-{\mathbf{W}}^{T}{\mathbf{W}}\}\{{\mathbf {X}}^{T}{\mathbf{X}}+\lambda{\mathbf{I}}_{d_{0}}\}^{-1}\). We have \({\mathbf{L}}_{(n)}(n-n_{0})=O_{p}(n^{-3/2})\)and
+ \(\|\hat{\boldsymbol{\beta}}_{(n)}-\hat{\boldsymbol{\beta}}_{n-n_{0}}\|=O_{p}(n^ {-1/2})\). We gather the results into a Theorem.
+ 
+
+_ Let_ \(\hat{\boldsymbol{\beta}}_{\lambda}=(\mathbf{X}^{T}\mathbf{X}+\lambda\mathbf{I} _{d_{0}})^{-1}\mathbf{X}^{T}\mathbf{y}\)\(\hat{\boldsymbol{\beta}}_{\lambda}=(\mathbf{X}^{T}\mathbf{X}+\lambda\mathbf{I} _{d_{0}})^{-1}\mathbf{X}^{T}\mathbf{y}\)_ be the ridge regression estimator applied_ _to the data_ \(({\mathbf{y}},{\mathbf{X}})\)_, let_ \(\hat{\boldsymbol{\beta}}^{(d)}_{d_{0}}\)\(\hat{\boldsymbol{\beta}}^{(d)}_{d_{0}}\)_denote the first_ \(d_{0}\)_-elements and_ \(\hat{\boldsymbol{\beta}}^{(d)}_{-d_{0}}\)\(\hat{\boldsymbol{\beta}}^{(d)}_{-d_{0}}\)_the remaining_ \(d-d_{0}\)_elements of_ \(\hat{\boldsymbol{\beta}}^{(d)}\)\(\hat{\boldsymbol{\beta}}^{(d)}\)_. Under sequence I, if_ \(d^{-1}d_{0}\rightarrow\delta\)_, with_ \(0\leq\delta<1\)_, as_ \(d\rightarrow\infty\)_, then_ \(\|\hat{\boldsymbol{\beta}}^{(d)}_{d_{0}}-\hat{\boldsymbol{\beta}}_{d-d_{0}}\|= O_{p}(d^{-1})\)_ and_ \(\|\hat{\boldsymbol{\beta}}^{(d)}_{-d_{0}}\|=O_{p}(d^{-1/2})\)_. Under sequence II, if_ \(n^{-1}n_{0}\rightarrow\nu\)_ with_ \(0\leq\nu<1\)_, then_ \(\|\hat{\boldsymbol{\beta}}_{(n)}-\hat{\boldsymbol{\beta}}_{(n_{0}),n-n_{0}}\|= O_{p}(n^{-1/2})\)_ as_ \(n\rightarrow\infty\)_._ ically, they normalized the noise predictors and replaced \({\mathbf{Z}}\) in the training set \(\mathcal{D}^{(d)}\)by \(\tilde{{\mathbf{Z}}}=(d-d_{0})^{-1/2}\lambda_{z}^{1/2}{\mathbf{Z}}\)\(\tilde{{\mathbf{Z}}}=(d-d_{0})^{-1/2}\lambda_{z}^{1/2}{\mathbf{Z}}\), and replaced \({\mathbf{W}}\) in the training set \(\mathcal{D}_{(n)}\)by
+ \(\tilde{{\mathbf{W}}}=(n-n_{0})^{-1/2}\lambda_{w}^{1/2}{\mathbf{W}}\)\(\tilde{{\mathbf{W}}}=(n-n_{0})^{-1/2}\lambda_{w}^{1/2}{\mathbf{W}}\) . In the first case, \({\mathbf{L}}^{(d)}=O_{p}((d-d_{0})^{-1/2})\), so
+ \(\|\hat{\boldsymbol{\beta}}^{(d)}_{d_{0}}-\hat{\boldsymbol{\beta}}_{\lambda_{z} }\|=O_{p}((d-d_{0})^{-1/2})\); we can also eas-
+ \(\|\hat{\boldsymbol{\beta}}^{(d)}_{d_{0}}-\hat{\boldsymbol{\beta}}_{\lambda}\|= o(1)\)a.s., although the rates
+ of convergence give additional information. For the remaining elements, \(\|\hat{\boldsymbol{\beta}}^{(d)}_{-d_{0}}\|=O_{p}(1)\)which is not useful. In the second case, \({\mathbf{L}}_{(n)}=O_{p}(n^{-1/2})\)and
+ \(\|\hat{\boldsymbol{\beta}}_{(n)}-\hat{\boldsymbol{\beta}}_{\lambda}\|=O_{p}(n^ {-1/2})\).
+ As explained in the Introduction, we argue that our results are more interesting and useful than these. 
+
+### Negative ridging 
+
+In Figure 6, we showed that the optimal value of the ridge penalty in a ridge regression estimator can be negative. Intuitively, this makes sense because including noise in the test set has the same effect as ridge regularisation so, if we have already overshrunk through 

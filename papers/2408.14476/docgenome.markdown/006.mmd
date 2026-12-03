@@ -1,0 +1,85 @@
+And then
+\[
+\frac{\pa U}{\pa \be_2}
+=\frac{\pa n_2}{\pa \be_2}[(y_1-\frac{y_1^2}{2n_2^2})-(\be_2-\frac12 \be_2^2)n_2^2] f(n_2)
+\]
+\[
+ +\int_{n_2}^{\infty} (1-\be_2) n^2 f(n) dn,
+\]
+\[
+\frac{\pa U}{\pa \be_1}
+=-\frac{\pa n_1}{\pa \be_1}[(y_1-\frac{y_1^2}{2n_1^2})-(\be_1-\frac12 \be_1^2)n_1^2] f(n_1)
+\]
+\[
+ +\int_0^{n_1} (1-\be_1) n^2 f(n) dn,
+\]
+which again both are positive, because the first terms vanish.
+Therefore, the maximum is realised on $\be_2=\be_1=1$.
+
+\end{proof}
+
+\section{New paradigm: linear tax}
+
+Taking partial inspiration from the Marcowitz portfolio theory, we suggest here a new paradigm
+for the optimal taxation, where instead of the usual total utility optimization, we suggest a
+two-criteria optimization problem, choosing as a second criteria the variance or the standard deviation
+of the utility function. While in Marcowitz theory the variance is taken as a measure of risk
+(with the usual criticism that only deviations in the undesired direction are related to risk),
+in our setting the variance expresses the level of inequality in a society that can be also interpreted as
+the level of social tension. In the same way as the optimal portfolio theory can be (and was) recast
+alternatively using different measures of risk, our theory can be also modified by using other measures
+of social inequality, for a modern review of such measures we refer to \cite{Haye}.
+
+In order to see how it works, let us start with the simple case of linear tax \eqref{eqtaxlin}
+and the simplest utility function $u=c-l^2/2$, where all calculations can be performed explicitly.
+
+Then $c=\al+\be nl$ and the point, where $u$ achieves maximum, is $l_{\max}(n)=\be n$.
+The corresponding values of utility and tax are
+
+
+\[
+u_{\max}(n)=\al +\frac12(\be n)^2, \quad
+t_{\max}(n)=-\al+(1-\be)\be n^2.
+\]
+
+
+Equalising total tax to zero yields
+
+
+\[
+\al =(1-\be) \be \int_0^{\infty} n^2 f(n) dn=(1-\be)\be  \E N^2,
+\]
+
+
+where we denoted by $N$ the random variable of skills with the density $f(n)$
+and by $\E$ the corresponding expectation. Thus
+
+
+\begin{equation}
+\label{explin}
+U=\int_0^{\infty}  u_{\max}(n) f(n) \, dn =\al + \frac12 \be^2 \E N^2
+=\be (1-\frac12 \be) \E N^2.
+\end{equation}
+
+Confirming again the result of the previous section we see that maximum of $U$
+equals $\E N^2/2$ and occurs at $\be=1$.
+
+Next we calculate the variance. Since the variance $\si^2_u$ of the utility
+is not changed by an additive constant, we can calculate it with
+$\al=0$ yielding directly
+
+
+\begin{equation}
+\label{varlin}
+\si_u^2=\frac14 \be^4 [\E N^4-(\E N^2)^2]=\frac14 \be^4 \si^2(N^2),
+\end{equation}
+
+
+where $\si^2(N^2)$ is the variance of the random variable $N^2$. Thus $\si_u$ is also increasing with $\be$
+and takes its maximum value $\si(N^2)/2$ at $\be=1$.
+
+As is the standard approach in a two-criteria optimisation, we can state the two dual problems,
+one of minimising $\si_u$ under a given level of $U$, and another of maximising $U$
+under a given level of $\si_u$. These two problems usually lead to one and the same
+equation linking optimal values of criteria, the corresponding set of solutions being
+referred to as the efficient frontier.

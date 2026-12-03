@@ -1,0 +1,43 @@
+Table 3: Results of our approach on the NYU Eigen split capped at 8m. ’N’ refers to NYU data, ’S’ refers to SceneNet data and ’DA’ corresponds to domain adaptation. 
+
+      Method       Dataset   AbsRel$\downarrow$   SqRel$\downarrow$   RMSE$\downarrow$   RMSE log $\downarrow$   A1$\uparrow$    A2$\uparrow$    A3$\uparrow$
+  --------------- --------- -------------------- ------------------- ------------------ ----------------------- --------------- --------------- ---------------
+     all-real         N            0.201                0.252              0.789                 0.288               0.609           0.862           0.956
+   all-synthetic      S            0.432                0.720              1.183                 0.439               0.395           0.686           0.859
+                   N+S(DA)     \*\*0.394\*\*            0.613              1.156                 0.417               0.407           0.707           0.878
+       Ours          N+S           0.417            \*\*0.601\*\*      \*\*1.055\*\*         \*\*0.385\*\*       \*\*0.426\*\*   \*\*0.725\*\*   \*\*0.890\*\*
+      Method       Dataset   AbsRel$\downarrow$   SqRel$\downarrow$   RMSE$\downarrow$   RMSE log $\downarrow$   A1$\uparrow$    A2$\uparrow$    A3$\uparrow$
+  --------------- --------- -------------------- ------------------- ------------------ ----------------------- --------------- --------------- ---------------
+     all-real         N            0.201                0.252              0.789                 0.288               0.609           0.862           0.956
+   all-synthetic      S            0.432                0.720              1.183                 0.439               0.395           0.686           0.859
+                   N+S(DA)     \*\*0.394\*\*            0.613              1.156                 0.417               0.407           0.707           0.878
+       Ours          N+S           0.417            \*\*0.601\*\*      \*\*1.055\*\*         \*\*0.385\*\*       \*\*0.426\*\*   \*\*0.725\*\*   \*\*0.890\*\*
+      Method       Dataset   AbsRel$\downarrow$   SqRel$\downarrow$   RMSE$\downarrow$   RMSE log $\downarrow$   A1$\uparrow$    A2$\uparrow$    A3$\uparrow$
+  --------------- --------- -------------------- ------------------- ------------------ ----------------------- --------------- --------------- ---------------
+     all-real         N            0.201                0.252              0.789                 0.288               0.609           0.862           0.956
+   all-synthetic      S            0.432                0.720              1.183                 0.439               0.395           0.686           0.859
+                   N+S(DA)     \*\*0.394\*\*            0.613              1.156                 0.417               0.407           0.707           0.878
+       Ours          N+S           0.417            \*\*0.601\*\*      \*\*1.055\*\*         \*\*0.385\*\*       \*\*0.426\*\*   \*\*0.725\*\*   \*\*0.890\*\*
+
+
+(-445,-12) Input image \(\mathbf{x}_{u}\) (-345,-12)Ground truth (-270,-12) Zheng et al.  ( 2018 ) (-170,-12) Yen et al.  ( 2022 ) (-65,-12)Ours 
+
+(
+ , Geiger et al. )
+  2013 
+
+Qualitative results on KITTI
+ 
+
+with models trained on vKITTI-KITTI. Ground truth depth
+ is linearly interpolated for visualization. 
+
+**Limitations** A key limitation of our approach is its reliance on synthetic depth maps possessing well-defined edges in the source domain. Due to the discontinuities at object boundaries present in these rendered depth maps, they differ from real-world captured depth maps which typically exhibit smoother transitions at edges. The edge characteristics between our synthetic source depth maps and target domain data, which lacks such discontinuities, introduces a domain shift that our method seeks to overcome via target-domain consistency regularisation and source-based regularisation. A key assumption of our approach is therefore that the edge characteristics of depth maps in the target and source domains differ sufficiently. Another key limitation of the proposed approach stems from its computational demands (see also Tab.  9 ). The framework enforces consistency across multiple augmented views of target images as well as a supervised pairwise loss in the source domain. This joint optimisation comes at the cost of increased computational complexity. Scaling the framework to high-resolution imagery or large datasets would require more expensive GPU hardware. 
+
+### A BLATION STUDIES 
+
+Next, we analyse several key hyper-parameters involved in our proposed methodology. First, we explore the effect of varying the ratio parameter \(r\). 
+
+Next, we evaluate different data augmentation techniques to understand their impact on our model’s ability when no source domain samples are provided. **Importance of the ratio** _ r_ The balance between unlabelled target consistency training samples and labelled source supervision samples is determined by the ratio \(r\). To evaluate the importance of this hyperparameter, we conduct an ablation study examining different constant sampling ratios. The quantitative results presented in Table  4  indicate the sensitivity of our approach to the ratio hyperparameter \(r\). Peak performance was observed for a ratio of \(r=2/1\), where twice as many supervised source images as unsupervised target images were sampled within each batch. Hyperparameters were chosen based on the obtained uncertainty \(u\) (For a more detailed explanation please refer to 4.3 ). Additionally, the effect of the ratio \(r\) on the level of regularisation can be observed. A ratio \(r\approx 1\) leads to weaker regularisation, as evidenced by the higher absolute and squared relative errors achieved with lower \(r\) values. This is understandable, as a lower \(r\) places less importance on the paired source loss term during training, therefore providing less regularisation pressure. 
+
+**Comparison with different loss functions** Next, we conducted an additional experimental comparison using the virtual KITTI (vKITTI) ( Gaidon et al. ,  2016 ) and real KITTI ( Geiger et al. ,  2013 ) datasets (see Tab.  5 ). We compare 

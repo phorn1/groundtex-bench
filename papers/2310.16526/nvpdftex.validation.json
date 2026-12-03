@@ -1,0 +1,86 @@
+{
+  "markdown": "out/papers/2310.16526/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 5,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Title has a leftover line-break hyphen with a space: 'star- forming' instead of 'star-forming'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Superscripts for authors with several affiliations contain stray underscores (e.g. '1_,_4', '5_,_6', '14_,_15', '21_,_22', '3_,_19') instead of '1,4', '5,6' and so on."
+        }
+      ],
+      "analysis": "The extraction matches the page's content and reading order: title, authors, affiliations 1–25 and the start of the abstract. Two text artifacts appear. The title reads 'star- forming', which keeps the line-break hyphen and adds a space, where the page has 'star-forming' split across lines. The multi-affiliation superscripts are written as '1_,_4', '5_,_6', '14_,_15', '21_,_22' and '3_,_19', with stray underscores, where the page shows '1,4' and so on. Everything else I compared is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, paragraph by paragraph. The abstract tail, the Introduction heading and both Introduction paragraphs match the page text and order. The inline math, such as β values, α−2 and r^-2, is rendered correctly. I found no missing, spurious or garbled text. Minor differences are acceptable: the extraction writes '1-2 Myr' where the page shows an en-dash in '1–2 Myr', and the footer is omitted.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The word 'functions' is split as 'func tions'. This is a line-break artifact with a whitespace gap."
+        }
+      ],
+      "analysis": "The figure caption, the Section 2 text, and the Section 3 and 3.1 headings and paragraphs all match the page. The numbers, citations and equations are correct, and the reading order is right. The duplicated 'the the' is on the page, so it is not an error. One defect: the page breaks 'functions' across lines as 'func-/tions', and the extraction renders it as 'func tions' with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. The Figure 2 caption matches the page. The Figure 3 caption is wrapped in an odd LaTeX \\text block, but its content is correct, including the β values and standard deviations, the boxplot description and the sample-size note. The section 3.2 heading and body text match the page, including the numbers (105 objects, 0.01 pc, β ~ 2±0.5, 1.2±0.2, β<1, 5 objects) and the citations. The reading order is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The '< 1.5' is rendered as '_\\<_1.5'. This adds italic markup the page does not show and removes the space after the less-than sign."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'ANR-11-LABX- 0013' has a stray space left over from the line break. The page shows ANR-11-LABX-0013."
+        }
+      ],
+      "analysis": "The extraction follows the page in reading order. It covers the closing paragraph of the previous section, the section 3.3 heading, the 3.3 paragraph and the Acknowledgements. The text matches the page, including numbers, citations and the beta math. There are two small artifacts. The phrase 'average β value of < 1.5' is rendered as '_\\<_1.5', which adds emphasis markup the page doesn't show and drops the space after '<'. 'ANR-11-LABX- 0013' keeps a stray space from the line break. Nothing is missing or spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The page has Figure 4 (a map and three profile panels) with its caption, then a References list with entries [1]–[20]. The extraction has a graphics placeholder, the full caption, and all 20 references in order. I compared the authors, journals, volumes, pages and years against the page and found no differences. The caption text matches, including the 1σ note. The 'References' heading is marked as a heading. I found no missing, spurious or misordered content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 6,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

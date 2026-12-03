@@ -1,0 +1,111 @@
+1.
+ 
+
+2.
+ 
+
+(a) 
+
+(b) 
+
+i.
+ 
+
+8
+ 
+
+ii.
+ 
+
+_ psych_ (33)
+ 
+
+_ scree_ 
+
+9
+ 
+
+iii.
+ 
+
+_ fa_ 
+
+_ psych_ 
+
+(c) 
+
+(d) 
+
+1
+ 
+
+3.
+ 
+
+(a) 
+
+(b) 
+
+(c) 
+
+(d) 
+
+(sensor16-sensor36) corresponds to the performance of two impellers, while the first 14 sensors monitor aspects related to the engine. 
+
+We applied the same algorithms used in previous simulations. Specifically, we implemented the FA-RL-IS algorithm explained in Section 3.1 following this procedure: 
+
+We split the sample into training and test sets (Step 1.).
+ 
+
+Using the training data, we proceeded as follows:
+ 
+
+** Data normalization**  (Step 2(a)). Since the scales of the sensor measurements vary, it was necessary to normalize the data to avoid the influence of variables with larger scales and ensure comparability. 
+
+** Factor analysis**  (Step 2(b)): This step involved: 
+
+Examining possible correlations. The correlation matrix with all variables
+ 
+
+. Some sensor groups, such as the intermediate group,
+ show high positive correlations within the group. 
+
+Determining the appropriate number of factors. Using the R package
+ 
+
+, we determined the number of factors to extract, based on a
+ 
+
+ plot 
+
+).
+ 
+
+Conducting the factor analysis. We used the
+ 
+
+ function from the 
+
+package to perform an exploratory factor analysis of latent variables using maximum likelihood. The correlation matrix was decomposed into eigenvalues and eigenvectors, estimating the commonalities for each variable across the first five factors. Factor loadings and interfactor correlations were also obtained. 
+
+** Local-logistic estimation** . We then fitted a local-logistic model in the space of the first five factors, \(p_{0}=5\)(Step 2(d)), and back-transformed the results
+ to the original feature space, \(p=50\)(Step 2(e)). The bandwidth parameter
+ was estimated through cross-validation (Step 2(c)). We now had a model that predicts the probability that the machine is functioning (reliability function) based on the sensor values. 
+
+** Classification**  (Step 2(g)). After estimating the probabilities with the logistic regression model, we translated these probabilities into classes or categories. For this, we used the classification obtained via the \(\widehat{AUC}\)\(\widehat{AUC}\)
+
+).
+ 
+
+Working with the test dataset:
+ 
+
+** Normalize the data**  (Step 3(a)). 
+
+** Transform the data to a reduced set**  (Step 3(b)). 
+
+** Local-logistic estimation** . Steps 3(c-d-e). 
+
+We applied the same model used to predict the reliability function to the test dataset. 
+
+** Classification**  (Step 3(f)). We classified the observations in the test set using the same method as with the training set. 

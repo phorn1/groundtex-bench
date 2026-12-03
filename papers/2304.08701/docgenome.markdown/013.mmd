@@ -1,0 +1,67 @@
+To simplify the notation for $d(\bm x)$, we define $v_i(\bm x_1, \bm x_2)=\bm f(\bm x_1)'\bm M_i\bm f(\bm x_2)$ and $v_i(\bm x)=\bm f(\bm x)'\bm M_i\bm f(\bm x)$ for $i=0, 1, 2$, where $\bm M_0=\left(\bm F'\bm W_0\bm F\right)^{-1}$ and $\bm M_i=\left(\bm F'\bm W_i\bm F+\rho\bm R_i^{-1}\right)^{-1}$ for $i=1,2$.
+Denote $\bm X$ as the current design and $\bm X_{-i}$ the design of $\bm X$ with the $i$th row removed.
+Then the deletion function can be derived as
+
+
+\begin{align}
+\label{eq:deletion}
+d(\bm x_i)&=Q(\bm X|\bm \eta)-Q(\bm X_{-i}|\bm \eta)\\\nonumber
+&=-\left\{\log\left[1-\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta))v_0(\bm x_i) \right]+\frac{1}{2}\log\left[1-\pi(\bm x_i, \bm \eta)v_1(\bm x_i)\right]\right.\\\nonumber
+&\left.+\frac{1}{2}\log\left[1-(1-\pi(\bm x_i, \bm \eta))v_2(\bm x_i)\right]\right\}.
+\end{align}
+
+
+The smaller $d(\bm x_i)$ is, the less contribution the corresponding point makes for the overall objective $Q(\bm X|\bm \eta)$.
+
+One key of the point-wise exchange algorithm is to compute $\Delta(\bm x, \bm x_i)=Q(\bm X^*|\bm \eta)-Q(\bm X|\bm \eta)$, the change in the criterion after the candidate design point $\bm x$ replaces $\bm x_i$ in the current design $\bm X$. Here $\bm X^*$ is the new design matrix after the exchange.
+To compute $\Delta(\bm x, \bm x_i)$ efficiently, we can obtain the following formula.
+
+
+\begin{align}
+\label{eq:delta}
+\Delta(\bm x, \bm x_i)&=Q(\bm X^{*}|\bm \eta)-Q(\bm X|\bm \eta)\\\nonumber
+&=\log\Delta_0(\bm x, \bm x_i)+\frac{1}{2}\sum_{i=1}^2\log \Delta_i(\bm x, \bm x_i),
+\end{align}
+
+
+where $\Delta_i(\bm x, \bm x_i)$ for $i=0, 1, 2$ are derived in Appendix.
+The matrices $\bm M_i$ for $i=0, 1, 2$ need to be updated after the exchange of design points.
+Denote the updated matrices as $\bm M_i^*$ for the updated design $\bm X^*$.
+We derive the shortcut formulas to easily compute $\bm M_i^*$ for $i=0, 1, 2$ as shown in Appendix.
+
+Given the initial design, we can iteratively exchange the current design points with candidate design points to improve the objective $Q(\bm X|\bm \eta)$.
+The details are listed in the following Algorithm \ref{alg:local}.
+
+
+\begin{algorithm}
+\caption{Exchange-Point Algorithm for Local $D$-Optimal Design}\label{alg:local}
+\noindent
+
+{\bf Step 0}: Generate the candidate design set from full factorial design.
+Filter out the points with probabilities $\pi(\bm x, \bm \eta)$ outside of $[0.15, 0.85]$.
+
+{\bf Step 1}: Generate the initial design.
+Based on the initial design $\bm X$, update the matrices $\bm F$, $\bm W_i$, and $\bm M_i$ for $i=0, 1, 2$.
+Compute the current objective value $Q(\bm X|\bm \eta)$.
+
+{\bf Step 2}: Compute the deletion function $d(\bm x_i)$ for each $\bm x_{i}$ in $\bm X$.
+Randomly sample one design point with probability inversely proportional to $d(\bm x_i)$'s.
+Denote it as $\bm x_{i_0}$.
+
+{\bf Step 3}: Find $\bm x^*$ as the candidate point having the largest $\Delta(\bm x,\bm x_{i_0})$.
+If $\Delta(\bm x^*,\bm x_{i_0})>0$, exchange $\bm x^*$ with $\bm x_{i_0}$ in $\bm X$ and update the objective function value to $Q(\bm X|\bm \eta)+\Delta(\bm x^*, \bm x_{i_0})$.
+
+{\bf Step 4}: Repeat \emph{Step 2} and \emph{3} until the objective function has been stabilized or the maximum number of iterations is reached.
+
+\end{algorithm}
+
+\caption{Exchange-Point Algorithm for Local $D$-Optimal Design}
+
+The Algorithm \ref{alg:local} can return different optimal designs due to different initial designs and the random sampling in Step 2.
+Thus, we run Algorithm \ref{alg:local} a few times and return the design with the best optimal value. 
+We have several remarks regarding the algorithm.
+(1) The initial design generated via reduction does not have singularity issues.
+(2) The updated design from point-exchange does not have the singularity problem either, based on the way $\bm x^*$ is selected and $\bm M_i^*$ for $i=0, 1, 2$ are computed.
+(3) To avoid being trapped in a local maximum, in Step 2 we randomly sample the design point for an exchange instead of deterministically picking the ``worst'' point.
+(4) Different from some other point-exchange algorithms, the candidate set here remains the same through Steps 1-4 since no points are deleted if they are selected in the design.
+It enables the resultant optimal design having replicated design points.

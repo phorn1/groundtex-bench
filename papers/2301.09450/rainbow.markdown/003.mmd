@@ -1,0 +1,77 @@
+## Preliminaries 
+
+\(\mathbb{N}=\{1,2,\dots\}\), \(\mathbb{R}\) denotes the real numbers and \(\mathbb{R}_{+}=[0,\infty)\). Whenever relevant, for
+ \(T\in\mathbb{N}\), a vector \(x\in\mathbb{R}^{T}\)is assumed to be column vector and its transpose \(x^{{\mathrm{T}}}\)a row vector. For \(x=(x_{1},\dots,x_{T})^{{\mathrm{T}}}\in\mathbb{R}^{T}\), \({\|x\|}^{2}=x^{{\mathrm{T}}}x\) and we let \(x_{\leq t}=(x_{1},\dots,x_{t})^{{\mathrm{T}}}\)and \(x_{>t}=(x_{t+1},\dots,x_{T})^{{\mathrm{T}}}\). For \(d\in\mathbb{N}\) and a Borel set \(A\in\mathcal{B}(\mathbb{R}^{d})\),
+ \(\mathcal{P}(A)\)denotes the set of
+ probability measures on \(A\). For \(\mu\in\mathcal{P}(A)\),
+ \(\operatorname{supp}(\mu)\)denotes its support. We consider a
+ probability space
+ \((\Omega,\mathcal{F},\operatorname{P})\). For a
+ \(\sigma\)-algebra \(\mathcal{F}_{t}\subset\mathcal{F}\), \(L^{0}(\mathcal{F}_{t},\operatorname{P})\)denotes the vector space
+ of all real-valued \(\mathcal{F}_{t}\)-measurable random variables, and for \(p\in(0,\infty)\),
+ \(L^{p}(\mathcal{F}_{t},\operatorname{P})\)denotes
+ the subset \(\{Y\in L^{0}(\mathcal{F}_{t},\operatorname{P}):\operatorname{E}[|Y|^{p}]<\infty\}\). 
+
+For an \(\mathbb{R}^{d}\)-valued random variable \(Y\) we let \(\mathcal{L}(Y)\)denote its distribution, i.e. the
+ induced probability measure
+ \(\operatorname{P}(Y\in\cdot)\)on
+ \(\mathbb{R}^{d}\). Given \(\sigma\)-algebras \(\mathcal{F}_{t}\subset\mathcal{F}\) and a random variable \(Y\) , a regular conditional distribution \(Q_{\mathcal{F}_{t},Y}\)is a version of
+ P(Y∈⋅∣ℱt)which
+ forms a probability kernel from
+ \((\Omega,\mathcal{F}_{t})\)to
+ \((\mathbb{R}^{d},\mathcal{B}(\mathbb{R}^{d}))\). If
+ \(\mathcal{F}_{t}=\sigma(Z)\)for an
+ \(\mathbb{R}^{d^{\prime}}\)-valued random variable \(Z\), then \(Q_{\mathcal{F}_{t},Y}\) is an \(\mathcal{F}_{t}\)-measurable random measure \(\omega\mapsto\kappa(Z(\omega),\cdot)\)on
+ \(\mathbb{R}^{d}\), where \(\kappa\)is a probability kernel from
+ \((\mathbb{R}^{d^{\prime}},\mathcal{B}(\mathbb{R}^{d^{\prime}}))\)to
+ \((\mathbb{R}^{d},\mathcal{B}(\mathbb{R}^{d}))\), see Theorem 6.3 in
+ . The notation
+ \(\mathcal{L}(Y\mid Z=z)\)means
+ \(\kappa(z,\cdot)\). In particular,
+ \(z\mapsto\mathcal{L}(Y\mid Z=z)\)is well defined on
+ \(\operatorname{supp}(\mathcal{L}(Z))\).
+ 
+
+We define the conditional \(p\)-quantile of \(Y\in L^{0}(\mathcal{F},\operatorname{P})\)given
+ \(\mathcal{F}_{t}\) as the random variable \(F_{Y\mid\mathcal{F}_{t}}^{-1}(p)\)given by
+ 
+
+\[\omega\mapsto\min\{m\in\mathbb{R}:Q_{\mathcal{F}_{t},Y}(\omega,(- \infty,m])\geq p\}.\]  
+
+If \(Q_{\mathcal{F}_{t},Y}(\omega,\cdot)=\kappa(Z(\omega),\cdot)\), then
+ \(F_{Y\mid Z=z}^{-1}(p)\)means
+ \(\min\{m\in\mathbb{R}:\kappa(z,(-\infty,m])\geq p\}\) and is well defined on
+ \(\operatorname{supp}(\mathcal{L}(Z))\). Similar to ordinary quantiles, the conditional quantiles have
+ the property \(F_{aY+b\,\mid\mathcal{F}_{t}}^{-1}(p)=aF_{Y\mid\mathcal{F}_{t}}^{-1}(p)+b\) if \(a\in\mathbb{R}_{+}\) and \(b\in L^{0}(\mathcal{F}_{t},\operatorname{P})\)(in particular if
+ \(b\in\mathbb{R}\)). Monetary conditional risk measures appear naturally for multi-period valuations, see e.g. Chapter 11 in F¨ ollmer and Schied [6]. The risk measures Value-at-Risk and Average Value-at-Risk, conditional on \(\mathcal{F}_{t}\) and for \(u\in(0,1)\), are given by
+ 
+
+\[\operatorname{V@R}_{u}(Y\mid\mathcal{F}_{t}) =F_{-Y\mid\mathcal{F}_{t}}^{-1}(1-u),\] \[\operatorname{AV@R}_{u}(Y\mid\mathcal{F}_{t}) =\frac{1}{u}\int_{0}^{u}\operatorname{V@R}_{v}(Y\mid\mathcal{F}_{ t})dv.\]  
+
+In
+ ,
+ \(\operatorname{V@R}_{u}(Y\mid\mathcal{F}_{t})\)is defined as
+ \(\operatorname{essinf}\{m_{t}\in L^{0}(\mathcal{F}_{t},\operatorname{P}): \operatorname{P}(Y+m_{t}<0\mid\mathcal{F}_{t})\leq u\}\) but the two definitions of
+ \(\operatorname{V@R}_{u}(Y\mid\mathcal{F}_{t})\)are equal almost surely. For
+ \(p\geq 1\),
+ \(\operatorname{V@R}_{u}(Y\mid\mathcal{F}_{t})\in L^{p}(\mathcal{F}_{t}, \operatorname{P})\)if
+ \(Y\in L^{p}(\mathcal{F},\operatorname{P})\), and similarly for
+ \(\operatorname{AV@R}_{u}(Y\mid\mathcal{F}_{t})\). Let
+ \(\mathcal{P}([0,1])^{\prime}\)denote the subset of \(\mathcal{P}([0,1])\)consisting of measures
+ \(\mu\in\mathcal{P}([0,1])\)that either have a bounded density
+ with respect to Lebesgue measure or satisfy
+ \(\operatorname{supp}(\mu)\subset[a,b]\)for some
+ \(0<a<b<1\). Both
+ \(\operatorname{V@R}_{u}(Y\mid\mathcal{F}_{t})\)and
+ \(\operatorname{AV@R}_{u}(Y\mid\mathcal{F}_{t})\)can be expressed as
+ 
+
+\[\rho(Y\mid\mathcal{F}_{t})=\int_{0}^{1}F_{-Y\mid\mathcal{F}_{t}}^ {-1}(p)\mu(dp),\quad\mu\in\mathcal{P}([0,1])^{\prime}.\] (2)  
+
+\(\operatorname{V@R}_{u}(Y\mid\mathcal{F}_{t})\)corresponds to
+ \(\mu(dp)=\delta_{1-u}(dp)\)(a unit point mass at
+ \(1-u\)) and \(\operatorname{AV@R}_{u}(Y\mid\mathcal{F}_{t})\)corresponds to
+ \(\mu(dp)=u^{-1}I\{p\in[1-u,1]\}(dp)\)(a bounded density).
+ satisfy
+ \(\rho(aY+b\mid\mathcal{F}_{t})=a\rho(Y\mid\mathcal{F}_{t})-b\) if \(a\in\mathbb{R}_{+}\)and \(b\) is \(\mathcal{F}_{t}\)-measurable, called positive homogeneity and conditional cash additivity. Moreover, they are monotone: \(\widetilde{Y}\geq Y\)\(\widetilde{Y}\geq Y\) implies \(\rho(\widetilde{Y}\mid\mathcal{F}_{t})\leq\rho(Y\mid\mathcal{F}_{t})\). Throughout the paper
+ (in)equalities between random variables should be interpreted in the almost sure sense. 

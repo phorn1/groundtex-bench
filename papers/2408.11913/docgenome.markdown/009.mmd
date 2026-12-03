@@ -1,0 +1,89 @@
+The LMDS works by applying the MDS to a subset of the entire data set called landmarks. With the assistance of the landmarks, the LMDS efficiently determines the embedding coordinates of the other arbitrary points. We use $S$ as the set of landmarks and run the MDS on $S$ using Eq.~\eqref{eq:classical_MDS}. For an arbitrary point $x\in X\setminus S$, its embedding coordinate, $\psi(x)\in\mathbb{R}^\omega$, is given by
+
+
+\begin{equation}
+\psi(x) = -\frac{1}{2}L'_\omega\left(\delta_x - \delta_\mu\right),
+\label{eq:LMDS_map}
+\end{equation}
+
+
+where
+
+
+\begin{equation}
+L'_\omega =  \begin{bmatrix}
+\frac{1}{\sqrt{\lambda_1}}v^{\top}_1\\
+\vdots\\
+\frac{1}{\sqrt{\lambda_\omega}}v^{\top}_\omega
+\end{bmatrix}\in\mathbb{R}^{\omega\times n},
+\label{eq:projection_mat_LMDS}
+\end{equation}
+
+\begin{equation}
+\delta_x = \begin{bmatrix}
+d^2(x,x_1)\\
+\vdots\\
+d^2(x,x_n)
+\end{bmatrix},
+\label{eq:vec_sq_dist_landmark}
+\end{equation}
+
+
+and
+
+
+\begin{equation}
+\delta_\mu = \frac{1}{n}\sum_{\ell=1}^{n}\begin{bmatrix}
+d^2(x_1,x_\ell)\\
+\vdots\\
+d^2(x_n,x_\ell)
+\end{bmatrix}.
+\label{eq:vec_avg_col}
+\end{equation}
+
+\subsubsection{Network embedding by landmark multidimensional scaling}
+
+In this section, we explain a method to embed tie-decay networks into $\mathbb{R}^\omega$ using LMDS, which we previously proposed~\cite{thongprayoon2023embedding}. The main idea is to use the tie-decay network at each time $t_\ell$ as a landmark. Recall that $t_\ell$ is the $\ell$th time at which an event occurs in the entire network. The method proceeds as follows. First, we use $\{B(t_1),\ldots, B(t_n)\}$ as the set of landmarks for the LMDS to embed $B(t)$ for $t\not\in\{t_1,\ldots, t_n\}$. Using Eq.~\eqref{eq:LMDS_map}, we obtain
+
+
+\begin{equation}
+\psi(B(t)) = -\frac{1}{2}L'_\omega\left(\delta_{B}(t) - \delta_\mu\right),
+\label{eq:LMDS_map_network}
+\end{equation}
+
+
+where
+
+
+\begin{equation}
+\delta_{B} = \begin{bmatrix}
+d^2(B(t),B(t_1))\\
+\vdots\\
+d^2(B(t),B(t_n))
+\end{bmatrix}
+\label{eq:vec_sq_dist_landmark_network}
+\end{equation}
+
+
+and
+
+
+\begin{equation}
+\delta_\mu = \frac{1}{n}\sum_{\ell=1}^{n}\begin{bmatrix}
+d^2(B(t_1),B(t_\ell))\\
+\vdots\\
+d^2(B(t_n),B(t_\ell))
+\end{bmatrix}.
+\label{eq:vec_avg_col_network}
+\end{equation}
+
+We use the unnormalized Laplacian network distance, denoted by $d_{L}$, as $d$~\cite{thongprayoon2023embedding, thongprayoon2023online}. The Laplacian matrix $L(t)$ of the tie-decay network at time $t$ is defined as $L(t)\equiv \tilde{D}(t)-B(t)$, where $\tilde{D}(t)$ is the diagonal matrix whose $i$th diagonal entry is $\displaystyle\sum_{j=1}^{N}b_{ij}(t)$. We obtain
+
+
+\begin{equation}
+d_{L}\left(B(t_\ell), B(t_{\ell'})\right) = \sqrt{\sum_{k'=1}^{N}\left[\rho_{k'}(L(t_\ell))-\rho_{k'}(L(t_{\ell'}))\right]^2},
+\label{eq:laplac_dist}
+\end{equation}
+
+
+where $\rho_{k'}$ is the $k'$th smallest eigenvalue of the matrix in the argument~\cite{wilson2008study, masuda2019detecting, donnat2018tracking}. One can replace $\sum_{k'=1}^{N}$ by $\sum_{k'=2}^N$ in Eq.~\eqref{eq:laplac_dist} because the smallest eigenvalue of a Laplacian matrix is always $0$.

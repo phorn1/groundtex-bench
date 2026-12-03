@@ -1,0 +1,23 @@
+![](image)
+
+Figure 2: Overview of the approach. Initially, we sample two independent source domain images $\mathbf{x}_{s,1}$ and $\mathbf{x}_{s,2}$ along with one target domain image $\mathbf{x}_u$. This target domain image is then fed into two perturbation streams, in which independent augmentations are applied to the target image, denoted as $\Tilde{\mathbf{x}}_{u,1}$ and $\Tilde{\mathbf{x}}_{u,2}$. In total five samples are concatenated and fed into the depth estimation model $f(\cdot)$. Afterwards, the predictions are chunked back into their initial shapes. The loss on the supervised domain is computed by enforcing consistency between the sum of predictions and the sum of the two ground truth samples. Finally, the unsupervised loss is calculated by enforcing consistency between generated perturbations. Yellow and blue colors correspond to the supervised source and the unsupervised target domain, respectively.
+
+Typically the supervised term $\mathcal{L}_s$ is a cross-entropy loss between the model predictions and the labels. The unsupervised loss $\mathcal{L}_u$ serves to regularise the prediction of the sample under strong perturbations to be the same as that under weak perturbations.
+
+Based on Eq. 1, we present a formulation for the monocular depth estimation setting.
+
+We propose to replace the supervised loss $\mathcal{L}^s$ with a pairwise loss $\mathcal{L}_{\Sigma}^s$, applied to source domain samples in $D_S$, while also extending $\mathcal{L}^u$ with perturbation consistency across three augmented views in the target domain $D_T$.
+
+### 3.1 Perturbation consistency
+
+We seek to minimise the differences between predictions on augmented versions of the same input image. Due to the unsupervised domain adaptation setting where no depth annotation for the target domain is available, we rely on enforcing consistency between multi-stream perturbed image predictions in the target domain. For each input sample, we apply the RandAugment (Cubuk et al., 2019) algorithm to generate multiple perturbed views, or ”streams”, of the data. Each augmentation chain is applied independently to a target sample $\mathbf{x}_u$ to produce uniquely transformed versions of the input. In total, we generate two augmented versions of the image, in addition to the initial unlabelled target domain image $\mathbf{x}_u$:
+
+$$\tilde{\mathbf{x}}_{u,1} = RA_{Depth,1}(\mathbf{x}_u),$$
+
+$$\tilde{\mathbf{x}}_{u,2} = RA_{Depth,2}(\mathbf{x}_u),$$
+
+where $RA_{Depth,1}$ and $RA_{Depth,2}$ represent independent RandAugment operations. The multi-stream perturbed images $\tilde{\mathbf{x}}_{u,1}$ and $\tilde{\mathbf{x}}_{u,2}$ along with an initial sample $\mathbf{x}_u$ are then fed through the depth estimation model $f(\cdot)$ to obtain three predicted depth maps. All three depth predictions should be consistent; therefore, we compute the $\mathcal{L}_1$ loss between the predicted depth maps to enforce consistency:
+
+$$\begin{aligned}\mathcal{L}_{cons}^u = \sum_{i=1}^N \lVert f(\mathbf{x}_{u,i}) - f(\tilde{\mathbf{x}}_{u,1,i})\rVert_1 + \lVert f(\mathbf{x}_{u,i})- f(\tilde{\mathbf{x}}_{u,2,i})\rVert_1,\end{aligned}$$
+
+where $N$ is the batch size. We empirically observed that two augmented versions of each unlabelled sample provided the best trade-off between boosting performance via view redundancy and managing memory costs. Moreover, prior work on semi-supervised learning has shown that generating multiple perturbed views of unlabelled data strengthens consistency regularisation (Berthelot et al., 2019; Caron et al., 2020).

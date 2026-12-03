@@ -1,0 +1,487 @@
+{
+  "markdown": "out/papers/2411.00070/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 10,
+    "spurious_content": 8,
+    "wrong_text": 27,
+    "wrong_structure": 12,
+    "reading_order": 3,
+    "other": 2
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote contents (author emails and corresponding-author notes) are interleaved into the author line and into affiliation 1, splitting 'Cerdanyola del Vallès 08193 Barcelona'. Footnote markers are scattered, so the author and affiliation text is garbled and the footnotes are out of place."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The date '29 October, 2026' below the affiliations is missing."
+        }
+      ],
+      "analysis": "The title and abstract text match the page. The author line and affiliation block are corrupted. Footnote texts (the email lines for authors †, ‡, §) are spliced into the author line and into affiliation 1. For example, 'J.T. Lázaro: ...' and 'J. Sardanyés: jsardanyes@crm.cat (Corresponding author)' appear in the middle of the affiliation text, between 'Cerdanyola del Vallès' and '08193 Barcelona'. The footnote markers also appear as stray '∗', '†', '‡' and '§' characters around the text. The date '29 October, 2026' under the affiliations is missing. The footnotes sit at the bottom of the page, and the extraction does not place them there.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The footnote text is interleaved word-by-word into the sentence 'Coinfections or superinfections ... of the HV with other subviral genetic elements such as satellite viruses and satRNAs'. This garbles the main sentence and splits the footnote ('refers to the' ... 'subsequent infection'). The footnote marker is also duplicated as 'a a'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "An 'Abstract' heading is added above the continuation text at the top of the page. The page does not show this heading."
+        }
+      ],
+      "analysis": "The body text matches the page except for the footnote. The extraction puts the footnote text in the middle of the second paragraph's first sentence, and it splits the footnote's own sentence. The result reads 'superinfections a a Coinfection refers ... Superinfection refers to the of the HV with other subviral genetic elements such as satellite subsequent infection of a host ... viruses and satRNAs'. This garbles both the sentence and the footnote, and it leaves a duplicated 'a a' marker. The extraction also adds an 'Abstract' heading that does not appear on this page, which is a minor addition. The rest of the introduction is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The line-break hyphen in \"epidemiological-like\" was dropped, giving \"epidemiologicallike\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"Lotka-Volterra\" appears as \"LotkaVolterra\", so the real hyphen was dropped."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"Quasi-neutral\" appears as \"Quasineutral\" at two line-break points (\"Quasineutral manifolds\" and \"this quasineutral curve\"), losing the hyphen."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifacts: the emphasis markup reads \"_ quasi-neutral nullcline confluence_  ( QNC )\", with stray spaces. The math \"\\(-1\\)with\" is missing the space before \"with\"."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and reading order, and no content is missing or added. Three compound words that break across lines on the page lost their real hyphens when the line breaks were removed. There are also minor spacing artifacts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction is the figure caption only. It matches the visible caption text, including the math (α(1−ω), β, Γ, Q0, Q1, Q2). The panels and the page number are optional. Nothing is missing, spurious or out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The equation block (1)-(4) is repeated many times in the extraction, but the page shows it only once."
+        }
+      ],
+      "analysis": "The prose of the extraction matches the page. The system of equations (1)-(4) appears on the page once, but the extraction repeats the whole block many times (about 12 copies). This is spurious duplicated content. The heading and the remaining text are otherwise faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading '3.1. Dynamics domain, nullclines and invariant subsets.' is broken up: the '##' heading lacks the number, and stray '3.1.' and '.' lines follow it. The page shows a run-in bold heading.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Dot-notation expressions are duplicated (e.g. \\dot{p}>0\\dot{p}>0, \\dot{V}<0\\dot{V}<0, \\dot{D}=0\\dot{D}=0, \\dot{S}<0\\dot{S}<0, \\dot{p}=-\\varepsilon_p p twice).",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Lemma label is 'Lemma' rather than 'Lemma 1.', and the equation references (1)-(4) are lost, leaving '_-_'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Footnote marker is rendered as 'b b' inline, a leftover artifact before the footnote text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction covers the page's text and equations (5)–(8) in order. The problems are in the section heading and the repeated math.\n\n1. The section heading \"3.1. Dynamics domain, nullclines and invariant subsets.\" is split. It appears as a '##' heading with the title but without the number, followed by a stray '3.1.' and a stray '.'. The page shows it as a run-in bold heading, so this is wrong text and structure. The heading also sits before the body text it leads into, which is acceptable.\n\n2. Several dot-notation expressions are duplicated, for example '\\(\\dot{p}>0\\)\\(\\dot{p}>0\\)', '\\(\\dot{V}<0\\)\\(\\dot{V}<0\\)', '\\(\\dot{D}=0\\)\\(\\dot{D}=0\\)' and '\\(\\dot{S}<0\\)\\(\\dot{S}<0\\)'. The page shows each once, so this is spurious content.\n\n3. Eq. (5) is in plain Unicode rather than LaTeX. This is acceptable.\n\n4. The Lemma label reads \"Lemma\" instead of \"Lemma 1.\". The equation references \"(1)-(4)\" appear as \"_-_\", so the numbers are missing.\n\n5. The footnote marker appears as 'b b By effective...', which puts the footnote text inline. That is acceptable for a footnote, but the duplicated 'b' is an artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Heading '3.2.' number is detached from the heading: it appears as a stray '3.2.' line after the footnote text, and a stray '.' follows it",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Footnote marker 'c' rendered as a stray ' c' in body text (twice) instead of a footnote reference, and the footnote text is placed between the heading and the section text",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Lemma 2 and Lemma 3 numbers are missing ('Lemma' only), and the equation references '(1)-(4)' are lost, leaving 'system _-_ _'",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition 2 number and its title '(SatRNA extinction equilibrium points)' are missing",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The formula \\dot{S}=0 is duplicated: '\\(\\dot{S}=0\\)\\(\\dot{S}=0\\)'",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A stray '-' follows 'Let Q*=(V*,S*,D*,p*)' and the sentence is truncated; the original reads 'be an equilibrium point of system (1)-(4)'",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'V-D-p' is garbled into 'V \\(D\\)\\(p\\)' with the hyphens lost",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction mostly matches the page text, but it has several structural and text artifacts. The section heading '3.2. Equilibrium points and non-existence of periodic orbits' is split: the heading is rendered as '## Equilibrium points...', then the footnote text and a stray '3.2.' follow it. The footnote 'c' marker is rendered as a stray ' c' in the body text. The footnote text sits oddly after the heading, which is acceptable for a footnote but it is placed inside the heading area and splits the heading from its '3.2.' number. The lemma and proposition labels are missing: 'Lemma' appears without the numbers 2 and 3, and 'Proposition' appears without the number 2 and the name '(SatRNA extinction equilibrium points)'. The equation references '(1)-(4)' are dropped in the lemma statements, which show 'system _-_ _'. 'V-D-p' is garbled as 'V \\(D\\)\\(p\\)'. The sentence 'from equation \\(\\dot{S}=0\\)\\(\\dot{S}=0\\)' duplicates the formula. 'Let Q*=(...)-' has a stray dash. The 'V*≠0' sentence is also split from the preceding sentence.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The heading 'Proposition 3 (Coexistence equilibrium points).' is truncated to 'Proposition'. The number 3 and the title are missing, and the heading is split from its body text."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference '(12)' is missing from 'Let us assume that conditions (12) hold'. The extraction reads 'conditions hold', and 'Let us' is also shortened to 'Let'."
+        }
+      ],
+      "analysis": "The extraction matches the page closely. The equations (11) to (16), the coefficients T2, T1 and T0, Remark 1 and the closing paragraphs all agree with the page. The one real difference is the Proposition heading. The page reads 'Proposition 3 (Coexistence equilibrium points).' The extraction keeps only 'Proposition' and drops the number and the title. It also drops the reference '(12)' from 'Let us assume that conditions (12) hold', which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading '3.3. Geometry and dynamics...' is broken: the heading is followed by an empty line, the '3.3.' number is detached on its own line, and a stray '.' follows; the section's first paragraph is not tied to the heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Figure 2 caption is missing from the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The footnote text ('Superscripts r and a stand for, respectively, repeller and attractor') is inserted mid-sentence into 'Consequently, the curve ... Γ splits', leaving 'the curve  stand for, respectively, repeller and attractor. Γ splits' and a stray 'd'. This garbles the sentence."
+        }
+      ],
+      "analysis": "The body text and equations match the page. Problems: the section heading is split, with '3.3.' left as a separate stray line and a lone '.' after it. The Figure 2 caption ('Projection of solutions of Eqs. (1)-(4) onto the plane (V,S) for α(1−ω)=β. The arrows indicate the direction of the orbits in positive time.') is missing. The footnote text ('Superscripts r and a stand for, respectively, repeller and attractor.') is spliced into the middle of the 'Consequently, the curve Γ splits...' sentence, which leaves a gap and garbles it. The footnote marker 'd' also appears in the wrong place, after 'homoclinic ... itself.'",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The fragment 'S_2 ∈ (0,1)' belongs to the body paragraph ('for S_2 ∈ (0,1). For any Q_2...'). The extraction attaches it to the start of the Figure 3 caption, so the caption has extra text and the sentence breaks into 'for ... . For any Q_2'."
+        }
+      ],
+      "analysis": "The matrix (18), the A1–A4 definitions, equation (19) and the surrounding prose all match the page. The figure caption is placed in the middle of a paragraph, which is allowed for a float. The problem is a text splice. The page paragraph reads 'for S_2 ∈ (0,1). For any Q_2, ...'. In the extraction, 'for' ends one chunk, the caption follows, and '\\(S_2\\in(0,1)\\)' lands at the start of the caption as 'Figure 3. S_2∈(0,1) (a) Projection...'. The page caption actually reads 'Figure 3. (a) Projection...'. So the caption gains spurious text, and the paragraph is left as 'for . For any Q_2', missing its S_2 ∈ (0,1).",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The words 'quasi-neutral' and 'curves [23–30,43].' belong to the body paragraph but are interleaved into the Figure 4 caption. The caption reads 'Figure 4. quasi-neutral Coordinates ... curves [23–30,43]. Q_2 filling Γ', and the paragraph is cut off after 'referred in the literature as'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in section heading '3.4. Global bifurcation associated to the breakdown of Γ.' is garbled. The title is made a '##' heading and the number '3.4.' with a stray '**.**' follows it, so the number and title are separated and the markup is wrong."
+        }
+      ],
+      "analysis": "The page text, equation (20) and the Figure 4 caption are all present. Two problems appear. First, the paragraph 'This particular type of invariant curves ... referred in the literature as quasi-neutral curves [23–30,43].' is broken up. The extraction places the figure caption in the middle of it, and the words 'quasi-neutral' and 'curves [23–30,43].' are pushed into the caption text, so the caption reads 'Figure 4. quasi-neutral Coordinates of equilibrium points curves [23–30,43]. Q_2 filling...'. This garbles both the caption and the paragraph. Second, the run-in heading '3.4. Global bifurcation associated to the breakdown of Γ.' is split. The title is emitted as a '##' heading and the number '3.4.' follows it, so the heading is malformed and its structure is wrong.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The footnote text 'with an improvement by Prof. Lluís Alsedà' is spliced into the middle of the sentence after 'Runge-Kutta-Fehlberg-Simó method', with a garbled 'e e' marker. This breaks the sentence 'method of order 7-8'."
+        }
+      ],
+      "analysis": "The extraction matches the page text, equations, definition and parameter values. The one defect is the footnote 'e: with an improvement by Prof. Lluís Alsedà'. The extraction places it in the middle of the sentence after 'method', as 'method e e with an improvement by Prof. Lluís Alsedà of order 7-8'. This splits the sentence, and the footnote marker is garbled as a stray duplicated 'e'. A footnote may move to either end of the paragraph, but it should not sit mid-sentence. The typos 'analised' and 'transcritpion' are in the original page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Lemma number missing: the page shows 'Lemma 7.' but the extraction has just 'Lemma' followed by a newline."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The equation references in Proposition 6 ('solution of (1)-(4)') are dropped, leaving 'solution of _-_'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation Ṡ is duplicated as '\\dot{S}\\dot{S}' in the final paragraph, though the page shows it once."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in section title '3.4.1. Dynamics for μ<0' is split into a separate heading with a stray '3.4.1. _._' fragment. On the page it is an inline paragraph start."
+        },
+        {
+          "kind": "other",
+          "description": "Equation (26) is rendered as raw unicode text instead of LaTeX math, and the surrounding braces and layout are lost."
+        }
+      ],
+      "analysis": "The extraction closely matches the page. Three small differences. (1) The heading 'Dynamics for μ<0' is rendered as a separate '###' heading, but on the page it is an inline run-in subsection title that starts the paragraph labelled 3.4.1. (2) The 'Lemma' label has no number, but the page shows 'Lemma 7.' (3) The statement of Proposition 6 drops the equation references (1)-(4). It reads 'solution of _-_', which is likely a reference-rendering artifact. The extraction also has a duplicated '\\dot{S}\\dot{S}'. Equation (26) is written in plain, non-LaTeX form, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 5 caption is split into pieces and interleaved with Remark 3 and its formula (\"Time series for values of\", \"such that, where |μ|>0.1\", \"α<α*(μ<0) (a)...\"). The caption should be one contiguous block before the proposition. The result is scrambled text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Remark 3 is garbled: the \\tilde{K} expressions are duplicated, \"for all α t∈(τ0,τ1) such that\" is jumbled, and \"provided that K̃ is, at least, O(ε)\" is broken up. Proposition 7 also has a duplicated \\tilde{K}\\tilde{K}."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The phrase \"in Proposition 7\" is missing from \"The scaling law for pΩ(x) stated in Proposition 7 can be numerically observed\"."
+        },
+        {
+          "kind": "other",
+          "description": "The page's \"Fig. 6\" references and the line \"their dynamics are illustrated in Fig. 6.\" are partly intact. However, the caption text appears out of place, and the figure's own content, including its panel layout, is not represented."
+        }
+      ],
+      "analysis": "The extraction scrambles the Proposition 7 statement and Remark 3 by interleaving the Figure 5 caption into them. It also duplicates and garbles several fragments. Examples: \\tilde{K} is repeated, \"for all α t∈...\" is out of order, and \"such that, where |μ|>0.1\" is split. The Figure 5 caption is fragmented and placed in the middle of the Remark instead of sitting after the figure and before the proposition. The extraction omits the phrase \"in Proposition 7\" from the paragraph after the remark; it reads \"The scaling law for pΩ(x) stated can be numerically observed\". The remaining body text is mostly correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Caption (c) says 'distance to the bifurcation value \\-\\mu' with a stray backslash and minus sign. The page reads 'distance to the bifurcation value μ'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text matches the page. Two differences are in the caption. The page says 'distance to the bifurcation value μ', and the extraction has '\\-\\mu' (a stray backslash and minus sign). The page also reads 'QNC' in plain text, whereas the extraction has extra spacing around it. The rest of the caption and the body text is faithful. The figure content is omitted, which is acceptable. The extraction has 'α<α^*' and 'α_*', which matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in section heading '3.4.2. Dynamics for μ>0.' is split. The title becomes a standalone '###' heading without its number, and the paragraph starts with '3.4.2. _._', which has a stray emphasized period."
+        }
+      ],
+      "analysis": "The figure caption, the paragraph before the section heading, Proposition 8, equation (30) and the closing paragraph all match the page. The one problem is the run-in heading '3.4.2. Dynamics for μ>0.' In the extraction, the title 'Dynamics for μ>0' is a separate Markdown heading placed before the paragraph. The number is left behind as '3.4.2. _._' at the start of the paragraph. On the page the number, title and body text are a single run-in line. This misplaces the section number and leaves a stray '_._' artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'projection on the (V,S,D)-space' is split by a paragraph break, leaving '-space.' detached on its own line. The emphasis markup around 'separatrix' also has stray spaces ('_ separatrix_ ')."
+        }
+      ],
+      "analysis": "The caption and both body paragraphs match the page text. Only the first paragraph has a problem. The sentence 'This splitting is also preserved by projection on the (V,S,D)-space' is broken by a blank line, so '-space.' starts a new line. The '_ separatrix_' emphasis also has stray spacing. The figure content is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "The extraction matches the page text: the figure caption, the continued paragraph, the 'Finally' paragraph, the Discussion heading and both paragraphs. The text is accurate, including 'an scaling', 'nonlinearties' and the citations. The figure content is omitted, which is acceptable. The page header '18' is omitted, which is also acceptable. The caption comes before the body text, as on the page. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "The extraction contains the Figure 10 caption and the two body paragraphs. Its text matches the page: the parameter values, the regime descriptions, and the paragraph wording all agree. The figure panels are graphics, so omitting them is acceptable. One small point is the caption's \"for with\" in (b), which is on the page as well. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page: the three body paragraphs, the Acknowledgements heading and the acknowledgements paragraph. The math (t~|μ|^{-1}, μ=α-α*) is rendered correctly. The italic phrase \"quasi-neutral nullcline confluence\" is marked up with some spacing artifacts, but the content is the same. The page number and the line-break hyphen in \"Runge-Kutta-Fehlberg\" are handled acceptably. I found no missing or spurious content and no ordering problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Reference numbers are missing from the headings: 'Proof of Lemma 1.' appears as 'Proof of Lemma' and 'Proof of Proposition 1.' appears as 'Proof of Proposition'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The A.1 text omits the opening words 'Equation (4)'. The sentence starts at 'at the equilibrium reads as'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The inline expression \\dot{p}(t)=a(t)p+b(t) is duplicated."
+        }
+      ],
+      "analysis": "The math and equations (31)-(39) match the page. The extraction drops the reference numbers and the opening words of the A.1 proof. The headings read 'Proof of Lemma' and 'Proof of Proposition' with no '1'. The A.1 sentence starts at ' at the equilibrium reads as' and omits 'Equation (4)'. The extraction also repeats the inline expression \\dot p(t)=a(t)p+b(t), which the page shows once.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated inline formulas in the Lemma 2 proof: \\(\\dot{V}=0\\)\\(\\dot{V}=0\\), \\(\\dot{p}=0\\)\\(\\dot{p}=0\\), \\(\\dot{D}=0\\)\\(\\dot{D}=0\\), \\(\\dot{S}=0\\)\\(\\dot{S}=0\\)"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Section headings are split and reordered ('## Proof of Lemma', then 'A.3.', then '2.'). The page shows 'A.3. Proof of Lemma 2.' as a run-in heading. The same happens for A.4 and A.5."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Missing space in 'p^{*}=0as a valid solution'."
+        }
+      ],
+      "analysis": "The equations and body text match the page. The extraction has three defects. (1) The section headings are split and garbled: 'A.3. Proof of Lemma 2.' is rendered as 'Proof of Lemma / A.3. / 2.', and A.4 and A.5 are broken the same way. (2) Several formulas are duplicated: \\(\\dot{V}=0\\)\\(\\dot{V}=0\\), \\(\\dot{p}=0\\)\\(\\dot{p}=0\\), \\(\\dot{D}=0\\)\\(\\dot{D}=0\\) and \\(\\dot{S}=0\\)\\(\\dot{S}=0\\). (3) 'p^{*}=0as' is missing a space. The matrix, the eigenvalues and the rest are correct. The bullet is rendered as '_•_', which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Garbled sentence: 'We also have T_0>0) leads to T_1<0' is missing 'Again, condition (47)' and contains a stray ')'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Duplicated text '\\dot{S}=0\\dot{S}=0' in A.7."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Duplicated text '\\dot{V}=0\\dot{V}=0' in A.7."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Section headings are split and scrambled. 'Proof of Proposition' comes first, then 'A.6.' and '2.' on separate lines, so the heading reads as 'Proof of Proposition A.6. 2.' instead of 'A.6. Proof of Proposition 2.' The same happens for A.7 and Proposition 3."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "List items a) and b) are merged into a single paragraph, so the list structure is lost."
+        }
+      ],
+      "analysis": "The extraction matches the page's math and prose closely. It has three defects. (1) In the T_0 sentence it reads 'We also have T_0>0) leads to T_1<0', which garbles the page's 'We also have T_0>0. Again, condition (47) leads to T_1<0.' The words 'Again, condition (47)' are missing and a stray ')' is added. (2) It duplicates the equation as '\\dot{S}=0\\dot{S}=0' and '\\dot{V}=0\\dot{V}=0'. (3) The headings are split ('Proof of Proposition' / 'A.6.' / '2.'). That split is a structural glitch, and it also drops the 'A.6.' label from the heading line. Items a) and b) are merged into one paragraph instead of a list, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Duplicated formula: '\\dot{D}=0\\dot{D}=0' appears where the page shows a single 'Ḋ = 0'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading 'A.8. Proof of Proposition 4.' is split and reordered into '## Proof of Proposition', 'A.8.' and '4.'. The page shows it as a single run-in heading line."
+        }
+      ],
+      "analysis": "The extraction matches the page's content and reading order. There are two small discrepancies. First, the equilibrium equation is written with a duplicated '\\dot{D}=0\\dot{D}=0'. Second, the heading is split: the page shows 'A.8. Proof of Proposition 4.' on one line, but the extraction renders '## Proof of Proposition', then 'A.8.', then '4.' as separate pieces.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The display Ṡ V − S V̇ = 0 ⟺ … ⟺ d/dt(S/V)=0 is duplicated; the page shows it once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "'From Lemma (6) we have:' is missing in B.2. The extraction reads 'assume ω(φ)=Q_1we have:', which loses the words and the space."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The proof headings ('A.9. Proof of Proposition 5.', 'B.1. Proof of Lemma 6.', 'B.2. Proof of Proposition 6.') are split into a heading plus stray fragments such as 'A.9.' and '5.' placed after the heading. This garbles the heading text and its order."
+        }
+      ],
+      "analysis": "Most of the math matches the page. There are four problems. (1) The displayed formula in A.9 (Ṡ V − S V̇ = 0 ⟺ … ⟺ d/dt(S/V) = 0) appears twice in the extraction but only once on the page. (2) The sentence in B.2 'From Lemma (6) we have:' is missing; the extraction reads 'assume ω(φ)=Q_1we have:', which drops the text and leaves a whitespace artifact. (3) The headings 'A.9. Proof of Proposition 5.', 'B.1. Proof of Lemma 6.' and 'B.2. Proof of Proposition 6.' are broken up, with the section number and the proposition number separated from the title. For A.9 the number is moved below the heading, and the sentence that followed it is stranded. (4) The 'Appendix B' heading is rendered as a markdown heading with unnatural spacing, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The heading 'B.3. Proof of Lemma 7.' is split into a '## Proof of Lemma' heading, then 'B.3.', then '7.'. The section number appears after the title and the lemma number is detached from it. The same happens to 'B.4. Proof of Proposition 7.'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in bold headings are rendered as '##' headings with fragmented text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The expression '\\dot{S}>0' is duplicated as '\\dot{S}>0\\dot{S}>0', and '\\dot{S}<0' as '\\dot{S}<0\\dot{S}<0'. The page shows each only once."
+        }
+      ],
+      "analysis": "The math and prose match the page. The problems are in the section headings and in two duplicated inline expressions. The page shows 'B.3. Proof of Lemma 7.' and 'B.4. Proof of Proposition 7.' as run-in bold headings. The extraction splits each into a '## Proof of Lemma' heading, then 'B.3.', then '7.', so the number comes before the title on the page but after it in the extraction, and the lemma number is detached from the title. It also repeats '\\dot{S}>0' as '\\dot{S}>0\\dot{S}>0' and '\\dot{S}<0' as '\\dot{S}<0\\dot{S}<0'. The page shows each only once.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The heading 'B.5. Proof of Proposition 8.' is split and reordered into '## Proof of Proposition', 'B.5.', '8.'. The section number is separated from the title and comes after it."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The expression \\dot{V}=0 is duplicated ('\\(\\dot{V}=0\\)\\(\\dot{V}=0\\)'). The page shows it once."
+        }
+      ],
+      "analysis": "The math in equations (59)-(65) and the reference list match the page. The one real problem is the heading. The page shows 'B.5. Proof of Proposition 8.' as a single line. The extraction splits it into '## Proof of Proposition', then 'B.5.', then '8.', and it puts the number after the title. That scrambles the heading and the order of its parts. It also splits the heading text and makes the heading a separate block from the numbering. There is also a small artifact in the extraction: '\\(\\dot{V}=0\\)\\(\\dot{V}=0\\)' repeats the expression. The page shows it only once.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 29,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 30,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 30,
+    "extracted": 27,
+    "not_extracted": 3
+  },
+  "judgment_counts": {
+    "clean": 4,
+    "flagged": 23,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,27 @@
+Figure 4: Artificial example: the efficiency between each global QQ optimal design and combined design under different \(\bm{\eta}\) values: (a) \(\rho=0\)(b)
+ \(\rho=0.3\).
+ 
+
+### Etching Experiment 
+
+In the etching process described in Section  1 , the etchant is circulating at a certain flow rate. The wafers are rotated and swung horizontally and vertically. Meanwhile, the air is blown in the etchant with certain pressure. There are five factors involved in the etching process, the wafer rotation speed ( \(x_{1}\)), the pressure for blowing the bubbles ( \(x_{2}\)), the horizontal and vertical frequencies for swinging wafers ( \(x_{3}\), \(x_{4}\)), and the flow rate of circulating the etchant ( \(x_{5}\)). The engineers intend to experiment to study the relationship between these factors and the two QQ responses. 
+
+Because of the newly developed process, the historical data on similar processes are not directly applicable to this experiment. Based on some exploratory analysis, we set \(\rho=0.5\). Both domain
+ knowledge and data have shown that the wafer appearance is the worst when both the rotating speed ( \(x_{1}\)) and bubble pressure ( \(x_{2}\)) are low. Accordingly, we set the prior of \(\bm{\eta}\) as follows. For intercept \(\eta_{0}\sim\textrm{Uniform}[0,6]\). The linear effects of rotating speed and bubble pressure follow
+ \(\textrm{Uniform}[1,5]\).
+ The other linear effects follow
+ \(\textrm{Uniform}[-1,1]\)and the second order interactions and quadratic effects
+ \(\textrm{Uniform}[-0.3,0.3]\). The experimental run size is set to be
+ \(n=21\times 6=126\), 6 times the number of
+ effects \(q=21\).
+ 
+
+We generate a maximin Latin hypercube design of \(B=500\)runs for
+ \(\bm{\eta}\) values. For each \(\bm{\eta}\) value, we obtain the local optimal designs \(D_{QQ}\) and \(D_{C}\). Here the local combined design \(D_{C}\)has
+ \(2/3\)of
+ the runs generated from the local \(D\)-optimal design for logistic regression and
+ \(1/3\)of the runs from
+ the \(D\)-optimal design for linear regression. The efficiency between each pair of local designs \(D_{QQ}\)and \(D_{C}\) is reported in Figure  6 (a). We can see that almost every local design \(D_{QQ}\) is better than \(D_{C}\). Moreover, we obtain the global optimal designs \(d_{QQ}\) and \(d_{C}\) by accumulating the frequencies of the local designs. To compare \(d_{QQ}\) and \(d_{C}\), we generate another 100-run maximin Latin hypercube design for \(\bm{\eta}\) values and compute the efficiencies between \(d_{QQ}\) and \(d_{C}\) under different \(\bm{\eta}\) values, which are shown in Figure  6  (b). Clearly, \(d_{QQ}\) is universally better and more robust to \(\bm{\eta}\) than \(d_{C}\). 
+
+Fractional factorial design ( Wu and Hamada ,  2011 ) is another commonly used design in practice. We compare the proposed design with a
+ \(3^{5-2}\)minimum aberration (MA) fractional factorial design 

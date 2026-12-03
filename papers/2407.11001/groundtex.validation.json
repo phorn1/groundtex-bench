@@ -1,0 +1,111 @@
+{
+  "markdown": "out/papers/2407.11001/groundtex.markdown",
+  "source_pdf": "groundtex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 0,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Abstract' section heading is missing. The abstract text follows the author block with no heading.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, author block, abstract and introduction text match the page, including the body paragraphs and the final partial sentence. The only difference I found is that the 'Abstract' heading on the page is missing from the extraction, so the abstract runs on directly after the author block with no label. Everything else is faithful and in reading order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. It has the opening continuation, the four bullet questions, the paragraph that follows them, the section 2 heading and all four body paragraphs. The last paragraph is cut off at the bottom of the page, as it is there. The wording matches the page. The emphasis on 'better', 'system', 'atomic system', 'state', 'dynamics', 'composite system', 'composition', 'compatibility' and 'legal' matches the page. Nothing is missing, added or out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The italic word 'refinement' is misspelled as 'refinment' in the extraction.",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "The extraction matches the page in reading order and content. It has Figure 1 and its caption, then the paragraph continuing from the previous page, then Figure 2 and its caption, then the refinement paragraph. The math A and A' is rendered correctly, and the line-break hyphen in 'consisting' is correctly joined. One error: the page shows the italic word 'refinement', but the extraction spells it 'refinment'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The opening paragraph, the compositionality paragraph, the section and subsection headings, the LLM paragraph, the figure caption and the three-item list all match the page text. The figure is represented by a table with placeholders and labels A and B, which is acceptable. Emphasis (tokenizer, embedding, byte pair encoding, generating, causal) is preserved. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text in order and content. This covers the intro paragraph, the section 3.2 heading and paragraph, the three bullets (DEs, GeM, R/S), the Figure 4 paragraph, the section 3.3 heading and its paragraph. Italics are correct (frozen, central unit, memory, long-term memory, natural). Typos that appear on the page, such as 'compute vision model', are reproduced faithfully. The only difference is that the bold markers on the bullet terms close just before the closing parenthesis. This is a trivial markup nuance.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page. The figure is represented by a placeholder and its caption is present. The body paragraphs, the numbered list, the Figure 5 sentence and the final paragraph are all in the same order as on the page. I found no missing text, no spurious text and no wording differences. The italic 'freezing' and the bold list headings match the page. The page number is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has the figure placeholder, the Figure 5 caption, the PEFT/LoRA paragraph, the 3.4 heading and paragraph, the 3.4.1 RAGs heading and its paragraph. The text is accurate and in reading order. Heading levels are appropriate. The page number and header rule are optional and omitted.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text paragraph by paragraph. The figure placeholder and caption, both body paragraphs, and the headings 3.4.2 and 3.4.3 all match the page. The wording is identical to the page, including its own quirks such as 'could even deployed' and 'an Retrieval'. The page number and header rule are omitted, which is allowed. I found no missing, spurious, misordered or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found it faithful. The Figure 7 caption, the paragraph that continues from the previous page, the Figure 8 caption, the ImaGen paragraph, the section 4 heading and both closing paragraphs all match the page text. Reading order is correct. The figures are shown as placeholders, which is acceptable. I found no missing, spurious or garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared the page with the extraction paragraph by paragraph. The four body paragraphs (Second, Third, Fourth, Overall), the Acknowledgments section and all eight references match the page text. The reading order is correct. Headings are marked up sensibly. Italics in the references are preserved. The page number and the top rule are optional and are omitted. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared each of the 18 reference entries on the page with the extraction. All appear in the same order with matching authors, titles, venues, years and page numbers. Italics are placed correctly. The line-break hyphen in 'knowledge-intensive' is correctly rejoined. The page number and header rule are optional and may be left out. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The page shows four bibliography entries (Swan et al., Team Gemini, Tripakis, Wu et al.) and the page number 12. The extraction contains all four entries in the same order with the same text. The italics match the page: the Swan book title, the arXiv preprint names, and the Proceedings of the IEEE are italic, and the other titles are not. No content is missing or added.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 12,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 10,
+    "flagged": 2,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,32 @@
+as a one-hot sequence into an LSTM [62], then concatenate the output with the feature tokens and encode them into a state token \(z_t^{state}\) through a Multi-Layer Perceptron (MLP).
+
+**Stage Comprehension Module.** Merely using the state token alone is insufficient for achieving a comprehensive understanding of task stages. This module aims to perform coarse-to-grained stage understanding by injecting stage information into the state token. For a task with _S_ stages, we use _S_ learnable stage tokens [_stage_<sub>1</sub>]_,...,_[_stage<sub>S</sub>_] to represent each stage. After warmup training, each stage token is initialized with the mean of all state tokens on samples within the stage. Next, we use a gate network (MLP) to predict the current stage, _i.e._, coarse-grained stage comprehension. The _S_-dimensional output scores **g**_<sub>t</sub>_ of the gate are softmax-normalized and multiplied by each of the _S_ stage tokens, followed by summing up the results to obtain the stage token \(z_t^{stage}\) at timestep _t_ via:
+
+\(\mathbf{g}_t=(g_t^1,\dots,g_t^S)=softmax(MLP(z_t^{state})),z_t^{stage}=\frac{1}{S}\sum_{j=1}^S(g_t^j\cdot[stage_j]).\) (2)
+
+We use a softmax score instead of one-hot encoding because the transition of stages is a continuous and gradual process. Finally, we compute the weighted sum of the state token \(z_t^{state}\) and the current stage token \(z_t^{stage}\) using a weight \(\beta\) to obtain the stage-injected state token \(z_t^*\):
+
+\(z_t^*=\beta\cdot z_t^{state}+(1-\beta)\cdot z_t^{stage}.\) (3)
+
+Different from the old state token \(z_t^{state}\), the new state token \(z_t^*\) represents the fine-grained state within a stage. In this case, \(z_t^{stage}\) is regarded as an anchor stage, while \(z_t^{state}\) can indicate the shift inside the stage, thereby achieving coarse-to-fine stage comprehension.
+
+During the training process, we utilize stage labels to supervise the stage scores output by the gate net. Specifically, we penalize scores that do not correspond to the current stage. Additionally, for samples within a range near the stage boundaries, we do not penalize its score on the nearest stage, achieving a soft constraint effect. The loss for the gate net L_<sub>gate</sub>_ on the _i_-th sample is as follows:
+
+\(\mathcal{L}_{gate,i}=\sum_{j=1}^S(w_i^j\cdot g_i^j),j\in\{1,2,\dots,S\},w_i^j=\left\{\begin{array}{ c c }
+0, & (s_i=j)or(\exists k,|k-i|\le\gamma,s_i\neq s_k), \\
+1, & otherwise,
+\end{array}\right.\) (4)
+
+where _k_ indicates a nearby sample in the same trajectory, _s<sub>i</sub>_ and _s<sub>k</sub>_ represent stage labels and \(\gamma\) is a hyper-parameter used to determine the range near the stage boundaries. This soft constraint allows for smoother variations in the predicted stage scores.
+
+**Dynamic Fusion Module.** Due to variations in modality importance across different stages and the minor importance changes within a stage, we aim for the model to dynamically select the modalities of interest based on the fine-grained state within the current stage. We use the state token with stage information \(z_t^*\) as query, and the feature tokens **f**_<sub>t</sub>_ as key and value for cross-attention [17]. This mechanism dynamically allocates attention scores to feature tokens based on the state token \(z_t^*\), thereby achieving dynamic multi-sensory fusion over time. It also contributes to a more stable multi-sensory fusion, as the anchor \(z_t^{stage}\) changes minimally within a stage. The features from all modalities are integrated into a fusion token \(z_t^{fus}\) based on the current stage’s requirements. Finally, the fusion token \(z_t^{fus}\) is fed into an MLP to predict the next action _a<sub>t</sub>_.
+
+In order to prevent the model from simply memorizing the actions corresponding to attention score patterns, we also introduce _random attention blur_ mechanism. For each input, we replace the attention scores on feature tokens with the same average value \(\frac{1}{M\times T}\) with a probability _p_. We encourage the model to simultaneously learn both stage information and feature information in the fusion token.
+
+The loss during training consists of two components: the classification loss for action prediction L_<sub>cls</sub>_ and the penalty on the scores of the gate network L_<sub>gate</sub>_. The total training loss L is as follows:
+
+\(\mathcal{L}=\mathcal{L}_{cls}+\lambda\mathcal{L}_{gate},\) (5)
+
+where \(\lambda\) is a hyper-parameter to control the intensity of the score penalty.
+
+5

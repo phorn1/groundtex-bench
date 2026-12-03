@@ -1,0 +1,33 @@
+## 2 General modelling framework
+
+In this paper, we consider a filtered probability space \(\left(\Omega,\mathcal{F},\mathbb{P};\mathbb{F}=(\mathcal{F}_t)_{t\ge 0}\right)\) satisfying the usual conditions. All the random variables and stochastic processes are defined on this probability space.
+
+We consider a two-currency automated market maker which offers quotes to liquidity takers (LTs) based on a reference price<sup>2</sup> and markups<sup>3</sup>. Throughout this paper, the two currencies will be referred to as currency 0 and currency 1, with currency 0 serving as the accounting currency. The process \((S_t)_{t\in\mathbb{R}_+}\) denotes the reference price, expressing the value of currency 1 in terms of currency 0.
+
+Our goal in all the models presented below is to develop efficient markups for liquidity providers (LPs) as defined in [6]. Specifically, we seek to find markups that maximize the expected excess Profit and Loss (PnL) of LPs relative to the Hodl benchmark,<sup>4</sup> while ensuring that the variance of this excess PnL remains below a predetermined level.
+
+Regarding transactions, we consider the same kind of models as in [6]. Transaction sizes are labelled in the accounting currency and transaction prices are decomposed into two parts: one part corresponding to the reference exchange rate and another part corresponding to a markup (that might very rarely be a discount) that is accounted in currency 0, whatever the side of the transaction, for the sake of simplicity. More precisely, if a liquidity taker wants to sell _z_ coins of currency 0 at time _t_, then _z/S<sub>t</sub>_ coins of currency 1 will be offered to them and \(z\delta^{0,1}(t,z)\) extra coins of currency 0 will be asked as a markup. Symmetrically, if a liquidity taker wants to buy _z_ coins of currency 0 at time _t_, then _z/S<sub>t</sub>_ coins of currency 1 will be asked and \(z\delta^{1,0}(t,z)\) out of the total of _z_ coins of currency 0 will not be transferred to them.
+
+We assume that the markups \(\left(\delta^{0,1},\delta^{1,0}\right)\) belong to
+
+\(\mathcal{A}:=\big\{\left(\delta^{0,1},\delta^{1,0}\right):\Omega\times[0,T]\times\mathbb{R}_+^*\mapsto\mathbb{R}^2\big|\left(\delta^{0,1},\delta^{1,0}\right)\text{is}\mathcal{P}\otimes\mathcal{B}(\mathbb{R}_+^*)\text{-measurable}\big\},\)
+
+where P denotes the \(\sigma\)-algebra of F-predictable subsets of \(\Omega\times[0,T]\) and \(\mathcal{B}(\mathbb{R}_+^*)\) denotes the Borelian sets of \(\mathbb{R}_+^*\).
+
+To simplify the analysis, we accumulate these markups in a process \((X_t)_{t\in[0,T]}\), separated from the pool reserves, whose dynamics is
+
+\(dX_t=\int_{z\in\mathbb{R}_+^*}z\delta^{0,1}(t,z)J^{0,1}(dt,dz)+\int_{z\in\mathbb{R}_+^*}z\delta^{1,0}(t,z)J^{1,0}(dt,dz),\)
+
+with _X_<sub>0</sub>=0, where _J_<sup>0_,_1</sup>(_dt,dz_) and _J_<sup>1_,_0</sup>(_dt,dz_) are two \(\mathbb{R}_+^*\)-marked point processes modelling respectively transactions through which the AMM sells currency 1 and receives currency 0 (for _J_<sup>0_,_1</sup>(_dt,dz_)) and transactions through which the AMM sells currency 0 and receives currency 1 (for _J_<sup>1_,_0</sup>(_dt,dz_)).
+
+The dynamics of the reserves are then given by:
+
+\(dq_t^0=\int_{z\in\mathbb{R}_+^*}z\left(J^{0,1}(dt,dz)-J^{1,0}(dt,dz)\right)\text{and}dq_t^1=\int_{z\in\mathbb{R}_+^*}\frac{z}{S_t}\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right).\)
+
+<sup>2</sup>This reference price may be derived from an off-chain market feed or from an on-chain price oracle, depending on the setup.
+
+<sup>3</sup>The markups are typically computed offchain whenever the computational complexity becomes high. The underlying algorithm can be public or private depending on the setup.
+
+<sup>4</sup>The excess PnL relative to Hodl represents the PnL of a representative liquidity provider between two liquidity provision or redemption events, compared to the PnL that would have been realized had the LP remained outside the pool. Other benchmarks and decompositions of LPs’ PnL have been proposed in the literature. For CFMMs, a notable decomposition is presented in [13], introducing the concept of predictable loss. In a specific model, [26] introduced the related concept of loss-versus-rebalancing and regarded it as a benchmark, albeit an extreme one due to its assumption of back-to-back trading. In the context of price-aware AMMs, the relevant benchmark remains Hodl. However, the idea of reducing risk by enabling AMMs to trade on other platforms is highly relevant. This strategy is reminiscent of the classical internalization versus externalization trade-off in traditional market making (see [3, 4]).
+
+3

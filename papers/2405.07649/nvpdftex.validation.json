@@ -1,0 +1,148 @@
+{
+  "markdown": "out/papers/2405.07649/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 0,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the title, author block, abstract, keywords, Introduction paragraphs and list item 1 against the page. The text matches, including the citations and the math (Y=VX, Y=DX, l_0, l_1, l_4, Ω(1), Ω(log n), O(np)). The reading order is correct. The author table, the heading levels and the list item are represented properly. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "The extraction follows the page's reading order and content closely. It includes the list items, the introduction paragraphs, Sections 2, 2.1, 2.2, 3 and 3.1, equation (1), Theorems 1 and 2, and the page number. Math is rendered with LaTeX and bold markup that matches the page. Some formatting is slightly off. The extraction writes \\Omega(nlogn) and \\Omega(logn) without the thin space the page shows, which renders the same. The list numbers 2 and 3 are kept as plain text, which is acceptable. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The word \"calculating\" is split as \"calcu lating\", a line-break hyphenation artifact."
+        }
+      ],
+      "analysis": "The extraction matches the page's content and order: the section heading, Lemma 1, Theorem 3, the Algorithms section, Algorithm 1, the paragraph that continues after it, and Algorithm 2. The equations are correct. Algorithm line numbers are omitted, which is acceptable. The \"u.We\" spacing is in the original. One text artifact: the extraction has \"calcu lating\" where the page has \"calculating\", a leftover line-break split. The Algorithm 1 caption is attached inline to the interrupted paragraph, but the float is allowed to interrupt a paragraph, so this is tolerable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page. Algorithm 3 is complete, including its input and output lines, the formulas on lines 2, 4 and 7, and lines 9–11. The Remark, the Simulations section, the figure caption and the reference are all present and in reading order. The figure is covered by a graphics placeholder, and the line numbers and page number are optional. The only difference is that H=I-2uu^T on line 9 is not bold in the extraction, which is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The page shows reference entries [2] to [21] and the page number 5. The extraction has every entry in order with matching authors, years, titles, venues, volumes and page ranges. Page-range en dashes appear as hyphens, which is a trivial difference. Line-break hyphenation on the page, as in \"repre-sentation\", \"restora-tion\" and \"dic-tionaries\", is correctly joined. Titles are italicized as on the page. The ℓ1 in [15] is written as LaTeX, which is acceptable. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The page has three references, [22] to [24], and the page number 6. The extraction has all of them in order with the italic titles. The only differences are en dashes. The page shows 'pp. 37–1' and '409–426' with en dashes, and the extraction uses hyphens ('37-1', '409-426'). This is a trivial typographic difference, and 'Con-ferença' is correctly joined as 'Conference'. I treat the extraction as faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. The section headings, the proof text, the equation (2), the Lemma 2 statement with its four cases, the numbered case list and the final paragraph all match the page. The definitions of S_lj, c_lj, c_l, c_s1 and c_s2 are correct. The page's typos ('its is', 'atmost', 'indictaes') are kept as they appear. The page number is included, which is allowed. I found no missing or spurious content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the page and the extraction section by section. They match in the four equality constraints, the four simplified equations, the Lemma 3 statement with its four items, equation (3), the substitution equation, and the final grouped equation. The signs, subscripts and set memberships in the extraction agree with the page. The page number is also present. The only difference is cosmetic. In the extraction, 'and' inside math mode is written without spaces, so it may render as 'andi'. This does not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared each equation and text line on the page with the extraction. The unit-norm equation, the cross-multiplied form, equation (4), the sum of u_2i = c_2, the Lemma 2 substitution, the Thus/This gives/cross-multiplying steps, equation (5), and the final P2∪P3 sum all match. The page shows a list marker '1.' before 'Proof.', which the extraction drops. That is a trivial rendering artifact. The extraction writes the 'P2 and P3' text with odd markdown italics, but the content is the same. I found no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared each line of the extraction with the page. The text lines, equations (6) to (9), the unnumbered equations and the final equation all match the page. The page's \"Correpondingly\" typo is preserved. The sums, subscripts and signs agree, and the order follows the page. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The list numbering '2.', '3.', '4.' before the three proofs is missing. The proofs appear as unnumbered paragraphs, so the list structure is lost, and later text refers to 'result 2.'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Proof.' is rendered as 'P_roof._', with a stray underscore and broken emphasis markup, instead of italic 'Proof.'. This happens in several places."
+        }
+      ],
+      "analysis": "The equations, the (10)–(13) numbering, the paragraph text and the order all match the page. Two things differ. The page numbers the proofs '2.', '3.' and '4.' as list items, and the extraction drops those numbers. The extraction also renders 'Proof.' as 'P_roof._', which is a markup artifact. The end-of-proof square symbols are missing too, but that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The two QED square symbols after equation (14) are omitted."
+        }
+      ],
+      "analysis": "The extraction matches the page's equations and text in reading order. The only difference is that the two QED boxes after equation (14) are missing. These are minor proof-end symbols. The rest of the text, equations (14) and (15), and the final inequality are faithfully reproduced.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. It matches in text, formulas and reading order. The two discriminant equations, the max statement, and Δ ≤ 0 ∀u1 are all present. The three lemma-2 equations match the page. The final paragraph ends mid-sentence with 'is', as the page does. The page number is included. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "The extraction matches the page. The opening paragraph, the A.2 heading, the proof text, all the matrices and vectors, the equations, the closing sentence and the page number are present and in order. The only omission is the end-of-proof square after the first paragraph, which is a minor symbol and not worth reporting.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "I compared the page with the extraction section by section. The matrix vectors, the paragraph before A.3, the A.3 heading, the derivation, the Hoeffding paragraph and the final inequality all match the page. The text and formulas are faithful and in the correct order. The extraction leaves out the QED square symbols, which is optional. The page number 15 is included, which is also optional. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering the heading, each equation, and the prose. Everything matches in content and order. The notation differences are minor and acceptable. The 'X ∈ R^{n×p}' phrase and all the derivation steps are present. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. The text, equations and reading order all match. These all agree with the page: the a_m and b_m derivation, the first Hoeffding bound, the Algorithm 3 note, the u_i definitions, the c' substitution, Z_m, S, E[S], the second a_m/b_m calculation, the second Hoeffding bound, the union bound, the final p = Ω(...) and the page number 17. The only difference is that the QED square at the end is left out, which is a decorative mark and not real content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 17,
+    "extracted": 17,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 14,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

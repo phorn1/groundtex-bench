@@ -1,0 +1,91 @@
+{
+  "markdown": "out/papers/2405.18280/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 1,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The whole Introduction is missing: the '1. Introduction' heading and all of its paragraphs on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds affiliation and email text (departments, universities, addresses, emails) that does not appear on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Kahler' is written without the umlaut in the title and abstract, where the page has 'Kähler'."
+        }
+      ],
+      "analysis": "The extraction covers the title, authors, abstract and footnote. It leaves out all of the Introduction. That section has a heading and four paragraphs, which start with 'The classical works of Yau...' and end with '...p-th Nash-Yau entropy of a Kähler'. The extraction also places the author affiliations in a single block that the page doesn't show in that form. The page doesn't print affiliations or email addresses beneath the authors, so that block is spurious. The extraction also drops the umlauts in 'Kahler'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author affiliation blocks and email addresses at the bottom of the page are missing. These are the Rutgers Newark, Columbia, Rutgers Piscataway, and second Rutgers Newark footnotes, with the emails bguo@rutgers.edu, phong@math.columbia.edu, jiansong@math.rutgers.edu and sturm@andromeda.rutgers.edu."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Diacritics are lost in the reference text: 'Ampere' appears where the page has 'Ampère', and 'Kahler' where it has 'Kähler'. Page ranges also use a hyphen where the page has an en-dash."
+        }
+      ],
+      "analysis": "The references [12]-[17] in the extraction match the page. The extraction drops the accents (Ampère becomes Ampere, Kähler becomes Kahler) and writes en-dashes as hyphens, which are minor. It also omits the four author affiliation footnotes and email addresses at the bottom of the page: Rutgers Newark, Columbia, Rutgers Piscataway, and Rutgers Newark again, each with an email address. That content is substantive and is missing.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 2,
+    "not_extracted": 6
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 2,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

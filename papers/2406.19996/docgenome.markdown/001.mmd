@@ -1,0 +1,27 @@
+\title{Integrating Quantum Algorithms Into Classical Frameworks: A Predictor-corrector Approach Using HHL}
+
+\begin{abstract}
+The application of quantum algorithms to classical problems is generally accompanied by significant bottlenecks when transferring data between quantum and classical states, often negating any intrinsic quantum advantage.  
+\rev{Here we address this challenge for a well-known algorithm for linear systems of equations, originally proposed by Harrow, Hassidim and Lloyd (HHL), by adapting it into a predictor-corrector instead of a direct solver.}
+Rather than seeking the solution at the next time step, the goal now becomes determining the change between time steps. This strategy enables the intelligent omission of computationally costly steps commonly found in many classical algorithms, while simultaneously mitigating the notorious readout problems associated with extracting solutions from a quantum state. \rev{Random or regularly performed skips instead lead to simulation failure.} We demonstrate that our methodology secures a useful polynomial advantage over a conventional application of the HHL algorithm. The practicality and versatility of the approach are illustrated through applications in various fields such as smoothed particle hydrodynamics, plasma simulations, and reactive flow configurations. Moreover, the proposed algorithm is well suited to run asynchronously on future heterogeneous hardware infrastructures and can effectively leverage the synergistic strengths of classical as well as quantum compute resources. 
+      \vspace{0.5cm} 
+    \end{abstract}
+
+\section*{Introduction}
+
+
+The genesis of quantum computing, envisioned over four decades ago as a means to simulate complex quantum problems \cite{feynman1982simulating}, rapidly evolved with the subsequent introduction of a theoretical framework for what such a machine might entail \cite{deutsch1985quantum}. 
+This established the foundation for \rev{the field of quantum computing}, driven by the desire to harness quantum mechanical phenomena such as superposition and entanglement, to surpass the capabilities of classical computing. 
+Motivated by the potential of a quantum advantage, quantum computing has witnessed continuous growth and has now permeated into numerous fields that include biology \cite{outeiral2021prospects}, weather forecasting \cite{tennie2023quantum}, engineering \cite{national2019quantum}, finance \cite{orus2019quantum} and drug discovery \cite{cao2018potential}. 
+
+Recent advances in quantum hardware \cite{tacchino2020quantum,de2021materials} have further complemented an already burgeoning interest in the field, fueled by seminal quantum algorithms, which best showcase quantum supremacy over classical approaches.
+Among these, Grover's quantum search method \cite{grover1996fast} and Shor's algorithm for factoring large numbers \cite{shor1999polynomial} stand out as pivotal milestones. Fundamentally, these algorithms rely on quantum phase estimation \cite{kitaev1995quantum} and amplitude amplification \cite{brassard2002quantum}, which together also form the core of an algorithm to solve linear systems of equations investigated here.      
+
+In 2009, Harrow, Hassidim, and Lloyd proposed a quantum algorithm \cite{harrow2009quantum}, commonly referred to as HHL, that promised to solve systems of linear equations exponentially faster than classical methods. 
+The HHL algorithm sparked widespread excitement within the scientific community, given the ubiquitous role of linear equations across numerous disciplines.
+For instance, archetypal mathematical operations like matrix inversion, integral to various computational tasks, can be recast as linear systems, making any potential for speedup profoundly useful. 
+This potential is embodied by the plethora of applications that employ HHL, across domains such as chemical kinetics \cite{akiba2023carleman}, regression studies \cite{wang2017quantum}, computational fluid dynamics \cite{lapworth2022hybrid} and quantum machine learning \cite{duan2020survey}.  
+
+Numerous studies have sought to improve the HHL algorithm directly, whether by introducing variable time amplitude amplification \cite{ambainis2012variable}, bypassing the quantum phase estimation \cite{childs2017quantum} or improved circuit design \cite{zhang2022improved,yalovetzky2021hybrid}. 
+However, this paper adopts a different approach, focusing instead on the broader aspect of how the algorithm is applied. This ensures compatibility with HHL's different variations and also retains sufficient generality to be relevant for other quantum algorithms. 
+By critically examining the inherent limitations of the algorithm, this work proposes a paradigm shift: utilizing HHL as a predictor-corrector mechanism.

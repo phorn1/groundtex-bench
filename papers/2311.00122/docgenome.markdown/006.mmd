@@ -1,0 +1,44 @@
+\section{Present: Statistical Inference of Network Data}
+
+Today, {network science} is recognized as an academic field in its own right, 
+with dedicated professional societies, journals, 
+conferences, and academic departments \citep{NAP11516}.
+This was spurred, in part, by a number of influential and roughly contemporaneous papers published between 1998 and 2001, which unveiled the remarkable fact that networks from widely different fields possess common properties \citep{watts1998collective, newman2001structure,barabasi1999emergence, borgatti2000models}.
+This included the small world property, core-periphery structure, and community structure, to name a few.
+These papers and subsequent research convinced scientists from a wide range of disciplines that there is a {\textit{science of networks}}, a scientific commonality, that lies at the foundation of their research disciplines, and helped launch the field of network science.
+
+\begin{itemize}
+    \item \textbf{{The small-world property}:}
+The small-world property consists of ``{segregation}" of vertices into small tightly knit groups that leads to high local clustering in an otherwise sparse network, while at the same time the network has a small average path length that ``{integrates}'' the network \citep{watts1998collective, lovekar2021testing}.
+The {global clustering coefficient} \( C \) for a graph \( G \) with \( n \) vertices is defined as the average of the local clustering coefficients of all the nodes in the graph:
+\[ C = \frac{1}{n} \sum_{i=1}^{n} C_i \]
+where \( C_i \) is the local clustering coefficient of vertex \( i \), given by:
+\[ C_i = \frac{2|E_i|}{k_i(k_i - 1)} \]
+In this, \( |E_i| \) represents the number of edges between the neighbors of \( i \) and \( k_i \) is the degree of \( i \).
+The {average path length} \( L \) in the network is the average number of steps along the shortest paths for all possible pairs of network nodes:
+\[ L = \frac{1}{n(n-1)} \sum_{i \neq j} d(i, j) \]
+where \( d(i, j) \) is the shortest path length between vertices \( i \) and \( j \).
+ The commonly accepted {metric for quantifying the small-world property is through the \textit{small-world coefficient}} defined as
+ $$\sigma = \frac{{C}/C_R}{{L}/L_R},$$
+ where ${C}$ and ${L}$ are observed global clustering coefficient and average path length respectively, while $C_R$ and $L_R$ are the expected values of the same quantities in a Erd\"{o}s-Ren\'{y}i random graph (ER) of equivalent density.
+Over the last two decades,  ``small-world'' networks have been observed in a wide variety of disciplines, such as neuroscience \citep{bassett2017small},  scientific collaboration \cite{newman2001structure}, and air transportation networks \cite{guimera2005worldwide}.
+
+\item{\textbf{Community Structure:}}
+Community structure is a mesoscale phenomenon where the network consists of tightly-knit groups of nodes, called communities, with denser connections amongst themselves than connections with the rest of the network (Figure \ref{fig:comm_cp}, left).
+The vertices in the same groups or communities often
+display similar behavior, while vertices from different communities behave differently.
+Identifying this network structure, called community detection,
+is an important problem in network science \citep{newman2004finding,bickel2009nonparametric,yanchenko2021generalized}.
+Community detection has a wide range of scientific applications, ranging from social networks where they might represent social groups or affiliations, to biological and biomedical networks where they can signify functional units or complexes \citep{fortunato2010community, jonsson2006cluster, komolafe2022scalable, boxley2022using}.
+
+\item{\textbf{Core-periphery structure:}}
+A network is said to exhibit {\it core-periphery (CP) structure} (Figure \ref{fig:comm_cp}, right). when the network can be split into two parts: a {\it core} which is densely connected with itself and the periphery, and a {\it periphery} which is loosely connected with itself \citep{borgatti2000models,YanSen2023}. This differs from the traditional assortative community structure \citep[e.g.,][]{newman2004finding} where communities are densely connected with themselves but loosely connected with each other.
+CP structures have been observed in real-world networks across many different domains, e,g,  global trade networks, where large economy nations form the core \citep{krugman1996self, magone2016core}, and airport networks where airline hubs fly all across the country and comprise the core whereas regional airports are mainly connected to large airports and not to other small airports, a hallmark of peripheral nodes \citep{lordan2017analyzing, lordan2019core}. In both of these domains, the node clusters (core and periphery) share some underlying properties, so identifying these groups yields information about the overall network structure.
+\begin{figure}
+    \centering
+\includegraphics[width=0.3\textwidth, trim={2.5cm 2.5cm 2cm 2cm},clip]{comm_fig.png} \includegraphics[width=0.3\textwidth, , trim={2cm 2cm 2cm 2cm},clip]{cp_fig.png} 
+     \caption{Community structure (left) versus a core-periphery structure (right).}
+    \label{fig:comm_cp}
+\end{figure}
+
+\end{itemize}

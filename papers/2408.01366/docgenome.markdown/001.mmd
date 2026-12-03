@@ -1,0 +1,31 @@
+\begin{abstract}
+Humans possess a remarkable talent for flexibly alternating to different senses when interacting with the environment. 
+    Picture a chef skillfully gauging the timing of ingredient additions and controlling the heat according to the colors, sounds, and aromas, seamlessly navigating through every stage of the complex cooking process.
+    This ability is founded upon a thorough comprehension of task stages, as achieving the sub-goal within each stage can necessitate the utilization of different senses.
+In order to endow robots with similar ability, we incorporate the task stages divided by sub-goals into the imitation learning process to accordingly guide dynamic multi-sensory fusion.
+We propose MS-Bot, a stage-guided dynamic multi-sensory fusion method with coarse-to-fine stage understanding, which dynamically adjusts the priority of modalities based on the fine-grained state within the predicted current stage.
+    We train a robot system equipped with visual, auditory, and tactile sensors to accomplish challenging robotic manipulation tasks: pouring and peg insertion with keyway. 
+Experimental results indicate that our approach enables more effective and explainable dynamic fusion, aligning more closely with the human fusion process than existing methods. The code and demos can be found at \href{https://gewu-lab.github.io/MS-Bot/}{\textcolor{blue}{https://gewu-lab.github.io/MS-Bot/}}.
+\end{abstract}
+
+\footnotetext{* Corresponding author. ``Play to the score'' is slang for adjusting actions to fit current circumstances.}
+
+\section{Introduction}
+
+Humans are blessed with the ability to flexibly use various sensors to perceive and interact with the world. 
+Over the years, endowing robots with this potent capability has remained a dream for humanity. 
+Fortunately, with the advancement of computing devices and sensors~\cite{yuan2017gelsight,schmidt2019intel}, building a multi-sensory robot system to assist humans has gradually become achievable. 
+We have witnessed the emergence of some exciting multi-sensory robots, such as \textit{Optimus}~\cite{optimus} and \textit{Figure 01}~\cite{figure01}.
+
+One challenge in tasks that robots assist humans with is the complex object manipulation task, which requires achieving a series of sub-goals. These sub-goals naturally divide a complex task into multiple stages. Many efforts attempt to make models comprehend these task stages, whether through hierarchical learning~\cite{luo2024multi,sharma2019third,nachum2018data} or employing LLMs~\cite{belkhale2024rt,huang2023inner, sermanet2023robovqa}. 
+However, when incorporated into multi-sensory robots, this challenge becomes more profound. We need to not only understand the stages themselves but also rethink multi-sensory fusion from the fresh perspective of task stages.
+
+Completing sub-goals within a complex task may require different senses, with varying modality importance at each stage.
+Thus, stage transitions may entail changes in modality importance. 
+To illustrate this, we build a multi-sensory robot system (Fig.~\ref{fig:teaser}, left).
+We then use imitation learning to train a MULSA~\cite{li2022see} model with self-attention fusion to complete pouring task and record the testing confidence (Fig.~\ref{fig:teaser}, right). 
+We observe correlations between the confidence and task stages  after masking one modality. 
+For example, vision is most important in the aligning stage, and masking it causes a notable confidence drop. 
+We also note minor modality confidence changes inside stages. 
+These indicate that modality importance undergoes both inter-stage changes and intra-stage adjustments.
+We summarize this as a challenge in multi-sensory imitation learning: \textit{Modality Temporality}. 

@@ -1,0 +1,317 @@
+{
+  "markdown": "out/papers/2410.14002/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 12,
+    "spurious_content": 18,
+    "wrong_text": 13,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious duplicate 'Abstract' heading inserted before the AMS classification line; the page has no such heading."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The 'Keywords:' label appears twice, once as a heading and once in italics, but only once on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page range in the abstract citation is garbled differently from the page. The extraction has '307ˆ a € “309' with stray spaces, and the page shows '307â€“309'."
+        }
+      ],
+      "analysis": "The title, authors, date, abstract, keywords, AMS classification and introduction text are all present and in the right order. There are three problems. First, a second 'Abstract' heading is inserted before the AMS classification line, and the page has no such heading. Second, the keywords line gets a 'Keywords:' heading and then repeats 'Keywords:' in italics, so the label appears twice and the page shows it once. Third, the page prints the page range as 'â€“' mojibake ('307â€“309'), but the extraction renders it as 'ˆ a € “', which differs from the page and adds stray spaces. Math and citations are otherwise fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "The extraction's paragraphs match the page text in content and order. This covers the opening fragment, the Bayesian R² paragraphs, the rstantools paragraph, the outline paragraph, and the start of the Background section with its formula. The math is rendered correctly, including u_{m_3} as printed. The only difference is that the heading omits its section number '2', which is trivial. The grammatical oddity 'Finally, in section 6 offers' is also on the page. I found no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The citation \"(see McCulloch et al., 2008,\" is missing before \"Chapter 7)\". The extraction reads \"extra parameters φ Chapter 7)\" with an unmatched parenthesis."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number \"2.1\" is missing from the heading \"Parameter estimation\"."
+        }
+      ],
+      "analysis": "The extraction matches the page in equations (1)-(4), the spline definition, the likelihood and the overall reading order. There are two differences. The sentence after eq. (4) reads \"...extra parameters φ Chapter 7).\" The page has \"(see McCulloch et al., 2008, Chapter 7)\", so the citation text is dropped and the closing parenthesis is left unmatched. The heading is \"### Parameter estimation\", but the page shows \"2.1 Parameter estimation\", so the section number is lost.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The argmax penalised likelihood display equation appears twice, but the page shows it once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The cross-reference \"(2)\" after \"wiggliness measure as in\" is missing, so the sentence reads \"as in and\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number \"2.2\" is missing from the heading \"Classical coefficient of determination\"."
+        }
+      ],
+      "analysis": "The table, the paragraphs, equation (5) and the heading all match the page. Two differences: the extraction repeats the argmax display equation twice, and it drops the reference number \"(2)\" from \"wiggliness measure as in (2)\", leaving a dangling \"as in\" with nothing after it. The heading is shown as \"### Classical coefficient of determination\" without its \"2.2\" number, which is a minor omission.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The estimator formula \\widehat{\\boldsymbol{\\beta}}=(X^T X)^{-1}X^T y is duplicated back to back in the extraction. The page shows it once."
+        }
+      ],
+      "analysis": "The extraction matches the page in text, equations and reading order, with one exception. The formula for \\widehat{\\beta} = (X^T X)^{-1} X^T y appears twice in a row, once inline after 'and' and again immediately before 'is the least squares...'. The page shows it only once. All the equations (6)–(9) and the remaining text are present and correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Citation truncated: \"(Gelman and Pardoe, \" lacks the year \"2006)\" that appears on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphenation and whitespace: \"coefficient of de-\\n termination\" should read \"determination\"."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated tilde-y/tilde-b tokens (e.g. \"\\tilde{y}\\tilde{y}\", \"\\tilde{b}\\tilde{b}\") appear in the text, which the page does not show."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Section numbers 2.3, 3 and 3.1 are missing from the headings."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and order. It has four defects. The citation \"(Gelman and Pardoe, 2006)\" is cut off after the comma, so \"2006)\" is missing. \"coefficient of de-\\n termination\" keeps a line-break hyphen. The symbol \\tilde{y} is duplicated in several places, in the text before \"for the response vector\" and in other later passages. The page also prints \"posteior\", which the extraction reproduces faithfully. Section numbers are missing from the headings (2.3, 3, 3.1), which is a minor omission.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Display equations (TSS definition, residual definition, RSS definition, eq. (11), ESS definition) are each emitted twice, though the page shows each once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Inline math (ȳ definition, TSS/RSS symbols in running text) is repeated twice back to back, though the page shows each once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Section number '3.2' is missing from the heading 'New definition of Bayesian R^2'."
+        }
+      ],
+      "analysis": "The page text and formulas are all present and in the right order. The extraction duplicates nearly every formula, including the TSS, RSS, ESS and eq. (11) displays and the inline TSS, RSS and ȳ expressions. The page shows each of these once. The heading '3.2' number is missing, but the heading text is present. The duplicated formulas are spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (12) is duplicated in the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Inline math ESS_1 and RSS_0 expressions are duplicated, in 'Here, ESS_1... represents', 'In other words, ESS_1', and 'RSS_0 ... can be decomposed'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Cross-references are missing: 'conditional variance (4)', 'Appendix B', and 'posterior distribution (5)'. The text reads 'see for de- tails'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphens remain in 'de- tails' and 'non- negative'. A space is also missing after the inline math in 'R^2proposed'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '4' is missing from the heading 'Partial R-squared'."
+        }
+      ],
+      "analysis": "The extraction has several differences from the page. (1) Equation (12) appears twice. (2) Inline expressions such as ESS_1 and RSS_0 are duplicated. (3) The cross-references are missing: '(4)', 'Appendix B', and '(5)' are dropped, leaving 'see for de- tails' and 'from the posterior distribution' with no reference. The line-break hyphen in 'de- tails' and 'non- negative' is left in. (4) The section number '4' is missing from the heading 'Partial R-squared'. (5) Spacing is missing in 'R^2proposed'. (6) The conditional variance reference '(4)' is dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Inline and display formulas are duplicated (RSS term, ESS1 term, both ratio displays), producing spurious repeated content."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray 'y' appears after 'n=200' in the Application paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The f1(u) formula is rendered as plain text, '𝖿1(u)=2250(20u11(1−u)6+u(1−u)103)−34'. Exponents are lost and the fraction 3/4 reads as '34'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The R code block at the bottom of the page (n <- 200, u1 <- runif..., dat$y <- rnbinom...) is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading '5 Application' is shown as '## Application', so the section number 5 is lost."
+        }
+      ],
+      "analysis": "The extraction repeats each formula twice. Examples are the RSS term in the first bullet, the ESS1 term in the second bullet, and both displayed ratios. It also has a stray 'y' after 'n=200' and garbled plain-text math for f1(u), where the fraction 3/4 is flattened to '−34' and the exponents are lost. The R code block at the bottom of the page is missing. The remaining text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The code block with library(\"rstanarm\") and the fit0, fit1 and fit2 model-fitting calls (stan_glm, stan_glmer, stan_gamm4) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The code block `mean(bayes_R2_partial(fit2, term=\"x1\"))` and its output `[1] 0.5641814` is missing. The following text refers to this result."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading number \"6\" is missing from \"Conclusion\"."
+        }
+      ],
+      "analysis": "The extraction has the prose, the figure caption and the heading. It omits the two code blocks. The first has the library call and the three model-fitting calls. The second is `mean(bayes_R2_partial(fit2, term=\"x1\"))` with its output `[1] 0.5641814`. The extraction also gives the heading as \"Conclusion\" without the section number 6, which is a minor point. Reading order is fine: the figure comes first, then the text. The caption's position is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Missing space after inline math: \\(R^{2}\\)remains, \\(R^{2}\\)has, \\(R^{2}\\)as, \\(R^{2}\\)provides and \\(R^{2}\\)based run into the following word, but the page has a space."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Underscores are missing from the code names: 'bayes R2' and 'bayes R2 partial' appear where the page shows bayes_R2 and bayes_R2_partial."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' section heading is marked up as a list item ('* References') rather than a heading."
+        }
+      ],
+      "analysis": "The body text, supplementary material paragraph and all seven references are present and in the right order. The extraction has three defects. It drops the space after inline math, giving \\(R^{2}\\)remains, \\(R^{2}\\)has, \\(R^{2}\\)as, \\(R^{2}\\)provides and \\(R^{2}\\)based. It loses the underscores in the function names bayes_R2 and bayes_R2_partial, which the page shows, so they read 'bayes R2' and 'bayes R2 partial'. It also renders the 'References' section heading as a bullet item, '* References', rather than a heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The appendix heading's section letter 'A' is missing. The page shows 'A Decomposition of total sum of squares of predictive deviations', but the extraction gives only the title text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In the Piepho entry, the superscript in (r²) is rendered as 'r 2' with stray spaces and no superscript markup."
+        }
+      ],
+      "analysis": "The eleven references match the page in order and content, including the italic titles. In the Piepho entry, the superscript in (r²) is rendered as 'r 2' with spaces. This is a small formatting artifact. The page's last item is the appendix heading 'A Decomposition of total sum of squares of predictive deviations'. The extraction keeps the heading text and marks it as a heading, but it drops the section label 'A'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The first multi-line equation (y~_i - ȳ~ decomposition) appears twice in the extraction, but the page shows it only once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The first line of the final expectation equation is output as garbled plain Unicode text (e~i(𝐱i,𝜷,𝐛~,𝜸)−1n∑j=1n...) instead of proper LaTeX. It is not rendered as math, and the fractions and sums are flattened."
+        }
+      ],
+      "analysis": "The page shows each equation once. The extraction duplicates the first display (the y-tilde decomposition) and the sum-of-squares display. It repeats the first equation block twice in a row, which is spurious. It also gives the first expectation line in the last display as raw Unicode text (e~i(𝐱i,...)) instead of LaTeX, with a garbled form. The remaining content matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The TSS derivation equation block appears twice in a row, but the page shows it only once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The RSS equation block ('we have ...') appears twice in a row, but the page shows it only once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading omits the section letter 'B' shown on the page ('B Relation with the Gelman et al. (2019) R^2')."
+        }
+      ],
+      "analysis": "The page shows each equation block once. The extraction repeats every display equation twice: the TSS block, the 'Since' block (this one appears once, not twice), the RSS block and the final Var block (this one also appears once). The TSS and RSS blocks are duplicated verbatim. The heading is missing its 'B' section letter, and the extraction gives it as an unnumbered '##' heading. The math content otherwise matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The RSS equation after 'Therefore,' appears twice; the page shows it once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The residual equation ẽ_{0,i}(x_i,β)=ỹ_i−μ_0(x_i,β) at the end appears twice; the page shows it once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading is missing its 'C' section number.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has one RSS equation after 'Therefore,'. The extraction gives that equation twice, which is spurious. The extraction also gives the final equation, the residuals for the reduced model, twice. The rest matches the page: the R²_Bayes derivation, the Gelman et al. statistic, var_fit, var_res, and the section heading. The heading 'C Decomposition of residual sum of squares' is rendered as a '##' heading without the 'C' letter, a minor point. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The equation e_tilde_{0,i} = e_tilde_i + (mu - mu_0) appears twice in the extraction but only once on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The RSS_0 derivation block (RSS_0 = E[...] = RSS + sum...) appears twice in the extraction but only once on the page."
+        }
+      ],
+      "analysis": "The page shows each equation once. The extraction duplicates two of them. The residual relation (e_tilde_{0,i} = e_tilde_i + (mu - mu_0)) appears twice. The RSS_0 derivation block also appears twice. The remaining content matches the page, including the mu_0(x_i, beta, gamma) quirk in the cross term, which is also on the page.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 16,
+    "extracted": 16,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 15,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

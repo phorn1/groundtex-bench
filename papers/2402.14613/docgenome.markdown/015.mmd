@@ -1,0 +1,71 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+\begin{algorithm}
+	\caption{Compute many $\phi$-products satisfying conjugate cancellation for fixed $\alpha,\beta\in\FFA_q(m)\times\FFA_q(n)$}\label{Alg:compute-many-phi-products}
+	\begin{algorithmic}[1]
+		\Require $m,n,k\in\NN$, polynomials $f,g\in\FF_q[X]$ with $\deg(f) = m$, $\deg(g)=n$.
+		\Ensure $\phi_1,\dots,\phi_k\in\FF_q[X,Y]$ that satisfy conjugate cancellation on $(\alpha,\beta)$, where $\alpha$ is a root of $f$ and $\beta$ is a root of $g$.
+		\While{$k>0$}
+			\State Select $\phi\in\FF_q[X,Y]$ uniformly random with $\deg_X(\phi) < m$ and $\deg_Y(\phi) < n$.
+			\State Obtain coefficient polynomials $\psi_0,\dots,\psi_{n-1}$ and $\chi_0,\dots,\chi_{m-1}$ from $\phi$.
+			\State Call \Cref{alg:verify-field-estension} with inputs $f$ and $\psi_0,\dots,\psi_{n-1}$.
+			\State Call \Cref{alg:verify-field-estension} with inputs $g$ and $\chi_0,\dots,\chi_{m-1}$.
+			\If{both calls return True}
+				\State $\phi_k = \phi$
+				\State $k\gets k-1$
+			\EndIf
+			\EndWhile
+		\State\Return $\phi_1,\dots,\phi_k$.
+	\end{algorithmic}
+\end{algorithm}
+
+\caption{Compute many $\phi$-products satisfying conjugate cancellation for fixed $\alpha,\beta\in\FFA_q(m)\times\FFA_q(n)$}
+
+It is also possible to formulate the test for conjugate cancellation using matrices. This test, however, is slower than the one given above due to the relatively high cost of matrix-matrix multiplication. We  mention it here for its illustrative nature.
+
+Assume again that we want to show conjugate cancellation for $(\alpha,\beta)\in\FFA_q(m)\times\FFA_q(m)$ for a $\phi$-product given by
+
+
+\[
+	\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^iY^j = \sum_{i=0}^{m-1} \chi_i(Y)X^i = \sum_{j=0}^{n-1} \psi_j(X)Y^j\in\FF_q[X,Y].
+\]
+
+
+The so-called Petr--Berlekamp matrix $A\in\FF_q^{m\times m}$ (see e.g., \cite[Chapter 14.8]{vonzurgathen2013ModernComputerAlgebra}) is the matrix representation of the Frobenius automorphism in the ordered $\FF_q$-basis $(1,\alpha,\dots,\alpha^{m-1})$ of $\FF_{q^m}$. Let $x_j\in\FF_q^m$ be the representation of $\psi_j(\alpha)$ in that basis. Clearly, 
+
+\[x_j = (c_{0j}, c_{1j},\dots,c_{m-1,j})^T. \]
+
+ The equation $\psi_j(\alpha)^{q^d} = \psi_j(\alpha) $ holds if and only if $A^dx_j = x_j$.
+Collecting the coefficients of $\phi$ into the matrix $C_\phi = (c_{ij})_{ij}\in\FF_q^{m\times n}$, the $j$-th column of $C_\phi$ is given by $x_j$. Therefore, the equation $(A^d-I)C_\phi = 0$ holds if and only if all coefficient polynomials $\psi_j(X)$ satisfy $\psi_j(\alpha) \in \FF_{q^d}$.
+Analogously let $B$ the $n\times n$ Petr--Berlekamp matrix with respect to the ordered basis $(1,\beta,\dots,\beta^{n-1})$. With this, the following proposition is an immediate consequence of \Cref{Cor:Conj-Cancel-nice-coeffs}.
+
+
+	Let $m,n$ be integers with $\gcd(m,n) = 1$ and $\phi,C_\phi,A,B$ be defined as above. Then the $\phi$-product satisfies conjugate cancellation on the conjugates of $\alpha$ and $\beta$ if and only if
+	
+
+\begin{enumerate}
+		\item $(A^{m/p}-I)C_\phi \neq 0$ for all prime divisors $p$ of $m$,
+		\item $(B^{n/p}-I)C_\phi^T \neq 0$ for all prime divisors $p$ of $n$.
+	\end{enumerate}
+
+
+	Let $q = 3$.  We want to construct irreducible polynomials from $f = x^4+x^2+2$ and $g = x^3+2x+1$. This leads to the Petr--Berlekamp matrices
+	
+
+\[A = \begin{pmatrix}
+		1 & 0 & 2 & 0 \\
+		0 & 0 & 0 & 2 \\
+		0 & 0 & 2 & 0 \\
+		0 & 1 & 0 & 0
+	\end{pmatrix}
+	\quad\text{and}\quad
+	B = \begin{pmatrix}
+		1 & 2 & 1 \\
+		0 & 1 & 1 \\
+		0 & 0 & 1
+	\end{pmatrix}.\]

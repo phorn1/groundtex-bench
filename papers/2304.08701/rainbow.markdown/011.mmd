@@ -1,0 +1,25 @@
+either from the historical data or from the domain knowledge. Typically we would assume \(\rho<1\)such that the measurement error has a smaller variance than the signal variance. 
+
+The setting of \(\bm{R}_{i}\) can also be specified flexibly. If historical data are available, \(\bm{R}_{i}\) can be set as the estimated correlation matrix of \(\bm{\beta}^{(i)}\). Otherwise, we can use the correlation matrix in  Joseph ( 2006 ) and  Kang and Joseph  ( 2009 ), which is targeted for factorial design. Specifically, let \(\bm{\beta}\) be the unknown coefficients of the linear regression model and the prior distribution is \(\bm{\beta}\sim N(\bm{0},\tau^{2}\bm{R})\).
+ For 2-level factor coded in \(-1\)and 1,
+  Joseph  ( 2006 ) suggests that \(\bm{R}\) is a diagonal matrix and the priors for individual \(\beta_{j}\) is 
+
+\[\beta_{0}\sim N(0,\tau^{2}),\] (28) \[\beta_{j}\sim N(0,\tau^{2}r),\qquad i=1,\ldots,p,\] \[\beta_{j}\sim N(0,\tau^{2}r^{2}),\qquad i=p+1,\ldots,p+\binom{p}{ 2},\] \[\vdots\] \[\beta_{2^{p}-1}\sim N(0,\tau^{2}r^{p}),\]  where \(\beta_{j}\)\(i=1,\ldots,p\) are main effects, \(\beta_{j}\)\(j=p+1,\ldots,p+\binom{p}{2}\)
+
+are 2-factor-interactions and up to the \(p\)-factor-interaction \(\beta_{2^{p}-1}\). The variance of \(\beta_{j}\) decreases exponentially with the order of their corresponding effects by \(r\in(0,1)\), thus it incorporates the
+ _ effects hierarchy principle_  ( Wu and Hamada ,  2011 ).  Joseph  ( 2006 ) showed that if \(\bm{f}(\bm{x})\)contains all the
+ \(2^{p}\)effects of all \(p\) orders, \(\tau^{2}\bm{R}\) can be represented alternatively by Kronecker product as \(\tau^{2}\bm{R}=\varsigma^{2}\bigotimes_{j=1}^{p}\bm{F}_{j}(x_{j})^{-1}\bm{\Psi }_{j}(x_{j})(\bm{F}_{j}(x_{j}))^{-1}\). The model matrix for the 2-level factor and the correlation matrix are 
+
+\[{\bm{F}_{j}(x_{j})}=\left(\begin{array}[]{cc}1&-1\\ 1&1\end{array}\right)\;\;\textrm{and}\;\;\bm{\Psi}_{j}(x_{j})=\left(\begin{ array}[]{cc}1&\zeta\\ \zeta&1\end{array}\right).\] (29)  
+
+To keep the two different presentations equivalent, let \(\zeta=\frac{1-r}{1+r}\)and \(\tau^{2}=(\frac{1+\zeta}{2})^{p}\varsigma^{2}\). For the mixedlevel of 2- and 3-level experiments,  Kang and Joseph  ( 2009 ) have extended the 2-level case to the format 
+
+\[\tau^{2}\bm{R}=\varsigma^{2}\bigotimes_{j=1}^{p_{2}+p_{3,c}+p_{3,q}}\bm{F}_{j} (x_{j})^{-1}\bm{\Psi}_{j}(x_{j})(\bm{F}_{j}(x_{j})^{-1})^{\prime},\] (30)  
+
+where \(p_{2}\) is the number of 2-level factors, \(p_{3,c}\) is the number of 3-level qualitative (categorical) factors, and \(p_{3,q}\) is the number of 3-level quantitative factors. For all the 3-level factors, the model matrix is 
+
+\[{\bm{F}_{j}(x_{j})}=\left(\begin{array}[]{ccc}1&-\sqrt{\frac{3}{2}}&\sqrt{ \frac{1}{2}}\\ 1&0&-\sqrt{2}\\ 1&\sqrt{\frac{3}{2}}&\sqrt{\frac{1}{2}}\end{array}\right).\] (31)  
+
+An isotropic correlation function is recommended for the 3-level qualitative factors and a Gaussian correlation function for quantitative factors. Thus, the correlation matrices for the 3-level qualitative and quantitative factors are 
+
+\[{\bm{\Psi}_{j}(x_{j})}=\left(\begin{array}[]{ccc}1&\zeta&\zeta\\ \zeta&1&\zeta\\ \zeta&\zeta&1\end{array}\right)\;\;\textrm{and}\;\;\bm{\Psi}_{j}(x_{j})=\left( \begin{array}[]{ccc}1&\zeta&\zeta^{4}\\ \zeta&1&\zeta\\ \zeta^{4}&\zeta&1\end{array}\right),\] (32)  

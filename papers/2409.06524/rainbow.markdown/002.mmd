@@ -1,0 +1,30 @@
+## The VELO cluster-finding algorithm on FPGAs 
+
+The LHCb Vertex Locator (VELO) is composed of 26 layers of silicon sensors, for a total of \(\sim\)41M digital pixels, with pitch of 55 \(\mu\)m. A real-time bi-dimensional cluster-finding algorithm (RetinaClustering [5, 6]) has been developed and deployed on the Tell40 readout boards [7] of the VELO detector. Pixels are read out in groups of 2 × 4 pixels (SuperPixels, SP). Isolated SPs are resolved very quickly with a LookUp Table. Neighboring active SPs are grouped together in a matrix-filling process and then resolved in a fully parallel way. The clustering algorithm has been implemented in pure VHDL. The cluster-finder firmware design is composed of four main stages, concisely shown in Figure 1. 
+
+Figure 1: Key components of the VELO RetinaClustering firmware. Input SPs are decoded and flagged as isolated or not. Then two switch components arrange SPs by sensor and isolation flag. In the next stage the SPs are processed and RetinaClusters (RC) are reconstructed. At the end, all the RC are encoded and sent to the output. 
+
+## Hit counters as proxies to monitor the luminous region parameters 
+
+A real-time monitoring of the luminosity and the luminous region parameters at the LHCb interaction point is relevant for two main reasons: 
+
+
+* ** Luminosity levelling** : Online luminosity estimation is needed as feedback to the LHC allowing for stable and safe experimental running conditions 
+* ** Real-time alignment** : Knowledge of beamspot position is relevant for the experiment triggering operations 
+
+The occupancy on the VELO sensors depends on the rate of collisions _ i.e._  on luminosity, and on the luminous region spatial parameters. Thus, counting the number of hits provides a powerful tool to perform a real-time diagnostic of the luminous region. 
+
+Thanks to the high granularity of the VELO detector, the occupancy on its sensors is expected to be highly linear with the instantaneous luminosity ([8], Figure 5.6). Thanks to the implementation of the bidimensional clustering architecture on the readout boards of the VELO, the particle hits on the VELO are available at the very first stage of the DAQ chain. 
+
+A set of _ luminosity counters_  has been implemented on the readout boards of the VELO. On each sensor, a selection region is defined as shown in Figure 2a. Linearity of such luminosity counters has been demonstrated up to average number of collisions \(\mu\sim 6\)during dedicated calibration runs. For
+ higher values of \(\mu\), non-linear effects may arise, due to the FPGA-based clustering algorithm, and to the physical overlap of particle hits on the sensors. Counters divided per each colliding bunch and averaged in time have been implemented directly in the FPGA: 1) Averaged counters as feedback to the LHC beam control, readout once every 3 s; 2) Per bunch-crossing-identifier counters as feedback to the LHC injection operations, integrated over 40 s of data taking. 
+
+Figure 2b shows the schematics of the firmware implemented to compute in real-time the hits counters. 
+
+## Measuring the instantaneous luminosity 
+
+The instantaneous luminosity is computed by measuring both the fraction of events with no hits ( _logZero_ method) and the average occupancy ( _average_  method) in each selection region. 
+
+Any luminosity counter needs to be calibrated in order to infer the instantaneous luminosity starting from the counter rate. This is done by measuring the _ visible cross-sections_ \(\sigma_{\text{vis}}\) via dedicated calibration runs called van der Meer (vdM) scanss [9]. The instantaneous luminosity \(\mathcal{L}_{\text{inst}}\) is related to the mean number of _ visible interactions_ \(\mu_{\text{vis}}\) by \(\mathcal{L}_{\text{inst}}=N_{\text{bb}}\dfrac{\mu_{\text{vis}}}{\sigma_{\text{ vis}}}f_{\text{LHC}}\), where \(N_{\text{bb}}\) is the number of colliding bunches and \(f_{\text{LHC}}=11.245\,\text{kHz}\)vis
+is the LHC revolution frequency. The visible cross-section is a property specific
+ 

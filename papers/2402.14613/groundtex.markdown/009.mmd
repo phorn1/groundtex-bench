@@ -1,0 +1,31 @@
+## 3 Characterization and construction of diamond products satisfying conjugate cancellation
+
+Theorem 2.12 and Corollary 2.13 show that the factorization of composed products can be explicitly determined if the diamond product satisfies conjugate cancellation. In this section, we give several criteria that ensure that a diamond product satisfies conjugate cancellation. Via Theorem 2.12, this can then for example be used to explicitly construct many irreducible polynomials. We give concrete examples later in this section.
+
+We study a natural choice of diamond products, namely diamond products that are described by bivariate polynomials over $\mathbb{F} _q$, so-called $\phi$-products. More precisely, we call a diamond product $\diamond:\mathcal A \times\mathcal B \rightarrow\overline{\mathbb{F}} _q$ a $\phi$-product, if there is a $\phi\in\mathbb{F} _q[X,Y]$ such that
+
+$$\alpha\diamond\beta= \phi(\alpha,\beta)$$
+
+for all $(\alpha,\beta)\in\mathcal A \times\mathcal B $. Conversely, every polynomial $\phi\in\mathbb{F} _q[X,Y]$ induces a diamond product on $\overline{\mathbb{F}} _q\times\overline{\mathbb{F}} _q$. These products were already studied in [4, 17]. Algorithms for computing composed products based on $\phi$-products can be found in [5, 3]. It is a natural question which choices of $\phi$ yield diamond products satisfying conjugate cancellation.
+
+In this section, it is advantageous to represent the polynomials $\phi\in\mathbb{F} _q[X,Y]$ in the following general form:
+
+$$\phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y),$$
+
+where $u_s\in\mathbb{F} _q[X]$ and $v_s\in\mathbb{F} _q[Y]$ are polynomials. This representation generalizes many forms of polynomial representation. For example, let $m,n$ be arbitrary integers and consider the following three representations:
+
+$$\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^iY^j = \sum_{i=0}^{m-1} \chi_i(Y)X^i = \sum_{j=0}^{n-1} \psi_j(X)Y^j$$
+
+for some coefficients $c_{ij}\in\mathbb{F} _q$, and coefficient polynomials $\chi_i\in\mathbb{F} _q[Y]$ and $\psi_j\in\mathbb{F} _q[X]$ defined in the obvious way. All three of them are instances of (3.1). For example, we obtain the last one by letting $r = n$, $v_s(Y) = Y^{s-1}$, and $u_s(X) = \sum_{i=0}^{m-1} c_{i,s-1}X^i$ for $s = 1,\dots,n$.
+
+The main advantage that comes with (3.1) is that the coefficient polynomials can be chosen flexibly. Ultimately, this leads to the applicability of our methods to other classes of polynomials, e.g., $\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^{q^i}Y^{q^j}$, which are the subject of Section 4.
+
+### 3.1 Two key lemmas
+
+We now consider the following question: When does the $\phi$-product of a given $\phi\in\mathbb{F} _q[X,Y]$ satisfy conjugate cancellation on $\mathcal A^{\textnormal{p}} _m\times\mathcal B^{\textnormal{p}} _n$? In other words, we need to check if for every $k$ with $\gcd(m,n)\mid k$ it holds that
+
+$$\begin{aligned}\phi(\alpha,\beta) = \phi(\alpha^{q^k},\beta) &\implies\alpha= \alpha^{q^k}, \\ \phi(\alpha,\beta) = \phi(\alpha,\beta^{q^k}) &\implies\beta= \beta^{q^k}\end{aligned}$$
+
+where $(\alpha,\beta)\in\mathcal A^{\textnormal{p}} _m\times\mathcal B^{\textnormal{p}} _n$. In some of the later proofs we consider only (3.2). We refer to this as the right-sided conjugate cancellation, as we cancel out the argument on the right-hand side. It is clear from the symmetry in the representation (3.1) that analogous statements can be proven for (3.3) as well by switching the roles of $u_s$ and $v_s$.
+
+The following Lemma generalizes [15, Lemma 8].

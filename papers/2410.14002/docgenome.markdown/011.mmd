@@ -1,0 +1,39 @@
+In this work, we provided a clear decomposition of the total sum of squares of posterior predictive variations into explained and unexplained components, allowing us to naturally define Bayesian $R^2$   as the ratio of explained variations to total variations. This approach provides a more consistent, applicable and interpretable measure of model fit for complex modelling
+scenarios such as GAMMs. By integrating these advancements, the Bayesian $R^2$
+provides a promising method for accurately assessing goodness of fit across a wide range of statistical models.
+
+\begin{description}
+
+\item[Implementation of Bayesian R-squared for GAMMs:] A supplementary file provides code for an updated version of the \texttt{bayes\_R2} function in the \texttt{rstantools} package, extending its applicability to GLMMs and GAMMs via the model fitting functions from the \texttt{rstanarm} package, and introduces a new function, \texttt{bayes\_R2\_partial}, for calculating partial Bayesian  $R^2$, with applications. (PDF)
+
+\end{description}
+
+\section{Decomposition of total sum of squares of predictive deviations}
+
+Since
+
+
+\begin{align*}
+  \tilde{y}_i - \bar{\tilde{y}} &= \left( \left( \tilde{y}_i - \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) \right) - \frac{1}{n} \sum_{j=1}^{n} \left( \tilde{y}_j - \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right) \right) \\
+  &+  \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)\\
+  &= \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}) \right) \\
+  &+  \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right),
+\end{align*}
+
+
+we have
+
+
+\begin{align*}
+  \sum_{i=1}^{n} \left( \tilde{y}_i - \bar{\tilde{y}} \right)^2 &= \sum_{i=1}^{n} \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2 \\
+ &+ \sum_{i=1}^{n} \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right)^2 \\
+ &+ 2  \sum_{i=1}^{n} \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb}) \right) \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) \right).
+\end{align*}
+
+
+The fact that
+
+
+\[
+  \EE\left[  \tilde{y}_i \big| \by, \bX, \tilde{\bb}, \btheta \right] = \EE\left[  \tilde{y}_i \big| \bx_i,\bbeta, \tilde{\bb}, \bgamma \right] = \mu(\bx_i,\bbeta, \tilde{\bb}, \bgamma)
+\]

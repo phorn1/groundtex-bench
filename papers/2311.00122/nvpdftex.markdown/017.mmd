@@ -1,0 +1,11 @@
+<graphics>
+
+Figure 2: SBM (top left) with two communities and 50 nodes. All cliques have 10 nodes, but the "mixed" clique (top right) is anomalous while the "pure" cliques (bottom) are very likely to appear randomly.
+
+models such as the homogeneous Erdős-Rényi (ER) model. For example, a given network is deemed to exhibit small-world property or community structure if the metric exceeds benchmarks based on the ER model. This has led to an undesirable situation where existing methods have little consideration of the uncertainty and statistical significance of the metric being used.
+
+Consider the anomalous clique detection problem, where we want to determine whether a given network contains an anomalous clique. A clique is a fully connected subgraph where all node pairs are connected (Fig. 2). Note that cliques can form randomly, e.g., a network generated from the ER model contains a clique with 2log<sub>1_/p_</sub>(_n_) nodes almost surely [13]. The goal here is to detect _anomalous_ cliques that are very unlikely to appear randomly. This is a famously well-studied problem under the homogeneous ER model [3, 24]. However, the existing methods are based on the premise that in order to determine whether a clique is anomalous, we only need to consider the size of the clique. While this premise is true for the ER model, it does not carry over to even the simplest inhomogeneous models. To illustrate this, 10000 networks were generated from a toy SBM (Fig. 2, top left) with two communities (red and blue) of 25 nodes each, where intra-community edges and inter-community edges appear with a probability of 0.8 and 0.1, respectively. None of these graphs contained a 10-node "mixed" clique consisting of five red nodes and five blue nodes (Fig. 2, top right), but 87% of them contained at least one 10-node "pure" clique consisting entirely of red nodes or blue nodes (Fig. 2, bottom). A 10-node mixed clique is, therefore, highly anomalous for this benchmark model, but a 10-node pure clique is not. Even in this simple model, it is impossible to determine whether a clique is anomalous by only looking at its size. Thus, the very premise of the existing methodology fails to generalize to statistical models beyond the ER model.
+
+Two other related threads in the literature are on using scan statistics and spectral
+
+17

@@ -1,0 +1,25 @@
+6 ROBUST BAYESIAN TENSOR FACTORIZATION WITH ZERO-INFLATED POISSON MODEL AND CONSENSUS AGGREGATION
+
+<graphics>
+
+Figure 1. Overview of the consensus meta-analysis approach discussed in Section
+
+3.4 for the 3-way tensor X.
+
+\(\text{ELBO}(q(Z))=\int q(Z)log\left(P(Z,\mathcal{X},\mathcal{H})\right)dZ-\int q(Z)log\left(q(Z)\right)dZ\)(3.19)
+
+\(=E_{q(Z)}[log\left(P(\mathcal{X},Z,\mathcal{H}\right)]-E_{q(Z)}[logq(Z)].\)(3.20)
+
+The evidence lower bound serves as a transformative tool that converts intractable inference problems into optimization problems that can be tackled using gradient-based methods [5].
+
+Coordinate ascent algorithms are frequently employed in maximizing the evidence lower bound (ELBO)[5, 39]. However, these algorithms require tedious gradient calculations and may not scale well for very large datasets [18, 34]. Closed-form coordinate-ascent updates are applicable to conditionally conjugate exponential family models, but they necessitate analytic computation of various expectations for each new model[18, 34].
+
+Stochastic Variational Inference (SVI) [18] offers a more efficient algorithm by incorporating stochastic optimization [35]. This technique involves utilizing noisy estimates of the gradient of the objective function. To maximize the evidence lower bound (ELBO), we employ a stochastic optimization algorithm known as the _Black Box Inference Algorithm_ [34]. This algorithm operates by stochastically optimizing the variational objective using Monte Carlo samples from the variational distribution to compute the noisy gradient (see Section 2, [34] for details). By doing so, it effectively alleviates the burden of analytic computations and provides a more efficient approach to ELBO maximization.
+
+## 3.4. Generic consensus-based tensor factorization.
+
+Selecting the number of components in tensor factorization is challenging [24, 1]. The dependence on initial guesses for latent factors can lead to substantially different factor sets across repeated runs, making it difficult to interpret the results [24, 1, 41]. We typically select the minimum value of _R_ in Eqn. (3.9) that maximizes the explained variance of the approximation, defined as follows:
+
+(3.21) \(\text{explained variance}=1-\frac{||\mathcal{X}-\tilde{\mathcal{X}}||_F}{||\mathcal{X}||_F}.\)
+
+Our goal is not solely to improve the explained variance, but also to ensure the interpretability and stability of the factors. We generalize the consensus meta-analysis approach, which has been previously used for matrix factorization [25], and include novel techniques to enhance the stability.

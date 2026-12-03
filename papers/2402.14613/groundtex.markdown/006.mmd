@@ -1,0 +1,37 @@
+### 2.1 Irreducible diamond products of polynomials
+
+In order for the composed product of the minimal polynomials of $\alpha\in\mathcal{F} _q(m)$ and $\beta\in\mathcal{F} _q(n)$ to be irreducible, it is necessary that $\gcd(m,n)=1$, since $\alpha\diamond\beta\in\mathbb{F} _{q^{\operatorname{lcm} (n,m)}}$. The results from [4, 15, 8, 9] show that conjugate cancellation is a sufficient condition for constructing irreducible polynomials using diamond products. Theorem 2.5 implies that it is a necessary condition as well:
+
+**Corollary 2.6**. *Let $\gcd(m,n)=1$. Then a diamond product satisfies conjugate cancellation for $\alpha\in\mathcal{F} _q(m)$ and $\beta\in\mathcal{F} _q(n)$ if and only* $\alpha\diamond\beta\in\mathcal{F} _q(mn)$.
+
+*Proof*. The statement is a direct consequence of Theorem 2.5, since in this case only one orbit exists and $r=mn$ satisfies $\operatorname{lcm} (r,m) = \operatorname{lcm} (r,n)=\operatorname{lcm} (m,n)$.
+
+In the following theorem we summarize the obtained results in the case $\gcd(n,m)=1$, leading to constructions of irreducible polynomials.
+
+**Theorem 2.7** (Generalized Brawley–Carlitz–Theorem). *Let $m,n\in\mathbb{N} $ and let $\diamond:\mathcal A \times\mathcal B \rightarrow\overline{\mathbb{F}} _q$ be a diamond product. Then the following statements are equivalent*:
+
+(*i) The element $\alpha\diamond\beta$ belongs to $\mathcal{F} _q(mn)$ for any $\alpha\in\mathcal A^{\textnormal{p}} _m$ and* $\beta\in\mathcal B^{\textnormal{p}} _n$.
+
+(*ii) The polynomial $f\diamond g$ is irreducible over $\mathbb{F} _q$ for any irreducible $f,g\in\mathbb{F} _q[X]$ with their zeros belonging to $\mathcal A^{\textnormal{p}} _m$ and $\mathcal B^{\textnormal{p}} _n$, resp*.
+
+(*iii) $\gcd(m,n) = 1$ and $\diamond$ satisfies conjugate cancellation on* $\mathcal A^{\textnormal{p}} _m\times\mathcal B^{\textnormal{p}} _n$.
+
+Next we present some observations on the factorization of irreducible composed products over intermediate fields. These results are motivated by the following lemma.
+
+**Lemma 2.8**. [10] *A polynomial $f\in\mathbb{F} _q[X]$ of degree $m = dk$ is irreducible over $\mathbb{F} _q$ if and only if there is a monic irreducible polynomial $f_0(X) = X^d + \sum_{j=0}^{d-1} v_jX^j$ over $\mathbb{F} _{q^k}$ such that $\mathbb{F} _q(v_0,\dots,v_{d-1}) = \mathbb{F} _{q^k}$ and*
+
+$$f(X) = \prod_{\mu=0}^{k-1}f_0^{(\mu)}(X) \in\mathbb{F} _{q^k}[X],$$
+
+*where $f_0^{(\mu)}$ is defined as*
+
+$$f_0^{(\mu)}=X^d + \sum_{j=0}^{d-1} v_j^{q^\mu}X^j.$$
+
+Observe, that the factorization (2.7) is clearly unique and if $\alpha\in\mathbb{F} _{q^m}$ is a zero of $f_0$, then
+
+$$f_0 = \prod_{j=0}^{d-1}(X-\alpha^{q^{kj}}) \in\mathbb{F} _{q^m}[X],$$
+
+that is, the zeros of $f_0$ are the conjugates of $\alpha$ over $\mathbb{F} _{q^k}$. Consequently, the zeroes of $f_0^{(\mu)}$ are the conjugates of $\alpha^{q^{\mu}}$ over $\mathbb{F} _{q^k}$ for every $0\leq\mu\leq k-1$. Further, note that any irreducible factor of $f$ in $\mathbb{F} _{q^k}[X]$ has degree $d$. The opposite is also true, any polynomial of degree $d$ dividing $f$ in $\mathbb{F} _{q^k}[X]$ is irreducible.
+
+It was already observed in [4] that if $f\in\mathbb{F} _q[X]$ is monic and reducible, i.e., $f = f_1\cdot f_2$ with $f_1,f_2\in\mathbb{F} _q$, the composed product with the monic polynomial $g\in\mathbb{F} _q[X]$ satisfies $f\diamond g = (f_1\diamond g)\cdot(f_2\diamond g)$. Using the lemma above, we can extend this idea to factorization over intermediate fields.
+
+**Theorem 2.9**. *Let $\gcd(m,n) = 1$, $k\geq1$ be a divisor of $m$ and $\ell\geq1$ be a divisor of $n$. Further, let $f,g\in\mathbb{F} _q[X]$ be monic irreducible polynomials with $\deg(f) = m$, $\deg(g) = n$ and $f = f_0^{(0)}\cdots f_0^{(k-1)} \in\mathbb{F} _{q^k}[X]$ and $g = g_0^{(0)}\cdots g_0^{(\ell-1)} \in\mathbb{F} _{q^\ell}[X]$. Then*

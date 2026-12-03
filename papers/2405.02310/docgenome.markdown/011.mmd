@@ -1,0 +1,98 @@
+To develop numerical simulations using~\eqref{eq:wave_eq_spherical},
+we discretize in space using the Finite Element method and use the generalized alpha scheme~\cite{generalized_alpha} to perform time stepping.
+After integration by parts and application of boundary conditions, we can write the equivalent weak formulation of~\eqref{eq:wave_eq_spherical} as: 
+
+
+\begin{equation}
+  \Prod{\frac{\partial^2 u}{\partial t^2}}{v} + b(u, v) = 0 \quad \forall v \in V,
+\end{equation}
+
+
+for a bilinear form~$b(\cdot,\cdot)$ and trial space~$V$: 
+
+
+\begin{eqnarray} \label{eq:wave_eq_spherical2}
+b(u,v) =  R^2 g \left(  (u-h_b) \frac{\partial u }{\partial \phi}    , \frac{\partial v}{\partial \phi}  \right) - R^2 g \frac{1}{\text{cos}^2 \phi_0}\left((u-h_b) \frac{\partial u }{\partial \lambda} , \frac{\partial v}{\partial \lambda}\right) \quad \forall v \in V,
+\end{eqnarray}
+
+
+Since we solve the whole Earth, there are no boundary conditions. 
+To alleviate encountered stability issues, we also introduce
+a non-zero dampening term of the form~$c \frac{\partial u}{\partial t}$, where
+
+
+\begin{equation}
+  c = c_0 \frac{h_0}{\min\{h_0, h_b\}},
+\end{equation}
+
+
+In deep regions of the ocean ($h_b \ll h_0$) we have~$c \approx 0$,
+while in the shallow waters ($h_b \approx h_0$) we have~$c \approx c_0$,
+meaning that the damping effect is only meaningful near the shores, where
+we encountered numerical instabilities.
+In the numerical experiments presented in the paper, we used~$c_0 = 5\times 10^{-4}$
+and~$h_0 = -5$.
+
+Applying the Bubnov-Galerkin method results in a semi-discrete formulation,
+
+
+\begin{equation}
+  M\ddot{\U} + C \dot{\U} + B \U = 0.
+  \label{eq:BG}
+\end{equation}
+
+
+The first term involves the mass matrix, the second term involves the damping matrix, and the last term involves the matrix of our bilinear form.
+The solution vector $\U$ contains the coefficients of the discrete solution~$u_h$. We use the generalized-$\alpha$ scheme with time step size $\tau$.
+We introduce the acceleration $\A = \ddot{\U}$ as well as we introduce the velocity $\V = \dot{\U}$. Using this notation, we can rewrite our problem (\ref{eq:BG}) into
+
+
+\begin{equation}
+  M\A + C\V + B\U = 0,
+\end{equation}
+
+
+The generalized-$\alpha$ method parameterized with
+$\alpha_1$, $\alpha_2$, $\beta$, $\gamma$
+involves the following sequence of steps 
+
+
+\begin{equation}
+M \A_{n + 1 - \alpha_1} + C\V_{n + 1 - \alpha_2} + B\U_{n + 1 - \alpha_f} = 0, \\
+\end{equation}
+
+
+where the symbols with fractional indices are defined as
+
+
+\begin{equation}
+\begin{aligned}
+\A_{n + 1 - \alpha_1} &= (1 - \alpha_1) \A_{n+1} + \alpha_m \A_n, \\
+\V_{n + 1 - \alpha_2} &= (1 - \alpha_2) \V_{n+1} + \alpha_f \V_n, \\
+\U_{n + 1 - \alpha_2} &= (1 - \alpha_2) \U_{n+1} + \alpha_f \U_n, \\
+\end{aligned}
+\end{equation}
+
+
+and new values of~$\V$, $\U$ are given by
+
+
+\begin{equation}
+\begin{aligned}
+\V_{n + 1} &= \V_n + \tau \left[(1 - \gamma)\A_n + \gamma \A_{n+1}\right], \\
+\U_{n + 1} &= \U_n + \tau \V_n + \frac{\tau^2}{2}\left[(1 - 2\beta)\A_n +\beta \A_{n+1} \right].
+\end{aligned}
+\end{equation}
+
+
+In the numerical tests, their values are
+
+
+\begin{equation}
+\begin{aligned}
+  \alpha_1 &= \frac{2\rho - 1}{\rho + 1}, \\
+  \alpha_2 &= \frac{\rho}{\rho + 1}, \\
+  \beta &= \frac{1}{4} (1 - \alpha_1 - \alpha_2)^2, \\
+  \gamma &= \frac{1}{2} - \alpha_1 - \alpha_2, \\
+\end{aligned}
+\end{equation}

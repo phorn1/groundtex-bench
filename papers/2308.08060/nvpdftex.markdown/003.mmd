@@ -1,0 +1,25 @@
+ROBUST BAYESIAN TENSOR FACTORIZATION WITH ZERO-INFLATED POISSON MODEL AND CONSENSUS AGGREGATION 3
+
+approximation can be concisely expressed as \(\tilde{\mathcal{X}}=[[A^{(1)},A^{(2)},\dots,A^{(N)}]].\) In this paper, we impose a non-negativity constraint on factors to improve their interpretability. The primary method for solving Eqn. (3.9) involves using the maximum likelihood estimation (MLE) approach, which entails minimizing the following error:
+
+(2.3) \(min_{A^{(1)},A^{(2)},\dots,A^{(N)}}||\mathcal{X}-\tilde{\mathcal{X}}||_F.\)
+
+Iterative algorithms such as multiplicative updates, alternating least, and gradient descent are commonly utilized for Eqn. (2.3) [1, 24, 41]. The MLE approach often assumes Gaussian noise [24, 41].
+
+## 3. Bayesian tensor factorization and consensus aggregation
+
+### 3.1. Bayesian Poisson tensor factorization.
+
+Traditional tensor factorization methods using MLE are unstable when applied to zero-inflated count data [10]. Bayesian Poisson Tensor Factorization (BPTF) extends the Poisson Matrix Factorization method to higher dimensions and utilizes Bayesian inference to obtain a point estimate and offers benefits such as uncertainty quantification, realistic noise assumptions, and principled inclusion of prior information [17, 19, 37, 44]. This section presents a general framework for BPTF with Variational Inference (VI) for high-dimensional count data. Let \(\mathcal{X}\in\mathbb{R}^{I_1\times I_2\dots\times I_N}\) be the observed count data drawn from the Poisson distribution and with the CP decomposition as given in Eqn. (3.9). Let \(I=i_1i_2\dots i_N\in\overline{I}=\{i_1i_2\dots i_N:1\le i_j\le I_j,1\le j\le N\}\), then
+
+(3.1) \(X_I\approx Poisson(\lambda_I)\text{where}\mathcal{X}_I\approx\tilde{\mathcal{X}}_I=\sum_{r=1}^Ra_{i_1r}^{(1)}a_{i_2r}^{(2)}\dots a_{i_Nr}^{(N)}\approx\lambda_I.\)
+
+BPTF uses Gamma priors to regularize the estimation of the latent factors [8, 46, 5]. The Gamma distribution, which is characterized by a shape parameter \(\alpha>0\) and a rate parameter \(\alpha\beta>0\), is employed as a sparsity-inducing prior [37, 17, 8]. Then for each \(a_{jr}^{(k)}\) in Eqn. (3.1), we have:
+
+(3.2) \(a_{jr}^{(k)}\approx Gamma(\alpha,\alpha\beta^{(k)}),1\le k\le N,\)
+
+with the expectation \(E[a_{jr}^{(k)}]=\frac{1}{\beta^{(k)}}\) and \(Var[a_{jr}^{(k)}]=\frac{1}{\alpha\beta^{(k)}^2}\). The posterior distribution given by _P_(_A_<sup>(1)</sup>_,A_<sup>(2)</sup>_,...,A_<sup>(_N_)</sup>|X_,_H) is intractable due to the inability to compute the evidence, given a model hyperparameter set \(\mathcal{H}=\{\alpha,B^{(1)},B^{(2)},\dots,B^{(N)}\}\) [5]. BPTF uses VI and assumes a vari ational family of distributions Q_<sub>V</sub>_=Q(_A_<sup>(1)</sup>_,A_<sup>(2)</sup>_,...,A_<sup>(_N_)</sup>;_V_ <sup>(1)</sup>_,...,V_ <sup>(_N_)</sup>) which is indexed by a set of variational parameters \(V^{(k)},1\le k\le N\) [5, 4]. We employ a fully-factorized mean-field ap proximation assuming that \(\mathcal{Q}_\mathcal{V}(A^{(1)},A^{(2)},\dots,A^{(N)})=\prod_{k=1}^N\mathcal{Q}_\mathcal{V}(A^{(k)};V^{(k)}),\) where \(\mathcal{Q}(a_{jr}^{(k)};V_{jr}^{(k)})=Gamma(a_{jr}^{(k)};\gamma_{jr}^{(k)},\delta_{jr}^{(k)}),1\le k\le N.\) The variational family _Q_ used here is similar to the one em ployed in Bayesian Poisson Matrix Factorization [8, 16, 33]. BPTF fits variational parameters by minimizing the Kullback-Leibler (KL) divergence between the true posterior distribution and Q<sub>V</sub>, which is equal to maximizing the evidence lower bound (ELBO) [5, 4, 17]:
+
+(3.3) \(ELBO(V)=E_{Q_V}[log(P(\mathcal{X},A^{(1)},A^{(2)},\dots,A^{(N)}|\mathcal{H})]+H(Q_V).\)
+
+where _H_(_Q<sub>V</sub>_) is the entropy for _Q<sub>V</sub>._ Coordinate ascent algorithms are commonly used to maximize the ELBO by iteratively optimizing each variational parameter while fixing the others until convergence, monitored by the relative change in the ELBO [4, 5]. From Eqn. (3.1), we have the total \(n=\sum_{I\in\overline{I}}\mathcal{X}_I\approx Poisson(\Lambda)\) where \(\Lambda=\sum_{I\in\overline{I}}\lambda_I.\) We can use the Poisson-Multinomial connection to express X given _n_ as \(Multinomial(n,\pi)\) where \((\pi)_I=\frac{\lambda_I}{\Lambda}\), and update variational parameters

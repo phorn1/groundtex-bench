@@ -1,0 +1,92 @@
+{
+  "markdown": "out/papers/2312.13694/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 1,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on the page. After \"and add\" it continues with \"the relation tables into the ER model as entity-entity relationships.\", a full \"Schema Linking\" heading and two paragraphs, and a truncated sentence ending in \"ou\". All of this comes from the next page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation \"Huang, Xu, and Yu 2015\" is rendered as \"Huang et al. (2015)\". The citation parentheses also differ from the page, which shows them as \"(Collobert et al. 2011; ...)\"."
+        }
+      ],
+      "analysis": "The extraction follows the page's two-column reading order: left column, then right column. The Data Transformation, Overview and Raw ER Model sections match the page. The extraction does not match the page in two places. First, it keeps going after the page ends. The right column on the page stops at \"...according to the preceding correspondences, and add\". The extraction then adds \"the relation tables into the ER model as entity-entity relationships.\", a whole \"Schema Linking\" section, and a truncated final sentence ending in \"ou\". None of that is on this page. Second, the citation \"Huang, Xu, and Yu 2015\" appears as \"Huang et al. (2015)\", a small difference. The page also has a missing-content gap for the figures, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The left column is missing: the line 'the relation tables into the ER model as entity-entity relationships.', the 'Schema Linking' heading, and the two paragraphs that start 'Schema linking is a widely used technique...' and 'For our work, the goal of schema linking...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The right column's first sentence 'There are some differences between the previous work and ours.' is truncated to 'rs.', so the text starts mid-word."
+        }
+      ],
+      "analysis": "The extraction contains only the right-column text, and that text starts mid-word. The left column is missing entirely. It has the line 'the relation tables into the ER model as entity-entity relationships.', the 'Schema Linking' heading, and two paragraphs on schema linking in text-to-SQL and on the goal of schema linking for this work. The right column's opening sentence, 'There are some differences between the previous work and ours.', is cut to 'rs.'. The rest of the right column and both figure captions match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 2,
+    "not_extracted": 7
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 2,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

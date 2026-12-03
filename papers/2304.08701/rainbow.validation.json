@@ -1,0 +1,415 @@
+{
+  "markdown": "out/papers/2304.08701/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 12,
+    "spurious_content": 1,
+    "wrong_text": 28,
+    "wrong_structure": 3,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The affiliation line '¹Illinois Institute of Technology, Chicago, IL, ²Virginia Tech, Blacksburg, VA.' is missing from the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading 'Introduction' omits its number '1', which the page shows as '1 Introduction'."
+        }
+      ],
+      "analysis": "The extraction was compared with the page image. It contains the title, the author names with their superscripts, the abstract, the keywords, the Introduction heading and both paragraphs of body text. The body text matches the page. Two things are off. The affiliation line (Illinois Institute of Technology, Chicago, IL; Virginia Tech, Blacksburg, VA) is missing. The Introduction heading is unnumbered, whereas the page shows 'Introduction' with the number 1. The abstract heading is marked as h5, which is a minor markup choice and not worth reporting. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The citation list after 'including' is truncated. 'Sitter and Torsney (1995); Woods et al. (2006); Russell et al. (2009); Woods (2010); Woods and' is missing, leaving only 'Van de Ven (2012)'."
+        }
+      ],
+      "analysis": "The extraction matches the page except for one omission. After 'including' in the second paragraph, the page lists the citations 'Sitter and Torsney (1995); Woods et al. (2006); Russell et al. (2009); Woods (2010); Woods and Van de Ven (2012).' The extraction has only 'Van de Ven ( 2012 ).' after 'including', so the earlier citations are missing and the sentence is truncated. The rest of the text, Example 1 and the Figure 1 caption are essentially faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The line-break hyphen in 'quantitative-qualitative' was dropped, so the extraction reads 'quantitativequalitative', which merges two words."
+        }
+      ],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page in every paragraph and the section heading. Reading order is correct. The only differences are cosmetic spacing around inline math, such as '\\(Z=1\\)and', and 'quantitativequalitative' where the page has a line-break hyphen ('quantitative-qualitative'). The page shows 'x = 1' in 'P(Z=0|x=1)', and the extraction matches. The missing hyphen in 'quantitativequalitative' is a small text error. The page number is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation tags are wrong: the page labels the equations (1)–(5), but the extraction tags them (3), (4), (5), (6), (7). This contradicts the retained reference \"(2)\" in the text and the later \"Using (5)\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The design matrix definition 'X = (x_1,...,x_n)′' is garbled into broken markdown emphasis and bold with stray underscores and asterisks, e.g. '** X**  = ( **x** 1 _, . . . ,_ ** x** _n_ ) _′_', instead of clean math."
+        }
+      ],
+      "analysis": "The text content matches the page and the reading order is correct. The page's original typo y_i in the definition of the vector y is kept. There are two discrepancies. First, the equation tags are wrong: the page numbers the equations (1) to (5), but the extraction tags them (3), (4), (5), (6) and (7). It also keeps the in-text reference \"(2)\", which now contradicts the tag (4) on the equation it points to. Second, the design matrix definition \"Let X = (x_1,...,x_n)'\" is garbled into a bold/italic markdown mix, \"** X**  = ( **x** 1 _, . . . ,_ ** x** _n_ ) _′_\", instead of proper math. Minor missing spaces such as \"contains\" attached to the preceding math are cosmetic.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation numbers are wrong. The criterion is labelled (8) instead of (6), the posterior of beta is labelled (9) instead of (7), and the posterior of eta is labelled (10) instead of (8). This conflicts with the in-text references to (6), (7) and (8)."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The display equation for Psi is split into a LaTeX fragment and a plain Unicode-text remainder, with a stray '×'. The equation is broken and garbled."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading numbers '3' and '3.1' are missing from the section and subsection headings."
+        }
+      ],
+      "analysis": "The text matches the page, but there are three problems. (1) Equation numbering: the page shows (6), (7) and (8). The extraction labels them (8), (9) and (10). Its in-text references are also wrong: it cites '(7)–(8)' for the posteriors and the criterion '( 6 )', which clash with its own labels. (2) The criterion equation is split. Its first line is in LaTeX, and the rest is in plain Unicode text with the number (8). The page shows one display equation. (3) The section heading 'Optimal Design under Noninformative Priors' is missing its number '3', and '3.1' is also missing from 'Design Criterion'. This is minor, since the headings are present but unnumbered.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation numbers are wrong. The page numbers them (9), (10), (11), (12); the extraction shows (11), (12), (13), (14). They no longer match the in-text references to (9) and (11)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation \"(Chaloner and Verdinelli, 1995; Khuri et al., 2006)\" after \"posterior distribution p(η|z,X)\" is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The theorem heading reads \"Theorem\" and omits the number \"1.\" shown on the page."
+        }
+      ],
+      "analysis": "Compared with the page, the extraction has several differences. The equation numbers are wrong: the page shows (9), (10), (11), (12), but the extraction shows (11), (12), (13), (14). The first equation is labelled (11) although the surrounding text refers to (9). The text also says \"in (11)\" where the page says (11) for the approximated criterion, which is internally inconsistent with the extraction's own labels. The citations \"(Chaloner and Verdinelli, 1995; Khuri et al., 2006)\" are missing after \"posterior distribution p(η|z,X)\". The word \"1.\" is missing from the \"Theorem 1.\" heading, which appears as \"Theorem\" only. The remaining content is present and in the right order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation tags are wrong. The page shows (13), (14) and (15). The extraction shows (15), (16) and (17)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number is missing from the heading. The page reads '3.2 Regularity Conditions'. The extraction has only 'Regularity Conditions'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The proposition numbers are missing. The page reads 'Proposition 1.' and 'Proposition 2.'. The extraction has only 'Proposition'."
+        }
+      ],
+      "analysis": "The body text matches the page. Differences are in the numbering. The equation tags are wrong: the page shows (13), (14) and (15), and the extraction has (15), (16) and (17). The heading's section number \"3.2\" is dropped. The labels \"Proposition 1.\" and \"Proposition 2.\" lose their numbers and appear only as \"Proposition\".",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation numbers are shifted by two. The page shows (16), (17), (18), (19), but the extraction tags them (18), (19), (20), (21)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading lost its number '4'. The page reads '4 Optimal Design under Conjugate Priors'."
+        }
+      ],
+      "analysis": "The text content matches the page: the sufficient and necessary conditions, the κ = 0.5 and κ = 0.9 example values, the m = 50, q = 22 example, and the closing paragraph. Two discrepancies remain. The equation tags are wrong: the page numbers the equations (16)–(19), but the extraction labels them (18)–(21). The section heading on the page is '4 Optimal Design under Conjugate Priors', and the extraction drops the number 4.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation tags are wrong. The page shows (20), (21), (22), (23) and (24), but the extraction labels them (22), (23), (24), (25) and (26)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading number '4.1' is missing. The page shows '4.1 Design Criterion' and the extraction has only 'Design Criterion'."
+        }
+      ],
+      "analysis": "The text and formulas match the page. The differences are the equation numbers and the heading number. The page numbers the equations (20) through (24), but the extraction labels them (22), (23), (24), (25) and (26). These wrong tags also clash with the page's own cross-references, such as 'as in (10)'. The section heading 'Design Criterion' lost its number '4.1'. Minor whitespace oddities do not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'Note that since ρR_i^{-1} is added to F′V_iF and F′W_iF, F′V_iF+ρR_i^{-1} and F′W_iF+ρR_i^{-1} are nonsingular.' is truncated and split. The extraction keeps only 'Note that since ρR_i^{-1}', then a stray 'are' appears, and the middle of the sentence is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation tag is (27), but the page shows (25). The text also refers to (25), so the extraction contradicts itself."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The theorem label is missing its number, 2. The extraction has 'Theorem' only, and the 'Theorem 2.' lead-in is split from its statement."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section numbers 4.2 and 4.3 are missing from the headings 'Interpretation' and 'Prior Parameters'."
+        }
+      ],
+      "analysis": "Compared the page with the extraction. Most content is present. Problems are in the paragraph after Theorem 2 and in the section headings and numbering. The extraction garbles that paragraph: 'Note that since ρR_i^{-1}' is cut off, followed by a stray 'are'. It omits 'is added to F′V_iF and F′W_iF, F′V_iF+ρR_i^{-1} and F′W_iF+ρR_i^{-1}'. The text 'are nonsingular' is displaced. The equation is numbered (27) in the extraction but (25) on the page. The 'Theorem' label lacks its number 2. The headings 'Interpretation' and 'Prior Parameters' lack their section numbers 4.2 and 4.3, but they are still headings, so that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The equation tags are wrong. The page numbers the equations 26, 27, 28, 29 and 30, but the extraction tags them 28, 29, 30, 31 and 32."
+        }
+      ],
+      "analysis": "The text content matches the page: the paragraphs, the prior distributions, the Kronecker product expressions, and the F and Psi matrices all agree. The one discrepancy is the equation numbering. The page labels the equations (26) to (30). The extraction labels them (28) to (32), so every equation tag is shifted by two.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The subsection heading '5.1 Local Optimal Design for Fixed η' is merged with the following paragraph 'For a fixed η, we adapt...' and the equation. The heading lacks a line break, and the paragraph text falls inside the heading markup."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section numbers are missing from the headings. '5' is dropped from 'Design Search Algorithm' and '5.1' from the subsection heading."
+        }
+      ],
+      "analysis": "The body text and formulas match the page: the tau^2 and R equations, the paragraphs on r1/r2 and r=1/3, the computation paragraph, and the Q(X|eta) criterion. Two problems are in the headings. The section number '5' is dropped from 'Design Search Algorithm', and '5.1' is dropped from 'Local Optimal Design for Fixed η'. The 5.1 heading is also run together with the following paragraph ('...Fixed \\(\\eta\\)For a fixed...'), so the paragraph text sits inside the heading line.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The citation (Wu, 1985) after 'increases rapidly if π_i is outside that range' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The deletion function equation is numbered (33), but the page shows (31). This also contradicts the text reference 'defined in (31)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Δ(x,x_i) equation is numbered (34), but the page shows (32)."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order closely. Three discrepancies: (1) The page cites '(Wu, 1985)' after 'outside that range', and the extraction drops it. (2) The deletion-function equation is numbered (31) on the page but (33) in the extraction. The text 'defined in (31)' is correct, so the extraction is inconsistent with itself. (3) The exchange formula is numbered (32) on the page but (34) in the extraction. The first display equation is also written in Unicode math characters rather than LaTeX, but its content is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading number '5.2' is missing: the page shows '5.2 Global Optimal Design' and the extraction gives only 'Global Optimal Design'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Algorithm 2 caption is inserted in the middle of Step 1 ('call _Algorithm_ **Algorithm 2** _1_'). This splits the italic 'Algorithm 1' reference and breaks the step text."
+        }
+      ],
+      "analysis": "The extraction matches the page text. Algorithm 1 and Algorithm 2 are included, with the captions placed after the steps, which is acceptable for floats. The heading '5.2 Global Optimal Design' is extracted as 'Global Optimal Design' without the section number '5.2'. That is a minor omission. The Algorithm 2 caption text is interleaved inside the step text, because 'Algorithm 1' from Step 1 is split and the caption appears mid-step. The 'Algorithm for Global D-Optimal Design' caption also lands after Step 3, which is a float-ordering artifact. Overall the content is complete and the order is tolerable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The first/second order effects listing is duplicated in the extraction; the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The quadratic effect x_{5,quad} in the 'Here for the 3-level factors' paragraph is garbled as '_ x_ 5 _,_ quad' instead of proper math."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction reads 'naively combined 44-run local D-optimal design', but the page says 'naively combined design of 44-run...', so the words 'design of' are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers are missing: the headings lack the '6' and '6.1' numbering."
+        }
+      ],
+      "analysis": "The extraction matches the page text and Table 1 values. It has two problems. First, the block of first-order and second-order effects appears twice, which the page doesn't show. Second, the extraction has \"naively combined \\(44\\)-run local D-optimal design for logistic regression model and 22-run...\", while the page says \"naively combined design of 44-run local D-optimal design...\", so the words \"design of\" are missing. The heading numbers \"6\" and \"6.1\" are also absent, and the extraction uses \"## Examples\". Also, \"_ x_ 5 _,_ quad\" is garbled and should be x_{5,quad} in math. The page shows the quadratic values as {-√(1/2), √2, √(1/2)}, and the extraction reproduces this.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation number is (35) in the extraction but (33) on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption is interleaved with the body paragraph. The sentence 'All eff(...) values are larger than 1, indicating that the local QQ optimal design outperforms the combined design' is split, with caption fragments inserted into it. The caption text is garbled: 'efficiency between each local ... D_QQ and D_C design ... under different η values'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Figure 2 and its caption sit at the top of the page, before the 'To evaluate' paragraph. In the extraction they appear mid-text, after the 'Next, we focus' paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace and markup artifacts: 'B=500runs', '_ lhs_' with stray underscores and space, and 'for\\n different \\eta value' with missing spaces."
+        }
+      ],
+      "analysis": "The extraction has the right content, but it has three problems. (1) The equation number is (35) in the extraction and (33) on the page. (2) Figure 2 and its caption are scrambled. The caption text is interleaved with the paragraph sentence 'All eff(...) values are larger than 1, indicating that the local QQ optimal design outperforms the combined design.' The paragraph is split in the middle, and the caption is mixed into it. (3) On the page the figure and caption come first, at the top, before the 'To evaluate' paragraph, but the extraction puts them after the 'Next, we focus' paragraph. Some whitespace artifacts also appear, such as 'B=500runs' and '_ lhs_'. The table is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "The body text and the displayed Q(d|η) formula match the page. The formula's three terms, the 1/2 factors, and the ρR terms are all present, and the f(x_i)f(x_i)' quirk is reproduced as printed. The figure's panel titles and axis labels are graphic content and may be omitted. The Figure 3 caption appears at the end of the extraction, although it sits above the text on the page. It is a float, so this placement is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "The extraction matches the page text. The caption, the section 6.2 heading, and all three paragraphs are present and in order. The heading is given as \"### Etching Experiment\" and omits the section number 6.2, which is a minor omission. The figure content is omitted, which is acceptable. The extraction keeps the stray whitespace artifacts around the math, but these are minor. I found no wrong numbers or missing sentences.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The run-in bold heading 'Non-conjugate Prior for η' is missing before 'Other than the conjugate prior'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation is truncated: '(Chaloner and Verdinelli , ' is followed by the formula, and the year '1995' and the closing parenthesis are missing. This leaves a dangling '(' and a stray space.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inline formula E_{z,η}{log(p(η|z)} ≈ E_η{log det(F'W0F+ρ0R0^{-1})} is in Unicode math characters, not LaTeX. It is detached from the sentence, and its braces are unbalanced. The 'Then the design criterion for the binary response becomes' sentence ends up garbled.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace is missing in '\\(\\rho=0.5\\)and' in the figure caption and in 'Q(\\bm{X})\\)can'. There are also stray line breaks inside the paragraph.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's text. Several defects remain. The bold run-in heading 'Non-conjugate Prior for η' is missing. The citation '(Chaloner and Verdinelli , 1995)' is broken: the year 1995 and the closing parenthesis are gone, and the text is cut off by a stray break. The inline formula is rendered as Unicode math characters instead of LaTeX, and its braces are unbalanced: 'log(p(𝜼|𝒛)}' has no matching closing brace. Whitespace is lost in '0.5\\)and' and 'Q(\\bm{X})\\)can'. The figure panel labels and axes are graphics, so they may be omitted. The figure sits at the top of the page, but placing it after the continuing paragraph is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section headings 'Multiple QQ Responses' and 'Continuous Design' are missing from the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The list of 2^k conditional models is garbled. A stray ', ,' replaces the '),...,(' ellipsis between (Y1..Yl|Z1=1,...,Zk=1) and (Y1..Yl|Z1=0,...,Zk=0)."
+        }
+      ],
+      "analysis": "The caption, the paragraphs and the Q(X|η) formula match the page. The extraction omits two bold section headings, 'Multiple QQ Responses' before 'In this paper, we focus...' and 'Continuous Design' before 'The point-exchange algorithm...'. It also garbles the list of conditional models: the page reads '(Y1,...,Yl|Z1=1,...,Zk=1),...,(Y1,...,Yl|Z1=0,...,Zk=0)', but the extraction shows a stray ', ,' between the two terms and drops the ellipsis. The Z_k = 1 notation is also slightly off.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading \"Different QQ Models\" is missing. It appears on the page before \"The proposed design is not restricted...\"."
+        }
+      ],
+      "analysis": "The extraction omits the bold run-in heading \"Different QQ Models\", which sits between the first paragraph and the \"The proposed design...\" paragraph. The rest of the text, the formulas, the acknowledgement and the references match the page. The \"Acknowledgement\" and \"References\" headings are rendered as bold text and a bullet item rather than as headings, and the references are marked up as a bullet list. These are minor markup choices. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 25,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 26,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 27,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 28,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 29,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 30,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 31,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 32,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 32,
+    "extracted": 21,
+    "not_extracted": 11
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 19,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

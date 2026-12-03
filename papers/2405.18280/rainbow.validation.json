@@ -1,0 +1,179 @@
+{
+  "markdown": "out/papers/2405.18280/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 5,
+    "spurious_content": 2,
+    "wrong_text": 18,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation numbers are wrong: '(17.1)' and '(21.2)' appear where the page shows (1.1) and (1.2)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'Let (X,θ_X) be an n-dimensional compact Kähler manifold equipped with a Kähler metric' is garbled. It has duplicated accent fragments ('K¨ ¨ ahler', 'K¨ a hler') and 'n-dimensional' is split into '\\(n\\)dimensional'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The footnote text is merged into the author line after '††' and wrapped in odd italic markup. It is not separated as a footnote, and the last author's dagger marks are garbled."
+        }
+      ],
+      "analysis": "The extraction matches the page text, with a few defects. (1) Equation tags read (17.1) and (21.2), but the page shows (1.1) and (1.2). (2) The footnote text is merged into the author line as '††Work supported...' with italic markup, instead of being a separate footnote. (3) The sentence 'Let (X,θ_X) be an n-dimensional compact Kähler manifold' has garbled duplicated LaTeX fragments ('K¨ ¨ ahler', 'K¨ a hler'), and 'n dimensional' lost its hyphen. (4) The '=18pt' artifact is on the page, so it is not spurious. The remaining content is present and in order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation number (24.3) should be (1.3)"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation number (28.4) should be (1.4)"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Garbled text '\\(1\\)yf\\ny' replaces 'greater than 1.'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Garbled text '\\(1\\)y\\ny, \\n.' replaces 'is closed and of complex codimension no less than 1.'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The proposition heading is missing its number: 'Proposition 1.1.' appears as 'Proposition' followed by a stray underscore."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The list label '(1)' is missing from the first condition of the definition."
+        }
+      ],
+      "analysis": "The extraction mostly matches the page, with several errors. The equation numbers are wrong: (24.3) should be (1.3), and (28.4) should be (1.4). In the paragraph after (1.4), the phrase 'strictly greater than 1' is garbled into 'strictly \\(1\\)yf\\ny'. The phrase 'which is closed and of complex codimension no less than 1' is garbled into 'which \\(1\\)y\\ny,\\n.'. The extraction also leaves a stray 'Proposition\\n _ Suppose_' in place of the heading 'Proposition 1.1.', so the number is missing. The remaining text is acceptable, including the definition and its items. Item numbers (1) and (2) are present, but the extraction has '\\([\\omega]\\)' for item (1) without the '(1)' label.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, from item (4) of the preceding list through the closing remark. The text, formulas, theorem statement and numbered items (1) to (4) all match the page. The AK-space formula, the heat kernel bound with t^{-q/(q-1)}, and the eigenvalue bound λ_k ≥ c k^{(q-1)/q} are transcribed correctly. The running header and page number are omitted, which is acceptable. I found no missing or spurious content and no reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds a chain of inequalities (≥ ... ≥ ...) after '0 ≥ Δ_ω Ψ'. The page ends with just '0 ≥ Δ_ω Ψ'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'by applying Lemma 2.1.' after the bound ‖v_+‖ ≤ ‖v‖ ≤ CB is missing. The extraction has a stray '. Therefore' in its place."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation numbers are wrong: (98.5), (122.6) and (135.7) appear where the page shows (2.5), (2.6) and (2.7)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The statement labels 'Lemma 2.1.' and 'Proposition 2.1.' appear without their numbers."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The word 'of' is missing: the extraction reads 'at a maximum point p Ψ' where the page has 'at a maximum point p of Ψ'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text contains garbled whitespace and line-break artifacts: the stray '[ ]', 'Amp`\\ne\\n ere' for 'Monge-Ampère', and a stray ']' after 'C>0'."
+        }
+      ],
+      "analysis": "The extraction has several faults compared with the page. The page ends after '0 ≥ Δ_ω Ψ', but the extraction adds a multi-line chain of inequalities that does not appear on the page. It drops the sentence 'by applying Lemma 2.1.' after the L^∞ bound on v_+ and substitutes a stray 'Therefore'. The equation tags are corrupted: (2.5), (2.6) and (2.7) appear as (98.5), (122.6) and (135.7). The statement labels 'Lemma 2.1.' and 'Proposition 2.1.' are reduced to bare 'Lemma' and 'Proposition'. The phrase 'at a maximum point p of Ψ' loses the word 'of'. There are also stray line-break artifacts such as '[ ]' and 'Amp`\\ne\\n ere'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation label '(142.8)' is wrong; the page shows '(2.8)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation label '(150.9)' is wrong; the page shows '(2.9)'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with '0 ≥ Δ_ω Ψ', which is not on this page. The page starts at the '≥ nε/(n+1)...' line."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and formulas, with three exceptions. The page numbers the two displayed equations (2.8) and (2.9), but the extraction labels them (142.8) and (150.9). The extraction also opens with a line, '0 ≥ Δ_ω Ψ', that is not on this page, because the page begins at the '≥ nε/(n+1)...' line. Finally, the extraction splits the display that continues from the previous page into a separate first line. Everything else, including the chain of inequalities, the B estimate and Theorem 3.1, agrees with the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Footnote (department affiliation) placed at the start of the page, though it is at the bottom, after the references"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Email address line at the bottom of the page is missing"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Garbled 'Tô' in the acknowledgements: duplicated \\hat{o} and no space before 'of'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [6] is garbled: 'Tˆ o, T.D. ahler families' is missing 'K¨' (Kähler) and has a split accent"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [17] is truncated: 'Monge-Amp` equation' is missing 'ère'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [4] has 'MongeAmp`', with the hyphen lost (the line-break hyphen was dropped)"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Accent encoding artifacts with stray spaces recur across the references (e.g. 'Amp` ere', 'K¨ ahler', 'N.Pali' etc.)"
+        }
+      ],
+      "analysis": "The body text, theorem item (4) and the reference list are mostly present. There are several defects. The footnote about the Department appears at the very top, before item (4), although it sits at the bottom of the page. The footer 'Email address: bguo@rutgers.edu' is missing. The acknowledgements name 'Tô' is garbled: the extraction has 'T \\(\\hat{o}\\)\\(\\hat{o}\\)of', which duplicates the accent character and drops the space before 'of'. Reference [6] is damaged: 'Tˆ o, T.D. ahler families' loses 'K¨' from 'Kähler'. Reference [17] reads 'Monge-Amp` equation', which drops 'ère'. Reference [4] reads 'MongeAmp`', which drops the hyphen. Accent artifacts such as 'Amp` ere' and 'K¨ ahler' with stray spaces recur across the references.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The three 'Email address:' lines are missing: phong@math.columbia.edu, jiansong@math.rutgers.edu and sturm@andromeda.rutgers.edu."
+        }
+      ],
+      "analysis": "The page has a running header, which is optional. It then has three affiliation blocks, and each block ends with an 'Email address:' line. The extraction has the three affiliation lines with the correct addresses and symbols. It leaves out all three email lines: phong@math.columbia.edu, jiansong@math.rutgers.edu and sturm@andromeda.rutgers.edu. These lines are visible content on the page.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 7,
+    "extracted": 7,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

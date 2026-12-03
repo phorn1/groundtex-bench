@@ -1,0 +1,21 @@
+<graphics>
+
+Figure 7: A schematic representation of a Speech2Txt architecture.
+
+image encoder (for either training or reconstruction) are DEs while a combination of a diffusion model and a decoder is a GeM. These models do not use any database or external tools, however, it is possible to use those to modify images.
+
+<graphics>
+
+**A B**
+
+Figure 8: Examples of LVMs: **A.** Stable Diffusion (i.e., latent diffusion). **B.** ImaGen.
+
+Another example of an LVM in the form of Txt2Img is ImaGen Saharia et al. (2021) which uses a T5-based text encoder and a diffusion model together with superresolution blocks. The corresponding architecture is presented in Figure 8.B (the superresolution module consists of multiple steps, going from 64x64 images to 1024x1024 images). Again, this is a complex GenAISys even though it is composed of three blocks but it has about 13B weights (11B weights for T5, about 2B weights for a UNet used in the diffusion model and the superresolution module) which is a large model in terms of the number of weights.
+
+## 4 Future & Challenges
+
+We can look at GenAISys from different perspectives. First, we can think very pragmatically about their functionality and how they can be implemented. For instance, we can use LLMs as a backbone for Operating Systems Packer et al. (2023). The idea is the following: Various events are parsed to a virtual context that is processed by an LLM and its output is parsed to specific functions. The idea is very appealing since such an OS is trainable, and it communicates with a user in natural language. Moving towards general GenAI-based (operating) systems seems like the future, and the next step of cloud-based systems. Indeed, GenAISys can be deployed locally, but also in a cloud server; or as a hybrid (e.g., a GeM, a cache storage, and DEs are local but external tools and storage are in a cloud). The last option can be especially appealing for manufacturing since all real-life operations must be executed in real-time while data storage and other operations are carried out by external services (or agents).
+
+Nowadays, Generative AI meets Responsive AI results in Agentic AI, i.e., the development of GenAISys- based agents operating autonomously. This idea is pushed by many Big Tech players. For instance, Microsoft proposed a framework for conversational LLM-based agents called AutoGen Wu et al. (2023). OpenAI sees their chatbots (incl. ChatGPT) as agents and by equipping them with various tools and features, they could serve as _co-pilots_ (i.e., assisting a human operator by proposing partial solutions) or _auto-pilots_ (i.e., assisting human operators by proposing complete solutions). The analogy here corresponds to controlling a plane and a co-pilot helps to stabilize a flight while an auto-pilot takes care of flying. In both cases though a human pilot can take over at any point.
+
+9

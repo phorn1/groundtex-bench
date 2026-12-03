@@ -1,0 +1,289 @@
+{
+  "markdown": "out/papers/2308.08060/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 7,
+    "spurious_content": 4,
+    "wrong_text": 18,
+    "wrong_structure": 8,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 'These authors contributed equally to this work' is wrongly merged into affiliation 1 line, together with the 'footnotefootnote' artifact, instead of being a separate footnote."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote '2010 Mathematics Subject Classification. Primary: 11E76,11P05,12D15,14N10.' is missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Spurious second '##### Abstract' heading containing only '.' at the end of the abstract."
+        }
+      ],
+      "analysis": "The title, authors, abstract body and introduction text match the page. Problems: (1) The footnote 'These authors contributed equally to this work' is merged into affiliation 1 and prefixed with the artifact 'footnotefootnote'. On the page it is a separate footnote at the bottom, and the page also shows 'footnotefootnote' there. (2) The footnote '2010 Mathematics Subject Classification. Primary: 11E76,11P05,12D15,14N10.' is missing. (3) The extraction adds a second '##### Abstract' heading containing only '.', which is spurious. On the page the stray period is just the end of the abstract's last line. The abstract heading is also rendered as a heading, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Third bullet: the page reads 'synthetic zero-inflated count tensors with increasing probability Φ of excess zeros', but the extraction omits 'count tensors with increasing probability' and leaves 'zero-inflated Φ of excess zeros'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation numbers are wrong: the page shows (2.1) and (2.2), but the extraction shows (11.1) and (19.1)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The rank-1 tensor formula has broken subscript markup: 'Y{i_1...}' and 'u{i_1}^{(1)}' appear without proper subscripts. The page shows Y_{i1...iN} = u^{(1)}_{i1}..."
+        }
+      ],
+      "analysis": "The extraction has three problems. (1) In the third bullet, the page reads 'count tensors with increasing probability Φ of excess zeros', but the extraction has the garbled 'synthetic zero-inflated \\(\\Phi\\)of excess zeros', so 'count tensors with increasing probability' is missing. (2) The equation numbers are (2.1) and (2.2) on the page, but the extraction shows (11.1) and (19.1). (3) In the rank-1 tensor formula, the extraction writes '\\mathcal{Y}{i_{1}i_{2}\\ldots i_{N}}=u{i_{1}}^{(1)}', which drops the subscript markup. The page shows the same text as inline subscripts, so this is a rendering quirk, not a real discrepancy. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation numbers are wrong: (24.1), (27.1), (31.1) and (42.1) appear where the page shows (2.3), (3.1), (3.2) and (3.3).",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'and with the CP decomposition as given in Eqn. (3.9)' is missing after 'drawn from the Poisson distribution'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation [5] is missing after the hyperparameter set definition ('...B^(N)} [5].').",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in heading '3.1. Bayesian Poisson tensor factorization.' is split into a separate '###' heading, a stray '3.1.' line and a stray '.' line, instead of staying as a bold run-in heading in the paragraph.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "Compared the extraction with the page. Most text matches. Differences found: (1) Equation numbers are wrong. The page shows (2.3), (3.1), (3.2) and (3.3), but the extraction shows (24.1), (27.1), (31.1) and (42.1). (2) The sentence 'drawn from the Poisson distribution and with the CP decomposition as given in Eqn. (3.9)' lost the words 'and with the CP decomposition as given in Eqn. (3.9)', leaving 'drawn from the Poisson distribution .'. (3) The extraction has stray artifacts: a lone '3.1.' line, a lone '.', and a 'Bayesian Poisson tensor factorization' heading that splits the run-in bold heading from the paragraph. (4) The rate parameter is written as 'αβ>0', which is correct. (5) The hyperparameter set sentence omits the citation [5] after 'H = {...}'. (6) Eq 3.3 is plain text, not LaTeX, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equations (3.4)/(3.5) are duplicated. The second copy does not appear on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'is equal to' is missing from 'The Bernoulli variable Φ_I takes the value 1 when X_I [is equal to] 0'. The extraction reads 'takes the value 1when X_I 0'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The equations (3.4) and (3.5) are merged into one malformed display, with a nested \\[ and no separate equation structure."
+        }
+      ],
+      "analysis": "The extraction repeats the block for equations (3.4) and (3.5) twice. The page shows that block only once, so the second copy is spurious. The first copy also puts both equations in one display and leaves the \\[ unbalanced. Apart from the duplicate, the text, the formulas (3.6)–(3.10) and the section heading match the page. The sentence 'takes the value of 1 when X_I is equal to 0' is rendered 'takes the value 1 when X_I 0', so the words 'is equal to' are missing. Some spacing is also off, for example 'where EQV[.]and'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equations 3.15–3.18 are duplicated four times in the extraction; the page shows them once."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading is broken up: 'Variational Inference for ZIPTF' is a separate heading and '3.3.' is left dangling with stray '.' lines. On the page, '3.3. Variational Inference for ZIPTF.' is a run-in bold heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation numbers are wrong: '(91.1)', '(100.1)', '(111.1)', '(116.1)', '(118.1)' instead of (3.11), (3.12), (3.13), (3.14) and (3.15–3.18)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text 'latent variable \\xi β' contains a garbled stray 'β', and 'Φ' sits on its own line after the Bernoulli text."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation '[39, 5]' after Bernoulli(p_I) is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation 3.14 is given as raw unicode text with invisible characters rather than LaTeX. Equation 3.15 also has a stray '`' artifact."
+        }
+      ],
+      "analysis": "The page has section 3.3 with a heading, text, and equations 3.11–3.18. The extraction has several problems. The heading is split: 'Variational Inference for ZIPTF' appears as a separate ### heading, then '3.3.' is left alone with stray '.' lines. Equation numbers are wrong (91.1, 100.1, 111.1, 116.1, 118.1 instead of 3.11–3.18). Equation 3.14 is output as raw unicode text instead of LaTeX. The block for equations 3.15–3.18 is repeated four times, which is spurious. There is a garbled 'ξβ' and a stray 'Φ' after it. The citation '[39, 5]' is missing after Bernoulli(p_I). The hyperparameter set has the ellipsis in the wrong place ('α^{(2)},\\ldots,β^{(2)}'), but the page has the same form, so that is fine. There are also stray '`' artifacts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The ELBO display equation (3.19)/(3.20) appears twice, so the extraction contains duplicated content.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation tags are wrong: (120.1) and (123.1) appear instead of (3.19)/(3.20) and (3.21). The (3.20) line is merged into (3.19), with broken LaTeX (nested \\[ and a stray \"\\[=\\]\").",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inline ELBO formula is garbled: the fraction P(Z,X,H)/q(Z) inside the log is missing, and the parentheses are unbalanced.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption is inserted in the middle of the sentence \"it effectively ... alleviates ... ELBO maximization\", which breaks the paragraph and mangles the caption text. The figure also sits at the top of the page, so the order is wrong.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading 3.4 is fragmented, with a stray \"3.4.\" and \".\" after it. It is marked as a ### heading, although on the page it is a run-in bold heading in the paragraph.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The italic markup around \"Black Box Inference Algorithm\" is rendered as underscores with stray spaces.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page opens with Figure 1 at the top. The extraction places the figure caption in the middle of a paragraph and garbles it: the caption is interleaved with the sentence \"By doing so, it effectively ... ELBO maximization.\" The equation numbers are wrong: the page shows (3.19), (3.20) and (3.21), while the extraction shows (120.1) and (123.1). The ELBO equation (3.19)/(3.20) is duplicated, with broken LaTeX (\\[ nested, \"\\ \\[=\\]\"). The first inline formula is garbled: \"log(P(Z,𝒳,ℋq⁢(Z))\" is missing the fraction and has unbalanced parentheses. The section heading \"3.4. Generic consensus-based tensor factorization\" is split, with a stray \"3.4.\" and \".\" after it. The heading is also rendered as a separate ### heading, although it is a run-in heading on the page. \"Black Box Inference Algorithm\" is wrapped in underscores with stray spaces. The remaining body text is mostly correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'factorization given in Eqn. (3.9)' is missing from 'Running a generic rank R factorization given in Eqn. (3.9) for X...'. The extraction reads 'Running a generic rank R for X', which truncates the sentence."
+        }
+      ],
+      "analysis": "The page text matches the extraction almost everywhere. One phrase is missing. The page says 'Running a generic rank R factorization given in Eqn. (3.9) for X ...', and the extraction reads 'Running a generic rank R for X ...'. So 'factorization given in Eqn. (3.9)' was dropped, which leaves a garbled sentence. The other differences are only formatting: the equation numbers, the circled step numbers, and the spacing around 'goodness'. The reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section heading '4.1. Synthetic tensor experiment.' is garbled. The title is emitted first as a '###' heading, then '4.1.' and a stray '.' follow as separate fragments. The number is out of order and the period is detached. On the page it is a bold run-in heading at the start of the paragraph."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in bold paragraph heading is marked up as a separate markdown heading (###), which disconnects it from the paragraph that follows."
+        }
+      ],
+      "analysis": "The caption matches the page, including the page's own 'ZIPT and C-ZIPT' typo. The body paragraphs match the page: the tensor generation text, the 'Zero-inflated Poisson model...' run-in paragraph, and the numbers (0.974, [0.962, 0.987], 0.338, [0.334, 0.342]). The problem is the section heading. On the page it is an inline bold run-in line, '4.1. Synthetic tensor experiment.', followed directly by the paragraph text. The extraction turns it into a '###' heading and puts the number '4.1.' after the title. It also leaves a stray '.' on its own line, so the number, title and period are split and out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation number is rendered as \"(160.1)\" but the page shows \"(4.1)\"."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading \"4.2. Synthetic single-cell RNA-Seq data analysis.\" is garbled. The title comes before the number \"4.2.\", a stray \".\" sits on its own line, and the run-in heading is turned into a separate '###' heading."
+        }
+      ],
+      "analysis": "The body text matches the page almost word for word. There are two defects. First, the equation number is shown as \"(160.1)\", but the page shows \"(4.1)\", and the text itself cites Eqn. 4.1. Second, the section heading is garbled. The page has a run-in heading, \"4.2. Synthetic single-cell RNA-Seq data analysis.\", followed directly by the paragraph text. The extraction makes it a '###' heading, puts the title before the number \"4.2.\", and leaves a stray \".\" on its own line. That reverses the order of the number and the title and adds spurious punctuation. The rest, including the formula, the italics and the paragraph order, is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in heading '4.3. Real single-cell RNA-Seq data analysis.' is rendered as a separate ### heading. The number comes after the title ('Real single-cell RNA-Seq data analysis 4.3.'), which reverses the page order. A stray '.' follows it on its own line."
+        }
+      ],
+      "analysis": "The caption and body paragraphs match the page text. The only discrepancy is the section 4.3 run-in heading. The page shows '4.3. Real single-cell RNA-Seq data analysis.' as bold text at the start of the paragraph. The extraction turns it into a separate '###' heading, puts the number '4.3.' after the title, and leaves a stray '.' on its own line.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'condition-specific' is rendered as 'conditionspecific'; the hyphen was dropped at the line break."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In the conclusion, 'C-ZIPTF' is rendered as 'CZIPTF'; the hyphen was dropped at the line break."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'IFN-β' is rendered as 'IFNβ' in the caption and body text; the hyphen is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The space is missing between '10^6' and 'counts' ('\\(10^{6}\\)counts')."
+        }
+      ],
+      "analysis": "The extraction covers all body text, the figure caption and the Conclusion section. Its content order is acceptable, since the figure float may sit between paragraphs. It has several text-level errors. Hyphens were lost at line breaks or in compound terms: 'condition-specific' became 'conditionspecific' and 'C-ZIPTF' became 'CZIPTF' in the conclusion. 'IFN-β' was rendered as 'IFNβ' throughout. A space is missing in '10^6counts'. These are minor but real discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The extraction has the Figure 5 caption and the body paragraph below it, in the right order. The caption text matches the page, including the IFNβ and y-axis markup. The paragraph text matches too. The figure content is a graphic, so it may be omitted. The running header and page number are optional, and the extraction leaves them out. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The cNMF GitHub URL is truncated. The page shows https://github.com/dylkot/cNMF/tree/master, but the extraction ends at 'cNMF/'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Tensorly URL is truncated. The page shows http://tensorly.org/stable/modules/generated/tensorly.decomposition.non_negative_parafac_hals.html, but the extraction ends at 'modules/'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in paragraph headings '6.1. Implementation of ZIPTF and C-ZIPTF.' (and 6.2, 6.3) are split into a ### heading plus a detached number line, and stray '.' lines appear. The number ends up after the title. On the page, each heading starts its paragraph."
+        }
+      ],
+      "analysis": "The body text matches the page, including the simulation numbers and citations. There are two problems. The cNMF and NNCP-ALS URLs are cut short. The run-in headings for 6.1, 6.2 and 6.3 are split into separate heading blocks, with the numbers detached and stray '.' lines left behind.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 15,
+    "extracted": 13,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 12,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

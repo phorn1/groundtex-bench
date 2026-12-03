@@ -1,0 +1,15 @@
+Similar to above, we have $a_m = 1/{2cp}$ and $b_m = (-1/2c)(\delta_{im}-2u_iu_m)+1/{2cp}$. Thus, $a_m-b_m=(-1/2)(\delta_{im}-2u_iu_m)$.
+$\sum_{m=1}^{p}(a_m-b_m)^2=\sum_{m=1}^{p}(1/4c^2)(\delta_{im}^2-4u_iu_m\delta_{im}+4u_i^2u_m^2)=p/(4c^2)$ Finally
+According to Hoeffding's inequality:
+
+\[
+\mathbb{P}\left[\left \lvert \left(\frac{\sum_{j=1}^{p} \mathbf{Y_{ij}}}{p\theta}-1 \right)\left(\frac{-1}{2c}\right) - u_i \geq t \right \rvert \right] \leq 2\exp(-8t^2c^2\theta^2p) 
+\]
+
+This is for any given \(u_i\). We take the union bound over all \(u_i\)'s since we want to find the error in the $l_{\infty}$ sense.
+We want this error to be (over the union bound), at most, say, $O(\frac{1}{n})$. Hence, \(2nexp(-8t^2c^2\theta^2p) \leq \frac{1}{n}\). On solving, we get
+
+
+\begin{align*}
+    p = \Omega\left(\frac{\log(2n^2)}{8t^2c^2\theta^2}\right)
+\end{align*}

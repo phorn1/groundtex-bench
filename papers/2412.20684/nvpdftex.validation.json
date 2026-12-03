@@ -1,0 +1,113 @@
+{
+  "markdown": "out/papers/2412.20684/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 0,
+    "wrong_text": 4,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Title has a missing space between the lines: 'finitely manyuniformly most reliable graphs' instead of 'finitely many uniformly most reliable graphs'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The binomial coefficient is written as the malformed LaTeX \\genfrac(){pt}{2}{n}{2}. The thickness argument 'pt' is invalid, so this will not render the intended binom(n,2).",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's content and order: title, author, abstract, introduction, Conjecture 1, Theorem 2, the closing paragraphs and the footnote. Two defects remain. The title is rendered as 'manyuniformly', so the line break between 'many' and 'uniformly' lost its space. The binomial coefficient in the introduction is written as \\genfrac(){pt}{2}{n}{2}, which has an invalid thickness argument ('pt') and will not render correctly. It should be \\binom{n}{2}.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The condition 'k > m-n+1' is garbled as '_k\\>m_-_n_+1'. It has a stray backslash and split emphasis markup, and the '>' is escaped incorrectly."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'k-edge- cut' keeps the line-break hyphenation and adds a space. The page reads 'k-edge-cut'."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order. All headings, theorems, definitions, the remark, the lemma and its proof, and the Background paragraphs are present. The formulas are rendered correctly. Two small text artifacts remain. First, 'If _k\\>m_-_n_+1' has a stray backslash escape and broken emphasis spans. Second, 'k-edge- cut' keeps a line-break hyphen and adds a space, where the page reads 'k-edge-cut'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. All paragraphs, Theorem 7, Lemma 8 with equation (1), equation (2), Definition 9, Lemma 10 and the page number 3 appear in the correct order. The math is rendered faithfully, including the binomial-style set notation, the sums and products, and the definitions. The only difference I found is that the calligraphic H in 'If H is a set of chains' is written as a plain H. That is a minor notation slip, not a content error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. It has the tail of the previous lemma, Definition 11, equation (3), Proposition 12, the Section 4 heading and intro, Lemma 13, the paragraph before Lemma 14, and Lemma 14. The text, math, emphasis, equation number and reading order all match the page. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'The following concept will be useful to define the only graph G_n such that C^4_{n,n+4}={G_n} for each n≥8.' between Lemma 19 and Definition 20 is missing from the extraction.",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "The extraction matches the page in order and content, with one omission. The sentence between Lemma 19 and Definition 20 is missing: 'The following concept will be useful to define the only graph G_n such that C^4_{n,n+4} = {G_n} for each n ≥ 8.' The remaining text, math, lemmas and definitions agree with the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page text, including Definition 22, the Lemma 23 start, the figure captions and the page number. The graph labels W and Q are placed in the same order as on the page. In the definition, the extraction writes |E_j ∩ X| for the W case where the page also shows E_j, so this is faithful. The extraction has no discrepancies that I can find.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text and equations (4)–(11). I checked the Lemma 23 fragment, Proposition 24, Definition 25, Lemma 26 and the surrounding paragraphs. The equations, indices, ordering and wording all match the page. The extraction repeats the page's own wording 'the number 5-edge-cuts'. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the intro paragraph, Lemmas 27–31 (equations 12–16), Proposition 32 and the start of its proof against the page. All text and formulas match. That includes the index sets, the signs, and the coefficients in equations 13–16. The extraction has no missing or extra content and keeps the reading order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the page with the extraction section by section. The definitions of a_n^(1) to a_n^(5) match the page. The paragraph with Lemmas 27-31 matches, including the 7⌊n/12⌋^4 + q_n term and the sum. The sentence about expressions (12)-(16) and n ≥ 167 matches. Theorem 33 and its proof match. The acknowledgments match. All seven references match, and the page number is present. I found no missing, spurious, garbled or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "The page contains two references, [8] and [9], plus the page number 10. The extraction reproduces both references with the correct text and italics for the journal names, and it includes the page number. The page's \"277–284\" and \"88–95\" use en dashes. The extraction shows hyphens, which is a trivial rendering difference. Nothing is missing or spurious.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 10,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 7,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

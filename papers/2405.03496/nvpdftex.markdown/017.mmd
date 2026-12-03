@@ -1,0 +1,34 @@
+Hamilton-Jacobi-Bellman equation:
+
+\(\left\{\begin{array}{ c }
+0=\partial_t\theta(t,y,\lambda^{0,1},\lambda^{1,0})+\mu y\left(1+\partial_y\theta(t,y,\lambda^{0,1},\lambda^{1,0})\right)-\frac{\gamma}{2}\sigma^2y^2+\frac{1}{2}\sigma^2y^2\partial_{yy}^2\theta(t,y,\lambda^{0,1},\lambda^{1,0}) \\
+\theta(T,y,\lambda^{0,1},\lambda^{1,0})=0,
+\end{array}\right.\) (36)
+
+where _H_<sup>0_,_1</sup> and _H_<sup>1_,_0</sup> are defined as in Section 3.
+
+Using the same ideas as in [20] and with the same notations as above, we find that the markups that maximize our modified objective function are
+
+\(\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t-},\lambda_{t-}^{0,1},\lambda_{t-}^{1,0})-\theta(t,Y_{t-}-z,\lambda_{t-}^{0,1},\lambda_{t-}^{1,0})}{z}\right)\)(37)
+
+and
+
+\(\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t-},\lambda_{t-}^{0,1},\lambda_{t-}^{1,0})-\theta(t,Y_{t-}+z,\lambda_{t-}^{0,1},\lambda_{t-}^{1,0})}{z}\right).\)(38)
+
+### 4.2.2 Curse of dimensionality
+
+The principal challenge with the above model is its dimensionality. In the basic geometric Brownian setting for prices, solving the optimal stochastic control problems (35) necessitates a value function with time and three state variables. Incorporating the models from Section 3 would increase the number of state variables to four or even five. Relying on such high-dimensional equations for a market making strategy is highly problematic. Moreover, the situation becomes even more critical as the quadratic Hamiltonian approximation technique, often utilized in Section 3, does not provide a means to reduce this dimensionality. This limitation arises because assuming the value function to be quadratic in _y_ does not result in linear terms in _y_ when computing finite differences in the Hamiltonian terms, due to simultaneous jumps in both the _y_ variable and the intensity variables.
+
+While liquidity models based on Hawkes processes may offer a good statistical representation, they prove inadequate for our stochastic optimal control problems. The next section presents an alternative approach that effectively sidesteps the complications associated with Hawkes processes, thereby providing a more tractable solution for incorporating varying liquidity into our quoting strategies.
+
+## 4.3 Markov-modulated Poisson processes as a reasonable alternative
+
+### 4.3.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+The main challenge with the liquidity model based on Hawkes processes is the simultaneity of trades and changes in intensities. To disentangle these two aspects and thus circumvent the curse of dimensionality, we can adopt a framework involving Markov-modulated Poisson processes, as proposed in [9]. This approach implies that the process \((\lambda_t^{0,1},\lambda_t^{1,0})_{t\in\mathbb{R}_+}\) is a continuous-time Markov chain, taking values in a finite set \(\{\lambda_1,\dots,\lambda_p\}^2\) - where _p_ is small, typically 2 or 3, to represent low, high, and possibly medium levels of liquidity. The transitions between these states are governed by a rate matrix \(Q\in M_{p^2}\).<sup>15</sup>
+
+<sup>15</sup>In what follows, we shall order the states in lexicographic order, i.e.
+
+\((\lambda_1,\lambda_1),\dots,(\lambda_1,\lambda_p),\dots,(\lambda_p,\lambda_1),\dots,(\lambda_p,\lambda_p).\)
+
+17

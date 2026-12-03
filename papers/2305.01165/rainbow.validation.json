@@ -1,0 +1,168 @@
+{
+  "markdown": "out/papers/2305.01165/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 7,
+    "spurious_content": 2,
+    "wrong_text": 7,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author names are split into separate paragraphs with letter-spaced bold markup and spaces before commas and superscripts (e.g. '**Y** **UANZHENG** ** M** **A** **,** **1**'). The page shows one run-on author line with small caps."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The affiliation text is garbled around 'Xiâ€™an'. The extraction splits it into 'Xiâ\\n= C _™_ _an', which inserts a stray '= C' and a line break."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation range '[9–11]' is rendered as '[9 11]' with the dash missing. '[1–5]' is rendered as '[1 – 5]' with added spaces."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The inline bold label 'Abstract:' is turned into a separate level-5 heading. The page shows it as a run-in label."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number '1.' is missing from the 'Introduction' heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The copyright line '© 2026 Optica Publishing Group' is omitted."
+        }
+      ],
+      "analysis": "The body text of the abstract and introduction matches the page. The problems are in the header block, in some citation ranges and in a few omissions. The author line is split into separate bold paragraphs with stray spaces and punctuation. The affiliation text has a broken mojibake fragment. The citation range [9–11] lost its dash. The page's inline 'Abstract:' label became a heading, and the copyright line is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The formula \\tilde{y_0} is duplicated (\"\\(\\tilde{y_0}\\)\\(\\tilde{y_0}\\)\"), but the page shows it only once, followed by a comma."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading numbers are dropped: the page shows \"2. Methods\" and \"2.1. Iterative reinforcement-based PAA image generation\", but the extraction omits \"2.\" and \"2.1.\"."
+        }
+      ],
+      "analysis": "The body text matches the page. Three discrepancies: the formula for the realistic blood vessel images is duplicated, and the section numbers \"2.\" and \"2.1.\" are missing from the two headings. The extraction also writes the citation range as \"[15 – 17]\" with spaces, which is a minor spacing difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The citation '[9, 26, 27]' after the ỹ_0 sentence is missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The math ỹ_0 is duplicated ('\\tilde{y_0}\\tilde{y_0}'), and the page shows it only once."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and caption closely. Differences: (1) the page cites '[9, 26, 27]' after the ỹ_0 sentence, but the extraction drops the citation and duplicates '\\tilde{y_0}' ('\\tilde{y_0}\\tilde{y_0}'). (2) The page says 'Fig. 1(h')', which the extraction reproduces, so that is not a discrepancy. (3) The extraction's 'Fig. 1(i)' and caption text match the page. The figure content is optional. The reading order is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section number \"2.2.\" in the heading is missing from the extraction."
+        }
+      ],
+      "analysis": "The extraction matches the page text, equations, heading and caption. Equation (1) is faithful. The section number \"2.2.\" is missing from the heading, but this is minor. The heading is rendered as a ### heading, which is acceptable. The figure is replaced by its caption, which is allowed. The order is correct, with the caption placed after the paragraph, which is acceptable. The heading shows \"photoacoustic image\" and \"Automatically screening\" as on the page. Overall the extraction is faithful apart from the dropped section number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section numbers are dropped from the headings: '2.3.', '3.' and '3.1.' are visible on the page but absent from the extracted headings.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text, both equations, the numbers and the citations all match the page, including the page's own typos ('boold', 'perform', 'authetic'). Reading order is correct. The three headings (2.3, 3 and 3.1) lack the section numbers that the page shows. The page's emphasis is preserved: bold Y and N, and italic Fréchet Inception Distance and Inception V3.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section heading is missing its number '3.2.'. The extraction has only '### Evaluation on super-resolution reconstruction of under-sampled PAA images'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The caption's emphasis markup has spaces inside the delimiters ('** Y**', '** N**', '_ Fréchet Inception Distance_', '** Real**', and so on), so it is malformed and may not render as bold or italic."
+        }
+      ],
+      "analysis": "The body text and caption match the page, including the odd 'FIR' wording, which is also on the page. Two differences were found. The section heading '3.2. Evaluation on super-resolution reconstruction of under-sampled PAA images' loses its number '3.2.' in the extraction. The caption's bold and italic markup also has stray spaces inside the delimiters ('** Y**', '_ Fréchet Inception Distance_'), which can break rendering. The figure panels are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text. The opening paragraph, the Fig. 4 caption, the section heading 3.3 and the two body paragraphs all match the page. The figure is omitted, which is acceptable. The heading is marked as a heading, and the section number '3.3.' is dropped. That is a minor omission. The text order is correct. I found no meaningful discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading number '3.4' is missing. The extraction has '### Evaluation on PAA image sequence with video-frame rate' without the number."
+        }
+      ],
+      "analysis": "The caption and body paragraphs match the page text, including the original typos ('senarios', 'We future reconstruct'). The reading order is correct. The figure's embedded table (PSNR/SSIM values) is graphic content and may be omitted. The one discrepancy is the section heading. The page shows '3.4. Evaluation on PAA image sequence with video-frame rate', but the extraction drops the '3.4' number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The run-in bold labels 'Funding.', 'Disclosures.', 'Data Availability Statement.' and 'Code availability.' are missing from the back-matter paragraphs."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number is missing: the page shows '4. Conclusion' and the extraction has only 'Conclusion'."
+        }
+      ],
+      "analysis": "The body text of the first paragraph, the Fig. 6 caption and the Conclusion paragraph match the page. Two differences remain. The heading on the page is '4. Conclusion', but the extraction has '## Conclusion' with no section number. The page also starts four back-matter paragraphs with bold run-in labels: 'Funding.', 'Disclosures.', 'Data Availability Statement.' and 'Code availability.'. The extraction drops all four labels and keeps only the paragraph text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 11,
+    "extracted": 9,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

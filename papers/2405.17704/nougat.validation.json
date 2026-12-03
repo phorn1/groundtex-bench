@@ -1,0 +1,212 @@
+{
+  "markdown": "out/papers/2405.17704/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 2,
+    "wrong_text": 10,
+    "wrong_structure": 1,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The title is wrong. The extraction has 'Formatting Instructions for CoLLAs 2024 Conference Submissions', but the page title is 'Consistency Regularisation for Unsupervised Domain Adaptation in Monocular Depth Estimation'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The whole author block (names, affiliations and emails) appears twice, but the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Diacritics are lost in the affiliation: 'Universitat Erlangen-Nurnberg' where the page has 'Universität Erlangen-Nürnberg'."
+        }
+      ],
+      "analysis": "The page title is 'Consistency Regularisation for Unsupervised Domain Adaptation in Monocular Depth Estimation'. The extraction instead gives a template title, 'Formatting Instructions for CoLLAs 2024 Conference Submissions', which is not on the page. The extraction also lists the author block twice, but the page shows it once. The abstract and introduction match the page. Umlauts are dropped in 'Universitat' and 'Nurnberg', which is minor. The running header is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "The extraction reproduces all three body paragraphs and the Figure 1 caption faithfully, with no visible omissions or additions. The figure sits at the top of the page but its caption is placed at the end, which is acceptable for a float. The sub-captions inside the figure and the running header are omitted, which is optional content. Citation style differs trivially ('and' instead of '&').",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The subsection numbers '2.1' and '2.2' are missing from the headings 'Monocular Depth Estimation' and 'Domain adaptation for depth estimation'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text, the three bullets and the citations match the page, and the reading order is correct. The one difference is in the subsection headings. The page numbers them '2.1 Monocular Depth Estimation' and '2.2 Domain adaptation for depth estimation', but the extraction gives them as unnumbered '###' headings. The section heading '## 2 Related Work' keeps its number. The running header and page number are omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The run-in heading and the following text are merged with no space: 'PreliminariesWe derive inspiration...'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The subsection headings lose their numbers. '2.3 Semi-supervised learning' appears as '### Semi-supervised learning', and '3.1 Perturbation consistency' appears as '### Perturbation consistency'."
+        }
+      ],
+      "analysis": "The body text matches the page and the reading order is correct. Equation 1 and the inline math are correct. Two problems remain. The run-in heading 'Preliminaries' is merged into the next word as 'PreliminariesWe', with no space. The subsection headings also lose their numbers: '2.3' on 'Semi-supervised learning' and '3.1' on 'Perturbation consistency' are both dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Run-in paragraph headings are glued to the following text without a space or emphasis, e.g. 'OutdoorWe utilise', 'IndoorFor our second', 'Implementation detailsWe adopt', 'Evaluation metricsConsistent', 'Comparison to Related WorkFor a fair', 'Outdoor experimentsTable 1'. This is a whitespace artifact that merges words."
+        }
+      ],
+      "analysis": "The body text matches the page in content and order, and the numbers and citations are correct. The page header and footer are omitted, which is allowed. Each run-in bold heading (Outdoor, Indoor, Implementation details, Evaluation metrics, Comparison to Related Work, Outdoor experiments) is fused to the first word of its paragraph with no space or emphasis, giving 'OutdoorWe' and 'IndoorFor'. The section headings also drop their numbers (4.1, 4.2), which is minor. The citation 'Nathan Silberman and Fergus' uses 'and' where the page shows '&', also minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Tables 1 and 2 appear at the top of the page, before the Indoor experiments paragraph. The extraction places them at the end, after the Limitations text, which contradicts the page order."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The run-in headings are merged into the body text with no space, e.g. 'Indoor experimentsTo further', 'Qualitative resultsIn this setting' and 'LimitationsA key limitation'."
+        }
+      ],
+      "analysis": "The text paragraphs and table numbers match the page. Table 1 and Table 2 values, bolding and captions are correct. Two problems remain. First, the page puts Tables 1 and 2 at the top, before the Indoor experiments paragraph, but the extraction puts both tables at the very end, after the Limitations text. The Figure 4 caption is also placed before the tables, although the tables sit above the figure on the page. Second, the run-in bold headings (Indoor experiments, Qualitative results, Limitations) are glued to the following text with no space or separator, for example 'Indoor experimentsTo further'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Cross-reference changed: the page says \"please refer to 4.3\" but the extraction says \"A.3\".",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading number \"4.3\" is missing from \"Ablation studies\".",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Run-in paragraph headings are fused to the following text with no space: \"Importance of the ratio \\(r\\)The balance\" and \"Comparison with different loss functionsNext\".",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page's body text and both tables (Table 3 and Table 4 values and bolding agree). The tables are moved to the end, which is acceptable for floats. Discrepancies: the page says \"please refer to 4.3\" but the extraction says \"A.3\". The section heading \"4.3 Ablation studies\" lost its number. The run-in bold headings are fused to the following text with no space (\"ratio \\(r\\)The balance\" and \"loss functionsNext\").",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious text fragment 'rvised domain adaptation.' at the start of the extraction; it does not appear on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Reading order is wrong. The text paragraphs (Qualitative results, Training process) come before Figures 5 and 6 and Table 7. On the page, Figures 5 and 6 come first, then Qualitative results, then Table 7, then Training process. Figure 6's caption is placed after the table, and the Training process paragraph precedes the table."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Run-in headings are merged with the following text without a space or separator ('Qualitative resultsFurther', 'Training processDuring')."
+        }
+      ],
+      "analysis": "The page order is: Figure 5 with its caption, Figure 6 with its caption, the Qualitative results paragraph, Table 7 with its caption, then the Training process paragraph. The extraction begins with a stray fragment, 'rvised domain adaptation.', which is not on the page. It then gives the Qualitative results paragraph and the Training process paragraph, followed by Figure 5, Table 7 and Figure 6. That sequence contradicts the page. The run-in headings are glued to their text ('Qualitative resultsFurther', 'Training processDuring'). The table values match the page, but the LaTeX adds an empty trailing row. The Figure 6 column labels (Zheng et al., Yen et al., and so on) are omitted, which is acceptable because they are graphic content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The code-formatted list fragment 'Posterize(), Sharpness(), Solarize()]' is a separate code block on the page. The extraction merges it into the following paragraph ('... Solarize()] In Tab. 11 ...'), and the line breaks and code formatting are lost."
+        }
+      ],
+      "analysis": "The body text, the equation (15) and the table values all match the page. Two things differ. The code fragment (Posterize(), Sharpness(), Solarize()]) is a separate monospaced block on the page, but the extraction runs it into the start of the next paragraph as inline text. The table sits at the top of the page but appears at the end of the extraction. It is a float, so that move is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 20,
+    "extracted": 9,
+    "not_extracted": 11
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

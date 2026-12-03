@@ -1,0 +1,19 @@
+this, suppose we partition \(X=\left(\begin{array}{ c }
+X_1 \\
+X_2
+\end{array}\right)\) and \(P=XX^T=\left(\begin{array}{ c }
+X_1X_1^TX_1X_2^T \\
+X_2X_1^TX_2X_2^T
+\end{array}\right)\), and estimate _X_<sub>1</sub> and _X_<sub>2</sub> separately. Due to invariance, we end up with estimates of _X_<sub>1</sub>_Q_<sub>1</sub> and _X_<sub>2</sub>_Q_<sub>2</sub>, where _Q_<sub>1</sub> and _Q_<sub>2</sub> could be any \(d\times d\) orthogonal matrices. Since \(X_1Q_1(X_2Q_2)^T\neq X_1X_2^T\) in general, combining the estimates does not provide a valid estimate of the top-right quadrant of _P_. Therefore, we need new ideas for carrying out statistical inference tasks on large-scale networks.
+
+As another example, consider a large-scale network with a million nodes belonging to 10 communities (or latent groups), and suppose we are interested in estimating the community membership of each node by using spectral clustering. Suppose we partition this network into 20 subnetworks (each with _m_=50_,_000 nodes) and carry out spectral clustering on each subnetwork, in parallel. For each subnetwork, we have now estimated the community membership for the nodes in that subnetwork. However, this does not accomplish our goal of estimating the community membership of all nodes in the original network. This is because community detection has an intrinsic non-identifiability issue [94, 98] for community labels. The first community in subnetwork 1 could correspond to any of the 10 communities in subnetwork 2, and similarly for the other subnetworks. This means that there are 10! possible combinations to aggregate the community memberships across the first two subnetworks, and there is no way to know which combination is correct.
+
+In related work, [4] developed a pseudo-likelihood approach to address the computational challenge of computing the likelihood under the SBM, and recently this strategy was improved by [112]. Two recent preprints [117, 122] have also studied this problem under the blockmodel framework. A notable recent contribution is [83], where the authors proposed two scalable methods for community detection based on a divide-and-conquer strategy. In particular, the methods proposed by [83] apply to a broad range of community detection methods and models. In [19], the authors proposed another general-purpose subsampling based divide-and-conquer algorithm, SONNET, for community detection in large networks. The algorithm splits the original network into multiple subnetworks with a common overlap, and carries out detection algorithm for each subnetwork. The results from individual subnetworks are aggregated using a label matching method to get the final community labels.
+
+So far, work on scalable network inference has been mostly focused on community detection. An important direction of future research is to develop scalable methods for other inference problems, such as parameter estimation, hypothesis testing, model selection, and network monitoring. Furthermore, most existing methods work on a specific model or method, which makes them less automatic for practitioners as they have to use different algorithms for each inference task/method/model. Developing generalizable techniques that can be used for various models and inference tasks is an important research direction.
+
+## 4.2 Hypothesis testing for network phenomena
+
+While some aspects of network data (e.g., community structure) have been extensively studied in the statistics literature, many other aspects, often of similar or greater relevance to network science, have received less attention from the statistics research community. In the absence of formal statistical frameworks, heuristic metrics are used in quantifying the strength of these properties. These metrics are often compared to simplistic benchmark
+
+16

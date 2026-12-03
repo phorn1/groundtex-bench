@@ -1,0 +1,33 @@
+### 4.2 When is $\phi(\alpha,\beta)$ a normal element?
+
+A challenge in the study of normal elements is to describe transformations preserving normality. In this subsection we study for which choices of $\phi$ the image $\phi(\alpha,\beta)$ of two normal elements is again normal. It is interesting to note that this is never the case for the sum of two normal elements as Proposition 4.3 shows, while the multiplication of two normal elements is always normal [7, Theorem 2.3.3]. The diamond product $\alpha\diamond\beta=\alpha+\beta+d$ with $d\in\mathbb{F} _q$ generalizes the field addition and was introduced in [4].
+
+**Proposition 4.3**. *Let $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$ where $m,n>1$ and $\gcd(m,n)=1$. Then $\alpha+\beta+d$ is not normal over $\mathbb{F} _q$ for all* $d\in\mathbb{F} _q$.
+
+*Proof*. Starting with $d = 0$, let $s_k\in\mathbb{F} _q$ for $k = 0,\dots,mn-1$ such that
+
+$$0 = \sum_{k=0}^{mn-1} s_k (\alpha+\beta)^{q^k} = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1} s_{jm + i} \alpha^{q^i} + \sum_{j=0}^{n-1}\sum_{i=0}^{m-1} s_{in + j} \beta^{q^j}.$$
+
+In particular, the above equation is satisfied if
+
+$$0 = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1} s_{jm + i}\alpha^{q^i} \quad\text{ and }\quad0 = \sum_{j=0}^{n-1}\sum_{i=0}^{m-1} s_{in + j} \beta^{q^j}.$$
+
+This leads to the $m+n$ equations $\sum_{j=0}^{n-1} s_{jm + i} = 0$ for all $i$ and $\sum_{i=0}^{m-1} s_{in + j} = 0$ for all $j$. Since we have $mn$ unknowns $s_k$, there will always be a non-trivial solution.
+
+Let $d\in\mathbb{F} _q$ be arbitrary. Using the same $s_k$ as above we have
+
+$$\begin{aligned}\sum_{k=0}^{mn-1}s_k(\alpha+\beta+d)^{q^k} &= d\sum_{k=0}^{mn-1}s_k + \sum_{k=0}^{mn-1}s_k(\alpha+\beta)^{q^k} \\ &= d\sum_{i=1}^{m-1}\sum_{j=0}^{n-1} s_{jm + i} + 0\\ &= 0.\end{aligned}$$
+
+We provide a simple criterion for the normality of the evaluations of $\phi$-products given by
+
+$$\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^{q^i}Y^{q^j}.$$
+
+For this representation we introduce the so-called staircase-polynomials.
+
+**Definition 4.4**. Given a $q$-linear $\phi$-product as in (4.1), the staircase-polynomial $e\in\mathbb{F} _q[X]$ is defined as
+
+$$e=\sum_{k = 1}^{mn-1} c_{k\text{ mod } m, k\text{ mod } n} X^k.$$
+
+The name is motivated from the idea that the coefficients of $\phi$ can be arranged in a matrix $C = (c_{ij})_{ij}$ of size $m\times n$. Then the coefficients from the staircase-polynomial are obtained by following the diagonal.
+
+Let $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$, where $\gcd(m,n) = 1$. Then it can be shown that the product $\alpha\beta$ is a normal element [7, Theorem 2.3.3]. Hence, every element in $\mathbb{F} _{q^{mn}}$ can be represented using the ordered $\mathbb{F} _q$-basis $(\alpha\beta, (\alpha\beta)^q,\dots,(\alpha\beta)^{q^{mn-1}})$. By [7, Theorem 2.2.6] a linear combination $\gamma= \sum_{k=0}^{mn-1} r_k (\alpha\beta)^{q^k}$, where $r_k\in\mathbb{F} _q$, is normal if and only if the polynomial $\gamma(X) = \sum_{k=0}^{mn-1} r_kX^k$ is coprime to $X^{mn}-1$.

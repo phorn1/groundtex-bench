@@ -1,0 +1,27 @@
+The method of collecting arrays of time-domain data instead of a snapshots of sensor readings at a particular moment, following with a full-data analysis instead of feature calculation was proven to be efficient. The machine learning models’ hyperparameters were mostly set at default values because the data acquisition alone allowed for obtaining easily separable data. This kind of simplicity contributed to minimizing errors for the final system. Another way to reduce potential errors in the current system, with the same training models, would be to increase the system’s resolution within the same time limit, increasing the size of a data batch passed for evaluation.
+
+### 4.2 Scaling up expectations
+
+The expectations for the models’ performances with scaling up the method are not all positive:
+
+• **RF**: Shows good promise as it misclassified only two signs out of 209 in the testing process.It also uses many hyperparameters that allow for dealing with outliers, while the ensemble approach allows for maintaining high reliability. While they may prove challenging in the configuration in the long run, they certainly have high expected performance for large-scale systems.
+
+• **SVM**: The classifier’s kernel can use higher degree polynomials which can help in the non-smooth classification, and the classifier’s type holds out in higher dimension problems, so the increase of the number of sensors shouldn’t create an issue for the classifier which makes it more suitable for the task.
+
+• **KNN**: expected to perform worse with the dimensionality increase because it will include more parameters for each dimension, and distance-based classifiers are known to scale poorly for multidimensional spaces. The point behind using KNN in the proof of concept is to prove that both KNNs, despite their simplicity, obtained 98% of performance with dynamic motion recognition of ASL.
+
+• **LR**: While its performance is not exactly bad with the provided parameters, it is expected to perform worse when the system’s complexity increases. The classifier was already the slowest in the training process. In addition, the system never converged even after increasing the maximum number of iterations to 1000. It only slowed the system and increased the performance by 1 to 2%.
+
+• **DT**: it had the lowest performance among all the included models. The rise in complexity of the decision tree’s model will be much more costly than the other classifiers and even more than the increase in complexity of the system itself. In addition, the performance is not expected to match any of those costs. The rise in the dimensionality and the number of words is also expected to increase the overfitting risk.
+
+### 4.3 Future work directions
+
+Several upgrades can be implemented -individually or a mix of them-:
+
+• Increase the diversity and size of the dataset to check the current limitations of the method in its existing configuration.
+
+• The number of data inputs can be decreased to time-series arrays of the same number as sensors used, allowing the use of recurrent models (most notably: the Long Short Term Memory networks). In such a case classification of signs on-the-fly in a continuous way is expected to be possible
+
+• The densely recorded data samples can be treated like image pixel values and fed into Convolutional Neural Network (CNN).
+
+• Influence of adding additional EMGs, PPGs, or IMUs may allow efficient classification of signs that include twisting motions.

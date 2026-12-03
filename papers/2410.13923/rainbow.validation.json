@@ -1,0 +1,219 @@
+{
+  "markdown": "out/papers/2410.13923/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 5,
+    "spurious_content": 0,
+    "wrong_text": 9,
+    "wrong_structure": 3,
+    "reading_order": 1,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The date 'October 29, 2026' shown below the author list is missing from the extraction."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The author names are placed inside the H1 title heading, so they run on from the title 'Mathematical modelling to inform outbreak response vaccination' instead of being separate content."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'decision-making' appears as 'decisionmaking'. The hyphen belongs to the word and was dropped when the line break was joined."
+        }
+      ],
+      "analysis": "The abstract, keywords, affiliations and corresponding-author line match the page. Three discrepancies. First, the date 'October 29, 2026' under the authors is missing. Second, the title and the author list are fused into a single H1 heading, so the authors are marked up as part of the title. Third, 'decision-making' is a real hyphenated compound that breaks across a line on the page, and the extraction renders it as 'decisionmaking'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The footnote text ('Typhoid*, Dengue*, ... Vaccine Impact Modelling Consortium.') is inserted mid-sentence between 'across 10 VPDs' and 'where a vaccine is currently available'. This splits the sentence. It should sit at the end of the paragraph or page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The footnote marker is duplicated ('VPDs 1 1'), and the footnote text is run inline with underscore emphasis markup."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading number '1' is missing. The page shows '1 Background' but the extraction has only '## Background'."
+        }
+      ],
+      "analysis": "The body text matches the page, including the citations and figures. There are two problems. First, the heading on the page is '1 Background', but the extraction has '## Background' and drops the section number. Second, the footnote is placed in the middle of a sentence, between 'across 10 VPDs' and 'where a vaccine is currently available'. That breaks the sentence. The footnote marker also appears twice ('VPDs 1 1'), and the footnote text is italicised inline. It should have been moved to the end of the paragraph.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The extraction matches the page. The headings are present, with section numbers dropped, which is acceptable. The intro paragraph, the figure caption, the two body paragraphs and the final truncated sentence all match the page text and reading order. The missing period before 'Models can also' is in the original too. The figure is represented by its caption only, which is allowed. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Heading numbers 2.1.1, 2.1.2 and 2.1.3 are omitted from the three section headings."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'appeared-that' (dash at the line end) is rendered as 'appearedthat', so the dash is lost and the two words are merged."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Emphasis around 'quantified' is malformed ('_ quantified_ ') and adds stray spaces."
+        }
+      ],
+      "analysis": "The body text matches the page in content and reading order. There are three discrepancies. First, the section numbers 2.1.1, 2.1.2 and 2.1.3 are shown on the page but missing from the headings. Second, 'appeared-that' (a dash at the line end) is rendered as 'appearedthat', which drops the dash. Third, the emphasis on 'quantified' is written as '_ quantified_ ' with stray spaces, so the markup is malformed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section numbers 2.1.4, 2.1.5, 2.2 and 2.2.1 shown on the page are missing from the headings."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Heading levels do not reflect the numbering depth. Section 2.2 is a section-level heading but is marked ###, and the subsections 2.1.4, 2.1.5 and 2.2.1 are all ####."
+        }
+      ],
+      "analysis": "The body text matches the page: the paragraphs, citations, and the italic 'reported' are all faithful, and the page number is optionally omitted. The headings drop their visible section numbers: 2.1.4, 2.1.5, 2.2 and 2.2.1. The heading levels are also slightly off. Section 2.2 is a higher-level section than 2.1.x, but it is marked ### while the subsections are ####, so the hierarchy is only partly preserved.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Accented characters are garbled in 'Médecins Sans Frontières'. The extraction has separated accent marks and extra spaces: 'M´ edecins Sans Fronti` eres'."
+        }
+      ],
+      "analysis": "The body text matches the page in content and reading order. Section numbers (2.2.2, 2.2.3, 2.3, 2.3.1) are omitted from the headings, which is a minor point. The one clear error is the accented text 'Médecins Sans Frontières'. The extraction renders it as 'M´ edecins Sans Fronti` eres', with stray accent characters and spaces.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section numbers are missing from the headings. The page shows \"2.3.2 Evaluating long and short-term benefits\" and \"2.4 Key considerations for communication\"; the extraction gives only the titles."
+        }
+      ],
+      "analysis": "The body text matches the page in content and reading order. This includes the citation lists, the ending mid-sentence at \"misinformation, disinformation, and\", and the paragraph breaks. The heading levels are sensible, with the subsection one level below the section. The only discrepancy is that both headings lost their section numbers: the page shows \"2.3.2\" and \"2.4\", and the extraction has neither.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'vaccine-preventable' is rendered as 'vaccinepreventable'. The real hyphen at the line break was dropped, which merges the two words."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'health-system generated data' is rendered as 'healthsystem generated data'. The real hyphen at the line break was dropped."
+        },
+        {
+          "kind": "other",
+          "description": "Heading numbers (2.5, 3, 4, 4.1) shown on the page are missing from the extracted headings."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all paragraphs and headings. Two compound words that were hyphenated at line breaks lost their hyphens. 'vaccine-preventable' became 'vaccinepreventable', and 'health-system' became 'healthsystem'. The section numbers 2.5, 3, 4 and 4.1 are dropped from the headings, which is a minor omission. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section numbers (4.2, 4.3, 4.4, 4.5, 4.6, 4.7) shown in the page headings are missing from the extracted headings."
+        }
+      ],
+      "analysis": "The body text matches the page: the NA entries, competing interests, funding paragraphs, authors' contributions and the truncated acknowledgements all agree. The page headings carry section numbers 4.2 to 4.7 (Consent for publication, Availability of data and materials, Competing interests, Funding, Authors' contributions, Acknowledgements). The extraction drops these numbers from every heading. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' section heading is rendered as a bullet list item ('* References') instead of a heading.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In reference [6], 'Béraud' is extracted as 'B´ eraud', with a detached accent and a spurious space.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has an acknowledgment paragraph fragment, a 'References' heading, and entries [1]-[10]. The extraction reproduces the paragraph and all ten entries in order, with matching authors, titles, venues and numbers. There are two defects. First, 'References' is a section heading on the page, but the extraction renders it as a bullet list item ('* References'). Second, entry [6] has the author name 'Béraud' garbled as 'B´ eraud', with a detached accent and a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 19,
+    "extracted": 10,
+    "not_extracted": 9
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

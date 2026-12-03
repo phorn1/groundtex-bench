@@ -1,0 +1,23 @@
+![](image)
+
+Figure 7: Qualitative comparisons on SportsSloMo dataset. With the enhancement of the human-aware (HL) losses, EBME achieves better interpolation results.
+
+human motions by enforcing coherent motion trajectories and guide the interpolation process to generate more plausible intermediate frames.
+
+Specifically, we adopt the state-of-the-art human pose estimation model ViTPose [78] trained on COCO [40], with the ViT-L backbone [15] initialized with MAE [20] pre-trained weights. We first use an off-the-shelf human detector YOLOv8 [30] to detect person instances in the ground-truth intermediate frame $I_t$. We then employ ViTPose to estimate the keypoints heatmap $K_t$ containing the locations of each joint. Similar to the human segmentaiton loss, we estimate the keypoints heatmap $\hat{K}_t$ using the same ViTPose model on the synthesized intermediate frame $\hat{I}_t$. The differences between $K_t$ and $\hat{K}_t$ are then used as the supervision to improve VFI results. We follow the loss function of ViTPose and use the MSE (mean square error) loss over heatmaps as the human keypoint loss $L_{kpt}$.
+
+$$\begin{aligned}L_{kpt} = MSE(K_t, \hat{K}_t).\end{aligned}$$
+
+The ViTPose model is frozen during training and the gradient of this loss will be backpropagated to a VFI model to encourage high-quality intermediate frame synthesis so that the estimated human keypoints are close to the ones obtained from the true intermediate frame.
+
+## 5. Experiments
+
+### 5.1. Setup
+
+VFI models. We benchmark existing VFI approaches by re-training several state-of-the-art methods on our SportsSloMo dataset using their publicly available code, including SuperSlomo [27], AdaCoF [36], M2MVFI [23], RIFE [25], EBME [29], UPR-Net [28], and EMA-VFI [82]. AdaCoF is a flow-agnostic VFI model and the rest are flow-based. All these models are trained from scratch on our SportsSloMo dataset.
+
+Table 2: Quantitative results of different approaches on the SportsSloMo dataset. As can be seen, our proposed human-aware loss (HL) terms consistently improve all VFI models’ performance.
+
+<table><tr><th>Method</th><th>Venue</th><th>PSNR$\uparrow$</th><th>SSIM$\uparrow$</th><th>IE$\downarrow$</th></tr><tr><td>SuperSlomo [27]</td><td>CVPR 2018</td><td>29.77</td><td>0.910</td><td>9.14</td></tr><tr><td>SuperSloMo + HL</td><td>-</td><td>30.24</td><td>0.917</td><td>8.46</td></tr><tr><td>AdaCoF [36]</td><td>CVPR 2020</td><td>28.79</td><td>0.926</td><td>5.84</td></tr><tr><td>AdaCoF + HL</td><td>-</td><td>28.94</td><td>0.926</td><td>5.72</td></tr><tr><td>M2MVFI [23]</td><td>CVPR 2022</td><td>29.03</td><td>0.935</td><td>5.16</td></tr><tr><td>M2MVFI + HL</td><td>-</td><td>29.29</td><td>0.936</td><td>5.07</td></tr><tr><td>RIFE [25]</td><td>ECCV 2022</td><td>29.69</td><td>0.931</td><td>5.25</td></tr><tr><td>RIFE + HL</td><td>-</td><td>29.87</td><td>0.933</td><td>5.16</td></tr><tr><td>EBME [29]</td><td>WACV 2023</td><td>30.15</td><td>0.941</td><td>4.66</td></tr><tr><td>EBME + HL</td><td>-</td><td>30.48</td><td>0.944</td><td>4.40</td></tr><tr><td>UPR-Net [28]</td><td>CVPR 2023</td><td>30.25</td><td>0.945</td><td>4.56</td></tr><tr><td>UPR-Net + HL</td><td>-</td><td>30.50</td><td>0.945</td><td>4.38</td></tr><tr><td>EMA-VFI [82]</td><td>CVPR 2023</td><td>30.70</td><td>0.949</td><td>4.28</td></tr><tr><td>EMA-VFI + HL</td><td>-</td><td>30.75</td><td>0.952</td><td>4.19</td></tr></table>
+
+We also incorporate our proposed human-aware loss terms into these models to validate the effectiveness of explicitly taking human priors into account to improve human-centric VFI.

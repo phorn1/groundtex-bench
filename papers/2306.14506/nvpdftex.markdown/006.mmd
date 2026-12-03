@@ -1,0 +1,36 @@
+(c) \(q_\alpha^+(X+c)=q_\alpha^+(X)+c\) _for all_ \(X\in L^1\) _and_ \(c\in\mathbb{R}\)_._
+
+(d) \(q_\alpha^+(X_n)\downarrow q_\alpha^+(X)\) _for every_ \((X_n)\subset L^1\) _with_ \(X_n\downarrow X\)_._
+
+(e) _There is_ \(k\in\mathbb{N}\) _such that_ \(q_\beta^+(X)=q_\beta^+(\mathrm{min}\{X,m\})\) _for all_ \(\beta\in(0,\alpha)\) _and_ \(m\in\mathbb{N}\) _with_ \(m\ge k\)_._
+
+_Proof._ We only prove integrability in (a) and the assertions in (d) and (e) as the other statements are straightforward to verify by definition.
+
+To establish integrability in (a), assume first that \(X\ge 0P\)-a.s., in which case \(q_\beta^+(X)\ge 0\) for every \(\beta\in(0,1)\). For all \(x\in\mathbb{R}\) and \(\beta\in(0,1)\) we have
+
+\(q_\beta^+(X)>x\Longrightarrow F_X(x)\le\beta\Longrightarrow q_\beta^+(X)\ge x.\)
+
+By Fubini’s theorem, we therefore obtain
+
+\(E(X)=\int_0^\infty(1-F_X(x))\mathrm{d}x=\int_0^\infty\int_0^1\unknown_{[F_X(x),1]}(\beta)\mathrm{d}\beta\mathrm{d}x\)<br>
+\(=\int_0^1\int_0^\infty\unknown_{[0,q_\beta^+(X)]}(x)\mathrm{d}x\mathrm{d}\beta=\int_0^1q_\beta^+(X)\mathrm{d}\beta,\)
+
+proving the desired assertion. For a generic \(X\in L^1\) it suffices to observe that, for every \(\beta\in(0,1)\), we have \(q_\beta^+(X)=q_\beta^+(X^+)\) if \(q_\beta^+(X)\ge 0\) and \(q_\beta^+(X)=q_\beta^+(-X^-)\) if \(q_\beta^+(X)<0\), whence we derive that \(|q_\beta^+(X)|=q_\beta^+(X^+)-q_\beta^+(-X^-)\le 2q_\beta^+(|X|)\) by (b).
+
+To prove (d), take a sequence \((X_n)\subset L^1\) such that \(X_n\downarrow X\) but assume that \(q_\alpha^+(X)<\mathrm{inf}_{n\in\mathbb{N}}q_\alpha^+(X_n)\). Being increasing, _F<sub>X</sub>_ has at most countably many discontinuity points. Hence, we find a continuity point \(x\in\mathbb{R}\) for _F<sub>X</sub>_ such that \(q_\alpha^+(X)<x<\mathrm{inf}_{n\in\mathbb{N}}q_\alpha^+(X_n)\). As a result, \(F_{X_n}(x)\le\alpha<F_X(x)\) for every \(n\in\mathbb{N}\) but \(F_{X_n}(x)\rightarrow F_X(x)\) by convergence in distribution, which is implied by almost-sure convergence. This is impossible and yields \(q_\alpha^+(X_n)\downarrow q_\alpha^+(X)\) by (b).
+
+Finally, to prove (e), take \(\gamma\in(\alpha,1)\) and \(k\in\mathbb{N}\) such that \(k>q_\gamma^+(X)>q_\alpha^+(X)\). By (b), to conclude the proof, it suffices to show that, for all \(\beta\in(0,\alpha)\) and \(m\in\mathbb{N}\) with \(m\ge k\), we have \(q_\beta^+(X)\le q_\beta^+(\mathrm{min}\{X,m\})\). To this effect, take an arbitrary \(x\in\mathbb{R}\) such that \(F_{\mathrm{min}\{X,m\}}(x)>\beta\). As \(q_\beta^+(\mathrm{min}\{X,m\})\le q_\beta^+(X)<q_\gamma^+(X)\) again by (b), we may assume without loss of generality that \(x<q_\gamma^+(X)\). It is then easy to see that \(F_X(x)=F_{\mathrm{min}\{X,m\}}(x)>\beta\), implying that \(q_\beta^+(X)\le x\). This yields \(q_\beta^+(X)\le q_\beta^+(\mathrm{min}\{X,m\})\) as desired.
+
+## References
+
+[1] Acerbi, C., and B. Szekely (2014), Back-testing expected shortfall. _Risk_ 27(11):76-81.
+
+[2] Acerbi, C., and D. Tasche (2002), On the coherence of expected shortfall. _Journal of Banking & Finance_ 26(7):1487-1503.
+
+[3] Arduca, M., and C. Munari (2023), Fundamental theorem of asset pricing with acceptable risk in markets with frictions. _Finance and Stochastics_, to appear.
+
+[4] Artzner, P., F. Delbaen, F., J.M. Eber, and D. Heath (1999), Coherent measures of risk. _Mathematical Finance_ 9(3):203-228.
+
+[5] Barrieu, P., and G. Scandolo (2015), Assessing financial model risk. _European Journal of Operational Research_ 242(2):546-556.
+
+6

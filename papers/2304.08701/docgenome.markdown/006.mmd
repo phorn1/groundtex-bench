@@ -1,0 +1,79 @@
+
+The derivation is in Appendix \ref{sec:proofs}.
+The first additive term in \eqref{eq:noninfo_Dopt_exact} is exactly the Bayesian $D$-optimal design criterion for GLMs.
+Unfortunately, its exact integration is not tractable.
+The common approach in experimental design for GLMs is to use a normal approximation for the posterior distribution $p(\bm \eta|\bm z, \bm X)$ \citep{chaloner1995bayesian, khuri2006design}. Such an approximation leads to
+
+
+\begin{equation}
+\label{eq:noninfo-approx1}
+\mathbb{E}_{\bm z, \bm \eta}\left\{ \log(p(\bm\eta|\bm z, \bm X))\right\}\approx \mathbb{E}_{\bm \eta}\{\log \det \bm I(\bm \eta|\bm X)\}+\textrm{constant},
+\end{equation}
+
+
+where $\bm I(\bm \eta|\bm X)$ is the Fisher information matrix.
+We can easily show that
+
+
+\[
+\bm I(\bm \eta|\bm X)=-\mathbb{E}_{\bm z}\left(\frac{\partial^{2} l(\bm z,\bm \eta|\bm X)}{\partial \bm \eta \partial \bm \eta^{T}}\right) = \sum_{i=1}^{n} \bm f(\bm x_{i}) \bm f(\bm x_{i})' \pi(\bm x_{i}, \bm \eta) (1- \pi(\bm x_{i}, \bm \eta)) = \bm F' \bm W_0 \bm F,
+\]
+
+
+where $\bm W_0$ is a diagonal weight matrix
+
+
+\[\bm W_0 = \diag\{\pi(\bm x_{1}, \bm \eta) (1-\pi(\bm x_{1}, \bm \eta)), \ldots, \pi(\bm x_{n}, \bm \eta) (1-\pi(\bm x_{n}, \bm \eta))\}.\]
+
+
+Omitting the irrelevant constant, we approximate the exact criterion $\Psi(\bm X|\mu_0, \sigma^2)$ in \eqref{eq:noninfo_Dopt_exact} as follows.
+
+
+\begin{align}\label{eq: approx-Psi}
+\Psi(\bm X|\mu_0, \sigma^2)\approx \mathbb{E}_{\bm \eta}\{\log\det(\bm F'\bm W_0\bm F)\}+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_{\bm \eta}\mathbb{E}_{\bm z|\bm \eta}\left\{\log\det(\bm F'\bm V_i\bm F)\right\}.
+\end{align}
+
+To construct the optimal design, we consider maximizing the approximated $\Psi(\bm X|\mu_0, \sigma^2)$ in \eqref{eq: approx-Psi}.
+But this is not trivial, because it involves the expectation on $Z_i$'s in the second additive term.
+To overcome this challenge, \cite{hainy2013approximate} constructed optimal designs by simulating samples from the joint distribution of responses and the unknown parameters.
+But this method can be computationally expensive for even slightly larger dimensions of experimental factors.
+Instead of simulating $Z_i$'s, we derive the following Theorem \ref{the:noninfo-d-criterion} that gives a tractable upper bound $Q(\bm X)$.
+Thus we propose using the upper bound $Q(\bm X)$ as the optimal criterion.
+
+
+
+Assume that the matrices $\bm F'\bm W_0\bm F$, $\bm F'\bm V_1\bm F$, and $\bm F'\bm V_2\bm F$ are all nonsingular.
+Omitting the irrelevant constant, an upper bound of the approximated $\Psi(\bm X|\mu_0, \sigma^2)$ is
+
+
+\begin{equation}\label{eq:lower}
+Q(\bm X)=\mathbb{E}_{\bm \eta}\left\{\log\det(\bm F'\bm W_0\bm F)+\frac{1}{2}\sum_{i=1}^2\log\det(\bm F'\bm W_i\bm F)\right\},
+\end{equation}
+
+
+where $\bm W_1=\diag\{\pi(\bm x_1,\bm \eta), \ldots, \pi(\bm x_n, \bm \eta)\}$ and $\bm W_2=\bm I_n-\bm W_1$.
+
+
+
+The proof of Theorem \ref{the:noninfo-d-criterion} is in Appendix \ref{sec:proofs}.
+Note that Theorem \ref{the:noninfo-d-criterion} requires that $\bm F'\bm W_i\bm F$ for $i=0, 1, 2$ are all nonsingular.
+Obviously $\bm W_0=\bm W_1\bm W_2$. It is easy to see that $\bm F'\bm W_0\bm F$ is nonsingular if and only if both $\bm F'\bm W_1\bm F$ and $\bm F'\bm W_2\bm F$ are nonsingular.
+
+The matrices $\bm F'\bm V_1\bm F$ and $\bm F'\bm V_2\bm F$ involve the responses $Z_i$'s that are not yet observed at the experimental design stage.
+We can only choose the experimental run size and the design points to avoid the singularity problem with a larger probability for given values of $\bm \eta$.
+Once the run size is chosen, the design points can be optimally arranged by maximizing $Q(\bm X)$.
+The weight matrix $\bm W_1$ (or $\bm W_2$) gives more weight to the feasible design points that are more likely to lead to $Z=1$ (or $Z=0$) observations so that the parameters $\bm \beta^{(1)}$ (or $\bm \beta^{(2)}$) of the linear model $Y|Z=1$ (or $Y|Z=0$) are more likely to be estimable.
+Next, we introduce some regularity conditions on the run size and number of replications to alleviate the singularity problem.
+
+\subsection{Regularity Conditions}
+
+
+Let $m$ be the number of distinct design points in the design matrix $\bm X$, $n_i$ be the number of repeated point $\bm x_i$ in $\bm X$ for $i=1, \ldots, m$.
+Thus $n=\sum_{i=1}^m n_i$ and $n_i\geq 1$ for $i=1, \ldots, m$.
+First, it is necessary that $m\geq q$ for the linear regression model to be estimable under the noninformative priors.
+The if-and-only-if condition for $\bm F'\bm W_0\bm F$ to be nonsingular is that $\textrm{rank}(\bm F'\bm W_0\bm F)\geq q$.
+If $m\geq q$ and $\pi(\bm x_i, \bm \eta)\in (0, 1)$ for $i=1, \ldots, m$, then $\bm F'\bm W_i\bm F$ for $i=0,1,2$ are all nonsingular and thus positive definite.
+To make sure $\pi(\bm x_i, \bm \eta)\in (0, 1)$ for $i=1, \ldots, m$, it is sufficient to assume that $\bm \eta$ is finitely bounded.
+This condition is typically used for the frequentist $D$-optimal design for GLMs.
+For instance, \cite{woods2006designs} suggested using the centroids of the finite bounded space of $\bm \eta$ to develop the local $D$-optimal design for GLMs.
+\cite{dror2006robust} clustered different local $D$-optimal designs with $\bm \eta$ randomly sampled from its bounded space.

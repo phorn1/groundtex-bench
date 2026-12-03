@@ -1,0 +1,30 @@
+\caption{Overview of the WSI registration. The goal is to align the input images to the same geometrical space.}
+
+The user configures the pipeline using a JSON file with the desired registration steps and algorithms. The configuration file should contain parameters required by the desired preprocessing, initial alignment, and nonrigid registration methods. Several pre-defined configurations are available in the method repository.
+
+\subsection{Software architecture}
+
+The software consists of three main modules: (i) an input/output (IO) module, (ii) a registration module, and (iii) a deformation module. The software structure and the processing pipeline are shown in Figure~\ref{fig:pipeline}.
+
+The IO module provides an interface to conveniently load and save a pair of WSIs at any chosen pyramid level. The module is based on PyVips~\cite{pyvips} and is able to load any OpenSlide-compatible format. The transformed WSIs are saved to pyramidal TIFF. Thanks to PyVips, it is possible to load and save WSIs at arbitrary resolution (verified up to 200k x 200k). The IO module also implements basic operations like padding to the same shape and resampling by a chosen factor.
+
+The registration module consists of several submodules: (i) the preprocessing module, (ii) the initial alignment module, (iii) the deformable registration module. The preprocessing module is responsible for initial intensity correction and conversion to the representation desired by the following registration methods. The task of the initial alignment module is to automatically calculate the initial linear transformation (rigid, affine, or projective). The task is considerably difficult for consecutive WSI acquired using multiple stains because no assumptions about the initial orientation can be made. The deformable module calculates the final nonrigid transformation that can be based on e.g. B-Splines or dense displacement fields.
+
+The deformation module is based on the PyVips library. It converts the calculated displacement field to a PyVips Image and applies patch-based warping to the WSI. The warping is performed iteratively with a pre-defined patch size that makes it possible to transform WSI at any desired resolution. As a result, it is possible to efficiently transform high-resolution images using the displacement field calculated by the registration module. Moreover, the deformation module allows one to transform the associated segmentation masks or landmarks to make the software library useful for annotation transfer.
+
+\subsection{Availability \& Usage}
+
+The source code is available on GitHub with the CC-BY-SA license~\cite{source_code}, with the exception of several, optional, deep learning models with different licenses (described in the repository). The instructions on how to install and use the library are available in the repository. The library is available for installation in the PyPI package index. Moreover, a Docker container that contains all the required dependencies is downloadable directly from the GitHub repository.
+
+\section{Illustrative examples}
+
+\subsection{Preprocessing}
+
+The library can be used for WSI preprocessing, e.g. by initial resampling, padding, and converting to grayscale (required by the majority of the objective functions used for image registration). An example of WSIs from the ACROBAT dataset~\cite{borovec2020anhir} before and after the preprocessing is presented in Figure~\ref{fig:preprocessing}.
+
+\subsection{Affine Registration}
+
+The library is useful for performing the initial affine registration of WSIs. The affine registration may be useful for e.g. 3-D reconstruction from numerous consecutive slices. Exemplary results of the initial alignment using WSIs from the ANHIR dataset~\cite{weitz2022acrobat} are presented in Figure~\ref{fig:initial_alignment}.
+
+    \includegraphics[scale=0.55]{Overview.png}
+

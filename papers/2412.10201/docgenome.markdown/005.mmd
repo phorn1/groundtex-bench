@@ -1,0 +1,45 @@
+
+Assuming expansiveness, for any two distinct points $x, y \in X$, there exists a time, minimal in absolute value, at which they are separated by a distance greater than the expansiveness constant. Consider the formula
+
+
+\[
+\varphi(x, y) := 
+(x \neq y \rightarrow 
+	(\exists n_{\min} \in \mathbb{Z} : \dist (f^{n_{\min}}(x), f^{n_{\min}}(y)) > c) \wedge (\forall n \in \mathbb{Z}, \dist (f^n(x), f^n(y)) > c \rightarrow \lvert n \rvert \geq |n_{\min}|)).
+\]
+
+
+By the Transfer Principle, the formula
+    $
+        (\forall x, y \in \aster X) \aster \varphi
+    $
+    also holds true. Therefore, the same result applies to any two points in $\aster X$ with respect to the dynamics $(\aster X, \aster f)$, using the same expansiveness constant as the dynamics $(X, f)$. In particular, if $(X,f)$ is an expansive dynamical system with expansiveness constant $c > 0$, then $(\aster X, \aster f)$ is also "expansive" in the sense that, for any distinct points $x,y$ in $\aster X$, there exists $n \in \aster \mathbb{Z}$ such that $\aster \dist(\aster f^n(x), \aster f^n(y)) > c$. Note that this implies that if $ x \sim y$, then there exists an infinite $n \in \aster \mathbb{Z}$ such that $\aster \dist(\aster f^n(x), \aster f^n(y)) > c$.
+
+
+We present below a nonstandard proof of a result due to Utz.
+The graphical intuition shown in Figure \ref{fig:dibujo1} is the key.
+
+If $f$ is expansive and $X$ has infinitely many points then there exist different asymptotic points $x,y \in X$ for $f$ or $f^{-1}$.
+
+
+
+Since $X$ is infinite and compact there exists an accumulation point, which implies the existence of $x \in X$ and $y \in \aster X$ such that $x \sim y$. From Remark \ref{rmkExpInfinitesimos} there exists $m \in \aster \Z$, the minimum in absolute value, such that $ \aster \dist (\aster f^m(x), \aster f^m(y)) > c.$
+Assuming that $m$ is positive we will show that there are asymptotic points for $f^{-1}$ (for $m$ negative the same argument gives asymptotic points for $f$). 
+By continuity, for every $n \in \Z$ we have $\aster f^n(x) \sim \aster f^n(y)$, thus $m$ is infinite. Since $X$ is compact, by Theorem \ref{Robinson} there exist $x', y' \in X$ such that $x' \sim \aster f^m(x)$ and $y' \sim \aster f^m(y)$. See Figure \ref{fig:dibujo1}.
+
+\caption{Construction of the asymptotic points $x'$ and $y'$.}
+
+By continuity, for every $n \in \Z^{+}$, we have $\aster f^{m-n}(x) \sim f^{-n}(x')$ and 
+$\aster f^{m-n}(y) \sim f^{-n}(y')$, but 
+
+
+$$\aster \dist (\aster f^{m-n}(x), \aster f^{m-n}(y)) \leq c$$
+
+ 
+for every $n \in \Z^{+}$, therefore $\dist (f^{-n}(x'), f^{-n}(y')) \leq c$ for every $n \in \Z^{+}$. Hence, by Lemma \ref{lemasint}, we can conclude that $x'$ and $y'$ are asymptotic for $f^{-1}$.
+
+
+
+By \cite{Schw} we know that every expansive homeomorphism of a compact metric space with infinitely many points has asymptotic points in both senses, for $f$ and for $f^{-1}$. 
+Some steps of this proof can be done by nonstandard analysis and are similar to those in the previous result.
+

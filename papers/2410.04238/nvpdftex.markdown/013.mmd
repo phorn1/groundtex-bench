@@ -1,0 +1,25 @@
+systems of the sample in one of the two classes, 0 and 1, based on the predicted system reliability \(\hat{R}(\mathbf{x})\). So we define the following statistic
+
+\(\widehat{AUC}=\frac{1}{n_F\cdot n_O}\sum_{i\in A_F}\sum_{j\in A_O}I\left(\hat{R}(\mathbf{x}_i)<\hat{R}(\mathbf{x}_j)\right).\) (1)
+
+The \(\widehat{AUC}\) value thus be used as an assesses the classifier’s discriminatory power (its ability to distinguish between the two classes). A perfect classifier would yield an \(\widehat{AUC}\)=1.
+
+## 3.1 Description
+
+Let {**X**_,Y_} be the observed data where **X** is a matrix of dimension \(n\times p\). Each input into the matrix, for _i_=1_,...,n_, represents a configuration of the components states of a system of dimension _p_. The state of each component is given by a random variable that is assumed to range in the interval [0_,_1]. The components of the system are not necessarily independent. _Y_ denotes a vector of dimension _n_. For _i_=1_,_2_,...,n_, _Y<sub>i</sub>_=1 if the system is operative, and _Y<sub>i</sub>_=0 otherwise. Figure 3 represents the flowchart of the algorithm described below:
+
+1. Split the data in two sets: train (80% data, _n_<sub>1</sub>) and test set (20% data, _n_<sub>2</sub>).
+
+2. Working with train dataset:
+
+(a) Center the columns of matrix **X**train that is, for each _j_=1_,_2_,...,p_, define \(U_j=(X_j-\mu_j)/\sigma_j\). Let \(\Sigma_0\) a diagonal matrix with _j_th element \(\sigma_j\), and \(\mathbf{M}_\text{train}=\mathbf{1}_p(\mu_1,\mu_2,\dots,\mu_p)\), with **1**_<sub>p</sub>_ a unitary column vector of size _p_. Let us denote \(\mathbf{U}_\text{train}=\left(\mathbf{X}_\text{train}-\mathbf{M}_\text{train}\right)\Sigma_0^{-1}\), then **U**train is a matrix with dimension \(n_1\times p\).
+
+(b) Apply an algorithm for factorial analysis (FA) to the scaled dataset **U**train and transform the data to a reduced set denoted \(\{\mathbf{Z}_\text{train},Y_\text{train}\}_{n_1\times p_0}\), with _p_<sub>0</sub>_\<p_, and \(\mathbf{Z}_\text{train}=\mathbf{U}_\text{train}\Gamma_\text{train}\), being \(\Gamma_\text{train}\) the FA coefficient-matrix of dimension \(p\times p_0\).
+
+(c) Fit a local-logistic model based on reduced dataset {**Z**train_,Y_train} using the leave- one-out-cross-validation (LOOCV) criterion for bandwidth selection.
+
+i. Let _h_ a bandwidth varying in a grid {_h_<sub>1</sub>_,h_<sub>2</sub>_,...,h<sub>m</sub>_}.
+
+ii. Build the local-logistic model based on {**Z**train_,Y_train} and estimate \(\widetilde{R}_h(\mathbf{z}_i)\) for all _i_=1_,_2_,...,n_<sub>1</sub>.
+
+13

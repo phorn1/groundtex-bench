@@ -1,0 +1,21 @@
+are nonsingular. The derivation of \(\Psi(\mathbf{X}|\mu_0,\sigma^2)\) and _Q_(**_X_**) only needs \(\mathbf{F}'\mathbf{W}_0\mathbf{F}\) to be nonsingular, which requires \(m\ge q\) and \(\unknown\) to be finitely bounded as in Section 3.
+
+## 4.2 Interpretation
+
+Note that the criterion in (25) has a similar formulation with _Q_(**_X_**) in (12). The only difference is that (12) does not involve \(\rho\mathbf{R}_i^{-1}\). For consistency, we use the formula (25) as the design criterion _Q_(**_X_**) for both cases. When noninformative priors for \(\unknown^{(1)}\) and \(\unknown^{(2)}\) are used, we set \(\rho=0\). From another point of view, as \(\tau^2\rightarrow\infty\), \(\rho\rightarrow 0\), the variances in the priors \(p(\unknown_1)\) and \(p(\unknown_2)\) diffuse and result in a noninformative priors.
+
+The criterion _Q_(**_X_**), consisting of three additive terms, can be interpreted intuitively. The first additive term \(\mathbb{E}_\unknown\{logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F})\}\) is known as the Bayesian _D_-optimal criterion for logistic regression and \(\mathbb{E}_\unknown\{logdet(\mathbf{F}'\mathbf{W}_i\mathbf{F}+\rho\mathbf{R}_i^{-1})\}\) is the Bayesian _D_-optimal criterion for the linear regression model of _Y_ . To explain the weights, we rewrite _Q_(**_X_**) as follows.
+
+\(Q(\mathbf{X})=1\cdot\mathbb{E}_\unknown\left(logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F})\right)+1\cdot\left(\frac{1}{2}\sum_{i=1}^2\mathbb{E}_\unknown(logdet(\mathbf{F}'\mathbf{W}_i\mathbf{F}+\rho\mathbf{R}_i^{-1}))\right)\)
+
+Since there are equal numbers of binary and continuous response observations, the design criterion should put the same weight (equal to 1) on both design criteria for _Z_ and _Y_ . For the two criteria for the linear regression models, the same weight 1/2 is used. This is also reasonable because we assume \(\pi_i\in(0,1)\). Then none of the diagonal entries of **_W_**<sub>1</sub> and **_W_**<sub>2</sub> are zero, so the two terms should split the total weight 1 assigned for the entire linear regression part. Therefore, even though _Q_(**_X_**) are derived analytically, all the additive terms and their weights make sense intuitively.
+
+## 4.3 Prior Parameters
+
+Note that the conjugate prior \(p(\unknown)\) requires prior parameters (_s,**b**_) to be specified. Moreover, the prior distribution (20) contains _f_(**_x_**_<sub>i</sub>_), which depends on the design points. When sampling \(\unknown\) from the prior (20), it does not matter whether _f_(**_x_**_<sub>i</sub>_)’s are actually from the design points. If relevant historical data is available, we can simply sample \(\unknown\) from the likelihood of the data. Alternatively, one can adopt the method in Chen and Ibrahim (2003) to estimate the parameters (_s,**b**_). Without the relevant data, we would use the noninformative prior for \(\unknown\), i.e., \(p(\unknown)\propto 1\) in the bounded region for \(\unknown\).
+
+The design criterion _Q_(**_X_**) contains some unknown parameters, including the noise-to-signal ratio \(\rho=\sigma^2/\tau^2\) and the correlation matrices **_R_**_<sub>i</sub>_’s for _i_=1_,_2. The value of \(\rho\) has to be specified either from the historical data or from the domain knowledge. Typically we would assume \(\rho<1\) such that the measurement error has a smaller variance than the signal variance.
+
+The setting of **_R_**_<sub>i</sub>_ can also be specified flexibly. If historical data are available, **_R_**_<sub>i</sub>_ can be set as the estimated correlation matrix of \(\unknown^{(i)}\). Otherwise, we can use the correlation matrix in Joseph (2006) and Kang and Joseph (2009), which is targeted for factorial design. Specifically, let \(\unknown\) be the unknown coefficients of the linear regression model and the prior distribution is \(\unknown\sim N(\mathbf{0},\tau^2\mathbf{R})\). For 2-level factor coded in -1 and 1, Joseph (2006) suggests that **_R_** is a diagonal matrix and the
+
+10

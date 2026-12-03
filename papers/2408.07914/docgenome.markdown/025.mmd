@@ -1,0 +1,15 @@
+Suppose that for sequence II, we set $n_0=n\nu$ with $0 < \nu < 1$.  In Figure \ref{NegLambdaIdentityCov}, this corresponds to making an approximation along the line $n-n_0 =  n_0\nu^{-1}(1-\nu)$ which passes through the origin and has slope $\nu^{-1}(1-\nu)$.  Let $\hat{\be}_{(n),\lambda}$ denote the ridge regression estimator computed along sequence II. Then write $\hat{\boldsymbol{\beta}}_{(n),n\lambda}-\hat{\boldsymbol{\beta}}_{n(1-\nu+\lambda)}= \LL_{(n)}\XX^T\yy$, where the $d_0 \times d_0$ matrix $\LL_{(n)} = (\mathbf{X}^T\mathbf{X}+\WW^T\WW +n\lambda\II_{d_0})^{-1}\{(n-n_0) \mathbf{I}_{d_0}-\WW^T\WW\}\{\XX^T\XX + n(1-\nu+\lambda)\II_{d_0}\}^{-1}$.
+We have $\LL_{(n)} = O_p(n^{-3/2})$ and $\|\hat{\boldsymbol{\beta}}_{(n),n\lambda}-\hat{\boldsymbol{\beta}}_{n(1-\nu+\lambda)}\| = O_p(n^{-1/2})$, which proves the following Theorem.
+
+
+ The optimal choice of $n(1-\nu+\lambda)$ for the approximating ridge regression estimator $\hat{\boldsymbol{\beta}}_{n(1-\nu+\lambda)}$ is $\|\be_0\|^{-2}d_0\sigma^2$ \citep{nakkiran2020optimal} so the optimal choice of $\lambda$ is $\lambda_{opt} = n^{-1}\|\be_0\|^{-2}d_0\sigma^2 - (1-\nu)$ which can be zero or negative as we showed in Figure \ref{NegLambdaIdentityCov}.
+
+There is an analogous result for the normalized predictors used by \cite{kobak2020optimal} instead of sequence II. Recall that \cite{kobak2020optimal} keep $n_0$ fixed and replace $\WW$ in the training set $\mathcal{D}_{(n)}$ by $\tilde{\WW}=(n-n_0)^{-1/2}\lambda_w^{1/2}\WW$. 
+Then we can show that $\|\hat{\boldsymbol{\beta}}_{(n),\lambda}-\hat{\boldsymbol{\beta}}_{\lambda+\lambda_w}\| = O_p(n^{-1/2})$.  The optimal ridge parameter in the approximating ridge regression estimator is $\lambda_{opt} = \|\be_0\|^{-2}d_0\sigma^2 - \lambda_w$ which can also be zero or negative, but does not explicitly depend on $n$.  Figure \ref{NegLambdaIdentityCov} shows empirically that the optimal $\lambda$ should depend on $n$, as shown in our theorem.
+
+Theorem \ref{thrm_negtv_ridge} does not hold for sequence I  because the noise predictors are independent (\cite{nakkiran2020optimal}). 
+
+\section{Data Application}
+
+
+We used publicly available data from the high-density rice array (HDRA, featuring 1,568 accessions and 700,000 SNPs) described by \cite{mccouch2016open} to illustrate our results. The genotype  (allele frequencies) and phenotype (average grain length) data can be downloaded from the Rice Diversity database (\href{}{http://www.ricediversity.org}). We emphasize that our objective is not to reanalyze the dataset but to show that double descent occurs in high-dimensional real-world data.

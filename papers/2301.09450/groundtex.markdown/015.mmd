@@ -1,0 +1,41 @@
+*Proof*. We proof the inequality for $t\geq1$. The argument for $t=0$ is identical. Since
+
+$$\begin{aligned}|\psi^n_t(z)| \leq\Big|\int F^{-1}_{\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z}(p) \mu_t^1(dp) \Big| + \Big| \int F^{-1}_{-\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z}(p) \mu_t^2(dp) \Big|,\end{aligned}$$
+
+we can apply Lemma 1, bounding the right-hand side by $c\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t})| \mid Z^n_{\leq t} = z]$ for some $c$.
+
+The following result is similar to Proposition 6 in [5].
+
+**Lemma 3**. *Let $(Z_t)_{t=1}^T=(X_t,Y_t)_{t=1}^T$ be a Gaussian process, let $\mathcal{F} _0=\{\Omega,\emptyset\}$, and let $\mathcal{F} _t=\sigma(Z_{\leq t})$ for $t\geq1$. Let $V_T=0$ and, for $t\in\{0,1,\dots,T-1\}$, let $V_t=\varphi_t(X_{t+1}+V_{t+1})$, where $\varphi_t$ is positive homogeneous and conditionally cash additive. Suppose that for each* $t$,
+
+$$\begin{aligned}\text{if}\quad\operatorname{P} (W \in\cdot\mid\mathcal{F} _t)=\operatorname{P} (\widetilde{W}\in\cdot\mid\mathcal{F} _t), \quad\text{then}\quad\varphi_t(W)=\varphi_t(\widetilde{W}),\end{aligned}$$
+
+*and if $W$ is independent of $\mathcal{F} _t$, then $\varphi_t(W)$ is nonrandom. Then*
+
+$$\begin{aligned}V_t=\operatorname{E} \bigg[\sum_{u=t+1}^T X_{u}\mid\mathcal{F} _t\bigg]+\sum_{u=t+1}^T \varphi_{u-1}(\varepsilon_u)\operatorname{Var} \bigg(\operatorname{E} \bigg[\sum_{v=u}^T X_v\mid\mathcal{F} _u\bigg]\mid\mathcal{F} _{u-1}\bigg)^{1/2},\end{aligned}$$
+
+*where $\varepsilon_u$ is standard normal and independent of* $\mathcal{F} _{u-1}$.
+
+*Proof*. The lemma is proved by backward induction. We prove the induction step. Suppose that $X_{t+1}+V_{t+1}$ and $Z_{\leq t}$ are jointly Gaussian. Then there exists a standard normal $\varepsilon_{t+1}$ independent of $\mathcal{F} _t$ such that
+
+$$\begin{aligned}\operatorname{P} (X_{t+1}+V_{t+1}\in\cdot\mid\mathcal{F} _t)=\operatorname{P} \Big(\operatorname{E} [X_{t+1}+V_{t+1}\mid\mathcal{F} _t]+\varepsilon_{t+1}\operatorname{Var} (X_{t+1}+V_{t+1}\mid\mathcal{F} _t)^{1/2}\in\cdot\mid\mathcal{F} _t\Big)\end{aligned}$$
+
+and it follows from properties of the multivariate normal distribution that the conditional variance $\operatorname{Var} (X_{t+1}+V_{t+1}\mid\mathcal{F} _t)$ is nonrandom. Hence, by positive homogeneity and conditional cash additivity,
+
+$$\begin{aligned}\varphi_t(X_{t+1}+V_{t+1})=\operatorname{E} [X_{t+1}+V_{t+1}\mid\mathcal{F} _t]+\varphi_t(\varepsilon_{t+1})\operatorname{Var} (X_{t+1}+V_{t+1}\mid\mathcal{F} _t)^{1/2}.\end{aligned}$$
+
+By the induction assumption (in the nontrivial case $t+1<T$),
+
+$$\begin{aligned}V_{t+1}=\operatorname{E} \bigg[\sum_{u=t+2}^T X_{u}\mid\mathcal{F} _{t+1}\bigg]+\sum_{u=t+2}^T \varphi_{u-1}(\varepsilon_u)\operatorname{Var} \bigg(\operatorname{E} \bigg[\sum_{v=u}^T X_v\mid\mathcal{F} _u\bigg]\mid\mathcal{F} _{u-1}\bigg)^{1/2}.\end{aligned}$$
+
+Summing up the terms and using the tower property of conditional expectations complete the proof.
+
+**Lemma 4**. *Let $s \in\{1, \dots, t-1\}$ and let $(W^n)_{n\in\mathbb{N} }$ be a sequence of non-negative random variables such that*
+
+$$\begin{aligned}\mathcal{L} (W^n \mid Z^n_{\leq s} = z^n_{\leq s}) \stackrel{w}{\to} \mathcal{L} (W \mid Z_{\leq s} = z_{\leq s}) \quad\text{as } n\to\infty\end{aligned}$$
+
+*and*
+
+$$\begin{aligned}\Big(\mathcal{L} (W^n \mid Z^n_{\leq s} = z^n_{\leq s})\Big)_{n\in\mathbb{N} } \quad\text{is uniformly integrable.}\end{aligned}$$
+
+*If $\widetilde{W}^n = \operatorname{E} [W^n \mid Z^n_{\leq t}]$, then $\big(\mathcal{L} (\widetilde{W}^n \mid Z^n_{\leq s} = z^n_{\leq s}) \big)_{n\in\mathbb{N} }$ is uniformly integrable*.

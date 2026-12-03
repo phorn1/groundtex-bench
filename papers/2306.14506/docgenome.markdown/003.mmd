@@ -1,0 +1,26 @@
+To the best of our knowledge, the first complete derivation of the dual representation of Expected Shortfall was obtained in \cite[Theorem 4.39]{FoellmerSchied2002} for bounded random variables. The proof is based on two steps. First, the equivalent formulation of Expected Shortfall as a tail conditional expectation, which was originally proved in \cite{AcerbiTasche2002,Pflug2000}, is used to show that Expected Shortfall dominates from above each expectation in \eqref{eq: ES intro}. Second, a Neyman-Pearson type argument is employed to show that Expected Shortfall coincides with one of those expectations for a suitable choice of the underlying probability so that one has actually equality in \eqref{eq: ES intro}. A similar two-step argument is used in \cite{PflugRoemisch2007} but the representation is stated for integrable random variables defined on a nonatomic probability space. In the aforementioned references the dual representation was also used to derive -- as a direct byproduct -- another important property of Expected Shortfall, subadditivity. This duality-based proof of subadditivity is included in the survey article \cite{EmbrechtsWang2015}, where it is said that ``[this proof] is probably the most mathematically advanced among all proofs in this paper''. In fact, the authors recommend it ``in an advanced course where the axiomatic theory of coherent risk measures is a point of interest''.
+
+The goal of this short note is to provide an elementary proof of the dual representation \eqref{eq: ES intro} of Expected Shortfall, and, as a byproduct, a new proof of its subadditivity, for integrable random variables over a general probability space. Our approach only relies on basic properties of quantile functions and standard results from measure theory. In particular, it does not require the equivalent formulation of Expected Shortfall as a tail conditional expectation. We first obtain the desired representation for simple random variables. A straightforward limiting argument allows to extend it to bounded random variables. Finally, the continuity from above of quantile functions makes it possible to further extend it to all integrable random variables. The advantage of this multi-layer approach is that one can tailor to the reference audience the choice of the model space and, hence, the overall mathematical complexity of the argument (finite/general probability space, simple/bounded/integrable random variables). We believe that the proof in the present note is considerably simpler than the ones in the extant literature and can thus be successfully implemented in any graduate course on risk measures. In this pedagogical spirit, we collect all the basic properties of quantile functions that are used in the note in the appendix and provide a full proof.
+
+\section{Dual representation}
+
+In this section we establish the dual representation \eqref{eq: ES intro} of Expected Shortfall. As a preliminary step, we collect some elementary properties of Expected Shortfall that are used in the proof. They are direct consequences of elementary properties of quantile functions recorded in Lemma \ref{lem: quantiles} in the appendix. In particular, note that Expected Shortfall is well defined by Lemma \ref{lem: quantiles}(a) and is continuous from above by combining Lemma \ref{lem: quantiles}(d) with monotone convergence.
+
+
+For every $\alpha\in(0,1)$ the following statements hold:
+
+
+\begin{enumerate}
+    \item $\ES_\alpha(X)\in \R$ for every $X\in L^1$.
+    \item $\ES_\alpha(X)\le\ES_\alpha(Y)$ for all $X,Y\in L^1$ such that $X\ge Y$ $\probp$-a.s.\ (monotonicity).
+    \item $\ES_\alpha(X+c)=\ES_\alpha(X)-c$ for all $X\in L^1$ and $c\in\R$ (cash invariance).
+    \item $\ES_\alpha(X_n)\uparrow\ES_\alpha(X)$ for all $(X_n)\subset L^1$ and $X\in L^1$ with $X_n\downarrow X$ $\probp$-a.s.
+    \item For every $X\in L^1$, there is $k\in\N$ such that $\ES_\alpha(X)=\ES_\alpha(\min\{X,m\})$ for $m\in[k,\infty)$.
+\end{enumerate}
+
+In order to prove \eqref{eq: ES intro}, we first establish a link between the sign of Expected Shortfall and the sign of expectations taken under probabilities in the dual set $\cP_\alpha$ from \eqref{eq:cP alpha}.
+In the language of risk measures, this is equivalent to establishing a dual representation of the acceptance set associated with Expected Shortfall. 
+
+
+Let $\alpha\in(0,1)$. For every $X \in L^1$ the following statements hold:
+

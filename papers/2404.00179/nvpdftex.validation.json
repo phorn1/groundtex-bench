@@ -1,0 +1,157 @@
+{
+  "markdown": "out/papers/2404.00179/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 15,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphen with a space: 'sub- problem' where the page reads 'sub-problem'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The copyright footnote is inserted mid-sentence between 'adoption of effective' and 'solutions by end-users', splitting the sentence and breaking the paragraph's reading order."
+        }
+      ],
+      "analysis": "The extraction reproduces the title, authors, affiliations, abstract, introduction and figure caption accurately. Two problems remain. First, 'sub- problem' keeps a line-break hyphen plus a space, where the page reads 'sub-problem'. Second, the copyright footnote is inserted in the middle of the sentence 'adoption of effective ... solutions by end-users', which splits that sentence. A footnote should come before or after the whole paragraph, not inside a sentence. The figure caption is placed after the paragraph, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact in 'label- limited'. The page shows the compound 'label-limited' with no space after the hyphen."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The em dash in 'outputs—the extent' is rendered as a double hyphen '--'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: the left column, then the 'Related work' heading and text, then the right column. I compared the text against the page and found no missing or spurious paragraphs. Two small differences remain. The page reads 'label-limited regions', a compound that is hyphenated at a line break, but the extraction has 'label- limited' with a stray space. The page also shows an em dash in 'outputs—the extent', and the extraction renders it as a double hyphen '--', which is a minor typographic difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphen artifacts leave spurious spaces inside compound words: 'high- income', 'low- income', 'multi- region', 'fine- tune', 'U- net', 'geo- referenced'. The page shows 'high-income', 'low-income', 'multi-region', 'fine-tune', 'U-net' and 'geo-referenced'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The em dash in 'label availability—for example' is rendered as '--'. The dataset symbols are also written as D_<sub>p</sub>_ with stray underscores instead of proper math notation."
+        }
+      ],
+      "analysis": "The extraction covers all the page text in the correct order: the figure caption, the left column, then the right column. The paragraph that continues across the column break is joined correctly. Headings are correct. The math in the Model architecture section is fine. The text carries line-break hyphenation artifacts. These come from the page's line-end hyphens and appear as a space after the hyphen: 'high- income', 'low- income', 'multi- region', 'fine- tune', 'U- net' and 'geo- referenced'. The em dash is rendered as '--'. The D_<sub>p</sub>_ notation is awkward markup but readable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphen with a spurious space: 'geo- referenced' should be 'geo-referenced'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphen with a spurious space: 'Sentinel- 2 and PlanetScope' should be 'Sentinel-2 and PlanetScope'."
+        }
+      ],
+      "analysis": "The extraction follows the page text in order and covers all paragraphs, the Figure 3 caption and the 'Evaluation metrics' heading. The figure sits after the paragraph that straddles the column break, which is acceptable. The numbers, bounding boxes and sentences match the page. There are two whitespace artifacts from line-break hyphens: 'geo- referenced' and 'Sentinel- 2'. In the page these words are 'geo-referenced' and 'Sentinel-2'. The double hyphen in 'time--the' (an em dash on the page) is a minor rendering difference. The italic markup around the decimal points in the coordinates is odd but harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphen with a space: 'using the no- label mask' should be 'no-label mask'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphen with a space: 'spatial- only U-net' should be 'spatial-only U-net'."
+        }
+      ],
+      "analysis": "The table, caption, equations, and both columns' text match the page, and the reading order is correct (left column, then right column). The run-in bold headings were turned into separate headings, which is acceptable. There are two line-break hyphen artifacts: 'no- label mask' (the page has 'no-label', broken across a line) and 'spatial- only' (the page has 'spatial-only', broken across a line). The extraction keeps the hyphen and adds a stray space in each.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphen artifacts with a leftover space: 'fine- tuning', 'ResNet- 18' and 'Sentinel- 2' should read 'fine-tuning', 'ResNet-18' and 'Sentinel-2'."
+        }
+      ],
+      "analysis": "The extracted text matches the page almost word for word and follows the correct reading order. The Results paragraph is kept whole, and the figure and its caption are placed after it, which is acceptable. The run-in bold headings (South Africa, Kenya, Baselines) are rendered as separate #### headings, which is a minor stylistic difference. The missing citation in 'unsupervised method from as' is also missing on the page, so it is not an extraction error. The extraction does leave stray spaces after line-break hyphens: 'fine- tuning', 'ResNet- 18' and 'Sentinel- 2'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Bold cells are rendered as '\\mathbf{0}\\boldsymbol{.}\\mathbf{88}\\unknown\\mathbf{0}...'. The ± symbol is replaced by a broken '\\unknown' token, so the numbers are garbled and the LaTeX is invalid. This affects many cells."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Canny + watershed values are written as '0_._24', '0_._04' and so on, with stray underscores. The page shows plain decimals such as 0.24."
+        }
+      ],
+      "analysis": "The table values, row order, group labels, headers and caption all match the page. Two markup defects remain. Every bold mean±std cell contains an '\\unknown' token where the ± sign should be, so those cells are garbled. The Canny + watershed rows are written as '0_._24' and similar, which puts underscores inside plain numbers. The page shows plain 0.24, 0.04, and so on.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'per formance' is a wrongly split word. The page shows 'per-' at the line end and 'formance' on the next line."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The URL has a whitespace artifact: 'kerner-lab/ transfer-field-delineation'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'266- 277' in the Chan reference keeps the line-break hyphen with a space. The page shows the en-dashed range 266–277."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "'Acknowledgments.' is a bold run-in heading followed by text in the same paragraph. The extraction marks it as a separate '###' heading."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order across both columns. This covers the first paragraph, Discussion, Conclusion, Acknowledgments and the references. The text is nearly complete and accurate. There are three defects. The line-break hyphen in 'per-formance' was turned into 'per formance', a split word. The URL has a stray space after 'kerner-lab/', which is a line-break artifact. The reference 'Chan' shows 'pages 266- 277', which keeps the line-break hyphen with a space instead of the page's en dash. 'Acknowledgments.' is a bold run-in paragraph heading on the page, but the extraction marks it as a '###' heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The page has 12 reference entries, from Nakalembe & Kerner to Yosinski et al. The extraction contains all 12 in the same order. Authors, years, titles, venues, volumes and page numbers match the page. Journal and venue names are italicized as on the page. The only difference is that page ranges use a hyphen where the page shows an en dash, which is trivial. Line-break hyphens such as 'Inter-national' and 'Environ-ment' are correctly rejoined. Nothing is missing or spurious.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

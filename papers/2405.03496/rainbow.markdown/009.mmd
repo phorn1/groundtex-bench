@@ -1,0 +1,27 @@
+\(\mu\in\mathbb{R}\) is a known deterministic drift; \((\sigma_{t})_{t\in\mathbb{R}_{+}}\) is the instantaneous volatility process with values in \(\mathbb{R}\); 
+
+\(\bar{J}\)\(\bar{J}\) is a marked point process with constant-in-time kernel \(\bar{\lambda}\zeta(d\eta)\)\(\bar{\lambda}\zeta(d\eta)\) where \(\bar{\lambda}\)\(\bar{\lambda}\) is the rate of jumps and \(\zeta\) the probability measure of jump sizes in relative value (assumed to be such that \(\int_{\eta\in\mathbb{R}}\eta\zeta(d\eta)=0\)); \(k>0\) is the rate of mean reversion of the instantaneous volatility; \(\xi>0\) measures the stochasticity of the instantaneous volatility process; 
+
+\(\bar{\sigma}>0\)\(\bar{\sigma}>0\) is the long-term instantaneous volatility; 
+
+\(\left(W^{S}_{t},W^{\sigma}_{t}\right)_{t\in\mathbb{R}_{+}}\)is a 2-dimensional standard Brownian motion independent of \(\bar{J}\)\(\bar{J}\) with \(d\langle W^{S},W^{\sigma}\rangle_{t}=\rho dt\)for \(\rho\in[-1,1]\). 
+
+Like in the Heston-Bates case, it is interesting in this framework to introduce \(Y_{t}=(q_{t}^{1}-q_{0}^{1})S_{t}\). We have indeed that \((Y_{t},\sigma_{t})_{t\in\mathbb{R}_{+}}\) is Markovian since \[dY_{t}=\mu Y_{t}dt+\sigma_{t}Y_{t}dW^{S}_{t}+Y_{t}\int_{\eta\in\mathbb{R}}\eta \bar{J}(dt,d\eta)+\int_{z\in\mathbb{R}_{+}^{*}}\!\!\!\!\!\!\!\!z\left(J^{1,0}( dt,dz)-J^{0,1}(dt,dz)\right)\]  and (2) writes 
+
+\[\sup_{\left(\delta^{0,1},\delta^{1,0}\right)\in\mathcal{A}}\] 𝔼[∫0T{∫z∈ℝ+∗(zδ0,1(t,z)Λ0,1(z,δ0,1(t,z))+zδ1,0(t,z)Λ1,0(z,δ1,0(t,z)))m(dz)}dt +∫0TμYtdt−γ2∫0T(σt2+λ¯η¯2)Yt2dt], (11)  
+
+where \(\bar{\eta}=\left(\int_{\eta\in\mathbb{R}}\eta^{2}\zeta(d\eta)\right)^{\frac{1} {2}}\)\(\bar{\eta}=\left(\int_{\eta\in\mathbb{R}}\eta^{2}\zeta(d\eta)\right)^{\frac{1} {2}}\) . 
+
+For a given \(\gamma\), we associate with (11) a value function \(\theta:[0,T]\times\mathbb{R}\times\mathbb{R}\rightarrow\mathbb{R}\) and the following HamiltonJacobi-Bellman equation: 
+
+\[\begin{cases}\!&0=\partial_{t}\theta(t,y,\sigma)+\mu y\left(1+\partial_{y} \theta(t,y,\sigma)\right)-\frac{\gamma}{2}\left(\sigma^{2}+\bar{\lambda}{\bar{ \eta}}^{2}\right)y^{2}+\frac{1}{2}\sigma^{2}y^{2}\partial^{2}_{yy}\theta(t,y, \sigma)\\ \!&\qquad+k(\bar{\sigma}-\sigma)\partial_{\sigma}\theta(t,y,\sigma)+\frac{1}{2 }\xi^{2}\partial^{2}_{\sigma\sigma}\theta(t,y,\sigma)+\rho\sigma y\xi\partial^ {2}_{y\sigma}\theta(t,y,\sigma)\\ \!&\qquad+\bar{\lambda}\int_{\eta\in\mathbb{R}}(\theta(t,y(1+\eta),\sigma)- \theta(t,y,\sigma))\zeta(d\eta)\\ \!&\qquad+\text{\scalebox{0.6}[1.0]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}}\left( z\lambda^{0,1}\phi^{0,1}(z)H^{0,1}\left(z,\frac{\theta(t,y,\sigma)-\theta(t,y- z,\sigma)}{z}\right)+z\lambda^{1,0}\phi^{1,0}(z)H^{1,0}\left(z,\frac{\theta(t, y,\sigma)-\theta(t,y+z,\sigma)}{z}\right)\right)m(dz),\\ \!&\theta(T,y,\sigma)=0,\end{cases}\] (12)  
+
+where \(H^{0,1}\)and \(H^{1,0}\)are defined as above. 
+
+Using the same ideas as in [20] and with the same notations as above, we find that the markups that maximize our modified objective function are 
+
+\[\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t- },\sigma_{t})-\theta(t,Y_{t-}-z,\sigma_{t})}{z}\right)\] (13)  
+
+and 
+
+\[\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t- },\sigma_{t})-\theta(t,Y_{t-}+z,\sigma_{t})}{z}\right).\] (14)  

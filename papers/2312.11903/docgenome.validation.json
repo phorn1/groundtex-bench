@@ -1,0 +1,170 @@
+{
+  "markdown": "out/papers/2312.11903/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 9,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 5,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author names (Basma Kalandar and Ziemowit Dworakowski), the affiliation (AGH University of Science and Technology, Department of Robotics and Mechatronics) and the date (October 29, 2026) are on the page but missing from the extraction.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph is extended past the page's last line ('complementary meanings or') with 'intentions, such as emotions, agreeing and disagreeing, and indicating a question rather than a statement.' This text is not on this page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, abstract, keywords, section headings and body paragraphs match the page text. The extraction leaves out the author line, the affiliation line and the date, which all appear between the title and the abstract. The last paragraph on the page ends mid-sentence at 'complementary meanings or'. The extraction continues it with 'intentions, such as emotions, agreeing and disagreeing, and indicating a question rather than a statement.' That text is not on this page. The \\cite and \\ref commands stand in for the rendered '[?]' and 'Figure 1'. That is an acceptable notation choice.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the opening of the paragraph ('Communication for the impaired is based on sign language... such as emotions' etc.) that is not on this page. It is from the previous page. Only the tail starting at 'intentions, such as...' is visible."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the wearable-device item past the page's last line ('calculate the'). The text from 'trajectory and the angular position of the hand...' through 'Force sensors... 91.11% accuracy for static words' is not on this page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image is placed at the end of the extraction, after the text. On the page it sits at the top, above the caption and the text. The caption comes first in the extraction but is separated from its figure."
+        }
+      ],
+      "analysis": "The page starts with the tail of a paragraph ('intentions, such as emotions... rather than a statement.'), then the heading 1.2 Related Work, an intro paragraph and a two-item list. The page ends mid-sentence at 'which are used to calculate the'. The figure and its caption are at the top. The extraction has four problems. (1) It begins with the sentence 'Communication for the impaired is based on sign language... or intentions', and most of that is not on this page. It belongs to the previous page. (2) It continues past 'calculate the' with text from the next page, from 'trajectory and the angular position of the hand' through 'Force sensors are reported to produce 91.11%...'. (3) The caption comes first but the image placeholder is at the very end, so the figure is out of order relative to its caption. (4) The wearable-device item has some small text differences, such as 'sensorsto', which may be source typos. Citations appear as keys instead of [?], which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The 'Vision-based' enumerated item is a full paragraph of text that does not appear on this page. It comes from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The opening of the 'Wearable-device-based' item (from 'Solutions in this category use a set of sensors...' to 'Inertial Measurement Units (IMU) which are used to calculate the') is not on this page. The page's paragraph starts mid-sentence at 'trajectory and the angular position...'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The extraction puts the list/paragraph text before the table. On the page, the table comes first and the paragraph fragment follows it."
+        }
+      ],
+      "analysis": "The page shows Table 1 at the top. Below it, a paragraph fragment begins mid-sentence at 'trajectory and the angular position of the hand...' and runs through the Force sensors sentence. Two more paragraphs follow, then the page number. The extraction adds a long enumerated list that is not on this page. It contains the whole 'Vision-based' item and the opening of the 'Wearable-device-based' item, up to 'Inertial Measurement Units (IMU) which are used to calculate the'. That material comes from the previous page. The extraction also puts this list before the table, while the page has the table first and the paragraph fragment after it. The table content and the final paragraphs match the page. The table is expressed as LaTeX, and the 'Table \\ref' reference is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The Hardware Setup paragraph includes text that is not on this page. The page ends at \"the hand's shape can be similar in\", but the extraction continues with \"multiple words, but the extension or motion of the elbow differentiates between those signs. The vocabulary selected ... distinct motions.\" This text belongs to the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page's headings, intro paragraph, numbered list, bullet list and Language Setup text. The Hardware Setup paragraph is different. The page ends mid-sentence at \"the hand's shape can be similar in\". The extraction goes on with \"multiple words, but the extension or motion of the elbow differentiates between those signs. The vocabulary selected for this work focuses on words that would include at least one of those joints' distinct motions.\" None of that text appears on this page. It comes from the next page. The table reference is a LaTeX \\ref that renders as \"Table 2\", so it is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the '\\subsection{Hardware Setup}' heading and the paragraph from 'Since the focus of the paper...' to '...the hand's shape can be similar in'. None of this is on page 6, which starts at 'multiple words, but the extension...'. The text comes from the previous page. The paragraph that does appear on the page is therefore also incomplete at its start."
+        }
+      ],
+      "analysis": "The page opens with Table 2 (Vocabulary used). Below it come the tail of a paragraph that begins mid-sentence at 'multiple words, but the extension...', then 'Figure 2 shows...', then section 2.4 Software setup with its paragraphs. The table rows match the extraction. The Software setup text matches, apart from raw LaTeX commands such as \\ref and \\cite, which are acceptable as markup. However, the extraction adds a '\\subsection{Hardware Setup}' heading and a long paragraph that is not on this page. That paragraph runs from 'Since the focus of the paper...' to '...hand's shape can be similar in', and it belongs to the previous page. The page itself starts at 'multiple words, but the extension...'. The 'Hardware Setup' heading is also not on the page. The extraction also gives the caption without 'Table 2:'. That is acceptable because the numbering is generated by LaTeX.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Both captions come before both images. The page order is Figure 2 image, Figure 2 caption, Figure 3 image, Figure 3 caption. Each caption is detached from its figure."
+        }
+      ],
+      "analysis": "The page shows Figure 2 (an image of the schematic and the photo of the glove) with its caption, then Figure 3 (the block diagram) with its caption. The extraction has the right two captions and two image placeholders. The text of both captions is correct, and the figure numbers are produced by the caption markup. However, the extraction lists both captions first and both images afterwards. The page has image, caption, image, caption. This separates each caption from its figure and does not match the page order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Captions are placed before the figures they describe. Both captions come first, then the thumb plot and the 3D panels. On the page, the Figure 4 image comes first, then its caption, then the Figure 5 panels, then the Figure 5 caption. The Figure 5 caption also precedes the Figure 4 image."
+        }
+      ],
+      "analysis": "The page has Figure 4 (thumb-sensor plot) with its caption below it, then Figure 5 (four 3D panels a–d) with its caption below. The caption wording matches the page, including the original typo 'accross'. The extraction puts both captions first and the graphics afterwards, so Figure 5's caption comes before Figure 4's image. The order is therefore wrong. The graphics are placeholders, which is acceptable. The same image names are repeated for panels a/b and c/d, and cleanData1 is used for both c and d. That only affects graphic content, so it is not penalized. The 'Figure 4:' and 'Figure 5:' labels are omitted, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the page text with the extraction section by section. The headings, the setup paragraphs, the numbered hyperparameter list, the bulleted criteria list and the results paragraphs all match. The page's odd wording, \"then it starts the system starts recording\", is reproduced faithfully. The extraction writes \\ref commands where the page shows \"Table 3\" and \"Figure 6\". That is acceptable LaTeX for cross-references. The extraction is in LaTeX markup, which is acceptable. The page number is omitted, which is optional. I found no missing, spurious or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 6 caption is placed before the six confusion-matrix images in the extraction, but on the page it appears below them."
+        }
+      ],
+      "analysis": "The table values match the page: all four rows and all six model columns are correct, and the caption text matches. The six confusion-matrix images are represented by placeholders, which is acceptable. The figure caption 'Confusion matrices of (a) RF, ... (f) DT' appears before the images in the extraction, but on the page it sits below them. The extraction also has an empty trailing table row, which is a minor artifact. Otherwise the content is complete.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes three Future work bullets that are not on this page: the LSTM/recurrent models bullet, the CNN bullet, and the additional EMGs/PPGs/IMUs bullet. The page ends after the first bullet."
+        }
+      ],
+      "analysis": "Sections 4.1 and 4.2 match the page text, including all five bullets (RF, SVM, KNN, LR, DT). In 4.3, the page shows only the intro line and the first bullet, 'Increase the diversity and size of the dataset...', and then ends with page number 11. The extraction adds three more bullets: the recurrent/LSTM bullet, the CNN bullet and the EMG/PPG/IMU bullet. None of these is visible on this page. They probably come from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The first bullet, 'Increase the diversity and size of the dataset to check the current limitations of the method in its existing configuration.', is not on this page. The page's list starts with 'The number of data inputs can be decreased...'."
+        }
+      ],
+      "analysis": "The page opens with the bullet 'The number of data inputs can be decreased...'. The extraction adds an earlier first bullet, 'Increase the diversity and size of the dataset...', that does not appear on this page. It probably belongs at the bottom of the previous page. The other bullets, the Conclusions section (numbered 5), the Contribution section and the Acknowledgement section match the page text and order.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 11,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 10,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,31 @@
+**2.2** 
+
+Hill, 2011; Roy et al., 2018; Hahn et al., 2020; Oganisian et al., 2021). the Dependent Dirichlet process (DDP) (MacEachern, 2000; Quintana et al., 2022). Formally, we Following a single-atom DDP (Quintana et al., 2022) characterization of the random tion (Sethuraman, 1994), 
+
+and consequently also the statistical estimand of GATE (2) can be defined as: 
+
+\[\tau_{g} = \mathds{E}[Y_{i}(1)\mid G_{i}=g]-\mathds{E}[Y_{i}(0)\mid G_{i}=g]\] (4) \[= \mathds{E}[Y_{i}\mid G_{i}=g,T_{i}=1]-\mathds{E}[Y_{i}\mid G_{i}= g,T_{i}=0].\]  
+
+Notably, this framework can be easily extended to contexts where the treatment variable is a discrete variable with \(m>2\) possible different treatments. 
+
+### Bayesian Nonparametric Model Specification 
+
+The estimation of the causal effects can be seen as a missing data problem where, for each subject, we observe just one of the potential outcomes while the other potential outcome is always missing. Likewise, Rubin (1974) refers to the missing potential outcomes as counterfactual outcomes. From (3), we know that under strong ignorability—that is, under a sufficiently rich collection of control variables—treatment effect estimation reduces to the estimation of the conditional expectations of \(\mathds{E}[Y_{i}\mid X_{i}=x,T_{i}=1]\) and \(\mathds{E}[Y_{i}\mid X_{i}=x,T_{i}=0]\). Provided the excellent predictive performance of Bayesian methodologies, BNP models have been widely used for this task (Sivaganesan et al., 2017; 
+
+Here we propose a Bayesian nonparametric (BNP) approach for the expectation of the conditional outcomes. In particular, we exploit a dependent nonparametric mixture prior—inspired by assume for each \(i=1,\dots,n\): 
+
+\[\{Y_{i}\mid{x}_{i},t\}\] ∼f(t)(⋅∣xi), f(t)(⋅∣xi) \[=\int_{\Psi}{\mathcal{K}}(\cdot;\psi)dG_{{x}_{i}}^{(t)}(\psi),\] (5) \[G_{{x}_{i}}^{(t)} \sim\Pi_{x_{i}}^{(t)},\]  
+
+where \({\mathcal{K}}(\cdot;\psi)\) is a continuous density function, for every \(\psi\in\Psi\), and \(G_{{x}_{i}}^{(t)}\)is a random probability measure depending on the confounders \(x_{i}\) associated to an observation assigned to treatment level \(t\). A priori we assume \(G_{{x}_{i}}^{(t)}\sim\Pi_{{x}_{i}}^{(t)}\)where \(\Pi_{{x}_{i}}^{(t)}\)is a treatment- and confounder-dependent nonparametric process. measure \(G_{{x}_{i}}^{(t)}\), we can write: 
+
+\[G_{{x}_{i}}^{(t)}=\sum_{l\geq 1}\omega_{l}^{(t)}({x}_{i})\delta_{\mathbb{\psi} ^{(t)}_{l}},\] (6)  
+
+where \(\{\omega_{l}^{(t)}(x_{i})\}_{l\geq 1}\) and \(\{\psi^{(t)}_{l}\}_{l\geq 1}\) represent infinite sequences of random weights and random kernel’s parameters, respectively. Notably, both random sequences depend on treatment level \(t\)while the weights also depend on the confounders values \({x}_{i}\). 
+
+Furthermore, the sequence of dependent weights is defined through a stick-breaking representa
+
+\[\omega_{l}^{(t)}({x}_{i})=V^{(t)}_{l}({x}_{i})\prod_{r<l}\{1-V_{r}^{(t)}({x}_{ i})\},\] (7)  
+
+where \(\{V_{l}^{(t)}({x})\}_{l\geq 1}\) are \([0,1]\)-valued independent stochastic processes. The sequence of random parameters \(\{\psi_{l}^{(t)}\}_{l\geq 1}\) are independent and identically distributed from a base measure \(G_{0}^{(t)}\). 
+
+The discrete nature of the random probability measure \(G_{{x}_{i}}^{(t)}\)allows us to introduce the latent categorical variables \(S_{i}^{(t)}\), that identifies the cluster allocation for each unit \(i\in\{1,\dots,n\}\), whose 

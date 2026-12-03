@@ -1,0 +1,33 @@
+becomes more complex with models such as the quadratic Hawkes model, which presents greater computational challenges to be used in practice.
+
+Like all automated market makers, price-aware AMMs can offer swaps across a vast spectrum of cryptocurrencies. The selection of an appropriate model for determining price dynamics is crucial and depends on the specific cryptocurrency pair involved. For instance, pools involving a stablecoin and a major cryptocurrency might utilize a different model than pools for two independent cryptocurrencies, or pairs of cryptocurrencies that are highly correlated due to shared risk factors.
+
+For each cryptocurrency pair, there is a significant trade-off between the simplicity of the model and its capacity to realistically capture market dynamics. This trade-off not only influences the computational efficiency of the AMM but also affects its effectiveness in accurately reflecting the inherent market dynamics of each asset pair, and thus its ability to manage risk appropriately.
+
+## 4 Efficient market making strategies with varying liquidity
+
+### 4.1 Introduction
+
+In most academic papers on market making, liquidity at the bid and the offer is assumed to be constant. However, this simplification can be detrimental when fluctuations in liquidity are significant. In reality, liquidity experiences fluctuations: there are periods of high liquidity as well as periods of low liquidity. Moreover, there may be times when buyers significantly outnumber sellers, or vice versa, underscoring the fundamental role of market makers. Despite the practical relevance of these variations, they have largely been overlooked in the existing literature on market making. Notable exceptions include the MRR model discussed in [11], which explores autocorrelation in the signs of trades, and the more recent paper [9], which employs a Markov-modulated Poisson process to capture these dynamics.
+
+Our objective in this section is twofold. First, we examine the use of Hawkes processes for modeling liquidity dynamics – an approach that might seem natural to many scholars and practitioners. However, this method leads to equations of high dimensionality, thereby making the use of Hawkes processes for modeling liquidity impractical for the stochastic optimal control problems at hand. Second, we suggest that Markov-modulated Poisson processes represent a compelling alternative, capable of capturing the stochastic dynamics of liquidity while avoiding the dimensionality issues that hamper models based on Hawkes processes.<sup>12</sup>
+
+### 4.2 Hawkes models for liquidity and the curse of dimensionality
+
+#### 4.2.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+Throughout Section 3, we assumed $\lambda_t^{0,1}$ and $\lambda_t^{1,0}$ were constant. Instead, it is natural to assume that $(\lambda_t^{0,1})_{t \in\mathbb R+}$ and $(\lambda_t^{1,0})_{t \in\mathbb R+}$ are stochastic processes impacted by trades themselves. In a typical Hawkes setting,<sup>13</sup> we can assume that
+
+$$\begin{cases} d\lambda_t^{0,1} = -\kappa(\lambda_t^{0,1} - \lambda_\infty^{0,1}) dt + \kappa\frak{m}\int_{z \in\mathbb R} J^{0,1}(dt,dz)\\ d\lambda_t^{1,0} = -\kappa(\lambda_t^{1,0} - \lambda_\infty^{1,0}) dt + \kappa\frak{m}\int_{z \in\mathbb R} J^{1,0}(dt,dz)\\ \end{cases}$$
+
+with $\kappa>0$ and $0<\frak{m}<1$.
+
+Assuming that the price process is a geometric Brownian motion with drift,<sup>14</sup> i.e. $dS_t = \mu S_t dt + \sigma S_t dW_t$, $Y_t = (q_t^1 - q_0^1) S_t$ has the dynamics
+
+$$dY_t = \mu Y_t dt + \sigma Y_t dW_t + \int_{z \in\mathbb R_+^*}\!\!\!\!\!\!\!\! z \left(J^{1,0}(dt,dz) - J^{0,1}(dt,dz) \right)$$
+
+<sup>12</sup> Deterministic fluctuations of liquidity, such as those linked to intraday patterns, can be incorporated without increasing modeling complexity.
+
+<sup>13</sup> More complex settings can be considered but they all suffer from the curse of dimensionality.
+
+<sup>14</sup> The extensions of Section 3 can of course be considered but we go back to the simplest price model for the sake of parsimony.

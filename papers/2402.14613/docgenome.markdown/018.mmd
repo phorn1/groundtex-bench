@@ -1,0 +1,55 @@
+\section{Diamond products from linearized polynomials}
+
+
+In this section we investigate diamond products arising from polynomials $\phi\in\FF_q[X,Y]$ of the form
+
+
+\[ \phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^{q^i}Y^{q^j}, \]
+
+
+i.e., $\phi$ is bilinear over $\FF_q$.
+We can apply the same methods, i.e., \Cref{Lma:Coeff-Polys,Lma:Main-Lemma} for this case as well.
+The difference in the approach here is that instead of polynomial bases of the form $\{1,\alpha,\dots,\alpha^{m-1}\}$, we need to use \emph{normal bases}. An element $\alpha\in\FF_{q^m}$ is called normal over $\FF_q$, if the conjugates $\alpha,\alpha^q,\dots,\alpha^{q^{m-1}}$ are linearly independent over $\FF_q$. Define
+
+
+\[ \mathcal{N}_q(m) := \{\alpha\in\FF_{q^m}:\alpha\text{ is normal over } \FF_q\}. \]
+
+
+It is well known that $\mathcal{N}_q(m) \neq \emptyset$ for any choice of $q,m$.
+Obviously, $\mathcal{N}_q(m)$ is a Frobenius invariant set, and the inclusion $\mathcal{N}_q(m) \subseteq \FFA_q(m)$ holds. Additionally, recall that we call $u\in\FF_q[X]$ a $q$-polynomial if it has the form $u(X) = \sum_i c_i X^{q^i}$.
+
+
+We give an analog of \Cref{Thm:Conj-Cancel} for the case of bilinear $\phi$-products. Note that compared to \Cref{Thm:Conj-Cancel}, we can choose much larger degrees. The proof of the theorem is essentially identical to \Cref{Thm:Conj-Cancel}, with polynomial bases exchanged for normal bases.
+
+
+
+	Let $m,n > 1$ be coprime and let $\phi\in\FF_q[X,Y]$ be bilinear over $\FF_q$ with a representation
+	
+
+\[ \phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y), \]
+
+
+	where the $q$-polynomials $u_s\in\FF_q[X],~v_s\in\FF_q[Y]$ are linearly independent over $\FF_q$ with $\deg(u_s) < q^m$ and $\deg(v_s)<q^n$ for all $s$.
+	The following are equivalent
+	
+
+\begin{enumerate}
+		\item The $\phi$-product satisfies conjugate cancellation on $\mathcal N_q(m)\times \mathcal N_q(n)$. \label{itm:41a}
+		\item There exist $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$ with $\FF_q(u_1(\alpha),\dots,u_r(\alpha)) = \FF_{q^{m}}$ and $\FF_q(v_1(\beta),\dots,v_r(\beta)) = \FF_{q^{n}}$. \label{itm:41b}
+		\item For all $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$ we have $\FF_q(u_1(\alpha),\dots,u_r(\alpha)) = \FF_{q^{m}}$ and $\FF_q(v_1(\beta),\dots,v_r(\beta)) = \FF_{q^{n}}$. \label{itm:41c}
+	\end{enumerate}
+
+
+	Let $\beta\in\mathcal{N}_q(n)$. Since $\gcd(m,n) = 1$, it follows from \cite[Theorem 2.3.2]{gao1993NormalBasesFinite} that the elements $\{\beta,\beta^q,\beta^{q^2},\dots,\beta^{q^{n-1}}\}$ also form a normal basis of $\FF_{(q^m)^n}$ over $\FF_{q^m}$. Hence, $\beta\in\mathcal{N}_{q^m}(n)$ and the inclusion $\mathcal{N}_q(n)\subseteq\mathcal{N}_{q^m}(n)$ holds.
+
+    Let $c_s\in\FF_{q^m}$ such that
+	
+
+\[0 = \sum_{s=1}^r c_sv_s(\beta) = \left(\sum_{s=1}^r c_sv_s\right)(\beta).\]
+
+
+	This equation describes a linear combination of $\beta,\beta^q,\dots,\beta^{q^{n-1}}$. It follows from $\beta\in\mathcal{N}_{q^m}(n)$ that $\sum_{s=1}^r c_sv_s = 0$. Using the same argument as in the proof of \Cref{Thm:Conj-Cancel}, the linear independence of $v_1,\dots,v_r$ over $\FF_q$ yields $c_1,\dots,c_r = 0$.
+	The equivalence of \ref*{itm:41a} and \ref*{itm:41b} now follows by an identical argument on $u_1,\dots,u_r$ and the application of \Cref{Lma:Main-Lemma}.
+
+	The implication \ref*{itm:41c} $\implies$ \ref*{itm:41b} is obvious. Thus, it remains to show \ref*{itm:41b} $\implies$ \ref*{itm:41c}. Let $\gamma\in\mathcal{N}_q(m)$ be an arbitrary normal element. Let $c_0,\dots,c_{n-1}\in\FF_q$ such that $\alpha = c_0\gamma+c_1\gamma^q+\dots+c_{n-1}\gamma^{q^{n-1}}$. Then
+	

@@ -1,0 +1,23 @@
+and (38) to get the optimal markups.
+
+Interestingly, the quadratic Hamiltonian approximation technique works very well here and it leads to a system of ODEs when prices are log-normal (we would obtain PDEs with the price models of Section 3). Let us indeed define $\check\theta$ as the approximation of $\theta$ associated with the functions
+
+$$\check{H}^{0,1}: p \mapsto\alpha^{0,1}_0 + \alpha^{0,1}_1 p + \frac12 \alpha^{0,1}_2 p^2 \quad\textrm{and} \quad\check{H}^{1,0}: p \mapsto\alpha^{1,0}_0 + \alpha^{1,0}_1 p + \frac12 \alpha^{1,0}_2 p^2.$$
+
+$\check\theta$ solves for all $\lambda_{j^{0,1}}, \lambda_{j^{1,0}} \in\{\lambda_1, \ldots, \lambda_p\}$
+
+$$\begin{cases} \!&0 = \partial_t \check\theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) + \mu y \left( 1 + \partial_y \check\theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) \right) - \frac{\gamma}{2} \sigma^2 y^2 + \frac12 \sigma^2 y^2 \partial^2_{yy} \check\theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}})\\ \!& \qquad+\underset{1\le k^{0,1}, k^{1,0} \le p}{\sum} Q_{(j^{0,1}-1) p+j^{1,0}, (k^{0,1}-1) p+k^{1,0}} \check\theta(t,y, \lambda_{k^{0,1}}, \lambda_{k^{1,0}})\\ \!& \qquad+ \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z \lambda_{j^{0,1}} \phi^{0,1}(z) \check H^{0,1} \left(z,\frac{\check\theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) - \check\theta(t,y- z, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) }{z}\right)\right.\\ \!&\qquad\qquad\quad\left. + z\lambda_{j^{1,0}}\phi^{1,0}(z) \check H^{1,0} \left(z,\frac{\check\theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) - \check\theta(t,y+z, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) }{z}\right) \right)m(dz),\\ \!&\check\theta(T,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) = 0. \end{cases}$$
+
+Eq. (42) has a solution of the form $\check\theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) = - A(t, \lambda_{j^{0,1}}, \lambda_{j^{1,0}})y^2 - B(t, \lambda_{j^{0,1}}, \lambda_{j^{1,0}})y - C(t, \lambda_{j^{0,1}}, \lambda_{j^{1,0}})$, where $(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) \mapsto A(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) \in\mathbb R$, $(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) \mapsto B(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) \in\mathbb R$ and $(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) \mapsto C(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) \in\mathbb R$ solve a system of ODEs. As the value of $C$ is irrelevant for what follows, we only report the equations for $A$ and $B$:
+
+$$\begin{aligned}\begin{cases} \partial_tA(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) &= 2A(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}})^2 \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda_{j^{0,1}}\phi^{0,1}(z)\alpha^{0,1}_2(z) + \lambda_{j^{1,0}}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz) - \frac{\gamma}{2}\sigma^2\\ &\quad-\underset{1\le k^{0,1}, k^{1,0} \le p}{\sum} Q_{(j^{0,1}-1) p+j^{1,0}, (k^{0,1}-1) p+k^{1,0}} A(t,\lambda_{k^{0,1}}, \lambda_{k^{1,0}}),\\ \partial_tB(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) &= -\underset{1\le k^{0,1}, k^{1,0} \le p}{\sum} Q_{(j^{0,1}-1) p+j^{1,0}, (k^{0,1}-1) p+k^{1,0}} B(t,\lambda_{k^{0,1}}, \lambda_{k^{1,0}}) \\ &\qquad+ 2A(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}})\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda_{j^{0,1}}\phi^{0,1}(z)\alpha^{0,1}_1(z) - \lambda_{j^{1,0}}\phi^{1,0}(z)\alpha^{1,0}_1(z) \right)m(dz)\\ &\qquad- 2A(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}})^2\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z^2 \left(\lambda_{j^{0,1}}\phi^{0,1}(z)\alpha^{0,1}_2(z) - \lambda_{j^{1,0}}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz) \\ &\qquad+ 2A(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}})B(t,\lambda_{j^{0,1}}, \lambda_{j^{1,0}})\\ & \qquad\quad\times\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda_{j^{0,1}}\phi^{0,1}(z)\alpha^{0,1}_2(z) + \lambda_{j^{1,0}}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz) ,\\ A(T,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) &= 0,\\ B(T,\lambda_{j^{0,1}}, \lambda_{j^{1,0}}) &= 0, \end{cases}\end{aligned}$$
+
+for all $\lambda_{j^{0,1}}, \lambda_{j^{1,0}} \in\{\lambda_1, \ldots, \lambda_p\}$.
+
+The system of ODEs (43) can be solved straightforwardly. Once $A$ and $B$ are obtained, approximations of the optimal strategies can be computed by replacing $\theta$ by $\check\theta$ in Eqs. (40) and (41). We thereby obtain
+
+$$\begin{aligned}\check\delta^{0,1*}(t,z) = \bar\delta^{0,1} \Big(z, A(t,\lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) \left(z-2Y_{t-} \right) -B(t,\lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) \Big)\end{aligned}$$
+
+and
+
+$$\begin{aligned}\check\delta^{1,0*}(t,z) = \bar\delta^{1,0} \Big(z, A(t,\lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) \left(z+2Y_{t-} \right) +B(t,\lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) \Big).\end{aligned}$$

@@ -1,0 +1,78 @@
+
+When $l_{\max}(n)$ are chosen the total expected utility becomes
+
+
+\begin{equation}
+\label{eqtotu}
+U=\int_0^{\infty} u(c(nl_{\max}(n)), l_{\max}(n)) f(n) dn
+=\int_0^{\infty} [nl_{\max}(n) -t(nl_{\max}(n))- \frac12 l_{\max}^2(n)] f(n) dn.
+\end{equation}
+
+
+Since $l_{\max}$ are not unique only on a discrete set of $n$,
+this non-uniqueness does not affect the value of $U$.
+
+ We also assume, as in \cite{Sheshinski}, that the tax is fully distributed, so that
+
+
+\begin{equation}
+\label{eqtaxdist}
+\int_0^{\infty} t(y) f(n) dn =\int_0^{\infty} t(nl_{\max}(n)) f(n) dn=0.
+\end{equation}
+
+In the standard approach, the objective of the government is to find a function $t(y)$ that maximises \eqref{eqtotu}
+under constraint \eqref{eqtaxdist}.
+
+We shall work with the piecewise-linear tax environment suggested in \cite{Sheshinski89}
+and further analysed e.g. in \cite{Apps}, \cite{Slem}, \cite{Bogachev}.
+
+In this paper we shall reduce our attention to the case of one bracket (linear case)
+and two brackets (one kink). An extension to arbitrary number of brackets will be considered elsewhere.
+
+In case of two brackets the tax on income $y$ is given by the piecewise linear function
+
+
+\begin{equation}
+\label{eqtaxonekink}
+t(y)=
+\left\{
+\begin{aligned}
+&-\al +(1-\be_1)y, \quad y<y_1 \\
+& -\al +(1-\be_1)y_1+(1-\be_2)(y-y_1), \quad y>y_1,
+\end{aligned}
+\right.
+\end{equation}
+
+
+with one kink at $y_1$. Here $\be_1, \be_2 \in [0,1]$ specifies the proportion of income
+received after tax for incomes $y<y_1$ and $y>y_1$ respectively, and $\al>0$ is a non
+income-dependent subsidy. In this setting the government optimization goes not over an
+infinite-dimensional set of functions $t(y)$, but over a finite set of $\be_1, \be_2, y_1, \al$.
+
+When $\be_1=\be_2=\be$, the tax function \eqref{eqtaxonekink} becomes linear:
+
+
+\begin{equation}
+\label{eqtaxlin}
+t(y)=-\al +(1-\be)y
+\end{equation}
+
+
+The maximum of (\ref{eqtotu}) over the parameter set  $\al\ge 0, \be_1\in [0,1], \be_2\in [0,1], y_1\ge 0$
+of under constraint \eqref{eqtaxdist} is realised on the linear case with $\al=0, \be_1=\be_2=1$, so with no tax at all.
+ 
+
+ \begin{proof}
+For $t(y)$ of form \eqref{eqtaxonekink} we have that
+\[
+u(c(ln),l)=\left\{
+\begin{aligned}
+& u_1(l,n)=\al +\be_1 nl-\frac12 l^2, \quad l<y_1/n \\
+& u_2(l,n)) =\al +(\be_1-\be_2)y_1 +\be_2 nl -\frac12 l^2, \quad l>y_1/n
+\end{aligned}
+\right.
+\]
+Hence the points of maximum for $u_1(l,n)$ and $u_2(l,n)$ are
+\[
+l_{1m}=\min(\be_1n, y_1/n), \quad l_{2m}=\max(\be_2n, y_1/n).
+\]

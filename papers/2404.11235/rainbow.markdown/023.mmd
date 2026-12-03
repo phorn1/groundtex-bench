@@ -1,0 +1,60 @@
+For each \(u=t+1,\dots,T\), by choosing \(z_{u}\) by the unit vector, one can extract elements of the vector of endogenous variables \(y_{u}\). If the process \(y_{t}\) consists of returns of financial assets, then by choosing \(z_{u}\) by weight vector, one obtains portfolio return. 
+
+Now we consider a conditional probability \(\mathbb{P}(X_{u}>x_{u}|\pi_{\beta},\Sigma_{\beta},s,\mathcal{F}_{u-1})\)for large
+ \(x_{u}\in\mathbb{R}\) and \(u=t+1,\dots,T\). Since \(\theta_{s_{u}}\) is the positive constant, for the conditional probability, by equation (137), the following inequality holds 
+
+\[\mathbb{P}(X_{u}>x_{u}|\pi_{\beta},\Sigma_{\beta},s,\mathcal{F}_{u-1})=\mathbb {\tilde{E}}\big{[}1_{\{X_{u}>x_{u}\}}L_{u}\big{|}\pi_{\beta},\Sigma_{\beta},s, \mathcal{F}_{u-1}\big{]}\leq\exp\big{\{}-\theta_{s_{u}}x_{u}+\psi(\theta_{s_{u }})\big{\}}\] (139)  
+
+for \(u=t+1,\dots,T\), where for a generic event \(A\in\mathcal{H}_{T}\),
+ \(1_{A}\) is the indicator function of the event \(A\), see Glasserman et al. (2000). Also, for the second order moment, it holds 
+
+\[m_{2}(x_{u},\theta_{s_{u}}):=\mathbb{\tilde{E}}\big{[}1_{\{X_{u}>x_{u}\}}L_{u} ^{2}\big{|}\pi_{\beta},\Sigma_{\beta},s,\mathcal{F}_{u-1}\big{]}\leq\exp\big{ \{}-2\theta_{s_{u}}x_{u}+2\psi(\theta_{s_{u}})\big{\}}.\] (140)  
+
+To reduce a variance of the importance sampling, we need to keep the right hand side of the above inequality as low as possible. To minimize the right–hand side of the above equation, we minimize the exponent using the parameter \(\theta_{s_{t}}\). The minimizer of the right–hand side of the above equation is given by 
+
+\[\theta_{s_{u}}(x_{u}):=\begin{cases}\frac{x_{u}-z_{u}^{\prime}C_{ u,s_{u}}\mathsf{Y}_{u}}{\big{(}1+\mathsf{Y}_{u}^{\prime}\Lambda_{0,s_{u}|u}^{- 1}\mathsf{Y}_{u}\big{)}z_{u}^{\prime}\Sigma_{s_{u}}z_{u}}&\text{if}~{}~{}~{}s_ {u}\in\gamma,\\ \frac{x_{u}-z_{u}^{\prime}\Pi_{s_{u}}\mathsf{Y}_{u}}{\big{(}1+ \mathsf{Y}_{u}^{\prime}\Lambda_{0,s_{u}}\mathsf{Y}_{u}\big{)}z_{u}^{\prime} \Sigma_{s_{u}}z_{u}}&\text{if}~{}~{}~{}s_{u}\in\delta\end{cases}\] (141)  
+
+for \(u=t+1,\dots,T\). Therefore, an importance sampling method that estimates the conditional probabilities \(\mathbb{P}(X_{u}>x_{u}|\mathcal{F}_{t})\)for
+ \(u=t+1,\dots,T\) as follows: for \(\ell=1,\dots,\mathcal{L}\), 
+
+
+*  generate \(\big{(}\bar{y}_{t}^{c}(\ell),\pi_{\bar{s}_{t}^{c}(\ell)}(\ell),\Sigma_{\bar{s} _{t}^{c}(\ell)}(\ell),\bar{s}_{t}^{c}(\ell)\big{)}\)using the general simulation method, 
+*  for \(u=t+1,\dots,T\), 
+
+**–**  calculate \(\theta_{s_{u}(\ell)}^{*}(x_{u},\ell)\)using equation
+ ,
+ **–**  if \(s_{u}(\ell)\in\gamma(\ell)\), generate
+ \(\pi_{s_{u}(\ell)}^{*}(\ell)\)from
+ 
+
+\[\mathcal{N}\Big{(}A_{s_{u}(\ell)}(\ell)b_{s_{u}(\ell)}(\ell)+\theta_{s_{u}( \ell)}^{*}(x_{u},\ell)(\mathsf{Y}_{u}(\ell)\otimes I_{n})z_{u},A_{s_{u}}(\ell) \Big{)},\] (142)  
+
+**–**  if \(s_{u}(\ell)\in\delta(\ell)\), generate
+ \(\pi_{s_{u}(\ell)}^{*}(\ell)\)from
+ 
+
+\[\mathcal{N}\Big{(}\pi_{0,s_{u}(\ell)}+\theta_{s_{u}(\ell)}^{*}(x_{u},\ell)( \Lambda_{0,s_{u}(\ell)}\mathsf{Y}_{u}(\ell)\otimes\Sigma_{s_{u}(\ell)}(\ell))z _{u},\Lambda_{0,s_{u}(\ell)}\otimes\Sigma_{s_{u}(\ell)}(\ell)\Big{)},\] (143)  
+
+**–**  generate \(y_{u}^{*}(\ell)\)from
+ 
+
+\[\mathcal{N}\Big{(}\Pi_{s_{u}}^{*}\mathsf{Y}_{u}(\ell)+\theta_{s_{u}(\ell)}^{*} (x_{u},\ell)\Sigma_{s_{u}(\ell)}z_{u},\Sigma_{s_{u}(\ell)}(\ell)\Big{)},\] (144)  
+
+where \(\pi_{s_{u}(\ell)}^{*}(\ell)=\text{vec}(\Pi_{s_{u}(\ell)}^{*}(\ell))\),
+ **–**  calculate \(L_{u}^{*}(\ell)\)using equation
+ , where
+ \(X_{u}^{*}(\ell)=z_{u}^{\prime}y_{u}^{*}(\ell)\),
+ 
+
+
+*  and for \(u=t+1,\dots,T\), estimate the probabilities \(\mathbb{P}(X_{u}>x_{u}|\mathcal{F}_{t})\)by
+ 
+
+\[\hat{\mathbb{P}}(X_{u}>x_{u}|\mathcal{F}_{t})=\frac{1}{\mathcal{L}}\sum_{\ell= 1}^{\mathcal{L}}1_{\{X_{u}^{*}(\ell)>x_{u}\}}L_{u}^{*}(\ell),\] (145)  \[\hat{\mathbb{P}}(X_{u}>x_{u}|\mathcal{F}_{t})=\frac{1}{\mathcal{L}}\sum_{\ell= 1}^{\mathcal{L}}1_{\{X_{u}^{*}(\ell)>x_{u}\}}L_{u}^{*}(\ell),\] (145)  
+
+where calculations of the matrix \(A_{s_{u}(\ell)}(\ell)\)and vectors
+ \(b_{s_{u}(\ell)}(\ell)\)and
+ \(\mathsf{Y}_{u}(\ell)\)are based on the vectors
+ \(\bar{y}_{t}\)\(\bar{y}_{t}\)and
+ \(\bar{y}_{t}^{c}(\ell)\)\(\bar{y}_{t}^{c}(\ell)\).
+ 

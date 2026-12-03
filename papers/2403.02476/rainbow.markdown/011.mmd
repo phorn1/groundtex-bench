@@ -1,0 +1,25 @@
+As we will discuss in the next section, the above steps constitute a general recipe for analyzing (potentially nonlinear) contractive stochastic approximation algorithms. Before we do so, it is instructive to elaborate on how our analysis relates to existing work on this topic. 
+
+**Comments on our analysis.**  Step 1 of our analysis builds on Lemma  1  from [ 9 ], which, in turn, is inspired from prior results in [ 2 ]. We provide a proof of Lemma  1  - different from that in [ 9 ] - in the Appendix. The idea of conditioning sufficiently into the past to exploit the geometric mixing property of the underlying Markov chain is quite standard by now [ 9 , 10 , 16 ]. We use this idea in Lemma  4 . The main distinguishing feature of our analysis relative to prior work in [ 9 ] and [ 10 ] is how we handle the disturbance term \(T_{3}\) in the main recursion Eq. ( 10 ). The projected TD algorithm studied in [ 9 ] automatically ensures that the iterates remain uniformly bounded. This considerably simplifies the process of controlling \(T_{3}\). A close inspection of the proof in [ 10 ] reveals that Lemma 3 in their paper plays a crucial role in analyzing the _ unprojected_  version of TD (0). This lemma provides a bound of the following form: 
+
+\[\|\theta_{t}-{\theta}_{t-\tau}\|\leq O(\alpha\tau)(\|\theta_{t}\|+\sigma), \forall t\geq\tau.\] (17)  
+
+In words, this lemma relates the change in the iterates over the interval
+ \([t-\tau,t]\)to the current
+ iterate. Versions of Lemma 3 from [ 10 ] have also appeared in follow-up works to study Q-learning with linear function approximation [ 16 ]. At a technical level, one of our main contributions is to show that one can analyze unprojected  TD (0) _ without this lemma._  We will revisit the significance of this point again in Section  4 . To the best of our knowledge, the idea of first arguing uniform boundedness of the iterates via induction, and then using this fact to derive uniform bounds on the disturbance term \(T_{3}\) (due to Markov noise) has not appeared before. We also note that the main claim of boundedness in Theorem  1  does not require a decaying step-size; rather, the choice of constant step-size in Theorem  1  complies with the standard choice of step-size in [ 9 ] and [ 10 ]. Finally, we would like to draw attention to the works [ 21 – 23 ] that provide inductive arguments to establish boundedness of the iterates for constant step-size Q-learning. However, the analyses in these papers only apply to a _ tabular_  setting without function approximation. Whether similar inductive arguments could be developed for contractive stochastic approximation algorithms with function approximation was unclear prior to our work. 
+
+## Applications of our Analysis Technique 
+
+In this section, we briefly discuss a few applications to demonstrate that the scope of the inductive proof technique outlined in Section  3  extends well beyond the  TD (0) algorithm with linear function approximation. 
+
+\(\bullet\)** Nonlinear Stochastic Approximation.** In a typical non-linear stochastic approximation (SA) problem, the goal is to solve for a parameter \(\theta^{*}\)such that
+ \(\bar{g}(\theta^{*})=0\)\(\bar{g}(\theta^{*})=0\), where
+ \(\bar{g}(\theta)=\mathbb{E}_{X\sim\pi}[g(\theta;X)]\)\(\bar{g}(\theta)=\mathbb{E}_{X\sim\pi}[g(\theta;X)]\); one can interpret this as a root-finding problem. Here,
+ \(X\) is a noise random variable that comes from a statistical sample space \(\mathcal{X}\), and has distribution \(\pi\). Importantly, \(\pi\) is assumed to be _ unknown_  (hence, the learning aspect). The function \(g:\mathcal{X}\times\mathbb{R}^{d}\mapsto\mathbb{R}^{d}\)is a general nonlinear mapping. The learner has access to
+ \(\bar{g}(\cdot)\)\(\bar{g}(\cdot)\)only through the noisy samples
+ \(\{g(\cdot\,;X_{t})\}\), where \(\{X_{t}\}\) is generated from a finite-state Markov chain that is aperiodic and irreducible with stationary distribution \(\pi\). The celebrated SA protocol for finding \(\theta^{*}\)takes the form: 
+
+\[\theta_{t+1}=\theta_{t}+\alpha_{t}g(\theta_{t};X_{t}),\] (18)  
+
+where \(\{\alpha_{t}\}\) is the learning-rate (step-size) sequence. Algorithms within the  TD ( \(\lambda\)) family are instances of linear SA - a special case of the formulation above - where \(g(\theta;X_{t})\)is affine in the
+ 

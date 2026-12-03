@@ -1,0 +1,199 @@
+{
+  "markdown": "out/papers/2410.14002/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 15,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: title, authors and affiliations, date, abstract, keywords, AMS classification, and the introduction paragraph. The text matches the page, including the date (October 23, 2026), the citations, and the R^2 superscripts. The heading levels and reading order are correct. The page number is included, which is optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the paragraphs on Gelman and Pardoe, the Gelman et al. definition, the rstantools implementation, and the paper outline. The \"2 Background\" heading, the opening of the GAMM definition and the x_i vector formula are also correct. The page number is present. The extraction has no missing or spurious content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text and equations (1)–(4), the section heading and the final likelihood formula. All of them are present and in the correct order. The content matches the page. The only differences are minor markup choices, such as the italic and subscript HTML around the math symbols, which render the same notation. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text, equations (6)-(9), and reading order. The only differences are that beta, theta and gamma are not bold in the LaTeX, which is a minor notation difference. The page number is included, which is optional. No content is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page's text, headings, equations and reading order. The page's own typo 'posteior' is kept. The extraction writes \\beta, \\theta and \\gamma without bold, while the page shows them bold. That is a minor notation difference and is acceptable. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The subscript i is missing on ỹ in the TSS definition, the mean definition ȳ̃ = Σ ỹ_i/n, the residual definition, and the prose 'future response value ỹ_i'. The extraction writes \\tilde{y} with no index, so the formulas are wrong."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The residual ẽ_i and ẽ_j lose their subscripts in the residual definition and in the RSS formula. The page has \\tilde{e}_i(x_i,…) and \\tilde{e}_j(x_j,…), but the extraction has \\tilde{e}(x_i,…) and \\tilde{e}(x_j,…)."
+        }
+      ],
+      "analysis": "The page text, section heading, equation (11) and the final R² definition all appear in the extraction in the right order. The extraction drops the index subscripts that the page shows. The page writes ỹ_i inside the TSS sum, in the mean definition ȳ̃ = Σ ỹ_i/n, in the residual definition ẽ_i = ỹ_i − μ, and in the prose 'future response value ỹ_i'. The extraction has plain ỹ in all of these. The RSS formula on the page has ẽ_i(x_i,…) and ẽ_j(x_j,…), but the extraction has ẽ(x_i,…) and ẽ(x_j,…) with no subscripts. This changes the math notation and is an error. The remaining differences, such as bold symbols, are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The sample indices on b̃ are missing. The page has (b̃_1,θ_1),…,(b̃_L,θ_L) and R²_Bayes(b̃_l,θ_l|y,X), but the extraction writes (\\tilde{b},θ_1),…,(\\tilde{b},θ_L) and R²_Bayes(\\tilde{b},θ_l|y,X)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The word 'approximate' is split into 'approxi mate', which comes from a line-break hyphenation artifact."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The word 'non-negative' is split as 'non- negative', which leaves a stray space from the line break."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order. The equations, the heading and the equation (12) are all present. There are three differences. First, the posterior samples are written without the index on b̃. The page has (b̃_1,θ_1),…,(b̃_L,θ_L) and R²_Bayes(b̃_l,θ_l|y,X), but the extraction has b̃ with no subscript in both places. Second, 'approximate' is split as 'approxi mate'. Third, 'non-negative' is split as 'non- negative'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The code lines contain spurious backslash escapes (`\\<-`, `\\*`) inside code spans, so they would render with literal backslashes that are not in the page's code (`n <- 200`, `2250 * (...)`)."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The multi-line R code is given as separate inline code spans, one per line, instead of a single fenced code block. This loses the line structure and the indentation of the continuation line."
+        }
+      ],
+      "analysis": "The prose, display equations, section heading and page number match the page and are in reading order. The one problem is the R code. Each line is wrapped in single backticks, and the code contains backslash escapes such as `\\<-` and `\\*`. Inside code spans these backslashes are literal, so they appear as characters that are not on the page, where the page shows `<-` and `*`. The code is also split into separate inline spans instead of one code block, which is a minor structural issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Code lines contain spurious backslash escapes inside inline code spans (e.g. `fit0 \\<- stan\\_glm(...)`, `bayes\\_R2\\_partial`, `neg\\_binomial\\_2`), so the code does not match the page, which shows `fit0 <- stan_glm(...)` with no backslashes."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Multi-line R code is split into separate inline code spans rather than a code block, which breaks the structure of the code listings."
+        }
+      ],
+      "analysis": "The extraction matches the page text and order: the caption, the intro paragraph, the code, the figure paragraph, the partial R2 code and output, and the closing paragraph. The code uses escaped characters (`\\<\\-` for `<-`, `\\_` for underscores). These are markdown escapes inside backtick spans, so they would show literally and would not match the page. The extraction also has a stray backtick-based structure: each code line is its own inline code span rather than a code block. This is a minor formatting point. The text \"R\" in backticks is rendered plain. Content is otherwise complete, and the numbers (0.5641814, 55%) match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Function names in code spans contain spurious backslashes: `bayes\\_R2` and `bayes\\_R2\\_partial`. The page shows `bayes_R2` and `bayes_R2_partial`."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, section heading, supplementary material paragraph and reference list, and the order is correct. The only discrepancy is that the function names are written inside code spans with backslash-escaped underscores (`bayes\\_R2` and `bayes\\_R2\\_partial`). In a code span the backslashes would render literally, but the page shows plain `bayes_R2` and `bayes_R2_partial`. Everything else, including the italics, the R² superscripts and the page number, is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The page has 11 reference entries followed by the page number 12. The extraction contains all 11 in the same order, with the same authors, years, titles, venues and page ranges. Line-break hyphens (significance, Computing, intermediate) are correctly joined. Italics are applied to the right titles and journals. The superscript in r² for Piepho matches the page. Nothing is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Subscripts are missing on ỹ and ẽ throughout the formulas. The page has ỹ_i - ȳ̃, ỹ_i - μ(...), ỹ_j in the sums, ẽ_i(...), ẽ_j(x_j,...), and E[ỹ_i|...]. The extraction writes ỹ and ẽ with no index, which changes the math. In the sums, the summand's ỹ_j and ẽ_j also lose their j."
+        }
+      ],
+      "analysis": "The page and the extraction follow the same structure and reading order: the heading, 'Since', the decomposition, 'we have', the squared sum, 'The fact that', 'and hence', 'implies that' and the final chain ending in 0. The extraction keeps the double-bar notation, the ',,' typo in the conditioning set, and the exponents. However, it drops the index subscripts on the tilde variables throughout. The page shows ỹ_i, ỹ_j, ẽ_i and ẽ_j; the extraction writes ỹ and ẽ with no subscript. This changes the mathematical meaning, because ỹ_i - ȳ̃ becomes ỹ - ȳ̃, and so on. Bold symbols for β, γ and θ are not preserved, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The subscripts on the random variables are dropped throughout. \\tilde{y}_i is written \\tilde{y}, \\tilde{e}_i(\\mathbf{x}_i,...) is written \\tilde{e}(\\mathbf{x}_i,...), and \\tilde{e}_j(\\mathbf{x}_j,...) is written \\tilde{e}(\\mathbf{x}_j,...). This affects the TSS, RSS, Var and Cov expressions and changes the mathematical meaning."
+        }
+      ],
+      "analysis": "The structure, order and text of the page are reproduced. The extraction is a faithful copy of the page's equations except that the index subscripts on the random variables are dropped. On the page these are \\tilde{y}_i, \\tilde{e}_i(\\mathbf{x}_i,...) and \\tilde{e}_j(\\mathbf{x}_j,...). In the extraction they appear as \\tilde{y}, \\tilde{e}(\\mathbf{x}_i,...) and \\tilde{e}(\\mathbf{x}_j,...). This happens throughout the TSS derivation, the Var/E expressions, the RSS sum and the variance decomposition. The change loses information, because the derivation depends on distinguishing y_i from the mean ȳ.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In var_res, the page has ỹ_i and ỹ_j inside the sum. The extraction writes ỹ with no index, so the sum over i and j loses its meaning."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section C residual is ẽ_{0,i}(x_i,β) = ỹ_i − μ_0(x_i,β) on the page. The extraction gives ẽ(x_i,β) = ỹ − μ_0(x_i,β), dropping the subscripts 0,i and the index on ỹ."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In the conditional expectation line, the page writes ẽ_{0,i}. The extraction writes ẽ with no 0,i subscript."
+        }
+      ],
+      "analysis": "The extraction matches the page in the RSS and R²_Bayes derivation, the Gelman et al. statistic, the var_fit and var_res definitions, and the section C heading and text. It differs from the page in subscripts. In var_res, the page writes ỹ_i and ỹ_j inside the sum, but the extraction writes ỹ with no subscripts. In section C, the page writes ẽ_{0,i}(x_i,β) = ỹ_i − μ_0(x_i,β), but the extraction writes ẽ(x_i,β) = ỹ − μ_0, dropping both the 0,i subscript and the ỹ_i index. The conditional expectation line drops the 0,i subscript in the same way. The extraction also uses non-bold ỹ where the page shows bold ỹ, which is a minor difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The reduced-model residual \\tilde{e}_{0,i}(x_i,\\beta) and \\tilde{e}_{0,j}(x_j,\\beta) appear as \\tilde{e}(x_i,\\beta) and \\tilde{e}(x_j,\\beta) in the first definition, the sum identity and the RSS_0 expression. The '0,i' and '0,j' subscripts are lost, so the reduced-model residual can no longer be told apart from the full-model one."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The full-model residuals \\tilde{e}_i(...) and \\tilde{e}_j(...) lose their subscripts i and j and are written \\tilde{e}(...). Likewise \\tilde{y}_i is written \\tilde{y}."
+        }
+      ],
+      "analysis": "The extraction follows the page's structure and reading order, and the equations are essentially complete. The page's subscripts are dropped, though. The reduced-model residuals are written \\tilde{e}_{0,i} and \\tilde{e}_{0,j} on the page, but the extraction writes plain \\tilde{e}, so they look the same as the full-model residuals. The full-model residuals \\tilde{e}_i and \\tilde{e}_j lose their indices in the same way. \\tilde{y}_i also loses its index i. The page's cross term has \\mu_0(x_i,\\beta,\\gamma), and the extraction keeps it. Otherwise the content matches.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 16,
+    "extracted": 15,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 6,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

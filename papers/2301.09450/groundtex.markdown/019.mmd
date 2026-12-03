@@ -1,0 +1,35 @@
+**Lemma 6**. *Let $c\in\mathbb{R} ^T_+$ satisfy $\sum_{t=1}^Tc_t=1$ and $c_{t+1}\leq c_t$ for every $t$. Then $c$ solves*
+
+$$\begin{aligned}\max_{d\in\mathcal{D}_{c,T}} \sum_{t=1}^T d_t^{1/2}, \quad\mathcal{D}_{c,T}=\bigg\{d\in\mathbb{R} ^T_+:\sum_{t=1}^T d_t=1,\sum_{s=1}^t d_s \geq\sum_{s=1}^t c_s \text{ for } t=1,\dots,T\bigg\}.\end{aligned}$$
+
+*Proof*. Since $\mathcal{D}_{c,T}$ is a convex set and the objective function is concave, we have a convex optimization problem. Consequently, it is sufficient to verify that $c\in\mathcal{D}_{c,T}$ is a local optimum. By assumption either $c_1=1$ and $c_t=0$ for $t\geq2$ or there exists $t_0\in\{2,\dots,T\}$ such that $c_1\geq\dots\geq c_{t_0}>0$ and $c_{t_0+1}=\dots=c_{T}=0$. The first case has the trivial maximizer $d_1=1$ and $d_t=0$ for $t\geq2$. Hence, it is sufficient to consider only the second case for a fixed $c$ and $t_0\in\{2,\dots,T\}$. In this case, (45) is equivalent to, with $c=(c_1,\dots,c_{t_0})$,
+
+$$\begin{aligned}\max_{d\in\mathcal{D}_c} \sum_{t=1}^{t_0} d_t^{1/2}, \quad\mathcal{D}_c=\bigg\{d\in\mathbb{R} ^{t_0}_+:\sum_{t=1}^{t_0} d_t=1,\sum_{s=1}^t d_s \geq\sum_{s=1}^t c_s \text{ for } t=1,\dots,t_0\bigg\}.\end{aligned}$$
+
+Since $\mathcal{D}_c$ is a convex set and the objective function is concave, we have a convex optimization problem. Consequently, it is sufficient to verify that $c\in\mathcal{D}_c$ is a local optimum. Let
+
+$$\begin{aligned}\mathcal{X}=\bigg\{x\in\mathbb{R} ^{t_0}:\sum_{t=1}^{t_0} x_t=0,\sum_{s=1}^t x_s \geq0 \text{ for } t=1,\dots,t_0\bigg\}\end{aligned}$$
+
+and note that $\mathcal{D}_c\subset c+\mathcal{X}$. Consider the set of vectors $\{b_1,\dots,b_{t_0-1}\}\subset\mathbb{R} ^{t_0}$ given by
+
+$$\begin{aligned}b_{i,i}=1, \; b_{i,i+1}=-1, \; b_{i,j}=0 \text{ for } j\notin\{i,i+1\}.\end{aligned}$$
+
+We claim that $\mathcal{X}=\textrm{span}_+\{b_1,\dots,b_{t_0-1}\}$, where
+
+$$\begin{aligned}\textrm{span}_+\{b_1,\dots,b_{t_0-1}\}=\bigg\{\sum_{k=1}^{t_0-1}\lambda_k b_k : \lambda_1,\dots,\lambda_{t_0-1}\geq0\bigg\}.\end{aligned}$$
+
+To show that $\textrm{span}_+\{b_1,\dots,b_{t_0-1}\}\subseteq\mathcal{X}$ it is sufficient to note that
+
+$$\begin{aligned}&\sum_{s=1}^{t_0}\sum_{k=1}^{t_0-1}\lambda_k b_{k,s}=\sum_{k=1}^{t_0-1}\lambda_k\sum_{s=1}^{t_0}b_{k,s}=0, \\ &\sum_{s=1}^t\sum_{k=1}^{t_0-1}\lambda_k b_{k,s}=\sum_{k=1}^{t_0-1}\lambda_k\sum_{s=1}^tb_{k,s}=\lambda_t\geq0.\end{aligned}$$
+
+We now show that $\mathcal{X}\subseteq\textrm{span}_+\{b_1,\dots,b_{t_0-1}\}$. Take $x\in\mathcal{X}$ and set $\lambda_1=x_1$ (noting that $x_1\geq0$) and $\lambda_k=\lambda_{k-1}+x_k$ for $k\geq2$. Hence, $\lambda_k\geq0$ for every $k$ and $\sum_{k=1}^{t_0-1}\lambda_kb_k=x$.
+
+Let $g(d)=\sum_{t=1}^{t_0} d_t^{1/2}$ and note that $g$ is well defined and concave on $\mathcal{D}_c$, and has a well defined gradient at $c$:
+
+$$\begin{aligned}\nabla g(c)^{{\mathrm{T}} }=\frac{1}{2}(c_1^{-1/2},\dots,c_{t_0}^{-1/2}).\end{aligned}$$
+
+Take $d\in\mathcal{D}_c$ and notice that $d=c+x$ for $x\in\mathcal{X}$. Since $g$ is concave,
+
+$$\begin{aligned}g(d)-g(c)\leq\nabla g(c)^{{\mathrm{T}} }x =\sum_{k=1}^{t_0-1}\lambda_k\nabla g(c)^{{\mathrm{T}} }b_k =\frac{1}{2}\sum_{k=1}^{t_0-1}\lambda_k(c_k^{-1/2}-c_{k+1}^{-1/2})\leq0,\end{aligned}$$
+
+where the last inequality holds since, for every $k$, $\lambda_k\geq0$ and $c_k^{-1/2}-c_{k+1}^{-1/2}\leq0$. Hence, we have shown that $g(d)\leq g(c)$ and the proof is complete.

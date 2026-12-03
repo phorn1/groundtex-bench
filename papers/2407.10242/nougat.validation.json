@@ -1,0 +1,144 @@
+{
+  "markdown": "out/papers/2407.10242/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 2,
+    "wrong_text": 10,
+    "wrong_structure": 0,
+    "reading_order": 5,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The title is wrong. The extraction has 'STA_RX Paper', but the page title is 'A Novel Approach to Ultrasound Beamforming using Synthetic Transmit Aperture with Low Complexity and High SNR for Medical Imaging'. The real title is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The author block (three authors with affiliations) and the date 'Aug 5, 2014' appear twice in the extraction but only once on the page. The second copy is spurious."
+        }
+      ],
+      "analysis": "The page title is 'A Novel Approach to Ultrasound Beamforming using Synthetic Transmit Aperture with Low Complexity and High SNR for Medical Imaging'. The extraction instead has '# STA_RX Paper', which does not appear on the page. The author block and date appear once on the page but twice in the extraction, so the second copy is spurious. The section 1 Abstract text matches the page. The heading '2 Introduction' is in all caps on the page ('INTRODUCTION'), a minor difference. The introduction text is truncated at the same point as on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation number changed: the page reads '[8]' after 'yielding the highest imaging quality', but the extraction reads '[7]'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number changed: the page reads '[6]' after 'only imaging along one line in receiving is used', but the extraction reads '[5]'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption comes after the 'This is a contrast...' paragraph. On the page the figure and caption sit between the third and fourth paragraphs."
+        }
+      ],
+      "analysis": "The body text matches the page except for two citation numbers. The page says '[8]' after 'highest imaging quality', but the extraction says '[7]'. The page says '[6]' after 'receiving is used', but the extraction says '[5]'. On the page, Figure 1 and its caption sit between the 'The basic idea of the STA method' paragraph and the 'This is a contrast' paragraph. The extraction leaves a gap there and puts the caption after the final paragraph, so the caption is out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: the page shows [9], the extraction says [8]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Heading case differs from the page, which shows all caps 'PROPOSED ARCHITECTURE FOR STA AND MSTA'. The extraction changes it to 'Sta' and 'Msta', which alters the acronyms."
+        }
+      ],
+      "analysis": "The extraction matches the page text and reading order, with two differences. The page cites reference [9] after 'susceptible to motions', but the extraction says [8]. The heading on the page is in all caps ('PROPOSED ARCHITECTURE FOR STA AND MSTA'), but the extraction renders it as 'Proposed Architecture for Sta and Msta'. The case change is minor, and the 'Sta' and 'Msta' forms look like a title-case conversion artifact. The missing space in 'maintained.When' and the 'beamformingwith' run-together both appear on the page. The remaining text is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation number changed: the page has [7] after 'transmit and receive combination', but the extraction has [6]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number changed: the page has [5] after 'stored in memory', but the extraction has [9]."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption is placed at the end of the extraction. On the page, the figure and caption come after the first paragraph and before 'The proposed architecture...'."
+        }
+      ],
+      "analysis": "The body text matches the page except for two citation numbers. The page says '[7]' after 'transmit and receive combination' and '[5]' after 'stored in memory'. The extraction has '[6]' and '[9]'. The Figure 2 caption sits at the end of the extraction. On the page, the figure and its caption come between the first paragraph and the 'The proposed architecture...' paragraph. The stray overbar after 'Single Element STA' is a minor artifact, and omitting it is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Figure captions are moved to the end of the page and reversed (Figure 4 before Figure 3). On the page, Figure 3 follows the first paragraph and Figure 4 follows the second paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Missing space before the citation: 'level[11]' where the page shows 'level [11]'."
+        }
+      ],
+      "analysis": "The body text matches the page. Two differences: the extraction has 'level[11]' where the page shows 'level [11]', a missing space. The captions are also misplaced. On the page, Figure 3 (with its caption) comes after the first paragraph, and Figure 4 comes after the second paragraph. The extraction puts both captions at the very end, and in reverse order (Figure 4, then Figure 3). That contradicts the page sequence.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 5 caption is placed at the very end, after the Conclusion. On the page the figure and caption come right after 'This can be overcome with the MSTA method of invention.' and before Section 4."
+        }
+      ],
+      "analysis": "The text matches the page: the opening sentence, both section headings, the Experimental Results paragraph (including the original 'dessign' typo) and the Conclusion paragraph. The page's heading case differs (it shows 'EXPERIMENTAL RESULTS' and 'CONCLUSION'), but that is only styling. On the page, Figure 5 and its caption sit between the opening sentence and Section 4. The extraction puts the caption 'Figure 5: ...' after the Conclusion, which breaks reading order. A float may move to either end of a paragraph, but here it moved past two sections.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Reference order and numbering differ from the page. Shi and Ren is [5] on the page but [9] in the extraction. Lewandowski, Lockwood, Nikolov and Sakhaei are each shifted by one number (page [6]–[9], extraction [5]–[8])."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds 'External Links: Document' and 'Cited by: SS2/SS3' to the entries. This text does not appear on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Author names differ from the page. [4] is abbreviated to initials (J. A. Jensen, S. I. Nikolov, and so on) where the page has full names (Jorgen Arendt Jensen and others). [3] has 'Y. Du' where the page has 'Yigang Du'. [5] has 'Y. Shi and Y. Ren' where the page has 'Yu jian Shi and Yong feng Ren'. [6] has 'G. R. Lockwood, J. R. Talman' where the page has 'Georey R. Lockwood, James R. Talman'. [11] has 'Y. Ermert' style initials in place of 'Helmut Ermert'. [10] has 'I. Trots, A. Nowicki, M. Lewandowski' where the page has 'Ihor Trots, Andrzej Nowicki, Marcin Lewandowski'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The formatting of the entries is changed. The year and month are moved to the front in a numeric form such as '(2003-04)', where the page puts 'Apr 2003' at the end. Volume and issue are merged into the journal name, as in 'Imaging22 (4)'. Pages are written 'pp.' where the page has 'pages'. The page's emphasis on journal names is lost."
+        }
+      ],
+      "analysis": "The page shows 11 references in the order [1]–[4], then [5] Shi and Ren, [6] Lewandowski, [7] Lockwood, [8] Nikolov, [9] Sakhaei, [10] Trots, [11] Ylitalo. The extraction reorders and renumbers the middle entries. It puts Lewandowski at [5], Lockwood at [6], Nikolov at [7], Sakhaei at [8] and Shi at [9]. It also adds text that is not on the page, and several author names and the date and page formatting differ from the page.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 7,
+    "extracted": 7,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

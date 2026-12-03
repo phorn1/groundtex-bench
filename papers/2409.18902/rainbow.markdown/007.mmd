@@ -1,0 +1,49 @@
+# GRAPH MINORS, EHRHART THEORY, AND A MONOTONICITY PROPERTY 
+
+be everywhere zero except possibly over \(e\). But as this sum is still a circulation, our assumption that \(e\) is not a loop implies that the value on \(e\)\(0\), which in
+ turn implies that the \(a_{i}\)’s are zeros. 
+
+### Dissections via acyclic circuit signatures
+ 
+
+4.2. 
+
+.
+  As we have mentioned earlier, acyclic circuit signatures can be used to construct dissections of extended root polytopes. This is explained in [12, Corollary 2.6] for the case where the generating vectors of the root polytope lie in an affine subspace. Let us give here a construction for the general case. We choose to give the proofs, but we note that one could also reduce the general case to the affine case. 
+
+Let us define the following subset of spanning trees based on a circuit signature. 
+
+tree(D,σ)={T∈SpT(D)∣∀f∉T,f∈σ(C(,T,f))+}
+
+It follows from [12, Corollary 2.6] that if \(D\) is a digraph where the two arcs of each cyclce have equal cardinality, and \(\sigma\) is an acyclic circuit signature, then \({\rm tree}(D,\sigma)\)is a dissecting tree set of
+ \(D\). For general graphs, one needs to be more careful, as the following example shows. 
+
+**Example 4.5.**  Take the digraph \(D\) on Figure 1, and take \(\sigma={\rm cir}^{w}\)with \(w(e_{1})=w(e_{3})=1\)and
+ \(w(e_{2})=3\). Then, for the unique cycle in the graph, the positive
+ arc is \(\{e_{2}\}\) and the negative arc is \(\{e_{1},e_{3}\}\). Hence
+ \({\rm tree}(D,\sigma)\)consists of the unique
+ tree with edges \(e_{1}\) and \(e_{3}\). However, as we can see on the fourth panel of Figure 1, \({\tilde{\mathcal{Q}}}_{T}\) for \(T=\{e_{1},e_{3}\}\) is only a proper subset of  \({\tilde{\mathcal{Q}}}_{D}\). 
+
+However, one can define dissecting tree sets based on acyclic circuit signatures, if one adds one more condition. Let us call a circuit signature \(\sigma\)_ long arc positive_ , if for each cycle, \(|\sigma(C)^{+}|\geq|\sigma(C)^{-}|\). (Note that long arc positivity is automatically satisfied if each cycle has two equal arcs.) 
+
+**Proposition 4.6.** _ Let_ \(D\)_ be a directed graph. If_ \(\sigma\)_ is an acyclic, long arc positive_ _circuit signature, then_ \({\rm tree}(D,\sigma)\)_ is a dissecting tree set of_ \(D\)_._ 
+
+_Proof._  We first show that for \(T_{1},T_{2}\in{\rm tree}(D,\sigma)\), the simplices
+ \({\tilde{\mathcal{Q}}}_{T_{1}}\) and  \({\tilde{\mathcal{Q}}}_{T_{2}}\) are interior disjoint. We note that this property holds even if \(\sigma\) is only acyclic and not necessarily long arc positive. 
+
+Suppose for a contradiction that there is a point \(\mathbf{p}\in\rm{int}({\tilde{\mathcal{Q}}}_{T_{1}})\cap\rm{int}({\tilde{ \mathcal{Q}}}_{T_{2}})\). Then,
+ \(\mathbf{p}=\sum_{e\in T_{1}}\lambda_{e}\mathbf{x}_{e}=\sum_{e\in T_{2}}\mu_{e} \mathbf{x}_{e}\), with \(\sum_{e\in T_{1}}\lambda_{e}<1\),
+ \(\sum_{e\in T_{2}}\mu_{e}<1\)(the sum is
+ smaller than 1 because \(\mathbf{0}\) is a vertex in both simplices, and it has to have a positive coefficient), and \(\lambda_{e}>0\)for each
+ \(e\in T_{1}\), moreover, \(\mu_{e}>0\)for each
+ \(e\in T_{2}\). Define \(\lambda_{e}=0\)for
+ \(e\notin T_{1}\) and \(\mu_{e}=0\)for
+ \(e\notin T_{2}\). As \(T_{1}\neq T_{2}\), there exist \(e\in E\) with \(\lambda_{e}\neq\mu_{e}\), hence we have a nontrivial linear combination \(\mathbf{0}=\sum_{e\in E}(\lambda_{e}-\mu_{e})\mathbf{x}_{e}\). 
+
+In this case, there exists a signed circuit \(\overrightarrow{C}\)\(\overrightarrow{C}\) such that \(C^{+}\subseteq\{e\in E\mid\lambda_{e}-\mu_{e}>0\}\)and \(C^{-}\subseteq\{e\in E\mid\lambda_{e}-\mu_{e}<0\}\). (This is proved for example in [17, Claim 2.9].) In particular, \(C\subseteq T_{1}\cup T_{2}\). Also, for \(e\in T_{1}-T_{2}\), we have \(\lambda_{e}-\mu_{e}<0\),
+ hence
+ \((T_{1}-T_{2})\cap C\subseteq C^{-}\), and for \(e\in T_{2}-T_{1}\), we have \(\lambda_{e}-\mu_{e}>0\), hence
+ \((T_{2}-T_{1})\cap C\subseteq C^{+}\). 
+
+However, we can write \(\chi_{\overrightarrow{C}}\)as a sum vectors of signed fundamental circuits of \(T_{i}\): Indeed, \(\chi_{\overrightarrow{C}}=\sum_{e\in C-T_{1}}\chi_{\overrightarrow{C}(T_{1},e)}\), which is true since each \(e\in C-T_{1}\subset(T_{2}-T_{1})\cap C\)is in \(C^{+}\). Similarly, \(\chi_{\overrightarrow{C}}=-\sum_{e\in C-T_{2}}\chi_{\overrightarrow{C}(T_{2},e)}\), which is true since each \(e\in C-T_{2}\subset(T_{1}-T_{2})\cap C\) is in \(C^{-}\). As \(T_{1},T_{2}\in{\rm tree}(D,\sigma)\), the signed fundamental
+ 

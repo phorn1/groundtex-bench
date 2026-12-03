@@ -1,0 +1,43 @@
+
+We compared the run time for all simulated seven settings across different sample sizes (100,250,500,1000). Table~\ref{table:run_time} below reports the comparison of the run time for BART, BCF, and CDBMM. BART has a superior performance in each scenario and sample size, while BCF and CDBMM have similar run times for the smaller sample size while the time difference increases with the sample size. However, the run times reported are measured in seconds for 1,000 iterations, which means that the complex time to run the models, including CDBMM, is not time-demanding and all the models have the same time magnitude.  Moreover, we want to underline that the times for the CDBMM include also the time to compute the point estimate of the partition, which uses the \texttt{R} package \texttt{mcclust} that requires a few seconds that increase with the sample size, while for BART and BCF we have not included the time to compute the CART. The current Gibbs sampler used to estimate the CDBMM is in plain R language while BCF is mainly written in C++ making the relative difference more a matter of software engineering than statistical modeling. 
+
+\begin{tabular}{ll|ccccccc}
+\hline
+  && Scen. 1 & Scen. 2 & Scen. 3 & Scen. 4 & Scen. 5 & Scen. 6 & Scen. 7 \\
+\hline
+\rowcolor{lightGray}
+ \cellcolor{white} 100 & BART & 2.18 & 2.21 & 2.07 & 2.54 & 2.43 & 2.88 & 2.21 \\ 
+\rowcolor{Gray2}
+ \cellcolor{white}  & BCF & 31.04 & 31.81 & 28.89 & 31.97 & 31.28 & 33.42 & 31.18 \\ 
+\rowcolor{lightGray}
+ \cellcolor{white}  & CDBMM & 31.93 & 30.45 & 31.22 & 32.11 & 34.80 & 39.42 & 30.02 \\ 
+\rowcolor{Gray2}
+\hline
+ \cellcolor{white} 250 & BART & 3.43 & 4.47 & 3.56 & 3.93 & 3.74 & 3.47 & 3.90 \\ 
+\rowcolor{lightGray}
+ \cellcolor{white}  & BCF & 34.01 & 41.82 & 38.64 & 36.24 & 34.59 & 35.43 & 35.77 \\ 
+\rowcolor{Gray2}
+ \cellcolor{white}  & CDBMM & 68.66 & 77.29 & 71.04 & 74.70 & 73.60 & 72.07 & 72.84 \\ 
+   \hline
+ \rowcolor{lightGray}
+ \hline
+ \cellcolor{white} 500 & BART & 5.45 & 5.52 & 5.48 & 5.62 & 6.27 & 6.29 & 6.11 \\ 
+\rowcolor{Gray2}
+ \cellcolor{white}  & BCF & 39.43 & 38.82 & 42.86 & 38.20 & 40.40 & 41.21 & 46.08 \\
+\rowcolor{lightGray}
+ \cellcolor{white}  & CDBMM & 139.15 & 137.45 & 129.81 & 136.17 & 151.59 & 151.28 & 136.19 \\
+ \rowcolor{Gray2}
+ \hline
+ \cellcolor{white} 1000 & BART & 11.27 & 10.82 & 10.35 & 11.76 & 11.35 & 12.72 & 9.67 \\  
+\rowcolor{lightGray}
+ \cellcolor{white}  & BCF & 50.75 & 52.89 & 48.43 & 55.76 & 51.08 & 51.71 & 50.40 \\
+\rowcolor{Gray2}
+ \cellcolor{white}  & CDBMM & 312.65 & 319.39 & 282.94 & 281.93 & 630.60 & 276.10 & 258.64 \\ 
+\hline
+\end{tabular}
+
+\caption{Comparison of run time across different sample sizes (100,250,500,1000) and the 7 scenarios, for BART, BCF, and CDBMM. Time in seconds for 1000 interactions for one sample.}
+
+\section{Dichotomization of exposure to \PMns}
+
+On January 27, 2023, the EPA announced a proposal to lower the annual to reduce the annual PM2.5 National Ambient Air Quality Standard (NAAQS) in a range of 9 to 10 $\mu g/m^3$ \citep{epa2022}. To provide relevant information to current EPA regulatory decision-making we started exploring the potential harm associated with exposure to PM$_{2.5}$ levels surpassing the new proposed threshold for NAAQS. Thus, in our application, we dichotomize the exposure to PM$_{2.5}$ above and below 10 $\mu g/m^3$. In this specific context, our central objective differs from the estimation of the causal effect of continuous exposure on the outcome, which has been extensively investigated in prior studies \cite[see, e.g.,][]{josey2023air}. Our approach underscores that, although the exposure variable inherently maintains its continuous nature, we treat it as binary to effectively address this critical policy question.

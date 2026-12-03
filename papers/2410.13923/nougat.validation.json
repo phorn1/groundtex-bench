@@ -1,0 +1,215 @@
+{
+  "markdown": "out/papers/2410.13923/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 0,
+    "wrong_text": 15,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The date 'October 20, 2026' shown below the author list is omitted from the extraction."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, corresponding-author line, abstract and keywords all match the page. The date line 'October 20, 2026', which sits between the author list and the affiliations, is missing from the extraction. I found no other discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation [48] on the page is rendered as [49] (after 'long-term financial and operational implications')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation [86] on the page is rendered as [87] (after 'variable input data and assumptions')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation [6, 86] on the page is rendered as [6, 87] (after 'in the event of an outbreak')."
+        }
+      ],
+      "analysis": "The extraction follows the page's heading, paragraphs, footnote and reading order. The text matches except for several citation numbers. The page reads [48] after 'financial and operational implications', but the extraction has [49]. The page reads [86] after 'variable input data and assumptions', but the extraction has [87]. The page reads [6, 86] in the next sentence, but the extraction has [6, 87]. The remaining citations and numbers match, including [3], [103], [81], [90], [14], [83, 102, 16], [27] and the 10 VPDs footnote.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The subsection heading lacks its number '2.1'. The page shows '2.1 Significance of modelling in addressing vaccine policy questions'."
+        }
+      ],
+      "analysis": "The page heading is '2 Main text' followed by the subsection '2.1 Significance of modelling in addressing vaccine policy questions'. The extraction renders the subsection heading without its '2.1' number. The body text matches the page. The figure is shown as a gap, and its caption appears at the end, which is acceptable. The caption text is correct. The missing sentence-ending period after 'data availability' is present on the page as well, so it is not an extraction error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Ebola citation list is wrong. The page shows [111, 110, 5], but the extraction has [110, 109, 5], so the first reference number is changed from 111 to 110 and the second from 110 to 109."
+        }
+      ],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The headings, the paragraph order and the italic emphasis on 'quantified' all match. There is one discrepancy, in the citation list for Ebola. The page reads 'Ebola [111, 110, 5]', but the extraction reads 'Ebola [110, 109, 5]'. I found no other differences.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation changed: the page shows [20, 114], but the extraction has [20, 115]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation changed: the page shows [79, 78, 48], but the extraction has [79, 78, 49]."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading '2.2 Key model inputs' lost its section number '2.2'. It is also marked as ### (same level as the subsections) instead of a section-level heading."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and reading order. It differs from the page in two citation numbers. The page reads [20, 114] in the first paragraph, but the extraction has [20, 115]. The page reads [79, 78, 48] in the Ebola sentence, but the extraction has [79, 78, 49]. The section heading '2.2 Key model inputs' lost its number and was demoted to a lower heading level (### instead of a section-level heading). Everything else matches, including the italic 'reported' and the 2.1.4, 2.1.5 and 2.2.1 headings.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'Médecins Sans Frontières' was rendered as 'Medecins Sans Frontieres', with the accents missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading '2.3 Vaccine-specific considerations in modelling outbreaks' is missing its section number '2.3'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The yellow fever fractional-dosing citation and the booster-dose citation read [114] in the extraction. The page shows [115] in both places."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The immune-correlates citation reads [30, 48, 57, 86] in the extraction. The page shows [30, 49, 57, 87]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The two Dengue citations read [86] in the extraction. The page shows [87] in both places."
+        }
+      ],
+      "analysis": "The body text matches the page, but several details differ. The accents in 'Médecins Sans Frontières' are dropped. The section 2.3 heading loses its number. In the 2.3.1 paragraph, the citation numbers are off by one: the page has [115], [30, 49, 57, 87] and [87], while the extraction has [114], [30, 48, 57, 86] and [86]. Reading order is correct and nothing else is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation '[49, 57]' (Ebola and measles duration of protection) is rendered as '[48, 57]'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation '[49, 57, 51]' is rendered as '[48, 57, 51]'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation list '[51, 19, 7, 85, 116, 109, 59]' is rendered with '111' in place of '109'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '2.4' is missing from the heading 'Key considerations for communication'. The heading level (###) is also higher than the subsection 2.3.2 (####), but a 2.4 section should be at the same level as 2.3."
+        }
+      ],
+      "analysis": "I compared the extraction with the page line by line. The text matches except for three citation numbers and the heading for section 2.4. Page shows '[49, 57]' where the extraction has '[48, 57]'. Page shows '[49, 57, 51]' where the extraction has '[48, 57, 51]'. Page shows '[51, 19, 7, 85, 116, 109, 59]' where the extraction has '116, 111, 59'. The page heading is '2.4 Key considerations for communication', a section heading. The extraction renders it as '### Key considerations for communication' with no number, and the 2.3.2 heading is '####'. The heading level is inconsistent, and the '2.4' number is missing. Everything else is faithful and in order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The subsection heading number \"2.5\" is missing. The page shows \"2.5 Limitations of modelling in outbreaks\" and the extraction has only \"Limitations of modelling in outbreaks\"."
+        }
+      ],
+      "analysis": "The body text matches the page in content and order. The page shows the heading \"2.5 Limitations of modelling in outbreaks\". The extraction renders it as \"### Limitations of modelling in outbreaks\" and drops the \"2.5\" number. The \"3 Conclusions\" heading keeps its number. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The page has the heading '4 Declarations' and subsections 4.1 to 4.6. The extraction's body text matches the page. Its subsection headings omit the numbers 4.1 to 4.6, which is acceptable if the numbering is treated as auto-generated. The ': NA' entries, the funding paragraphs and the authors' contributions all match. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 19,
+    "extracted": 9,
+    "not_extracted": 10
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,37 @@
+
+For each $n\geq 13$, let $r$ and $s$ be unique integers such that $r\in \{0,1,\ldots,11\}$ and $n+4=12s+r$. 
+Consider, for each $j\in \{1,2,3,4,5\}$, the sequence $a^{(j)}_{n}$ defined as follows:
+
+
+\begin{align*}
+a^{(1)}_n &=\phi_{12}^{(5)}(\ell_1',\ell_2',\ldots,\ell_{12}')-\phi_{12}^{(5)}(\ell_1,\ell_2,\ldots,\ell_{12}),\\
+a^{(2)}_n &=\mu_5^{\mathrm V}(G_n)-\mu_5^{\mathrm V}(H_n),\\
+a^{(3)}_n &=\mu_5^{\mathrm E}(G_n)-\mu_5^{\mathrm E}(H_n),\\
+a^{(4)}_n &=\mu_5^{\mathrm P_3}(G_n)-\mu_5^{\mathrm P_3}(H_n),\\
+a^{(5)}_n &=\mu_5^{\mathrm C_4}(G_n)-\mu_5^{\mathrm C_4}(H_n).\\
+\end{align*}
+
+
+Observe that $\ell_1+1-\ell_5 \in \{1,2\}$, and $\ell_i\in \{s,s+1\}$ for all $i\in \{1,2,\ldots,12\}$. 
+By Lemma~\ref{lemma:unfair}, $a^{(1)}_n \in O(n^3)$. Similarly, by Lemmas~\ref{lemma:vertextrivial}, \ref{lemma:edgetrivial} and \ref{lemma:nontrivial1}, $a^{(j)}_n \in O(n^3)$ for each $j \in \{2,3,4\}$. Additionally, by Lemma~\ref{lemma:nontrivial2} we can see that $a_n^{(5)}=7(\Bigl\lfloor \frac{n}{12} \Bigr\rfloor)^4+q_n$ for some sequence $q_n \in O(n^3)$. Consequently, the difference $\mu_5(G_n)-\mu_5(H_n)$, which equals $\sum_{j=1}^{5}a^{(j)}_n$, tends to infinity with respect to $n$ thus there exists some $n_0$ such that $\mu_5(G_n)-\mu_5(H_n)>0$ for all $n\geq n_0$, as required. \qed
+
+
+Replacing each of the expressions~\eqref{term:unfair}-\eqref{term:nontrivial2} into equation~\eqref{eq:total} gives that $\mu_5(G_n)-\mu_5(H_n)>0$ for each integer $n$ such that $n\geq 167$.\\
+
+We are in position to prove the main result of this work. 
+
+
+
+There are finitely many UMRG of corank $5$.   
+
+
+
+Let $n$ be any positive integer such that $n\geq n_0$, where $n_0$ is the least positive integer satisfying Proposition~\ref{proposition:least}. It is enough to show that there is no UMRG in $\mathcal{C}_{n,n+4}$. On the one hand, consider the graph $G_n$ given by Definition~\ref{definition:Gn}. 
+By Proposition~\ref{proposition:min4}, we know that 
+$\mathcal{C}_{n,n+4}^{4}=\{G_n\}$. On the other hand, consider the graph $H_n$ given by Definition~\ref{definition:Hn}. As $n\geq n_0$, by Proposition~\ref{proposition:least} we conclude  that $\mu_5(H_n)<\mu_5(G_n)$. The statement follows by Lemma~\ref{lemma:strategy}.    \qed
+
+
+\section*{Acknowledgments}
+
+
+This work is partially supported by City University of New York project entitled \emph{On the problem of characterizing graphs with maximum number of spanning trees}, grant number 66165-00. The author wants to thank Dr. Mart\'in Safe for his helpful  comments that improved the presentation of this manuscript.

@@ -1,0 +1,35 @@
+1.
+ 
+
+2.
+ 
+
+3.
+ 
+
+**2.4** 
+
+combining the individual predictions from each tree. In classification problems, a majority voting strategy is used: the system state that receives the most votes among all trees is selected as the final prediction. The RF predictor is defined as the average of the predictions from \(B\) independent decision trees, each trained on a randomly selected dataset: \[\hat{Y}=\frac{1}{B}\sum_{i=1}^{B}T_{b}({\bf x}_{i}),\]  \[\hat{Y}=\frac{1}{B}\sum_{i=1}^{B}T_{b}({\bf x}_{i}),\]  where \(B\) is the total number of trees in the forest, and \(T_{b}\) is the \(b\)-th decision tree. In the computational implementation, each tree is built following a detailed procedure: 
+
+Subset selection: Training samples of component states are randomly selected, with
+ replacement, for each tree. 
+
+Node splitting: Nodes in each tree are split using the best possible partition within a
+ random subset of component states, optimizing a purity criterion. The most common measure for classification is the Gini impurity or information gain (based on entropy) \[G(p)=1-\sum_{k=1}^{K}p^{2}_{k},\]  where \(p_{k}\) is the proportion of examples at the node that belongs to class \(k\), and \(K\)is the total number of classes. Splitting of each node is done in such a way as to minimize impurity. 
+
+Tree growth: Trees are expanded to the maximum allowed size, without pruning
+ except for explicit constraints such as maximum depth or minimum number of samples per leaf. 
+
+The component state importance is based on the sum of the Gini impurity reduction, weighted by the number of samples arriving at each node, and averaged across all trees. 
+
+This approach makes RF particularly effective at handling large data sets with numerous features, providing efficient computational performance tailored to solving complex problems in ML (29). 
+
+### Evaluating the methods 
+
+To evaluate and compare the proposed algorithm that combines unsupervised and supervised learning methods with other supervised methods, the algorithm is presented with the classic procedure of division into training and test data, which is common in this context, as shown in Figure 1. 
+
+The most common error metrics in the context of ML algorithms for classification, as it is our case, are based on a confusion matrix based on the values of the original response variable and the values predicted by the algorithm. The matrix has four entries that we call true positive (TP), true negative (TN), false positive (FP), and false negative (FN), respectively, see Figure 2. In our context we call a ”positive” when the system is working, i.e. \(Y=1\), and a ”negative” means that the system is in failure
+ \(Y=0\)
+
+. Based on these
+ measurements the error metrics can be calculated as follows: 

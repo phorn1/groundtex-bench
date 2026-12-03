@@ -1,0 +1,22 @@
+They are related to the posterior predictive residuals of the full model with
+
+\(\tilde{e}(\mathbf{x}_i,\beta)=\tilde{e}(\mathbf{x}_i,\beta,\tilde{b},\gamma)+\left(\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_i,\beta)\right)\)
+
+and hence
+
+\(\sum_{i=1}^n\left(\tilde{e}(\mathbf{x}_i,\beta)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta)\right)^2=\sum_{i=1}^n\left(\tilde{e}(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)^2\)<br>
+\(+\sum_{i=1}^n\left(\left(\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_i,\beta)\right)-\frac{1}{n}\sum_{j=1}^n\left(\mu(\mathbf{x}_j,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_j,\beta)\right)\right)^2\)<br>
+\(+2\sum_{i=1}^n\left(\tilde{e}(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)\)<br>
+\(\times\left(\left(\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_i,\beta,\gamma)\right)-\frac{1}{n}\sum_{j=1}^n\left(\mu(\mathbf{x}_j,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_j,\beta)\right)\right).\)
+
+Since \(\mathbb{E}\left[\tilde{y}\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]=m(\mathbf{x}_i,\beta,\tilde{b})\), we have
+
+\(\mathbb{E}\left[\left(\tilde{e}(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]=0\)
+
+and hence the posterior predictive residual sum of squares for the reduced model is
+
+\(\widetilde{\mathrm{RSS}}_0(\tilde{b},\theta|\mathbf{y},\mathbf{X})=\mathbb{E}\left[\sum_{i=1}^n\left(\tilde{e}(\mathbf{x}_i,\beta)-\frac{1}{n}\sum_{j=1}^n\tilde{e}(\mathbf{x}_j,\beta)\right)^2\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]\)<br>
+\(=\widetilde{\mathrm{RSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})\)<br>
+\(+\sum_{i=1}^n\left(\left(\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_i,\beta)\right)-\frac{1}{n}\sum_{j=1}^n\left(\mu(\mathbf{x}_j,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_j,\beta)\right)\right)^2.\)
+
+16

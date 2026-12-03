@@ -1,0 +1,32 @@
+ANNs are made up of units called neurons, which are interconnected in a structure consisting of at least two layers: an input layer and an output layer. In the case of having a hidden layer, it must have at least one hidden layer. The input layer receives the data (relevant features such as operating conditions, runtime, sensor variables, etc.), while the hidden layers process the information in an intermediate manner. Each neuron in these layers performs a mathematical transformation based on the learned weights and biases. Finally, the output layer produces the reliability estimate, such as the probability of failure or the remaining lifetime. Each neuron takes a linear combination of the inputs and then applies a nonlinear activation function. This process can be described as follows:
+
+
+$$
+z_j^{(l)} = \sum_{i=1}^n w_{ij}^{(l)} x_i^{(l-1)} + b_j^{(l)}
+$$
+
+
+where:
+
+
+\begin{itemize}
+	\item $z_j^{(l)}$ is the value of neuron $j$ in layer $l$.
+	\item $w_{ij}^{(l)}$ is the weight connecting neuron $i$ in the previous layer $l-1$ to neuron $j$ in the current layer $l$.
+	\item $x_i^{(l-1)}$ is the output of neuron $i$ in the previous layer.
+	\item $ b_j^{(l)}$ is the bias of neuron $j$ in layer $l$.
+	\item $n$ is the number of neurons in the previous layer.
+\end{itemize}
+
+
+Then, an activation function $g$ is applied to introduce nonlinearity, $ a_j^{(l)}=g(z_j^{(l)})
+$; for more details \cite{Aggarwal2018, Anthony2010}. Depending on the type of study, selecting the appropriate activation function allows the network to learn more complex patterns and perform more sophisticated tasks. For reliability classification problems, activation functions such as ReLU (Rectified Linear Unit) or the sigmoid are commonly used:
+
+
+\begin{itemize}
+	\item ReLU: $g(z) = \max (0,z)$
+	\item Sigmoid: $g(z)= \frac{1}{1+e^{-z}} $
+\end{itemize}
+
+The sigmoid function is especially popular in the output layer for binary classification problems, as it generates an output in the form of a probability \cite{Singh23}. This process is repeated in all the hidden layers. In the last layer (the output layer), the output value $Y$, which represents the probability of failure at a given time, is generated using an activation function such as the sigmoid in the case of classification problems.
+
+The ANN requires a learning process to adjust the weights and biases of the connections, which incurs a computational cost. Algorithms such as gradient descent (GD), stochastic gradient descent (SGD), adaptive gradient descent (AdaGrad), and root mean square propagation (RMSprop) are commonly used to minimize the loss function \cite{Aggarwal2018, Duchi2011, Kingma2017}. 

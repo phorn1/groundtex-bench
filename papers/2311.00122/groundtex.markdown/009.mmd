@@ -1,0 +1,21 @@
+where $S_A$ is the diagonal matrix of the $d$ largest eigenvalues of $(A'A)^{1/2}$ and $U_A$ is the $n$-by-$d$ matrix whose columns consist of the corresponding eigenvectors [103]. We estimate $P$ as $\hat{P} = \hat{X}\hat{X}'.$
+
+• **Latent Space Model (LSM**): In the LSM, each vertex is associated with a latent position in a Euclidean space. Edge probabilities are determined by $l_2$ distances between latent positions of the nodes, given by
+
+$$\text{logit}({P}({i,j}))=\alpha- |{z}_i-{z}_j|$$
+
+for $1\leq i<j\leq n$, where ${z}_i \in\mathbb{R}^d$ is the latent position of the $i^{th}$ and $\alpha$ is a parameter that controls overall sparsity. For LSMs, consistency of parameter estimation is generally guaranteed when the latent positions are identifiable and when certain regularity conditions regarding the distribution of latent positions and the link function are satisfied [44]. One can estimate $P$ by using the maximum likelihood estimation strategy described in [47] as implemented in the R package *latentnet* [60].
+
+• **Degree Corrected Blockmodel (DCBM**): Under the DCBM with $K$ communities, $P(i,j) = \theta_i\omega_{c_i} \omega_{c_j}\theta_j,$ where $\omega$ is a $K$-by-$K$ symmetric matrix of community-community interaction probabilities, and $\{c_i\}_{i=1}^n$ are the communities of the nodes, and $\{\theta_i\}_{i=1}^n$ are degree parameters [54]. Several community detection methods [93, 97, 125, 34] can be used for estimating the communities $\{\hat{c}_i\}_{i=1}^n$. The remaining parameters are estimated as $\hat{\omega}_{rs} = \sum_{i,j: \hat{c}_i, \hat{c}_j = r} A(i,j)$,  and $\hat{\theta}_i = \frac{d_i}{\delta_r},$ where $\delta_r = \sum_{i: \hat{c}_i=r} d_i$ is the degree of the estimated $r^{th}$ community. We estimate $P$ as $\hat{P}(i,j) = \hat{\theta}_i\hat{\omega}_{\hat{c}_i \hat{c}_j} \hat{\theta}_j.$
+
+• **Popularity Adjusted Blockmodel (PABM**): Under the PABM with $K$ communities,
+
+$$P(i,j) = \theta_{ic_j} \theta_{jc_i},$$
+
+where $\theta_{ir}$ represents the popularity of the $i^{th}$ node in the $r^{th}$ community, and $\{c_i\}_{i=1}^n$ are the node communities [98]. One can use the extreme points method of [64] or the sparse subspace clustering of [89] to estimate communities, and estimate the popularity parameters as $\hat{\theta}_{ir} = \frac{\sum_{j: \hat{c}_j=r} A(i,j)}{\sqrt{\sum_{i,j: \hat{c}_i, \hat{c}_j = r} A(i,j)}}.$
+
+Furthermore, the exponential random graph models (ERGM) [96] were proposed to describe a network through a set of network statistics. There has also been substantial work on *graphons* [17], which are symmetric measurable functions that represent every convergent limit of a network sequence.
+
+### 3.2 Community detection
+
+One of the main inferential tasks on a network with an underlying community structure is to discover the community membership of each node. Over the last decade or so, a methodologically versatile and theoretically deep statistical literature on community detection has emerged. A number of community detection algorithms have been studied in the literature. This includes spectral clustering and its variants that leverage the eigen structure

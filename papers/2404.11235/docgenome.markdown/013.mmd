@@ -1,0 +1,50 @@
+
+where the matrices $y_{t,\alpha_k}^*$ and $\mathsf{Y}_{t,\alpha_k}^*$ are come from the matrices $y_{T,\alpha_k}^\circ=[y_{t,\alpha_k}^\circ:y_{t,\alpha_k}^*]$ and $\mathsf{Y}_{T,\alpha_k}^\circ=[\mathsf{Y}_{t,\alpha_k}^\circ:\mathsf{Y}_{t,\alpha_k}^*]$, corresponding to the random vectors $\bar{y}_t$ and $\bar{y}_t^c$, and $q_{t,\alpha_k}^*=q_{T,\alpha_k}-q_{t,\alpha_k}$. As a result, density function \eqref{08071} is represented by a product of the conditional matrix variate student $t$ density functions. Using the idea of proof of Proposition \ref{prop02}, one obtains conditional density function of the random vector $y_t$ for given $s_t$ and $\mathcal{F}_{t}$
+
+
+\begin{eqnarray}\label{08072}
+f(y_t|s_t,\mathcal{F}_{t})=\frac{1}{\pi^{n/2}}\frac{|\Lambda_{0,s_t}|^{-n/2}\Gamma_{n}\big((\nu_{0,s_t}+1)/2\big)|V_{0,s_t}|^{\nu_{0,s_t}/2}}{\big(1+\mathsf{Y}_t'\Lambda_{0,s_t}\mathsf{Y}_t\big)^{n/2}\Gamma_{n}(\nu_{0,s_t}/2)\big|B_{t,s_t}+V_{0,s_t}\big|^{(\nu_{0,s_t}+1)/2}},
+\end{eqnarray}
+
+
+where
+
+
+\begin{eqnarray}\label{08073}
+B_{t,s_t}:=\frac{1}{1+\mathsf{Y}_t'\Lambda_{0,s_t}\mathsf{Y}_t}\big(y_t-\pi_{0,s_t}^{\circ}\mathsf{Y}_t\big)\big(y_t-\pi_{0,s_t}^{\circ}\mathsf{Y}_t\big)'
+\end{eqnarray}
+
+
+is a symmetric positive semi--definite $(n\times n)$ matrix. Note that the conditional density function only depends on the regime $s_t$ and does not depend on the other regimes. To calculate smoothed probabilities, the conditional density function will be used, see below.
+
+Let us assume that the prior density functions of each row of the transition probability matrix $\mathsf{P}$ follow Dirichlet distribution and they are mutually independent. Under the assumption, a joint density function of them is given by
+
+
+\begin{equation}\label{08074}
+f(\mathsf{P}|\mathcal{F}_0)=\prod_{i=0}^N\frac{\Gamma\big(\sum_{j=1}^N\alpha_{ij}\big)}{\prod_{j=1}^N\Gamma(\alpha_{ij})}\prod_{j=1}^Np_{ij}^{\alpha_{ij}-1}
+\end{equation}
+
+
+where $\Gamma(\cdot)$ is the gamma function and the parameters of Dirichlet distribution satisfy $\alpha_{ij}>0$ for $i=0,\dots,N$ and $j=1,\dots,N$. Let us denote $i$--th row of the random transition probability matrix $\mathsf{P}$ by $\mathsf{P}_i$, corresponding prior hyperparameter by $\alpha_i:=(\alpha_{i1},\dots,\alpha_{iN})'$, and Dirichlet distribution by $\text{Dir}(\alpha_i)$. Then, the following Lemma holds.
+
+\begin{itemize}
+\item[(i)] for $t=1,\dots,T$, conditional on the information $\mathcal{F}_0$, a density function of regime vector $\bar{s}_t$ is given by
+\begin{equation}\label{08075}
+f(\bar{s}_t|\mathcal{F}_0)=\prod_{i=0}^N\frac{\Gamma\big(\sum_{j=1}^N\alpha_{ij}\big)}{\prod_{j=1}^N\Gamma(\alpha_{ij})}\frac{\prod_{j=1}^N\Gamma(\alpha_{ij}+n_{ij}(\bar{s}_t))}{\Gamma\big(\sum_{j=1}^N(\alpha_{ij}+n_{ij}(\bar{s}_t))\big)}
+\end{equation}
+\item[(ii)] and for $t=2,\dots,T$, conditional on the regime vector $\bar{s}_{t}$ and information $\mathcal{F}_0$, a density function of regime $s_t$ is given by
+\begin{equation}\label{08076}
+f(s_t|\bar{s}_{t-1},\mathcal{F}_0)=\frac{\alpha_{s_{t-1}s_t}+n_{s_{t-1}s_t}(\bar{s}_{t-1})}{\sum_{s_t=1}^N\big(\alpha_{s_{t-1}s_t}+n_{s_{t-1}s_t}(\bar{s}_{t-1})\big)},
+\end{equation}
+\end{itemize}
+
+\begin{equation}\label{08077}
+n_{ij}(\bar{s}_t):=\#\big\{m\in\{0,1,\dots,t-1\}\big| s_{m-1}=i,s_m=j,~m=2,\dots,t\big\}
+\end{equation}
+
+\begin{equation}\label{08078}
+n_{ij}(s_1):=\begin{cases}
+1 & \mathrm{if}~~~i=0,~s_1=j\\
+0 & \mathrm{if}~~~\mathrm{otherwise}
+\end{cases}
+\end{equation}

@@ -1,0 +1,25 @@
+\begin{abstract}
+We study the extended root polytope associated to a directed graph. We show that under the operations of deletion and contraction of an edge of the digraph, none of the coefficients of the $h^*$-polynomial of its associated lattice polytope will increase.
+\end{abstract}
+
+However, one can define dissecting tree sets based on acyclic circuit signatures, if one adds one more condition.
+Let us call a circuit signature $\sigma$ \emph{long arc positive}, if for each cycle, $|\sigma(C)^+| \geq |\sigma(C)^-|$. (Note that long arc positivity is automatically satisfied if each cycle has two equal arcs.)
+
+
+We first show that for $T_1, T_2 \in \tree(D,\sigma)$, the simplices $\tcQ_{T_1}$ and $\tcQ_{T_2}$ are interior disjoint. We note that this property holds even if $\sigma$ is only acyclic and not necessarily long arc positive.
+
+Suppose for a contradiction that there is a point $\mathbf{p}\in \rm{int}(\tcQ_{T_1})\cap \rm{int}(\tcQ_{T_2})$. Then, $\mathbf{p}=\sum_{e\in T_1} \lambda_e \mathbf{x}_e =\sum_{e\in T_2} \mu_e \mathbf{x}_e$, with $\sum_{e\in T_1}\lambda_e < 1$, $\sum_{e\in T_2}\mu_e < 1$ (the sum is smaller than 1 because $\mathbf{0}$ is a vertex in both simplices, and it has to have a positive coefficient), and $\lambda_e > 0$ for each $e\in T_1$, moreover, $\mu_e > 0$ for each $e\in T_2$. Define $\lambda_e=0$ for $e\notin T_1$ and $\mu_e = 0$ for $e\notin T_2$. As $T_1\neq T_2$, there exist $e\in E$ with $\lambda_e \neq \mu_e$, hence we have a nontrivial linear combination $\mathbf{0}=\sum_{e\in E}(\lambda_e - \mu_e)\mathbf{x}_e$.
+
+In this case, there exists a signed circuit $\overrightarrow{C}$ such that $C^+ \subseteq \{e\in E\mid \lambda_e-\mu_e > 0\}$ and $C^- \subseteq \{e\in E\mid \lambda_e-\mu_e < 0\}$. (This is proved for example in \cite[Claim 2.9]{eulerian_greedoid}.) In particular, $C\subseteq T_1\cup T_2$. Also, for $e\in T_1-T_2$, we have $\lambda_e-\mu_e < 0$, hence $(T_1-T_2)\cap C \subseteq C^-$, and for $e\in T_2-T_1$, we have $\lambda_e-\mu_e > 0$, hence $(T_2-T_1)\cap C \subseteq C^+$.
+
+However, we can write $\chi_{\overrightarrow{C}}$ as a sum vectors of signed fundamental circuits of $T_i$: Indeed,  $\chi_{\overrightarrow{C}}=\sum_{e\in C-T_1} \chi_{\overrightarrow{C}(T_1,e)}$, which is true since each $e\in C-T_1 \subset (T_2-T_1)\cap C$ is in $C^+$. Similarly, $\chi_{\overrightarrow{C}}=- \sum_{e\in C-T_2} \chi_{\overrightarrow{C}(T_2,e)}$, which is true since each $e\in C-T_2 \subset (T_1-T_2)\cap C$ is in $C^-$. As $T_1, T_2\in \tree(D,\sigma)$, the signed fundamental circuits $\overrightarrow{C}(T_i, e)$ for $i=1,2$, $e\notin T_i$ are in $\sigma$. Hence $0=\sum_{e\in C-T_1} \chi_{\overrightarrow{C}(T_1,e)} + \sum_{e\in C-T_2} \chi_{\overrightarrow{C}(T_2,e)}$, which is a positive linear combination of signed circuits in $\sigma$, contradicting the assumption that $\sigma$ is acyclic.
+
+Now it is enough to show that $\tcQ_D\subseteq \bigcup\{\tcQ_T \mid T\in \tree(D,\sigma)\}$.
+
+Let $\mathbf{p}$ be an arbitrary point in $\tcQ_D$. By Caratheodory's theorem, we can choose $|V|$ affine independent generators such that $\mathbf{p}$ is in their convex hull. If $0$ is one of these vectors, then we have $\mathbf{p}\in \tcQ_T$ for some spanning tree $T$ (not necessarily in $\tree(D,\sigma)$). 
+
+If $0$ is not one of the vectors, then we have $\mathbf{p}\in \mathcal{Q}_S$ for some $S$ where $S\subset D$ contains a cycle $C$. Suppose that $\mathbf{p}=\sum_{e\in S}\lambda_e \mathbf{x}_e$. We have $|\sigma(C)^+|\geq |\sigma(C)^-|$. Hence we can take $\mathbf{p}=\sum_{e\in S-C}\lambda_e \mathbf{x}_e+\sum_{e\in \sigma(C)^+}(\lambda_e - \varepsilon) \mathbf{x}_e + \sum_{e\in \sigma(C)^-}(\lambda_e + \varepsilon) \mathbf{x}_e$, where $\varepsilon=\arg\min\{\lambda_e \mid e\in \sigma(C)^+\}$. Then, this is a nonnegative linear combination, where the coefficient of one edge of $S$ became 0, and where the sum of the coefficients is $1-(|\sigma(C)^+|-|\sigma(C)^-|)\varepsilon \leq 1$, hence we can add $0$ with a nonnegative coefficient to make it a convex combination. We have thus found a spanning tree $T\subset S$ such that $\mathbf{p}\in \tcQ_T$.
+
+Now we have to deal with the case if $T\notin \tree(D,\sigma)$. That means that for some $f\notin T$, $f\in \sigma(C(T,f))^-$. Let again $\mathbf{p}=\sum_{e\in T}\lambda_e \mathbf{x}_e + \lambda_0 \cdot \mathbf{0}$.
+We employ the same trick as before, that is, let $\lambda_f = 0$, and take the combination 
+

@@ -1,0 +1,201 @@
+{
+  "markdown": "out/papers/2310.13457/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 17,
+    "wrong_text": 5,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title \"On mathematics and knowledge\", the author name \"Daniel Canarutto\", the affiliation \"Department of Mathematics and Informatics, Florence University\", the ORCID iD 0000-0002-8512-0014 and the date \"October 29, 2026\" are all missing from the extraction.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The em dash after \"throughout history\" is extracted as a vertical bar \"|\" instead of a dash (—).",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows a title (\"On mathematics and knowledge\"), author (Daniel Canarutto), affiliation, ORCID iD, date (October 29, 2026), and an abstract. The extraction contains only the abstract, written as a LaTeX abstract environment. Its text matches the page. The em dash is rendered as \"|\", which is probably a transcription artifact. The citations appear as \\cite keys instead of numbers, which is acceptable notation. The title, author, affiliation, ORCID and date are missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 1 (Dante translation) is duplicated: it appears inline and again as a standalone block after the epigraph."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 2 (Everglades observation) is duplicated as a standalone block after the paragraph, in addition to the inline footnote."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 3 (OODA loop) is duplicated as a standalone block after the paragraph, in addition to the inline footnote."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 4 (hypothetic realism) is duplicated as a standalone block at the end, in addition to the inline footnote."
+        }
+      ],
+      "analysis": "The main body text matches the page: the heading, the Dante epigraph and attribution, and all paragraphs in order. The page's own quirks ('ne notion', 'e.g. by example') are kept faithfully. The \\cite commands stand in for the page's [10] and [12], and the footnote markers are rendered as \\footnote. The problem is that each of the four footnotes appears twice. It appears once inline and again as a standalone \\footnote block after the paragraph. The page shows each footnote only once, at the bottom. The standalone copies are spurious. The Dante translation footnote also appears as an orphan block between the epigraph and the attribution.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Footnotes 5, 6 and 7 are each duplicated. They appear inline and again as standalone blocks, but the page shows each once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: \"which is useful for the the human mind to handle the symbols... may be called 'induction'.\" The page cuts off at \"saying 'a is an element of the set A' is\". The extra text also contains a \"the the\" typo."
+        }
+      ],
+      "analysis": "The page body text, the section heading and the display formula match the extraction. The extraction has two problems. First, each of the three footnotes (5, 6, 7) appears twice, once inline as \\footnote{...} and once as a standalone block after the paragraph. The page shows each footnote once. Second, the extraction ends with text that is not on this page. The page ends at \"saying 'a is an element of the set A' is\", but the extraction continues with \"which is useful for the the human mind ... This selection process, not deterministic, may be called 'induction'.\" That text comes from the next page. Also, \\txtm is a non-standard macro, which is a minor notation issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a paragraph ('In the abstract context, a∈A and f:A→B are purely formal assertions ... saying `a is an element of the set A' is') that is not on this page. It belongs to the previous page, and the page starts at 'an interpretation'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote 8 text ('My daughter...') and the footnote 9 text ('Apart from the obvious career hunger...') each appear twice, once inline and once as a standalone block. The page shows each only once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last words 'belongs to the' with 'nature of God.' and a French Grothendieck quotation footnote with a citation. None of this is on the page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'an interpretation, which is useful for the the human mind...'. The extraction adds an opening passage that is not on this page: 'In the abstract context, a∈A and f:A→B ... On the other hand, saying a is an element of the set A is'. The page's own text, from the equation block through to 'belongs to the', is otherwise present and in order. The section heading and the footnote 8 and 9 content are also present. The extraction repeats both footnotes: each appears once inline and once again as a separate block. The page ends with 'wrote that mathematics belongs to the'. The extraction goes on to 'nature of God' and adds a French Grothendieck quotation footnote, none of which is on this page. Those are the only discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a paragraph from the previous page ('The other possible answer... Plato's Hyperuranion... Grothendieck wrote that mathematics belongs to the nature of God'). The page itself begins with 'nature of God.'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "All footnotes (10, 11, 12, 13, 14) are duplicated: each appears inline and again as a standalone block after the paragraph."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 14 is given in full, but only its first line ('The empirical method is popularized... Inspector Maigret uses to linger around,') is on this page. The rest continues on the next page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading is written as a LaTeX \\section command, with no numbering '4' and no Markdown heading. Citations are raw \\cite keys, not the printed numbers [11], [6] and [9]. Accents are escaped LaTeX such as \\'e. The extraction is unrendered LaTeX source and does not match the visible page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Footnote markers are rendered as \\footnote{...} commands. The numbered superscripts are absent, and the epigraph uses \\\\ and \\emph source."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'nature of God.10'. The extraction begins with a full paragraph from the previous page (Plato's Hyperuranion, 'rational' or 'scientific', Grothendieck), which this page does not show. The extraction is raw LaTeX source, not rendered markup. It has \\footnote, \\cite, \\emph and \\section commands, and the heading is not marked up as a heading. Every footnote appears twice, once inline and once after the paragraph. Footnote 14 is given in full, but the page shows only its first line, which ends at 'linger around,'. The body text of the Dirac paragraph through the section 4 intro otherwise matches the page. The epigraph and the 'Sherlock Holmes' attribution are present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 15 text is duplicated: it appears inline and again as a standalone block after the paragraph. The page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'generali-tions' on the page is extracted as 'generalitions', which is garbled. The correct word is 'generalizations'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote continued from the previous page is missing. It reads 'listening to people and trying to absorb the atmosphere of the places... Nero Wolfe never leaves his house... Sherlock Holmes' famous sentence... manifesto of empiricism—though always finding the solution is an illusion.'"
+        }
+      ],
+      "analysis": "The body text matches the page apart from the points below. The extraction gives the \\S\\ref cross-references as raw LaTeX, which is acceptable. It contains footnote 15 twice: once inline, which is acceptable, and again as a standalone block after the paragraph. The page shows it only once. The word 'generali-tions' is rendered as 'generalitions', which is garbled; the correct word is 'generalizations'. The page also has a footnote continued from the previous page, about Nero Wolfe, Archie Goodwin and Sherlock Holmes, and the extraction omits it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The footnote about the rigged Hilbert space appears twice, once inline and once as a duplicate standalone block after the bullet. The page shows it only once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations are unresolved LaTeX keys (\\cite{Canarutto2020a}, \\cite{Penrose2016}). The page shows the numbered references [3] and [14]."
+        }
+      ],
+      "analysis": "The body text of all five bullets and section 5 matches the page. The extraction is written as raw LaTeX source, which is acceptable notation. Three problems remain. The footnote text appears twice: once inline after 'secondary role,' and again as a standalone block after the bullet. The page shows it once, at the bottom. The citations appear as unresolved keys (\\cite{Canarutto2020a}, \\cite{Penrose2016}) where the page shows [3] and [14]. The page also numbers the footnote 16, which the extraction doesn't show.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The Penrose block quote (about concentrating on discrete things as primary concepts, 'the system defines the geometry', 'space comes out as a convenience at the end') is missing entirely."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In the Baez quote, the em dash in 'theories—or even' was rendered as a pipe character: 'theories|or'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote texts appear twice, once inline and again as separate duplicate blocks. This is spurious repetition."
+        }
+      ],
+      "analysis": "The extraction omits the Penrose block quote that appears on the page after 'expounded by Penrose [13]:'. The extraction leaves blank lines where the quote should be. The quote reads: 'The idea is to concentrate only on things which are discrete in existing theory and try and use them as primary concepts—then to build up other things using these primary concepts as the basic building blocks. Continuous concepts could emerge in a limit, when we take more and more complicate systems. ... The central idea is that the system defines the geometry... The notion of space comes out as a convenience at the end.' The extraction also repeats each footnote text, once inline and once after the paragraph. That is a duplication, though it is minor. In the Baez quote, 'theories|or' uses a pipe in place of an em dash, which is a garbled character. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The footnote about the Wikipedia Scientific_method URL appears twice: inline after 'experiments.' and again as a standalone block. The page has it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote 'Some of these attempts have to do with...' appears twice: inline after 'opposite point of view.' and again as a standalone block at the end. The page has it once."
+        }
+      ],
+      "analysis": "The body text, epigraph, and heading match the page. The two footnotes are the only problem. Each appears twice: once inline, where it is referenced, and once again as a separate block after the paragraph. The page shows each footnote only once, at the bottom. The reference in '\\S\\ref{On knowledge}' is an unresolved LaTeX reference. The page shows '§' with no number after it, so this is minor and not worth reporting. Otherwise the wording is faithful, including the typos 'my disagree' and 'Shakspeare'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 9,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

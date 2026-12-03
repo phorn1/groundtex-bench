@@ -1,0 +1,175 @@
+{
+  "markdown": "out/papers/2404.00179/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 6,
+    "spurious_content": 13,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paper title ('Multi-Region Transfer Learning for Segmentation of Crop Field Boundaries in Satellite Images with Limited Labels') and the author and affiliation block (Hannah Kerner, Saketh Sundar, Manthan Satish; ASU; River Hill High School) are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The Figure 1 caption is duplicated. It appears once as a standalone \\caption in the middle of the intro text and again after the includegraphics, but the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page ('visible channels for segmentation. In remote sensing image datasets, labels are often noisy, sparsely distributed geographically, and images only partially labeled.'). The page ends at 'as the'."
+        }
+      ],
+      "analysis": "The abstract and the first paragraph of the introduction match the page. The extraction has three problems. (1) The title and the author and affiliation block at the top of the page are missing. (2) The figure caption appears twice, once as a bare \\caption and once after the includegraphics, but the page shows it once. (3) The extraction ends with text that is not on the page. The page's last line ends at 'These channels can be equally or more important as the', but the extraction continues 'visible channels for segmentation. In remote sensing image datasets, labels are often noisy...'. That text most likely comes from the next page. The unresolved citations and the copyright footer are optional or acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the first part of the paragraph ('In addition, field boundary delineation presents several unique challenges ... These channels can be equally or more important as the'). This text is not on page 3, which starts at 'visible channels for segmentation.' It comes from the previous page."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph with 'visible channels for segmentation. In remote sensing image datasets, labels are often noisy...'. The extraction starts earlier, with the paragraph beginning 'In addition, field boundary delineation presents several unique challenges...' and running through 'These channels can be equally or more important as the'. That text is on the previous page, not this one. The rest of the extraction matches the page in order: the Another important difference, unique opportunities, Most recent studies, Related work heading, and the following paragraphs. Citations appear as LaTeX commands, which is acceptable notation. Everything on the page is covered.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('Most prior approaches assume... wang2022unlocking... but there key differences in our'). The page starts at 'proposed solution.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The text after 'aerial images' ('acquired in 2016. A total of 4,151 field labels... y_max=-34.0009') is not on this page. It belongs to the next page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The figure caption is duplicated. It appears once after the Methods heading and again at the end with an includegraphics and a color macro. The page shows it once, at the top-left, before the 'proposed solution' text."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The reading order is wrong. The figure and caption come first on the page, followed by the continuation of the left-column paragraph. The extraction puts the caption in the middle and again at the end."
+        }
+      ],
+      "analysis": "The page opens with a figure and its caption, then continues the paragraph from 'proposed solution. Our solution employs...'. The extraction begins with a long passage ('Most prior approaches... but there key differences in our') that is not on this page. The page ends mid-sentence at 'created by manually annotating polygons on aerial images'. The extraction goes on past that point, adding 'acquired in 2016. A total of 4,151 field labels... y_max=-34.0009', which is not on the page. The figure caption appears twice, once early and once at the end with an includegraphics and color markup. The middle sections (Methods, Model architecture, Datasets, France paragraph) match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'For the South Africa dataset, we used the geo-referenced field boundary labels ... The labels were created by manually annotating polygons on aerial images'. The page starts at 'acquired in 2016.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The bold run-in paragraph headings 'Pixel-wise F1 score and overall accuracy' and 'Mean intersection over union' are missing. The paragraphs run on without them, and the first paragraph's opening sentence is left unattached."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The figure caption appears twice: once as a stray \\caption before the Evaluation metrics subsection, and again with the includegraphics at the end. The figure sits at the top of the page, so the second copy is also out of order."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'acquired in 2016. A total of 4,151 field labels...'. The extraction begins earlier, with text from the previous page. The rest of the body text matches the page and is in order. The two bold run-in headings, 'Pixel-wise F1 score and overall accuracy' and 'Mean intersection over union', are dropped. The figure caption appears twice, once as a stray \\caption and once with the includegraphics. Citations rendered as (?) on the page appear as \\cite keys, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction begins with a paragraph on IoU (from the previous page) that is not on this page. The page starts mid-sentence at 'score across all classes), which we compute as follows:'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Extraction ends with text that is not on this page: 'which the model was trained and evaluated with the South Africa PlanetScope data. We used only the ResNet-50 backbone ... train.' The page ends at 'conducting an experiment in'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Run-in heading 'Precision at 0.95 IoU' is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Run-in paragraph headings 'France' and 'South Africa' are missing from the extraction."
+        }
+      ],
+      "analysis": "The table, equations and body text mostly match the page. However, the extraction starts with a paragraph ('Intersection over union (IoU) is a commonly used metric...') that is not on this page. The page starts mid-sentence with 'score across all classes), which we compute as follows:'. The extraction also ends with text that continues past the bottom of the page. The page's last line is 'Sentinel-2 training set by conducting an experiment in', but the extraction adds 'which the model was trained and evaluated with the South Africa PlanetScope data. We used only the ResNet-50 backbone...'. The run-in headings 'Precision at 0.95 IoU', 'France' and 'South Africa' are missing as headings. The paragraph text is present, but the heading labels are dropped. Citations show as '?' on the page, which is an acceptable difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text from the previous page: 'We conducted three experiments for the South Africa test set... pre-trained a model on the France Sentinel-2 training set... Finally, we evaluated the performance gained by pre-training with the France Sentinel-2 training set by conducting an experiment in which the model was trained and evaluated...'. The page begins mid-sentence at 'which the model was trained...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The Discussion continues past the page end with 'differences in growing seasons between the regions... as in \\citet{kerner2022phenological}.' This text is not on page 7, which ends at 'In addition,'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The run-in bold headings 'Kenya' and 'Baselines' are missing. The paragraphs start without their labels."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure caption is placed before the 'Qualitative results' heading and the figure image is placed at the end. On the page the figure is at the top right, with its caption below it, before the quantitative text continues."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'which the model was trained and evaluated with the South Africa PlanetScope data.' The extraction begins earlier, with a South Africa paragraph that is on the previous page. The Kenya and Baselines paragraphs match the page, but their bold run-in headings 'Kenya' and 'Baselines' are missing. The Results and Discussion body text matches. The page ends at 'such as ?. In addition,', but the extraction continues with sentences that belong to the next page. The figure caption and image are placed after the text, although the figure sits at the top right of the page. Citations appear as raw LaTeX such as \\citet where the page shows '?', which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extracted table with the page image row by row. The row labels, numeric values, bold markings, the gray shading on the Kenya fine-tune block, the footnote markers, the dashes in the Canny rows and the caption all match the page. The only difference is one Kenya Canny cell written as '----' instead of '---', which is trivial. I found no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a passage that is not on this page: 'The experimental results summarized in Results show ... such as \\citet{garnot2021panoptic}. In addition,'. The page starts at 'differences in growing seasons'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The bold run-in word 'Baselines' that precedes 'This work was supported by...' on the page is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Raw LaTeX commands (\\citet{...}, \\cite{...}, \\ref{tab:dataset-size}, \\section{Conclusion}, \\url{...}) are left in the text instead of rendered content. The page shows '?' for the citations and 'Table 1' for the reference."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph at 'differences in growing seasons between the regions...'. The extraction begins with an earlier passage ('The experimental results summarized in Results... such as \\citet{garnot2021panoptic}. In addition,') that is not on this page. The rest of the text matches the page: the Kenya dataset paragraph, the smallholder paragraph, the Conclusion, and the acknowledgment. The page shows a bold run-in 'Baselines' before the acknowledgment text, and the extraction omits it. Citations appear as raw LaTeX commands (\\citet, \\cite, \\ref) where the page shows '?' and 'Table 1'. The Conclusion heading is written as raw \\section.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 8,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

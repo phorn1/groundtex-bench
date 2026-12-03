@@ -1,0 +1,64 @@
+
+The deletion function \eqref{eq:deletion} is then obtained.
+
+
+
+Denote $\bm M_{i,-j}$ for $i=0, 1, 2$ as the updated $\bm M_i$ when the $j$th design point is removed.
+The following shortcut formulas are used in constructing the initial design.
+
+
+\[
+\bm M_{i,-j}=\bm M_i+\left[\frac{\pi(\bm x_j,\bm\eta)(1-\pi(\bm x_j,\bm\eta))}{1-\pi(\bm x_j,\bm\eta)(1-\pi(\bm x_j,\bm\eta))v_0(\bm x_j)}\right]\bm M_i\bm f(\bm x_j)\bm f(\bm x_j)'\bm M_i, \quad\textrm{ for }i=0,1,2.
+\]
+
+
+Denote $\bm F^*$ as the updated model matrix for updated design $\bm X^*$, and $\bm W_i^*$ for $i=0, 1, 2$ as the updated weight matrices accordingly.
+Let
+
+
+\[\bm G_0=[\sqrt{\pi(\bm x, \bm \eta)(1-\pi(\bm x, \bm \eta)}\bm f(\bm x), i\sqrt{\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta)}\bm f(\bm x_i)],
+\]
+
+
+where $i=\sqrt{-1}$.
+
+
+\begin{align*}
+&\det(\bm F^{*'}\bm W_0^*\bm F^*)=\det\left(\sum_{j\neq i}\pi(\bm x_j, \bm \eta)(1-\pi(\bm x_j, \bm \eta))\bm f(\bm x_j)\bm f(\bm x_j)'\right.\\
+&\left.-\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta))\bm f(\bm x_i)\bm f(\bm x_i)'+\pi(\bm x, \bm \eta)(1-\pi(\bm x, \bm \eta))\bm f(\bm x)\bm f(\bm x)'\right)\\
+&=\det(\bm F'\bm W_0\bm F+\bm G_0\bm G_0')\\
+&=\det(\bm F'\bm W_0\bm F)\det\left(\bm I_2+\bm G_0'\bm M_0\bm G_0\right).
+\end{align*}
+
+
+It can be computed that
+
+
+\[\det\left(\bm I_2+\bm G_0'\bm M_0\bm G_0\right)=\Delta_0(\bm x, \bm x_i), \]
+
+
+where $\Delta_0(\bm x, \bm x_i)$ is
+
+
+\begin{align*}
+\Delta_0(\bm x, \bm x_i)&=\left[1+\pi(\bm x, \bm \eta)(1-\pi(\bm x, \bm \eta))v_0(\bm x)\right]\left[1-\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta))v_0(\bm x_i)\right]\\\nonumber
+&+\pi(\bm x, \bm \eta)(1-\pi(\bm x, \bm \eta))\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta))v_0(\bm x,\bm x_i)^2.
+\end{align*}
+
+
+Similarly, define
+
+
+\begin{align*}
+\bm G_1&=[\sqrt{\pi(\bm x, \eta)}\bm f(\bm x), i\sqrt{\pi(\bm x_i, \eta)}\bm f(\bm x_i)]\quad\textrm{and}\\
+\bm G_2 &=[\sqrt{(1-\pi(\bm x, \bm \eta)}\bm f(\bm x), i\sqrt{(1-\pi(\bm x_i, \bm \eta)}\bm f(\bm x_i)].
+\end{align*}
+
+
+Following a similar derivation,
+
+
+\begin{align*}
+\det(\bm F^{*'}\bm W_1^*\bm F^*+\rho\bm R)&=\det(\bm F'\bm W_1\bm F+\rho\bm R)\Delta_1(\bm x, \bm x_i),\\
+\det(\bm F^{*'}\bm W_2^*\bm F^*+\rho\bm R)&=\det(\bm F'\bm W_2\bm F+\rho\bm R)\Delta_2(\bm x, \bm x_i),
+\end{align*}

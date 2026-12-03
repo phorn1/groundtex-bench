@@ -1,0 +1,57 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+A second strategy for constructing diamond products satisfying conjugate cancellation can be found in \cite[Theorem 9]{munemasa2016NoteBrawleyCarlitzTheorem}. We provide a similar criterion, which has fewer restrictions on the coefficient polynomials. The approach is as follows. To apply \Cref{Thm:Conj-Cancel} or \Cref{Cor:Conj-Cancel-nice-coeffs} we can use precisely those polynomials $u$ as coefficient polynomials satisfying $\FF_q(u(\alpha)) = \FF_{q^m}$ for all $\alpha\in \Gap_m\subseteq\FFA_q(m)$.
+The following lemma shows that coefficient polynomials with small degree satisfy this property. We give an alternative proof to the original one.
+
+\cite[Lemma 5]{munemasa2016NoteBrawleyCarlitzTheorem}
+	Let $\psi\in\FF_q[X]$ and $\alpha\in\FFA_q(m)$. Then
+	
+
+\[ m \leqslant[\FF_q(\psi(\alpha)) : \FF_q]\deg(\psi). \]
+
+
+	Let $f$ and $h$ be the minimal polynomials of $\alpha$ and $\psi(\alpha)$ over $\FF_q$ respectively. Because $h(\psi(\alpha)) = 0$ we get $f\mid h\circ \psi$. Therefore, $\deg(f) \leqslant \deg(h)\deg(\psi)$ which yields the desired result.
+
+
+This yields the following simple criterion which was also observed in \cite{irimagzi2023DiamondProductsEnsuring,krompholz}.
+
+
+	Let $m,n$ be coprime integers and let $m_1,n_1$ be the respective smallest prime divisors. Let 
+
+\[ \phi(X,Y) = \sum_{i=0}^{m-1} \chi_i(Y)X^i = \sum_{j=0}^{n-1} \psi_j(X)Y^j\in\FF_q[X,Y].\]
+
+
+	If there exists an index $i$, such that $\deg(\chi_i) < n_1$, and an index $j$, such that $\deg(\psi_j) < m_1$, then $\phi$ satisfies conjugate cancellation on $\FFA_q(m)\times\FFA_q(n)$.
+
+
+
+	From the lemma above it is clear that $\frac{m}{m_1} < [\FF_q(\psi_j(\alpha)):\FF_q]$ for all $\alpha\in\FFA_q(m)$. Since $[\FF_q(\psi_j(\alpha)):\FF_q]$ is a divisor of $m$, it follows that $[\FF_q(\psi_j(\alpha)):\FF_q]=m$, and thus  $\FF_q(\psi_j(\alpha))=\FF_{q^m}$. The claim follows from \Cref{Cor:Conj-Cancel-nice-coeffs}.
+
+
+The criterion above yields a simple argument that the diamond product presented in \Cref{Ex:CC-Less-Strict} satisfies conjugate cancellation.
+
+
+	We return to \Cref{Ex:CC-Less-Strict} where we constructed a $\phi$-product with $\Ga=\Gb = \FF_{2^6}$ given by
+	
+
+\[\phi(X,Y) = XY(Y+1).\]
+
+
+	We have already seen that it does not satisfy weak cancellation. It does, however, satisfy conjugate cancellation on $\Gap_2\times\Gbp_3 = \FFA_2(2)\times\FFA_2(3)$. Letting $u_1(X) = X$ and $v_1(Y) = Y(Y+1)$, it follows easily that $v_1(\beta)\in\FFA_2(3)$ for all $\beta\in\FFA_2(3)$. Applying \Cref{thm:simple-criterion} shows that the $\phi$-product satisfies conjugate cancellation.
+
+
+
+	It is of interest when an element $\phi(\alpha,\beta)$ is primitive in the extension field, i.e., is a generator of its multiplicative group. Observe that this cannot be the case if the coefficient matrix of $\phi$ has rank 1, in which case we can write $\phi(X,Y) = u_1(X)v_1(Y)$. Indeed,
+	since $u_1(\alpha)\in\FF_{q^m}$ and $v_1(\beta)\in\FF_{q^n}$ it follows $k = \ord(u_1(\alpha)) \leqslant  q^m-1$ and $\ell = \ord(v_1(\beta)) \leqslant q^n-1$. This implies
+	
+
+\[ \ord(u_1(\alpha)v_1(\beta)) = \lcm(k, \ell) \leqslant k\ell = q^{m+n}-q^m-q^n+1 < q^{mn}-1,\]
+
+
+	where the last inequality holds in the relevant cases $m,n > 1$.
+

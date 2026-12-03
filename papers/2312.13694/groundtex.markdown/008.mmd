@@ -1,0 +1,41 @@
+and McKevitt 2004). This rule works based on the assumption that there is no sentence containing attributes or two or more entities, while in some compound sentences, the assumption does not hold. As shown in Figure 5, there are two entities “actor” and “author” in a sentence, with the attributes “name” and “date of birth”. In this case, the UIE model identifies the entities/attributes and determines that both attributes belong to the entity “actor”, while the baselines wrongly determine that the attributes belong to both entities “actor” and “movie” based on the rule. The failure of rule-based approaches shows that due to the various linguistic ways of describing the same requirement, the generalization ability of rule-based approaches is poor.
+
+## Conclusion
+
+In this paper, we have proposed a data transformation algorithm that can automatically transform text-to-SQL datasets to NL2ERM datasets. We have applied the algorithm on Spider, one of the most popular text-to-SQL datasets, to produce a large-scale NL2ERM dataset, which can be used to train deep-learning-based models for NL2ERM. We have collected software requirements, scenarios descriptions, and their corresponding ER models to complete the test dataset. To the best of our knowledge, we are the first to collect and release a large-scale dataset of NL2ERM. We have also trained two state-of-the-art IE models on our training dataset and evaluate them. The results show that our large-scale dataset is helpful for model training, and the two deep-learning-based models can achieve high performance on our test dataset.
+
+## Limitation
+
+Our work has three major limitations. First, the number of software requirements in the test dataset is small, because we can collect only two publicly released software requirements (BTS and LMS). Second, the two deep-learning-based models are not directly compared with previous NL2ERM work’s rule-based approaches. The authors of the previous rule-based approaches do not release their corresponding tools, and do not respond to our requests of their tools; thus, we reproduce/reimplement two very recent rule-based tools (Ahmed et al. 2021; Hettiarachchi et al. 2019) as baselines compared in our experiments. Third, the two deep-learning-based models cannot extract the cardinality of the relationships due to lacking annotations on cardinality.
+
+## References
+
+Ahmed, M. A.; Ahsan, I.; Qamar, U.; and Butt, W. H. 2021.  A Novel Natural Language Processing approach to automatically Visualize Entity-Relationship Model from Initial Software Requirements.  In 2021 International Conference on Communication Technologies (ComTech), 39–43.
+
+Baldini Soares, L.; FitzGerald, N.; Ling, J.; and Kwiatkowski, T. 2019.  Matching the Blanks: Distributional Similarity for Relation Learning.  In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, 2895–2905. Florence, Italy: Association for Computational Linguistics.
+
+Btoush, E.; and Hammad, M. 2015.  Generating ER Diagrams from Requirement Specifications Based On Natural Language Processing.  International Journal of Database Theory and Application, 8: 61–70.
+
+Chen, P. P.-S. 1983.  English sentence structure and entity-relationship diagrams.  Information Sciences, 29(2): 127–149.
+
+Collobert, R.; Weston, J.; Bottou, L.; Karlen, M.; Kavukcuoglu, K.; and Kuksa, P. 2011.  Natural Language Processing (almost) from Scratch.
+
+Diederik P. Kingma, J. B. 2014.  Adam: A Method for Stochastic Optimization.
+
+Edunov, S.; Ott, M.; Auli, M.; and Grangier, D. 2018. Understanding Back-Translation at Scale.  In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, 489–500. Brussels, Belgium: Association for Computational Linguistics.
+
+Elmasri, R.; and Navathe, S. B. 2006.  Fundamentals of Database Systems (5th Edition).  USA: Addison-Wesley Longman Publishing Co., Inc.  ISBN 0321369572.
+
+Gomez, F.; Segami, C.; and Delaune, C. 1999.  A system for the semiautomatic generation of E-R models from natural language specifications.  Data & Knowledge Engineering, 29(1): 57–81.
+
+Guo, J.; Liu, Q.; Lou, J.-G.; Li, Z.; Liu, X.; Xie, T.; and Liu, T. 2020.  Benchmarking Meaning Representations in Neural Semantic Parsing.  In Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP), 1520–1540. Online: Association for Computational Linguistics.
+
+Guo, J.; Zhan, Z.; Gao, Y.; Xiao, Y.; Lou, J.-G.; Liu, T.; and Zhang, D. 2019.  Towards Complex Text-to-SQL in Cross-Domain Database with Intermediate Representation.  In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, 4524–4535. Florence, Italy: Association for Computational Linguistics.
+
+Hettiarachchi, S.; Sugandhika, C.; Kathriarachchi, A.; Ahangama, S.; and Weerasuriya, G. T. 2019.  A Scenario-based ER Diagram and Query Generation Engine.  In 2019 4th International Conference on Information Technology Research (ICITR), 1–5.
+
+Honnibal, M.; and Montani, I. 2017.  spaCy 2: Natural language understanding with Bloom embeddings, convolutional neural networks and incremental parsing.  To appear.
+
+Huang, Z.; Xu, W.; and Yu, K. 2015.  Bidirectional LSTM-CRF Models for Sequence Tagging.
+
+Huguet Cabot, P.-L.; and Navigli, R. 2021.  REBEL: Relation Extraction By End-to-end Language generation.  In Findings of the Association for Computational

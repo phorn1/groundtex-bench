@@ -1,0 +1,133 @@
+{
+  "markdown": "out/papers/2312.10711/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 4,
+    "wrong_text": 8,
+    "wrong_structure": 0,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated math fragment in abstract: '\\sqrt{s}\\simeq 6.9' appears twice before 'GeV'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated '\\bar{c}\\bar{c}cc' in the tetraquark phrase"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated '\\bar{D}DJ/\\psi' in footnote 1"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Date 'October 29, 2026' and the author affiliation lines (China Normal University, Peking University, Sichuan University) are missing"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Title lacks the dash between J/ψ and ψ(3770) and has the math split into separate pieces; the title reads 'J/ψψ(3770)' instead of 'J/ψ – ψ(3770)'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphenation and whitespace artifacts, e.g. 'pre-\\n dominantly', 'di-\\n J/ψ', and broken spacing before 'GeV²'"
+        }
+      ],
+      "analysis": "The body text, abstract and footnote 1 are mostly present and in order. The extraction has several defects. It duplicates formula fragments: \\sqrt{s}\\simeq 6.9 appears twice in the abstract, \\bar{c}\\bar{c}cc twice, and \\bar{D}DJ/\\psi twice in footnote 1. It omits the date line and the three author affiliation lines. The en dash between J/ψ and ψ(3770) in the title is missing. Spacing and markup around inline math are also broken in places, such as 'di\\(J/\\psi\\)' and 'pre-\\n dominantly'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Eq. (4) is output as garbled Unicode text instead of LaTeX. The fractions are lost, the ArcTan arguments are scrambled, and invisible characters are embedded."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 2 is split into two parts. The first part sits after Eq. 1 and the second ('semi-quantitative.') is attached to 'where', which produces the broken text 'where semi-quantitative.'. The footnote marker '2' is also appended to the Figure caption."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote 3 is merged into the body text and scrambled: 'In Ref. [17], g is estimated to be larger ( Parameter g' ~30 is unknown ). and left as a free parameter.' This puts '~30' in the wrong place and breaks the sentence 'Parameter g' is unknown and left as a free parameter.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation '[16]' after the PDG value is missing, and the reference 'Eq. (3)' is left blank as 'Eq. ( ),'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The expression t = (p_2 − p_4)^2 has stray underscores and spaces ('_ t_  = ( _p_ 2 _ −_ _p_ 4 ) 2') instead of clean math markup."
+        }
+      ],
+      "analysis": "Compared with the page, the equations 1, 2, 3 and 5 are mostly right. The problems are in Eq. 4, the footnote handling, and the body text near footnote 3.\n\n1. Eq. 4 is not LaTeX. It is garbled Unicode: 'ArcTan⁢(M2−t⁢xΛ⁢(t,x))' with no fraction structure, and the prefactor x/(2M^2) is mangled into 'x2⁢M2'.\n2. Footnote 2 is split. Its first half ('We neglect all the complexities... at best') sits after Eq. 1. Its end ('semi-quantitative.') is attached to 'where', so the text reads 'where semi-quantitative.'.\n3. The footnote 2 marker '2' is appended to the Figure 1 caption, which is stray.\n4. Footnote 3 is merged into the main text and scrambled: 'In Ref. [17], g is estimated to be larger ( Parameter g' ~30 is unknown ). and left as a free parameter.' The body text should read 'Parameter g' is unknown and left as a free parameter.' The footnote should read 'In Ref. [17], g is estimated to be larger (~30).'\n5. The citation '[16]' after the PDG value is missing.\n6. The equation reference 'Eq. (3)' is left blank as 'Eq. ( ),'.\n7. Whitespace artifacts such as '_ t_ = ( _p_ 2 _ −_ _p_ 4 ) 2' appear where the page has the math expression t = (p_2 − p_4)^2.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The definition μ′ = μ3 − μ4 is missing from its place after 'μ = μ1 − μ2,', leaving a dangling ', .'. It appears instead in the middle of the next sentence ('will cover s_A if μ′=μ3−μ4 ...').",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The threshold expressions are duplicated: '√s>6.96 √s>6.96 GeV' and '√s>6.94 √s>6.94 GeV' each appear twice, where the page shows each once.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "Most of the page is reproduced faithfully: the opening text, Eq. (6), the paragraph on the anomalous threshold, the Figure 2 caption, Eq. (7), the final paragraph and Eq. (8). The extraction goes wrong after Eq. (7). The page reads 'μ = μ1 − μ2, μ′ = μ3 − μ4. The key observation is that the integral interval in Eq. (7) will cover s_A if √s > 6.96GeV (for D+ loop, √s > 6.94GeV).' The extraction instead gives 'μ=μ1−μ2, .' with μ′ missing, and then 'if μ′=μ3−μ4 √s>6.96 √s>6.96 GeV'. The μ′ definition is displaced into the next sentence, and both √s thresholds (6.96 and 6.94) are duplicated.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Middle of Eq. (9) (the √3/15, 1/5 and √2/5 groups of terms) is garbled unicode text instead of LaTeX. Prefactors are corrupted ('315', '15', '25'), the square roots are lost, and the subscripts are mangled. The equation is not properly rendered."
+        }
+      ],
+      "analysis": "The extraction covers the caption, Eq. 9 to 13 and the paragraphs. Eq. 9 is corrupted in the middle. After the √6/15 line, the lines for √3/15, 1/5 and √2/5 are emitted as garbled unicode text, not LaTeX. That text also drops the √ symbols and the correct prefactors, giving '315', '15' and '25'. The text of the garbled lines also contains mangled subscripts. The rest of the equation and the prose match the page. The figure is represented only by its caption, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 4 caption is placed after the table and is interleaved with the Table 1 caption, which splits it mid-sentence ('In this fit, we' ... 'set c1,...,c4 to be negligible'). On the page the figure and its caption come first, before the paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The space between '(6900)' and 'peak' is missing, so the extraction reads 'X(6900)peak'."
+        }
+      ],
+      "analysis": "The body text, table values, acknowledgements and references match the page. The page shows Figure 4 at the top with its caption directly below. The extraction puts the Figure 4 caption after the table and inserts it in the middle of the Table 1 caption. The table caption therefore reads 'In this fit, we / Figure 4: ... / set c1,...,c4 to be negligible.' There is also a small whitespace error: the page reads 'X(6900) peak', but the extraction has '\\(X(6900)\\)peak'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 5,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

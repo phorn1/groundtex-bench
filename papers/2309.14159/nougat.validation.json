@@ -1,0 +1,89 @@
+{
+  "markdown": "out/papers/2309.14159/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 4,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Accented characters were dropped: 'Astrofísica' appears as 'Astrofisica', and 'María de Maeztu' appears as 'Maria de Maeztu'."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and reading order. It includes the opening continuation paragraph, the second paragraph, the heading, and both acknowledgment paragraphs. The grant numbers match the page. Two accents are missing: the page shows 'Astrofísica' and 'María', and the extraction has 'Astrofisica' and 'Maria'. The heading is '6. Acknowledgments' on the page and '## 6 Acknowledgments' in the extraction. This is only a minor formatting difference. No content is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [1]: the author name 'Coté' is rendered as 'Cote', dropping the acute accent."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [9]: the author name 'Bernlöhr' is rendered as 'Bernlohr', dropping the umlaut."
+        }
+      ],
+      "analysis": "The extraction follows the page's reference list in order, with all 13 entries present. The journal names, volumes, years and the page's typos ('Journey', 'Wilson1', 'fromHubble') are all preserved. Two author names lost their diacritics: 'Coté' appears as 'Cote' in [1], and 'Bernlöhr' appears as 'Bernlohr' in [9]. The running header and page number are optional and were omitted.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [17]: the author name 'Aleksić' is rendered as 'Aleksic', so the diacritic is lost."
+        }
+      ],
+      "analysis": "The extraction has all twelve references, [14] to [25], in the correct order. Titles, journals, volumes, pages and years match the page. One difference: in [17] the page spells the author's name 'Aleksić', with an acute accent on the c, and the extraction drops the accent ('Aleksic'). The page header and page number are omitted, which is allowed.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 3,
+    "not_extracted": 5
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

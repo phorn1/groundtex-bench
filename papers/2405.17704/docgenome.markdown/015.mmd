@@ -1,0 +1,28 @@
+ In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split~\citep{eigen_depth_2014} with previous state-of-the-art methods~\citep{yen_3d-pl_2022,zheng_t2net_2018}. Fig. \ref{fig:kittiresults} shows that  our approach better recovers fine-grained depth details in several examples. In particular, in the upper row our approach produces more accurate results for the lamp post. Similarly, in the second row our approach is capable of detecting the cyclist entirely, compared to 3D-PL.
+
+
+\caption{Comparison of the refinement process trained on vKITTI-KITTI and tested on the KITTI eigen split (capped to 50m), depending on the augmentation set $s$, depth $n$ and severity $m$ of the augmentation in $D_T$.}
+
+\begin{tabular}{cccccccccccccc}
+\hline
+$s$ & $n$ & $m$ & AbsRel$\downarrow$ & SqRel$\downarrow$ &RMSE$\downarrow$ & RMSE log$\downarrow$ & A1$\uparrow$&A2$\uparrow$&A3$\uparrow$ \\
+\hline
+$s_{geo}$ & 1 & 5&0.172&1.164&4.490&0.244&0.781&0.916&0.966\\
+$s_{fm}$& 1& 5& 0.169&1.087&\textbf{4.428}&0.239&0.783&0.917&0.967\\
+$s_{fm}$& 5&7&0.173&1.123&4.41&0.242&0.781&0.916&0.966\\
+$s_{fm}$& 1&7&\textbf{0.161}&\textbf{1.028}&4.449&\textbf{0.237}&\textbf{0.785}&\textbf{0.918}&\textbf{0.968}\\
+\hline
+\end{tabular}
+
+
+To further evaluate our approach on more complex KITTI  scenes, Fig.~\ref{fig:addkittiresults} compares our refined model $f(\cdot)$ to other state-of-the-art methods using denser samples from the KITTI eigen test split. Qualitatively, our method produces depth maps that better preserve fine structural details throughout the scenes.
+
+\caption{Qualitative results on NYUv2 eigen test samples $x_u$ to  another state-of-the-art model. Both models were trained in the indoor domain adaptation setting~(SceneNet-NYUv2) and are evaluated on NYUv2 eigen test samples.}
+
+
+Prior work tends to oversmooth object boundaries and thin structures such as street signs. In contrast, $f(\cdot)$ trained with our domain adaptation framework more sharply smoothes objects at boundaries while still maintaining consistent predictions. This indicates its capability to balance high-frequency content with regularizing across image domains $D_S$ and $D_T$.
+
+To further demonstrate the effectiveness of our approach in indoor scenes, we present qualitative evaluations on the NYUv2~\citep{nyu_depth} eigen test set~\citep{eigen_depth_2014} in Fig.~\ref{fig:qualnyu}. Similar to the outdoor KITTI results, our method preserves fine-scale structural details that prior methods often overlook.
+
+\includegraphics[width=0.9\linewidth]{nyu_qual.png}
+

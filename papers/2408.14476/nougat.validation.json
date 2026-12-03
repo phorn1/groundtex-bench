@@ -1,0 +1,129 @@
+{
+  "markdown": "out/papers/2408.14476/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 1,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The date 'October 20, 2026' shown below the author/support lines is missing from the extraction.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The three footnotes are concatenated without separators ('gmail.comMoscow', 'phystech.eduLomonosov'), which wrongly merges separate footnotes. The footnote markers that link them to the authors are also lost.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, authors, support line, abstract, key words and introduction text match the page. Three problems: (1) The date line 'October 20, 2026' under the author block is missing. (2) The three footnotes are run together into one string with no separators, so 'gmail.comMoscow' and 'phystech.eduLomonosov' are wrongly merged. (3) The footnote markers (*, †, ‡) are dropped, so the footnotes are not tied to the authors. The footnotes also come before the abstract instead of at the page bottom, but that placement is tolerable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The intro paragraphs, the Section 2 heading, the Section 2 body text and the final formula all match the page. The typos 'ta evasion' and 'Marcowitz' are on the page too, so the extraction reproduces them faithfully. The reading order is correct. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page line by line. Equations (1) to (4), the Theorem 2.1 statement, the proof's piecewise utility, the l_1m and l_2m maxima, and the n_1, n_2, n_3 definitions all match the page. The surrounding prose also matches and is in the same order. The page number is omitted, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with the sentence 'If U is fixed, it is more logical to choose β, which has a lower standard'. This sentence is not on the page. The page ends with 'Then the graph is'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The figure captions 'Figure 2: U(β)' and 'Figure 3: σ_u(β)' are missing."
+        }
+      ],
+      "analysis": "The page has Figure 2 (U(β) plot) with its caption, then a paragraph, the formula (β,U)_max=(0.6138,25.4788), a paragraph about σ_u(β), Figure 3 with its caption, and a final paragraph ending 'Then the graph is'. The extraction has the text and the formula right. It omits the captions 'Figure 2: U(β)' and 'Figure 3: σ_u(β)'. It also ends with 'If U is fixed, it is more logical to choose β, which has a lower standard', which is not on this page and appears to come from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The extraction starts with a truncated fragment 'deviation \\(\\sigma_u\\).' and omits the start of the paragraph: 'If U is fixed, it is more logical to choose β, which has a lower standard'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The figure caption 'Figure 4: σ_u(β)' is missing. Captions are not optional content, although the graphic itself may be left out.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows a figure, the caption 'Figure 4: σ_u(β)', then a paragraph beginning 'If U is fixed, it is more logical to choose β, which has a lower standard deviation σ_u.' The paragraph continues 'That is why we do not consider...'. After it comes the 'Note that...' paragraph and the formula. The extraction begins mid-sentence with 'deviation σ_u. That is why...', so it omits 'If U is fixed, it is more logical to choose β, which has a lower standard' and the caption. The extraction is missing the start of the paragraph. The rest matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "I compared all 14 references with the page image. Each entry has the same authors, titles, journals, years and page ranges as the page. The page's own typos ('wekfare' in [12], 'Sec Ed.' in [4]) are reproduced as printed. The 'References' heading is present, and the entries are in order. The italic title in [4] is rendered as plain text, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 13,
+    "extracted": 6,
+    "not_extracted": 7
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,41 @@
+• \((\sigma_t)_{t\in\mathbb{R}_+}\) is the instantaneous volatility process with values in R;
+
+• \(\bar{J}\) is a marked point process with constant-in-time kernel \(\bar{\lambda}\zeta(d\eta)\) where \(\bar{\lambda}\) is the rate of jumps and \(\zeta\) the probability measure of jump sizes in relative value (assumed to be such that \(\int_{\eta\in\mathbb{R}}\eta\zeta(d\eta)=0\));
+
+• _k\>_0 is the rate of mean reversion of the instantaneous volatility;
+
+• \(\xi>0\) measures the stochasticity of the instantaneous volatility process;
+
+• \(\bar{\sigma}>0\) is the long-term instantaneous volatility;
+
+• \(\left(W_t^S,W_t^\sigma\right)_{t\in\mathbb{R}_+}\) is a 2-dimensional standard Brownian motion independent of \(\bar{J}\) with \(d\langle W^S,W^\sigma\rangle_t=\rho dt\) for \(\rho\in[-1,1]\).
+
+Like in the Heston-Bates case, it is interesting in this framework to introduce \(Y_t=(q_t^1-q_0^1)S_t\). We have indeed that \((Y_t,\sigma_t)_{t\in\mathbb{R}_+}\) is Markovian since
+
+\(dY_t=\mu Y_tdt+\sigma_tY_tdW_t^S+Y_t\int_{\eta\in\mathbb{R}}\eta\bar{J}(dt,d\eta)+\int_{z\in\mathbb{R}_+^*}z\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right)\)
+
+and (2) writes
+
+\(sup_{\left(\delta^{0,1},\delta^{1,0}\right)\in\mathcal{A}}\mathbb{E}\big[\int_0^T\big\{\int_{z\in\mathbb{R}_+^*}\big(z\delta^{0,1}(t,z)\Lambda^{0,1}(z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)\Lambda^{1,0}(z,\delta^{1,0}(t,z))\big)m(dz)\big\}dt\)<br>
+\(+\int_0^T\mu Y_tdt-\frac{\gamma}{2}\int_0^T\left(\sigma_t^2+\bar{\lambda}\bar{\eta}^2\right)Y_t^2dt\big],\)(11)
+
+where \(\bar{\eta}=\left(\int_{\eta\in\mathbb{R}}\eta^2\zeta(d\eta)\right)^\frac{1}{2}\).
+
+For a given \(\gamma\), we associate with (11) a value function \(\theta:[0,T]\times\mathbb{R}\times\mathbb{R}\rightarrow\mathbb{R}\) and the following Hamilton- Jacobi-Bellman equation:
+
+\(\left\{\begin{array}{ c }
+0=\partial_t\theta(t,y,\sigma)+\mu y\left(1+\partial_y\theta(t,y,\sigma)\right)-\frac{\gamma}{2}\left(\sigma^2+\bar{\lambda}\bar{\eta}^2\right)y^2+\frac{1}{2}\sigma^2y^2\partial_{yy}^2\theta(t,y,\sigma) \\
+\theta(T,y,\sigma)=0,
+\end{array}\right.\) (12)
+
+where _H_<sup>0_,_1</sup> and _H_<sup>1_,_0</sup> are defined as above.
+
+Using the same ideas as in [20] and with the same notations as above, we find that the markups that maximize our modified objective function are
+
+\(\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t-},\sigma_t)-\theta(t,Y_{t-}-z,\sigma_t)}{z}\right)\)(13)
+
+and
+
+\(\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t-},\sigma_t)-\theta(t,Y_{t-}+z,\sigma_t)}{z}\right).\)(14)
+
+9

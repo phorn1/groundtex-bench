@@ -1,0 +1,37 @@
+make the following assumptions (Rubin, 1980). 
+
+_Assumption 1: Stable Unit Treatment Value Assumption (SUTVA)._ 
+
+_Assumption 2: Strong Ignorability._ 
+
+Conversely, we can not observe the realization \(y_{i}^{mis}\in{\mathds{R}}\) of the random variable \(Y_{i}^{mis}\)defined as \(Y_{i}^{mis}:=T_{i}\cdot Y_{i}(0)+(1-T_{i})\cdot Y_{i}(1)\). 
+
+Additionally, we define \({x}_{i}\subseteq\mathcal{X}\) the \(p\)-dimensional vector of subject-specific background characteristics, covariates, and potential confounders—also called pre-treatment variables. Each vector \({x}_{i}\)can contain both categorical and continuous variables. The tuple \((y_{i},t_{i},{x}_{i})\) for \(i=1,\dots,n\) therefore represents the observed quantities. 
+
+Our goal is to estimate the causal effect of the treatment on the outcome on the basis of the potential outcome and the observed covariates \(x\). To do so, it is necessary to specify causal effects of interest and the assumptions needed to identify these estimands from real-world data. In particular, the causal effects are defined as functions of the two potential outcomes. While it is possible to define the causal effect in many ways, we are particularly interested in the GATE. Generally, the CATE can be defined as 
+
+\[\tau(x):=\mathds{E}[Y_{i}(1)-Y_{i}(0)\mid X_{i}=x].\] (1)  
+
+In this paper, we assume that the heterogeneity of the treatment effect is induced by a latent group structure of the observation. Conditional to the subject-specific group label indicator \(G_{i}\), which in practice is never observed and will be estimated, the GATE causal estimand for group \(g\) is defined as 
+
+\[\tau_{g}:=\mathds{E}[Y_{i}(1)-Y_{i}(0)\mid G_{i}=g].\] (2)  
+
+As a specific case of CATE, GATE depends on subsets of the covariates space \(\mathcal{X}\). The group treatment effect is used to investigate and quantify the heterogeneity in the causal effects. Its estimation is useful to analyze how the effects of the treatment vary among different groups of the population. 
+
+A key goal of our proposed method is to identify the covariates \(X_{i}\) that play a key role in the characterization of the population groups that lead to heterogeneous treatment effects. 
+
+As customary in causal inference, to identify a causal effect from the observed data, we have to 
+
+\[(i) Y_{i}(T_{i})=Y_{i},\quad\mbox{for $i=1,\dots,n$};\] \[(ii) Y_{i}(T_{1},T_{2},\cdots,T_{i},\cdots,T_{n})=Y_{i}(T_{i})\quad \mbox{for $i=1,\dots,n$}.\]  
+
+SUTVA enforces that each unit’s outcome is a function of its treatment only. This is a combination of (i) consistency (no different versions of the treatment levels assigned to each unit) and (ii) no interference assumption (among the units) (Rubin, 1986). 
+
+ Given the observed covariate vector \(x_{i}\), the treatment assignment is strongly ignorable if 
+
+\[\{Y_{i}(1),Y_{i}(0)\}\perp T_{i}\mid X_{i}=x_{i},\]  
+
+and \(0<\mathds{P}(T_{i}=1\mid X_{i}=x_{i})<1\), for all \(i=1,\dots,n\). This assumption states that: (i) we have a random treatment assignment in each group conditional on some covariates values; (ii) all units have a positive chance of receiving the treatment. 
+
+If the SUTVA and strong the ignorability assumption hold, the statistical estimand of CATE (1) can be expressed as 
+
+\[\tau(x) = \mathds{E}[Y_{i}(1)\mid X_{i}=x]-\mathds{E}[Y_{i}(0)\mid X_{i}=x]\] (3) \[= \mathds{E}[Y_{i}\mid X_{i}=x,T_{i}=1]-\mathds{E}[Y_{i}\mid X_{i}= x,T_{i}=0];\]  

@@ -1,0 +1,31 @@
+## Clustering cells based on their contour 
+
+Clustering is the task of regrouping cells such that those that belong to the same group, referred to as a cluster, are more similar to each other than to those in other clusters. We use the 2-Wasserstein distance between the corresponding persistence diagrams as the _ similarity_  score between a pair of cells, see Section 2.4. The clustering of the cells is then performed using the agglomerative hierarchical clustering analysis, or HCA. The is a bottom-up approach in which each cell starts in its own cluster, and pairs of clusters are merged iteratively until all cells belong to the same cluster. The whole procedure defines a clustering tree. Although the distance between two cells is clearly defined above, a key element is to define the distance between two clusters. When two clusters A and B are sets of elements, the distance between A and B is then defined as a function of the pairwise distances between their elements. Four common choices of linkage are: 
+
+
+* ** Average linkage** : the distance between two clusters is the arithmetic mean of all the distances between the objects of one and the objects of the other: 
+
+\[d(A,B)=\sum_{a\in A}\sum_{b\in B}\frac{d(a,b)}{|A||B|}\]  
+
+where |⋅| stands for cardinality. Average linkage, also called UPGMA, is the default linkage for most HCA implementations. 
+* ** Single linkage** : the distance between two clusters is the smallest distance between the objects in one and the objects in the other. 
+
+\[d(A,B)=\min\{d(a,b),a\in A,b\in B\}\]  
+
+
+* ** Complete linkage** : the distance between two clusters is the largest distance between the objects in one and the objects in the other. 
+
+\[d(A,B)=\max\{d(a,b),a\in A,b\in B\}\]  
+
+
+* ** Ward’s linkage**  accounts for the variances of the clusters to be compared. For a cluster \(A\), the variance \(SSE(A)\)is defined as:
+ 
+
+\[SSE(A)=\sum_{a\in A}d(a,m(A))^{2}\]  
+
+where d is the underlying distance used to compare two objects and \(m(A)\)is
+ either the centroid (if it can be computed) or medioid of the cluster (the medioid is the point in \(A\) that has the least total distance to the other points in \(A\)). The Ward distance between two clusters \(A\) and \(B\) is then: 
+
+\[d(A,B)=SSE(A\bigcup B)-(SSE(A)+SSE(B))\]  
+
+The choice of the linkage can have a significant influence in the clustering found by HCA: for example, simple linkage only looks locally at cluster distance, and as such may lead to elongated clusters, while reversely complete linkage will have a tendency to generate more compact clusters. There is no consensus as to which linkage scheme to use for a specific data set; this is, in fact, an active area of research. 

@@ -1,0 +1,22 @@
+Histograms of $R^{2}_{\mathrm{Bayes}}$ for the fitted models, along with a comparison between the true smooth term (dashed line) and the estimated smooth term $\mathsf{f}_1(u)$ from the third model, are shown in~\autoref{fig:fitresults}. Despite some minor discrepancies, the estimated smooth term closely matches the true $\mathsf{f}_1(u)$.
+
+\caption{Left: Histograms of $R^{2}_{\mathrm{Bayes}}$ for the three models fitted to the simulated data: the model with only the fixed effect (\texttt{fit0}), the model with both fixed and random effects (\texttt{fit1}), and the model with fixed effects, random effects, and a smooth term (\texttt{fit2}). Right: The true smooth term (dashed line) compared to the estimated smooth term in the fitted model \texttt{fit2}.}
+
+ shows that the three fitted models explain approximately 10\%, 35\%, and 60\% of the variation in the posterior predictions, respectively. The partial Bayesian $R^{2}$ can be used to assess how much of the unexplained variation in the model \texttt{fit0} is due to the exclusion of random effects and the smooth term.
+
+
+\begin{verbatim}
+mean(bayes_R2_partial(fit2, term="x1"))
+[1] 0.5641814
+\end{verbatim}
+
+
+The partial Bayesian $R^{2}$ indicates that around 55\% of the unexplained variation in the \texttt{fit0} model is attributable to the exclusion of random effects and the smooth term.
+
+\section{Conclusion}
+
+Despite its limitations and criticisms, such as being sensitive to sample size, not accounting for model overfitting, and potential for misleading interpretations, $R^2$ remains a popular and widely used diagnostic tool in numerous applications due to its straightforward interpretation. The concept of $R^2$ has evolved to include a broader range of statistical models beyond traditional linear models under the frequentist statistical framework. Notably, \cite{gelman2019r} proposed an intuitive definition for the Bayesian $R^2$  based on the predictive posterior distribution.
+
+In this work, we provided a clear decomposition of the total sum of squares of posterior predictive variations into explained and unexplained components, allowing us to naturally define Bayesian $R^2$   as the ratio of explained variations to total variations. This approach provides a more consistent, applicable and interpretable measure of model fit for complex modelling
+scenarios such as GAMMs. By integrating these advancements, the Bayesian $R^2$
+provides a promising method for accurately assessing goodness of fit across a wide range of statistical models.

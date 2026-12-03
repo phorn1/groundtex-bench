@@ -1,0 +1,290 @@
+{
+  "markdown": "out/papers/2408.01366/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 24,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Title of the paper is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Author names, affiliations and email addresses are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Keywords line (Multi-Sensory, Robotic Manipulation, Multi-Stage) is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last visible words ('We then use imitation learning to'). The text from 'train a MULSA model...' through 'Modality Temporality' is not on this page."
+        }
+      ],
+      "analysis": "The extraction covers the abstract, footnote and introduction, but it differs from the page in four ways. First, the title ('Play to the Score: Stage-Guided Dynamic Multi-Sensory Fusion for Robotic Manipulation') is missing. Second, the author names, affiliations and emails are missing. Third, the 'Keywords: Multi-Sensory, Robotic Manipulation, Multi-Stage' line is missing. Fourth, the page ends mid-sentence at 'We then use imitation learning to', but the extraction continues for several more sentences, through 'Modality Temporality'. That continuation is not on this page. The abstract text itself matches, and the \\begin{abstract} wrapper is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with content that is not on this page: 'Completing sub-goals within a complex task...', 'Thus, stage transitions...', 'To illustrate this, we build a multi-sensory robot system...', and 'We then use imitation learning to'. These come from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The Related Work paragraph runs on past where the page ends ('decompose the multi-stage'). The extraction adds the rest of the paragraph ('tasks, where upper-level models predict the next sub-goal ... we aim to investigate the impact of stage changes on multi-sensory fusion'), which is on the next page."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'train a MULSA ... model'. The extraction begins earlier, with sentences from page 1: 'Completing sub-goals...', 'Thus, stage transitions...', 'To illustrate this...' and 'We then use imitation learning to'. At the end, the page's text stops at 'Previous works hierarchically decompose the multi-stage'. The extraction continues well past that point, through 'tasks, where upper-level models... uni-sensory scenarios...', which belongs to page 3. The middle of the extraction matches the page text, apart from the citation placeholders, which render as '?' on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds the heading 'Robot Learning for Multi-Stage Tasks.' and the sentences 'Complex multi-stage tasks have always been a focal point of research in robot manipulation. Previous works hierarchically decompose the multi-stage'. These belong to the previous page. The page's paragraph starts at 'tasks, where upper-level models...'."
+        }
+      ],
+      "analysis": "The caption matches the page. The Dynamic Multi-Modal Fusion paragraph and the '3 Method' heading also match, with citations written as \\cite in place of the page's '[?]' marks. The page's body text begins mid-sentence with 'tasks, where upper-level models predict...', continuing from the previous page. The extraction instead starts with the bold heading 'Robot Learning for Multi-Stage Tasks.' and the sentences 'Complex multi-stage tasks ... Previous works hierarchically decompose the multi-stage'. None of that appears on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with an extra sentence, 'These observations are then encoded into feature tokens f_t ∈ R^{M×T×d} where d denotes dimension.' The page ends at 'indicates the input shape of modality m.', so this sentence is not on the page."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and content: the intro paragraph, equation (1), the 3.1 and 3.2 subsections, the Non-Markovity and Modality Temporality paragraphs, and the Feature Extractor paragraph. The LaTeX equation matches the visible one. The citation and figure references are rendered as \\cite and \\ref, which is acceptable. The page's last line ends at 'indicates the input shape of modality m.' The extraction adds a final sentence, 'These observations are then encoded into feature tokens f_t ∈ R^{M×T×d} where d denotes dimension.' That sentence is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the Feature Extractor heading and the opening of that paragraph ('This component consists of several uni-modal encoders. Each encoder takes a brief history of observations ... input shape of modality m.'). That text is not on this page. Only the sentence 'These observations are then encoded into feature tokens...' appears."
+        }
+      ],
+      "analysis": "The page shows the Figure 2 caption, then the sentence 'These observations are then encoded into feature tokens f_t ∈ R^{M×T×d} where d denotes dimension.' The rest of the Feature Extractor paragraph is on the previous page. After that come the State Tokenizer and Stage Comprehension paragraphs, equations 2 and 3, and the page number. The extraction adds the Feature Extractor heading and its opening sentences: 'This component consists of several uni-modal encoders... input shape of modality m.' None of this text is on the page. The remaining text and equations match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page text and reading order. The equations are rendered in LaTeX. The citations appear as \\cite commands, where the page shows [? ]. That is acceptable. The section headings are marked as \\section and \\subsection, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues past where the page ends (after 'changing initial weight and'). The extraction adds 'target weight as two tasks), we collect 30 human demonstrations and use 20 of them as the training set... For both tasks, we conduct 10 real-world tests.' None of this is on the page."
+        }
+      ],
+      "analysis": "The caption, the Peg Insertion paragraph, the 4.2 heading and its paragraphs, the Baselines paragraph and the 4.3 heading all match the page. Citations appear as \\cite commands where the page shows [?], which is acceptable. The final paragraph is the problem. The page ends mid-sentence at 'changing initial weight and'. The extraction continues past that point with 'target weight as two tasks), we collect 30 human demonstrations ... we conduct 10 real-world tests.' That text is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins the body text with 'To evaluate how much improvement MS-Bot brings ... and target weight as two tasks)', which is not on this page. The page's text starts at 'target weight as two tasks), we collect'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('advantages of') with 'dynamic fusion. Our MS-Bot achieves the best performance by better allocating modality weights ... (Q1).' This text is not on this page."
+        }
+      ],
+      "analysis": "The table values and caption match the page, and so does the Figure 4 caption. The body text is a different matter. The page's text block starts mid-sentence at 'target weight as two tasks), we collect...'. The extraction adds an opening part, 'To evaluate how much improvement MS-Bot brings ... (considering changing initial weight and', which is on the previous page. The page's text ends at 'prevents it from fully leveraging the advantages of'. The extraction continues past that with 'dynamic fusion. Our MS-Bot achieves the best performance ... (Q1).', which belongs to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph from the previous page ('Tab. shows the performance of baselines and our method... MULSA employs self-attention for dynamic fusion, but its lack of a thorough stage understanding prevents it from fully leveraging the advantages of'). It is not on this page. The page starts at 'dynamic fusion. Our MS-Bot achieves...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that continues onto the next page: 'distractors on the fused features (Q2, Q3). Consequently, it outperforms the two baseline methods using static fusion and the MULSA...'. The page stops at 'reducing the impact of visual dis-'."
+        }
+      ],
+      "analysis": "The page opens with Tables 2 and 3 and their captions. Below them the text begins mid-sentence with 'dynamic fusion. Our MS-Bot achieves the best performance...'. The page ends mid-sentence at 'reducing the impact of visual dis-'. The extraction starts earlier than the page, with a full paragraph ('Tab. shows the performance of baselines...' through 'MULSA employs self-attention...'). That paragraph is not on this page, and the real fragment 'dynamic fusion.' is missing its lead-in. The extraction also runs past the page end: it completes 'distractors on the fused features (Q2, Q3)' and adds 'Consequently, it outperforms the two baseline methods...', which belongs on the next page. The section headings, the remaining paragraphs and the table values match the page. The tables are placed after the paragraphs rather than at the top, which is acceptable for floats.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the whole preceding paragraph (from 'To verify the generalization of our method to distractors...' through '...reducing the impact of visual distractors on the fused features'). It belongs to the previous page, and only its last two lines ('tractors on the fused features (Q2, Q3). Consequently...') appear on this page."
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with only the last two lines: 'tractors on the fused features (Q2, Q3). Consequently, it outperforms ...'. The extraction instead reproduces the entire paragraph, beginning 'To verify the generalization of our method...'. That text is on the previous page, not this one. The Conclusion and Limitations section matches the page text. The heading is rendered as \\section, which is acceptable, though the number 5 is not shown. The Appendix reference is a raw \\ref, and the page shows it blank, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the A.2 Setup Details paragraph past the end of the page. The page ends at \"...insert the peg fully. The\". The extraction adds \"alignment between the key and the keyway... several pre-defined points.\", which is not on this page."
+        }
+      ],
+      "analysis": "The extraction matches the page through the first sentences of the A.2 Setup Details paragraph: \"This task is an upgraded version of peg insertion, where the robot needs to first align a peg with a key to the keyway on the base by rotating, and then insert the peg fully.\" The page then breaks off after \"The\". The extraction goes on for several more sentences, covering the tactile feedback alignment, the RGB, depth and touch modalities, the 12cm line, the 40cm x 20cm area and the testing positions. None of that text is on this page, so it appears to come from the next page. Everything else is faithful. That includes the headings, the figure caption, the pouring setup, the action space and the stage division. Citations and references appear as unresolved markers on the page, which is acceptable. The caption is placed before the body text, which is acceptable for a float.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins the Setup Details paragraph with the bold heading 'Setup Details.' and the sentences 'This task is an upgraded version of peg insertion ... and then insert the peg fully. The'. These are not visible on this page, which starts at 'alignment between the key and the keyway'. They come from the previous page."
+        }
+      ],
+      "analysis": "The page has a figure placeholder, the Figure 6 caption, and a paragraph that starts mid-sentence with 'alignment between the key and the keyway...'. The first part of that paragraph, 'Setup Details. This task is an upgraded version of peg insertion ... and then insert the peg fully. The', belongs to the previous page. The extraction includes it, so it adds content that is not on this page. The rest matches the page: the caption, Robot Action Space, Stage Division, and the A.3 subsection, which is marked up as a subsection heading. The remaining text is faithful and in reading order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "The extracted text matches the page: Figure 7's caption, Section B, and Section C are all present, in order, and with correct wording. Citations appear as \\cite commands, which is acceptable because the page renders them as [?]. The figure environments are split into separate captions, with the images placed at the end. This is a float-placement matter and is acceptable. The third image is labeled peg-color.png, but it is only a placeholder name. No text is missing, spurious, or garbled.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "The extraction matches the page text. The figure caption is present, as is the section heading D (numbering is handled by LaTeX). All body paragraphs are present in the right order, and the numbers (95.68%, 10,096/10,552, 99.65%, 10,521) are correct. Citations appear as \\cite and figure references as \\ref, which render as '?' and numbers on the page. That is acceptable. The caption is marked up as \\caption without a figure environment, which is minor. The figure placeholder is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph includes text that is not on this page. The page ends at 'we replace the MLP policy network with'. The extraction adds 'an UNet-based Diffusion Policy in the Concat baseline and our MS-Bot model, and evaluate the performance of stage-guided dynamic fusion on models using different policy networks.', which comes from the next page."
+        }
+      ],
+      "analysis": "The page has the Figure 9 caption, Section E (two paragraphs) and Section F, which starts with one paragraph. That paragraph is cut off at the bottom with 'Specifically, we replace the MLP policy network with'. The extraction reproduces the caption and Section E faithfully. Citation and reference keys appear as macros, which is acceptable. The figure itself is only a placeholder image, so omitting it is fine. The extraction's last paragraph continues past the page's final line, adding 'an UNet-based Diffusion Policy in the Concat baseline and our MS-Bot model, and evaluate the performance ... different policy networks.' None of that text is on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins the body text with 'To verify the applicability of our proposed stage-guided dynamic multi-sensory fusion ... Specifically, we replace the MLP policy network with'. This is not on the page, which starts at 'an UNet-based Diffusion Policy'. It was carried over from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on the page: 'already fused multi-sensor features. However, under the same conditions ... fully leverage its advantages.' The page's text stops at 'generating actions using the'. This text belongs to the next page."
+        }
+      ],
+      "analysis": "The page has a figure placeholder with caption, Table 4, and a text block that starts mid-sentence with 'an UNet-based Diffusion Policy in the Concat baseline...'. That text ends mid-sentence at 'generating actions using the'. The caption and table in the extraction match the page. The extraction adds an opening sentence and a half, 'To verify the applicability ... Specifically, we replace the MLP policy network with', which is not on this page. It also adds a tail, 'already fused multi-sensor features. However ... advantages.', which the page does not show either. Both come from adjacent pages.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a large block of text that is not on this page: \"The results in Tab.~\\ref{tab:diffusion-supp} show that replacing the policy network ... focus more on generating actions using the\". It belongs to the previous page. Only the tail, from \"already fused multi-sensor features\", is visible here."
+        }
+      ],
+      "analysis": "The page begins with Figure 11 and its caption, followed by a paragraph that starts mid-sentence with \"already fused multi-sensor features.\" The page then has the section G heading and Table 5 with its caption. The extraction adds a long passage that is not on this page: \"The results in Tab.~\\ref{tab:diffusion-supp} show ... Our proposed fusion module can help the policy network focus more on generating actions using the\". That text comes from the previous page. The page's paragraph is only the tail, starting at \"already fused...\". The extraction does contain that tail, but it is wrapped in the spurious text. The section heading is rendered as \\section{...} and the table is plausible. The table caption is present but has no \"Table 5\" label, which is acceptable. The figure caption is also fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a large amount of body text that is not on page 19. It begins after 'and encode these' and runs through to 'effectively guiding dynamic multi-sensor fusion.' It covers the 7 tokens, the 13-token total, the evaluation results, and the comparison with MS-Bot. This text comes from the following page."
+        }
+      ],
+      "analysis": "The figure captions and the first part of the body paragraph match the page. The page's text stops mid-sentence at 'and encode these'. The extraction continues well past that point, with text from the next page: the 7 tokens, the 13-token total, the evaluation on peg insertion, the Tab. results and the MS-Bot comparison. None of that is on this page. The extraction also has no figure placeholders, which is acceptable. The \\ref cross-reference is rendered as 'Fig. 12' on the page, so that is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text from the previous page, from 'Due to not fully considering...' to 'We input the observations from 5s... and encode these'. This text is not on the page, which starts at 'observation contexts by each modality's encoder'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('...task using') with text from the next page: 'RGB, depth, tactile and audio modality. The results in Tab.~\\ref{tab:audio-supp} show ... vulnerable to noise disturbance.'"
+        }
+      ],
+      "analysis": "The page starts mid-paragraph at 'observation contexts by each modality's encoder into 7 tokens'. The extraction begins with several sentences that are not on this page. They run from 'Due to not fully considering...' through 'We input the observations from 5s, ... and encode these'. The page also ends mid-sentence at 'using'. The extraction adds the continuation, 'RGB, depth, tactile and audio modality. The results in Tab. ... are vulnerable to noise disturbance.', which belongs to the next page. The middle of the page matches: the tables, captions, section headings and body text. The raw LaTeX \\section, \\begin{tabular} and \\caption markup is acceptable notation, though the Tab.~\\ref references are left unresolved.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page. It covers lock-picking and audio, the keyway alignment and the start of the sentence about the peg insertion experiments, and it belongs to the previous page. The page starts at 'RGB, depth, tactile and audio modality.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the last line on the page ('backpropagated to the stage') with 'comprehension module and the state tokenizer. Excessive attention blur can impair the training of these two modules.' That text is on the next page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'RGB, depth, tactile and audio modality. The results in Tab. 7 show...'. The extraction begins with a full earlier passage that is not on this page. That passage runs from 'For tasks involving using lock-picking tools...' to '...we conduct experiments on the peg insertion with keyway task using'. At the other end, the page's last line stops at 'backpropagated to the stage'. The extraction goes on past that point with 'comprehension module and the state tokenizer. Excessive attention blur can impair the training of these two modules.' That text belongs to the next page. The two tables (Tables 8 and 9), their values, the sections J and K and the middle text all match the page. The table captions are present. The unresolved references and the raw LaTeX markup are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the full paragraph 'We present the evaluation results in Fig.~\\ref{fig:hyper}... This is because when λ is too small...' It comes from the previous page. Only the tail fragment ('comprehension module and the state tokenizer. Excessive attention blur can impair the training of these two modules.') is on this page."
+        }
+      ],
+      "analysis": "The page shows Figure 14 with three subfigure captions and a main caption. Below it is only the tail of a paragraph: 'comprehension module and the state tokenizer. Excessive attention blur can impair the training of these two modules.' Section L follows, with four limitation paragraphs. The extraction reproduces the captions, section L and the four paragraphs correctly. However, it also includes the whole paragraph beginning 'We present the evaluation results in Fig. ...', which is on the previous page. Only the last two sentence fragments of that paragraph appear on this page. Because the extraction includes the earlier text, it is spurious, and the page's actual first fragment is not rendered as a fragment. The citation shows as '[? ]' on the page and as \\cite in the extraction, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [],
+      "analysis": "The page has two paragraphs, each starting with a bold run-in heading, followed by the page number 23. The extraction reproduces both paragraphs word for word, with the bold headings kept. Line-break hyphens such as 'multi-sensory' and 'per-spective' were joined correctly. The page number is optional and is omitted. I found no discrepancies.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 23,
+    "extracted": 22,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 4,
+    "flagged": 18,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

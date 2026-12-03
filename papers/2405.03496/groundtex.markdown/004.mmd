@@ -1,0 +1,33 @@
+We assume that the processes $J^{0,1}(dt,dz)$ and $J^{1,0}(dt,dz)$ have known intensity kernels given respectively by $(\zeta^{0,1}_t(dz))_{t\in\mathbb R_+}$ and $(\zeta^{1,0}_t(dz))_{t\in\mathbb R_+}$, verifying
+
+$$\zeta^{0,1}_t(dz) = \Lambda^{0,1}\left(t,z, \delta^{0,1} (t,z)\right)\mathds{1}_{\{q^1_{t-}\ge\frac{z}{S_t}\}}m(dz) \quad\text{and} \quad\zeta^{1,0}_t(dz) = \Lambda^{1,0}\left(t,z, \delta^{1,0} (t,z)\right)\mathds{1}_{\{q^0_{t-}\ge z\}}m(dz),$$
+
+where:
+
+• $\Lambda^{0,1} : (t,z,\delta) \in\mathbb R_+ \times\mathbb R^*_+ \times\mathbb R \mapsto\mathbb R_+^*$ and $\Lambda^{1,0} : (t,z,\delta) \in\mathbb R_+ \times\mathbb R^*_+ \times\mathbb R \mapsto\mathbb R_+^*$ are intensity functions decreasing in $\delta$ and satisfying the classical technical assumptions of intensity functions in the market making literature (see [8]);
+
+• the indicator functions represent the impossibility for the AMM to propose exchange rates for transactions that cannot occur because reserves are too low in the demanded currency;
+
+• $m$ is a measure on $\mathbb R_+$ (typically Lebesgue or discrete).
+
+In the standard literature on OTC market making (see [4] or [8], for instance), these intensity functions (which correspond to the demand curve of LTs) are assumed of the logistic type. In our general framework where liquidity may not be constant, we consider
+
+$$\Lambda^{0,1}(t,z,\delta)=\lambda^{0,1}_t \phi^{0,1}(z) f^{0,1}(z,\delta) \quad\text{and} \quad\Lambda^{1,0}(t,z,\delta)=\lambda^{1,0}_t \phi^{1,0}(z) f^{1,0}(z,\delta)$$
+
+where:
+
+• $\lambda^{0,1}_t$ and $\lambda^{1,0}_t$ describe the height of the demand curve;
+
+• $\phi^{0,1}(z)$ and $\phi^{1,0}(z)$ are the probability density functions (with respect to $m$) of the size of trade inquiries;
+
+• $f^{0,1}: (z,\delta) \in\mathbb R^*_+ \times\mathbb R \mapsto\frac{1}{1+e^{a^{0,1}(z) + b^{0,1}(z) \delta}}$ and $f^{1,0} : (z,\delta) \in\mathbb R^*_+ \times\mathbb R \mapsto\frac{1}{1+e^{a^{1,0}(z) + b^{1,0}(z) \delta}}$ describe the logistic shape of the demand curve, in particular the sensitivity to the markups which may depend on sizes.
+
+If we mark the reserve of currency $1$ with the reference exchange rate, the total value associated with the markups and the reserves in the pool at time $T$ is given by $X_T + q^0_T + q^1_T S_T$. To evaluate the PnL of a liquidity provider compared to that of an agent who would have held the coins outside of the AMM (Hodl benchmark), we need to subtract the current value of the initial reserves, i.e., $q^0_0 + q^1_0 S_T$. Therefore, the excess PnL with respect to Hodl at time $T$ is expressed as:
+
+$$\begin{aligned}\Pi_T &= X_T + \left(q^0_T - q^0_0\right) + \left(q^1_T - q^1_0\right) S_T\\ &= \int_0^T \int_{z \in\mathbb R_+^*} z\delta^{0,1} (t,z) J^{0,1}(dt,dz) + \int_0^T\int_{z \in\mathbb R_+^*} z\delta^{1,0} (t,z) J^{1,0}(dt,dz)\\ &\quad+ \int_0^T \int_{z \in\mathbb R_+^*}\!\! z \left(J^{0,1}(dt,dz) - J^{1,0}(dt,dz) \right) + \int_0^T (q^1_t-q^1_0) dS_t \\ &\quad+ \int_0^T\int_{z \in\mathbb R_+^*}\!\! z \left(J^{1,0}(dt,dz) - J^{0,1}(dt,dz) \right)\\ &= \int_0^T \int_{z \in\mathbb R_+^*} z\delta^{0,1} (t,z) J^{0,1}(dt,dz) + \int_0^T\int_{z \in\mathbb R_+^*} z\delta^{1,0} (t,z) J^{1,0}(dt,dz) + \int_0^T (q^1_t-q^1_0) dS_t.\end{aligned}$$
+
+Given a time horizon $T$, we can define efficient market making strategies as those maximising the expected value of the above excess PnL, subject to an upper bound on its variance. These strategies correspond to those maximizing expressions of the form
+
+$$\mathbb{E}[\Pi_T] - \frac{\gamma}{2} \mathbb{V}[\Pi_T],$$
+
+for $\gamma$ spanning $\mathbb{R}_+$. Traditional optimization problems of this form are known to suffer from time inconsistency due to the variance term. To address this issue, we adopt very close but alternative objective functions that penalize risk. In Eq. (1), risk originates from two main sources: the stochastic nature of trade arrivals and

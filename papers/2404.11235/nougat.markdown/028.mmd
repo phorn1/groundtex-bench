@@ -1,0 +1,25 @@
+rate of returns, we use the maximum likelihood estimations of parameters, which are given in Table 1. Therefore, for each regime \(s_{t}=1,2,3\), we choose the scale matrix \(V_{0,s_{t}}\) by
+
+\[V_{0,1} := \text{diag}\big{\{}0.047^{2},0.098^{2},0.096^{2},0.092^{2},0.094^ {2},0.133^{2}\big{\}}\] \[V_{0,2} := \text{diag}\big{\{}0.052^{2},0.055^{2},0.066^{2},0.092^{2},0.094^ {2},0.133^{2}\big{\}}\] (157) \[V_{0,3} := \text{diag}\big{\{}0.054^{2},0.022^{2},0.083^{2},0.092^{2},0.094^ {2},0.133^{2}\big{\}}.\]
+
+Also, based on the same Table, for each regime, we choose conditional expectation of the random vector \(a_{0,s_{t}}\) by \(c_{1}:=\mathbb{E}\big{[}a_{0,s_{t}}\big{|}\Sigma_{s_{t}},s_{t}=1,\mathcal{F}_{ 0}\big{]}=(0.15,0.06,0.15,0,0,0)^{\prime}\), \(c_{2}:=\mathbb{E}\big{[}a_{0,s_{t}}\big{|}\Sigma_{s_{t}},s_{t}=2,\mathcal{F}_{ 0}\big{]}=(0.04,0.03,0.02,0,0,0)^{\prime}\), and \(c_{3}:=\mathbb{E}\big{[}a_{0,s_{t}}\big{|}\Sigma_{s_{t}},s_{t}=3,\mathcal{F}_{ 0}\big{]}=(-0.07,-0.14,-0.05,0,0,0)^{\prime}\). For the other hyperparameters, we choose \(\varepsilon_{j}=\lambda_{1,j}=20\) and \(\lambda_{2,i}=\tau_{i,j}=1\) for each regime \(j=1,2,3\) and each endogenous variable \(i=1,\dots,6\). As a result, the matrices of the dummy variables \(\hat{y}_{s_{t}}^{\circ}\) and \(\hat{\mathsf{Y}}_{s_{t}}^{\circ}\), which are given in equations (113) and (114) are represented by
+
+\[\hat{y}_{s_{t}}^{\circ}:=20\big{[}c_{s_{t}}:\text{diag}\{0,0,0,1,1,1\}:0_{[6 \times 20]}\big{]}\] (158)
+
+and
+
+\[\hat{\mathsf{Y}}_{s_{t}}^{\circ}:=20\begin{bmatrix}1&0_{[1\times 24]}\\ 0_{[24\times 1]}&\big{(}\text{diag}\{1,2,3,4\}\otimes\text{diag}\{1,1,1,1,1,1 \}\big{)}\end{bmatrix},\] (159)
+
+where dimensions of the matrices of the dummy variables \(\hat{y}_{s_{t}}^{\circ}\) and \(\hat{\mathsf{Y}}_{s_{t}}^{\circ}\) are \((6\times 25)\) and \((25\times 25)\), respectively.
+
+In order to obtain future eight quarters' theoretical prices and their 95% confidence bands of the selected companies, we use equation (154) and make a simulation of \(\mathcal{L}=10,000\). The following Table presents the results of the theoretical prices and confidence bands.
+
+
+
+For Table 2, T/Price, L/Bound, and U/Bound mean theoretical price, lower bound, and upper bound, respectively. The column \(P_{t}\) represents real prices at time Q4, 2023 of the selected companies. For each \(u=1,\dots,8\), the column \(P_{t+u}\) expresses future prices at time \(t+u\) (after \(u\) quarters from Q4, 2023) of the companies. In particular, the column \(P_{t+4}\) represents future prices in Q4, 2024. The same column further explains that the theoretical price in Q4, 2024 of J&J equals 174.29, and the price in Q4, 2024 of the firm will lie within the (131.30,225.62) interval with a 95% probability. The same explanations hold for other columns and other companies. From the Table, one can deduce that histograms of the future prices are right skewed, and the skewness increases as time increases.
+
+## 5 Conclusion
+
+In this paper, for the general Bayesian MS-VAR process, we obtain some useful density functions for Monte-Carlo simulations. The density functions tell us that conditional on the regime vectors
+
+\begin{table} \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|} \hline \multicolumn{2}{|c|}{Companies} & \(P_{t}\) & \(P_{t+1}\) & \(P_{t+2}\) & \(P_{t+3}\) & \(P_{t+4}\) & \(P_{t+5}\) & \(P_{t+6}\) & \(P_{t+7}\) & \(P_{t+8}\) \\ \hline \multirow{3}{*}{J\&J} & T/Price & 158.90 & 163.44 & 167.00 & 170.74 & 174.29 & 178.03 & 181.79 & 185.65 & 189.84 \\ \cline{2-11}  & L/Bound & 158.90 & 143.04 & 137.33 & 133.97 & 131.30 & 129.46 & 127.21 & 125.87 & 124.01 \\ \cline{2-11}  & U/Bound & 158.90 & 184.10 & 199.14 & 213.59 & 225.62 & 238.55 & 250.06 & 261.65 & 273.48 \\ \hline \multirow{3}{*}{PepsiCo} & T/Price & 168.53 & 171.08 & 173.25 & 175.43 & 177.33 & 179.30 & 181.38 & 183.39 & 185.45 \\ \cline{2-11}  & L/Bound & 168.53 & 150.54 & 144.19 & 140.09 & 136.47 & 133.36 & 130.78 & 128.37 & 125.59 \\ \cline{2-11}  & U/Bound & 168.53 & 191.43 & 203.46 & 213.40 & 222.56 & 231.38 & 239.09 & 248.31 & 255.65 \\ \hline \multirow{3}{*}{Walmart} & T/Price & 55.08 & 57.00 & 58.75 & 60.70 & 62.48 & 64.47 & 66.40 & 68.40 & 67.38 \\ \cline{2-11}  & L/Bound & 55.08 & 47.94 & 45.42 & 44.31 & 43.28 & 42.58 & 41.76 & 41.05 & 40.62 \\ \cline{1-1} \cline{2-11}  & U/Bound & 55.08 & 66.19 & 72.91 & 79.20 & 84.91 & 91.24 & 97.23 & 102.37 & 109.35 \\ \hline \end{tabular} \end{table} Table 2: Future Theoretical Prices and 95% Confidence Bands of Selected Companies

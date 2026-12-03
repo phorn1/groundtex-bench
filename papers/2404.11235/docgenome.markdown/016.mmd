@@ -1,0 +1,70 @@
+
+where the conditional expectations $\mathbb{E}\big[A_{k,s_{t+2}}\big|\bar{s}_{t+2},\mathcal{F}_t\big]$ for $k=0,2,\dots,p$ are calculated by equations \eqref{08069} and \eqref{08070} and the conditional expectations $\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}\big|\bar{s}_{t+2},\mathcal{F}_t\big]$ for $k=0,\dots,p$ are calculated equation \eqref{08090}. To illustrative purpose, we assume that $s_{t+1},s_{t+2}\in \mathcal{A}_{\bar{s}_t}\cap \mathcal{A}_{\bar{s}_t^c}$ and positions of the regimes $s_{t+1}$ and $s_{t+2}$ in the regime vector $\gamma$ are $k_{1*}$ and $k_{2*}$, respectively, that is,
+
+
+\begin{equation}\label{08092}
+k_{i*}=\{k\in\{1,\dots,r_\gamma\}|\gamma_k=s_{t+i},k=1,\dots,r_\gamma\}
+\end{equation}
+
+
+for $i=1,2$. Then, we have that for $i=1,\dots,n$, $j=1,\dots,l$, and $k=0$,
+
+
+\begin{equation}\label{08093}
+\Big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\Big)_{i,j}=- \sum_{\ell=1}^n\frac{\partial \varphi(Z_{\gamma_{k_{2*}}}|\gamma_{k_{2*}},\mathcal{F}_t)}{\partial (Z_{\gamma_{k_{2*}}})_{i,l+\ell}}\frac{\partial \varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial (Z_{\gamma_{k_{1*}}})_{\ell,j}},
+\end{equation}
+
+
+for $s_{t+1}=s_{t+2}$, $i=1,\dots,n$, and $k=1$,
+
+
+\begin{eqnarray}\label{08094}
+&&\Big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\Big)_{i,i}\nonumber\\
+&&=- \sum_{\ell=1,\ell\neq i}^n\frac{\partial \varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial (Z_{\gamma_{k_{1*}}})_{i,l+\ell}}\frac{\partial \varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial (Z_{\gamma_{k_{1*}}})_{l+\ell,i}}-\frac{\partial^2 \varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial (Z_{\gamma_{k_{1*}}})_{i,l+i}^2},
+\end{eqnarray}
+
+
+and for other cases ($i,j=1,\dots,n$ and $k=1,\dots,p$),
+
+
+\begin{eqnarray}\label{08095}
+\Big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\Big)_{i,j}=-\sum_{\ell=1}^n\frac{\partial \varphi(Z_{\gamma_{k_{2*}}}|\gamma_{k_{2*}},\mathcal{F}_t)}{\partial (Z_{\gamma_{k_{2*}}})_{i,l+\ell}}\frac{\partial \varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial (Z_{\gamma_{k_{1*}}})_{l+(k-1)p+\ell,j}}.
+\end{eqnarray}
+
+
+Because the exact calculation of forecast of the process of endogenous variables is complicated, we consider an approximation, which is used to calculate the forecast of the endogenous variables in \citeA{Banbura10}. For $u=t+1,\dots,T$, by the iterated expectation formula, conditional on the regime vector $s$, the exact forecast is given by the following equation
+
+
+\begin{equation}\label{08157}
+\mathbb{E}\big[y_u\big|s,\mathcal{F}_t\big]=\mathbb{E}\big[\Pi_{s_u}\mathsf{Y}_u\big|s,\mathcal{F}_t\big]=\mathbb{E}\big[\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathsf{Y}_u\big|s,\mathcal{F}_t\big].
+\end{equation}
+
+ approximate the last expression by $\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathbb{E}\big[\mathsf{Y}_u\big|s,\mathcal{F}_t\big].$ Consequently, the forecast is approximated by
+
+
+\begin{equation}\label{08158}
+\mathbb{E}\big[y_u\big|s,\mathcal{F}_t\big]\approx\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathbb{E}\big[\mathsf{Y}_u\big|s,\mathcal{F}_t\big].
+\end{equation}
+
+
+For $t=u-1$, the approximation becomes exact, namely,
+
+
+\begin{equation}\label{08159}
+\mathbb{E}\big[y_u\big|s,\mathcal{F}_{u-1}\big]=\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathsf{Y}_u.
+\end{equation}
+
+
+However, for $u=t+2,\dots,T$, one should study the quality of the very simple approximation.
+
+\subsubsection{Minnesota Prior}
+
+In practice, one usually adopts Minnesota prior to estimating the parameters of the VAR$(p)$ process. The first version of  Minnesota prior was introduced by \citeA{Litterman79}. Also, \citeA{Banbura10} used Minnesota prior for large Bayesian VAR and showed that the forecast of large Bayesian VAR is better than small Bayesian VAR. However, there are many different variants of the Minnesota prior, we consider a prior, which is included in \citeA{Miranda18}. The idea of Minnesota prior is that it shrinks diagonal elements of the matrix $A_1$ toward $\phi_i$ and off--diagonal elements of $A_{1,s_t}$ and all elements of other matrices $A_{0,s_t},A_{2,s_t},\dots,A_{p,s_t}$ toward 0, where $\phi_i$ is 0 for a stationary variable $y_{i,t}$ and 1 for a variable with unit root $y_{i,t}$.  For the prior, it is assumed that conditional on $\Sigma_{s_t}$, $s_t$, and $\mathcal{F}_0$, $A_0,A_1,\dots,A_p$ are jointly normally distributed, and for $(i,j)$--th element of the matrix $A_{\ell,s_t}$ $(\ell=0,\dots,p)$, it holds
+
+
+\begin{equation}\label{08096}
+\mathbb{E}\big((A_{\ell,s_t})_{i,j}\big|\Sigma_{s_t},s_t,\mathcal{F}_0\big)=\begin{cases}
+\phi_i & \text{if}~~~i=j,~\ell=1,\\
+0 & \text{if}~~~\text{otherwise}
+\end{cases},
+\end{equation}

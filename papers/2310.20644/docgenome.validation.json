@@ -1,0 +1,319 @@
+{
+  "markdown": "out/papers/2310.20644/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 27,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The page title \"Persistence diagrams as morphological signatures of cells: A method to measure and compare cells within a population\" is missing from the start of the extraction."
+        }
+      ],
+      "analysis": "The page opens with the title \"Persistence diagrams as morphological signatures of cells: A method to measure and compare cells within a population\". The extraction leaves this title out. The authors, affiliations, email, Abstract and Author summary otherwise match the page. The Abstract is complete. The Author summary on the page ends mid-sentence at \"their shape\", and the extraction ends at the same point. The footer is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the first part of the abstract ('The fundamental units of life are cells ... Wasserstein distance between their shape signatures.'). This text is not on page 2, which starts at 'signatures. Using this distance'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page. The text from 'maximising the correspondence of signatures (for a review, see ...)' to 'requiring mathematical approaches.' is not on this page, which ends at 'finally determine a map'."
+        }
+      ],
+      "analysis": "The page begins mid-abstract with 'signatures. Using this distance...' and ends mid-sentence at 'and finally determine a map'. The extraction starts with the earlier part of the abstract, from 'The fundamental units of life are cells' through 'shape signatures.', which is on the previous page. It also continues past the end of this page, from 'maximising the correspondence of signatures' to 'requiring mathematical approaches.', which is on the next page. The middle part (the end of the abstract, the Introduction heading and the paragraphs up to 'finally determine a map') matches the page and is in the right order. The raw LaTeX commands (\\section, \\cite, \\textbf) are acceptable notation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'In the digital image representation ... and finally determine a map'. This is the end of the previous page's content. The page begins at 'maximising the correspondence of signatures'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'maximising the correspondence of signatures (for a review, see [6])'. The extraction begins earlier, with 'In the digital image representation, ... They first define a set of well-chosen landmarks ... and finally determine a map', which is on the previous page, not this one. The rest of the extraction matches the page: the deep learning text, the planar contour paragraph, and the TDA paragraph. Citations are rendered as \\cite keys, which is acceptable. The order is correct and nothing else is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'then apply various clustering techniques to these similarity scores, to identify homogeneous populations of cells.' The page ends at 'We can', so this text comes from the next page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The caption label 'Fig 1.' is missing from the caption."
+        }
+      ],
+      "analysis": "The extraction's caption and paragraph match the page text, including the emphasized terms. The page's last line is 'persistence diagrams, providing a measure of similarity between the two cells. We can', and the paragraph then continues on the next page. The extraction adds 'then apply various clustering techniques to these similarity scores, to identify homogeneous populations of cells.' That text is not on this page. The extraction also drops the 'Fig 1.' label from the caption, which is minor. It has a small double-space artifact after 'distance'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a full paragraph from the previous page ('In this paper, we introduce a new method... identify homogeneous populations of cells.'). It is not on this page, which begins at 'then apply various clustering techniques'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('[v_j]') with text from the next page: 'becomes a path connected to a component born before v_j. For any pair β ≤ γ we obtain a map ... inclusion ι'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page shows unresolved references as '??', but the extraction has raw LaTeX commands such as \\Cref{sec:theory} and \\cref{subsec:ph} in the running text."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'then apply various clustering techniques...'. The extraction instead starts with a long paragraph that is not on this page. It covers the introduction of the method, persistent homology, essential cycles and the 2-Wasserstein distance. The extraction's 'We can then apply various clustering techniques...' sentence covers only the last part of what the page shows. The 'paper is organised' paragraph, Section 2, Section 2.1, Definition 1 and Section 2.2 all match the page. The page ends at 'We say [v_j] dies in γ if in G_γ, [v_j]'. The extraction continues past that point with 'becomes a path connected to a component born before v_j. For any pair β ≤ γ we obtain a map...', which belongs to the next page. The extraction also keeps the raw \\Cref and \\cref commands where the page shows '??'. The \\section and \\subsection commands and the \\begin{definition} environment are LaTeX stand-ins for the headings and definition, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the text 'Given a nested sequence of graphs ... We say [v_j] dies in γ if in G_γ, [v_j]'. This is not on page 6, which starts at 'becomes a path connected to a component born before v_j'. It is content from the previous page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'becomes a path connected to a component born before v_j. For any pair β ≤ γ we obtain a map...'. The extraction begins earlier, with 'Given a nested sequence of graphs ... We say [v_j] dies in γ if in G_γ, [v_j]', and none of that text is on this page. The rest matches the page: Remark 1, Definition 2 (including the 'dimension )persistence' typo, which is on the page), Remark 2, the sentence citing the persistence modules reference, and section 2.3. The LaTeX environments and the subsection command are acceptable notation. The only problem is the leading text from the previous page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the last paragraph beyond the page's final visible words \"(where $\\infty$ is represented by\". It adds \"being at the top of the diagram). At $t_2$ ... point $(t_4, t_5)$.\", which is not on this page."
+        }
+      ],
+      "analysis": "The caption and Remark 3 match the page. The page's final paragraph stops mid-sentence at \"(where ∞ is represented by\". The extraction goes on past that point with text that is not on this page: \"being at the top of the diagram). At t_2, there are no changes ... (t_4, t_5).\" That text appears to come from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a passage that is not on this page: 'The relationship between the sequence of sub-graphs ... At t1, we see the birth of a single connected component ... (where ∞ is represented by'. The page starts at 'being at the top of the diagram)'. This text belongs to the previous page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'being at the top of the diagram). At t2, ...'. The extraction starts earlier. It adds 'The relationship between the sequence of sub-graphs and the persistence diagram is as follows. At t1, we see the birth of a single connected component, which has infinite life and corresponds to the point (t1, ∞) in the diagram (where ∞ is represented by'. That text is not on this page and appears to come from the previous page. The rest of the extraction matches the page: the two diagram formulas, the dimension 0 and dimension 1 discussion, Remark 4, section 2.4, and the two graph sequences with the Wasserstein distance definition. The section heading and remark are marked up reasonably, and the content and order are otherwise correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the Human Mesenchymal Stem Cells paragraph past the end of the page. The page stops at 'low glucose DMEM (Gibco,'. Everything from '#1885-023) supplemented with 10% FBS...' to '...extensively washed with PBS.' is not on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page through the first sentence of section 3.1, which ends at 'low glucose DMEM (Gibco,'. The body text, equation (1), the set definitions, the cost matrix, the W_p formula and the headings all match. After that point the extraction keeps going, with the rest of the hMSC paragraph (supplements, flasks, seeding, fixation, permeabilization). None of that text is on this page, so it is spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('Adult human mesenchymal stem cells (hMSCs) were purchased from Lonza ... in low glucose DMEM (Gibco,'). The page itself begins at '#1885 – 023) supplemented'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page, after '...(AHF, F46-008)) for the'. It adds 'stained nucleus and actin, respectively. Since the cellular outline ... complete the data set for each cell.', which is from the next page."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at '#1885 – 023) supplemented with 10% FBS...'. The extraction starts earlier, with the sentence 'Adult human mesenchymal stem cells (hMSCs) were purchased from Lonza ... low glucose DMEM (Gibco,', which is not on this page. The page ends mid-sentence at '...for the'. The extraction goes on past that point with 'stained nucleus and actin, respectively. Since the cellular outline ... for each cell.', which is not on this page either. The middle sections match: HeLa cells, the coverslip treatment, the staining sections and the section headings. Only the start and end are wrong. The extraction also keeps the HEPES/sulfo-SANPAH text in the same paragraph, which is only a minor difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on the page: 'The fixed hMSCs were imaged on an inverted fluorescence microscope ... (AHF, F46-008)) for the'. The page starts at 'stained nucleus and actin, respectively.', so the start of the first sentence is spurious and the sentence is left unfinished."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on the page: 'The is a bottom-up approach ... a key element is to define the distance between two clusters. When two clusters A and B are sets of elements ... Four common choices of linkage are:'. The page ends at 'or HCA.'"
+        },
+        {
+          "kind": "other",
+          "description": "The unresolved references that render as '??' on the page (in 'see Definition 1 and ??' and 'see ??') are replaced by \\Cref and \\ref macros and a section label. The numbering of 'Remark 5' and the section numbers 3.5–3.7 are also omitted."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'stained nucleus and actin, respectively. Since the cellular outline...'. The extraction instead begins with a paragraph about hMSCs imaging (Zeiss AxioObserver, 20x objective, Andor Zyla camera, filter sets) that is not on this page. The page ends after 'The clustering of the cells is then performed using the agglomerative hierarchical clustering analysis, or HCA.' The extraction continues past that point with text that is not on the page: 'The is a bottom-up approach...', the cluster-distance definition and 'Four common choices of linkage are:'. The middle sections (3.5, 3.6, Remark 5, 3.7) match the page. The extraction uses raw LaTeX commands such as \\subsection, \\href, \\cite, \\Cref and \\begin{remark}, which is acceptable notation. It also drops the section numbers, the 'Remark 5' label and the unresolved '??' references, but these are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page (it appears to come from the previous page): 'Clustering is the task of regrouping cells...', 'We use the 2-Wasserstein distance... \\Cref{sec:wd}', and 'The clustering of the cells is then performed using the agglomerative hierarchical clustering analysis, or HCA.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Algorithm steps 2), 3) and 4) are in the extraction, but the page ends after step 1). They appear to come from the next page."
+        }
+      ],
+      "analysis": "The page starts at 'The is a bottom-up approach...'. The extraction begins with two sentences that are not on this page: 'Clustering is the task of regrouping cells...' and 'We use the 2-Wasserstein distance... see \\Cref{sec:wd}. The clustering of the cells is then performed...'. The page ends after step 1) of the algorithm, but the extraction also includes steps 2), 3) and 4), which are not on this page. The middle part matches the page: the linkage definitions, the formulas, the paragraph on linkage choice, and the purity paragraph. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "List item 1 (\"First, we choose a seed, S_1 ... O={S_1}\") is in the extraction but not on this page. The page starts at item 2, so this is carried over from the previous page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts at list item 2. The extraction begins with item 1 (\"First, we choose a seed, S_1...\"), which is not on this page. Everything else matches the page: items 2–4, the purity paragraph and equation, the \"Results and discussion\" section, and subsection 4.1. The LaTeX cross-references stand in for the page's \"??\" and figure numbers, which is acceptable. The section heading is present, and no content is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page text. After 'cut the associated' it adds 'dendrogram to obtain four clusters... A (red, 86 elements)... purity score... Table/Figure references'. None of this is visible on page 14, which stops mid-sentence."
+        }
+      ],
+      "analysis": "The page has two figure placeholders with captions (Fig 3, Fig 4), then three paragraphs. The third paragraph ends mid-sentence at 'We start with the average linkage scheme and cut the associated'. The extraction matches the captions and the first two paragraphs. It also matches the third paragraph up to that point. After that, it continues with text that is not on this page. That text starts 'dendrogram to obtain four clusters. These four clusters are referenced as A (red, 86 elements)...' and runs through the purity score discussion and the mention of the table and the cluster examples figure. It most likely comes from the next page. The page's '(see ?? )' appears in the extraction as a resolved cross-reference, which is only a markup difference. The LaTeX markup (\\Cref, \\cite) is raw source, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. It runs from 'The clustering of the set X1 without the outlier X1-015, identifies subgroups...' to '...cut the associated dendrogram to obtain four clusters.' and appears to come from the previous page. The page's paragraph starts at 'dendrogram to obtain four clusters.'"
+        }
+      ],
+      "analysis": "The page has the Fig 5 placeholder and caption, then one paragraph that begins mid-sentence with 'dendrogram to obtain four clusters.' The extraction gets the caption and the paragraph from 'These four clusters are referenced...' onward right. But before that it adds a long passage that is not on this page. That passage runs from 'The clustering of the set X1 without the outlier X1-015...' to '...cut the associated'. It seems to come from the previous page. The page's paragraph also starts at 'dendrogram to obtain four clusters.', which the extraction does not reproduce as written. Cross-references are rendered as LaTeX commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the paragraph past the last line on the page ('Their purity score is high with'). It adds text that is not on the page: 'the exception of the single linkage scheme, but this could just be anecdotal... The cells in cluster C ... Haaster et al.'"
+        }
+      ],
+      "analysis": "The table values and both captions match the page. Page-specific labels such as 'Table 1' and 'Fig 6' are replaced by LaTeX caption commands, which is acceptable. The body paragraph matches the page up to 'Their purity score is high with'. The page ends at that point. The extraction goes on for several more sentences: 'the exception of the single linkage scheme... spindle-shaped... cluster C ... FC subpopulation by Haaster et al.'. That text is not on this page and belongs to the next one.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph that is not on this page ('As mentioned above, cluster D (purple) is visually homogeneous...' through 'Their purity score is high with'). It comes from the previous page. The page begins mid-sentence at 'the exception of the single linkage scheme'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('...but there were only 7 cells.'). It adds 'In cluster C the cells are more heterogeneous... identical experimental conditions.', which belongs to the next page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'the exception of the single linkage scheme...' and ends with 'Visually, the cells in cluster A are elongated, but there were only 7 cells.' The extraction adds a full paragraph at the start that is not on this page. It runs from 'As mentioned above, cluster D...' to 'Their purity score is high with'. It also adds text after the page's last sentence: 'In cluster C the cells are more heterogeneous...' through 'same time point and identical experimental conditions.' The middle section matches the page: the subsection heading, the Y1 paragraphs, the figure caption, and the clustering paragraphs. The extraction uses LaTeX source commands (\\Cref, \\cite, \\caption) where the page shows rendered references, '??' and figure numbers. That is a notation difference and is acceptable. The figure placeholder is omitted, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'In \\Cref{fig:Y1-cluster-examples}, we provide example cells for each of the four clusters... Visually, the cells in cluster A are elongated, but there were only 7 cells.' This comes from the previous page. The page itself begins at 'In cluster C the cells are more heterogeneous'."
+        }
+      ],
+      "analysis": "The page starts with 'In cluster C the cells are more heterogeneous...' and ends with 'identical experimental conditions.' It then shows a figure placeholder and the Fig 8 caption. The extraction begins with a paragraph that is not on this page: 'In \\Cref{fig:Y1-cluster-examples}, we provide example cells ... Visually, the cells in cluster A are elongated, but there were only 7 cells.' That paragraph comes from the previous page. The rest of the extraction matches the page text from 'In cluster C' onward. The caption matches. The extraction uses a raw \\caption command and \\cite{MATLAB} where the page shows 'Fig 8.' and the reference [28], which is acceptable markup. The extraction also lacks the 'Fig 8.' label, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction includes text that is not on this page. The page ends at 'It is intrinsic', but the extraction continues with 'to this procedure that hMSCs are a heterogeneous cell population... good indicator of this discrete variability in the hMSC morphology.' This is content from the next page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The captions are left as raw LaTeX with unresolved \\Cref and \\cite commands. The 'Table 2.' and 'Fig 9.' labels are missing, and the reference numbers shown on the page (Figure 8, [27]) are not rendered."
+        }
+      ],
+      "analysis": "The table values and headers match the page, including the 'pruple' typo, which is on the page too. Both captions and the section heading are present. The body text matches up to 'It is intrinsic' at the bottom of the page. The extraction then continues with text that is not on this page: 'to this procedure that hMSCs are a heterogeneous cell population...' through 'good indicator of this discrete variability in the hMSC morphology.' This text comes from the next page. The extraction also keeps raw LaTeX captions with unresolved \\Cref and \\cite commands, and it omits the Table 2 and Fig 9 labels. These are minor. The figure placeholder is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'Application of our method on hMSCs identified (at least) four different sub-populations in our sample.' and 'hMSCs are primary cells that are harvested from the bone marrow of patients and selected due to well-known surface markers. It is intrinsic'. The page begins at 'to this procedure that...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('ellipticity,'). It adds 'curvature of the contours, and those coming from conformal geometry... We will explore this in further studies.', which is on the next page, along with the rest of that paragraph."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'to this procedure that hMSCs are a heterogeneous cell population...'. The extraction instead begins with two sentences that are not on this page: 'Application of our method on hMSCs identified (at least) four different sub-populations...' and 'hMSCs are primary cells that are harvested... It is intrinsic'. The page also ends mid-sentence at 'such as cell area, aspect ratios, ellipticity,'. The extraction carries on past that point with 'curvature of the contours... We will explore this in further studies.', which comes from the next page. The rest matches the page: the HeLa paragraph, the Conclusion heading, the bullet list and the closing paragraphs. Citations and figure references appear as raw LaTeX commands (\\cite, \\Cref) rather than rendered text, but that is a notation choice.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page: 'There are many morphometric parameters that could have been included ... aspect ratios, ellipticity,'. This text is not visible on this page, which starts at 'curvature of the contours'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The References section is missing. This includes the heading and reference entries 1-7 (Engler et al. through Zhou et al.)."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'curvature of the contours, and those coming from conformal geometry...'. The extraction adds an opening sentence and part of the next that are not on this page: 'There are many morphometric parameters ... ellipticity,'. The Data Availability and Acknowledgments sections match the page. The page also has a References heading and entries 1-7, and the extraction omits all of them.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 23,
+    "extracted": 21,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 21,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

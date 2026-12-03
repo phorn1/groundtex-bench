@@ -1,0 +1,28 @@
+Assume again that we want to show conjugate cancellation for
+ \((\alpha,\beta)\in\mathcal{F}_{q}(m)\times\mathcal{F}_{q}(m)\)for a
+ \(\phi\)-product given by \[\phi(X,Y)=\sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^{i}Y^{j}=\sum_{i=0}^{m-1} \chi_{i}(Y)X^{i}=\sum_{j=0}^{n-1}\psi_{j}(X)Y^{j}\in\mathbb{F}_{q}[X,Y].\]  –Berlekamp matrix
+ \(A\in\mathbb{F}_{q}^{m\times m}\)(see e.g., [18, Chapter 14.8]) is the matrix representation of the Frobenius automorphism in the ordered \(\mathbb{F}_{q}\)-basis \((1,\alpha,\dots,\alpha^{m-1})\)of
+ \(\mathbb{F}_{q^{m}}\). Let \(x_{j}\in\mathbb{F}_{q}^{m}\)be the representation of \(\psi_{j}(\alpha)\)in that basis.
+ Clearly, \[x_{j}=(c_{0j},c_{1j},\dots,c_{m-1,j})^{T}.\]  The equation \(\psi_{j}(\alpha)^{q^{d}}=\psi_{j}(\alpha)\)holds if and only if
+ \(A^{d}x_{j}=x_{j}\). Collecting the coefficients of \(\phi\) into the matrix \(C_{\phi}=(c_{ij})_{ij}\in\mathbb{F}_{q}^{m\times n}\), the \(j\)-th column of \(C_{\phi}\)is given by \(x_{j}\). Therefore, the equation
+ \((A^{d}-I)C_{\phi}=0\)holds if and only if all
+ coefficient polynomials \(\psi_{j}(X)\)satisfy
+ \(\psi_{j}(\alpha)\in\mathbb{F}_{q^{d}}\). Analogously let \(B\) the \(n\times n\)Petr–Berlekamp matrix with respect to the ordered basis
+ \((1,\beta,\dots,\beta^{n-1})\). With
+ this, the following proposition is an immediate consequence of Theorem 3.6. 
+
+Proposition
+ _ Let_ \(m,n\)_ be integers with_ \(\gcd(m,n)=1\)_ and_ \(\phi,C_{\phi},A,B\)_ be de-_ _fined as above. Then the_ \(\phi\)_-product satisfies conjugate cancellation on the conjugates_ _of_ \(\alpha\)_ and_ \(\beta\)_ if and only if_ 
+
+\((A^{m/p}-I)C_{\phi}\neq 0\)_ for all prime divisors_ \(p\)_ of_ \(m\)_,_ \((B^{n/p}-I)C_{\phi}^{T}\neq 0\)_ for all prime divisors_ \(p\)_ of_ \(n\)_._ 
+
+**Example 3.10.**  Let \(q=3\). We want to construct irreducible polynomials from
+ \(f=x^{4}+x^{2}+2\)and
+ \(g=x^{3}+2x+1\). This leads to the Petr
+ –Berlekamp matrices
+ \[A=\begin{pmatrix}1&0&2&0\\ 0&0&0&2\\ 0&0&2&0\\ 0&1&0&0\end{pmatrix}\quad\text{and}\quad B=\begin{pmatrix}1&2&1\\ 0&1&1\\ 0&0&1\end{pmatrix}.\]  Now we may choose any suitable \(\phi\)-product. For this example we choose \[\phi(z_{1},z_{2})=z_{1}^{2}+z_{2}^{2}+z_{1}+2z_{2}.\]  The corresponding coefficient matrix is given by \[C_{\phi}=\begin{pmatrix}0&2&1\\ 1&0&0\\ 1&0&0\\ 0&0&0\end{pmatrix}.\]  Since \(n=3\)is a prime, there are no subfields except the base field
+ \(\mathbb{F}_{3}\). We have \((B^{1}-I)C_{\phi}^{T}\neq 0\). For
+ \(m=4\)we need to test for the subfield of size
+ \(3^{2}\). By checking \[(A^{2}-I)C_{\phi}=\begin{pmatrix}0&0&0\\ 1&0&0\\ 0&0&0\\ 0&0&0\end{pmatrix}\neq 0\]  we can confirm that \(\phi\) satisfies conjugate cancellation on \(\{\alpha,\alpha^{3},\alpha^{9}\}\times\{\beta,\beta^{3},\beta^{9},\beta^{27}\}\). A direct computation yields the irreducible polynomial \[f\diamond_{\phi}g=x^{12}+x^{11}+x^{10}+x^{8}+2x^{7}+x^{6}+x^{5}+x^{3}+2x^{2}+x +2.\]  On the other hand, if we use the product \(\zeta(z_{1},z_{2})=z_{1}^{2}+z_{2}^{2}+2z_{2}\)we get
+ \((A^{2}-I)C_{\zeta}=0\), so the product does not satisfy conjugate cancellation. Indeed, we see
+ that \[f\diamond_{\zeta}g=(x^{6}+2x^{5}+x^{3}+x^{2}+2x+1)^{2}\]  

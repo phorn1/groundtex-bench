@@ -1,0 +1,85 @@
+{
+  "markdown": "out/papers/2404.14434/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 1,
+    "wrong_text": 4,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author name 'Niccolò' is rendered as 'Niccolo' (diacritic lost)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Author name 'Müller' is rendered as 'Muller' (diacritic lost)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Affiliation 'AGH University of Kraków' is rendered as 'Krakow' (diacritic lost)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The final sentence is missing its closing period after 'repository'."
+        }
+      ],
+      "analysis": "The structure and reading order match the page: title, authors, affiliations, abstract, index terms, section 1, and section 2.1. The body text matches, apart from small differences. The extraction drops diacritics in the author names and in one affiliation: the page has 'Niccolò' and 'Müller', and 'AGH University of Kraków'. The extraction also omits the final period after 'repository'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes large amounts of body text that is not on this page: the configuration paragraph, the Software architecture section, the Availability & Usage section, and the '3 Illustrative examples' and 'Preprocessing' headings and paragraphs. The page shows only figures and captions. There is also a stray leading '.'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The captions are out of order. Figure 4 comes first, then Figure 2, then Figure 3, but the page shows Figure 2, Figure 3, Figure 4 from top to bottom."
+        }
+      ],
+      "analysis": "The page image holds only three figures (the Figure 2 pipeline diagram, the Figure 3 preprocessing example, the Figure 4 initial alignment example), their captions, and the page number 3. The extraction has none of that layout. It starts with a stray '.' and then gives pages of body text: the configuration paragraph, the Software architecture section, Availability & Usage, and the '3 Illustrative examples' heading with a Preprocessing subsection. None of this text appears on the page, so it is spurious. The three captions are present, but in the order Figure 4, Figure 2, Figure 3, whereas the page shows 2, 3, 4. The captions use 'Figure N:' where the page has 'Figure N.', a minor difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 2,
+    "not_extracted": 4
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 2,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

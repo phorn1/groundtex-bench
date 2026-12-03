@@ -1,0 +1,49 @@
+are partitions of the vector \(\varphi_s\) and matrix \(\Psi_s\), corresponding to random sub vectors \(\bar{y}_t\) and \(\bar{y}_t^c\) of the random vector _y_. Then, due to Battulga (2024b), a distribution of the random vector \(\bar{y}_t^c\) is given by
+
+\(\bar{y}_t^c|\pi_\beta,\Sigma_\beta,s,\mathcal{F}_t\sim\mathcal{N}\big(\Psi_{22,\bar{s}_t^c}^{-1}\big(\varphi_{2,\bar{s}_t^c}-\Psi_{21,\bar{s}_t^c}\bar{y}_t\big),\Psi_{22,\bar{s}_t^c}^{-1}\Sigma_{\bar{s}_t^c}(\Psi_{22,\bar{s}_t^c}^{-1})'\big),\)(129)
+
+where \(\Sigma_{\bar{s}_t^c}=\text{diag}\{\Sigma_{s_{t+1}},\dots,\Sigma_{s_T}\}\) is an \(([n(T-t)]\times[n(T-t)])\) block diagonal matrix, corresponding to the regime vector \(\bar{s}_t^c\). Thus, a simulation method that generate the vector of endogenous variables \(\bar{y}_t^c(\ell)\) for given \(\pi_{\bar{s}_t(\ell)}(\ell)\), \(\Sigma_{\bar{s}_t(\ell)}(\ell)\), \(s(\ell)\), and F_<sub>t</sub>_ as follows:
+
+• generate \(\bar{y}_t^c(\ell)\) from \(\mathcal{N}\big(\Psi_{22,\bar{s}_t^c(\ell)}^{-1}\big(\varphi_{2,\bar{s}_t^c(\ell)}-\Psi_{21,\bar{s}_t^c(\ell)}\bar{y}_t\big),\Psi_{22,\bar{s}_t^c(\ell)}^{-1}\Sigma_{\bar{s}_t^c(\ell)}(\ell)\big(\Psi_{22,\bar{s}_t^c(\ell)}^{-1}\big)'\big),\)
+
+where the matrix \(\Psi_{22,\bar{s}_t^c(\ell)}\) and vector \(\varphi_{\bar{s}_t^c(\ell)}-\Psi_{21,\bar{s}_t^c(\ell)}\bar{y}_t\) are given by
+
+\(\Psi_{22,\bar{s}_t^c(\ell)}:=\left[\begin{array}{ c c c c c c c }
+I_n & 0 & \dots & 0 & \dots & 0 & 0 \\
+-A_{1,s_{t+2}(\ell)} & I_n & \dots & 0 & \dots & 0 & 0 \\
+\vdots & \vdots & \dots & \vdots & \dots & \vdots & \vdots \\
+0 & 0 & \dots & -A_{p-1,s_{T-1}(\ell)} & \dots & I_n & 0 \\
+0 & 0 & \dots & -A_{p,s_T(\ell)} & \dots & -A_{1,s_T(\ell)} & I_n
+\end{array}\right]\) (130)
+
+and
+
+\(\varphi_{2,\bar{s}_t^c(\ell)}-\Psi_{21,\bar{s}_t^c(\ell)}\bar{y}_t:=\left[\begin{array}{ c }
+A_{0,s_{t+1}(\ell)}\psi_{t+1}+A_{1,s_{t+1}(\ell)}y_t+\cdots+A_{p,s_{t+1}(\ell)}y_{t+1-p} \\
+A_{0,s_{t+2}(\ell)}\psi_{t+2}+A_{2,s_{t+2}(\ell)}y_t+\cdots+A_{p,s_{t+2}(\ell)}y_{t+2-p} \\
+\vdots \\
+A_{0,s_{T-1}(\ell)}\psi_{T-1} \\
+A_{0,s_T(\ell)}\psi_T
+\end{array}\right]\) (131)
+
+and they are obtained from the vector \(\pi_{\bar{s}_t^c(\ell)}(\ell)\). It should be noted that traditional methods that generate the vector \(\bar{y}_t^c\) are based on an iterative method for _y_<sub>_t_+1</sub>_,...,y<sub>T</sub>_ by generating \(\xi_{t+1},\dots,\xi_T\), see Karlsson (2013). As a result, if _T_-_t_ is large, the simulation method reduces the computational burden that generates the random vector \(\bar{y}_t^c\) as compared to the traditional algorithms.
+
+## 3.2.2 Importance Sampling Method
+
+Now, we consider the importance sampling method for the Bayesian MS-VAR process. We estimate a probability of a rare event, corresponding to the endogenous variables by the important sampling method. In the importance sampling method, one changes the real probability measure P. The new probability measure \(\tilde{\mathbb{P}}\) must be chosen that the rare event more frequently comes from than the real probability measure P. Let \(f(y,\pi_\hat{s},\Sigma_\hat{s},s,\mathsf{P}|\mathcal{F}_0)\) and \(\tilde{f}(y,\pi_\hat{s},\Sigma_\hat{s},s,\mathsf{P}|\mathcal{F}_0)\) be joint density functions under the real probability measure P and new probability measure \(\tilde{\mathbb{P}}\), respectively, for given initial information F<sub>0</sub> and
+
+\(L=L(y,\pi_\hat{s},\Sigma_\hat{s},s,\mathsf{P}|\mathcal{F}_0)=f(y,\pi_\hat{s},\Sigma_\hat{s},s,\mathsf{P}|\mathcal{F}_0)/\tilde{f}(y,\pi_\hat{s},\Sigma_\hat{s},s,\mathsf{P}|\mathcal{F}_0)\) (132)
+
+be the likelihood ratio. Let us choose density functions that corresponds to the new probability measure \(\tilde{\mathbb{P}}\) by
+
+\(\tilde{f}(\bar{y}_t,\Sigma_\hat{s},s,\mathsf{P}|\mathcal{F}_0)=f(\bar{y}_t,\Sigma_\hat{s},s,\mathsf{P}|\mathcal{F}_0),\) (133)
+
+if \(s_u\in\gamma\), then
+
+\(\tilde{f}(\pi_\hat{s}|\Sigma_\hat{s},s,\mathsf{P},\mathcal{F}_t)=f(\pi_\hat{s}|\Sigma_\hat{s},s,\mathsf{P},\mathcal{F}_t)=f(\pi_\hat{s}|\Sigma_\hat{s},s,\mathcal{F}_t)\)<br>
+\(\big/\frac{1}{(2\pi)^{nd}|A_{s_u}|^{1/2}}\mathrm{exp}\big\{-\frac{1}{2}\big(\pi_{s_u}-A_{s_u}b_{s_u}\big)'A_{s_u}^{-1}\big(\pi_{s_u}-A_{s_u}b_{s_u}\big)\big\}\)<br>
+\(\times\frac{1}{(2\pi)^{nd}|A_{s_u}|^{1/2}}\mathrm{exp}\big\{-\frac{1}{2}\big(\pi_{s_u}-A_{s_u}b_{s_u}-\theta_{s_u}A_{s_u}(\mathsf{Y}_u\otimes I_n)z_u\big)'\)(134)
+
+\(\times A_{s_u}^{-1}\big(\pi_{s_u}-A_{s_u}b_{s_u}-\theta_{s_u}A_{s_u}(\mathsf{Y}_u\otimes I_n)z_u\big)\big\}\)
+
+21

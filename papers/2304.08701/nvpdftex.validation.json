@@ -1,0 +1,394 @@
+{
+  "markdown": "out/papers/2304.08701/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 0,
+    "wrong_text": 36,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The title, authors, affiliations, abstract, keywords, the Introduction heading and both paragraphs match the page text. The line-break hyphenation in 'Multi-variate' is correctly joined as 'Multivariate'. The page number is included, which is optional. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "The extraction's text matches the page: both body paragraphs, the Example 1 paragraph, the Figure 1 caption, the closing paragraph and the page number. The only oddity is the Example 1 markup, which mixes HTML <sub> and <sup> tags into italic text. That is an acceptable way to show sub- and superscripts. The three-panel figure is represented by a graphics placeholder, which is allowed. I found no missing or spurious content and no reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction to the page paragraph by paragraph. The text matches the page, including the intro paragraphs, the section outline, the Section 2 heading and the final line. The small differences are only formatting: \"quantitative- qualitative\" has a stray space where the page has \"quantitative-qualitative\" broken across a line, and the math is marked up differently but equivalently. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The bold Greek symbols η (eta) and β (beta) are replaced throughout by the invalid macro \\unknown, for example in \\unknown^{(1)}, \\unknown^{(2)} and \\unknown=(\\eta_1,...). Equations (1)-(5) and the inline text therefore lose the parameter symbols, and η and β cannot be told apart."
+        }
+      ],
+      "analysis": "The text, equation order and structure match the page, including the original's typo y=(y_i,...,y_n). The one systematic problem is that every Greek bold symbol for η and β is written as the undefined macro \\unknown. This happens in equations (1)-(5) and in the inline text. It does not render, and it makes η, β^(1) and β^(2) indistinguishable. Other differences are minor: \"probability\" runs into \\pi with no space, and f(x) in the Y|Z=1 distribution is not bold.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Greek symbols β (β^(1), β^(2), β^1, β^2, β^(i)) and η are replaced throughout by the literal token \\unknown, in the text and in equations (6)-(9). The parameters are unrecognizable and the LaTeX is invalid."
+        }
+      ],
+      "analysis": "The prose, section headings, equation numbers and equation structure match the page in content and reading order. The extraction replaces every Greek symbol β and η with the placeholder \\unknown. This happens in the opening paragraph, in equations (6) to (9), and in the sentences about the posterior distributions and the noninformative prior. As a result the math is unreadable and the parameter names are lost. Other differences are minor: operator names such as log and det are italicised instead of upright, and the Appendix A1 reference is plain text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The bold Greek η is replaced throughout by the undefined macro \\unknown in equations (10), (11), (12), the Fisher information formulas, W_0, W_1, and the surrounding text. The formulas do not render, and the symbol is wrong."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The parameters β^(1) and β^(2) in the last paragraph are written as \\unknown^{(1)} and \\unknown^{(2)}. The symbol is wrong, because β is conflated with η."
+        }
+      ],
+      "analysis": "The text, equations, theorem, and reading order match the page. The one defect is that every occurrence of the Greek symbols η and β is written as the undefined macro \\unknown. This includes η in equations (10)–(12), in the Fisher information, in the π(x_i, η) terms, and in the text 'given values of η'. It also includes β^(1) and β^(2) in the last paragraph, which the page shows as bold β. The extraction therefore does not carry the correct symbols, and the formulas will not render. The remaining content (W_0 = W_1W_2, the nonsingularity statements, equation numbers) is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The symbol η is rendered as the undefined LaTeX macro \\unknown throughout, in the text and in equations (14)-(17). Examples are π(x_i,\\unknown), 'finitely bounded \\unknown' and the π_min and π_max definitions. The page shows η, so the math is garbled and will not render."
+        }
+      ],
+      "analysis": "The text, equations (13)-(17), propositions and page number match the page in content and reading order. The one defect is that every occurrence of the symbol η (eta) is written as the undefined macro \\unknown, for example in π(x_i, \\unknown). The page shows η in each of these places, so the extraction gives a non-existent command in place of the symbol. The ceiling brackets, the max expressions and the conditions in (16) and (17) are otherwise faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Greek symbols (η, β^(1), β^(2)) are replaced by the unrenderable placeholder \\unknown throughout, e.g. 'Let \\unknown=(1,1)'' and '\\unknown^{(1)}\\sim N(...)'. The parameter names are lost and the math is garbled."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Stray emphasis underscores around commas in 'x=-1_,_0_,_1' and 'i=1_,2', which the page does not show."
+        }
+      ],
+      "analysis": "The text, equations (18) and (19), numerical values (n1≥2, n2≥4, n3≥7 for κ=0.5; n1≥5, n2≥9, n3≥20 for κ=0.9; m=50, q=22; n0≥7 and n0≥1), section headings and reading order all match the page. The extraction renders the Greek symbols η, β^(1), β^(2) and β as the placeholder \\unknown, which is not valid LaTeX and does not show the real symbols. These symbols appear in the κ/η text, the prior statements and the prior distributions. The stray underscores in '-1_,_0_,_1' also add emphasis markup that the page does not show.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Greek symbols η and β are replaced by the invalid LaTeX token \\unknown in all formulas and inline math (Eq. 20–25, Proposition 3, Theorem 2, prose). The math is garbled and the two different symbols can no longer be told apart."
+        }
+      ],
+      "analysis": "The text and equations match the page in order and content: Eq. 20–25, Proposition 3, Theorem 2, and the closing paragraph are all present. The one defect is that the Greek symbols η and β are rendered as the invalid LaTeX command \\unknown throughout the extraction. This affects Eqs. 20–25, Proposition 3, Theorem 2 and the prose. For example, η ~ D(s,b) appears as \\unknown\\sim D(s,b), and the (β^(1),β^(2),η) tuple appears as (\\unknown^{(1)},\\unknown^{(2)},\\unknown). These symbols are unreadable and the math does not render.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Greek symbols η and β (with superscripts and subscripts) are replaced by the undefined macro \\unknown throughout. This affects 'η to be finitely bounded', E_η, p(β_1), p(β_2), β^(1), β^(2), p(η), β^(i), and 'let β be the unknown coefficients ... β ~ N(0, τ²R)'. The notation is unreadable and η and β can no longer be told apart.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The text, headings and display formula of page 10 are all present and in the right order. The extraction replaces every Greek symbol (η and β, including β^(1), β^(2), β_1, β_2 and β^(i)) with an undefined \\unknown macro, so these symbols are lost. The page shows η in the E_η expectations, the prior p(η), 'finitely bounded η' and so on, and β in the priors and the correlation-matrix discussion. Apart from that, the extraction matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Psi_j correlation matrix symbol is rendered as the undefined macro \\unknown_j in the Kronecker-product sentence, eq. 27, eq. 28 and eq. 30, instead of \\Psi_j."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The binomial coefficient is written as \\genfrac(){pt}{2}{p}{2}, with an invalid thickness argument, instead of \\binom{p}{2}. The inline expressions \\beta_ji and \\beta_jj run the index and the following variable together."
+        }
+      ],
+      "analysis": "The text content matches the page and is in the right order. Equations 26–30 and the final tau^2 formula are all present. The one real defect is that the Psi_j correlation matrix symbol is replaced by the undefined macro \\unknown_j in several places: the Kronecker-product sentence, eq. 27, eq. 28 and eq. 30 (both matrices). The \\genfrac(){pt}{2}{p}{2} binomial uses an invalid thickness argument. The inline \\beta_ji and \\beta_jj run the index and the following variable together, which is a minor spacing problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Ψ_j in the formula for R is rendered as `\\unknown_j`, which is not valid notation and loses the symbol."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "β^(1) and β^(2) are rendered as `\\unknown^{(1)}` and `\\unknown^{(2)}`, so the symbols are lost."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "η is rendered as `\\unknown` throughout Section 5 and in the Q(X|η) formula, and in the η-sampling sentence and the π(x,η) expression."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'lower- order' has a stray space after the hyphen; the page reads 'lower-order'."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order. The sections, the Q(X|η) formula and the paragraphs are all present. However, several Greek symbols are replaced by an undefined `\\unknown` macro. These are Ψ_j in the R formula, β^(1) and β^(2), and η in the running text and the Q formula. Also, 'lower- order' has a stray space after a line-break hyphen; the page reads 'lower-order'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The interval '[0.15,0.85]' is garbled with stray underscores: '[0_._15_,_0_._85]'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The vector η is replaced by the invalid macro '\\unknown' throughout. This affects Q(X|η), π(x_i,η) and the equations (31) and (32), and the text after them that repeats Q(X|η), so the formulas are not valid or faithful."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'point- exchange' has a whitespace artifact left over from the line-break hyphen. The page shows 'point-exchange'."
+        }
+      ],
+      "analysis": "The page text and equations (31) and (32) are all present and in the right order. Two problems stand out. First, the interval \"[0.15, 0.85]\" in the first line is garbled with stray underscores. Second, every instance of the vector η in Q(X|η), π(x_i,η) and similar expressions is rendered as the invalid macro \\unknown. A minor point: \"point- exchange\" has a stray space after the line-break hyphen.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The symbol η is replaced by the undefined LaTeX macro \\unknown in many places, including π(x,\\unknown), Q(X|\\unknown), p(\\unknown), \\unknown_j and 'every \\unknown sample'. The page shows η, so the math is garbled and will not render."
+        }
+      ],
+      "analysis": "The text, structure and reading order match the page. Algorithm 1, the continuation paragraph, Section 5.2, Algorithm 2, the following paragraph and Section 6 all appear in the right order. The one problem is the Greek letter η. The extraction writes it as the undefined macro \\unknown throughout, for example in π(x,\\unknown), Q(X|\\unknown), p(\\unknown), \\unknown_j and \\unknown samples. The page shows η. The κ symbol is correct. The ζ symbol is also correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "The extraction matches the page text, the three-line Q(d|η) formula, the Figure 3 caption, the section 6.2 heading and the page number. The only difference is the placeholder \\unknown in place of η, which is a rendering artifact of the math. It appears consistently, so η is still identifiable. The formula's f(x_i)' with a non-bold f in the first line also matches the page. The graphics are represented by a placeholder, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The bold Greek η is rendered as the undefined macro \\unknown (in the caption and in several places in the text) instead of \\boldsymbol{\\eta}, so the symbol is garbled."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Stray emphasis underscores split the numbers and punctuation in the prior ranges and fractions: 'Uniform[1_,_5]', 'Uniform[-1_,_1]', 'Uniform[-0_._3_,_0_._3]', '2_/_3', '1_/_3', '_B_=500', '_q_=21'. The page shows plain math with no such markup."
+        }
+      ],
+      "analysis": "The page text matches the extraction in content and order. The figure placeholder, caption, paragraphs and page number are all present. The problems are in markup. Every occurrence of the vector η is rendered as the undefined macro \\unknown, so the symbol is lost. Several numeric and math fragments have stray italic underscore markup (e.g. 1_,_5, -0_._3_,_0_._3, 2_/_3, B=500) that the page does not show. Math in the same text is inconsistent, with some of it in plain italics and not LaTeX.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In the Figure 6 caption, the bold Greek letter eta (𝜼) is rendered as the invalid LaTeX macro \\(\\unknown\\), so the symbol is garbled."
+        }
+      ],
+      "analysis": "The page has two figures with captions and the page number 19. The extraction's Figure 5 caption matches the page. The Figure 6 caption has the right structure, but the symbol in 'for different η's' is rendered as the invalid macro \\(\\unknown\\). The page shows a bold eta (η). The graphics are represented by placeholders, which is acceptable. Nothing else is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The symbols η, β^(1) and β^(2) are replaced by an unrenderable `\\unknown` macro everywhere. This includes the heading, the prior, the posterior, E_η, Q(X|η) and the sentence 'prior variance and correlation of η, β^(1), and β^(2)'. In that sentence three distinct symbols all become `\\unknown`, with the superscripts misplaced."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order, and no paragraphs are missing. The problem is the Greek symbols. The page shows η, β^(1) and β^(2) throughout. The extraction replaces every one of them with an invalid `\\unknown` macro. This hits the heading 'Non-conjugate Prior for η', the prior N(0, τ0²R0), the posterior p(η|z), the expectations E_η, the sentence listing η, β^(1) and β^(2), and Q(X|η). The distinction between η, β^(1) and β^(2) is lost, and the text does not render. Small things such as 'k\\>_1' and the stray emphasis markers are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Greek symbol η (eta) is replaced by the invalid token \\unknown in p(z|η), p(η) and all the W0 and W1 formulas. This is a garbled symbol and the LaTeX is not valid."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, headings, W matrices and references in the right order. The one real problem is the symbol η, which appears throughout. The page shows the bold Greek η in p(z|η), p(η) and every f(x)'η. The extraction renders it as the non-existent macro \\unknown, so the formulas won't render. A minor point is that the page's 'diag' is typeset upright, which the extraction also does. Other differences, such as 'Y |Z' spacing and '3- 54' versus '3–54', are trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "I compared all 17 reference entries on the page with the extraction. The authors, years, titles, journals, volumes and page ranges all match. The four URL lines are present and correct. The order is the same as on the page. Italics match the page, including the journal and book titles. The line-break hyphen in 'de-sign' was correctly joined to 'design'. The en-dashes in page ranges appear as plain hyphens, which is a trivial difference. The page number 22 is included, which is optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Wheeler reference: the version number is '1.1-7.' on the page, but the extraction reads '1.1-7.2.', which adds a spurious '2'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Woods and Van de Ven reference: the line-break hyphenation was kept as 'non- normal' with a space, where the page has 'non-normal'."
+        }
+      ],
+      "analysis": "The extraction matches the page on the reference order, authors, titles, journals, volumes and page ranges. There are two text errors. In the Wheeler entry the page reads 'R package version 1.1-7.', but the extraction reads '1.1-7.2.'. In the Woods and Van de Ven entry the page shows 'non-normal' split across a line break, and the extraction renders it as 'non- normal' with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Greek symbols β^(1), β^(2), β^(i) and η are all rendered as the undefined macro '\\unknown' throughout the derivation, the expectation formula and the Theorem 1 proof. The formulas are garbled and cannot be rendered correctly."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof square (□) after the expectation formula is missing."
+        }
+      ],
+      "analysis": "The extraction follows the page's structure and reading order: the appendix title, section A1, the 'Proof of (9)' derivation, the expectation form, and the start of the proof of Theorem 1. The main defect is that every Greek symbol for β^(1), β^(2), β^(i) and η is replaced by the undefined macro '\\unknown'. As a result the formulas are not valid and the symbols are unreadable, so the math is garbled. The end-of-proof square after the expectation formula is also missing, which is minor. The other formulas and the text match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The bold Greek η in π(x_i, η), E_{z|η}, E(Z_i|η) and similar expressions is written as the undefined macro \\unknown throughout. The symbol is garbled and the formulas will not render."
+        }
+      ],
+      "analysis": "The text and structure match the page: the g(t) derivation, the Jensen inequalities, 'So we have proved (12)', the Proof of Proposition 1 heading, and the final bound all appear in the right order. The one defect is that every occurrence of the parameter vector η is written as the invalid LaTeX macro \\unknown, so those formulas would not render correctly. The page also has a QED box and the cross-reference numbers (12), (13) and 1 are shown as links, but these are optional or cosmetic.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The symbol η (bold eta) is rendered as the undefined macro \\unknown in every formula, so the math is not valid or faithful."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'a < 1' is garbled as '_a\\<_1', with stray underscores and a backslash escape."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'n_i for i=1,...,m' is rendered with mixed HTML and Markdown markup ('_n<sub>i</sub>_', '_i_=1_,...,m_'). 'm>q' is rendered as '_m\\>q_' with a stray escape. Both are markup artifacts."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof square (QED symbol) after the necessary-condition formula is missing."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order. The equations match. Problems: the vector η is rendered as the undefined macro \\unknown throughout. The inline text 'a<1' is garbled as '_a\\<_1'. 'n_i' is written as '_n<sub>i</sub>_', and 'm>q' as '_m\\>q_', mixing markup with escapes. The end-of-proof square is missing, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In the second displayed equation, the extraction has \\unknown where the page shows the bold η: π(x_i, η)^{n_i}. This is a garbled symbol.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof square (□) after the last displayed formula is missing from the extraction.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "I compared the extraction with the page line by line. The equations and text match the page, with two exceptions. The first is a garbled macro, \\unknown, where the page shows the bold symbol η in π(x_i, η). The second is the end-of-proof square (□) after the last displayed formula, which the extraction leaves out. The rest of the content, including the 'Proof of Theorem 2' heading and the closing sentence, is present and in the right order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The symbol η in π(x_i, η) is rendered as the invalid macro \\unknown in all of the deletion-function equations. It should be \\boldsymbol{\\eta}."
+        }
+      ],
+      "analysis": "The page shows the end of a concavity proof, then the proof of the deletion function (31), then a heading for shortcut formulas. The extraction follows the same order and covers all the equations. The one defect is that the page shows η (boldface eta) in π(x_i, η) throughout, and the extraction writes \\unknown in its place. That is a garbled symbol, and it appears in every π term. All other content matches. This includes the end-of-proof boxes, which are optional, and the page number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The η argument of π(·,η) is rendered as the invalid LaTeX token \\unknown in most formulas (M_{i,-j}, G_0, det expansion, Δ_0, G_2, Δ_1, Δ_2). The symbol η is lost and the formulas will not render.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The opening inline math 'M_{i,-j}' is broken into mis-italicized markup, '**_M_**<sub>_i,_-_j_</sub>'. It has a stray comma and hyphen formatting, instead of a clean M_{i,-j}.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The structure and order match the page. The problem is in the math. Throughout the extraction, the parameter vector η inside π(x, η) is replaced by the invalid token \\unknown. This happens in the M_{i,-j} formula, G_0, the det expansions, Δ_0, G_2, Δ_1 and Δ_2. The extraction keeps \\eta only in G_1, so it is also inconsistent. The inline text 'M_{i,-j}' at the start is rendered with odd markup, with a stray comma and hyphen inside the italics and subscript. That markup is a minor garble. The end-of-proof squares are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The symbol η (eta) in π(x, η) is replaced by the invalid token \\unknown throughout the formulas: the a(x) definitions, the M_0^* expansion, and the M_1^* and M_2^* formulas. The result is garbled math that will not render."
+        }
+      ],
+      "analysis": "The page's structure and order are reproduced faithfully. This covers the proof heading, the S_i definitions, the M_0^* inversion, the a(x) notation, the matrix derivations, the M_1^*/M_2^* formulas and the A2 heading. The one defect is that every occurrence of the bold symbol η in the formulas is replaced by the invalid LaTeX token \\unknown. This makes the formulas garbled and unrenderable. The heading 'A2 Appendix A2. Table' is a reasonable rendering of the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 31,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 31,
+    "extracted": 28,
+    "not_extracted": 3
+  },
+  "judgment_counts": {
+    "clean": 5,
+    "flagged": 23,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

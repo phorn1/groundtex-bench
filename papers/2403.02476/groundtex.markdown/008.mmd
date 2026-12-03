@@ -1,0 +1,27 @@
+We will now argue that $\mathbb{E}[T_i] \leq O(\alpha\tau B), \forall i \in\{1,2,3,4\}.$ For $T_1$, observe that:
+
+$$\begin{aligned} T_1 &\leq\Vert\theta_t - \theta_{t-\tau} \Vert\Vert g_t(\theta_t) - \bar{g}(\theta_t) \Vert\\ & \leq\frac{1}{2\alpha\tau} \Vert\theta_t - \theta_{t-\tau} \Vert^2 + \frac{\alpha\tau}{2} \Vert g_t(\theta_t) - \bar{g}(\theta_t) \Vert^2 \\ &\leq\frac{1}{2\alpha\tau} \Vert\theta_t - \theta_{t-\tau} \Vert^2 + \alpha\tau\left( \Vert g_t(\theta_t) \Vert^2 + \Vert\bar{g}(\theta_t) \Vert^2\right)\\ &\overset{\eqref{eqn:nrmbnd}, \eqref{eqn:nrmbnd2}}\leq\frac{1}{2\alpha\tau} \Vert\theta_t - \theta_{t-\tau} \Vert^2 + O(\alpha\tau) \left( \Vert\theta_t-\theta^* \Vert^2 + \sigma^2 \right). \end{aligned}$$
+
+Now taking expectations on both sides of the above inequality, invoking Lemma 3, and using $d_t \leq B$, we conclude that $\mathbb{E}[T_1] \leq O(\alpha\tau B).$
+
+Next, for $T_3$, we have
+
+$$\begin{aligned} T_3 &\leq\Vert\theta_{t-\tau} - \theta^*\Vert\Vert g_t(\theta_t) - {g}_t(\theta_{t-\tau}) \Vert\\ &\overset{\eqref{eqn:Lipschitz}}\leq2 \Vert\theta_{t-\tau} - \theta^*\Vert\Vert\theta_t - \theta_{t-\tau} \Vert\\ &\leq\frac{1}{\alpha\tau} \Vert\theta_t -\theta_{t-\tau} \Vert^2 + \alpha\tau\Vert\theta_{t-\tau}-\theta^* \Vert^2. \end{aligned}$$
+
+Taking expectations on both sides of the above inequality and using Lemma 3 yields:
+
+$$\mathbb{E}[T_3] \leq O(\alpha\tau B) + \alpha\tau d_{t-\tau} \leq O(\alpha\tau B),$$
+
+where in the last step, we used $d_k \leq B, \forall k \in[t].$ The fact that $\mathbb{E}[T_4] \leq O(\alpha\tau B)$ follows exactly the same analysis as above. We are left to bound $T_2$; *this is the only place in the entire proof where we will exploit the geometric mixing property of the underlying Markov chain*. We proceed as follows.
+
+$$\begin{aligned} \mathbb{E}\left[T_{2}\right] &= \mathbb{E}\left[\langle\theta_{t-\tau} -\theta^*, g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle\right]\\ &=\mathbb{E}\left[\mathbb{E}\left[\langle\theta_{t-\tau} -\theta^*, g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle| \theta_{t-\tau}, X_{t-\tau}\right]\right]\\ &=\mathbb{E}\left[\langle\theta_{t-\tau} -\theta^*, \mathbb{E}\left[ g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})| \theta_{t-\tau}, X_{t-\tau}\right]\rangle\right]\\ &\leq\mathbb{E}\left[\Vert\theta_{t-\tau} -\theta^*\Vert\Vert\mathbb{E}\left[ g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})| \theta_{t-\tau}, X_{t-\tau}\right]\Vert\right]\\ &\overset{(a)}\leq\alpha\mathbb{E}\left[\Vert\theta_{t-\tau} -\theta^*\Vert\left(1+\Vert\theta_{t-\tau}\Vert\right)\right]\\ &\leq\alpha\mathbb{E}\left[\Vert\theta_{t-\tau} -\theta^*\Vert\left(1+\Vert\theta^* \Vert+ \Vert\theta_{t-\tau}-\theta^*\Vert\right)\right]\\ &\overset{(b)}\leq\alpha\mathbb{E}\left[\Vert\theta_{t-\tau} -\theta^*\Vert\left(2\sigma+\Vert\theta_{t-\tau} -\theta^* \Vert\right)\right]\\ & \leq O(\alpha) \mathbb{E}\left[\Vert\theta_{t-\tau} -\theta^*\Vert^2 + \sigma^2\right]\\ &\overset{(c)} \leq O(\alpha) \left(d_{t-\tau}+\sigma^2\right)=O(\alpha B),\\ \end{aligned}$$
+
+where (a) follows from the definition of the mixing time $\tau$ in Definition 1; (b) follows from recalling that $\sigma=\max\{1,\bar{r}, \Vert\theta^* \Vert\}$; and (c) follows from us again using $d_k \leq B, \forall k \in[t]$.
+
+We are now ready to state and prove the key technical result that guarantees uniform boundedness of the iterates under a suitable choice of the step-size $\alpha$.
+
+**Theorem 1**. (***Boundedness of Iterates**)  There exists a universal constant $C \geq8$ such that for*
+
+$$\alpha\leq\frac{\omega(1-\gamma)}{C \tau},$$
+
+*the following is true*: $d_t \leq B, \forall t \geq0.$

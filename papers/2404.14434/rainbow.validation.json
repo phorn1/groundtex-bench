@@ -1,0 +1,89 @@
+{
+  "markdown": "out/papers/2404.14434/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 1,
+    "wrong_text": 2,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "A duplicate 'Abstract' heading appears before the Index terms. The page has only one Abstract heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Author names have broken accents and whitespace: 'Niccol` o' for Niccolò, and 'Henning M¨\\nu\\n ller' for Müller. 'Krak´ ow' is also split from its accent."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The four affiliations are run together in one line after the authors, with the superscript markers mangled. On the page they are separate centered lines."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and text. Defects: (1) a duplicate 'Abstract' heading is inserted before the Index terms, which are on the page directly under the single Abstract. (2) Author and affiliation lines are garbled, e.g. 'Niccol` o' and 'Henning M¨ u ller', and the affiliations are merged into one run-on line. (3) The section headings lack their numbers ('1 Motivation and significance', '2 Software description', '2.1 Overview'), but that is minor. (4) 'pipeline 1' keeps the citation as plain text, which is acceptable. The rest of the body text matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading numbers are missing. The page shows '2.2 Software architecture', '2.3 Availability & Usage', '3 Illustrative examples' and '3.1 Preprocessing'. The extraction gives only the titles."
+        }
+      ],
+      "analysis": "The body text in both columns matches the page in content and order. That covers the intro paragraph, the software architecture paragraphs, the deformation module paragraph, the Availability paragraph, and the Preprocessing paragraph. The caption comes before the text, which fits the figure's position at the top of the page. The figure content is omitted, which is allowed. The only discrepancy is that the section headings lose their numbers: the page shows 2.2, 2.3, 3 and 3.1, and the extraction gives only the titles.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The page has three figures with bold captions. The extraction contains all three captions in the right order. The wording matches the page, including the original typo 'preproccesing'. The figure content is optional, and so is the page number. The extraction has odd bold-marker spacing, but that does not change the text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The page is a figure with column labels (Transformed Source, Target), row labels (Level 0 to Level 4), a caption, and page number 4. The extraction has the caption and page number. The caption text matches. The figure's text labels may be omitted as graphic content. The caption is split into bold segments, which is only a markup difference. Nothing significant is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' heading is marked up as a bullet list item ('* References') instead of a heading. The reference entries are also bullets, and the page shows them as bracketed entries."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section numbers are missing from the headings: 3.2 Affine Registration, 3.3 Nonrigid Registration, 3.4 Computational details, and 4 Impact and conclusions."
+        }
+      ],
+      "analysis": "The body text matches the page in content and reading order. The paragraphs from Affine Registration through Data availability are complete, and the two references are present. There are two discrepancies. First, the section numbers (3.2, 3.3, 3.4, 4) are missing from the headings. Second, the 'References' heading is rendered as a bullet list item ('* References'), and each reference is also a bullet. The page shows a heading followed by bracketed entries [1] and [2], not a bullet list.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 5,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

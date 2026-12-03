@@ -1,0 +1,67 @@
+{
+  "markdown": "out/papers/2409.06524/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 0,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Accented characters are lost in the affiliations. 'Università' appears as 'Universita' and 'Fédérale' as 'Federale'. 'École' appears as 'Ecole'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'E-mail:' label before the address is missing. The address is run directly into the affiliations."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The final sentence is missing its closing period ('previously possible.')."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, abstract, section heading and body paragraph all appear in the correct reading order. The text matches the page except for the following small points. Accents are dropped in the affiliations: the page shows 'Università' and 'Fédérale', while the extraction has 'Universita' and 'Federale'. 'Ecole' is probably 'École' on the page, though it is hard to read. The 'E-mail:' label before the address is missing. The final sentence has no closing period, but the page shows one. The author line is split across lines with extra whitespace, which is harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 4 caption appears after the references in the extraction. On the page it sits at the top, before the '6 Conclusions and Future prospects' heading."
+        }
+      ],
+      "analysis": "The body text, acknowledgements and references match the page. On the page, Figure 4 and its caption come first, at the top, followed by the Section 6 heading. The extraction puts the caption at the very end, after the references. The figure does not interrupt any paragraph, so this move is not a permitted float relocation.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "extracted": 2,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 2,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

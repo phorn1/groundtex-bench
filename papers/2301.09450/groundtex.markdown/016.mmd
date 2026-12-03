@@ -1,0 +1,35 @@
+*Proof*. First note that
+
+$$\begin{aligned}\operatorname{E} \Bigl[\widetilde{W}^nI\{\widetilde{W}^n \geq r\}\mid Z^n_{\leq s} \Bigr] & =\operatorname{E} \Bigl[\operatorname{E} [W^n \mid Z^n_{\leq t}]I\{\widetilde{W}^n \geq r\}\mid Z^n_{\leq s} \Bigr] \\ & =\operatorname{E} \Bigl[\operatorname{E} [W^n I\{\widetilde{W}^n \geq r\} \mid Z^n_{\leq t}]\mid Z^n_{\leq s}\Bigr]\\ & =\operatorname{E} \Bigl[W^n I\{\widetilde{W}^n \geq r\} \mid Z^n_{\leq s}\Bigr],\end{aligned}$$
+
+i.e. $\operatorname{E} [\widetilde{W}^{n}I\{\widetilde{W}^{n} \geq r\}\mid Z^n_{\leq s}=z^n_{\leq s}]=\operatorname{E} [W^{n} I\{\widetilde{W}^{n} \geq r\} \mid Z^n_{\leq s}=z^n_{\leq s}]$. For each $\gamma_r > 0$,
+
+$$\begin{aligned}&\operatorname{E} [W^{n}I\{\widetilde{W}^{n} \geq r\}\mid Z^n_{\leq s}=z^n_{\leq s}] \\ &\quad= \operatorname{E} [W^{n}I\{\widetilde{W}^{n} \geq r\} I\{W^n \leq\gamma_r\}\mid Z^n_{\leq s}=z^n_{\leq s}] \\ &\quad\quad+ \operatorname{E} [W^{n}I\{\widetilde{W}^{n} \geq r\} I\{W^n > \gamma_r\}\mid Z^n_{\leq s}=z^n_{\leq s}] \\ &\quad\leq\gamma_{r}\operatorname{P} (\widetilde{W}^{n} \geq r \mid Z^n_{\leq s}=z^n_{\leq s}) +\operatorname{E} [W^{n}I\{W^{n}>\gamma_{r}\}\mid Z^n_{\leq s}=z^n_{\leq s}].\end{aligned}$$
+
+By (39) and (40),
+
+$$\operatorname{E} [\widetilde{W}^{n}I\{\widetilde{W}^{n} \geq r\}\mid Z^n_{\leq s}=z^n_{\leq s}] < \infty\quad\text{for all } n\in\mathbb{N} ,$$
+
+and similarly with $W^{n}$ instead of $\widetilde{W}^{n}$. Therefore, uniform integrability of $\big(\mathcal{L} (\widetilde{W}^n \mid Z^n_{\leq s} = z^n_{\leq s}) \big)_{n\in\mathbb{N} }$ is equivalent to (cf. [8] p. 67)
+
+$$\begin{aligned}\lim_{r\to\infty}\limsup_{n\to\infty}\operatorname{E} [\widetilde{W}^{n}I\{\widetilde{W}^n\geq r\}\mid Z^n_{\leq s}=z^n_{\leq s}]=0\end{aligned}$$
+
+which follows if we show that there exists $\gamma_{r}$ such that $\lim_{r \to\infty}\limsup_{n\to\infty}[\eqref{bound:23}]=0$. By the uniform integrability assumption (40) and the finiteness of all the terms,
+
+$$\begin{aligned}\lim_{r\to\infty}\limsup_{n\to\infty}\operatorname{E} [W^{n}I\{W^{n}>\gamma_{r}\}\mid Z^n_{\leq s}=z^n_{\leq s}]=0.\end{aligned}$$
+
+Therefore, it only remains to show that
+
+$$\lim_{r \to\infty}\limsup_{n\to\infty}\gamma_{r}\operatorname{P} (\widetilde{W}^n \geq r \mid Z^n_{\leq s} = z^n_{\leq s})=0$$
+
+for some sequence $\gamma_{r}\to\infty$. By Markov’s inequality,
+
+$$\begin{aligned}\operatorname{P} (\widetilde{W}^n \geq r \mid Z^n_{\leq s} = z^n_{\leq s}) &\leq\frac{ \operatorname{E} [\widetilde{W}^n \mid Z^n_{\leq s} = z^n_{\leq s}]}{r} \\ &= \frac{\operatorname{E} [W^n \mid Z^n_{\leq s} = z^n_{\leq s}]}{r} \\ &\to\frac{\operatorname{E} [W \mid Z_{\leq s} = z_{\leq s}]}{r},\end{aligned}$$
+
+where the convergence in the last step follows from Lemma 4.11 in [8], using (39) and (40). Letting e.g. $\gamma_r = \sqrt{r}$, the first term in (41) can therefore be made arbitrarily small by choosing $r$ sufficiently large.
+
+**Lemma 5**. *If $\nu^n_t,\psi^n_t$ are given by* (35), (36) *and* (37), *then exists $c\in(0,\infty)$ such that*
+
+$$\begin{aligned}|\psi^n_{0}| \leq c \operatorname{E} [|\psi_{1}^n(Z^n_{1})|] \quad\text{and} \quad|\psi^n_{t}(z)| \leq c \operatorname{E} [|\psi_{t+1}^n(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z]\end{aligned}$$
+
+*for any* $z\in\operatorname{supp} (\mathcal{L} (Z^{n}_{\leq t}))$.

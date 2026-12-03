@@ -1,0 +1,183 @@
+{
+  "markdown": "out/papers/2410.15549/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 3,
+    "wrong_text": 14,
+    "wrong_structure": 2,
+    "reading_order": 3,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The footnote 'Corresponding author.' is inserted mid-sentence in the abstract ('real-time ∗ Corresponding author. performance'). It should sit at the end of the page or of the paragraph, not inside a sentence.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "'Abstract:' and 'Keywords:' each appear twice, once as a heading line and again as a bold label in the text. The page shows each label once, inline.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading 'Introduction' is missing its number '1' shown on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text matches the page. Several problems come from the markup. The abstract heading 'Abstract:' appears twice, once as a heading and once as bold text, and 'Keywords:' is duplicated the same way. The footnote '∗ Corresponding author.' is inserted in the middle of the abstract sentence, between 'real-time' and 'performance', which splits the sentence. The 'Introduction' heading also lacks its section number '1'. The conference footer is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. It covers the opening fragment about Calvin and RoboCasa, the paragraph on VLA real-time challenges, the DP-VLA proposal paragraph, the Motivation section, the System 1 and System 2 definitions, and the last two paragraphs. The reading order matches the page. The wording matches, including the numbers (55B, 1 to 3 Hz, 5B, 5 Hz, 6 Hz, 50Hz) and the citations. The bold on 'Dual-process Theory', the bold contribution labels and the italic phrases are shown correctly. The heading is 'Motivation' without the '2' section number, which is an acceptable rendering. The page number is omitted, which is allowed. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption is placed after the 'Method: Dual Process VLA' heading. On the page it comes before the 'achieve improved...' paragraph and before the heading, so it has crossed a section boundary."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The enumerated items (1)-(4) are merged into a single paragraph instead of a list. The section number '3' is also missing from the heading."
+        }
+      ],
+      "analysis": "The text matches the page, including the paragraph, the heading and the four numbered items. The Figure 1 caption is the problem. On the page it sits at the top, before the 'achieve improved...' paragraph and before the section heading. The extraction puts it after the heading, between the heading and the body text. A float may move to either end of the paragraph it interrupts, but here it has moved past a section heading into the next section. The heading also lacks its number '3'. The four enumerated items (1)-(4) are merged into one paragraph instead of a list. That is a minor structural loss, because the numbers and bold labels are preserved.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading numbers (3.1, 3.2, 4) are omitted from the headings."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'L-Sys2-only' is rendered as 'LSys2-only'. The hyphen at the line break was dropped."
+        }
+      ],
+      "analysis": "The body text, equations (1)-(3), and citations match the page. The typo 'propsoe' is also on the page, so it is not an extraction error. Two differences remain. The section headings lose their numbers: the page shows '3.1 Large System 2 Model', '3.2 Small System 1 Model' and '4 Experiments', and the extraction gives only the titles. The extraction also writes 'LSys2-only', where the page shows 'L-Sys2-only' broken across a line after 'L-', so the hyphen was dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Observation key names lose their underscores. The page shows \"robot0_agentview_left_image\", \"robot0_base_to_eef_pos\" and similar. The extraction renders them with spaces, e.g. \"robot0 agentview left image\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The headings omit their section numbers (4.1, 4.2, 4.2.1)."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and includes all paragraphs, the figure caption, and the headings. The body text matches the page. Two small differences remain. The RoboCasa observation key names (for example \"robot0_agentview_left_image\") appear with underscores on the page but with spaces in the extraction. The section headings also lose their numbers (4.1, 4.2, 4.2.1).",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The table is duplicated three times in the extraction, but the page shows it once."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The table and caption come after the body text in the extraction, but on the page they are at the top. The caption is also inserted mid-sentence, between \"demonstrates robust\" and \"effectiveness across a wide variety of tasks.\" This splits the paragraph, and the final sentence fragment is missing from the paragraph's end."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The paragraph's last words \"effectiveness across a wide variety of tasks.\" are separated from the paragraph. They are placed after the caption, in the middle of the caption text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The column headers show empty citations \"OpenVLA-ft []\" and \"BC-xfmr []\". The page shows [9] and [15]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number \"4.2.2\" is missing from the heading \"Inference Speed\"."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading is marked up as level 4 (####), and the number is lost."
+        }
+      ],
+      "analysis": "The page has Table 1 with its caption at the top, followed by two body paragraphs, the heading 4.2.2 Inference Speed, and a final paragraph. The extraction puts the body text first and then interleaves the caption into the middle of the paragraph text. It splits the paragraph at \"demonstrates robust\" and leaves \"effectiveness across a wide variety of tasks.\" after the caption. It then repeats the table three times, which is spurious duplication. The OpenVLA-ft and BC-xfmr column headers lost their citation numbers, showing \"[]\". The heading is rendered as \"Inference Speed\" without the \"4.2.2\" number. The final paragraph is cut off at \"impressive in\" and omits \"-ference speed...\", though the page itself also breaks the word there. The table values appear correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Table 2 is duplicated three times in the extraction; the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Table 2 header citations are missing (OpenVLA-ft [9], BC-xfmr [15] appear as empty brackets '[]'). Bold is also output as literal escaped asterisks (\\*\\*...\\*\\*) in the tables."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Section headings lack their numbers (4.3, 4.3.1, 4.3.2). The extraction also uses '###' and '####' levels without the numbering shown on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "List items have broken bold markup: '1.** Mean feature ... **' with misplaced spaces and asterisks."
+        }
+      ],
+      "analysis": "The extraction's text matches the page, but Table 2 appears three times where the page shows it once. The table is also rendered with stray escaped asterisks, and the citation numbers in its header are missing. Headings lose their section numbers (4.3, 4.3.1, 4.3.2). The bold markup inside the list items and Table 3 uses literal or escaped asterisks, which is a minor formatting artifact. The remaining body text, the list and Table 3 values are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Table cells contain literal escaped asterisks (\\*\\*...\\*\\*) instead of bold formatting, so the table text is garbled."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The word 'task-specific' is extracted as 'taskspecific'. The hyphen was lost at the line break."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section headings omit the numbers shown on the page ('5 Future Work', '6 Conclusion')."
+        }
+      ],
+      "analysis": "The body text, table, and section content match the page. Differences: the extraction's headings 'Future Work' and 'Conclusion' lack the section numbers 5 and 6 shown on the page. The table is rendered with escaped literal asterisks (\\*\\*Large System 2 Model\\*\\*, \\*\\*Average Task Success Rate\\*\\*, \\*\\*0.556\\*\\*) instead of real bold, which is a markup artifact. 'taskspecific' is a line-break hyphen artifact: the page has 'task-specific' split across lines, and the extraction dropped the hyphen. Otherwise the content and reading order are faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 8,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

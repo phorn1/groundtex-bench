@@ -1,0 +1,96 @@
+{
+  "markdown": "out/papers/2305.06210/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 1,
+    "wrong_text": 6,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Stray bold '**1**' appended to the abstract text. It duplicates the 'Introduction' section number and is not part of the abstract."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The formula '\\(\\sqrt{s}=13\\)' is duplicated before 'TeX', with the 'TeV' unit attached directly to the second copy ('\\(\\sqrt{s}=13\\)\\(\\sqrt{s}=13\\)TeV')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation superscripts are shown as inline numbers ('experiment 1', 'searches 2 _,_ 3 _,_ 4 ...'), with garbled italic commas, instead of superscripts."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'Z → ee' markup is garbled, with misplaced underscores and spaces ('_ Z_ _ →_ _ee_')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'10 +  years' has extra whitespace; the page shows '10+ years'."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and reading order, but it has several defects. (1) The abstract ends with a stray bold '**1**'. This is the section number of 'Introduction' that was merged into the abstract and then repeated in the heading. (2) The sqrt(s)=13 expression is duplicated: '\\(\\sqrt{s}=13\\)\\(\\sqrt{s}=13\\)TeV'. (3) Citation superscripts are rendered as plain text ('experiment 1', '2 _,_ 3 _,_ 4...'), which loses the superscript markup. (4) Italic markup in 'Z → ee' is garbled ('_ Z_ _ →_ _ee_'). (5) '10 +  years' has a stray space; the page shows '10+'. The photo is a graphic and may be omitted.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Caption has 'signal-plusbackground' where the page has 'signal-plus-background'. The hyphen was dropped at the line break, wrongly merging the words."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Section numbers 2.2, 3 and 3.1 are missing from the headings."
+        }
+      ],
+      "analysis": "The body text, caption and reading order match the page. There are two discrepancies. First, the caption reads 'signal-plusbackground', but the page shows 'signal-plus-background'; the hyphen was lost at a line break, so the word is merged. Second, the section numbers are missing from the headings: '2.2' on 'Search for exotic Higgs decays...', '3' on 'Searches for long-lived particles', and '3.1' on 'Search for inelastic dark matter...'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The compound 'mass-parameterized' is rendered as 'massparameterized'. The hyphen was lost at the line break, which merges the words."
+        }
+      ],
+      "analysis": "The extraction matches the page's paragraphs and headings in order. Section numbers are omitted, which is acceptable. Numbers, the 2.2±0.7 background, the 2.6σ/2.0σ excess and the 30% width all match. One discrepancy: the page breaks 'mass-parameterized' across a line with a hyphen, and the extraction renders it as 'massparameterized', dropping the hyphen.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The caption drops the words 'given mass splitting'. The extraction reads 'for a Δ between the two dark matter states' where the page reads 'for a given mass splitting Δ between the two dark matter states'."
+        }
+      ],
+      "analysis": "The extraction matches the page in reading order. It includes the figure caption, the paragraph about the DNN score, the Summary, and the Acknowledgments. One phrase is missing from the caption. The page says 'shown for a given mass splitting Δ between the two dark matter states'. The extraction says 'shown for a \\(\\Delta\\)between the two dark matter states', so 'given mass splitting' was dropped and the sentence is garbled. The section number '5' before 'Summary' is also missing, but that is minor. Everything else is consistent.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 5,
+    "extracted": 4,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

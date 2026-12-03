@@ -1,0 +1,60 @@
+\subsection{Interpretation}
+
+Note that the criterion in \eqref{eq:lower2} has a similar formulation with $Q(\bm X)$ in \eqref{eq:lower}.
+The only difference is that \eqref{eq:lower} does not involve $\rho\bm R_i^{-1}$.
+For consistency, we use the formula \eqref{eq:lower2} as the design criterion $Q(\bm X)$ for both cases.
+When noninformative priors for $\bm\beta^{(1)}$ and $\bm \beta^{(2)}$ are used, we set $\rho=0$.
+From another point of view, as $\tau^2\rightarrow \infty$, $\rho\rightarrow 0$, the variances in the priors $p(\bm \beta_1)$ and $p(\bm \beta_2)$ diffuse and result in a noninformative priors.
+
+The criterion $Q(\bm X)$, consisting of three additive terms, can be interpreted intuitively.
+The first additive term $\mathbb{E}_{\bm\eta}\{\log\det(\bm F'\bm W_0\bm F)\}$ is known as the Bayesian $D$-optimal criterion for logistic regression and $\mathbb{E}_{\bm\eta}\{\log\det(\bm F'\bm W_i\bm F+\rho\bm R_i^{-1})\}$ is the Bayesian $D$-optimal criterion for the linear regression model of $Y$.
+To explain the weights, we rewrite $Q(\bm X)$ as follows.
+
+
+\[
+Q(\bm X)=1\cdot \mathbb{E}_{\bm\eta}\left(\log\det(\bm F'\bm W_0\bm F)\right)+1\cdot\left(\frac{1}{2}\sum_{i=1}^2\mathbb{E}_{\bm\eta}(\log \det(\bm F'\bm W_i\bm F+\rho \bm R_i^{-1}))\right)
+\]
+
+
+Since there are equal numbers of binary and continuous response observations, the design criterion should put the same weight (equal to 1) on both design criteria for $Z$ and $Y$.
+For the two criteria for the linear regression models, the same weight 1/2 is used.
+This is also reasonable because we assume $\pi_i\in (0, 1)$.
+Then none of the diagonal entries of $\bm W_1$ and $\bm W_2$ are zero, so the two terms should split the total weight 1 assigned for the entire linear regression part.
+Therefore, even though $Q(\bm X)$ are derived analytically, all the additive terms and their weights make sense intuitively.
+
+\subsection{Prior Parameters}
+
+Note that the conjugate prior $p(\bm \eta)$ requires prior parameters $(s, \bm b)$ to be specified.
+Moreover, the prior distribution \eqref{eq:eta-prior} contains $f(\bm x_i)$, which depends on the design points.
+When sampling $\bm \eta$ from the prior \eqref{eq:eta-prior}, it does not matter whether $f(\bm x_i)$'s are actually from the design points.
+If relevant historical data is available, we can simply sample $\bm \eta$ from the likelihood of the data.
+Alternatively, one can adopt the method in \cite{chen2003conjugate} to estimate the parameters $(s, \bm b)$.
+Without the relevant data, we would use the noninformative prior for $\bm \eta$, i.e., $p(\bm \eta)\propto 1$ in the bounded region for $\bm \eta$.
+
+The design criterion $Q(\bm X)$ contains some unknown parameters, including the noise-to-signal ratio $\rho=\sigma^2/\tau^2$ and the correlation matrices $\bm R_i$'s for $i=1,2$.
+The value of $\rho$ has to be specified either from the historical data or from the domain knowledge. 
+Typically we would assume $\rho<1$ such that the measurement error has a smaller variance than the signal variance.
+
+The setting of $\bm R_i$ can also be specified flexibly.
+If historical data are available, $\bm R_i$ can be set as the estimated correlation matrix of $\bm \beta^{(i)}$.
+Otherwise, we can use the correlation matrix in \cite{joseph2006bayesian} and \cite{kang2009bayesian}, which is targeted for factorial design.
+Specifically, let $\bm \beta$ be the unknown coefficients of the linear regression model and the prior distribution is $\bm \beta\sim N(\bm 0, \tau^2\bm R)$.
+For 2-level factor coded in $-1$ and 1, \cite{joseph2006bayesian} suggests that $\bm R$ is a diagonal matrix and the priors for individual $\beta_j$ is
+
+
+\begin{align}
+\label{eq:prior-R}
+&\beta_0\sim N(0, \tau^2), \\\nonumber
+&\beta_j\sim N(0, \tau^2r),  \qquad i=1, \ldots, p,\\\nonumber
+&\beta_j\sim N(0, \tau^2r^2), \qquad i= p+1, \ldots, p+\binom{p}{2},\\\nonumber
+&\vdots\\\nonumber
+&\beta_{2^p-1}\sim N(0, \tau^2r^p),
+\end{align}
+
+
+where $\beta_j$ $i=1, \ldots, p$ are main effects, $\beta_j$ $j=p+1,\ldots, p+\binom{p}{2}$ are 2-factor-interactions and up to the $p$-factor-interaction $\beta_{2^p-1}$.
+The variance of $\beta_j$ decreases exponentially with the order of their corresponding effects by $r\in (0, 1)$, thus it incorporates the \emph{effects hierarchy principle} \citep{wu2011experiments}.
+ \cite{joseph2006bayesian} showed that if $\bm f(\bm x)$ contains all the $2^p$ effects of all $p$ orders, $\tau^2\bm R$ can be represented alternatively by Kronecker product as  
+$\tau^2\bm R=\varsigma^2\bigotimes_{j=1}^p\bm F_j(x_j)^{-1}\bm \Psi_j(x_j)(\bm F_j(x_j))^{-1}$.
+The model matrix for the 2-level factor and the correlation matrix are
+

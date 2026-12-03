@@ -1,0 +1,23 @@
+Using (5) we develop the general Bayesian optimal design criterion. Let \(\psi\) be a criterion function on the conditional posterior distribution of the parameters. For example, it can be the Shannon information (or equivalently, the Kullback-Leibler distance), \(A\)/\(I\)-optimality (Fedorov, 1972), or other design criteria. However, \(\psi(\cdot)\) cannot be directly used as the final optimal design criterion because its value depends on the random parameters \((\bm{\beta}^{(1)},\bm{\beta}^{(2)},\bm{\eta})\) and the experimental outputs \((\bm{y},\bm{z})\) that are not yet observed. The randomness of \((\bm{\beta}^{(1)},\bm{\beta}^{(2)},\bm{\eta})\) can be removed by calculating the mean of \(\psi\) with respect to these parameters. The uncertainty of \((\bm{y},\bm{z})\) can be removed by calculating the mean \(\mathbb{E}(\mathbb{E}(\psi|\bm{y},\bm{z}))\). Therefore, the general Bayesian optimal design criterion on the design matrix \(\bm{X}\) is
+
+\[\Psi(\bm{X}|\mu_{0},\sigma^{2})=\int p(\bm{y},\bm{z}|\mu_{0}, \sigma^{2},\bm{X}) \times\left(\int\psi(p(\bm{\beta}^{(1)},\bm{\beta}^{(2)},\bm{\eta }|\bm{y},\bm{z},\mu_{0},\sigma^{2},\bm{X}))\times\right.\] (6) \[\left.p(\bm{\beta}^{(1)},\bm{\beta}^{(2)},\bm{\eta}|\bm{y},\bm{z} ,\mu_{0},\sigma^{2},\bm{X})d\bm{\beta}^{(1)}d\bm{\beta}^{(2)}d\bm{\eta}\right) d\bm{y}d\bm{z}.\]
+
+It is well-known that the Bayesian \(D\)-optimal design is equivalent to the Shannon information criterion (Chaloner and Verdinelli, 1995), omitting the constant terms to \(\bm{X}\). The criterion function \(\psi(\cdot)\) of Shannon information is \(\log(\cdot)\). Next, we develop the Bayesian \(D\)-optimal design criteria (6) under different prior distributions.
+
+## 3 Optimal Design under Noninformative Priors
+
+When lacking domain knowledge or proper historical data, experimenters often favor the frequentist approach as no priors need to be specified. The frequentist approach can be seen as the Bayesian approach using noninformative priors. In this section, we derive the optimal design criterion and the regularity conditions for noninformative priors.
+
+### Design Criterion
+
+Assume the non-informative priors \(p(\bm{\beta}^{(i)})\propto 1\) for \(i=1,2\) and \(p(\bm{\eta})\propto 1\). The conditional posterior distribution in (5) is the same as the joint distribution of the data. It can be further factorized into
+
+\[p(\bm{\beta}^{(1)},\bm{\beta}^{(2)},\bm{\eta}|\bm{y},\bm{z},\mu_{0},\sigma^{2} ,\bm{X})\propto p(\bm{\eta}|\bm{z},\bm{X})\prod_{i=1}^{2}p(\bm{\beta}^{(i)}| \bm{y},\bm{z},\mu_{0},\sigma^{2},\bm{X}),\]
+
+with the posterior distributions
+
+\[\bm{\beta}^{(i)}|\bm{y},\bm{z},\mu_{0},\sigma^{2},\bm{X}\sim N \left((\bm{F}^{\prime}\bm{V}_{i}\bm{F})^{-1}\bm{F}^{\prime}\bm{V}_{i}(\bm{y}- \mu_{0}{\bf 1}),\sigma^{2}(\bm{F}^{\prime}\bm{V}_{i}\bm{F})^{-1}\right)\textrm { for }i=1,2,\] (7) \[p(\bm{\eta}|\bm{z},\bm{X})\propto\exp\left\{\sum_{i=1}^{n}\left( z_{i}\bm{f}(\bm{x}_{i})^{\prime}\bm{\eta}-\log(1+e^{\bm{f}(\bm{x}_{i})^{\prime }\bm{\eta}})\right)\right\}.\] (8)
+
+Conditioning on \(\bm{z}\), the posterior distributions of \((\bm{\beta}^{1},\bm{\beta}^{2})\) and \(\bm{\eta}\) are independent. Note that the noninformative prior \(p(\bm{\eta})\propto 1\) is proper because it leads to proper posterior \(p(\bm{\eta}|\bm{z},\bm{X})\). Under the noninformative priors, the Bayesian estimation is identical to the frequentist estimation.
+
+Using the posterior distributions (7)-(8) and the criterion function \(\psi(\cdot)=\log(\cdot)\) in the general

@@ -1,0 +1,20 @@
+Each sample $\chi = \{(x_i,y_i), i=1,\ldots,n\}$ is split into a training set and a test set, as illustrated in Figure \ref{fig:tt}. We then have $\chi = \{\chi_1 \cup \chi_2\}$, with the corresponding set of indices $I=\{1,2,\ldots,125\},$ similarly divided into $I=\{I_1 \cup I_2\}$, where $I_1$ represents the indices of the training set and $I_2$ represents the indices of the test set. Accordingly:
+
+
+\begin{eqnarray*}
+	\text{car}(I_1)  = 0.8 \times n = n_1 \\
+	\text{car}(I_2)  = n - n_1 = n_2
+\end{eqnarray*}
+
+The results presented below were obtained using the estimated reliability for each system ($S$=1,2,3,4) with a sample size of $n=125$, ensuring that the sample split remains consistent to facilitate reproducibility across methods. This guarantees that all algorithms are applied to the same datasets.
+
+\begin{enumerate}
+
+	\item The FA-LR-IS algorithm begins by reducing the number of features using a factor analysis (FA) approach. This step identifies optimal factors representing the system.  To determine the appropriate number of factors (or blocks) required for dimensionality reduction, we employed the testing procedure implemented in the {\it factanal} function in the R software, as described in \cite{Gamizetal2023}. The goal is to maintain an effective reduction in dimensionality without significant loss of information. Additionally, bandwidth, another critical parameter for this method, was selected using cross-validation techniques, as explained in Section \ref{sec:algorithm}. 
+
+	\item For the Artificial Neural Network (ANN) model, we employed a feedforward neural network with three layers, aimed at classifying the system state (0: failure, 1: operative). The ANN architecture includes 50 input neurons, two hidden layers with 15 and 80 neurons respectively (both using ReLU activation), and a final output neuron with sigmoid activation for binary classification. The network was optimized using the ADAM algorithm with the binary cross-entropy loss function. The ADAM algorithm, which combines AdaGrad and RMSprop, was chosen due to its adaptability, ease of implementation, and computational efficiency, \cite{Kingma2017}. We ran the model for 125 epochs with a batch size of 64. The architecture (layers and neurons) was selected by evaluating various brute-force combinations.
+
+	\item We used a $K$-Nearest Neighbors (KNN) classifier with the number of neighbors set to 20, a value determined to be optimal through brute-force search. The distance metric used was Minkowski distance. 
+
+	\item For RF we used a Random Forest Classifier with 100 estimators, which were chosen through trial and error to balance performance without overfitting.
+\end{enumerate}

@@ -1,0 +1,44 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+	Let $\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^iY^j$. Then define $C = (c_{ij})_{ij}\in\FF_q^{m\times n}$ and let $r = \rank(C)$. Now, we can decompose $C$ into a sum of rank 1 matrices, i.e., $C = \sum_{s = 1}^r a_sb_s^T$,
+	where $a_1,\dots,a_r\in\FF_q^m$ and $b_1,\dots,b_r\in\FF_q^n$ are two linearly independent collections of vectors.
+	Let $u_s(X) = \sum_{i=0}^{m-1} a_{si} X^i$ and $v_s(Y) = \sum_{j=0}^{n-1} b_{sj}Y^j$, where $a_{si}$ denotes the $i$-th entry of $a_s$ and $b_{sj}$ the $j$-th entry of $b_s$. Then $c_{ij} = \sum_{s=1}^r a_{si}b_{sj}$, which implies
+	
+
+\[\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}\sum_{s=1}^r a_{si}b_{sj} X^iY^j = \sum_{s=1}^r u_s(X)v_s(Y).\]
+
+
+	The linear independence of $u_1,\dots,u_r$ and $v_1,\dots,v_r$ is obvious. Conversely, if $\phi$ is represented as in \Cref{Equ:Diam-Prod-Repr} with linear independent $u_1,\dots,u_r$ and $v_1,\dots,v_r$, the same calculation shows that $C$ is the sum of $r$ rank 1 matrices. This implies $\rank(C) = r$.
+
+
+We now give a characterization for conjugate cancellation using a very common representation of bivariate polynomials. Note that the coefficient polynomials $\chi_i$ and $\psi_j$ do not need to be linearly independent.
+
+
+	Let integers $m,n>1$ be coprime and let $\phi\in\FF_q[X,Y]$ have coefficient polynomials $\chi_i\in\FF_q[X],~\psi_j\in\FF_q[Y]$ such that
+	
+
+\[ \phi(X,Y) = \sum_{i=0}^{m-1} \chi_i(Y)X^i = \sum_{j=0}^{n-1} \psi_j(X)Y^j. \]
+
+
+	The $\phi$-product satisfies conjugate cancellation on $(\alpha,\beta)\in\Gap_m\times\Gbp_n$ if and only if of the following properties hold
+	
+
+\begin{enumerate}
+		\item $\FF_q(\psi_0(\alpha),\psi_1(\alpha),\dots,\psi_{n-1}(\alpha)) = \FF_{q^{m}}$, and
+		\item $\FF_q(\chi_0(\beta),\chi_1(\beta),\dots,\chi_{m-1}(\beta)) = \FF_{q^{n}}$.
+	\end{enumerate}
+
+
+	Note that the representation of $\phi$ already implies that $\deg(\chi_i) < n$ and $\deg(\psi_j) < m$. Let $v_s(Y) = Y^s$ and $u_s(X) = \psi_s(X)$ for $s = 1,\dots,n-1 =: r$. Since $1,\beta,\beta^2,\dots,\beta^{n-1}$ are linearly independent over $\FF_{q^m}$, it follows form \Cref{Lma:Main-Lemma} that $\phi$ satisfies right-sided conjugate cancellation from \eqref{Equ:CC-Phi-Prod-a} on $(\alpha,\beta)$ if and only if $\FF_q(\psi_0(\alpha),\psi_1(\alpha),\dots,\psi_{n-1}(\alpha)) = \FF_{q^{m}}$.
+	Again, the second part follows analogously.
+
+
+We now give an algorithm that verifies conjugate cancellation. We use the arithmetic in $R = \FF_q[X]/(f)$ for a polynomial $f\in\FF_q[X]$. Let $\mathsf{M}(m)$ be the number of operations in $\FF_q$ required to multiply two polynomials in $\FF_q[X]$ with degree less than $m$. For instance, classical multiplication requires $\mathsf{M}(m) = \bigO(m^2)$ operations. Faster algorithms only require $\mathsf{M}(m) = \bigO(m\log(m)\log(\log(m)))$ operations (see e.g., \cite[Ch. 8.3]{vonzurgathen2013ModernComputerAlgebra}). Multiplication in $R$ can be implemented using $\bigO(\mathsf{M}(m))$ operations as well.
+
+To test conjugate cancellation, we use the criteria given by \Cref{Thm:Conj-Cancel} or \Cref{Cor:Conj-Cancel-nice-coeffs}. Let $u_1,\dots,u_r\in\FF_q[X]$ be polynomials of degree less than $m$, and let $\alpha$ be the root of a monic irreducible polynomial $f\in\FF_q[X]$ of degree $m$. The goal is to verify $\FF_q(u_1(\alpha),\dots, u_r(\alpha)) = \FF_{q^m}$.
+Since $u_s(\alpha)\in\FF_{q^m}$ for $s=1,\dots,r$, we only need to check that $u_s(\alpha)$ does not belong to any subfield of $\FF_{q^m}$ of the form $\FF_{q^d}$, where $d\mid m$. Notice that any such subfield is contained in a subfield $\FF_{q^{m/p}}$, where $p$ is a prime divisor of $m$. Thus, $\FF_q(u_1(\alpha),\dots, u_r(\alpha)) = \FF_{q^m}$ holds if and only if for every prime divisor $p$ of $m$ there exists an $s$ such that $u_s(\alpha)\notin\FF_{q^{m/p}}$ or, equivalently, $u_s(\alpha) \neq u_s(\alpha)^{q^{m/p}}$.

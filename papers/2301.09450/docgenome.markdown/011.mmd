@@ -1,0 +1,77 @@
+
+Setting $\widetilde{W}^{n}=\E[|\cvfun^{n}_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t}]$ and $W^{n}=|\cvfun^{n}_{t+1}(Z^n_{\leq t+1})|$, this follows from Lemma \ref{lem:TowerUI}, using {\bf UI($t+1$)} and {\bf CC($t+1$)}. Hence, {\bf UI($t$)} holds.
+
+We proceed by showing {\bf CC($t$)}, i.e.~the convergence of 
+
+
+\begin{align}
+\cvfun^n_t(z^n_{\leq t}) &=
+\lambda_t\int F^{-1}_{\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z_{\leq t}^n }(p) \mu_t^1(dp) \label{eq:RecConv2a} \\
+& \quad + (1-\lambda_t)\int F^{-1}_{-\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t} }(p) \mu_t^2(dp). \label{eq:RecConv2b}
+\end{align}
+
+
+We will prove the convergence assuming that $\mu^1_t$ has a bounded density and that $\supp(\mu^2_t)\subset[a,b]\subset (0,1)$. Other possibilities for $\mu^1_t,\mu^2_t\in \calP([0,1])'$ are handled by the same arguments as those shown below. 
+
+We start by the integral in \eqref{eq:RecConv2a} and will show convergence by an application of Pratt's Lemma \cite{Pratt-60}. 
+Let $w : (0, 1) \to \R$, bounded by some $c' > 0$, be the density of $\mu_t^1$, i.e. $\mu_t^1(dp) = w(p)dp$. Let
+
+
+$$
+f_n(p) =  F^{-1}_{\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t}= z^n_{\leq t}}(p) w(p).
+$$
+
+
+From \eqref{conv:Weak123} follows convergence 
+
+
+\begin{align*}
+f_n(p) \to F^{-1}_{\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t}= z_{\leq t}}(p)w(p) 
+\end{align*}
+
+
+for almost every $p \in (0,1)$. 
+By combining \eqref{conv:Weak123} and the continuous mapping theorem applied to the absolute value function follows convergence of upper and lower bounds $l_n(p) \leq f_n(p) \leq u_n(p)$ for almost every $p\in (0,1)$:  
+
+
+\begin{align*}
+l_n(p) &= c'F^{-1}_{-|\cvfun^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z^n_{\leq t} }(p) \to  c'F^{-1}_{-|\cvfun_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t} }(p) = l(p) \\ 
+u_n(p) &= c'F^{-1}_{|\cvfun^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z^n_{\leq t} }(p) \to  c'F^{-1}_{|\cvfun_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t} }(p) = u(p).
+\end{align*}
+
+ 
+The induction assumption {\bf UI($t+1$)} together with   
+
+
+\begin{align*}
+\calL(|\cvfun^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z^n_{\leq t})
+\weakly \calL(|\cvfun_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t}), 
+\end{align*}
+
+
+allow us to conclude from \cite[Theorem 4.11]{Kallenberg-02} that 
+
+
+\begin{align*}
+\int l_n(p) dp = &-c'\E[|\cvfun^n_{t+1}(Z_{\leq t+1}^n)| \mid Z_{\leq t}^n = z_{\leq t}^n] \\ \to 
+&-c'\E[|\cvfun_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t}] = \int l(p) dp 
+\end{align*}
+
+
+and 
+
+
+\begin{align*}
+\int u_n(p) dp = \; &c'\E[|\cvfun^n_{t+1}(Z_{\leq t+1}^n)| \mid Z_{\leq t}^n = z_{\leq t}^n] \\ \to \;
+&c'\E[|\cvfun_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t}] = \int u(p) dp.
+\end{align*}
+
+
+Hence, by Pratt's Lemma \cite[Theorem 1]{Pratt-60} we have convergence of the integral in \eqref{eq:RecConv2a}, i.e.
+
+
+\begin{align*}
+\int F^{-1}_{\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z_{\leq t}^n }(p) \mu_1(dp) 
+&= \int f_n(p)dp \to \int f(p) dp \\ 
+&= \int F^{-1}_{\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t} }(p) \mu_1(dp).
+\end{align*}

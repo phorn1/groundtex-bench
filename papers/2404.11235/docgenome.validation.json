@@ -1,0 +1,321 @@
+{
+  "markdown": "out/papers/2404.11235/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 15,
+    "spurious_content": 6,
+    "wrong_text": 3,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author name 'Battulga Gankhuu*' below the title is missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the last paragraph beyond where page 1 ends (after 'economic variables such'). The text from 'as GDP, inflation, unemployment rate...' through 'see Battulga24f and Battulga23b' is not on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations appear as \\citeA{...} commands with invented keys such as Sims80 and Litterman79. The page shows unresolved '? (?)' placeholders, so the extraction does not match the visible text."
+        }
+      ],
+      "analysis": "The title, abstract, keywords, introduction paragraphs and footnote match the page. Two problems stand out. The author line 'Battulga Gankhuu*' under the title is missing from the extraction. The page also ends mid-sentence at 'economic variables such', but the extraction continues past that point ('as GDP, inflation, unemployment rate... Also, the author used the Bayesian MS-VAR process to price equity-linked life insurance...'). That text is not on this page. Separately, the page shows unresolved citations as '? (?)', while the extraction uses \\citeA{...} commands with citation keys and names. The keys are invented, and the extraction also writes 'Hamilton (1989)' where the page has it as plain text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'A model that considers all of the above is the Bayesian MS-VAR process... Its applications in finance ... In some existing option pricing models, the underlying asset price is governed by some stochastic process, and economic variables such as'. The page begins at 'as GDP, inflation, ...'. This text belongs to the previous page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'as GDP, inflation, unemployment rate...'. The extraction begins with a passage that is not on this page: 'A model that considers all of the above is the Bayesian MS-VAR... Its applications in finance can be found in ... In some existing option pricing models, the underlying asset price is governed by some stochastic process, and economic variables such as'. This text appears to come from the previous page. The rest of the extraction matches the page in content and order. That covers the paragraphs, the Section 2 heading, equations (1) and (2), and the citations, which the page renders as '? (?)' and the extraction writes as \\citeA commands. The citation commands are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction against the page paragraph by paragraph. The text, equations (3) to (6), and reading order all match. The page's unresolved citations print as '? (?)'. The extraction renders them as \\citeA{Lutkepohl05} and \\citeA{McNeil05}, which are raw LaTeX commands. This is a minor rendering difference, not a content error. I found no other discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The Proposition 1 heading and statement ('Proposition 1. Conditional on initial information F_0, a joint density function of the random vectors ȳ_t and s and random matrices Π_ŝ, Γ_ŝ, and P is given by') is missing before eq. (13)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'In particular, the following relationships holds' before eq. (14) is missing."
+        }
+      ],
+      "analysis": "The equations (7)-(16) and the opening paragraphs match the page. However, the extraction drops two italic text passages. The first is the 'Proposition 1.' statement before eq. (13): 'Conditional on initial information F_0, a joint density function of the random vectors ȳ_t and s and random matrices Π_ŝ, Γ_ŝ, and P is given by'. The second is the sentence 'In particular, the following relationships holds' before eq. (14). Without them, eq. (13) appears to follow directly from the 'see below' sentence.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The connecting word \"and\" between equations (18) and (19) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The \"Proof.\" label that begins the proof paragraph is missing before \"Let us consider a joint density function...\"."
+        }
+      ],
+      "analysis": "The equations (17)–(26) match the page. The references, such as eq (11), (4), (13), (14), (15), (16), (7) and (9), are converted to \\eqref, which is acceptable. Two pieces of text are missing. The word \"and\" appears before eq (19) on the page. The \"Proof.\" label that starts the proof paragraph also appears on the page. The extraction has neither.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared each paragraph and equation on the page with the extraction. The text matches, and so do the equation contents: (27) through (34) and the equation references. The section heading \"3 Special Case...\" and the subsection heading \"3.1 Distributions\" are both present and in the right order. The citation appears as \"? (?)\" on the page because it is unresolved, and the extraction has the citation macro instead, which is acceptable. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering the text, equations (35)–(42) and the subsection heading. The text and equations match the page. The extraction has the cross-references as \\eqref{08032} and \\eqref{08033}, which render as (33) and (34). The citation \\citeA{Battulga24a} renders as the unresolved '? (?)' on the page, and the extraction keeps the source command, which is acceptable. The Psi_s matrix entries match the page. The page itself uses 'delta_s' in the text after equation (41) while the equation uses 'varphi_s', and the extraction reproduces that. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The statement of Proposition 2 is missing, including its heading, its distributional assumptions, and the sentence introducing the first density (44)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The explanatory text after eq. (44) is missing. It defines Γ_n as the multivariate gamma function, Λ_{0,α_k|t} as a d×d matrix, and B̄ as an n×n positive semi-definite matrix."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text after eq. (45) is missing. It gives the definition of C_{t,α_k} and the sentence introducing the density of π_α."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text after eq. (46) is missing. It defines A_{α_k} and b_{α_k} and introduces the third density, of Σ_α."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'Finally, conditional on the regime vector s and information F_t, a joint density function of π_β° is given by' is missing before (48)."
+        }
+      ],
+      "analysis": "The extraction contains equation (43), the intro text, and equations (44)–(48). It leaves out the whole statement of Proposition 2 and the text that follows equations (44), (45), (46) and (47). Details:\n\n- The proposition statement is missing. This is the heading 'Proposition 2' and the sentence 'Let for t=1,...,T-1, π_{s_t} | Σ_{s_t}, s_t, F_0 ~ N(...), and Σ_{s_t} | ... ~ IW(...). Then, first, conditional on the regime vector s̄_t and initial information F_0, a joint density function of the random vector ȳ_t is given by'.\n- The text after (44) is missing. It defines Γ_n as the multivariate gamma function, Λ_{0,α_k|t} as a (d×d) matrix, and B̄ as an (n×n) positive semi-definite matrix.\n- The text after (45) is missing. It defines the (n×d) matrix C_{t,α_k}, then introduces the second claim about π_α.\n- The text after (46) is missing. It defines A_{α_k} and b_{α_k}, then introduces the third claim about Σ_α.\n- The text before (48) is missing. It reads 'Finally, conditional on the regime vector s ...'.\n- The extraction writes the sentence 'Then, the following Proposition holds.' where the page has it, but the proposition itself is absent.\n- Equation numbers differ, which is acceptable.\n- The sum in (47) on the page runs from k=1, and the extraction matches this.\n- The citation was rendered as \\citeA{Battulga24a}, where the page shows '? (?)'. This is a minor artifact and may be acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The leading \"Proof.\" label that begins the paragraph on the page is missing from the extraction.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The equations (49)–(55) match the page in content and order. The only difference I found is that the page opens with the italic word \"Proof.\" before \"First, since…\", and the extraction omits it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared each equation and the surrounding text in the extraction against the page. The extraction matches the page in all of them: the vec/trace identity (56), then (57) to (64), and the connecting sentences. Subscripts and exponents also match, including the Σ_{α_k}^{-1} in (63), which looks like a typo on the page itself but is reproduced faithfully. Equation numbers appear as labels and references, which is acceptable. I found no missing, spurious, garbled, or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the page and the extraction equation by equation, from (65) to (72) and the surrounding text. The text and formulas match the page. The Sylvester citation prints as '? (?)' on the page because of an unresolved reference, and the extraction's \\citeA command is an acceptable stand-in. The one spot I couldn't read with full confidence is the last term of (67), but it appears consistent with the page. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "I compared the extraction with page 12 paragraph by paragraph and equation by equation, covering equations (73) to (80). The prose matches the page. Equation references are written as \\eqref labels, and the citation as \\citeA, which are acceptable stand-ins for the numbers and the unresolved '? (?)' on the page. The formulas match the page, including the subscripts, superscripts and exponents in (74), (77) and (80). The reading order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The bold heading and statement 'Proposition 3. Let for i=0,...,N, P_i ~ Dir(α_i) and they are mutually independent. Then, the followings are hold' is missing. The extraction goes straight from 'the following Lemma holds' to the list items."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The lead-in 'where the random variable n_ij(s̄_t) equals' before eq. (86) is missing. The index-range text after eq. (86) ('for t=2,...,T, i=1,...,N, and j=1,...,N and') is missing too, as is the text after eq. (87) ('for i=0,...,N and j=1,...,N.')."
+        }
+      ],
+      "analysis": "The extraction matches the page through the Dirichlet paragraph and equations 81–83. After that it leaves out the statement 'Proposition 3. Let for i=0,...,N, P_i ~ Dir(α_i) and they are mutually independent. Then, the followings are hold'. It also leaves out the 'where the random variable n_ij(s̄_t) equals' lead-in before eq. 86, and the tail phrases 'for t=2,...,T, i=1,...,N, and j=1,...,N and' and 'for i=0,...,N and j=1,...,N.' The extraction does include items (i) and (ii) and equations 84–87.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The \"Proof.\" label that begins the paragraph at the top of the page is missing. The extraction starts at \"Since for t=2,...\". The end-of-proof square after \"That completes the proof.\" is also missing."
+        }
+      ],
+      "analysis": "The equations (88)–(95), the surrounding text and the subsection heading match the page. The page opens with the italic label \"Proof.\", and the extraction leaves it out, so the first sentence starts without it. The end-of-proof box is also missing, but that is a minor omission.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, equation by equation. This covers equations (96)–(101) and the surrounding text. The text, the case conditions in (96), the characteristic functions (97)–(99), the moment formula (100) and the forecast formula (101) all match the page. That includes the page's own index quirks in (100), such as the Z_{γ_k} denominator in the δ product. Citations are rendered as \\citeA commands, where the page shows unresolved '?' references. This is an acceptable representation. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentence after equation (106) starts with a citation (\\citeA{Banbura10}, shown as '? (?)') on the page. The extraction omits it and starts with ' approximate the last expression', so the sentence has no subject."
+        }
+      ],
+      "analysis": "The extraction matches the page closely. It reproduces equations (102)–(109) correctly, and the surrounding text and reading order are right. Citations show as '?' on the page, and the extraction uses \\citeA commands, which is acceptable. One difference: the sentence after equation (106) begins with a citation on the page ('? (?) approximate the last expression...'). The extraction starts that sentence with a bare 'approximate' and drops the citation, so the sentence has no subject.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, equation by equation (110–117) and through the prose. The equations match, including the case structure in (111), the dummy matrices in (113) and (114), and the OLS and distribution formulas in (116) and (117). The prose matches too. The page shows unresolved citations as '? (?)', and the extraction renders them as \\citeA commands, which is acceptable. Equation references are expressed as \\eqref, and the order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. It covers the heading, the introductory paragraph, equation (118), the two-item disadvantage list, the 3.2.1 General Method subsection, equation (119), the Gibbs sampling paragraphs and bullets, equation (120) and the closing paragraph. The text is faithful and in reading order. Equation numbers are produced by the LaTeX labels, and cross-references appear as \\ref, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "The extraction matches the page's text and equations in reading order. The citation commands (\\citeA) and equation references (\\eqref) render as '?' and numbers on the page, which is acceptable. Equation labels such as 08108 correspond to numbers like 121. I found no missing or spurious content and no wrong text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. The opening sentence, the bullet lists, the Third paragraph and the closing paragraph all match the page. Equations (125), (126) and (127) are present, in order, with matching content. Equation references appear as \\eqref labels, which stand in for the numbers on the page (10, 73, 74, 50, 51, 15, 37). Differences in the ℓ argument inside equations are too small to count as errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "The extraction matches the page's text and equations (128)-(133) in reading order. The section heading appears as \\subsubsection, which is correct. Citations render as '?' on the page, but the extraction uses \\citeA, which is acceptable. Minor differences are only in LaTeX encoding. No substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, equation by equation: (134), (135), (136), the likelihood ratio (137), the definition of ψ in (138), the inequality (139), and the surrounding prose. The equations match the page's notation, including the A_{s_u}, Λ_{0,s_u} and Σ_{s_u} terms, the Kronecker products and the case split for ψ. The prose matches too, including the odd Σ_{s_t} and the 'sub random vector y_v' wording. The extraction keeps the page's reading order. The only differences are equation numbers, which the LaTeX labels replace, and a double space after 'y_v'. Neither affects the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's last paragraph continues past where the page ends. The page stops at 'Our data covers a period', but the extraction adds 'from Q1, 1985 to Q4, 2023. That leads to t=156 observations for Johnson & Johnson (J&J), PepsiCo, and Walmart. All quarterly price and dividend data have been collected from Yahoo Finance.' This text is not on the page."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and equations (140)–(145) in order. The one problem is at the end. The page's last line stops at 'Our data covers a period', but the extraction continues with 'from Q1, 1985 to Q4, 2023. That leads to t=156 observations for Johnson & Johnson (J&J), PepsiCo, and Walmart. All quarterly price and dividend data have been collected from Yahoo Finance.' None of that text is on this page. It looks like it comes from the next page. The citation shows as '? (?)' on the page and as \\citeA{Glasserman00} in the extraction, and I treat that as acceptable markup.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'Now we consider numerical results. For means of illustration, we have chosen three companies, listed in the S&P 500 index from different sectors. In order to increase the number of price and dividend observation points, we take quarterly data instead of yearly data. Our data covers a period'. The page starts at 'from Q1, 1985 to Q4, 2023'."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'from Q1, 1985 to Q4, 2023...'. The extraction adds a preceding passage that is not on this page: 'Now we consider numerical results. For means of illustration, we have chosen three companies... In order to increase the number of price and dividend observation points... Our data covers a period'. The rest matches the page: section 4.1, the DDM paragraphs, and equations (146)-(154), whose math content matches. The extraction is raw LaTeX source (\\subsection, \\citeA, \\label), which is acceptable notation. The page shows citations as '?', and the extraction has \\citeA commands in their place; I did not count this as an error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The opening fragment, the Section 4.2 heading, equation (155), the Table 1 values and caption, and the closing paragraphs all match the page. The citations appear as \\citeA commands where the page shows unresolved '?' markers. The extraction is in LaTeX source style, so I did not count that as an error. The heading and equation numbers are not written out, but the section and label markup stand in for them. I found no missing, spurious, garbled or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation references are left as raw \\eqref{08110}, \\eqref{08147}, \\eqref{08149}. The page shows equations (123), (152) and (154)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations appear as raw \\citeA{Hamilton94} and \\citeA{Battulga23a}. The page shows the rendered '? (?)'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading is given as a raw \\subsection command without its number 4.3. The equation tag (156) is also missing, with only \\label{08151} in its place."
+        }
+      ],
+      "analysis": "The prose matches the page, including all numbers (0.22, 0.384, 0.395, 0.099, 0.645, 0.256, 0.232, 0.768, 1.285, 2.814, 1.000, 0.146, 0.634, 0.220, 3.58%, and the (2.24%, 4.92%) interval). The formulas are correct. The extraction keeps unresolved LaTeX source commands where the page shows rendered text. Citations are written as \\citeA{Hamilton94} and \\citeA{Battulga23a}, where the page shows '? (?)'. Equation references are \\eqref{08110}, \\eqref{08147} and \\eqref{08149}, where the page shows (123), (152) and (154). The section heading is '\\subsection{Bayesian Estimation}' and lacks the visible number 4.3. The displayed equation has no (156) tag, only a \\label.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure image is placed at the end, after the equations, but on the page it is at the top, directly below the caption. The caption is split from its figure and the figure's position contradicts the page."
+        }
+      ],
+      "analysis": "The text and equations match the page: the paragraph about y_t, the unit root paragraph, the scale matrix paragraph, and the three V_{0,s} values. The figure sits at the top of the page, with its caption directly above the paragraphs. The extraction puts the caption first but moves the figure image to the very end, after the equations. That separates the caption from its figure and contradicts the page order. The equation number (157) is missing, which is a minor omission. Using a \\caption command without a figure environment is a notation oddity, not a content error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'density. Also, we provide a new density function, which has yet to be introduced before... can be used to calculate the forecast of the endogenous variables.' The page ends mid-sentence at 'from the'."
+        }
+      ],
+      "analysis": "The extraction matches the page through the end of the first paragraph of the Conclusion: the equations, Table 2 values and explanatory text are all faithful. The page ends mid-sentence at 'generating the coefficient matrix from the'. The extraction goes on to add 'density. Also, we provide a new density function... forecast of the endogenous variables.' None of that is on this page; it comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a passage that is not on this page: 'In a particular case of the general Bayesian MS--VAR process ... see equation \\eqref{08047}. Hence, one can analyze impulse response by directly generating the coefficient matrix from the density.' The page starts at 'density. Also, we provide...', so this text comes from the previous page."
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with 'density. Also, we provide a new density function...'. The extraction begins with extra text that is not on this page: 'In a particular case of the general Bayesian MS--VAR process... see equation \\eqref{08047}. Hence, one can analyze impulse response by directly generating the coefficient matrix from the density.' That text belongs to the previous page. The rest of the first paragraph and the whole second paragraph match the page. The equation references are written as \\eqref labels with keys instead of the numbers (44) and (77) shown on the page. That is an acceptable LaTeX cross-reference notation.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 29,
+    "extracted": 29,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 14,
+    "flagged": 15,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,41 @@
+
+The rest of the proof involves tuning $\alpha$ carefully as in the proof of Lemma 25 in~\cite{stich2020comm}. We provide details for completeness. Let us define 
+
+
+$$ 
+\lambda \triangleq \max\{\exp(1), A (T+1)^2/\tau\}. 
+$$
+
+
+Now we consider two cases. \textbf{Case 1:} If 
+
+
+$$\frac{\ln(\lambda)}{A (T+1)} \leq \frac{\omega (1-\gamma)}{C \tau}, \hspace{1mm} \textrm{set} \hspace{1mm} \alpha = \frac{\ln(\lambda)}{A (T+1)}.$$
+
+ 
+Here, $C$ is as in Eq.~\eqref{eqn:step-size}. 
+\textbf{Case 2:} If
+
+
+$$  \frac{\omega (1-\gamma)}{C \tau} < \frac{\ln(\lambda)}{A (T+1)},  \hspace{1mm} \textrm{set} \hspace{1mm} \alpha = \frac{\omega (1-\gamma)}{C \tau}. $$
+
+Observe that by choosing $\alpha$ in the manner above, one meets the requirement on the step-size in Eq.~\eqref{eqn:step-size} of Theorem~\ref{thm:ind_main} to ensure boundedness of the iterates. Now let us study how the choice of $\alpha$ above affects the bound in Eq.~\eqref{eqn:finalbndavg}. Consider Case 1 first. Direct substitution of $\alpha$ into the bound, and simplification using $\ln(\lambda) \geq 1$ yields:
+
+
+$$ \left(\sum_{t=0}^T w_t s_t \right) \leq O\left( \frac{\tau B}{ \omega^2 (1-\gamma)^2 (T+1)}\right) + {O}\left( \frac{\tau B \ln(\lambda) }{ \omega^2 (1-\gamma)^2 (T+1)}\right) = \tilde{O}\left( \frac{\tau B}{ \omega^2 (1-\gamma)^2 (T+1)}\right),$$
+
+
+where we used the definition of $A$. Proceeding similarly, for Case 2, we have:
+
+
+$$ \left(\sum_{t=0}^T w_t s_t \right) \leq C_1 \exp{ \left(-\frac{\omega^2 (1-\gamma)^2 (T+1)}{2C\tau}\right)} + \tilde{O}\left(\frac{ \tau B}{\omega^2 (1-\gamma)^2 (T+1)} \right),$$
+
+
+where 
+
+
+$$ C_1 = {O}\left( \frac{B\tau}{\omega^3 (1-\gamma)^3}\right).$$
+
+
+To arrive at the above bound, we used the fact that $\alpha < \frac{\ln(\lambda)}{A (T+1)}$ to bound $T_2$. Combining the bounds from Cases 1 and 2, and applying Jensen's inequality, we arrive at Eq.~\eqref{eqn:avgiteratebnd}. 
+

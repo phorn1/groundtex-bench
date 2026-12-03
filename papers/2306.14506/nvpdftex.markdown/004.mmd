@@ -1,0 +1,33 @@
+**Proposition 2.** _Let_ \(\alpha\in(0,1)\)_. For every_ \(X\in L^1\) _the following statements hold:_
+
+(a) _If_ \(\mathrm{ES}_\alpha(X)\le 0\)_, then_ \(E_Q\left(X\right)\ge 0\) _for every_ \(Q\in\mathcal{P}_\alpha\)_._
+
+(b) _If_ \(\mathrm{ES}_\alpha(X)>0\)_, then E<sub>Q</sub>_(_X_)_\<_0 _for some_ \(Q\in\mathcal{P}_\alpha\)_._
+
+_Proof._ **Step 1: Discrete random variables**. Let _X_ be a discrete random variable taking the values \(x_1<\cdots<x_N\) with probabilities _p_<sub>1</sub>_,...,p<sub>N</sub>\>_0. For \(Q\in\mathcal{P}_\alpha\) set _q<sub>k</sub>_:=_Q_(_X_=_x<sub>k</sub>_) and note that \(\sum_{k=1}^Nq_k=1\). Let \(K=\mathrm{min}\{h\in\{1,\dots,N\};\sum_{k=1}^hp_k\ge\alpha\}\). Then
+
+\(\mathrm{ES}_\alpha(X)=\frac{1}{\alpha}\left(\sum_{k=1}^{K-1}-x_kp_k-x_K\big(\alpha-\sum_{k=1}^{K-1}p_k\big)\right)=\sum_{k=1}^{K-1}(x_K-x_k)\frac{p_k}{\alpha}-x_K,\)(2.1)
+
+\(E_Q(X)=\sum_{k=1}^Nx_kq_k=\sum_{k=1}^{K-1}-(x_K-x_k)q_k+x_K+\sum_{k=K+1}^N(x_k-x_K)q_k.\)(2.2)
+
+(a) Suppose that \(\mathrm{ES}_\alpha(X)\le 0\) and take \(Q\in\mathcal{P}_\alpha\). As _x<sub>K</sub>_-_x<sub>k</sub>\>_0 and \(q_k\le\frac{p_k}{\alpha}\) for every \(k\in\{1,\dots,K-1\}\) and _x<sub>k</sub>_-_x<sub>K</sub>\>_0 for every \(k\in\{K+1,\dots,N\}\), (2.1) and (2.2) give
+
+\(E_Q(X)\ge E_Q(X)+\sum_{k=K+1}^N-(x_k-x_K)q_k=\sum_{k=1}^{K-1}-(x_K-x_k)q_k+x_K\ge-\mathrm{ES}_\alpha(X)\ge 0.\)
+
+(b) Suppose that \(\mathrm{ES}_\alpha(X)>0\). We always find \(Q\in\mathcal{P}_\alpha\) such that \(q_k=\frac{1}{\alpha}p_k\) for \(k\in\{1,\dots,K-1\}\) and _q<sub>k</sub>_=0 for \(k\in\{K+1,\dots,N\}\). Then, (2.2) together with (2.1) give
+
+\(E_Q(X)=\sum_{k=1}^{K-1}-(x_K-x_k)q_k+x_K=\sum_{k=1}^{K-1}-(x_K-x_k)\frac{p_k}{\alpha}+x_K=-\mathrm{ES}_\alpha(X)<0.\)
+
+**Step 2: Bounded random variables**. Let \(X\in L^\infty\). Below we use the elementary fact that _X_ can be approximated uniformly from above by discrete random variables.
+
+(a) Suppose that \(\mathrm{ES}_\alpha(X)\le 0\) but assume there is \(Q\in\mathcal{P}_\alpha\) with _E<sub>Q</sub>_(_X_)_\<_0. Then, we find a discrete random variable \(X'\) satisfying \(X-\frac{E_Q(X)}{2}\ge X'\ge X\). This yields \(E_Q(X')\le\frac{E_Q(X)}{2}<0\) and \(\mathrm{ES}_\alpha(X')\le\mathrm{ES}_\alpha(X)\le 0\) by monotonicity of \(\mathrm{ES}_\alpha\), which contradicts point (a) in Step 1.
+
+(b) If \(\mathrm{ES}_\alpha(X)>0\), then there exists a discrete random variable \(X'\) with \(X+\frac{\mathrm{ES}_\alpha(X)}{2}\ge X'\ge X\). As a result, \(\mathrm{ES}_\alpha(X')\ge\frac{\mathrm{ES}_\alpha(X)}{2}>0\) by monotonicity and cash invariance of \(\mathrm{ES}_\alpha\). It follows from point (b) in Step 1 that \(E_Q(X)\le E_Q(X')<0\) for some \(Q\in\mathcal{P}_\alpha\).
+
+**Step 3: Integrable random variables**. Let \(X\in L^1\) and for all \(m,n\in\mathbb{N}\) define \(X_{m,n}:=\mathrm{max}\{\mathrm{min}\{X,m\},-n\}\in L^\infty\). It follows from dominated convergence that \(E_P(|X-X_{m,n}|)\rightarrow 0\). As for every \(Q\in\mathcal{P}_\alpha\), we have \(\frac{\mathrm{d}Q}{\mathrm{d}P}\le\frac{1}{\alpha}P\)-a.s., this gives \(E_Q(|X-X_{m,n}|)\rightarrow 0\). Below we additionally use that, by Proposition 1(e), there exists \(k\in\mathbb{N}\) such that \(\mathrm{ES}_\alpha(\mathrm{min}\{X,m\})=\mathrm{ES}_\alpha(X)\) for every \(m\in\mathbb{N}\) with \(m\ge k\).
+
+(a) Assume that \(\mathrm{ES}_\alpha(X)\le 0\) and take any \(Q\in\mathcal{P}_\alpha\). For all \(m,n\in\mathbb{N}\) with \(m\ge k\) we have \(\mathrm{ES}_\alpha(X_{m,n})\le\mathrm{ES}_\alpha(\mathrm{min}\{X,m\})=\mathrm{ES}_\alpha(X)\le 0\) by monotonicity of \(\mathrm{ES}_\alpha\), whence \(E_Q(X_{m,n})\ge 0\) by (a) in Step 2. This yields \(E_Q(X)\ge 0\) as well.
+
+(b) Suppose that \(\mathrm{ES}_\alpha(X)>0\) and take any \(\varepsilon\in(0,\mathrm{ES}_\alpha(X))\). Note that, for every \(m\in\mathbb{N}\), we have \(X_{m,n}+\varepsilon\downarrow\mathrm{min}\{X,m\}+\varepsilon\), which implies \(\mathrm{ES}_\alpha(X_{m,n}+\varepsilon)\rightarrow\mathrm{ES}_\alpha(\mathrm{min}\{X,m\}+\varepsilon)\) by
+
+4

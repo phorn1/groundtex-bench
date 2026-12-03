@@ -1,0 +1,27 @@
+## K Evaluation of Hyper-parameter Settings
+
+![](image)
+
+(a) Stage Score Penalty Intensity $\lambda$
+
+![](image)
+
+(b) Soft Constraint Range $\gamma$
+
+![](image)
+
+(c) Attention Blur Probability $p$
+
+Figure 14:  Performance of MS-Bot on one setting of the pouring task when changing the hyper-parameters $\lambda$, $\gamma$ and $p$. We fix the others when changing one hyper-parameter. We report the mean error of the concat model, MULSA and MS-Bot. The error bars represent the standard deviation of errors for MS-Bot.
+
+In this section, we test the sensitivity of MS-Bot to different hyper-parameter settings. Specifically, we test the performance of MS-Bot under different penalty intensity $\lambda$, soft constraint range $\gamma$ and probability of random attention blur $p$ in one setting of the pouring task. We train all the models to pour out 40g of small beads with different initial masses (90g/120g). We set $\lambda=5.0$, $\gamma=15$ and $p = 0.25$ by default, and keep the others fixed when we modify one of the hyper-parameters.
+
+We present the evaluation results in Fig. 14. Our MS-Bot consistently outperforms both the concat model and MULSA across various hyper-parameter settings, indicating that the performance of our MS-Bot is relatively stable to hyper-parameter variations. However, we also observe that when setting $\lambda$ and $\gamma$ to small values ($\lambda=1.0$ in Fig. 14a and $\gamma=0$ in Fig. 14b), the performance of MS-Bot drops and becomes closer to MULSA with simple self-attention fusion. This is because when $\lambda$ is too small, the prediction of the current stage becomes inaccurate due to the insufficient training. When $\gamma$ is too small, the model is forced to make drastic changes in the stage score prediction within very few timesteps, leading to unstable stage predictions. Both of these factors weaken the efficacy of stage comprehension within MS-Bot. We also find that setting too large $p$ ($p>0.3$ in Fig. 14c) can bring negative impacts as the attention blur truncates the gradients backpropagated to the stage comprehension module and the state tokenizer. Excessive attention blur can impair the training of these two modules.
+
+## L Limitations and Future Improvements
+
+In this section, we discuss the potential limitations of our work and the corresponding solutions:
+
+In many robotic tasks this kind of dynamic weighting is not necessary. Indeed, there are many tasks that can be completed with just the visual modality, where readings from other sensors may not provide useful information. We believe that one solution is to let the model first select the necessary subset of sensors based on the task (possibly using an LLM), and then perform dynamic multi-sensor fusion based on stage understanding. For tasks with only one stage, this can be considered as a special case where $|S|=1$.
+
+The stage labeling may be costly. Currently, our strategy for stage labeling is to segment the action sequence of the trajectory based on pre-set rules. This requires time to set up detailed rules and becomes more challenging when there are more stages and more complex stage transitions. A possible solution is the LLM-based automatic labeling method mentioned

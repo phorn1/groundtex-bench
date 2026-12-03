@@ -1,0 +1,161 @@
+{
+  "markdown": "out/papers/2410.15549/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 10,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 3,
+    "other": 2
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title 'A Dual Process VLA: Efficient Robotic Manipulation Leveraging VLM' and the author block (ByungOk Han, Jaehong Kim, Jinhyeok Jang, ETRI, Republic of Korea, emails) are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Keywords: Vision Language Action, Robot Manipulation, Dual Process' line is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last sentence is extended beyond the page. The page ends at 'In addition, with advancements in', but the extraction adds 'rendering technology, simulation-based robot datasets, such as Calvin and RoboCasa, ... research community.' This text is not on this page."
+        },
+        {
+          "kind": "other",
+          "description": "The citations appear as '[? ]' placeholders on the page, but the extraction replaces them with \\cite{...} keys that are not visible on the page. Also, the 'Corresponding author' footnote is missing."
+        }
+      ],
+      "analysis": "The extraction has the abstract and the introduction. It omits the title, the authors and affiliation, the keywords line, and the footnote. The last paragraph is cut off mid-sentence at the page break, which the page also does this. The sentence that begins 'In addition, with advancements in' continues on the next page, but the extraction adds the rest of it ('rendering technology, simulation-based... research community'), which is not on this page. The abstract has a double space before '(VLMs)', which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with content from the previous page: the 'One of the key factors...' paragraph, the OXE and DROID dataset sentences, and the opening words 'In addition, with advancements in'. None of it is on this page, which begins at 'rendering technology'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph continues past the page's last visible words ('...over multiple time steps, we') with 'achieve improved computational efficiency without sacrificing performance. This hierarchical separation ensures...'. That text belongs to the next page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'rendering technology, simulation-based robot datasets, such as Calvin...'. The extraction begins with several paragraphs that are not on this page: the 'One of the key factors...' paragraph, the OXE and DROID sentences, and the 'In addition, with advancements in' opening. The page also ends mid-sentence at 'By scheduling the intention module (System 2) to run less frequently over multiple time steps, we'. The extraction goes on to add 'achieve improved computational efficiency without sacrificing performance...' and the sentences after it, which are not on this page. The rest of the text matches the page, including the contributions paragraph, the Motivation section, and the System 1 and System 2 paragraphs. Citations appear as \\cite commands where the page shows '[? ]'. The \\section{Motivation} markup is acceptable for the heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text from the previous page: the 'Leveraging the concept of dual process theory...' paragraph and the start of the 'This modular design...' paragraph, up to 'we'. This text is not on page 3. Only the fragment from 'achieve improved computational efficiency' onward is on the page."
+        }
+      ],
+      "analysis": "The page opens with Figure 1 and its caption. Below that, a paragraph fragment starts mid-sentence at 'achieve improved computational efficiency...'. Then comes the section heading '3 Method: Dual Process VLA', an intro paragraph, and four list items. The extraction begins with a full paragraph and most of a second one ('Leveraging the concept of dual process theory...' through 'By scheduling the intention module (System 2) to run less frequently over multiple time steps, we'). None of that text is on this page; it belongs to the previous page. The extraction also drops the page's own opening, so the fragment starts at 'achieve' only inside the duplicated text. The rest (heading, intro, list items, caption) matches the page. The figure and caption appear in the extraction as LaTeX caption and includegraphics code, which is acceptable as a placeholder. The caption is placed after the heading, but this is a float and the placement is tolerable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction follows the page text in order: the opening paragraph (including the page's own typo \"propsoe\"), 3.1 with equations (1) and (2), 3.2 with equation (3) and its explanation, Section 4, and the 4.1 heading. The wording matches the page. The citations and the figure reference are written as LaTeX \\cite and \\ref commands, which the page renders as \"[? ]\" and \"Figure 1\". That is a valid notation choice, not a content error. I found no missing text, no spurious text, no structural problems and no ordering problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'training.' plus the sentences from 'We hypothesize that OpenVLA, which has been pretrained with the OXE...' through 'This implies OpenVLA focuses on overall motion rather than fine-grained precision.' The page cuts off at 'during'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder is at the very end of the extraction. On the page it comes before its caption, after the Evaluation environment paragraph."
+        }
+      ],
+      "analysis": "The first part of the page (intro paragraph, RoboCasa dataset, Hyper-parameters, Evaluation environment, caption, 4.2 heading, 4.2.1 heading, and the start of the success-rate paragraph) matches the extraction. The page text stops at 'despite increasing the action token accuracy to over 97% during', and the next page continues from there. The extraction adds 'training.' and then these sentences: 'We hypothesize that OpenVLA...', 'Specifically, the OpenVLA-ft frequently struggles with the PnP variants.', 'In comparison to tasks like...', and 'This implies OpenVLA focuses...'. None of this is on the page. The figure graphic appears at the end of the extraction, after all the text, but on the page it sits between the Evaluation environment paragraph and its caption.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: the 'As an initial validation...' paragraph, the training setup, the 'As shown in Table', and the OpenVLA-ft low-performance sentence. These sentences come from the previous page. The page's text starts at 'training. We hypothesize'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page: '20.4% better performance. Notably, it is significantly faster than OpenVLA...'. The page's last visible line stops at 'while demonstrating'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Table 1 is at the top of the page, before the body text. The extraction puts it after the BC-Transformer paragraph, so the order differs from the page."
+        }
+      ],
+      "analysis": "The page has Table 1 at the top. Below it, the text starts mid-paragraph at 'training. We hypothesize...'. The page then has the BC-Transformer paragraph, the heading '4.2.2 Inference Speed', and a paragraph that is cut off at 'while demonstrating'. The table values match the extraction. However, the extraction begins with several sentences that are not on this page: the initial validation, the training setup, the 'As shown in Table', and the OpenVLA-ft performance sentence up to 'despite increasing... to over 97% during training'. Only the word 'training.' of that material appears on the page. The extraction also ends with text from the next page: '20.4% better performance. Notably, it is significantly faster...'. Separately, the table appears after the text in the extraction but sits at the top of the page, which is a minor float placement difference. Citations appear as LaTeX commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The opening text 'Another key advantage... As shown in Table inference_time, our DP-VLA achieves ... while demonstrating' is not on this page. It belongs to the previous page, and only the fragment starting '20.4% better performance' is visible here."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The 'Notably, it is significantly faster than OpenVLA...' text is placed before the Table 2 caption and table. On the page it comes after the table, and the page's text begins mid-sentence with '20.4% better performance.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues past the page end. 'we trained each S-Sys1 model on the Generated-3000 dataset with a batch size of 128 for 300,000 iterations, using latent features of the End-of-Text type.' is not visible. The page stops at 'For this experiment, we'."
+        }
+      ],
+      "analysis": "The page opens with the Table 2 caption and table, then the fragment '20.4% better performance. Notably, it is significantly faster...'. The extraction instead opens with a full paragraph ('Another key advantage... As shown in Table..., ... while demonstrating 20.4% better performance') that is not on this page. It is the tail of the previous page, and only the '20.4%...' fragment appears here. That paragraph is also placed before the table, whereas the page shows the table first. The section headings, the list, Table 3 and the paragraphs match the page. The extraction ends with 'we trained each S-Sys1 model on the Generated-3000 dataset with a batch size of 128 for 300,000 iterations, using latent features of the End-of-Text type.' The page stops at 'For this experiment, we', so the rest is spurious text from the next page. The 'Notably...' sentence is placed before the table in the extraction, but on the page it comes after the table.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page ('We compared the contributions of the pretrained and finetuned OpenVLA as L-Sys2...' and the two following sentences). It also adds 'For this experiment, we' before 'trained each S-Sys1 model'. The page starts at 'trained each S-Sys1 model...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page text reads 'as described in Table 4', but the extraction has the unresolved LaTeX reference '\\ref{tab:pt_vs_ft}'."
+        },
+        {
+          "kind": "other",
+          "description": "The table caption is raw '\\caption{...}' with no 'Table 4:' label. The headings are written as '\\section{Future Work}' and '\\section{Conclusion}', so the visible numbers 5 and 6 are missing."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'trained each S-Sys1 model...'. The extraction opens with three sentences that are not on this page ('We compared the contributions...', 'It is well known...', 'In this analysis...') and adds 'For this experiment, we' before 'trained'. The page text shows 'Table 4', but the extraction has the raw LaTeX '\\ref{tab:pt_vs_ft}'. The caption and table are written as raw LaTeX (\\caption, tabular), which is acceptable notation, but the caption has no 'Table 4:' label. The table values match the page. The Future Work and Conclusion text matches the page, and the sections are in the correct order. The section numbers 5 and 6 are missing from the headings.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 8,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

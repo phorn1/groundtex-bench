@@ -1,0 +1,25 @@
+rate of returns, we use the maximum likelihood estimations of parameters, which are given in Table 1. Therefore, for each regime $s_t=1,2,3$, we choose the scale matrix $V_{0,s_t}$ by
+
+$$\begin{aligned}V_{0,1}&:=&\text{diag}\big\{0.047^2,0.098^2,0.096^2,0.092^2,0.094^2,0.133^2\big\}\\ V_{0,2}&:=&\text{diag}\big\{0.052^2,0.055^2,0.066^2,0.092^2,0.094^2,0.133^2\big\}\\ V_{0,3}&:=&\text{diag}\big\{0.054^2,0.022^2,0.083^2,0.092^2,0.094^2,0.133^2\big\}.\end{aligned}$$
+
+Also, based on the same Table, for each regime, we choose conditional expectation of the random vector $a_{0,s_t}$ by $c_1:=\mathbb{E}\big[a_{0,s_t}\big|\Sigma_{s_t},s_t=1,\mathcal{F}_0\big]=(0.15,0.06,0.15,0,0,0)'$, $c_2:=\mathbb{E}\big[a_{0,s_t}\big|\Sigma_{s_t},s_t=2,\mathcal{F}_0\big]=(0.04,0.03,0.02,0,0,0)'$, and $c_3:=\mathbb{E}\big[a_{0,s_t}\big|\Sigma_{s_t},s_t=3,\mathcal{F}_0\big]=(-0.07,-0.14,-0.05,0,0,0)'$. For the other hyperparameters, we choose $\varepsilon_j=\lambda_{1,j}=20$ and $\lambda_{2,i}=\tau_{i,j}=1$ for each regime $j=1,2,3$ and each endogenous variable $i=1,\dots,6$. As a result, the matrices of the dummy variables $\hat{y}_{s_t}^\circ$ and $\hat{\mathsf{Y}}_{s_t}^\circ$, which are given in equations (113) and (114) are represented by
+
+$$\hat{y}_{s_t}^\circ:=20\big[c_{s_t}:\text{diag}\{0,0,0,1,1,1\}:0_{[6\times20]}\big]$$
+
+and
+
+$$\hat{\mathsf{Y}}_{s_t}^\circ:=20\begin{bmatrix} 1 & 0_{[1\times24]}\\ 0_{[24\times1]} & \big(\text{diag}\{1,2,3,4\}\otimes\text{diag}\{1,1,1,1,1,1\}\big) \end{bmatrix},$$
+
+where dimensions of the matrices of the dummy variables $\hat{y}_{s_t}^\circ$ and $\hat{\mathsf{Y}}_{s_t}^\circ$ are $(6\times25)$ and $(25\times25)$, respectively.
+
+In order to obtain future eight quarters’ theoretical prices and their 95% confidence bands of the selected companies, we use equation (154) and make a simulation of $\mathcal{L}= 10,000$. The following Table presents the results of the theoretical prices and confidence bands.
+
+Table 2: Future Theoretical Prices and 95% Confidence Bands of Selected Companies
+
+<table><tr><th colspan="2">Companies</th><th>$P_t$</th><th>$P_{t+1}$</th><th>$P_{t+2}$</th><th>$P_{t+3}$</th><th>$P_{t+4}$</th><th>$P_{t+5}$</th><th>$P_{t+6}$</th><th>$P_{t+7}$</th><th>$P_{t+8}$</th></tr><tr><td rowspan="3">J&amp;J</td><td>T/Price</td><td>158.90</td><td>163.44</td><td>167.00</td><td>170.74</td><td>174.29</td><td>178.03</td><td>181.79</td><td>185.65</td><td>189.84</td></tr><tr><td>L/Bound</td><td>158.90</td><td>143.04</td><td>137.33</td><td>133.97</td><td>131.30</td><td>129.46</td><td>127.21</td><td>125.87</td><td>124.01</td></tr><tr><td>U/Bound</td><td>158.90</td><td>184.10</td><td>199.14</td><td>213.59</td><td>225.62</td><td>238.55</td><td>250.06</td><td>261.65</td><td>273.48</td></tr><tr><td rowspan="3">PepsiCo</td><td>T/Price</td><td>168.53</td><td>171.08</td><td>173.25</td><td>175.43</td><td>177.33</td><td>179.30</td><td>181.38</td><td>183.39</td><td>185.45</td></tr><tr><td>L/Bound</td><td>168.53</td><td>150.54</td><td>144.19</td><td>140.09</td><td>136.47</td><td>133.36</td><td>130.78</td><td>128.37</td><td>125.59</td></tr><tr><td>U/Bound</td><td>168.53</td><td>191.43</td><td>203.46</td><td>213.40</td><td>222.56</td><td>231.38</td><td>239.09</td><td>248.31</td><td>255.65</td></tr><tr><td rowspan="3">Walmart</td><td>T/Price</td><td>55.08</td><td>57.00</td><td>58.75</td><td>60.70</td><td>62.48</td><td>64.47</td><td>66.40</td><td>68.40</td><td>67.38</td></tr><tr><td>L/Bound</td><td>55.08</td><td>47.94</td><td>45.42</td><td>44.31</td><td>43.28</td><td>42.58</td><td>41.76</td><td>41.05</td><td>40.62</td></tr><tr><td>U/Bound</td><td>55.08</td><td>66.19</td><td>72.91</td><td>79.20</td><td>84.91</td><td>91.24</td><td>97.23</td><td>102.37</td><td>109.35</td></tr></table>
+
+For Table 2, T/Price, L/Bound, and U/Bound mean theoretical price, lower bound, and upper bound, respectively. The column $P_t$ represents real prices at time Q4, 2023 of the selected companies. For each $u=1,\dots,8$, the column $P_{t+u}$ expresses future prices at time $t+u$ (after $u$ quarters from Q4, 2023) of the companies. In particular, the column $P_{t+4}$ represents future prices in Q4, 2024. The same column further explains that the theoretical price in Q4, 2024 of J&J equals 174.29, and the price in Q4, 2024 of the firm will lie within the (131.30,225.62) interval with a 95% probability. The same explanations hold for other columns and other companies. From the Table, one can deduce that histograms of the future prices are right skewed, and the skewness increases as time increases.
+
+## 5 Conclusion
+
+In this paper, for the general Bayesian MS–VAR process, we obtain some useful density functions for Monte–Carlo simulations. The density functions tell us that conditional on the regime vectors

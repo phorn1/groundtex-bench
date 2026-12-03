@@ -1,0 +1,35 @@
+# A note about Grothendieck’s constant
+
+Jean-Louis Krivine<br>
+Université Paris-Cité, C.N.R.S.<br>
+krivine@irif.fr
+
+May 24, 2023
+
+_Grothendieck’s constant_, denoted _K<sub>G</sub>_, is defined as the smallest real _K\>_0 such that we can write \(\langle\vec{x},\vec{y}\rangle=K\mathbb{E}(\text{sign}(U_\vec{x})\text{sign}(V_\vec{y}))\) with \(\vec{x},\vec{y}\in\mathbb{S}\) (the unit sphere of _l_<sup>2</sup>) and \(U_\vec{x},V_\vec{y}\) are random variables, which are measurable functions of \(\vec{x},\vec{y}\) respectively.<br>
+Its existence was proved by A. Grothendieck in [1] where it is shown that :<br>
+\(\pi/2\le K_G\le\text{sh}(\pi/2)=2.301\dots\) This constant is important in various areas such as functional analysis, algorithmic complexity and quantum mechanics : see [5]. Its exact value is unknown.<br>
+In [4], it is shown that \(K_G\le\pi/2ln(1+\sqrt{2})=1.782\dots\) This result is improved in the prominent article [3] which proves :
+
+\(K_G<\frac{\pi}{2ln(1+\sqrt{2})}\) (1)
+
+Of course, the method gives a better upper bound but the authors did not considered it useful to give it explicitly for the moment. The important fact in (1) is the symbol _\<_.<br>
+As explained below, the proof given in [3] is divided into two parts and the aim of the present note is to give another proof of the first part.<br>
+Let \((X_i,Y_i)(0\le i\le n-1)\) be independent pairs of centered gaussian normal random variables, such that E(_X<sub>i</sub>Y<sub>i</sub>_)=_t_.<br>
+Let \(\vec{X}=(X_0,\dots,X_{n-1})\), \(\vec{Y}=(Y_0,\dots,Y_{n-1}),\vec{x}=(x_0,\dots,x_{n-1})\), \(\vec{y}=(y_0,\dots,y_{n-1})\).<br>
+Let \(F,G:\mathbb{R}^n\rightarrow\mathbb{R}\) be two odd (i.e. \(F(-\vec{x})=-F(\vec{x})\)) measurable functions. We set :
+
+\(\Phi_{F,G}(t)=\mathbb{E}\left[\text{sign}(F(\vec{X}))\text{sign}(G(\vec{Y}))\right]\)
+
+or else :
+
+\(\Phi_{F,G}(t)=(2\pi\sqrt{1-t^2})^{-n}\int_{\mathbb{R}^{2n}}\text{sign}(F(\vec{x}))\text{sign}(G(\vec{y}))e^{-\frac{\|\vec{x}\|^2+\|\vec{y}\|^2-2t\langle\vec{x},\vec{y}\rangle}{2(1-t^2)}}d\vec{x}d\vec{y}\) (2)
+
+\(\Phi_{F,G}(t)\) is an odd function of _t_, which is analytic around 0, in fact for |Re(_t_)|_\<_1.<br>
+Therefore \(\Phi_{F,G}(i)/i\) is real. We have :
+
+\(\Phi_{F,G}(i)/i=(2\pi\sqrt{2})^{-n}\int_{\mathbb{R}^{2n}}\text{sign}(F(\vec{x}))\text{sign}(G(\vec{y}))e^{-\frac{\|\vec{x}\|^2+\|\vec{y}\|^2}{4}}sin\frac{\langle\vec{x},\vec{y}\rangle}{2}d\vec{x}d\vec{y}\) (3)
+
+The first part of the proof of (1), which is section 4 of [3], consists in showing the :
+
+1

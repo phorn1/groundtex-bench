@@ -1,0 +1,29 @@
+fine-grained dataset for NL2ERM, to the best of our knowledge.
+
+• The experimental results show that our dataset can help train deep-learning-based models on NL2ERM.
+
+## Related Work
+
+In this section, we first introduce previous work in NL2ERM, and then discuss the relationship and differences between NL2ERM and information extraction (IE).
+
+NL2ERM. Most research efforts in this field of NL2ERM propose rule-based approaches (Tjoa and Berger 1994; Gomez, Segami, and Delaune 1999; Omar, Hanna, and Mc Kevitt 2006; Chen 1983). For example, ER-converter (Omar, Hanna, and McKevitt 2004) is a rule-based approach to generate ER models from NL utterances. ER-converter is not an automatic approach, and human intervention is needed. Btoush and Hammad (2015) propose a rule-based approach named ER generator, which improves the rules in ER-converter by including multiple new rules. Hettiarachchi et al. (2019) propose a rule-based approach that generates ER models from NL utterances and translates NL utterances into SQL. Ahmed et al. (2021) propose an approach named ER-Gen, which utilizes multiple NLP techniques such as sentence segmentation and POS tagging. Although these approaches include different heuristic rules to extract ER models from NL utterances, these rules are too rigid and cannot be generalized well to various linguistic ways of describing the same requirement. Kashmira and Sumathipala (2018) propose a machine-learning model that uses four types of classifier: Random Forest, Naive Bayes, Decision Table, and SMO. But this machine learning model can process only software descriptions and cannot extract relationships.
+
+IE. The goal of IE is to extract (from NL utterances) relational tuples, each of which is in the format of $<entity_1, relation$ $type, entity_2>$. Some research efforts in IE treat entity extraction as a sequence labeling task (Collobert et al. 2011; Huang, Xu, and Yu 2015; Lample et al. 2016). They annotate tokens with different labels, e.g., they annotate entity-corresponding tokens with their entity types. As for relationship extraction, Baldini Soares et al. (2019) propose a relationship extraction model that inserts four reserved word pieces to mark the beginning and the end of each entity mentioned in a sentence, and their model achieves high performance. Lu et al. (2022) propose a universal generation model to generate a structured extraction language to represent relationships.
+
+NL2ERM is similar to the IE task (Niklaus et al. 2018). Entities and attributes in NL2ERM can be seen as entities in IE with two different entity types, while the relationships in NL2ERM can be seen as relationships with different relation types in IE. The similarity between the two tasks inspires us to train IE models on our NL2ERM dataset to produce NL2ERM models.
+
+Despite the similarity, there are two major differences between NL2ERM and IE, so existing IE models that are trained on IE datasets cannot be directly used for the NL2ERM task. First, an “entity” or “attribute” in NL2ERM is usually a common noun or concept, whereas an “entity” in IE can be a proper noun such as “sun” and “America”, and there is no entity type “attribute” in IE. Second, a “relationship” in NL2ERM can be between two entities or an entity and an attribute, whereas a “relationship” in IE must be between two entities.
+
+## Data Transformation
+
+In this section, we introduce the detail of our data transformation algorithm.
+
+### Overview
+
+We formulate the data transformation process as follows.
+
+Input. The input consists of two parts: a database and a set of $<$NL utterance, SQL query$>$ pairs. The database $D$ contains $k$ tables $\{t_1, t_2, .., t_k\}$, and each table $t_i$ has multiple columns $c_{ij}$. The set of $<$NL utterance, SQL query$>$ pairs is represented as $\{<n_1, s_1>, <n_2, s_2>, .. <n_m, s_m>\}$.
+
+Output. The output also consists of two parts: a set of $<$NL utterance, Entity, Attribute, Relationship$>$ tuples and an ER model. The former part is the fine-grained annotations of the input NL utterance. The annotations are represented as $\{<l_1, e_1, a_1, r_1>, <l_2, e_2, a_2, r_2>, .., <l_m, e_m, a_m,$$r_m>\}$, where $l_i$ is a token-level annotation to annotate entity/attribute tokens, and $e_i$, $a_i$, and $r_i$ are the sets of entities, attributes, and relationships in the NL utterance, respectively. The ER model is composed of three sets: the entity set $E$, the attribute set $A$, and the relationship set $R$, where $E$, $A$, and $R$ are the union sets of $e_i$, $a_i$, and $r_i$, respectively. The token-level annotation will be used to train deep-leaning-based models, and the ER model is the ground truth in evaluation.
+
+Figure 2 illustrates the overview of our data transformation process. For each database in the dataset of text-to-SQL, we collect $<$NL utterance, SQL query$>$ pairs that correspond to the database from the dataset, and then the data transformation algorithm generates the data of NL2ERM in three steps: transforming the database into a raw ER model, conducting schema linking between NL utterances and corresponding SQL queries, and generating the final ER model. The motivation for schema linking is that the results show which tokens in NL utterances correspond to the entities and attributes. The difference between the raw ER model and the final ER model is that the final ER model contains only the entities/attributes and relationships that appear in the NL utterances, while the raw ER model may contain those that do not appear.

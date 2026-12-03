@@ -1,0 +1,78 @@
+{
+  "markdown": "out/papers/2407.10242/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "The extraction matches the page. The title, the three authors with their affiliations, the date, the Abstract section, the Introduction heading, the first intro lines and the page number all appear in order. Abstract text matches, including the original typos ('comparitively', unclosed 'SNR'). Line-break hyphens are correctly rejoined. Only the author blocks are merged into one paragraph with <br>, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. All paragraphs match the page text, including the odd wording ('spatial solution', 'missions close to each other') and the missing space in 'image.The'. The figure is represented by a placeholder and its caption. The reading order is correct, and the page number is included. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the original typos such as 'maintained.When' and 'beamformingwith'. The section heading is marked as a heading. Line-break hyphens are resolved correctly. The reading order is correct and nothing is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page text in order: the opening paragraph, the figure with its caption, and the long paragraph. The page shows a stray macron after 'Single Element STA', and the extraction keeps it as '¯'. The paragraph ends mid-word at 'pro-', and the extraction ends with 'pro', which drops the hyphen. This is a normal page-break truncation and is acceptable. The figure is represented by a placeholder. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text paragraph by paragraph. The opening line, the Figure 3 caption, the middle paragraph, the Figure 4 caption, the last paragraph and the page number all match the page. Line-break hyphens such as 'pro-posed' and 'lo-cation' are correctly joined. The figures are represented by graphics placeholders, which is acceptable. The reading order is correct. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page text, including the order of the paragraph, figure, caption, and the two sections. The page itself prints 'dessign' as a typo, and the extraction keeps it. The figure appears as a placeholder, which is allowed. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [3] has 'real- time' with a stray space after the hyphen. The page shows 'real-time'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [7] has 'Real- time' with a stray space after the hyphen. The page shows 'Real-time'."
+        }
+      ],
+      "analysis": "The extraction contains all 11 references plus the heading and page number, in the correct order. Authors, titles, venues, volumes, pages and dates match the page. Line-break hyphens in 'aper-ture' and 'Na-tional' were correctly joined. In [3] and [7], the extraction has 'real- time' and 'Real- time', which keep a stray hyphen and space. The page shows 'real-time' (hyphenated at a line break), so these are line-break artifacts.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 7,
+    "extracted": 7,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 6,
+    "flagged": 1,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

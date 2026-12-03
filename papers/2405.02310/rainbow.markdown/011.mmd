@@ -1,0 +1,43 @@
+the generalized alpha scheme [27] to perform time stepping. After integration by parts and application of boundary conditions, we can write the equivalent weak formulation of (4) as: 
+
+\[\left({\frac{\partial^{2}u}{\partial t^{2}}},{v}\right)+b(u,v)=0\quad\forall v \in V,\] (5)  
+
+for a bilinear form \(b(\cdot,\cdot)\)and trial space
+ \(V\) : 
+
+\[b(u,v)=R^{2}g\left((u-h_{b})\frac{\partial u}{\partial\phi}, \frac{\partial v}{\partial\phi}\right)-R^{2}g\frac{1}{\text{cos}^{2}\phi_{0}} \left((u-h_{b})\frac{\partial u}{\partial\lambda},\frac{\partial v}{\partial \lambda}\right)\quad\forall v\in V,\] (6)  
+
+Since we solve the whole Earth, there are no boundary conditions. To alleviate encountered stability issues, we also introduce a non-zero dampening term of the form \(c\frac{\partial u}{\partial t}\), where 
+
+\[c=c_{0}\frac{h_{0}}{\min\{h_{0},h_{b}\}},\] (7)  
+
+In deep regions of the ocean ( \(h_{b}\ll h_{0}\)) we have \(c\approx 0\), while in the shallow waters (
+ \(h_{b}\approx h_{0}\)) we have \(c\approx c_{0}\), meaning that the damping effect is only meaningful near the shores, where we encountered numerical instabilities. In the numerical experiments presented in the paper, we used \(c_{0}=5\times 10^{-4}\)and \(h_{0}=-5\).
+ 
+
+Applying the Bubnov-Galerkin method results in a semi-discrete formulation, 
+
+\[M\ddot{\mathbf{u}}+C\dot{\mathbf{u}}+B\mathbf{u}=0.\] (8)  
+
+The first term involves the mass matrix, the second term involves the damping matrix, and the last term involves the matrix of our bilinear form. The solution vector \(\mathbf{u}\) contains the coefficients of the discrete solution \(u_{h}\). We use the generalized\(\alpha\) scheme with time step size \(\tau\). We introduce the acceleration \(\mathbf{a}=\ddot{\mathbf{u}}\) as well as we introduce the velocity \(\mathbf{v}=\dot{\mathbf{u}}\). Using this notation, we can rewrite our problem (8) into 
+
+\[M\mathbf{a}+C\mathbf{v}+B\mathbf{u}=0,\] (9)  
+
+The generalized\(\alpha\) method parameterized with \(\alpha_{1}\), \(\alpha_{2}\), \(\beta\), \(\gamma\) involves the following sequence of steps 
+
+\[M\mathbf{a}_{n+1-\alpha_{1}}+C\mathbf{v}_{n+1-\alpha_{2}}+B\mathbf{u}_{n+1- \alpha_{f}}=0,\\\] (10)  
+
+where the symbols with fractional indices are defined as 
+
+\[\mathbf{a}_{n+1-\alpha_{1}} =(1-\alpha_{1})\mathbf{a}_{n+1}+\alpha_{m}\mathbf{a}_{n},\] (11) \[\mathbf{v}_{n+1-\alpha_{2}} =(1-\alpha_{2})\mathbf{v}_{n+1}+\alpha_{f}\mathbf{v}_{n},\] \[\mathbf{u}_{n+1-\alpha_{2}} =(1-\alpha_{2})\mathbf{u}_{n+1}+\alpha_{f}\mathbf{u}_{n},\]  
+
+and new values of \(\mathbf{v}\), \(\mathbf{u}\) are given by 
+
+\[\mathbf{v}_{n+1} =\mathbf{v}_{n}+\tau\left[(1-\gamma)\mathbf{a}_{n}+\gamma\mathbf{ a}_{n+1}\right],\] (12) \[\mathbf{u}_{n+1} =\mathbf{u}_{n}+\tau\mathbf{v}_{n}+\frac{\tau^{2}}{2}\left[(1-2 \beta)\mathbf{a}_{n}+\beta\mathbf{a}_{n+1}\right].\]  
+
+In the numerical tests, their values are 
+
+\[\alpha_{1} =\frac{2\rho-1}{\rho+1},\] (13) \[\alpha_{2} =\frac{\rho}{\rho+1},\] \[\beta =\frac{1}{4}(1-\alpha_{1}-\alpha_{2})^{2},\] \[\gamma =\frac{1}{2}-\alpha_{1}-\alpha_{2},\]  
+
+where \(\rho=0.2\). Such the setup of the method parameters makes sure that this time integration scheme is of
+ the second order [27]. 

@@ -1,0 +1,57 @@
+ In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split~\citep{eigen_depth_2014} with previous state-of-the-art methods~\citep{yen_3d-pl_2022,zheng_t2net_2018}. Fig. \ref{fig:kittiresults} shows that  our approach better recovers fine-grained depth details in several examples. In particular, in the upper row our approach produces more accurate results for the lamp post. Similarly, in the second row our approach is capable of detecting the cyclist entirely, compared to 3D-PL.
+
+
+\caption{Comparison of different implementations for the source loss.}
+
+\begin{tabular}{cccccccccccccc}
+\hline
+source loss & AbsRel$\downarrow$ & SqRel$\downarrow$ &RMSE$\downarrow$ & RMSE log$\downarrow$ & A1$\uparrow$&A2$\uparrow$&A3$\uparrow$ \\\hline
+no source loss&0.171&1.178&4.544&0.248&0.781&0.912&0.965\\
+$\mathcal{L}_{\sum}^s$   & 0.161   & 1.028  & 4.449 & 0.237    & 0.785 & 0.918 & 0.968 \\
+$\mathcal{L}_1^s$        & 0.167   & 1.143  & 4.468 & 0.241    & 0.783 & 0.913 & 0.965 \\
+$\mathcal{L}_{\sum,sep}^s$ & 0.164   & 1.109  & 4.491 & 0.241    & 0.781 & 0.912 & 0.966 \\
+\hline
+\end{tabular}
+
+\subsection{Training process in $D_T$}
+
+
+To gain deeper insights, ablation experiments are also conducted investigating the impact of perturbations applied via RandAugment~\citep{cubuk_randaugment_2019} mutli-stream consistency regularisation. RandAugment utilises randomly composed augmentations parameterised by the augmentation set $S$, depth $n$ and severity $m$. Specifically, we analyse variations in these hyperparameters which control the RandAugment transformations enforcing predictive consistency between augmented unlabelled target samples. The parameters studied include the augmentation set $S$ from which augmentations are selected, as well as the ranges $n$ and $m$ defining the permissible number and strength of augmentations in a random augmentation chain. Our default augmentation set is similar to the configuration presented in the FixMatch~\citep{sohn_fixmatch_2020} literature, though we additionally evaluate removing geometric transforms to analyse their contribution. The official augmentation set $s_{fm}$ used in FixMatch are: 
+
+\begin{verbatim}
+s_fm = [AutoContrast(), 
+    Brightness(), 
+    Color(), 
+    Contrast(), 
+    Equalize(), 
+    Identity(), 
+    Posterize(), 
+    Rotate(), 
+    Sharpness(), 
+    ShearX(),
+    ShearY(), 
+    Solarize(), 
+    TranslateX(), 
+    TranslateY()]
+\end{verbatim}
+
+
+In our ablation studies we removed all geometric augmentation, such that $s_{geo}$:
+
+
+\begin{verbatim}
+s_geo = [AutoContrast(), 
+    Brightness(), 
+    Color(), 
+    Contrast(), 
+    Equalize(), 
+    Identity(), 
+    Posterize(), 
+    Sharpness(), 
+    Solarize()]
+\end{verbatim}
+
+
+In Tab.~\ref{tab:svssgep} the performance of the depth estimation model $f(\cdot)$ is compared in mulitple variations of the hyperparameters $s$,$n$ and $m$. The results indicate that the augmentation set $s_{geo}$ is outperformed by $s_{fm}$. The best performance is given for the parameter combination $s=s_{fm}$,$n=1$ and $m=7$ although performance gaps in general are minor for parameters within $s_{fm}$. 
+During our analysis of the augmented data, we observed that for the parameter setting of the depth parameter $n=1$, the transformations sometimes did not perturb the input at all,  limiting their regularisation effect. To address this, we introduce a static CutOut augmentation applied to the input images prior to the other transformations.
+

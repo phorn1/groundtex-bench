@@ -1,0 +1,58 @@
+\caption{Breaking of two neighboring elements.}
+
+\caption{Production $GT4$, breaking of boundary edge.}
+
+The approach we use has been studied extensively and appears in, e.g.,~\cite{tsunami1,tsunami2,tsunami5}. Starting with nonlinear shallow water theory and performing modeling assumptions (see~\cite{tsunami4}), the SWE can be reduced to the following wave equation: 
+
+
+\begin{eqnarray} \label{eq:wave_eq}
+\frac{\partial^2 u}{\partial t^2} - \nabla \left( g(u-h_b) \nabla u \right) = 0 \text{ in } \, \Omega.
+\end{eqnarray}
+
+
+In this formula, the unknown scalar field $u$ represents the water level, thus, $u-h_b$ is the water depth relative to the seabed denoted by the $h_b$. The acceleration due to gravity is denoted by  $g=9.81 \frac{m}{s^2}$.
+The computations are performed on the model of the whole Earth, where the North Pole and South Pole are modeled as the zero Neumann baoundary conditions.
+Here, we have assumed that the wave speed is the shallow water wave celerity, i.e., $c^2 = g(u-h_b)$. Note that~\eqref{eq:wave_eq} is the standard representation of the nonlinear wave equation in  $x,y,z$ coordinates. 
+As the computational domain of consideration, we include the entire Earth. 
+In our graph grammar-based mesh generation procedure, described in Section \ref{sec:CPgraph}, we produce finite element meshes that are defined using spherical coordinates with a fixed radius $R$. 
+Hence, classical longitude-latitude coordinates $(
+\lambda,\psi)$.
+The reference water level corresponds to the sphere. The wave equation seeks a water level $(
+\lambda,\psi) \rightarrow u(
+\lambda,\psi) \in {\cal R}$. The sea floor is defined by
+$(
+\lambda,\psi) \rightarrow h_b(
+\lambda,\psi) \in {\cal R}$. The three-dimensional mesh obtained by the graph-grammar model approximates the bathymetry, topography, and coastline based on the data provided by \cite{GMRT}.
+The generated computational mesh for the whole Earth is presented in Figures \ref{fig:Earth1}-\ref{fig:Earth3}.
+
+To accomplish this, we use standard transformations to this reference frame using the following transformations to a longitude-latitude coordinate system, i.e.,
+
+
+\begin{equation}
+\begin{aligned}
+    x&=(\lambda - \lambda_0) \, R \,\text{cos}\,\phi_0, \\    
+    y&=\,R \,\phi. 
+\end{aligned}
+\end{equation}
+
+
+Here $(\lambda_0,\phi_0)$ are coordinates of a reference point. Using the chain rule, we can perform a substitution and coordinate shift such that: 
+
+
+\begin{equation} 
+   \nabla \left( g(u-h_b) \nabla u \right) = \nabla \{ g(u-h_b)(R\text{cos} \phi_0)^{-1}\frac{\partial u}{\partial \lambda}, g(u-h_b) R^{-1}\frac{\partial u}{\partial \phi} \}^{\text{T}},
+\end{equation}
+
+
+Thus:
+
+
+\begin{eqnarray} \label{eq:wave_eq_spherical}
+\frac{\partial^2 u}{\partial t^2} - R^2 \left( \frac{1}{\text{cos}^2 \phi_0}\frac{\partial}{\partial \lambda} \{g(u-h_b) \frac{\partial u }{\partial \lambda} \}  \right) - R^2 \frac{\partial}{\partial \phi} \left(  g(u-h_b) \frac{\partial u }{\partial \phi}   \right) = 0 \text{ in } \, \Omega.
+\end{eqnarray}
+
+\includegraphics[width=0.8\textwidth]{P4_BREAKING_OF_BOUNDARY_EDGE.png}
+
+
+\includegraphics[width=0.8\textwidth]{P4_BREAKING_OF_BOUNDARY_EDGE.png}
+

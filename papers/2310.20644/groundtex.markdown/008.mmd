@@ -1,0 +1,27 @@
+an “optimal transportation plan”, namely an assignment of farms to markets that leads to a minimal total cost for the transport. The seemingly simple problem can be traced back to the work of Monge in the 1780s [21]. What makes it so interesting is that its solution includes two essential components. First, it defines the assignment between farms and markets, enabling the registration between those two sets. Second, and more relevant to us, it defines a distance between the set of farms and the set of markets, with such a distance being referred to as the Monge distance, the Wasserstein distance, or the earth mover’s distance, depending on the field of applications. Formally, if $F$ is the set of farms and $M$ the set of markets, and if we define $C(i,j)$ the cost of transport between farm $i$ and market $j$, the assignment problem refers to finding a bijection $f$ between $F$ and $M$ that minimises
+
+$$U = \sum_{i \in F} C(i,f(i)).$$
+
+Note that $f$ can be seen as a permutation of $\{1,\ldots,N\}$. As mentioned above, the optimal $U_{min}$ is a distance between $F$ and $M$. This is the distance that we use to compare two cell contours on the basis of their persistence diagram.
+
+As described above, a persistence diagram is defined by a set of points. Let $S_1$ (resp. $S_2$) be the set of points associated with $D_1$ (resp. $D_2$):
+
+$$\begin{aligned}S_1 = \{X_1, \ldots, X_N\} \\ S_2 = \{Y_1, \ldots, Y_N\}\end{aligned}$$
+
+We define the cost matrix $C$ as a power of the Euclidean distance, that is,
+
+$$\begin{aligned}C(X_i, Y_j) = || X_i - Y_j ||^p\end{aligned}$$
+
+The $p$-Wasserstein distance between $S_1$ and $S_2$ is then:
+
+$$\begin{aligned}W_p(S_1,S_2) = \left( \min_{f} \sum_{x_i \in S_1} || X_i - f(X_i) ||^p\right)^{1/p}\end{aligned}$$
+
+The formalism defined above assumes that the two sets of points $S_1$ and $S_2$ considered have the same size, that is, there are as many points in $D_1$ as there are points in $D_2$. There is no reason why this is the case. In the more general case, $S_1$ contains $N_1$ points and $S_2$ contains $N_2$, with $N_1 > N_2$, without loss of generality. This problem, however, can easily be reduced to the balanced case presented above by adding $N_1-N_2$ pseudo, or “ghost” points in $S_2$ that the two corresponding sets have the same cardinality. The distance between a point is $S_1$ and one of these pseudo-points can be chosen arbitrarily. One option is to position the “ghost” points on the diagonal of $D_2$.
+
+In the following, we will use the 2-Wasserstein distance to compare two cell contours via their persistence diagrams.
+
+## 3 Materials and Methods
+
+### 3.1 Human Mesenchymal Stem Cells
+
+Adult human mesenchymal stem cells (hMSCs) were purchased from Lonza ($\#PT-2501$ Basel, Switzerland) and cultured in low glucose DMEM (Gibco, $\#1885-023$) supplemented with 10% FBS (Sigma-Aldrich, Ref. $F7524$), and 1% penicillin/streptomycin (Gibco, #15140122) in regular tissue culture treated flasks

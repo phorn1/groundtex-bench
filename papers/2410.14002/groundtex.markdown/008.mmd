@@ -1,0 +1,29 @@
+and only represents variations explained by the considered model over different rows of the covariate matrix $\mathbf{X} $. This decomposition means on average, the total variation in the potential future response vectors can be partitioned into two sources: variation due to the specified conditional mean (1) and residual unexplained variation.
+
+### 3.2 New definition of Bayesian $R^2$
+
+Building on the same idea and structure as the classical $R^2$ in (9), we define the Bayesian $R^{2}$ for GAMMs as the quantity
+
+$$R^{2}_{\mathrm{Bayes}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} |\mathbf{y} ,\mathbf{X} ) = \frac{ \widetilde{\mathrm{ESS}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{X} ) }{\widetilde{\mathrm{TSS}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} |\mathbf{y} ,\mathbf{X} )}.$$
+
+This definition aligns with the Bayesian $R^{2}$ proposed by Gelman et al. (2019),
+
+$$R^{2}_{\mathrm{Bayes}} = \frac{\mathrm{var}_{\mathrm{fit}} }{\mathrm{var}_{\mathrm{res}} + \mathrm{var}_{\mathrm{fit}} },$$
+
+where $\mathrm{var}_{\mathrm{fit}} = \widetilde{\mathrm{ESS}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} |\mathbf{X} ) / (n-1)$,
+
+$$\mathrm{var}_{\mathrm{res}} = \frac{1}{n} \sum_{i=1}^{n} \sigma^{2}(\mathbf{x} _i, \boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} , \boldsymbol{\phi} ).$$
+
+and $\sigma^{2}(\mathbf{x} _i, \boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} , \boldsymbol{\phi} )$ is the conditional variance (4) (see Appendix B for details).
+
+To estimate $R^{2}_{\mathrm{Bayes}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} |\mathbf{y} ,\mathbf{X} )$, we can generate samples $(\tilde{\mathbf{b} }_{1}, \boldsymbol{\theta} _1), \ldots, (\tilde{\mathbf{b} }_{L}, \boldsymbol{\theta} _{L}) \, \sim\, \pi(\tilde{\mathbf{b} }, \boldsymbol{\theta} |\mathbf{X} , \mathbf{y} )$ from the posterior distribution (5) to obtain corresponding samples $R^{2}_{\mathrm{Bayes}}(\tilde{\mathbf{b} }_l, \boldsymbol{\theta} _l|\mathbf{y} , \mathbf{X} )$, $l = 1, \ldots, L$. These samples can then be used to approximate the distribution or specific properties (such as the mean) of $R^{2}_{\mathrm{Bayes}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} |\mathbf{y} ,\mathbf{X} )$, which is a standard approach in Bayesian statistical inference.
+
+## 4 Partial R-squared
+
+As proposed by Nakagawa and Schielzeth (2013) and Jaeger et al. (2017), comparing a reduced model that includes either only fixed or only random effects with the full model that consists of both can serve as a basis for defining partial or marginal metrics of goodness of fitting. However, the same idea can also be extended to compare any reduced model that is a simpler version of the full model by leaving out specific fixed effects, random effects or smooth terms. For example, by excluding the random effects and smoothing terms from the conditional mean (1), we obtain the reduced model
+
+$$\mu_0(\mathbf{x} _i, \boldsymbol{\beta} ) = g^{-1}\left( \eta_0(\mathbf{x} _i, \boldsymbol{\beta} )\right)$$
+
+with $\eta_0(\mathbf{x} _i, \boldsymbol{\beta} ) = \mathbf{x} _{i,1}^{\mathsf{T} } \boldsymbol{\beta} $.
+
+Similar to the concept defined for linear models, we define the partial (also known as marginal or Type III) sum of squares for the terms in the full model that have been excluded in the reduced model. This is defined as the conditional

@@ -1,0 +1,95 @@
+{
+  "markdown": "out/papers/2310.16526/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 5,
+    "spurious_content": 3,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author list (Q. Nguyen-Luong and the other authors, with their superscript affiliation numbers) is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The affiliations (numbered 1–25, from CSMES, The American University of Paris to University of Lyon) are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The start of the abstract (\"Abstract. To understand the evolution of dust properties in molecular clouds ... with\") is missing."
+        }
+      ],
+      "analysis": "The page shows a title, a long author list with affiliations, and the start of an abstract. The extraction contains only the title. It leaves out the author list, the affiliations 1–25, and the abstract text. The title also has \"T-Tauri\", which matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The abstract paragraph at the top of the page is missing. It runs from 'unprecedented sensitivity and used the resulting maps to derive the dust emissivity index β' to 'happens on a timescale of about 1-2 Myr.' It includes the β values for the 105 objects and the flat β ~ 2±0.3 profile."
+        }
+      ],
+      "analysis": "The extraction's Introduction text matches the page body. Wording, order, math and citation placeholders all agree. The only difference is at the top of the page. The page opens with the end of the abstract, a paragraph that starts 'unprecedented sensitivity and used the resulting maps to derive the dust emissivity index β...' and ends '...about 1-2 Myr.' The extraction leaves this paragraph out. The Introduction heading and body are otherwise complete and in order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page. It starts at 'This is consistent with the similar, pioneering study with NIKA-1 by bracco17...' and runs to 'coagulation (Ossenkopf94, Stognienko95, Henning96)'. The page ends at '(β < 1).'"
+        }
+      ],
+      "analysis": "The extraction matches the page through the sentence ending '...to T-Tauri protoplanetary disks (β < 1).'. That covers the figure captions, Section 2, Sections 3, 3.1 and 3.2, and the equation. The page ends there. The extraction continues with about eight more sentences: 'This is consistent with the similar, pioneering study with NIKA-1...', the CALYPSO and ALMA Lupus comparison, 'Overall, our findings suggest...', the grain-growth suggestion, and the coagulation model sentence. None of these appear on the page, so they come from the next page. The captions are placed before the text, which is acceptable for floats. Citation placeholders ('[? ?]') are rendered as cite commands, which is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds a block of text from the previous page, running from 'GBS data in Taurus ...' through 'Our results for a sample of 105 objects ... only 5 objects'. This text is not visible on this page. The page's paragraph starts at 'This is consistent with the similar, pioneering study...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A second, truncated copy of the Figure 3 caption ('\\caption{{\\color{Caption_color}Overall evolution of β ...') is appended at the end. The page shows only one caption."
+        }
+      ],
+      "analysis": "The page opens with the Figure 3 caption and plot. Below them is the paragraph that begins 'This is consistent with the similar, pioneering study with NIKA-1...'. Section 3.3 follows. The extraction includes the caption and the section 3.3 text faithfully. Before 'This is consistent with...', though, it adds a long block that is not on this page: 'GBS data in Taurus... classified as objects... As can be seen in Fig.~3... Our results for a sample of 105 objects...'. That text belongs to the previous page. The extraction also ends with a second, truncated, duplicated caption that the page does not show. Its other content matches the page, apart from citation markup, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The caption's 'Figure 4.' label is not in the extraction. The text is wrapped in a bare \\caption command with no figure number.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows the Figure 4 caption followed by the Acknowledgements section. The extraction has the caption text with the Left and Right parts, the mean profiles, and the 1σ shading, all matching. The Acknowledgements heading and body text match the page too, including names, grant numbers, and the Simons Foundation sentence. The caption is wrapped in a \\caption LaTeX command without a figure label. The page prints the label 'Figure 4.', and the extraction leaves it out. This is a minor omission and the notation is acceptable. I found no other discrepancies.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 5,
+    "extracted": 5,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

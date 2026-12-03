@@ -1,0 +1,17 @@
+constructing both a fine-tuning dataset and a test dataset, since few or no labels may be available for the target task. For field boundary delineation and other tasks using remote sensing or geospatial data, there are commonly geographic and socioeconomic stratifications in label availability--for example, large labeled datasets tend to be available for high-income countries, medium-sized datasets in medium income countries, and small or no labeled datasets available in low-income countries. This means that some countries are not able to benefit from machine learning and satellite technologies that could help with agricultural monitoring and mitigating food security, among other things. We aim to propose a solution for this label-limited scenario using an approach we term multi-region transfer learning (Figure 2). In multi-region transfer learning, we pre-train a model using a large labeled dataset available from one region (\(\mathcal{D}_{p}\)), then fine-tune the model using a smaller dataset available from another region (\(\mathcal{D}_{f}\)). Finally, the model is evaluated using a small dataset of labels available for the target region (\(\mathcal{D}_{t}\)). The fine-tuning dataset \(\mathcal{D}_{f}\) should share some similarities in object appearance with both the pre-training and target datasets (e.g., similar agricultural practices or growing seasons), and thus can be thought of as a "bridge" between the very different pre-training and target datasets.
+
+### Model architecture
+
+Multi-region transfer learning can be implemented using any model architecture. We used the Spatio-Temporal U-net (ST-U-net) architecture proposed by Aung et al. (2020) as the starting point for this study. This consists of an encoder-decoder architecture with an additional \(1\times 1\) convolution layer following the input layer to reduce the dimension of the multi-timestep and/or multi-spectral input (\(\bm{X}\in\mathbb{R}^{N\times N\times M\times T}\) where \(N\times N\) is the image size in pixels, \(M\) is the number bands, and \(T\) is the number of timesteps) to three bands to match the input dimension of common backbone architectures (\(\bm{X}\in\mathbb{R}^{N\times N\times 3}\)). We used a ResNet-50 backbone while Aung et al. (2020) used a ResNet-34. The model is trained to predict two outputs: a field border mask and interior mask. In the border mask, the pixels on the borders of field instances make up the positive class while in the interior mask, the pixels inside the boundaries of the field instances make up the positive class. In both masks, non-field pixels are in the negative class.
+
+## Experiments
+
+### Datasets
+
+We constructed field boundary datasets for three different geographic regions corresponding to the pre-training (\(\mathcal{D}_{p}\)), fine-tuning (\(\mathcal{D}_{f}\)), and target (\(\mathcal{D}_{t}\)) datasets described in Methods. Field boundaries from France, South Africa, and Kenya constitute \(\mathcal{D}_{p}\), \(\mathcal{D}_{f}\), and \(\mathcal{D}_{t}\) respectively. We chose these regions based on the size and quality of publicly-available field boundary datasets as well as their geographic and socio-economic distribution.
+
+#### Instance labels
+
+We constructed the France dataset from the Registre Parcellaire Graphique, which provides geo-referenced field boundaries for all of France and its territo
+
+Figure 2: Illustration of multi-region transfer learning approach. Model architecture adapted from Aung et al. (2020).

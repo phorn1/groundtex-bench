@@ -1,0 +1,42 @@
+Therefore,
+
+\(\widetilde{\mathrm{RSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})=(n-1)\frac{1}{n}\sum_{i=1}^n\sigma^2(\mathbf{x}_i,\beta,\phi,\tilde{b},\gamma)\)
+
+and
+
+\(R_\mathrm{Bayes}^2=\frac{\widetilde{\mathrm{ESS}}(\tilde{b},\theta|\mathbf{X})}{\widetilde{\mathrm{TSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})}\)<br>
+\(=\frac{\widetilde{\mathrm{ESS}}(\tilde{b},\theta|\mathbf{X})/(n-1)}{\widetilde{\mathrm{RSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})/(n-1)+\widetilde{\mathrm{ESS}}(\tilde{b},\theta|\mathbf{X})/(n-1)}\)<br>
+\(=\frac{\frac{1}{n-1}\sum_{i=1}^n\left(\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\mu(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)^2}{\frac{1}{n}\sum_{i=1}^n\sigma^2(\mathbf{x}_i,\beta,\phi,\tilde{b},\gamma)+\frac{1}{n-1}\sum_{i=1}^n\left(\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\frac{1}{n}\sum_{j=1}^n\mu(\mathbf{x}_j,\beta,\tilde{b},\gamma)\right)^2}.\)
+
+Gelman et al. (2019) considered the statistic
+
+\(S(\mathbf{y})=\frac{1}{n-1}\sum_{i=1}^n\left(y_i-\bar{y}\right)\)
+
+and argued that, since
+
+\(R_\mathrm{classic}^2=\frac{S(\mathbb{E}[\mathbf{y}|\mathbf{X},\beta])}{S(\mathbf{y})},\)
+
+a Bayesian alternative for (9) in GLMs with Gaussian or binomial responses is
+
+\(R_\mathrm{Bayes}^2=\frac{\mathrm{var}_\mathrm{fit}}{\mathrm{var}_\mathrm{fit}+\mathrm{var}_\mathrm{res}}=\frac{S\left(\mathbb{E}[\tilde{y}|\mathbf{X},\theta]\right)}{\mathbb{E}\left[S(\tilde{y}-\mathbb{E}[\tilde{y}|\mathbf{X},\theta])\big|\mathbf{X},\theta\right]+S\left(\mathbb{E}[\tilde{y}|\mathbf{X},\theta]\right)},\)
+
+where
+
+\(\mathrm{var}_\mathrm{fit}=S\left(\mathbb{E}[\tilde{y}|\mathbf{X},\theta]\right)=\frac{1}{n-1}\sum_{i=1}^n\left(\mu(\mathbf{x}_i,\beta)-\frac{1}{n}\sum_{j=1}^n\mu(\mathbf{x}_j,\beta)\right)^2\)
+
+and
+
+\(\mathrm{var}_\mathrm{res}=\mathbb{E}\left[S\left(\tilde{y}-\mathbb{E}[\tilde{y}|\mathbf{X},\theta]\right)\big|\mathbf{X},\theta\right]\)<br>
+\(=\frac{1}{n-1}\sum_{i=1}^n\mathbb{E}\left[\left(\left(\tilde{y}-\mu(\mathbf{x}_i,\beta)\right)-\frac{1}{n}\sum_{j=1}^n\left(\tilde{y}-\mu(\mathbf{x}_j,\beta)\right)\right)^2\big|\mathbf{X},\theta\right].\)
+
+## C Decomposition of residual sum of squares
+
+For the reduced model, the posterior predictive residuals are given by
+
+\(\tilde{e}(\mathbf{x}_i,\beta)=\tilde{y}-\mu_0(\mathbf{x}_i,\beta),i=1,\dots,n,\)
+
+and its conditional expectation under the full model is
+
+\(\mathbb{E}\left[\tilde{e}(\mathbf{x}_i,\beta)\big|\mathbf{y},\mathbf{X},\tilde{b},\theta\right]=\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_i,\beta).\)
+
+15

@@ -1,0 +1,37 @@
+and for \(n\ge 2\), the index \(\lambda\in\mathbb{R}\) and the \((n\times n)\) matrices A and B satisfy
+
+\(\left\{\begin{array}{ c c }
+\mathsf{A}\ge 0,\mathsf{B}>0 & \text{if}\lambda\ge\frac{1}{2} \\
+\mathsf{A}>0,\mathsf{B}>0 & \text{if}-\frac{1}{2}(n-1)\le\lambda<\frac{1}{2} \\
+\mathsf{A}>0,\mathsf{B}\ge 0 & \text{if}\lambda<-\frac{1}{2}(n-1)
+\end{array}\right.,\) (96)
+
+see Butler (1998). Its one dimensional version is called generalized inverse Gaussian distribution and it is widely used to model returns of financial assets, see McNeil et al. (2005). It is the well-known fact that a characteristic function of the random coefficient matrix \(\pi_{\gamma_k}^\circ\) for given regime \(\gamma_k\), covariance matrix \(\Sigma_{\gamma_k}\), and information F_<sub>t</sub>_ is given by
+
+\(\varphi(Z_{\gamma_k}|\Sigma_{\gamma_k},\gamma_k,\mathcal{F}_t)=\mathbb{E}\big[\mathrm{exp}\big\{\mathrm{tr}\big(\mathrm{i}Z'_{\gamma_k}\pi_{\gamma_k}^\circ\big)\big\}\big|\Sigma_{\gamma_k},\gamma_k,\mathcal{F}_t\big]\)<br>
+\(=\mathrm{exp}\big\{\mathrm{tr}\big(\mathrm{i}Z'_{\gamma_k}C_{t,\gamma_k}-\frac{1}{2}Z'_{\gamma_k}\Lambda_{0,\gamma_k|t}^{-1}Z_{\gamma_k}\Sigma_{\gamma_k}\big)\big\},\)(97)
+
+where \(\mathrm{i}=\sqrt{-1}\) is the imaginary unit, \(Z_{\gamma_k}\) is an \((n\times d)\) matrix, corresponding to the regime \(\gamma_k\). Consequently, by the iterated expectation formula, conditional density function (74), and the above characteristic function of the matrix normal distribution, conditional on the regime \(\gamma_k\) and information F_<sub>t</sub>_, a characteristic function of the random coefficient matrix \(\pi_{\gamma_k}^\circ\) is obtained by
+
+\(\varphi(Z_{\gamma_k}|\gamma_k,\mathcal{F}_t)=\mathbb{E}\big[\mathrm{exp}\big\{\mathrm{tr}\big(\mathrm{i}Z'_{\gamma_k}\pi_{\gamma_k}^\circ\big)\big\}\big|\gamma_k,\mathcal{F}_t\big]\)<br>
+\(=\frac{\mathrm{exp}\big\{\mathrm{tr}\big(\mathrm{i}Z'_{\gamma_k}C_{t,\gamma_k}\big)\big\}\big|\bar{B}_{t,\gamma_k}+V_{0,\gamma_k}\big|^{\nu_{0,\gamma_k}+q_{t,\gamma_k}}|Z'_{\gamma_k}\Lambda_{0,\gamma_k|t}^{-1}Z_{\gamma_k}|^{\nu_{0,\gamma_k}+q_{t,\gamma_k}}}{\Gamma_n\big((\nu_{0,\gamma_k}+q_{t,\gamma_k})/2\big)2^{n(\nu_{0,\gamma_k}+q_{t,\gamma_k})}}\)<br>
+\(\times\mathcal{B}_{\nu_{0,\gamma_k}+q_{t,\gamma_k}}\big(Z'_{\gamma_k}\Lambda_{0,\gamma_k|t}^{-1}Z_{\gamma_k}\big(\bar{B}_{t,\gamma_k}+V_{0,\gamma_k}\big)/4\big).\)(98)
+
+Similarly, it can be shown that
+
+\(\varphi(Z_{\delta_k}|\delta_k,\mathcal{F}_0)=\mathbb{E}\big[\mathrm{exp}\big\{\mathrm{tr}\big(\mathrm{i}Z'_{\delta_k}\pi_{\delta_k}^\circ\big)\big\}\big|\delta_k,\mathcal{F}_0\big]\)<br>
+\(=\frac{\mathrm{exp}\big\{\mathrm{tr}\big(\mathrm{i}Z'_{\delta_k}\pi_{0,\delta_k}^\circ\big)\big\}\big|V_{0,\delta_k}\big|^{\nu_{0,\delta_k}}|Z'_{\delta_k}\Lambda_{0,\delta_k}Z_{\delta_k}|^{\nu_{0,\delta_k}}}{\Gamma_n\big((\nu_{0,\delta_k})/2\big)2^{n\nu_{0,\delta_k}}}\)<br>
+\(\times\mathcal{B}_{\nu_{0,\delta_k}}\big(Z'_{\delta_k}\Lambda_{0,\delta_k}Z_{\delta_k}V_{0,\delta_k}/4\big).\)(99)
+
+The above characteristic functions can be used to obtain raw moments of the random coefficient matrix \(\pi_\beta^\circ\) for given the regime vector _s_ and information F_<sub>t</sub>_. For example, since conditional on _s_ and F_<sub>t</sub>_, for \(k=1,\dots,r_\gamma\) and \(\ell=1,\dots,r_\delta\), coefficient matrices \(\pi_{\beta_k}\) and \(\pi_{\delta_\ell}\) are independent, we have that
+
+\(\mathbb{E}\big[\big(\pi_{\gamma_1}^\circ\big)_{i_{\gamma_1},j_{\gamma_1}}^{m_{\gamma_1}}\dots\big(\pi_{\gamma_{r_\gamma}}^\circ\big)_{i_{\gamma_{r_\gamma}},j_{\gamma_{r_\gamma}}}^{m_{\gamma_{r_\gamma}}}\big(\pi_{\delta_1}^\circ\big)_{i_{\delta_1},j_{\delta_1}}^{m_{\delta_1}}\dots\big(\pi_{\delta_{r_\delta}}^\circ\big)_{i_{\delta_{r_\delta}},j_{\delta_{r_\delta}}}^{m_{\delta_{r_\delta}}}\big|s,\mathcal{F}_t\big]\)<br>
+\(=\prod_{k=1}^{r_\gamma}\frac{1}{\mathrm{i}^{m_{\gamma_k}}}\frac{\partial^{m_{\gamma_k}}\varphi(Z_{\gamma_k}|\gamma_k,\mathcal{F}_t)}{\partial(Z_{\gamma_k})_{i_{\gamma_k},j_{\gamma_k}}^{m_{\gamma_k}}}\times\prod_{\ell=1}^{r_\delta}\frac{1}{\mathrm{i}^{m_{\delta_\ell}}}\frac{\partial^{m_{\delta_\ell}}\varphi(Z_{\delta_\ell}|\delta_\ell,\mathcal{F}_0)}{\partial(Z_{\gamma_k})_{i_{\delta_\ell},j_{\delta_\ell}}^{m_{\gamma_k}}},\)(100)
+
+where for a generic \((n\times m)\) matrix _O_, (_O_)_<sub>i,j</sub>_ denotes an (_i,j_)-th element of the matrix _O_ for _i_=1_,...,n_ and _j_=1_,...,m_. The partial derivatives can be calculated by the numerical methods. The raw moments may be used to obtain forecast of the vector of endogenous variables. In particular, conditional on \(\bar{s}_{t+2}\), the optimal forecast, which minimizes the mean squared errors for forecast horizon 2 at forecast origin _t_ equals an expectation of the vector of endogenous variables at time (_t_+2) for given F_<sub>t</sub>_. Thus, the forecast is given by the following equation
+
+\(\mathbb{E}\big[y_{t+2}\big|\bar{s}_{t+2},\mathcal{F}_t\big]=\mathbb{E}\big[A_{0,s_{t+2}}\big|\bar{s}_{t+2},\mathcal{F}_t\big]+\mathbb{E}\big[A_{1,s_{t+2}}A_{0,s_{t+1}}\big|\bar{s}_{t+2},\mathcal{F}_t\big]\psi_{t+1}\) (101)
+
+\(+\sum_{k=1}^p\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]y_{t+1-k}+\sum_{k=2}^p\mathbb{E}\big[A_{k,s_{t+2}}|\bar{s}_{t+2},\mathcal{F}_t\big]y_{t+2-k},\)
+
+15

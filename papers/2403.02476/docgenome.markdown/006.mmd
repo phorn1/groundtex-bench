@@ -1,0 +1,46 @@
+The bounds in Eq.~\eqref{eqn:Lipschitz} and Eq.~\eqref{eqn:nrm} follow straightforwardly from the fact that the TD(0) update direction $g_t(\theta)$ is affine in the parameter $\theta$. Hence, we omit the proof here; an interested reader can take a look at~\cite{mitraTDEF}. Since $\bar{g}(\theta^*)=0$ (see~\cite{tsitsiklisroy}), the Lipschitz property in \eqref{eqn:Lipschitz} implies 
+
+
+\begin{equation}
+\Vert \bar{g}(\theta) \Vert \leq 2 \Vert \theta - \theta^*\Vert, \forall \theta \in \mathbb{R}^K.
+\label{eqn:nrmbnd2}
+\end{equation}
+
+Let us now provide some intuition behind our analysis. Throughout, to present our arguments in a clean way, we will use the big-$O$ notation to suppress universal constants. We begin by defining a couple of objects for all $t\geq 0$: 
+
+
+\begin{equation}
+d_t \triangleq \mathbb{E}[ \Vert \theta_t - \theta^*\Vert^2 ], \hspace{2mm} e_t \triangleq \mathbb{E}[\langle \theta_t -\theta^*, g_t(\theta_t) - \bar{g}(\theta_t)\rangle]. 
+\label{eqn:disturbance}
+\end{equation}
+
+
+Now observe from the update rule~\eqref{eqn:TD(0)update} that
+
+
+\begin{equation}
+\begin{aligned}
+    \Vert \theta_{t+1} - \theta^*\Vert^2 &= \Vert \theta_t - \theta^* \Vert^2 +2 \alpha \langle \theta_t - \theta^*, g_t(\theta_t) \rangle + \alpha^2 \Vert g_t(\theta_t) \Vert^2\\
+    &= \Vert \theta_t - \theta^* \Vert^2 +2 \alpha \langle \theta_t - \theta^*, \bar{g}(\theta_t) \rangle + \alpha^2 \Vert g_t(\theta_t) \Vert^2\\
+    &\hspace{2mm} + 2\alpha \langle \theta_t -\theta^*, g_t(\theta_t) - \bar{g}(\theta_t)\rangle\\
+    & \leq \left(1-2 \alpha \omega (1-\gamma) + 8 \alpha^2 \right) \Vert \theta_t - \theta^* \Vert^2 + 32 \alpha^2 \sigma^2\\
+    &\hspace{2mm} +2\alpha \langle \theta_t -\theta^*, g_t(\theta_t) - \bar{g}(\theta_t)\rangle,
+\end{aligned}
+\nonumber
+\end{equation}
+
+
+where in the last step, we used Lemma~\ref{lemma:convex} and Eq.~\eqref{eqn:nrmbnd}. Taking expectations on both sides of the above display then yields:
+
+
+\begin{equation}
+\boxed{
+d_{t+1} \leq \underbrace{\left(1-2 \alpha \omega (1-\gamma) + 8 \alpha^2 \right) d_t}_{T_1} + \underbrace{32 \alpha^2 \sigma^2}_{T_2}+\underbrace{2\alpha e_t}_{T_3}.
+\label{eqn:main_recursion}}
+\end{equation}
+
+
+We are left to analyze the key recursion above. Notice that the right hand side of the above recursion features three terms: (i) the term $T_1$ captures the steady-state behavior of \texttt{TD}(0); (ii) the term $T_2$ is a noise variance term that typically shows up in the analysis of any noisy iterative algorithm (e.g., SGD); and (iii) the term $T_3$ captures the effect of Markovian sampling. In the absence of the third term, one can immediately see from Eq.~\eqref{eqn:main_recursion} that with a suitably chosen step-size $\alpha$, the iterates would converge linearly (in the mean-square sense) to a ball of radius $O(\alpha \sigma^2)$ centered around the optimal parameter $\theta^*$. Moreover, the proof would be near-identical to that of SGD. Intuitively, if we could thus show that $T_3 = O(\alpha^2 \sigma^2)$, i.e., the same order as $T_2$, we would be done. However, observe from Eq.~\eqref{eqn:disturbance} that $e_t$ depends on the current iterate $\theta_t$; as such, we cannot directly claim a uniform upper bound on $T_3$ in the absence of a projection step. For a moment, suppose we wish to overcome this difficulty via an inductive argument where we assume a uniform upper bound - say $B$ - on all the iterates up to time $t$. Our goal would then be to appeal to Eq.~\eqref{eqn:main_recursion} to show that the same bound $B$ applies to the iterate at time $t+1$. Unfortunately, a naive inductive argument such as the one above would only tell us that $T_3$ is an $O(\alpha)$ perturbation. The issue with this bound is that it is too loose: we wanted an $O(\alpha^2)$ additive perturbation, but ended up with an $O(\alpha)$ perturbation. The reason why we fell short of our desired outcome is because we did not exploit the additional structure in $e_t$: the geometric mixing property in Definition~\ref{def:mix}
+tells us that eventually, $e_t$ should be ``small". Thus, we need a finer inductive argument that leverages this fact. 
+
+Our first step in providing such an argument is a result that simply states that for a step-size $\alpha$ that scales inversely with the mixing time $\tau$, the iterate sequence $\{\theta_t\}$ will remain uniformly bounded for the first $\tau$ time-steps. This result will serve as the base case of our subsequent induction argument. 

@@ -1,0 +1,37 @@
+14 LUKAS KÖLSCH, LUCAS KROMPHOLZ, AND GOHAR KYUREGHYAN
+
+The next algorithm uses Algorithm 1 to compute an arbitrary number of random \(\phi\)-products that satisfy conjugate cancellation on the roots of fixed polynomials _f,g_. We can use those to generate large amounts of irreducible polynomials \(f\diamond_\phi g\). This last step of computing the composed product can be achieved through the algorithms from [3], see also [2, 5]. Letting _E_=max{_m,n_}, it is clear that each iteration of the following Algorithm 2 requires O(_E_log(_E_)M(_E_)) operations in F_<sub>q</sub>_.
+
+**Algorithm 2** Compute many \(\phi\)-products satisfying conjugate cancellation for fixed \(\alpha,\beta\in\mathcal{F}_q(m)\times\mathcal{F}_q(n)\)
+
+Require: \(m,n,k\in\mathbb{N}\), polynomials \(f,g\in\mathbb{F}_q[X]\) with deg(f)=m, deg(g)=n.<br>
+Ensure: \(\phi_1,\dots,\phi_k\in\mathbb{F}_q[X,Y]\) that satisfy conjugate cancellation on \((\alpha,\beta)\), where \(\alpha\) is a root of f and \(\beta\) is a root of g.<br>
+while k\>0 do<br>
+   Select \(\phi\in\mathbb{F}_q[X,Y]\) uniformly random with \(deg_X(\phi)<m\) and \(deg_Y(\phi)<n\).<br>
+   Obtain coefficient polynomials \(\psi_0,\dots,\psi_{n-1}\) and \(\chi_0,\dots,\chi_{m-1}\) from \(\phi\).<br>
+   Call Algorithm 1 with inputs f and \(\psi_0,\dots,\psi_{n-1}\).<br>
+   Call Algorithm 1 with inputs g and \(\chi_0,\dots,\chi_{m-1}\).<br>
+   if both calls return True then<br>
+     \(\phi_k=\phi\)<br>
+     \(k\leftarrow k-1\)<br>
+   end if<br>
+end while<br>
+return \(\phi_1,\dots,\phi_k\).
+
+It is also possible to formulate the test for conjugate cancellation using matrices. This test, however, is slower than the one given above due to the relatively high cost of matrix-matrix multiplication. We mention it here for its illustrative nature.
+
+Assume again that we want to show conjugate cancellation for \((\alpha,\beta)\in\mathcal{F}_q(m)\times\mathcal{F}_q(m)\) for a \(\phi\)-product given by
+
+\(\phi(X,Y)=\sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^iY^j=\sum_{i=0}^{m-1}\chi_i(Y)X^i=\sum_{j=0}^{n-1}\psi_j(X)Y^j\in\mathbb{F}_q[X,Y].\)
+
+The so-called Petr-Berlekamp matrix \(A\in\mathbb{F}_q^{m\times m}\) (see e.g., [18, Chapter 14.8]) is the matrix representation of the Frobenius automorphism in the ordered F_<sub>q</sub>_-basis \((1,\alpha,\dots,\alpha^{m-1})\) of F_<sub>q<sup>m</sup></sub>_. Let \(x_j\in\mathbb{F}_q^m\) be the representation of \(\psi_j(\alpha)\) in that basis. Clearly,
+
+\(x_j=(c_{0j},c_{1j},\dots,c_{m-1,j})^T.\)
+
+The equation \(\psi_j(\alpha)^{q^d}=\psi_j(\alpha)\) holds if and only if _A<sup>d</sup>x<sub>j</sub>_=_x<sub>j</sub>_. Collecting the coefficients of \(\phi\) into the matrix \(C_\phi=(c_{ij})_{ij}\in\mathbb{F}_q^{m\times n}\), the _j_-th column of \(C_\phi\) is given by _x<sub>j</sub>_. Therefore, the equation \((A^d-I)C_\phi=0\) holds if and only if all coefficient polynomials \(\psi_j(X)\) satisfy \(\psi_j(\alpha)\in\mathbb{F}_{q^d}\). Analogously let _B_ the \(n\times n\) Petr-Berlekamp matrix with respect to the ordered basis \((1,\beta,\dots,\beta^{n-1})\). With this, the following proposition is an immediate consequence of Theorem 3.6.
+
+**Proposition 3.9.** _Let m,n be integers with_ gcd(_m,n_)=1 _and_ \(\phi,C_\phi,A,B\) _be defined as above. Then the_ \(\phi\)_-product satisfies conjugate cancellation on the conjugates of_ \(\alpha\) _and_ \(\beta\) _if and only if_
+
+(i) \((A^{m/p}-I)C_\phi\neq 0\) _for all prime divisors p of m,_
+
+(ii) \((B^{n/p}-I)C_\phi^T\neq 0\) _for all prime divisors p of n._

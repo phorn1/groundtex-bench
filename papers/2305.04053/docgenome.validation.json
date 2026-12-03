@@ -1,0 +1,168 @@
+{
+  "markdown": "out/papers/2305.04053/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 8,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author names (K.B. Blyuss, Y.N. Kyrychko, O.B. Blyuss), their affiliations (University of Sussex; Wolfson Institute of Population Health, Queen Mary University of London) and the date are missing. The corresponding-author footnote with the email is also missing."
+        }
+      ],
+      "analysis": "The extraction has the title, abstract, Introduction heading, intro sentence and the equations, and they match the page. It leaves out the author names, the two affiliations, the date and the corresponding-author footnote. The citations show as \\cite commands where the page shows [?, ?, ?], which is a minor artifact. The authors and affiliations are real content, not optional running headers or footers. The abstract text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence is extended beyond the page. The text after 'Rather than using a functional' ('form g(z)=a_1 z^n/(1+a_2z^n) given by a ratio of two polynomials, where z=u/v and n>1, we consider an alternative form that can be written as follows,') is not visible on this page."
+        }
+      ],
+      "analysis": "The extraction matches the page text through the Holling type III paragraph, including the model equations and the citations (shown as [?] on the page). The extraction's last sentence runs past the page. The page ends at 'Rather than using a functional', but the extraction continues with 'form g(z)=a_1 z^n/(1+a_2 z^n) given by a ratio of two polynomials, where z=u/v and n>1, we consider an alternative form that can be written as follows,'. That continuation is not on this page and presumably comes from page 3.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text from the previous page ('In this paper we are interested in Holling type III functional response ... three experimental settings ... Rather than using a functional'). The page actually starts at 'form g(z)=...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last sentence is extended past where the page ends. The page ends at 'logistic growth of prey', but the extraction adds 'and a Holling type III functional response with ratio dependence, which has the form'."
+        }
+      ],
+      "analysis": "The extraction starts with a sentence that is not on page 3. The page begins mid-sentence at 'form g(z)=a_1 z^n/(1+a_2 z^n) given by a ratio of two polynomials...'. The extraction instead begins 'In this paper we are interested in Holling type III ... Rather than using a functional form', which belongs to the previous page. The body text, equations (1) and (2), the paragraph on the remainder of the paper, and the 'Methods' heading otherwise match the page. At the end, the page stops at 'logistic growth of prey'. The extraction continues 'and a Holling type III functional response with ratio dependence, which has the form', which is not on this page. Citations show as [?] on the page and appear as \\cite commands in the extraction, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with 'As discussed in the Introduction, we consider a predator-prey model with logistic growth of prey and a', which is not on page 4. The page starts at 'and a Holling type III functional response...'."
+        }
+      ],
+      "analysis": "The extraction matches the page's equations, rescaling, steady-state formulas, stability condition, limit inequality and Briot-Bouquet system. The one discrepancy is the opening. The page starts mid-sentence with 'and a Holling type III functional response...'. The extraction prepends 'As discussed in the Introduction, we consider a predator-prey model with logistic growth of prey and a', which is not on this page. That text comes from the previous page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder is placed at the end of the page, after the Routh-Hurwitz inequality. On the page the figure is at the top, directly above its caption, so the figure and caption are split apart and the figure is out of order.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The text, equations (6) and (7), the z1/z2 formulas, the eigenvalue statement and the final inequality all match the page. Equation numbers and cross-references are rendered as LaTeX refs, which is acceptable. The figure sits at the top of the page, directly above its caption. In the extraction the caption comes first and the figure placeholder is at the very end, after all the body text. That separates the figure from its caption and contradicts the page order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'predator growth rate $b$.', but the page ends at 'predator growth rate' and the sentence continues on the next page. The 'b.' and the closing period are not on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder is at the end, after the text, while the caption comes first. The page shows the figure above its caption, so the caption is detached from the figure."
+        }
+      ],
+      "analysis": "The caption and the Results paragraph match the page almost word for word. The Fig. 2 reference and the Jacobian equation number (7) appear as LaTeX refs, which is acceptable. There are two discrepancies. First, the page's last visible line ends mid-sentence with 'predator growth rate', which continues on the next page. The extraction completes it with 'b.', adding text that is not on this page. Second, on the page the figure comes first, then its caption, then the section heading. The extraction puts the caption first and the figure placeholder after the paragraph, which separates the caption from its figure.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains a whole paragraph about steady states E_1 and E_2, feasibility, and stability that does not appear on the page. The page shows only \"b.\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The only visible text, \"b.\" at the top of the page, is missing from the extraction."
+        }
+      ],
+      "analysis": "The page is almost blank. It shows only the text \"b.\" at the top left and the page number 7 at the bottom. The extraction is a full paragraph about steady states E_1 and E_2, stability, and Fig. stab. None of that paragraph is on the page. The extraction also leaves out the visible \"b.\".",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder (fig3) appears at the end of the extraction, after the body text. On the page the figure sits at the top, above its caption and the paragraphs."
+        }
+      ],
+      "analysis": "The caption and both body paragraphs match the page text. I found no missing, garbled or added words. The page shows the figure with panels (a) and (b) at the top, followed by its caption and then the paragraphs. The extraction places the caption and paragraphs first and puts the figure placeholder last, after all the text. That moves the figure from the top of the page to the bottom.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure (includegraphics) is placed at the end, after the caption and body text. On the page it is at the top, above the caption and the paragraph."
+        }
+      ],
+      "analysis": "The caption and body paragraph text match the page. The only difference is order: the figure (six panels) sits at the top of the page, above the caption and paragraph. The extraction puts the figure placeholder at the end, after the paragraph. This contradicts the page layout. The figure is not a footnote or a float that interrupts a paragraph, so it should come first.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "The extraction gives the Figure 5 caption as a LaTeX \\caption plus an \\includegraphics placeholder for the figure. The caption text matches the page. This covers the phase planes, the numerical solution, the blue/red dot meaning, α=d=1, and cases 4, 5 and 6 with a=3.3/b=1.5, a=6/b=1.05 and a=6/b=1.4. The cross-references stand in for (5), (4) and Fig. 3(a), which is acceptable. The graphic content and page number may be omitted. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the last visible words of the page ('even though deterministically'). It adds the text from 'they could recover to some sustained levels at a later stage' through the Fatehi et al. sentence, none of which appears on this page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page contains section 4 Discussion, with the text running from the start of the section to the words 'even though deterministically' at the bottom of the page. The extraction matches this text closely through that point. It then continues with 'they could recover to some sustained levels at a later stage...' and the rest of the final paragraph, ending with the Fatehi et al. sentence. That text is not on this page and presumably comes from page 12. Citations appear as [?] on the page and as \\cite keys in the extraction, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a large block of text that does not appear on this page: 'There are several directions ... even though deterministically'. It is the end of the previous page's paragraph. The page itself starts at 'they could recover to some sustained levels at a later stage.'"
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with 'they could recover to some sustained levels at a later stage.' and continues to the end of that paragraph. It then has the Conflict of Interest Statement, Author Contributions and Funding sections. The extraction has these sections and they match. But it also opens with a long passage that is not on this page. That passage runs from 'There are several directions...' through '...even though deterministically', and it belongs to the previous page. The extraction also drops the leading text 'they could recover...' as a start, folding it into the end of the extra text. Citations show as \\cite commands where the page shows '[?, ?]', which is acceptable.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 12,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 11,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

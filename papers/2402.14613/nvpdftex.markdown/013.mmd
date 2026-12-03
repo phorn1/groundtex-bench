@@ -1,0 +1,40 @@
+FACTORIZATION AND IRREDUCIBILITY OF COMPOSED PRODUCTS 13
+
+To test conjugate cancellation, we use the criteria given by Theorem 3.4 or Theorem 3.6. Let \(u_1,\dots,u_r\in\mathbb{F}_q[X]\) be polynomials of degree less than _m_, and let \(\alpha\) be the root of a monic irreducible polynomial \(f\in\mathbb{F}_q[X]\) of degree _m_. The goal is to verify \(\mathbb{F}_q(u_1(\alpha),\dots,u_r(\alpha))=\mathbb{F}_{q^m}\). Since \(u_s(\alpha)\in\mathbb{F}_{q^m}\) for _s_=1_,...,r_, we only need to check that \(u_s(\alpha)\) does not belong to any subfield of F_<sub>q<sup>m</sup></sub>_ of the form F_<sub>q<sup>d</sup></sub>_, where _d_|_m_. Notice that any such subfield is contained in a subfield F_<sub>q<sup>m/p</sup></sub>_, where _p_ is a prime divisor of _m_. Thus, \(\mathbb{F}_q(u_1(\alpha),\dots,u_r(\alpha))=\mathbb{F}_{q^m}\) holds if and only if for every prime divisor _p_ of _m_ there exists an _s_ such that \(u_s(\alpha)\notin\mathbb{F}_{q^{m/p}}\) or, equivalently, \(u_s(\alpha)\neq u_s(\alpha)^{q^{m/p}}\).
+
+**Algorithm 1** Verify degree of field extension
+
+Require: \(m,r\in\mathbb{N}\), monic irreducible polynomial \(f\in\mathbb{F}_q[X]\) with deg(f)=m, polynomials \(u_1,\dots,u_r\in\mathbb{F}_q[X]\) with deg(u<sub>s</sub>)\<m for all s=1,...,r.<br>
+Ensure: \(\mathbb{F}_q(u_1(\alpha),\dots,u_r(\alpha))=\mathbb{F}_{q^m}\), where \(\alpha\in\mathbb{F}_{q^m}\) is a root of f.<br>
+Obtain the set of distinct prime factors M={p<sub>1</sub>,...,p<sub>k</sub>} of m.<br>
+Let R=F<sub>q</sub>[X]/(f) and \(\xi=X+(f)\in R\). Compute \(\xi^{q^{m/p_1}},\dots,\xi^{q^{m/p_k}}\) using the square and multiply algorithm.<br>
+for s=1,...,r do<br>
+   Use Horner’s scheme to evaluate \(u_s(\xi^{q^{m/p}})\) for all \(p\in M\).<br>
+   If \(u_s(\xi^{q^{m/p}})\neq u_s(\xi)\), remove p from M.<br>
+   If \(M=\emptyset\) return True.<br>
+end for<br>
+return False
+
+**Remark 3.7.**
+
+(i) If Algorithm 1 is called multiple times on the same poly nomial \(f\in\mathbb{F}_q[X]\), then the values \(\xi^{q^{m/p_1}},\dots,\xi^{q^{m/p_k}}\) can be reused.
+
+(ii) The evaluation of \(u_s(\xi)\) comes at no additional cost as \(u_s\in\mathbb{F}_q[X]\) is the canonical representation of \(u_s(\xi)\) in _R_.
+
+(iii) If _M_ becomes empty in the execution of Algorithm 1, we can prematurely terminate the for-loop.
+
+**Proposition 3.8.** _Algorithm 1 is correct and requires the following number of operations._
+
+(i) _The cost for the pre-computation in step 2 is_ O(_m_log(_m_)log(_q_)M(_m_)) _operations in_ F_<sub>q</sub>._
+
+(ii) _Not considering the cost for the pre-computation, the cost for the algorithm is_ O(_rm_log(_m_)M(_m_)) _operations in_ F_<sub>q</sub>._
+
+(iii) _Assuming that the inputs u_<sub>1</sub>_,...,u<sub>r</sub> are independent and identically uniformly distributed, the average case only needs_ O(_m_log(_m_)M(_m_)) _operations._
+
+_Proof._ The correctness is clear form the discussion preceding Algorithm 1.
+
+The cost for computing the elements \(\xi^{q^{m/p}}\) for a \(p\in M\) using square and multiply is bounded by O(_m_log(_q_)M(_m_)). Since |_M_|=_k_=O(log(_m_)), step 2 requires O(_m_log(_m_)log(_q_)M(_m_)) operations in F_<sub>q</sub>_.
+
+The evaluation of _u<sub>s</sub>_ at _k_=O(log(_m_)) points using Horner’s scheme takes O(_m_log(_m_)) operations in _R_, and thus O(_m_log(_m_)M(_m_)) operations in F_<sub>q</sub>_. The total cost for the for-loop is O(_rm_log(_m_)M(_m_)).
+
+Now consider the average case. The estimate \(1/2\unknown|\mathcal{F}_q(m)|/q^m\) can be shown in the same way as [16, Lemma 2]. As a result, the probability of picking _u_<sub>1</sub> such that \(u_1(\xi^{q^{m/p}})\neq u_1(\xi)\) for all \(p\in M\) is \(\unknown 1/2\). Hence, the algorithm terminates on average after two iterations which cost O(_m_log(_m_)M(_m_)) operations in F_<sub>q</sub>_. □

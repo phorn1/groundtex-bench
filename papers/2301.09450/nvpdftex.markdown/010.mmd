@@ -1,0 +1,46 @@
+where \(\mu_t^1,\mu_t^2\in\mathcal{P}([0,1])'\). We define \(\psi_t:\mathbb{R}^t\rightarrow\mathbb{R}\) and \(\psi_0\) analogously without the superscript _n_. Note that
+
+\(\psi_t^n(Z_{\le t}^n)=\sum_{s=1}^tX_s^n+V_t^n(X^n)=\phi_t^n(\psi_{t+1}^n(Z_{\le t+1}^n)),t\ge 1,\psi_0^n=V_0^n(X)=\phi_0^n(\psi_1^n(Z_{\le 1}^n)),\)<br>
+\(\psi_t(Z_{\le t})=\sum_{s=1}^tX_s+V_t(X)=\phi_t(\psi_{t+1}(Z_{\le t+1})),t\ge 1,\psi_0=V_0(X)=\phi_0(\psi_1(Z_{\le 1})).\)
+
+Therefore, the proof is complete once we show the convergence \(\mathrm{lim}_{n\rightarrow\infty}\psi_0^n=\psi_0\).
+
+The argument of the proof is backwards induction. We will show that for _t_=_T,...,_1,
+
+U**I(**_t_**):** \((\mathcal{L}(\psi_t^n(Z_{\le t}^n)|Z_{\le s}^n=z_{\le s}^n))_n\) is uniformly integrable for each _s_=1_,...,t_-1 and \(z_{\le s}^n\rightarrow z_{\le s}\),
+
+**CC(**_t_**):** \((\psi_t^n)_n\) is continuously convergent, i.e. \(\psi_t^n(z_{\le t}^n)\rightarrow\psi_t(z_{\le t})\), whenever \(z_{\le t}^n\rightarrow z_{\le t}\).
+
+**Induction base: UI(**_T_**)** and **CC(**_T_**)** hold.
+
+For \(s\in\{1,\dots,T-1\}\) and \(z_{\le s}^n\rightarrow z_{\le s}\), **UI(**_T_**)** follows from (16) since norms on Euclidean spaces are equivalent and \(|\psi_T^n(z_{\le T}^n)|=|\sum_{s=1}^Tx_s^n|\le\sum_{s=1}^T|x_s^n|\). Moreover,
+
+\(\psi_T^n(z_{\le T}^n)=\sum_{s=1}^Tx_s^n\rightarrow\sum_{s=1}^Tx_s=\psi_T(z_{\le T})\)
+
+whenever \(z_{\le T}^n\rightarrow z_{\le T}\), yielding **CC(**_T_**)**.
+
+**Induction step: UI(**_t_+1**)**, **CC(**_t_+1**)** together imply **UI(**_t_**)**, **CC(**_t_**)**.
+
+Fix \(s\in\{1,\dots,t-1\}\) and sequence \((z_{\le s}^n)_n\) with \(z_{\le s}^n\rightarrow z_{\le s}\). Let \(\kappa_{s+1,t+1}^n(z_{\le s}^n,\cdot)\) and \(\kappa_{s+1,t+1}(z_{\le s},\cdot)\) be regular versions of the conditional distributions
+
+\(\mathrm{P}((Z_{s+1}^n,\dots,Z_{t+1}^n)^\mathrm{T}\in\cdot|Z_{\le s}^n=z_{\le s}^n)\text{and}\mathrm{P}((Z_{s+1},\dots,Z_{t+1})^\mathrm{T}\in\cdot|Z_{\le s}=z_{\le s}).\)
+
+By assumption (15), \(\kappa_{s+1,t+1}^n(z_{\le s}^n,\cdot)\rightarrow^w\kappa_{s+1,t+1}(z_{\le s},\cdot)\). Since \((\psi_{t+1}^n(z_{\le s}^n,\cdot))\) is continuously convergent by the induction assumption **CC(**_t_+1**)**, by the generalized continuous mapping theorem ([8, Theorem 4.27, Exercise 27]),
+
+\(\kappa_{s+1,t+1}^n(z_{\le s}^n,\cdot)\circ(\psi_{t+1}^n(z_{\le s}^n,\cdot))^{-1}\rightarrow^w\kappa_{s+1,t+1}(z_{\le s},\cdot)\circ(\psi_{t+1}(z_{\le s},\cdot))^{-1},\)
+
+i.e.
+
+\(\mathcal{L}(\psi_{t+1}^n(Z_{\le t+1}^n)|Z_{\le s}^n=z_{\le s}^n)\rightarrow^w\mathcal{L}(\psi_{t+1}(Z_{\le t+1})|Z_{\le s}=z_{\le s}).\)(31)
+
+Lemma 3 shows that the limiting distribution in (31) is Gaussian. By Lemma 2, there exists a constant _c\>_0, such that
+
+\(|\psi_t^n(z)|\le c\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n=z].\)
+
+Hence, it is sufficient to show uniform integrability of
+
+\(\big(\mathcal{L}\big(\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n]|Z_{\le s}^n=z_{\le s}^n\big)\big)_n.\)(32)
+
+Setting \(\widetilde{W}^n=\mathrm{E}[|\psi_{t+1}^n(Z_{\le t+1}^n)||Z_{\le t}^n]\) and \(W^n=|\psi_{t+1}^n(Z_{\le t+1}^n)|\), this follows from Lemma 4, using **UI(**_t_+1**)** and **CC(**_t_+1**)**. Hence, **UI(**_t_**)** holds.
+
+10

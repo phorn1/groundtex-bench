@@ -1,0 +1,277 @@
+{
+  "markdown": "out/papers/2409.18902/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 9,
+    "spurious_content": 5,
+    "wrong_text": 21,
+    "wrong_structure": 3,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentence defining x_e is truncated. The extraction reads 'where x_e 1 for the head of e, coordinate -1 for the tail of e 0.' The page says 'denotes the vector with coordinate 1 for the head of e, coordinate −1 for the tail of e, and all other coordinates 0'. The words 'denotes the vector with coordinate' and 'and all other coordinates' are missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The bidirected-edge notation is garbled. \\overrightarrow{uv} is repeated three times, and so is \\overrightarrow{vu}, instead of appearing once each."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The author names are garbled, with accents split from their letters ('TAM ´ AS K ´ ALM ´ AN', 'T ´ OTHM ´ ER ´ ESZ') and the names split across lines."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A line-break hyphen is left in the text ('root poly-\\n tope'), which should read 'polytope'."
+        }
+      ],
+      "analysis": "The title, abstract, intro and Theorem 1.1 are mostly present and in order. Several passages are garbled or incomplete. The author names have broken accent placement. The definition of x_e drops words. The bidirected-edge notation is mangled. A line-break hyphen is left in 'root poly- tope'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof of Theorem 1.1.' label that opens the proof paragraph is missing. The proof text appears with no indication that it is a proof, and the ending QED box is also absent."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The phrase 'the line segment S between 0 and 3' is garbled as 'line segment S\\(0\\)and 3'. The word 'between' is missing, and the spacing is broken."
+        }
+      ],
+      "analysis": "The extraction follows the page order and nearly all of it is correct. There are two defects. The proof paragraph on the page begins with the italic label 'Proof of Theorem 1.1.', and the extraction drops it, so the text starts directly with the inclusion of Q̃_{D-e} in Q̃_D. In the triangle example, the page reads 'the line segment S between 0 and 3', but the extraction gives 'line segment S\\(0\\)and 3', which loses the word 'between' and leaves garbled spacing. The theorem statements, propositions, structure paragraph and acknowledgements match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation number is rendered as '(117.1)' but the page shows '(2.1)'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Text truncated: 'the volume of a d-dimensional 1.' omits 'unimodular simplex is'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Run-in headings 2.1/2.2/2.3 are split into separate heading and number lines with stray '.' characters. The numbers are detached from their titles and the title appears before the number."
+        }
+      ],
+      "analysis": "Compared the page with the extraction. Most text matches. Differences: (1) the equation number is given as '(117.1)' but the page shows '(2.1)'. (2) The sentence 'the volume of a d-dimensional unimodular simplex is 1' is truncated to 'the volume of a d-dimensional 1.', so 'unimodular simplex is' is missing. (3) The section 2.1 and 2.2 headings are garbled. They appear as '2.1.' and '.' on separate lines, with the 'Graph notations' heading placed before them, and the 2.2 and 2.3 headings are split the same way. The numbering and run-in heading structure is broken. (4) Section 2.1 'Graph notations' appears as an h3 heading with a stray '.'. This is a minor structural artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The running header is garbled. The accents are split from their letters ('TAM ´ AS K ´ ALM ´ AN', 'T ´ OTHM ´ ER ´ ESZ') instead of reading 'TAMÁS KÁLMÁN AND LILLA TÓTHMÉRESZ'. The page number '4' is also dropped."
+        }
+      ],
+      "analysis": "The body text, Proposition 2.3, Section 3, Proposition 3.1, Definition 3.2 and the fundamental cut and cycle definitions all match the page in content and order. The typo 'pointong' and the 'G' in 'directed cuts of G' are on the page itself. The only discrepancy is the running header, which the extraction renders as garbled accent fragments ('TAM ´ AS K ´ ALM ´ AN ... T ´ OTHM ´ ER ´ ESZ'). The header is optional content, but the garbling is a text error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Figure caption is inserted mid-sentence in Example 3.5 ('the tree on the' / 'third panel has 1 internally semi-passive edge'), which breaks the sentence."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in paragraph heading '4.1. Acyclic circuit signatures.' is turned into a separate ### heading, with stray '4.1.' and '.' fragments left over."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The formula \\overrightarrow{C}=C^{+}\\sqcup C^{-} is duplicated in the signed cycle definition."
+        }
+      ],
+      "analysis": "The text matches the page closely, but there are four discrepancies. (1) The Figure 1 caption is placed in the middle of the Example 3.5 sentence, between 'the tree on the' and 'third panel has 1…'. On the page the figure and caption are at the top. The caption should sit at one end of the paragraph, not inside a sentence. (2) The run-in bold heading '4.1. Acyclic circuit signatures.' is split into a separate '###' heading, followed by a stray '4.1.' and a lone '.'. On the page it starts the paragraph 'To apply the formula…'. (3) The formula \\overrightarrow{C}=C^{+}\\sqcup C^{-} appears twice in a row, which is a duplication artifact. (4) The extraction adds the heading '### Acyclic circuit signatures' as a separate heading, which the page does not show.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page text in order and content. It contains the header, the definitions, Definition 4.1, Propositions 4.2 and 4.3, and the start of the proof. The odd spacing, the duplicated arrow macros and the stray underscores around italic words are rendering artifacts that do not change the content. The page shows no omitted or added passages.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The words 'is also' are missing from 'the value on e is also 0'. The extraction has 'value on e 0', which garbles the sentence."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading '4.2. Dissections via acyclic circuit signatures.' is split. The title is rendered as a ### heading, and '4.2.' and a stray '.' appear afterwards. The first sentence of the section is then attached to that stray fragment."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The label 'Definition 4.4.' is missing before the tree(D,σ) formula, so the definition is left as a bare equation."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof square (QED) at the end of the first paragraph is missing."
+        }
+      ],
+      "analysis": "The body text matches the page, but there are several local defects. The first paragraph drops words, the section heading is broken, the 'Definition 4.4.' label is missing, and the end-of-proof square is omitted.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Duplicated circuit symbol \\overrightarrow{C}(T_i,e) at the start of the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The words 'is in their convex hull. If' are missing from the Caratheodory sentence. A stray '0' remains, so the text reads 'p 0 is one of these vectors'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inequality |σ(C)+| ≥ |σ(C)−| is displaced. 'We have .' is left empty, and the inequality appears after 'Hence we can take', fused with the formula for p. This garbles the sentence order."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The final note is truncated: 'to one 1' replaces 'to one higher dimension, with last coordinate equal to 1'."
+        }
+      ],
+      "analysis": "The extraction has several garbled or missing passages when compared with the page. (1) The first line duplicates the circuit symbol, giving \\overrightarrow{C}(T_i,e) twice. (2) In the Caratheodory sentence, the page reads 'such that p is in their convex hull. If 0 is one of these vectors'. The extraction drops 'is in their convex hull. If' and leaves a stray '0'. (3) In the 'We have |σ(C)+| ≥ |σ(C)−|. Hence we can take p = ...' passage, the inequality is moved to after 'Hence we can take', and 'We have .' is left empty. (4) The final note reads 'embedding each generator of the extended root polytope to one 1'. The page says 'to one higher dimension, with last coordinate equal to 1'. Several words are missing there. (5) The sentence 'Now we have to deal with the case if T ∉ tree' is intact. The rest of the content matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The claim heading 'Claim 5.1.' is extracted as just '5.1.', so the word 'Claim' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation label '(5.1)' is garbled as '(506.1)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\\overrightarrow{C} is duplicated ('\\overrightarrow{C}\\overrightarrow{C}') in 'a signed cycle C with ...' and in 'whence C is not in cir^w'."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order closely. I found three discrepancies. The label 'Claim 5.1.' is truncated to '5.1.'. The equation number '(5.1)' is rendered as '(506.1)'. The symbol \\overrightarrow{C} is duplicated in two places. The remaining text, formulas and the definition of T' match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'That is, in this case (5.1) describes C(T,f).' is truncated to 'That is, in this describes C(T,f).' The words 'case (5.1)' are missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The running header is garbled by stray accent characters and split letters ('TAM ´ AS K ´ ALM ´ AN ... LILLA T ´OTHM ´ ER ´ ESZ') and does not read as the correct names."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and reproduces the math faithfully. It repeats some \\bar{w} expressions, but that is harmless. There are two problems. First, the sentence 'That is, in this case (5.1) describes C(T,f).' is truncated to 'That is, in this describes C(T,f).', so the words 'case (5.1)' are missing. Second, the running header is garbled by stray accent characters ('TAM ´ AS K ´ ALM ´ AN ... LILLA T ´OTHM ´ ER ´ ESZ'), and part of it is cut off. The header is optional content, so this is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The expression \\bar{w}(e)=\\frac14 is duplicated in the first paragraph ('\\(\\bar{w}(e)=\\frac{1}{4}\\)\\(\\bar{w}(e)=\\frac{1}{4}\\)'). The page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray 'g' follows C_D(T,f) ('C_{D}(T,f)\\)g'). It is not on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "\\bar{w} is duplicated in 'larger \\bar{w}\\bar{w} weight'. The page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "\\bar{w} is duplicated in 'Choose ... \\bar{w}\\bar{w}, T′'. The page shows it once."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order, but it contains duplicated and stray fragments from OCR-style math rendering. Three places are affected: the first paragraph, the 'Hence ... larger w̄ weight' sentence, and the 'Choose π, w, T, and π′, w̄, T′' sentence. The rest of the text matches the page, including the heading, the h* formula, the proofs and the section 6 heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [6] is truncated: 'Mateusz Micha  metric edge polytopes.' The text 'Michałek. Arithmetic aspects of symmetric edge polytopes.' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [7] is truncated: it reads 'Tam´ an. A version...' instead of 'Tamás Kálmán. A version...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [9] is truncated: it reads 'Tam´ esz. Root polytopes...' and the text 'ás Kálmán and Lilla Tóthmérész' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [11] is truncated: 'Lilla T´ othm´  h ∗ -vectors' is missing 'érész.' and the start of the title. The words 'dissecting spanning trees' are kept."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "References [12] and [13] are merged into one bullet item instead of being separate entries."
+        }
+      ],
+      "analysis": "The main proof text and the formulas match the page. The header is garbled with spacing and accent artifacts, but headers are optional. The reference list has several truncated or garbled entries. Refs [6], [7], [9] and [11] lose text in the middle of the entry. Refs [12] and [13] are merged into a single bullet.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The affiliation blocks appear before references [16]-[18] in the extraction, but on the page they come after the references."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Both 'Email address' lines are missing (kalman@math.titech.ac.jp and tmlilla@caesar.elte.hu)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The author name in [17] is truncated: 'Lilla T´ esz' where the page shows 'Lilla Tóthmérész'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The accents are garbled with stray spaces in the affiliation text: 'E¨ otv¨ os Lor´ and', 'P´ azm´ any P´ eter s´ et´ any'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The WPI-SKCM² superscript is rendered with a space ('WPI-SKCM ²'), and the small-caps affiliation text is not preserved."
+        }
+      ],
+      "analysis": "The page has a running header, references [16]-[18], and then two affiliation blocks with email addresses. The extraction puts the affiliation blocks before the references, which is the wrong order. It omits both email addresses. It garbles the accented text with spaced diacritics: 'E¨ otv¨ os Lor´ and', 'P´ azm´ any P´ eter s´ et´ any'. It writes the author name as 'Lilla T´ esz' where the page shows 'Lilla Tóthmérész', so letters are missing. The reference entries are otherwise close, and the header is fine. The page number is optional.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 13,
+    "extracted": 13,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 12,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

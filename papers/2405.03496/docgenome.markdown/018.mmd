@@ -1,0 +1,45 @@
+The main challenge with the liquidity model based on Hawkes processes is the simultaneity of trades and changes in intensities. To disentangle these two aspects and thus circumvent the curse of dimensionality, we can adopt a framework involving Markov-modulated Poisson processes, as proposed in \cite{bergault2023modeling}. This approach implies that the process $(\lambda^{0,1}_t, \lambda^{1,0}_t)_{t \in \mathbb R_+}$ is a continuous-time Markov chain, taking values in a finite set $\{\lambda_1, \ldots, \lambda_p\}^2$ -- where $p$ is small, typically $2$ or $3$, to represent low, high, and possibly medium levels of liquidity. The transitions between these states are governed by a rate matrix $Q \in M_{p^2}$.\footnote{In what follows, we shall order the states in lexicographic order, i.e. $$(\lambda_1, \lambda_1), \ldots, (\lambda_1, \lambda_p), \ldots, (\lambda_p, \lambda_1), \ldots, (\lambda_p, \lambda_p).$$}\\
+
+\footnote{In what follows, we shall order the states in lexicographic order, i.e. $$(\lambda_1, \lambda_1), \ldots, (\lambda_1, \lambda_p), \ldots, (\lambda_p, \lambda_1), \ldots, (\lambda_p, \lambda_p).$$}
+
+Assuming that the price process is a geometric Brownian motion with drift, i.e. $dS_t = \mu S_t  dt + \sigma S_t dW_t$, $Y_t = (q_t^1 - q_0^1) S_t$ has the  dynamics 
+
+
+$$dY_t = \mu Y_t dt + \sigma Y_t dW_t +  \int_{z \in \mathbb R_+^*}\!\!\!\!\!\!\!\!  z \left(J^{1,0}(dt,dz) -  J^{0,1}(dt,dz) \right)$$
+
+ and we see therefore that $(Y_t, \lambda_t^{0,1}, \lambda_t^{1,0})_{t \in \mathbb R_+}$ is Markovian as above.\\
+
+The stochastic optimal control problems \eqref{sto_opt_cont} writes \eqref{soc_liqH} as above but the nature of the value function and the Hamilton-Jacobi-Bellman are different. For a given $\gamma$, the value function is a function $\theta:[0,T]\times \mathbb R \times \{\lambda_1, \ldots, \lambda_p\} \times \{\lambda_1, \ldots, \lambda_p\}\rightarrow \mathbb{R}$ and the associated Hamilton-Jacobi-Bellman equation is
+
+
+\begin{equation}
+\begin{cases}
+ \!&0 = \partial_t \theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) + \mu y \left( 1 + \partial_y \theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) \right) - \frac{\gamma}{2} \sigma^2 y^2 + \frac 12 \sigma^2 y^2 \partial^2_{yy} \theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}})\\
+\!& \qquad +\underset{1\le k^{0,1}, k^{1,0} \le p}{\sum}  Q_{(j^{0,1}-1) p+j^{1,0}, (k^{0,1}-1) p+k^{1,0}} \theta(t,y, \lambda_{k^{0,1}}, \lambda_{k^{1,0}})\\
+\!& \qquad + \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda_{j^{0,1}}\phi^{0,1}(z)H^{0,1} \left(z,\frac{\theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) -  \theta(t,y- z, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) }{z}\right)\right.\\
+\!&\qquad\qquad\quad \left. + z\lambda_{j^{1,0}}\phi^{1,0}(z)H^{1,0} \left(z,\frac{\theta(t,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) -  \theta(t,y+z, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) }{z}\right) \right)m(dz),\\
+\!&\theta(T,y, \lambda_{j^{0,1}}, \lambda_{j^{1,0}}) = 0,
+\end{cases}
+\label{eqn:HJBliqMMPP}
+\end{equation}
+
+ for all $\lambda_{j^{0,1}}, \lambda_{j^{1,0}} \in  \{\lambda_1, \ldots, \lambda_p\}$, where $H^{0,1}$ and $H^{1,0}$ are defined as in Section \ref{sec_prices}.\\
+
+Using the same ideas as in \cite{gueant2017optimal} and with the same notations as above, we find that the markups that maximize our modified objective function are 
+
+
+\begin{align}\label{optquotes01liqMMPP}
+ \delta^{0,1*}(t,z) = \bar \delta^{0,1} \left(z, \frac{\theta(t,Y_{t-}, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) -  \theta(t,Y_{t-}-z, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) }{z} \right)
+ \end{align}
+
+
+ and
+
+
+\begin{align}\label{optquotes10liqMMPP}
+\delta^{1,0*}(t,z) = \bar \delta^{1,0} \left(z, \frac{\theta(t,Y_{t-}, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) -  \theta(t,Y_{t-}+z, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) }{z} \right).   
+ \end{align}
+
+\subsubsection{Discussion and numerical methods}
+
+Under the above dynamics for the intensities, computing the optimal markups primarily involves solving the partial integro-differential equations \eqref{eqn:HJBliqMMPP} to derive the value function $\theta$, which depends on time and three state variables: the spread to Hodl $y$, and the two intensities $\lambda^{0,1}$ and $\lambda^{1,0}$. While this setup may appear similar to the liquidity model based on Hawkes processes, here the significant difference is that the two intensities take a very limited number of values, $p$ each. Notably, there are no partial derivative terms with respect to the intensities. Consequently, Eq. \eqref{eqn:HJBliqMMPP} should be regarded as a system of partial integro-differential equations in two dimensions: time and the spread to Hodl ($y$). This simplification effectively removes the issue of high dimensionality, and one could even consider extending the price model using those discussed in Section \ref{sec_prices}.\\

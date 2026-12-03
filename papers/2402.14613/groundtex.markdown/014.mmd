@@ -1,0 +1,21 @@
+The cost for computing the elements $\xi^{q^{m/p}}$ for a $p\in M$ using square and multiply is bounded by $\operatorname{\mathcal{O}} (m\log(q)\mathsf{M}(m))$. Since $|M|=k=\operatorname{\mathcal{O}} (\log(m))$, step 2 requires $\operatorname{\mathcal{O}} (m\log(m)\log(q)\mathsf{M}(m))$ operations in $\mathbb{F} _q$.
+
+The evaluation of $u_s$ at $k = \operatorname{\mathcal{O}} (\log(m))$ points using Horner’s scheme takes $\operatorname{\mathcal{O}} (m\log(m))$ operations in $R$, and thus $\operatorname{\mathcal{O}} (m\log(m)\mathsf{M}(m))$ operations in $\mathbb{F} _q$. The total cost for the for-loop is $\operatorname{\mathcal{O}} (rm\log(m)\mathsf{M}(m))$.
+
+Now consider the average case. The estimate $1/2 \leqslant|\mathcal{F} _q(m)|/q^m$ can be shown in the same way as [16, Lemma 2]. As a result, the probability of picking $u_1$ such that $u_1(\xi^{q^{m/p}}) \neq u_1(\xi)$ for all $p\in M$ is $\geqslant1/2$. Hence, the algorithm terminates on average after two iterations which cost $\operatorname{\mathcal{O}} (m\log(m)\mathsf{M}(m))$ operations in $\mathbb{F} _q$.
+
+The next algorithm uses Algorithm 1 to compute an arbitrary number of random $\phi$-products that satisfy conjugate cancellation on the roots of fixed polynomials $f,g$. We can use those to generate large amounts of irreducible polynomials $f\diamond_{\phi} g$. This last step of computing the composed product can be achieved through the algorithms from [3], see also [2, 5]. Letting $E = \max\{m,n\}$, it is clear that each iteration of the following Algorithm 2 requires $\operatorname{\mathcal{O}} (E\log(E)\mathsf{M}(E))$ operations in $\mathbb{F} _q$.
+
+**Algorithm 2** Compute many $\phi$-products satisfying conjugate cancellation for fixed $\alpha,\beta\in\mathcal{F} _q(m)\times\mathcal{F} _q(n)$ **Require**: $m,n,k\in\mathbb{N} $, polynomials $f,g\in\mathbb{F} _q[X]$ with $\deg(f) = m$, $\deg(g)=n$. **Ensure**: $\phi_1,\dots,\phi_k\in\mathbb{F} _q[X,Y]$ that satisfy conjugate cancellation on $(\alpha,\beta)$, where $\alpha$ is a root of $f$ and $\beta$ is a root of $g$. 1: **while $k>0$ do** 2:  Select $\phi\in\mathbb{F} _q[X,Y]$ uniformly random with $\deg_X(\phi) < m$ and $\deg_Y(\phi) < n$. 3:  Obtain coefficient polynomials $\psi_0,\dots,\psi_{n-1}$ and $\chi_0,\dots,\chi_{m-1}$ from $\phi$. 4:  Call Algorithm 1 with inputs $f$ and $\psi_0,\dots,\psi_{n-1}$. 5:  Call Algorithm 1 with inputs $g$ and $\chi_0,\dots,\chi_{m-1}$. 6:  **if** both calls return True **then** 7:  $\phi_k = \phi$ 8:  $k\gets k-1$ 9:  **end if** 10: **end while** 11: **return** $\phi_1,\dots,\phi_k$.
+
+It is also possible to formulate the test for conjugate cancellation using matrices. This test, however, is slower than the one given above due to the relatively high cost of matrix-matrix multiplication. We mention it here for its illustrative nature.
+
+Assume again that we want to show conjugate cancellation for $(\alpha,\beta)\in\mathcal{F} _q(m)\times\mathcal{F} _q(m)$ for a $\phi$-product given by
+
+$$\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^iY^j = \sum_{i=0}^{m-1} \chi_i(Y)X^i = \sum_{j=0}^{n-1} \psi_j(X)Y^j\in\mathbb{F} _q[X,Y].$$
+
+The so-called Petr–Berlekamp matrix $A\in\mathbb{F} _q^{m\times m}$ (see e.g., [18, Chapter 14.8]) is the matrix representation of the Frobenius automorphism in the ordered $\mathbb{F} _q$-basis $(1,\alpha,\dots,\alpha^{m-1})$ of $\mathbb{F} _{q^m}$. Let $x_j\in\mathbb{F} _q^m$ be the representation of $\psi_j(\alpha)$ in that basis. Clearly,
+
+$$x_j = (c_{0j}, c_{1j},\dots,c_{m-1,j})^T.$$
+
+The equation $\psi_j(\alpha)^{q^d} = \psi_j(\alpha)$ holds if and only if $A^dx_j = x_j$. Collecting the coefficients of $\phi$ into the matrix $C_\phi= (c_{ij})_{ij}\in\mathbb{F} _q^{m\times n}$, the $j$-th column of $C_\phi$

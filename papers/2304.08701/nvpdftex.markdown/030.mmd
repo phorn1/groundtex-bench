@@ -1,0 +1,46 @@
+**Proof of update formulas** \(\mathbf{M}_i^*\) **for** _i_=0_,_1_,_2
+
+_Proof._ Use the same notation of **_G_**_<sub>i</sub>_ for _i_=0_,_1_,_2 as in the previous proof. Define the functions
+
+\(\mathbf{S}_i(\mathbf{x})=\mathbf{M}_i\mathbf{f}(\mathbf{x})\mathbf{f}(\mathbf{x})'\mathbf{M}_i,\text{for}i=0,1,2,\)<br>
+\(\mathbf{S}_i(\mathbf{x}_1,\mathbf{x}_2)=\mathbf{M}_i\mathbf{f}(\mathbf{x}_1)\mathbf{f}(\mathbf{x}_2)'\mathbf{M}_i,\text{for}i=0,1,2.\)
+
+It is straightforward to derive
+
+\(\mathbf{M}_0^*=\left(\mathbf{F}^\prime\mathbf{W}_0\mathbf{F}+\mathbf{G}_0\mathbf{G}_0^\prime\right)^{-1}\)<br>
+\(=\mathbf{M}_0-\mathbf{M}_0\mathbf{G}_0\left(\mathbf{I}_2+\mathbf{G}_0^\prime\mathbf{M}_0\mathbf{G}_0\right)^{-1}\mathbf{G}'\mathbf{M}_0.\)
+
+For simpler notation, denote \(a(\mathbf{x})=\pi(\mathbf{x},\unknown)(1-\pi(\mathbf{x},\unknown))\) and \(a(\mathbf{x}_i)=\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))\).
+
+\(\left(\mathbf{I}_2+\mathbf{G}_0^\prime\mathbf{M}_0\mathbf{G}_0\right)^{-1}\)<br>
+\(=\left(\begin{array}{ c c }
+1+a(\mathbf{x})v_0(\mathbf{x}), & i\sqrt{a(\mathbf{x})a(\mathbf{x}_i)}v_0(\mathbf{x},\mathbf{x}_i) \\
+i\sqrt{a(\mathbf{x})a(\mathbf{x}_i)}v_0(\mathbf{x},\mathbf{x}_i), & 1-a(\mathbf{x}_i)v_0(\mathbf{x}_i)
+\end{array}\right)^{-1}\)<br>
+\(=\frac{1}{\Delta_0(\mathbf{x},\mathbf{x}_i)}\left(\begin{array}{ c c }
+1-a(\mathbf{x}_i)v_0(\mathbf{x}_i), & -i\sqrt{a(\mathbf{x})a(\mathbf{x}_i)}v_0(\mathbf{x},\mathbf{x}_i) \\
+-i\sqrt{a(\mathbf{x})a(\mathbf{x}_i)}v_0(\mathbf{x},\mathbf{x}_i), & 1+a(\mathbf{x})v_0(\mathbf{x})
+\end{array}\right).\)<br>
+\(\mathbf{M}_0^*=\mathbf{M}_0-\frac{1}{\Delta_0(\mathbf{x},\mathbf{x}_i)}\mathbf{M}_0\left[\sqrt{a(\mathbf{x})}v_0(\mathbf{x}),i\sqrt{a(\mathbf{x}_i)}v_0(\mathbf{x}_i)\right]\)<br>
+\(\times\left(\begin{array}{ c c }
+1-a(\mathbf{x}_i)v_0(\mathbf{x}_i), & -i\sqrt{a(\mathbf{x})a(\mathbf{x}_i)}v_0(\mathbf{x},\mathbf{x}_i) \\
+-i\sqrt{a(\mathbf{x})a(\mathbf{x}_i)}v_0(\mathbf{x},\mathbf{x}_i), & 1+a(\mathbf{x})v_0(\mathbf{x})
+\end{array}\right)\times\left[\begin{array}{ c }
+\sqrt{a(\mathbf{x})}\mathbf{f}(\mathbf{x})' \\
+i\sqrt{a_i(\mathbf{x}_i)}\mathbf{f}(\mathbf{x}_i)'
+\end{array}\right]\mathbf{M}_0.\)<br>
+\(=\mathbf{M}_0-\frac{1}{\Delta_0(\mathbf{x},\mathbf{x}_i)}\left\{\pi(\mathbf{x},\unknown)(1-\pi(\mathbf{x},\unknown))\left[1-\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))v_0(\mathbf{x}_i)\right]\mathbf{S}_0(\mathbf{x})\right.\)<br>
+\(\left.-\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))\left[1+\pi(\mathbf{x},\unknown)(1-\pi(\mathbf{x},\unknown))v_0(\mathbf{x})\right]\mathbf{S}_0(\mathbf{x}_i)\right.\)<br>
+\(+\left.\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))\pi(\mathbf{x},\unknown)(1-\pi(\mathbf{x},\unknown))v_0(\mathbf{x},\mathbf{x}_i)\left[\mathbf{S}_0(\mathbf{x},\mathbf{x}_i)+\mathbf{S}_0(\mathbf{x}_i,\mathbf{x})\right]\right\}\)
+
+Update formulas for \(\mathbf{M}_1^*\) and \(\mathbf{M}_2^*\) can be derived similarly as follows.
+
+\(\mathbf{M}_1^*=\mathbf{M}_1-\frac{1}{\Delta_1(\mathbf{x},\mathbf{x}_i)}\left\{\pi(\mathbf{x},\unknown)\left[1-\pi(\mathbf{x}_i,\unknown)v_1(\mathbf{x}_i)\right]\mathbf{S}_1(\mathbf{x})-\pi(\mathbf{x}_i,\unknown)\left[1+\pi(\mathbf{x},\unknown)v_1(\mathbf{x})\right]\mathbf{S}_1(\mathbf{x}_i)\right.\)<br>
+\(+\left.\pi(\mathbf{x}_i,\unknown)\pi(\mathbf{x},\unknown)v_1(\mathbf{x},\mathbf{x}_i)\left[\mathbf{S}_1(\mathbf{x},\mathbf{x}_i)+\mathbf{S}_1(\mathbf{x}_i,\mathbf{x})\right]\right\},\)<br>
+\(\mathbf{M}_2^*=\mathbf{M}_2-\frac{1}{\Delta_2(\mathbf{x},\mathbf{x}_i)}\left\{(1-\pi(\mathbf{x},\unknown))\left[1-(1-\pi(\mathbf{x}_i,\unknown))v_2(\mathbf{x}_i)\right]\mathbf{S}_2(\mathbf{x})\right.\)<br>
+\(\left.-(1-\pi(\mathbf{x}_i,\unknown))\left[1+(1-\pi(\mathbf{x},\unknown))v_2(\mathbf{x})\right]\mathbf{S}_2(\mathbf{x}_i)\right.\)<br>
+\(+\left.(1-\pi(\mathbf{x}_i,\unknown))(1-\pi(\mathbf{x},\unknown))v_2(\mathbf{x},\mathbf{x}_i)\left[\mathbf{S}_2(\mathbf{x},\mathbf{x}_i)+\mathbf{S}_2(\mathbf{x}_i,\mathbf{x})\right]\right\}.\)
+
+## A2 Appendix A2. Table
+
+30

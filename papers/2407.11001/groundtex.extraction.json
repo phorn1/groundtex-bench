@@ -1,0 +1,2549 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            72.0,
+            81.9,
+            543.3,
+            119.1
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                81.9,
+                540.0,
+                119.1
+              ],
+              "content": [
+                "Generative AI Systems: A Systems-based Perspective on Generative AI"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            143.0,
+            540.0,
+            179.1
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                147.3,
+                168.1,
+                156.2
+              ],
+              "content": [
+                "Jakub M. Tomczak"
+              ]
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                72.0,
+                148.1,
+                540.0,
+                177.9
+              ],
+              "content": [
+                "j.m.tomczak@tue.nl Department of Mathematics and Computer Science Eindhoven University of Technology"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            107.9,
+            233.7,
+            507.5,
+            391.3
+          ],
+          "content": [
+            "Large Language Models (LLMs) have revolutionized AI systems by enabling communication with machines using natural language. Recent developments in Generative AI (GenAI) like Vision-Language Models (GPT-4V) and Gemini have shown great promise in using LLMs as multimodal systems. This new research line results in building Generative AI systems, GenAISys for short, that are capable of multimodal processing and content creation, as well as decision-making. GenAISys use natural language as a communication means and modality encoders as I/O interfaces for processing various data sources. They are also equipped with databases and external specialized tools, communicating with the system through a module for information retrieval and storage. This paper aims to explore and state new research directions in Generative AI Systems, including how to design GenAISys (compositionality, reliability, verifiability), build and train them, and what can be learned from the system-based perspective. Cross-disciplinary approaches are needed to answer open questions about the inner workings of GenAI systems."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            413.5,
+            328.8,
+            427.6
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                416.4,
+                322.6,
+                427.1
+              ],
+              "content": [
+                "1 Introduction: Why Generative AI Systems"
+              ]
+            },
+            "?"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            437.7,
+            543.3,
+            690.9
+          ],
+          "content": [
+            "Large Language Models (LLMs) opened doors to the next level of applications of AI systems. For instance, they can serve as assistance in cooking (by generating recipes), writing wishes, and preparing a plan for a presentation, but also allowing communication with machines using natural language. LLMs greatly contributed to a technological jump but also to the way we think about AI. The recent developments in Generative AI (GenAI) like Vision-Language Models Bordes et al. (2024), e.g., in the GPT family (GPT-4V: GPT-4 with Vision OpenAI Team (2023)) or in the Google-based models (e.g., Gemini Team Gemini et al. (2023)), brought multimodal learning in Deep Learning (DL) back and showed great promise in using LLMs as multimodal systems. As a result, there is an increasing interest in multimodal models with LLMs as their core capable of processing various data modalities (not only text but also images, audio, and video) and generating different data types. The rise of multimodal LLMs, or rather multimodal GenAI, requires a new perspective on AI as systems rather than LLMs alone. In such Generative AI Systems (or GenAISys for short), natural language constitutes communication means, instead of pre-defined formal protocols, and modality encoders play the role of I/O interfaces for processing various data sources. Additionally, GenAISys are equipped with databases (or/and knowledge graphs) and external specialized tools, such as a calculator, an app for finding a route from A to B, that communicate with the system through a module for information retrieval and storage. In GenAISys, GenAI models play crucial roles but they are components rather than stand-alone modules. An example of such a GenAI system is a tool-augmented Seq2Seq model proposed by Parisi et al. (2022) where a fine-tuned T5 LLM is used as a backbone to deal with inputs and outputs to and from some external tools. Another specific use of an LLM as a core of a GenAISys was outlined in Bran et al. (2023) where an LLM communicates with external tools and databases for providing reliable answers for chemistry questions and drawing molecules, among other features."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            694.7,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "The increasing complexity of GenAI systems forces us to look at them from a different perspective and ask about their properties as systems instead of single modules. By analyzing ",
+            {
+              "label": "italic",
+              "bbox": [
+                430.9,
+                711.0,
+                500.9,
+                719.8
+              ],
+              "content": [
+                "compositionality"
+              ]
+            },
+            " Bereska & Gavves (2024); Cohen (2022); Swan et al. (2022); Tripakis (2016) of GenAISys, one can design reliable"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            80.6,
+            543.3,
+            142.5
+          ],
+          "content": [
+            "and verifiable (to some degree, at least) systems. Moreover, studying compositionality and other aspects of GenAISys can reveal their interesting traits or indicate their potential pitfalls, similar to control theory, or more broadly, systems science and engineering Bubnicki et al. (2005). In this paper, we want to start the discussion and highlight potential new research directions in the field of Generative AI Systems. Specifically, we are interested in the following questions:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            153.1,
+            459.4,
+            167.3
+          ],
+          "content": [
+            "• How does the design of GenAISys differ from other AI systems like DL systems?"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            172.5,
+            216.5,
+            186.6
+          ],
+          "content": [
+            "• How to build GenAISys?"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            191.8,
+            215.4,
+            205.9
+          ],
+          "content": [
+            "• How to train GenAISys?"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            211.2,
+            543.3,
+            236.3
+          ],
+          "content": [
+            "• What can we learn from the system-based perspective so that we can build and train ",
+            {
+              "label": "italic",
+              "bbox": [
+                515.9,
+                215.5,
+                540.0,
+                224.3
+              ],
+              "content": [
+                "better"
+              ]
+            },
+            " GenAISys?"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            247.8,
+            543.3,
+            297.8
+          ],
+          "content": [
+            "We believe that this paper sparks interest among solution architects and practitioners, but also brings theoreticians who could shed new light on Generative AI Systems. There are multiple aspects of designing new GenAI systems that require a more holistic approach. Moreover, there are many open questions about the inner workings of GenAI systems, and answering them requires cross-disciplinary approaches."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            312.0,
+            428.9,
+            326.1
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                314.9,
+                428.9,
+                325.5
+              ],
+              "content": [
+                "2 Compositionality: The main principle behind building systems"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            336.1,
+            543.3,
+            410.0
+          ],
+          "content": [
+            "Systems-based analysis seeks to understand complex systems by breaking them into manageable and well-defined subsystems. Similarly to the divide-and-conquer strategy, the premise is that defining and understanding smaller components leads to predictable behavior of the whole, and allows formulation of general designing principles. Moreover, the systems-based perspective opens an opportunity for analyzing the verifiability and reliability of complex systems. These aspects become crucial in contemporary Generative AI systems that go beyond individual modules or even hierarchical structures of neural networks."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            413.8,
+            543.3,
+            499.6
+          ],
+          "content": [
+            "Before we move further, we first look into the definition of a ",
+            {
+              "label": "italic",
+              "bbox": [
+                332.7,
+                418.1,
+                361.7,
+                426.9
+              ],
+              "content": [
+                "system"
+              ]
+            },
+            " Tripakis (2016). In general, we define an ",
+            {
+              "label": "italic",
+              "bbox": [
+                72.0,
+                430.1,
+                134.1,
+                438.9
+              ],
+              "content": [
+                "atomic system"
+              ]
+            },
+            " by its ",
+            {
+              "label": "italic",
+              "bbox": [
+                166.3,
+                430.1,
+                186.7,
+                438.9
+              ],
+              "content": [
+                "state"
+              ]
+            },
+            " and ",
+            {
+              "label": "italic",
+              "bbox": [
+                210.1,
+                430.1,
+                250.6,
+                438.9
+              ],
+              "content": [
+                "dynamics"
+              ]
+            },
+            " (i.e., an evolution of the state). A ",
+            {
+              "label": "italic",
+              "bbox": [
+                407.7,
+                430.1,
+                482.5,
+                438.9
+              ],
+              "content": [
+                "composite system"
+              ]
+            },
+            " consists of a set of atomic systems and other composite systems and a set of rules defining how subsystems interact (i.e., ",
+            {
+              "label": "italic",
+              "bbox": [
+                72.0,
+                454.0,
+                123.2,
+                462.8
+              ],
+              "content": [
+                "composition"
+              ]
+            },
+            "). Then a ",
+            {
+              "label": "italic",
+              "bbox": [
+                167.1,
+                454.0,
+                196.2,
+                462.8
+              ],
+              "content": [
+                "system"
+              ]
+            },
+            " is either an atomic system or a composite system. The crucial part of composite systems is their ",
+            {
+              "label": "italic",
+              "bbox": [
+                140.0,
+                466.0,
+                191.1,
+                474.8
+              ],
+              "content": [
+                "composition"
+              ]
+            },
+            ". The basic rule of composition is ",
+            {
+              "label": "italic",
+              "bbox": [
+                334.7,
+                466.0,
+                389.5,
+                474.8
+              ],
+              "content": [
+                "compatibility"
+              ]
+            },
+            " which determines whether outputs of one subsystem are legal as inputs of another system. By ",
+            {
+              "label": "italic",
+              "bbox": [
+                334.1,
+                477.9,
+                352.9,
+                486.7
+              ],
+              "content": [
+                "legal"
+              ]
+            },
+            " we mean if they fit syntactically (e.g., the same data type, the same physical units) and semantically (e.g., variables representing the same quantities)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            503.4,
+            543.3,
+            612.2
+          ],
+          "content": [
+            "As an example, we can consider neural networks like in Figure 1. Here, we have three layers (two of them organized as a ResBlock) constituting our system (i.e., a neural network) that obtain some inputs from an environment and return outputs. The state of this system is defined by feature maps and dynamics depend on the environment. In this example, we can indicate all our definitions introduced so far. A single layer could be seen as an atomic system with inputs and outputs. The environment alone is a composite system. The dimensionality of inputs and outputs of all layers must be compatible, namely, they must fit with each other. Moreover, the output of the environment must be appropriate for the first layer, and the output of the last layer must be correct for the environment, i.e., they need to correspond to the same quantities (e.g., images)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            617.0,
+            543.3,
+            690.9
+          ],
+          "content": [
+            "The state of a system can represent different quantities, depending on a considered situation. If we take the neural network in Figure 1 but now consider it in a training system, we can get a system like in Figure 2 where we replace the environment with a data distribution, and we add a loss function and an optimizer. In such a system, the state of a neural network corresponds to weights, and dynamics is a training process. Additionally, the arrows connecting an optimizer and the layers represent weight updates. As a result, the interpretation of layer atomic systems is different than the corresponding blocks in Figure 1."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            694.7,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "These two examples indicate very important differences but also challenges. First, the diagrams in Figure 1 and 2 are not self-explanatory. They require additional descriptions or standards determining the meanings of arrows and blocks. Second, it is important to define the goal of a system. While Figure 1 depicts a system"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            107.1,
+            81.9,
+            504.9,
+            195.0
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            72.0,
+            205.7,
+            536.7,
+            231.7
+          ],
+          "content": [
+            "Figure 1: An example of a Deep Learning system: An environment connected with a neural network consisting of three layers."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            249.9,
+            543.3,
+            323.8
+          ],
+          "content": [
+            "at its inference stage, Figure 2 represents a system at its training stage. The goals in both cases are different, hence, the state and the dynamics are defined differently in the two cases. However, all these aspects show that the systems perspective is helpful because we can work with these two examples of composite systems in various manners. For instance, we can design new systems by either replacing some blocks or adding some blocks. Further, we can analyze specific blocks by visualizing the states of subsystems or/and dynamics. In other words, we can check specific properties of the whole system by verifying them for subsystems."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            72.0,
+            335.3,
+            540.0,
+            504.2
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            72.0,
+            514.9,
+            543.3,
+            541.0
+          ],
+          "content": [
+            "Figure 2: An example of a learning system with a DL model: A neural network (three layers) is connected with a data source, a loss function and an optimizer."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            551.3,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "An important aspect of compositionality is ",
+            {
+              "label": "italic",
+              "bbox": [
+                269.6,
+                555.6,
+                310.8,
+                564.4
+              ],
+              "content": [
+                "refinment"
+              ]
+            },
+            ". The property of refinement is defined as follows: A system ",
+            {
+              "label": "formula",
+              "bbox": [
+                118.4,
+                565.6,
+                128.1,
+                576.4
+              ],
+              "text": "A′",
+              "latex": "$A'$"
+            },
+            " refines a system ",
+            {
+              "label": "formula",
+              "bbox": [
+                209.5,
+                567.5,
+                216.9,
+                576.4
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            " if: (i) all functionality of ",
+            {
+              "label": "formula",
+              "bbox": [
+                339.6,
+                567.5,
+                347.0,
+                576.4
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            " is maintained, and (ii) for all legal values handled by ",
+            {
+              "label": "formula",
+              "bbox": [
+                125.2,
+                579.5,
+                132.7,
+                588.3
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            ", the outputs of ",
+            {
+              "label": "formula",
+              "bbox": [
+                207.6,
+                577.6,
+                217.3,
+                588.3
+              ],
+              "text": "A′",
+              "latex": "$A'$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                242.3,
+                579.5,
+                249.8,
+                588.3
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            " are the same (e.g., at least semantically or syntactically). If we think about it, this property is not necessarily fulfilled by many DL systems, however, it can be met for the whole system. For instance, two classifiers can output exactly the same classes even though they can have totally different architectures. Another example is replacing activation functions, e.g., sigmoid with relu that results in relu covering outputs of sigmoid and more. The question here is whether this property is necessary for GenAISys. It seems that yes since refinement could play an important role for LLMs and their reliability (e.g., replacing some subsystems of an LLM should not result in unpredictable values, or in building safe LLMs). In Dalrymple et al. (2024), the systems-based perspective was used to introduce additional blocks in an AI system: (i) a world model providing a mathematical description of how the system affects the environment it is in, (ii) a safety specification which is a mathematical description of what effects are acceptable, and (iii) a verifier outputting an auditable certificate whether the system satisfies the safety specification relative to the world. Following an example in Dalrymple et al. (2024), for a problem of programming language translation, a model is an LLM, a specification can define functional correctness, a"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            80.6,
+            543.3,
+            118.6
+          ],
+          "content": [
+            "world model can provide constraints on the inputs to the program and indicates what an attacker can/cannot do. Such a systems-based perspective helps not only add potentially missing (composite) subsystems but also to develop systems with specific properties, e.g., reliability and security like in the given example."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            122.4,
+            543.3,
+            208.3
+          ],
+          "content": [
+            "We highlight the role of compositionality in designing systems, including Generative AI systems. The concept of compositionality as stated here is broad and blurry. Compositionality is studied in various domains, e.g., in DL Bereska & Gavves (2024), causality theory Cohen (2022), software engineering Tripakis (2016). A mathematical field called category theory Fong & Spivak (2018) tries to encompass all these perspectives on compositionality so that it can help to find analogies and build upon them. There are multiple great examples of how category theory can be used in various domains, e.g., for understanding causality Cohen (2022), or analyzing systems Bakirtzis et al. (2021); Lloyd (2021)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            223.0,
+            216.3,
+            237.1
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                225.9,
+                216.3,
+                236.5
+              ],
+              "content": [
+                "3 Generative AI Systems"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            247.5,
+            174.5,
+            261.6
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                251.8,
+                174.5,
+                260.7
+              ],
+              "content": [
+                "3.1 LLMs as systems"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            269.0,
+            543.3,
+            402.6
+          ],
+          "content": [
+            "Language Models are probabilistic models of a language, e.g., a natural language or a programming language. As such, they take processed language (e.g., n-grams, a bag of words) as input and generate new content. Large Language Models (LLMs) are language models parameterized by neural networks, e.g., Recurrent Neural Networks (RNNs), transformers, or state space models. However, in fact, LLMs are not only language models, they consist of multiple modules. Each LLM requires a ",
+            {
+              "label": "italic",
+              "bbox": [
+                357.1,
+                321.2,
+                396.2,
+                329.9
+              ],
+              "content": [
+                "tokenizer"
+              ]
+            },
+            " to turn text into numbers (e.g., integers), and an ",
+            {
+              "label": "italic",
+              "bbox": [
+                150.2,
+                333.1,
+                194.5,
+                341.9
+              ],
+              "content": [
+                "embedding"
+              ]
+            },
+            " that changes tokenized text to real-valued vectors. Sometimes, both modules are treated as one (e.g., vectorizers in scikit-learn). A popular choice for a tokenizer these days is ",
+            {
+              "label": "italic",
+              "bbox": [
+                72.0,
+                345.1,
+                540.0,
+                365.8
+              ],
+              "content": [
+                "byte pair encoding"
+              ]
+            },
+            " which greedily merges commonly occurring sub-strings based on their frequency Gage (1994). The embedding module serves only a single purpose, namely, to map a token represented as a one-hot vector to a real-valued vector of size ",
+            {
+              "label": "formula",
+              "bbox": [
+                207.9,
+                380.9,
+                216.2,
+                389.7
+              ],
+              "text": "D",
+              "latex": "$D$"
+            },
+            ". Then, after processing embeddings using a neural network, the output must be de-tokenized to a string again."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            89.4,
+            413.9,
+            522.6,
+            536.3
+          ],
+          "latex": "\\begin{tabular}{cc}\n         \\includegraphics[width=0.45\\textwidth]{figures/llm_bw.pdf} & \\includegraphics[width=0.45\\textwidth]{figures/conditional_llm_bw.pdf}\\\\\n         \\textbf{A} & \\textbf{B}\n    \\end{tabular}",
+          "html": "<table><tr><td><img></td><td><img></td></tr><tr><td>A</td><td>B</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            126.3,
+            543.7,
+            485.7,
+            557.8
+          ],
+          "content": [
+            "Figure 3: Diagrams for LLMs: ",
+            {
+              "label": "bold",
+              "bbox": [
+                262.7,
+                548.0,
+                271.3,
+                556.9
+              ],
+              "content": [
+                "A"
+              ]
+            },
+            ". An unconditional LLM. ",
+            {
+              "label": "bold",
+              "bbox": [
+                384.4,
+                548.0,
+                392.5,
+                556.9
+              ],
+              "content": [
+                "B"
+              ]
+            },
+            ". A conditional LLM."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            567.9,
+            296.4,
+            582.0
+          ],
+          "content": [
+            "In general, we can distinguish three types of LLMs:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            594.1,
+            543.3,
+            644.0
+          ],
+          "content": [
+            "1. ",
+            {
+              "label": "bold",
+              "bbox": [
+                107.9,
+                598.3,
+                153.7,
+                607.2
+              ],
+              "content": [
+                "Encoders"
+              ]
+            },
+            " take a piece of text (string) and return an encoding, i.e., a numerical representation of the input. Encoders can have access to the whole input at any point of processing and they do not require any specific constraints. They provide outputs in a single forward run both during training and at the inference time."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            650.4,
+            543.3,
+            688.4
+          ],
+          "content": [
+            "2. ",
+            {
+              "label": "bold",
+              "bbox": [
+                107.9,
+                654.6,
+                153.9,
+                663.5
+              ],
+              "content": [
+                "Decoders"
+              ]
+            },
+            " are used for ",
+            {
+              "label": "italic",
+              "bbox": [
+                213.0,
+                654.7,
+                257.7,
+                663.5
+              ],
+              "content": [
+                "generating"
+              ]
+            },
+            " new texts (strings). They can be seen as autoregressive models and, as such, neural networks parameterizing them must be ",
+            {
+              "label": "italic",
+              "bbox": [
+                382.2,
+                666.7,
+                408.5,
+                675.5
+              ],
+              "content": [
+                "causal"
+              ]
+            },
+            ". For decoders, the sampling procedure is an iterative process, which is typically slow."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            694.7,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "3. ",
+            {
+              "label": "bold",
+              "bbox": [
+                107.9,
+                699.0,
+                199.1,
+                707.9
+              ],
+              "content": [
+                "Encoder-Decoders"
+              ]
+            },
+            " and ",
+            {
+              "label": "bold",
+              "bbox": [
+                222.2,
+                699.0,
+                313.2,
+                707.9
+              ],
+              "content": [
+                "Encoder-Encoders"
+              ]
+            },
+            " are LLMs that are conditioned on additional information. Therefore, an additional encoder is used to process conditioning, and then an encoder or a decoder provides an encoding of input text or generates new text, respectively."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            80.6,
+            543.3,
+            130.6
+          ],
+          "content": [
+            "In Figure 3.A, you can see a schematic representation of an encoder or a decoder, and in Figure 3.B there is an encoder-encoder(decoder) presented. We highlight various blocks on purpose to highlight subsystems and their composition. Like in previous examples (see Figure 1 & 2), compatibility of inputs and outputs is important, and the overall composition determines the gradient/information flow during training/inference."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            142.0,
+            397.1,
+            156.1
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                146.3,
+                392.8,
+                155.2
+              ],
+              "content": [
+                "3.2 Going beyond LLMs: Building Generative AI Systems (GenAISys"
+              ]
+            },
+            ")"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            163.4,
+            543.3,
+            285.1
+          ],
+          "content": [
+            "Perceiving LLMs as systems is helpful to understand their building blocks and to design them for specific applications. This is also constructive to realize that LLMs could be extended and even generalized. For instance, Vision-Language Models (VLMs) process both visual inputs and textual inputs and return task-specific outputs. The idea of multimodal processing and learning is one of the most important landmarks towards fully-capable AI systems, and Generative AI models seem to play the key role in this. Analogously to LLMs, encoders process various data modalities for further use by a generative model (e.g., an LLM or a compute vision model). We can extend such systems with external tools like calculators or algorithms for planning to further expand their functionality. As a result, we design Generative AI Systems with a generative AI model in the center, data encoders and external tools (incl. databases). Overall, a GenAISys consists of the following parts:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            296.3,
+            543.3,
+            394.1
+          ],
+          "content": [
+            "• ",
+            {
+              "label": "bold",
+              "bbox": [
+                107.9,
+                300.6,
+                210.2,
+                309.4
+              ],
+              "content": [
+                "Data encoders (DEs"
+              ]
+            },
+            "): All input (raw) data are processed using models that encode them into tensors. Typically, these encoders are pre-trained and kept non-trained (",
+            {
+              "label": "italic",
+              "bbox": [
+                431.0,
+                312.6,
+                457.1,
+                321.4
+              ],
+              "content": [
+                "frozen"
+              ]
+            },
+            "). We can use any foundation model (FM) as an encoder, e.g., BERT for text encoding, ConvNeXT (without the predictive head) for image encoding, etc. Encoders could be composed of other modules (encoders) as well. For instance, speech could be transformed into text (e.g., using Whisper) and then text could be represented as a tensor (e.g., using BERT). Data encoders play a crucial role in formulating GenAISys and their introduction was a catalyzer for the development of GenAI systems as we know it now."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            399.6,
+            543.3,
+            509.4
+          ],
+          "content": [
+            "• ",
+            {
+              "label": "bold",
+              "bbox": [
+                107.9,
+                403.9,
+                212.2,
+                412.8
+              ],
+              "content": [
+                "GenAI Model (GeM"
+              ]
+            },
+            "): The ",
+            {
+              "label": "italic",
+              "bbox": [
+                244.7,
+                404.0,
+                295.1,
+                412.8
+              ],
+              "content": [
+                "central unit"
+              ]
+            },
+            " of a GenAISys is a GenAI model (e.g., an LLM) that processes (encoded) input data, communicates with external ",
+            {
+              "label": "italic",
+              "bbox": [
+                383.9,
+                415.9,
+                419.0,
+                424.7
+              ],
+              "content": [
+                "memory"
+              ]
+            },
+            " (a database) and external tools, and generates an output. It is the core part of the whole architecture. It can have its own short-term memory (a cache), e.g., in the form of available input tokens, and built-in instructions for communicating with other components. Moreover, it can be equipped with other (sub)models carrying out other tasks, e.g., Named Entity Recognition (NER) for detecting specific instructions in inputs. In the simplest form, it could be trained in such a way that specific instructions in natural language trigger specific actions like running a calculator. Overall, a GeM can be a complicated system by itself, comprising multiple modules including separate models."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            514.9,
+            543.3,
+            564.9
+          ],
+          "content": [
+            "• ",
+            {
+              "label": "bold",
+              "bbox": [
+                107.9,
+                519.2,
+                265.5,
+                528.1
+              ],
+              "content": [
+                "Retrieval/Storage module (R/S"
+              ]
+            },
+            "): This module serves an extremely important function to assist GeM with retrieving facts (",
+            {
+              "label": "italic",
+              "bbox": [
+                230.1,
+                531.2,
+                310.8,
+                540.0
+              ],
+              "content": [
+                "long-term memory"
+              ]
+            },
+            ") but also utilizing inputs processed by DEs. Additionally, this module can have its own models (e.g., BERT to embed a part of the input text of an internal instruction) and sets of instructions (e.g., routing algorithms)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            576.1,
+            543.3,
+            661.9
+          ],
+          "content": [
+            "A general scheme of GenAISys is presented in Figure 4. Please keep in mind that this is a simplified architecture that highlights only the main components. Each block could consist of multiple subsystems like models, and procedures (algorithms). Note that the diagram looks like the general computer architecture. After all, such architectures are quite ",
+            {
+              "label": "italic",
+              "bbox": [
+                240.3,
+                616.3,
+                271.0,
+                625.1
+              ],
+              "content": [
+                "natural"
+              ]
+            },
+            ". However, unlike computer architectures, GenAISys consists of trainable components and, eventually, is extremely flexible in the sense of its functionality. We want to highlight that GenAISys could be further composed with other systems. For instance, with a safe system proposed in Dalrymple et al. (2024)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            673.4,
+            233.6,
+            687.5
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                677.7,
+                233.6,
+                686.5
+              ],
+              "content": [
+                "3.3 Training GenAISys as systems"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            694.7,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "Training of a GenAISys is non-trivial since all components are trainable and the whole system consists of neural networks with millions if not billions of weights. As a result, training such systems end-to-end is infeasible for currently available hardware. Hopefully, in the future, with new hardware development, and"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            153.9,
+            81.9,
+            458.1,
+            335.5
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            72.0,
+            346.2,
+            540.0,
+            384.2
+          ],
+          "content": [
+            "Figure 4: A general architecture of a Generative AI system with encoders for various modalities, a retrieval/storage module for accessing external tools and databases, and a central generative AI model producing new content (output). The snowflake icon represents that a module is \"frozen\" (i.e., already trained)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            400.6,
+            543.3,
+            426.6
+          ],
+          "content": [
+            "new training schemes, GenAISys will be trained in a better way and, eventually, will improve through the utilization of multiple data modalities at the same time."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            430.5,
+            543.3,
+            468.5
+          ],
+          "content": [
+            "Nowadays, a widely applied solution is to take advantage of foundation models Bommasani et al. (2021) that are pre-trained separately to formulate DEs and an R/S subsystem. Then, by ",
+            {
+              "label": "italic",
+              "bbox": [
+                415.3,
+                446.8,
+                448.0,
+                455.6
+              ],
+              "content": [
+                "freezing"
+              ]
+            },
+            " these components, a GeM is trained. As a result, we distinguish two steps:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            478.4,
+            543.3,
+            528.4
+          ],
+          "content": [
+            "1. ",
+            {
+              "label": "bold",
+              "bbox": [
+                107.9,
+                482.6,
+                169.1,
+                491.5
+              ],
+              "content": [
+                "Pre-training"
+              ]
+            },
+            ": In the initial stage, data encoders and/or other subsystems (e.g., an R/S subsystem) are trained involving large volumes of data. The goal of this stage is to train general patterns in data, e.g., grammar and co-occurrences of words, a specific programming language, and a representation of images."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.1,
+            533.2,
+            543.3,
+            607.1
+          ],
+          "content": [
+            "2. ",
+            {
+              "label": "bold",
+              "bbox": [
+                107.9,
+                537.5,
+                166.2,
+                546.4
+              ],
+              "content": [
+                "Fine-tuning"
+              ]
+            },
+            ": Pre-trained models are later kept frozen and are used for processing data for a GeM. Alternatively, they can be further specialized on another dataset for a downstream task. For instance, an LLM can be trained on specific data, e.g., legal data to generate legal documents or a new programming language. However, the LLM can be also fine-tuned to carry out other tasks like text summarization, Q&A, text classification, sentiment analysis, etc. Eventually, once all subsystems are trained, the GeM is trained with frozen DEs and an R/S module."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            617.0,
+            543.3,
+            643.1
+          ],
+          "content": [
+            "An example of a learning system with GenAISys is depicted in Figure 5. Note that the states of the dotted subsystems and the dashed subsystems are different."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            646.9,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "These two steps are quite general and fully depend on a given task at hand. For instance, the first Generative Pretrained Transformers (GPTs) Radford et al. (2018) were pre-trained using the negative log-likelihood or they were initialized by training with the masked loss like in Bidirectional Encoder Representations from Transformers (BERT) Devlin et al. (2018). Eventually, GPTs were fine-tuned with the negative log-likelihood loss. It is also possible to combine various losses to better reflect the tasks at hand. This idea was utilized in pre-training LLMs for various problems at once Dong et al. (2019) or for pre-training an LLM for molecules Izdebski et al. (2023)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            72.0,
+            81.9,
+            540.0,
+            353.6
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            72.0,
+            364.3,
+            543.3,
+            402.3
+          ],
+          "content": [
+            "Figure 5: An example of a learning system with GenAISys: Data is taken from the environment and it is used to first pre-train a DE (the first dotted subsystem) and subsequently a GeM is fine-tuned (the second dotted subsystem). Eventually, both trained subsystems are used for inference (the dashed subsystem)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            427.4,
+            543.3,
+            501.3
+          ],
+          "content": [
+            "The problem with fine-tuning DEs and/or GeMs lies in their size. Ideally, fine-tuning should be quick and cheap but it is hard to achieve if we deal with models with billions of weights. A possible solution is to use one of the techniques known as Parameter-Efficient Fine-Tuning methods (PEFT) Mangrulkar et al. (2022) like Low-Rank Adaptation (LoRA) Hu et al. (2021). The general idea lies in adding low-rank matrices to frozen pre-trained weights and fine-tuning only these low-rank matrices. As a result, after applying LoRA, the additional overhead is at a level of ",
+            {
+              "label": "formula",
+              "bbox": [
+                242.6,
+                490.9,
+                273.0,
+                500.3
+              ],
+              "text": "1−5%",
+              "latex": "$1-5\\%$"
+            },
+            " of the original number of weights."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            520.1,
+            199.6,
+            534.2
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                524.4,
+                199.6,
+                533.3
+              ],
+              "content": [
+                "3.4 Examples of GenAISys"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            544.4,
+            543.3,
+            594.4
+          ],
+          "content": [
+            "Following the general scheme for GenAISys in Figure 4, we can indicate how currently used Generative AI approaches fit this scheme. We focus on Large Vision Models and a specific LLM-based solution for reliable text generation. There are other examples and we present an arbitrary subset of those, however, we believe they properly present the ideas presented in this paper."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            611.9,
+            131.0,
+            626.1
+          ],
+          "level": "subsubsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                616.3,
+                131.0,
+                625.1
+              ],
+              "content": [
+                "3.4.1 RAGs"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            634.9,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "The main drawback of decoder-based LLMs is hallucinating when a prompt takes the model away from its \"comfort zone\" (i.e., from regions where training data lie in the representation space). This could be fixed to some degree with proper fine-tuning, however, LLMs tend to make up or skip some facts. Since their responses are typically very colorful with distinctive and unusual wording, human beings can miss some deficiencies and false statements. In many applications, there is no place for fake news or, in general, outcomes cannot be untrustworthy. For instance, in health-related situations like medicine, drug discovery, or manufacturing (e.g., diagnostics), there is no space for made-up facts. Therefore, even though generative LLMs are so popular, they do not pose a possible solution due to their high risk of hallucinating."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            189.0,
+            81.9,
+            423.0,
+            281.1
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            93.3,
+            291.8,
+            518.7,
+            305.9
+          ],
+          "content": [
+            "Figure 6: A schematic representation of an Retrieval-Augmented-Generation (RAG) architecture."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            324.4,
+            543.3,
+            434.1
+          ],
+          "content": [
+            "A huge breakthrough, especially in real-life applications, came with Retrieval Augmented Generations (RAGs) Lewis et al. (2020). The idea is based on utilizing two LLMs (an encoder-LLM and a decoder-LLM) and a database of texts (facts). The encoder-LLM is used in two ways: (i) for embedding all texts in the database, and (ii) for embedding an incoming query. For a new query, the closest documents are picked based on the distance between the embedding of the query and the embeddings of the documents in the database. Eventually, the closest documents, together with the query, are passed to the decoder-LLM to generate an outcome. Since the outcome is based on the decoder-LLM and real documents, there is a much lower chance of hallucinations. Moreover, with a bit of tweaking around, the RAG could rely heavily on facts provided during the retrieval stage."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            437.9,
+            543.3,
+            476.0
+          ],
+          "content": [
+            "The diagram for a RAG is presented in Figure 6 and it corresponds very closely to the general scheme of GenAISys in Figure 4 where the decoder-LLM is the GeM, and the encoder-LLM is the DE and it is also used as a part of the R/S module."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            486.4,
+            159.0,
+            500.5
+          ],
+          "level": "subsubsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                490.7,
+                159.0,
+                499.6
+              ],
+              "content": [
+                "3.4.2 Speech2Txt"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            506.6,
+            543.3,
+            628.3
+          ],
+          "content": [
+            "A great example of a GenAISys for transforming speech to text is Whisper Radford et al. (2023), an encoder-decoder transformer with a specific form of the encoder that first represents raw speech (audio) using a log-magnitude Mel spectrogram before being fed to an encoder-transformer for processing audio signal and then to a decoder-transformer for generating text. The model is an automatic speech recognition system with 39M weights (a tiny version) to even 1.55B weights (a large version). It was trained on 680,000 hours of multilingual and multi-task supervised data collected from the web. This model achieved SOTA performance at the time of its release and still it remains one of the top Speech2Txt models available. The tiny version could even deployed on edge devices. Whisper is a great example of how GenAISys can be formulated and how important it is to compose various components together for more advanced tasks like automatic speech recognition. The Speech2Txt diagram is presented in Figure 7."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            638.7,
+            236.4,
+            652.8
+          ],
+          "level": "subsubsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                643.0,
+                232.1,
+                651.9
+              ],
+              "content": [
+                "3.4.3 Large Vision Models (LVMs"
+              ]
+            },
+            ")"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            658.9,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "Beside LLMs, Large Vision Models (LVMs) are perfect examples of GenAISys. There are many models that fall under the umbrella of Img2Img or Img2Txt, but the most popular LVMs these days are Txt2Img. Since the original paper on latent diffusion models Rombach et al. (2022), the resulting models like Stable Diffusion 2 and very recent Stable Diffusion 3, are widely used for generating images for a given prompt. Latent diffusion models (Stable Diffusion) or Dalle 2 Ramesh et al. (2022) with a diffusion-based prior fit perfectly a scheme in Figure 8.A. Comparing these LVMs to a general GenAISys, a text encoder and an"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            189.0,
+            81.9,
+            423.0,
+            162.0
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            159.4,
+            172.7,
+            452.6,
+            186.9
+          ],
+          "content": [
+            "Figure 7: A schematic representation of a Speech2Txt architecture."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            208.8,
+            543.3,
+            246.8
+          ],
+          "content": [
+            "image encoder (for either training or reconstruction) are DEs while a combination of a diffusion model and a decoder is a GeM. These models do not use any database or external tools, however, it is possible to use those to modify images."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            89.4,
+            262.0,
+            522.6,
+            352.9
+          ],
+          "latex": "\\begin{tabular}{cc}\n        \\includegraphics[width=0.45\\textwidth]{figures/genai_system_complex_stable_diffusion_bw.pdf} & \\includegraphics[width=0.45\\textwidth]{figures/genai_system_complex_imagen_bw.pdf} \\\\\n        \\textbf{A} & \\textbf{B} \n    \\end{tabular}",
+          "html": "<table><tr><td><img></td><td><img></td></tr><tr><td>A</td><td>B</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            119.9,
+            360.8,
+            492.1,
+            374.9
+          ],
+          "content": [
+            "Figure 8: Examples of LVMs: ",
+            {
+              "label": "bold",
+              "bbox": [
+                253.0,
+                365.1,
+                261.7,
+                374.0
+              ],
+              "content": [
+                "A"
+              ]
+            },
+            ". Stable Diffusion (i.e., latent diffusion). ",
+            {
+              "label": "bold",
+              "bbox": [
+                440.0,
+                365.1,
+                448.2,
+                374.0
+              ],
+              "content": [
+                "B"
+              ]
+            },
+            ". ImaGen."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            389.5,
+            543.3,
+            463.4
+          ],
+          "content": [
+            "Another example of an LVM in the form of Txt2Img is ImaGen Saharia et al. (2021) which uses a T5-based text encoder and a diffusion model together with superresolution blocks. The corresponding architecture is presented in Figure 8.B (the superresolution module consists of multiple steps, going from 64x64 images to 1024x1024 images). Again, this is a complex GenAISys even though it is composed of three blocks but it has about 13B weights (11B weights for T5, about 2B weights for a UNet used in the diffusion model and the superresolution module) which is a large model in terms of the number of weights."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            482.3,
+            204.2,
+            496.4
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                485.3,
+                204.2,
+                495.9
+              ],
+              "content": [
+                "4 Future & Challenges"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            509.4,
+            543.3,
+            631.1
+          ],
+          "content": [
+            "We can look at GenAISys from different perspectives. First, we can think very pragmatically about their functionality and how they can be implemented. For instance, we can use LLMs as a backbone for Operating Systems Packer et al. (2023). The idea is the following: Various events are parsed to a virtual context that is processed by an LLM and its output is parsed to specific functions. The idea is very appealing since such an OS is trainable, and it communicates with a user in natural language. Moving towards general GenAI-based (operating) systems seems like the future, and the next step of cloud-based systems. Indeed, GenAISys can be deployed locally, but also in a cloud server; or as a hybrid (e.g., a GeM, a cache storage, and DEs are local but external tools and storage are in a cloud). The last option can be especially appealing for manufacturing since all real-life operations must be executed in real-time while data storage and other operations are carried out by external services (or agents)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            634.9,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "Nowadays, Generative AI meets Responsive AI results in Agentic AI, i.e., the development of GenAISys-based agents operating autonomously. This idea is pushed by many Big Tech players. For instance, Microsoft proposed a framework for conversational LLM-based agents called AutoGen Wu et al. (2023). OpenAI sees their chatbots (incl. ChatGPT) as agents and by equipping them with various tools and features, they could serve as ",
+            {
+              "label": "italic",
+              "bbox": [
+                136.3,
+                687.1,
+                172.2,
+                695.9
+              ],
+              "content": [
+                "co-pilots"
+              ]
+            },
+            " (i.e., assisting a human operator by proposing partial solutions) or ",
+            {
+              "label": "italic",
+              "bbox": [
+                471.2,
+                687.1,
+                516.8,
+                695.9
+              ],
+              "content": [
+                "auto-pilots"
+              ]
+            },
+            " (i.e., assisting human operators by proposing complete solutions). The analogy here corresponds to controlling a plane and a co-pilot helps to stabilize a flight while an auto-pilot takes care of flying. In both cases though a human pilot can take over at any point."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 10,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            80.6,
+            543.3,
+            142.5
+          ],
+          "content": [
+            "Second, we can focus on the design principles of GenAISys. Instead of building applications using experience, we should develop design patterns that would benefit the work of solution architects. GenAISys are very specific since they consist of billions of weights and their training is challenging. As a result, diagrams like in Figure 5 are needed. Additionally, we may require new types of modeling languages that would meet the requirements of GenAISys."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            146.4,
+            543.3,
+            208.3
+          ],
+          "content": [
+            "Third, we have deep learning libraries that can be used for building GenAISys. However, we need new specialized frameworks (including GUI) that can speed up working with and building GenAISys. Since composing GenAISys could be accomplished by combining specific blocks together, there is no problem in creating low-code programming tools. Eventually, we could expect visual programming environments similar to Simulink but for GenAISys."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            212.1,
+            543.3,
+            261.1
+          ],
+          "content": [
+            "Fourth, a natural question is whether GenAISys could be better formalized (e.g., using category theory Fong & Spivak (2018); Swan et al. (2022)) and whether such a formal perspective could help formulate new systems. It is important to have formal tools to analyze systems for such aspects as reliability, safety, and robustness."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            265.9,
+            543.3,
+            327.8
+          ],
+          "content": [
+            "Overall, the future seems to belong to (deep) generative modeling and Generative AI Systems that are inevitable next steps in the evolution of AI. They will assist in many jobs, ranging from office jobs, healthcare, and education to the industry like manufacturing. There are many other aspects like embodied AI Roy et al. (2021) or cyber-physical systems (with humans) Tripakis (2016), but still GenAISys will be necessary to formulate an artificial \"brain\" and/or GenAI-based agents and apps."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            343.6,
+            153.6,
+            352.4
+          ],
+          "level": "subsubsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                343.6,
+                153.6,
+                352.4
+              ],
+              "content": [
+                "Acknowledgments"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            359.8,
+            543.3,
+            408.8
+          ],
+          "content": [
+            "The author would like to express his high appreciation to Prof. Zdzisław Bubnicki (R.I.P) and Prof. Jerzy Świątek who made a great impact on the author and his systems-based perspective on AI. Moreover, the author is thankful to Dr. Efstratios Gavves for many discussions about various aspects of AI, including AI systems."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            72.0,
+            428.3,
+            130.9,
+            438.9
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                72.0,
+                428.3,
+                130.9,
+                438.9
+              ],
+              "content": [
+                "References"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            444.4,
+            543.3,
+            470.5
+          ],
+          "content": [
+            "Georgios Bakirtzis, Cody H Fleming, and Christina Vasilakopoulou.  Categorical semantics of cyber-physical systems theory.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                153.3,
+                460.7,
+                355.3,
+                469.5
+              ],
+              "content": [
+                "ACM Transactions on Cyber-Physical Systems"
+              ]
+            },
+            ", 5(3):1–32, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            478.5,
+            543.3,
+            504.5
+          ],
+          "content": [
+            "Leonard Bereska and Efstratios Gavves.  Mechanistic interpretability for ai safety–a review.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                82.0,
+                482.8,
+                540.0,
+                503.6
+              ],
+              "content": [
+                "arXiv preprint arXiv:2404.14082"
+              ]
+            },
+            ", 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            512.5,
+            543.3,
+            550.6
+          ],
+          "content": [
+            "Rishi Bommasani, Drew A Hudson, Ehsan Adeli, Russ Altman, Simran Arora, Sydney von Arx, Michael S Bernstein, Jeannette Bohg, Antoine Bosselut, Emma Brunskill, et al.  On the opportunities and risks of foundation models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                169.5,
+                540.8,
+                311.8,
+                549.6
+              ],
+              "content": [
+                "arXiv preprint arXiv:2108.07258"
+              ]
+            },
+            ", 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            558.5,
+            543.3,
+            596.6
+          ],
+          "content": [
+            "Florian Bordes, Richard Yuanzhe Pang, Anurag Ajay, Alexander C Li, Adrien Bardes, Suzanne Petryk, Oscar Mañas, Zhiqiu Lin, Anas Mahmoud, Bargav Jayaraman, et al.  An introduction to vision-language modeling.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                128.7,
+                586.8,
+                271.1,
+                595.6
+              ],
+              "content": [
+                "arXiv preprint arXiv:2405.17247"
+              ]
+            },
+            ", 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            604.5,
+            536.7,
+            630.6
+          ],
+          "content": [
+            "Andres M Bran, Sam Cox, Oliver Schilter, Carlo Baldassari, Andrew White, and Philippe Schwaller.  Augmenting large language models with chemistry tools.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                328.5,
+                620.9,
+                502.5,
+                629.6
+              ],
+              "content": [
+                "NeurIPS 2023 AI for Science Workshop"
+              ]
+            },
+            ", 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            638.6,
+            440.7,
+            652.7
+          ],
+          "content": [
+            "Zdzislaw Bubnicki et al.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                181.2,
+                642.9,
+                277.4,
+                651.7
+              ],
+              "content": [
+                "Modern control theory"
+              ]
+            },
+            ", volume 2005925392.  Springer, 2005."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            660.7,
+            543.3,
+            685.8
+          ],
+          "content": [
+            "Taco Cohen.  Towards a grounded theory of causation for embodied ai.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                392.6,
+                665.0,
+                535.9,
+                673.8
+              ],
+              "content": [
+                "arXiv preprint arXiv:2206.13973"
+              ]
+            },
+            ", 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            694.7,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "David Dalrymple, Joar Skalse, Yoshua Bengio, Stuart Russell, Max Tegmark, Sanjit Seshia, Steve Omohundro, Christian Szegedy, Ben Goldhaber, Nora Ammann, et al.  Towards guaranteed safe ai: A framework for ensuring robust and reliable ai systems.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                274.4,
+                723.0,
+                416.8,
+                731.8
+              ],
+              "content": [
+                "arXiv preprint arXiv:2405.06624"
+              ]
+            },
+            ", 2024."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 11,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            80.6,
+            543.3,
+            106.7
+          ],
+          "content": [
+            "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.  Bert: Pre-training of deep bidirectional transformers for language understanding.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                266.0,
+                96.9,
+                408.4,
+                105.7
+              ],
+              "content": [
+                "arXiv preprint arXiv:1810.04805"
+              ]
+            },
+            ", 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            113.2,
+            543.3,
+            151.2
+          ],
+          "content": [
+            "Li Dong, Nan Yang, Wenhui Wang, Furu Wei, Xiaodong Liu, Yu Wang, Jianfeng Gao, Ming Zhou, and Hsiao-Wuen Hon.  Unified language model pre-training for natural language understanding and generation. ",
+            {
+              "label": "italic",
+              "bbox": [
+                82.0,
+                141.5,
+                303.1,
+                150.3
+              ],
+              "content": [
+                "Advances in neural information processing systems"
+              ]
+            },
+            ", 32, 2019."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            157.8,
+            543.3,
+            183.8
+          ],
+          "content": [
+            "Brendan Fong and David I Spivak.  Seven sketches in compositionality: An invitation to applied category theory.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                116.3,
+                174.1,
+                258.7,
+                182.9
+              ],
+              "content": [
+                "arXiv preprint arXiv:1803.05316"
+              ]
+            },
+            ", 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            190.4,
+            483.0,
+            204.5
+          ],
+          "content": [
+            "Philip Gage.  A new algorithm for data compression.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                305.4,
+                194.7,
+                397.0,
+                203.5
+              ],
+              "content": [
+                "The C Users Journal"
+              ]
+            },
+            ", 12(2):23–38, 1994."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            211.0,
+            543.3,
+            248.1
+          ],
+          "content": [
+            "Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen.  Lora: Low-rank adaptation of large language models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                392.4,
+                227.4,
+                535.9,
+                236.1
+              ],
+              "content": [
+                "arXiv preprint arXiv:2106.09685"
+              ]
+            },
+            ", 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            255.6,
+            543.3,
+            281.7
+          ],
+          "content": [
+            "Adam Izdebski, Ewelina Weglarz-Tomczak, Ewa Szczurek, and Jakub M Tomczak.  De novo drug design with joint transformers.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                189.8,
+                271.9,
+                332.2,
+                280.7
+              ],
+              "content": [
+                "arXiv preprint arXiv:2310.02066"
+              ]
+            },
+            ", 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            288.2,
+            543.3,
+            326.2
+          ],
+          "content": [
+            "Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, et al.  Retrieval-augmented generation for knowledge-intensive nlp tasks.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                169.6,
+                316.5,
+                396.5,
+                325.3
+              ],
+              "content": [
+                "Advances in Neural Information Processing Systems"
+              ]
+            },
+            ", 33:9459–9474, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            332.8,
+            543.3,
+            358.8
+          ],
+          "content": [
+            "Kenneth A Lloyd.  Category theoretic foundations for systems science and engineering.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                82.0,
+                337.1,
+                540.0,
+                357.9
+              ],
+              "content": [
+                "Handbook of Systems Sciences"
+              ]
+            },
+            ", pp. 1227–1249. Springer, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            365.4,
+            543.3,
+            402.4
+          ],
+          "content": [
+            "Sourab Mangrulkar, Sylvain Gugger, Lysandre Debut, Younes Belkada, Sayak Paul, and Benjamin Bossan. Peft: State-of-the-art parameter-efficient fine-tuning methods. https://github.com/huggingface/peft, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            409.9,
+            540.0,
+            435.3
+          ],
+          "content": [
+            "OpenAI Team.  Gpt-4v(ision) system card.  2023.  URL https://api.semanticscholar.org/CorpusID:263218031."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            442.6,
+            543.3,
+            468.6
+          ],
+          "content": [
+            "Charles Packer, Vivian Fang, Shishir G Patil, Kevin Lin, Sarah Wooders, and Joseph E Gonzalez.  Memgpt: Towards llms as operating systems.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                240.4,
+                458.9,
+                382.7,
+                467.7
+              ],
+              "content": [
+                "arXiv preprint arXiv:2310.08560"
+              ]
+            },
+            ", 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            475.2,
+            543.3,
+            501.2
+          ],
+          "content": [
+            "Aaron Parisi, Yao Zhao, and Noah Fiedel.  Talm: Tool augmented language models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                82.0,
+                479.5,
+                540.0,
+                500.3
+              ],
+              "content": [
+                "arXiv preprint arXiv:2205.12255"
+              ]
+            },
+            ", 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            507.8,
+            543.3,
+            533.8
+          ],
+          "content": [
+            "Alec Radford, Karthik Narasimhan, Tim Salimans, and Ilya Sutskever.  Improving language understanding by generative pre-training.  2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            540.4,
+            543.3,
+            578.4
+          ],
+          "content": [
+            "Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and Ilya Sutskever.  Robust speech recognition via large-scale weak supervision.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                329.3,
+                556.7,
+                536.7,
+                565.5
+              ],
+              "content": [
+                "International Conference on Machine Learning"
+              ]
+            },
+            ", pp. 28492–28518. PMLR, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            584.9,
+            543.3,
+            611.0
+          ],
+          "content": [
+            "Aditya Ramesh, Prafulla Dhariwal, Alex Nichol, Casey Chu, and Mark Chen.  Hierarchical text-conditional image generation with clip latents.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                237.3,
+                601.3,
+                379.7,
+                610.1
+              ],
+              "content": [
+                "arXiv preprint arXiv:2204.06125"
+              ]
+            },
+            ", 1(2):3, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            617.6,
+            543.3,
+            655.6
+          ],
+          "content": [
+            "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer.  High-resolution image synthesis with latent diffusion models.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                82.0,
+                633.9,
+                540.0,
+                654.6
+              ],
+              "content": [
+                "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition"
+              ]
+            },
+            ", pp. 10684–10695, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            662.1,
+            543.3,
+            700.1
+          ],
+          "content": [
+            "Nicholas Roy, Ingmar Posner, Tim Barfoot, Philippe Beaudoin, Yoshua Bengio, Jeannette Bohg, Oliver Brock, Isabelle Depatie, Dieter Fox, Dan Koditschek, et al.  From machine learning to robotics: Challenges and opportunities for embodied intelligence.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                278.5,
+                690.4,
+                420.9,
+                699.2
+              ],
+              "content": [
+                "arXiv preprint arXiv:2110.15245"
+              ]
+            },
+            ", 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            706.7,
+            543.3,
+            732.8
+          ],
+          "content": [
+            "Chitwan Saharia, Jonathan Ho, William Chan, Tim Salimans, David J Fleet, and Mohammad Norouzi. Image super-resolution via iterative refinement.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                293.0,
+                723.0,
+                435.4,
+                731.8
+              ],
+              "content": [
+                "arXiv preprint arXiv:2104.07636"
+              ]
+            },
+            ", 2021."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 12,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            80.6,
+            543.3,
+            106.7
+          ],
+          "content": [
+            "Jerry Swan, Eric Nivel, Neel Kant, Jules Hedges, Timothy Atkinson, and Bas Steunebrink.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                82.0,
+                85.0,
+                540.0,
+                105.7
+              ],
+              "content": [
+                "The Road to General Intelligence"
+              ]
+            },
+            ".  Springer Nature, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            112.5,
+            543.3,
+            150.5
+          ],
+          "content": [
+            "Team Gemini, Rohan Anil, Sebastian Borgeaud, Yonghui Wu, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, et al.  Gemini: A family of highly capable multimodal models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                172.5,
+                140.8,
+                314.9,
+                149.5
+              ],
+              "content": [
+                "arXiv preprint arXiv:2312.11805"
+              ]
+            },
+            ", 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            156.3,
+            543.3,
+            181.4
+          ],
+          "content": [
+            "Stavros Tripakis.  Compositionality in the science of system design.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                361.9,
+                160.7,
+                465.6,
+                169.5
+              ],
+              "content": [
+                "Proceedings of the IEEE"
+              ]
+            },
+            ", 104(5):960–972, 2016."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.0,
+            188.2,
+            543.3,
+            226.2
+          ],
+          "content": [
+            "Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Shaokun Zhang, Erkang Zhu, Beibin Li, Li Jiang, Xiaoyun Zhang, and Chi Wang.  Autogen: Enabling next-gen llm applications via multi-agent conversation framework.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.9,
+                216.5,
+                277.2,
+                225.3
+              ],
+              "content": [
+                "arXiv preprint arXiv:2308.08155"
+              ]
+            },
+            ", 2023."
+          ]
+        }
+      ]
+    }
+  ]
+}

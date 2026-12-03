@@ -1,0 +1,15 @@
+\caption{\textbf{Qualitative comparisons on SportsSloMo dataset.} With the enhancement of the human-aware (HL) losses, EBME achieves better interpolation results. 
+}
+
+During training, we randomly sample a frame between the first and the ninth (last) frame for VFI methods supporting arbitrary time frame interpolation like SuperSlomo \cite{jiang2018superslomo}, M2MVFI \cite{hu2022manytomany}, RIFE \cite{huang2022real}, EBME \cite{jin2023enhanced}, UPR-Net \cite{jin2023unified}, and EMA-VFI \cite{zhang2023extracting}. 
+For VFI methods that can only synthesize the middle frame like AdaCoF \cite{lee2020adacof}, we randomly generate triplets within the nine frames such that the target frame is always in the middle of the input two frames. 
+During evaluation, arbitrary-time-supported VFI methods take the time step as input and interpolate every intermediate frame, while single-frame methods recursively generate each intermediate frame. 
+
+\subsection{Benchmarking Existing Methods}
+
+Table \ref{tab:sports_quantitative} shows quantitative comparisons between existing VFI methods on our proposed SportsSloMo dataset. 
+We can see that EMA-VFI \cite{zhang2023extracting} performs the best interms of all three evaluation metrics.
+It is worth noting that the performance for each model decreases compared with results on popular datasets. 
+For instance, two top-performing approaches on SportsSloMo, EBME~\cite{jin2023enhanced} and EMA-VFI~\cite{zhang2023extracting} produce PSNR scores of 30.15 and 30.70, respectively, compared with 36.19 and 36.64 on the Viemo90K~\cite{xue2019video} as well as 30.64 and 30.94 on the hard split of the SNU-FILM~\cite{choi2020channel} benchmarks.
+It highlights the difficulty of our benchmark and suggests significant challenges need to be addressed.
+We provide more details in the supplementary material.

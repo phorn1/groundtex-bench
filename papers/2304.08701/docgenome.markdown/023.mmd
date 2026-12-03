@@ -1,0 +1,76 @@
+
+Next develop an upper bound for $\pi(\bm x_i, \bm \eta)^{n_i}+(1-\pi(\bm x_i, \bm \eta))^{n_i}$.
+If $\pi(\bm x_i,\bm \eta)\geq 1/2$, denote $a=(1-\pi(\bm x_i, \bm \eta))/\pi(\bm x_i, \bm \eta)$ and $a\leq 1$.
+Then
+
+
+\[
+\pi(\bm x_i, \bm \eta)^{n_i}+(1-\pi(\bm x_i, \bm \eta))^{n_i}=\frac{1+a^{n_i}}{(1+a)^{n_i}}\leq \frac{1+a}{(1+a)^{n_i}}.
+\]
+
+
+If
+
+
+\[
+\frac{1+a}{(1+a)^{n_i}}\leq 1-\kappa \quad \Longleftrightarrow \quad n_i\geq 1+\frac{\log(1-\kappa)}{\log \pi(\bm x_i, \bm \eta)},
+\]
+
+
+then $\pi(\bm x_i, \bm \eta)^{n_i}+(1-\pi(\bm x_i, \bm \eta))^{n_i}\leq 1-\kappa$.
+If $\pi(\bm x_i,\bm \eta)< 1/2$, denote $a=\pi(\bm x_i, \bm \eta)/(1-\pi(\bm x_i, \bm \eta))$ and $a<1$. Then
+
+
+\[
+\pi(\bm x_i, \bm \eta)^{n_i}+(1-\pi(\bm x_i, \bm \eta))^{n_i}=\frac{1+a^{n_i}}{(1+a)^{n_i}}< \frac{1+a}{(1+a)^{n_i}}.
+\]
+
+
+The sufficient condition becomes
+
+
+\[
+\frac{1+a}{(1+a)^{n_i}}\leq 1-\kappa \quad \Longleftrightarrow \quad n_i\geq 1+\frac{\log(1-\kappa)}{\log (1-\pi(\bm x_i, \bm \eta))}.
+\]
+
+
+Combining the two cases, the sufficient condition on $n_i$ for $i=1, \ldots, m$ is \eqref{eq:regcond1_s}.
+It is known that
+
+
+\[2\left(\pi(\bm x_i,\bm \eta)(1-\pi(\bm x_i,\bm \eta)\right)^{n_i/2}\leq \pi(\bm x_i, \bm \eta)^{n_i}+(1-\pi(\bm x_i, \bm \eta))^{n_i}\leq 1-\kappa.\]
+
+
+The necessary condition is
+
+
+\[
+2\left(\pi(\bm x_i,\bm \eta)(1-\pi(\bm x_i,\bm \eta)\right)^{n_i/2}\leq 1-\kappa \quad\Longleftrightarrow \quad n_i\geq \frac{2\log\left(\frac{1-\kappa}{2}\right)}{\log\pi(\bm x_i,\bm \eta)+\log(1-\pi(\bm x_i, \bm \eta))}.
+\]
+
+
+If $m>q$, \eqref{eq:iffcond} is equivalent to
+
+
+\[
+\sum_{i=1}^m I\left(\sum_{j=1}^{n_i}Z_{ij}=0\right)\leq m-q, \textrm{ and } \sum_{i=1}^m I\left(\sum_{j=1}^{n_i}Z_{ij}=n_i\right)\leq m-q.
+\]
+
+
+For the two inequalities to hold with large probability,
+
+
+\begin{align}
+\label{eq:regcond2_1}
+& \sum_{i=1}^m \mathbb{E}\left\{I\left(\sum_{j=1}^{n_i}Z_{ij}=0\right)\right\}=\sum_{i=1}^m (1-\pi(\bm x_i,\bm \eta))^{n_i}\leq m-q,\\
+\label{eq:regcond2_2}
+\textrm{ and } &\sum_{i=1}^m \mathbb{E}\left\{I\left(\sum_{j=1}^{n_i}Z_{ij}=n_i\right)\right\}=\sum_{i=1}^m \pi(\bm x_i,\bm \eta)^{n_i}\leq m-q.
+\end{align}
+
+
+It is known that
+
+
+\[
+m\left(\prod_{i=1}^m (1-\pi_{\max})^{n_i}\right)^{1/m}\leq \sum_{i=1}^m(1-\pi_{\max})^{n_i}\leq \sum_{i=1}^m (1-\pi(\bm x_i,\bm \eta))^{n_i}\leq \sum_{i=1}^m (1-\pi_{\min})^{n_i}\leq m(1-\pi_{\min})^{n_0}.
+\]

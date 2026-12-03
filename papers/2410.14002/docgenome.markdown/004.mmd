@@ -1,0 +1,53 @@
+\caption{Examples of common conditional distributions for the response variable in a GAMM and their corresponding response space $\mathcal{Y}$, link function $g(x)$, variance function $V(x, \bphi)$ and dispersion parameter $\bphi$.}
+
+\begin{tabular}{l|c|c|c|c}
+ distribution & $\mathcal{Y}$ & $g(x)$ & $V(x, \bphi)$ & dispersion parameter $\bphi$\\\hline
+ Gaussian  & $\RR$ & $x$ & $\frac{1}{\phi}$ & $\phi = 1/\text{variance}$\\
+ Gamma     & $\RR_+$ & $1/x$ & $\frac{x^2}{\phi}$ & $\phi=\text{shape}$ \\
+ Inverse Gaussian & $\RR_+$ & $1/x^2$ & $\frac{x^3}{ \phi}$ & $\phi=1/\text{scale}$\\
+ Beta & $[0,1]$ & $\log \frac{x}{1 - x}$ & $\frac{x(1 - x)}{(1+\phi)}$ & $\phi=\text{shape}_1+\text{shape}_2$ \\
+ Bernoulli & $\{0,1\}$ & $\log \frac{x}{1 - x}$ & $x(1 - x)$ & --- \\
+ Poisson & $\mathbb{Z}_+$ &  $\log(x)$ &  $x$ & --- \\
+ Negative binomial & $\mathbb{Z}_+$ & $\log(x)$ & $x \left(1 + \frac{x}{\phi} \right)$ & $\phi=\text{shape}$\\
+\end{tabular}
+
+
+where $\Omega_{j}(\bgamma_j)$ is a wiggliness measure as in \eqref{eq:wiggliness} and $\lambda_1,\ldots,\lambda_{m_3}$ are smoothing parameters \citep{wood2017generalised}.
+
+In Bayesian inference \citep{gelman2013bayesian}, model parameters $\btheta$ are regarded as random variables and their uncertainty is quantified using a prior probability distribution with density function $\pi(\btheta)=\pi(\bbeta)\pi(\bgamma)\pi(\bpsi)\pi(\bphi)$. Random effects $\bb$ are also considered as unknown parameters of the model, with their prior distribution given by $q(\bb|\bX, \bpsi)$. Moreover, improper priors such as
+
+
+\[
+  \pi(\bgamma) \propto \exp\left( -\sum_{j=1}^{m_3} \lambda_j \Omega_{j}(\bgamma_j) / \alpha_j \right)
+\]
+
+
+can be defined to control the wiggliness of $\mathsf{f}_j$'s, where $\lambda_1,\ldots,\lambda_{m_3}$ are smoothing parameters and $\alpha_1,\ldots,\alpha_{m_3}$ are hyper parameters \citep{wood2013straightforward}. The posterior density
+
+
+\begin{equation}\label{eq:posteiordens}
+  \pi(\bb, \btheta|\by,\bX) = \frac{\prod_{i=1}^{n} f(y_i|\bx_i, \bbeta, \bb, \bgamma, \bphi) q(\bb|\bX,\bpsi) \pi(\btheta)}{p(\by|\bX)}.
+\end{equation}
+
+
+is used to make any inference about $\bb$ and $\btheta$. For example, the posterior mean can be used to estimate $\bb$ and $\btheta$.
+
+Efficient computational implementations of the above-mentioned frequentist and Bayesian estimation approaches of the model parameters in \texttt{R} are available in packages such as \texttt{gamm4} \citep{gamm42020} and \texttt{rstanarm} \citep{rstanarm2024}, respectively.
+
+\subsection{Classical coefficient of determination}
+
+In the case of a linear model (identity link function) with no random effects or smooth terms, and a conditional Gaussian distribution for the response variable, the conditional mean~\eqref{eq:condmean} and variance~\eqref{eq:condvar} are reduced to
+
+
+\begin{align*}
+  \mu(\bx_i, \bbeta) &= \EE[y_i|\bx_i,\bbeta] = \eta(\bx_i,\bbeta) = \bx_{i}^{\Tr} \beta, \\
+  \sigma^{2}(\bx_i,\bbeta, \sigma^2) &= \Var[y_i|\bx_i,\bbeta, \sigma^2] \equiv \sigma^{2}.
+\end{align*}
+
+
+In a frequentist framework, the response $y_i$ can be expressed as
+
+
+\[
+   y_i = \overbrace{\mu(\bx_i, \widehat{\bbeta})}^{\mathrm{model}} \, + \, \overbrace{e_i(\bx_i, \widehat{\bbeta})}^{\mathrm{residual}}, \quad i=1,\ldots,n,
+\]

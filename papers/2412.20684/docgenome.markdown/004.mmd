@@ -1,0 +1,59 @@
+\begin{enumerate}[label=(\roman*)]
+\item The maximum of $\phi_t^{(k)}(\ell_1,\ell_2,\ldots,\ell_t)$ as $(\ell_1,\ell_2,\ldots,\ell_t)$ ranges over $L_{t,m}$ is attained precisely at those tuples that are fair. 
+\item  Let $\Phi^{(k)}_{t}(m)$ be the maximum attained by $\phi_t^{(k)}(\ell_1,\ell_2,\ldots,\ell_t)$ in $L_{t,m}$. 
+
+If $2\leq k<t$ then $\Phi^{(k)}_{t}(m)<\Phi^{(k)}_{t+1}(m)$.
+\end{enumerate}
+
+
+Let $G$ be a $2$-connected simple graph on more edges than vertices. Let $\{f_1,f_2,\ldots,f_k\}$ be a $k$-edge-cut of $D(G)$. For each $i \in \{1,2,\ldots,k\}$, let $\gamma_i$ be the chain of $G$ corresponding to the edge $f_i$ of $D(G)$. We say a $k$-edge-cut $\{e_1,e_2,\ldots,e_k\}$ of $G$ \emph{is induced by $\{f_1,f_2,\ldots,f_k\}$} if $e_i \in \gamma_i$ for each $i \in \{1,2,\ldots,k\}$. Moreover,
+
+
+\begin{enumerate}[label=(\roman*)]
+\item if $\{f_1,f_2,\ldots,f_k\}$ is vertex-separating, then the $k$-edge-cut $\{e_1,e_2,\ldots,e_k\}$ is called \emph{Type-V};
+\item if $\{f_1,f_2,\ldots,f_k\}$ is edge-separating but not vertex-separating, then the $k$-edge-cut  
+$\{e_1,e_2,\ldots,e_k\}$ is called \emph{Type-E};
+\item if $\{f_1,f_2,\ldots,f_k\}$ is nontrivial, then the $k$-edge-cut $\{e_1,e_2,\ldots,e_k\}$ is called \emph{Type-N}.
+\end{enumerate}
+
+
+The number of Type-V, Type-E, and Type-N $k$-edges-cuts of $G$ is denoted $\mu_k^{\mathrm V}(G)$, $\mu_k^{\mathrm E}(G)$, and $\mu_k^{\mathrm N}(G)$, respectively. The total number of induced $k$-edge-cuts of $G$ is denoted $\mu_k^{\mathrm I}(G)$; i.e.,
+
+
+\begin{equation*}
+   \mu_k^{\mathrm I}(G)=\mu_k^{\mathrm V}(G)+\mu_k^{\mathrm E}(G)+\mu_k^{\mathrm N}(G).
+\end{equation*}
+
+Notice that, by the definition of $\mu_k^{\mathrm I}(G)$, it coincides with the third term of the right-hand side of~\eqref{eq:mk}, i.e., 
+
+
+\begin{equation}\label{eq:induced}
+\mu_k^{\mathrm I}(G)=\sum_{\mathcal{H}\in\Gamma^{(k)}_-(G)}\prod_{\gamma\in \mathcal{H}}\ell(\gamma).   
+\end{equation}
+
+
+This fact combined with Lemma~\ref{lemma:fairness} leads to the following result.
+
+ Let $k$ and $t$ be positive integers such that $2\leq k\leq t$ and let $\mathcal S$ be a nonempty set of fair graphs on $n$ vertices and $m$ edges such that $m>n$ and having precisely $t$ chains. Then, as $G$ ranges over $\mathcal S$, the minimum of $\mu_k(G)$ is attained precisely in the same graphs $G$ where the minimum of $\mu_k^{\mathrm I}(G)$ is attained. 
+
+\section{Minimization of $2$-edge-cuts and $3$-edge-cuts}
+
+
+Let $p$ and $i$ be nonnegative integers such that $p\geq 2$. The purpose of this section is two-fold. First, we characterize the set $\mathcal{C}_{2p+i,3p+i}^{2}$ consisting of all min-$\mu_2$ graphs in $\mathcal{C}_{2p+i,3p+i}$. 
+Then, we find the set $\mathcal{C}_{2p+i,3p+i}^{3}$ consisting of all graphs with minimum number of $3$-edge-cuts among all graphs in $\mathcal{C}_{2p+i,3p+i}^{2}$. 
+
+The following lemma can be proved using handshaking.
+
+
+
+Let $p$ and $i$ be nonnegative integers such that $p\geq 2$. If $G$ is a 2-connected graph in 
+$\mathcal{C}_{2p+i,3p+i}$ then all the following statements hold,
+
+
+\begin{enumerate}[label=(\roman*)]
+\item\label{item1} Its distillation $D(G)$ has at most $3p$ edges and $\delta(D(G))\geq 3$. 
+\item\label{item2} If $D(G)$ has precisely $3p$ edges then $D(G)$ is cubic.
+\item\label{item3} The graph $G$ has at most $3p$ chains. The equality holds if and only if $D(G)$ is cubic. 
+\end{enumerate}
+
+Lemma~\ref{lemma:min2} follows just finding a simultaneous minimization of each of the $3$ terms that appear on the right hand side of Equation~\eqref{eq:mk}. The first term does not depend on the choice of the $2$-connected graph $G$. By Lemma~\ref{lemma:fairness}, the second term is minimum precisely when $G$ is a fair graph and has the greatest number of chains (i.e., $D(G)$ is a cubic graph in $\mathcal{C}_{2p,3p}$), while the third term is minimum precisely when the set $\Gamma^{(2)}_-(G)$ is empty, or equivalently, when $\lambda(D(G))=3$. 

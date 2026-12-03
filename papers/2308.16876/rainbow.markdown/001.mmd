@@ -1,0 +1,20 @@
+# SportsSloMo: A New Benchmark and Baselines for Human-centric Video Frame Interpolation 
+
+Jiaben Chen * UC San Diego * jic088@ucsd.edu 
+
+Huaizu Jiang Northeastern University h.jiang@northeastern.edu Work mainly done when Jiaben Chen was an intern at Northeastern 
+
+##### Abstract
+_Human-centric video frame interpolation has great po-_ University. _tential for enhancing entertainment experiences and find-_ _ing commercial applications in the sports analysis indus-_ _try,_  e.g _., synthesizing slow-motion videos. Although there_ _are multiple benchmark datasets available for video frame_ _interpolation in the community, none of them is dedicated_ _to human-centric scenarios. To bridge this gap, we intro-_ _duce_ ** SportsSloMo** _, a benchmark featuring over 130K high-_ _resolution (_ \(\geq\)_720p) slow-motion sports video clips, total-_ _ing over 1M video frames, sourced from YouTube. We re-_ _train several state-of-the-art methods on our benchmark,_ _and we observed a noticeable decrease in their accuracy_ _compared to other datasets. This highlights the difficulty_ _of our benchmark and suggests that it poses significant_ _challenges even for the best-performing methods, as hu-_ _man bodies are highly deformable and occlusions are fre-_ _quent in sports videos. To tackle these challenges, we pro-_ _pose human-aware loss terms, where we add auxiliary su-_ _pervision for human segmentation in panoptic settings and_ _keypoints detection. These loss terms are model-agnostic_ _and can be easily plugged into any video frame interpo-_ _lation approach. Experimental results validate the effec-_ _tiveness of our proposed human-aware loss terms, leading_ _to consistent performance improvement over existing mod-_ _els. The dataset and code can be found at:_ _ https://neu-_ _vi.github.io/SportsSlomo/_ _._ 
+
+## 1. Introduction 
+
+Video frame interpolation (VFI) is a technique that synthesizes intermediate frames from input images, enhancing the clarity of content that may be difficult to see otherwise. This technique finds wide-ranging applications, including slow-motion video generation [ 27 ], novel view synthesis [ 39 ], video compression [ 73 ], cartoon and rendered 
+
+content generation [ 37 ,  4 ], etc. In recent years, we have witnessed significant advances in this field, due in large part to the development of various benchmarks [ 1 ,  65 ,  57 ,  66 ,  79 , 14 ,  64 ]. 
+
+Humans feature prominently in most contemporary videos. With the widespread use of mobile devices, people can easily record and share their daily experiences with family, friends, and colleagues. Meanwhile, live broadcasts of sporting events attract a large audience. Automatically generated slow-motion videos can create a more immersive and engaging experience for users by highlighting details and valuable moments of their lives that may be missed in real-time. Therefore, improving video frame interpolation results for human-centric videos has great potential for enhancing user experiences in entertainment. Human-centric video frame interpolation approaches can also be beneficial in various industries. Athletes and coaches, for example, can use slow-motion synthesis to identify flaws in tech
+
+Figure 1: ** Human-centric video frame interpolation re-** niques, highlight areas for improvement, and gain a more **sults.**  We propose human-aware auxiliary losses to improve detailed understanding of how different factors may coninterpolation accuracy at motion boundaries. From left to tribute to the success. right: (a): Overlayed inputs, (b): Ground truth, (c): Interpolation results, (d): Interpolation results with our proposed human-aware loss terms. 
+
+**A new benchmark.**  Despite the availability of various 

@@ -1,0 +1,31 @@
+This definition aligns with the Bayesian _R_<sup>2</sup> proposed by Gelman et al. (2019),
+
+\(R_\mathrm{Bayes}^2=\frac{\mathrm{var}_\mathrm{fit}}{\mathrm{var}_\mathrm{res}+\mathrm{var}_\mathrm{fit}},\)
+
+where \(\mathrm{var}_\mathrm{fit}=\widetilde{\mathrm{ESS}}(\tilde{b},\theta|\mathbf{X})/(n-1)\),
+
+\(\mathrm{var}_\mathrm{res}=\frac{1}{n}\sum_{i=1}^n\sigma^2(\mathbf{x}_i,\beta,\mathbf{b},\gamma,\phi).\)
+
+and \(\sigma^2(\mathbf{x}_i,\beta,\mathbf{b},\gamma,\phi)\) is the conditional variance (4) (see Appendix B for details).
+
+To estimate \(R_\mathrm{Bayes}^2(\tilde{b},\theta|\mathbf{y},\mathbf{X})\), we can generate samples \((\tilde{b},\theta_1),\dots,(\tilde{b},\theta_L)\sim\pi(\tilde{b},\theta|\mathbf{X},\mathbf{y})\) from the posterior distribution (5) to obtain corresponding samples \(R_\mathrm{Bayes}^2(\tilde{b},\theta_l|\mathbf{y},\mathbf{X})\), _l_=1_,...,L_. These samples can then be used to approxi mate the distribution or specific properties (such as the mean) of \(R_\mathrm{Bayes}^2(\tilde{b},\theta|\mathbf{y},\mathbf{X})\), which is a standard approach in Bayesian statistical inference.
+
+## 4 Partial R-squared
+
+As proposed by Nakagawa and Schielzeth (2013) and Jaeger et al. (2017), comparing a reduced model that includes either only fixed or only random effects with the full model that consists of both can serve as a basis for defining partial or marginal metrics of goodness of fitting. However, the same idea can also be extended to compare any reduced model that is a simpler version of the full model by leaving out specific fixed effects, random effects or smooth terms. For example, by excluding the random effects and smoothing terms from the conditional mean (1), we obtain the reduced model
+
+\(\mu_0(\mathbf{x}_i,\beta)=g^{-1}\left(\eta_0(\mathbf{x}_i,\beta)\right)\)
+
+with \(\eta_0(\mathbf{x}_i,\beta)=\mathbf{x}_{i,1}^\mathsf{T}\beta\).
+
+Similar to the concept defined for linear models, we define the partial (also known as marginal or Type III) sum of squares for the terms in the full model that have been excluded in the reduced model. This is defined as the conditional expected difference between the residual sum of squares of the full model and that of the reduced model; i.e., (see Appendix C)
+
+\(\widetilde{\mathrm{ESS}}_1(\tilde{b},\theta|\mathbf{X})=\widetilde{\mathrm{RSS}}_0(\tilde{b},\theta|\mathbf{y},\mathbf{X})-\widetilde{\mathrm{RSS}}(\tilde{b},\theta|\mathbf{y},\mathbf{X})\) (12)
+
+\(=\sum_{i=1}^n\left(\left(\mu(\mathbf{x}_i,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_i,\beta)\right)-\frac{1}{n}\sum_{j=1}^n\left(\mu(\mathbf{x}_j,\beta,\tilde{b},\gamma)-\mu_0(\mathbf{x}_j,\beta)\right)\right)^2.\)
+
+Here, \(\widetilde{\mathrm{ESS}}_1(\tilde{b},\theta|\mathbf{X})\) represents the variation attributable solely to the difference between the full and reduced models. In other words, \(\widetilde{\mathrm{ESS}}_1(\tilde{b},\theta|\mathbf{X})\) can be interpreted as the sum of squares of deviation for including excluded terms (i.e., random effect) in the reduced model.
+
+Equation (12) implies that the posterior predictive residual sum of squares for the reduced model, \(\widetilde{\mathrm{RSS}}_0(\tilde{b},\theta|\mathbf{y},\mathbf{X})\), can be decomposed into two non- negative components:
+
+8

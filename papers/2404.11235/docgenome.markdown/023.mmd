@@ -1,0 +1,55 @@
+
+for $u=t+1,\dots,T$, where for a generic event $A\in \mathcal{H}_T$, $1_A$ is the indicator function of the event $A$, see \citeA{Glasserman00}. Also, for the second order moment, it holds
+
+
+\begin{equation}\label{08127}
+m_2(x_u,\theta_{s_u}):=\mathbb{\tilde{E}}\big[1_{\{X_u>x_u\}}L_u^2\big|\pi_\beta,\Sigma_\beta,s,\mathcal{F}_{u-1}\big]\leq \exp\big\{-2\theta_{s_u} x_u+2\psi(\theta_{s_u})\big\}.
+\end{equation}
+
+
+To reduce a variance of the importance sampling, we need to keep the right hand side of the above inequality as low as possible. To minimize the right--hand side of the above equation, we minimize the exponent using the parameter $\theta_{s_t}$. The minimizer of the right--hand side of the above equation is given by 
+
+
+\begin{equation}\label{08128}
+\theta_{s_u}(x_u):=\begin{cases}
+\displaystyle\frac{x_u-z_u'C_{u,s_u}\mathsf{Y}_u}{\big(1+\mathsf{Y}_u'\Lambda_{0,s_u|u}^{-1}\mathsf{Y}_u\big)z_u'\Sigma_{s_u}z_u} & \text{if}~~~s_u\in \gamma,\\
+\displaystyle\frac{x_u-z_u'\Pi_{s_u}\mathsf{Y}_u}{\big(1+\mathsf{Y}_u'\Lambda_{0,s_u}\mathsf{Y}_u\big)z_u'\Sigma_{s_u}z_u} & \text{if}~~~s_u\in \delta
+\end{cases}
+\end{equation}
+
+
+for $u=t+1,\dots,T$. Therefore, an importance sampling method that estimates the conditional probabilities $\mathbb{P}(X_u>x_u|\mathcal{F}_t)$ for $u=t+1,\dots,T$ as follows: for $\ell=1,\dots,\mathcal{L}$,
+
+
+\begin{itemize}
+\item generate $\big(\bar{y}_t^c(\ell),\pi_{\bar{s}_t^c(\ell)}(\ell),\Sigma_{\bar{s}_t^c(\ell)}(\ell),\bar{s}_t^c(\ell)\big)$ using the general simulation method,
+\item for $u=t+1,\dots,T$,
+\begin{itemize}
+\item calculate $\theta_{s_u(\ell)}^*(x_u,\ell)$ using equation \eqref{08128},
+\item if $s_u(\ell)\in \gamma(\ell)$, generate $\pi_{s_u(\ell)}^*(\ell)$ from 
+\begin{equation}\label{08129}
+\mathcal{N}\Big(A_{s_u(\ell)}(\ell)b_{s_u(\ell)}(\ell)+\theta_{s_u(\ell)}^*(x_u,\ell)(\mathsf{Y}_u(\ell)\otimes I_n)z_u,A_{s_u}(\ell)\Big),
+\end{equation}
+\item if $s_u(\ell)\in \delta(\ell)$, generate $\pi_{s_u(\ell)}^*(\ell)$ from 
+\begin{equation}\label{08130}
+\mathcal{N}\Big(\pi_{0,s_u(\ell)}+\theta_{s_u(\ell)}^*(x_u,\ell) (\Lambda_{0,s_u(\ell)}\mathsf{Y}_u(\ell)\otimes \Sigma_{s_u(\ell)}(\ell))z_u,\Lambda_{0,s_u(\ell)}\otimes \Sigma_{s_u(\ell)}(\ell)\Big),
+\end{equation}
+\item generate $y_u^*(\ell)$ from 
+\begin{equation}\label{08131}
+\mathcal{N}\Big(\Pi_{s_u}^*\mathsf{Y}_u(\ell)+\theta_{s_u(\ell)}^*(x_u,\ell)\Sigma_{s_u(\ell)}z_u,\Sigma_{s_u(\ell)}(\ell)\Big), 
+\end{equation}
+where $\pi_{s_u(\ell)}^*(\ell)=\text{vec}(\Pi_{s_u(\ell)}^*(\ell))$,
+\item calculate $L_u^*(\ell)$ using equation \eqref{08124}, where $X_u^*(\ell)=z_u'y_u^*(\ell)$,
+\end{itemize}
+\item and for $u=t+1,\dots,T$, estimate the probabilities $\mathbb{P}(X_u>x_u|\mathcal{F}_t)$ by
+\begin{equation}\label{08132}
+\hat{\mathbb{P}}(X_u>x_u|\mathcal{F}_t)=\frac{1}{\mathcal{L}}\sum_{\ell=1}^{\mathcal{L}}1_{\{X_u^*(\ell)>x_u\}}L_u^*(\ell),
+\end{equation}
+\end{itemize}
+
+ 
+where calculations of the matrix $A_{s_u(\ell)}(\ell)$ and vectors $b_{s_u(\ell)}(\ell)$ and $\mathsf{Y}_u(\ell)$ are based on the vectors $\bar{y}_t$ and $\bar{y}_t^c(\ell)$. 
+
+\section{Numerical Results}
+
+Now we consider numerical results. For means of illustration, we have chosen three companies, listed in the S\&P 500 index from different sectors. In order to increase the number of price and dividend observation points, we take quarterly data instead of yearly data. Our data covers a period from Q1, 1985 to Q4, 2023. That leads to $t=156$ observations for Johnson \& Johnson (J\&J), PepsiCo, and Walmart. All quarterly price and dividend data have been collected from Yahoo Finance.  

@@ -1,0 +1,50 @@
+The stochastic optimal control problems \eqref{sto_opt_cont} write therefore
+
+
+\begin{align}
+\sup_{\left(\delta^{0,1},\delta^{1,0}\right) \in \mathcal A}&\mathbb{E}\Bigg[\int\limits_{0}^{T}\Bigg\lbrace \int_{z \in \mathbb R_+^*} \Big(z\delta^{0,1}(t,z)  \Lambda^{0,1}(t,z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)  \Lambda^{1,0}(t,z,\delta^{1,0}(t,z))  \Big)m(dz)\Bigg\rbrace dt\nonumber\\
+& + \int\limits_{0}^{T} \mu Y_t dt  - \frac{\gamma}{2} \sigma^2 \int\limits_{0}^{T} Y_t^2 dt  \Bigg]. \label{soc_liqH}
+\end{align}
+
+For a given $\gamma$, we associate with \eqref{soc_liqH} a value function $\theta:[0,T]\times \mathbb R \times \mathbb R_+^* \times \mathbb R_+^* \rightarrow \mathbb{R}$ and the following Hamilton-Jacobi-Bellman equation:
+
+
+\begin{equation}
+\begin{cases}
+ \!&0 = \partial_t \theta(t,y, \lambda^{0,1}, \lambda^{1,0}) + \mu y \left( 1 + \partial_y \theta(t,y, \lambda^{0,1}, \lambda^{1,0}) \right) - \frac{\gamma}{2} \sigma^2 y^2 + \frac 12 \sigma^2 y^2 \partial^2_{yy} \theta(t,y, \lambda^{0,1}, \lambda^{1,0})\\
+\!& \quad -\kappa (\lambda^{0,1} - \lambda_\infty^{0,1}) \partial_{\lambda^{0,1}} \theta(t,y, \lambda^{0,1}, \lambda^{1,0}) -\kappa (\lambda^{1,0} - \lambda_\infty^{1,0}) \partial_{\lambda^{1,0}} \theta(t,y, \lambda^{0,1}, \lambda^{1,0})\\
+\!& \qquad + \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda^{0,1} \phi^{0,1}(z)H^{0,1} \left(z,\frac{\theta(t,y, \lambda^{0,1}, \lambda^{1,0}) -  \theta(t,y- z, \lambda^{0,1} + \kappa \frak{m}, \lambda^{1,0}) }{z}\right)\right.\\
+\!&\qquad\qquad\quad \left. + z\lambda^{1,0} \phi^{1,0}(z)H^{1,0} \left(z,\frac{\theta(t,y, \lambda^{0,1}, \lambda^{1,0}) -  \theta(t,y+z, \lambda^{0,1}, \lambda^{1,0}+\kappa \frak{m}) }{z}\right) \right)m(dz),\\
+\!&\theta(T,y, \lambda^{0,1}, \lambda^{1,0}) = 0,
+\end{cases}
+\label{eqn:HJBliqH}
+\end{equation}
+
+ where $H^{0,1}$ and $H^{1,0}$ are defined as in Section \ref{sec_prices}.\\
+
+Using the same ideas as in \cite{gueant2017optimal} and with the same notations as above, we find that the markups that maximize our modified objective function are 
+
+
+\begin{align}\label{optquotes01liqH}
+ \delta^{0,1*}(t,z) = \bar \delta^{0,1} \left(z, \frac{\theta(t,Y_{t-}, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) -  \theta(t,Y_{t-}-z, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) }{z} \right)
+ \end{align}
+
+
+ and
+
+
+\begin{align}\label{optquotes10liqH}
+\delta^{1,0*}(t,z) = \bar \delta^{1,0} \left(z, \frac{\theta(t,Y_{t-}, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) -  \theta(t,Y_{t-}+z, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) }{z} \right).   
+ \end{align}
+
+\subsubsection{Curse of dimensionality}
+
+The principal challenge with the above model is its dimensionality. In the basic geometric Brownian setting for prices, solving the optimal stochastic control problems \eqref{soc_liqH} necessitates a value function with time and three state variables. Incorporating the models from Section \ref{sec_prices} would increase the number of state variables to four or even five. Relying on such high-dimensional equations for a market making strategy is highly problematic. Moreover, the situation becomes even more critical as the quadratic Hamiltonian approximation technique, often utilized in Section \ref{sec_prices}, does not provide a means to reduce this dimensionality. This limitation arises because assuming the value function to be quadratic in $y$ does not result in linear terms in $y$ when computing finite differences in the Hamiltonian terms, due to simultaneous jumps in both the $y$ variable and the intensity variables.\\
+
+While liquidity models based on Hawkes processes may offer a good statistical representation, they prove inadequate for our stochastic optimal control problems. The next section presents an alternative approach that effectively sidesteps the complications associated with Hawkes processes, thereby providing a more tractable solution for incorporating varying liquidity into our quoting strategies.
+
+\subsection{Markov-modulated Poisson processes as a reasonable  alternative}
+
+\subsubsection{Model, Hamilton-Jacobi-Bellman equation and optimal markups}
+
+The main challenge with the liquidity model based on Hawkes processes is the simultaneity of trades and changes in intensities. To disentangle these two aspects and thus circumvent the curse of dimensionality, we can adopt a framework involving Markov-modulated Poisson processes, as proposed in \cite{bergault2023modeling}. This approach implies that the process $(\lambda^{0,1}_t, \lambda^{1,0}_t)_{t \in \mathbb R_+}$ is a continuous-time Markov chain, taking values in a finite set $\{\lambda_1, \ldots, \lambda_p\}^2$ -- where $p$ is small, typically $2$ or $3$, to represent low, high, and possibly medium levels of liquidity. The transitions between these states are governed by a rate matrix $Q \in M_{p^2}$.\footnote{In what follows, we shall order the states in lexicographic order, i.e. $$(\lambda_1, \lambda_1), \ldots, (\lambda_1, \lambda_p), \ldots, (\lambda_p, \lambda_1), \ldots, (\lambda_p, \lambda_p).$$}\\

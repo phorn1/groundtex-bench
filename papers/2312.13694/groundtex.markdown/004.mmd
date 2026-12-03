@@ -1,0 +1,23 @@
+![](image)
+
+Figure 2: An overview of the data transformation process
+
+![](image)
+
+Figure 3: An example of a special case: the relationship between Teacher and Student has a cardinality of many-to-many, so the relationship corresponds to a table (teach) in the database.
+
+### Transformation of Database into Raw ER Model
+
+There is a correspondence between ER models and databases. Typically, the entities, attributes, and entity-entity relationships in an ER model correspond to the tables, columns, and foreign keys in a database, respectively, and an entity-attribute relationship corresponds to a relationship that a table contains a column.
+
+However, an entity-entity relationship in the ER model can correspond to a table rather than a foreign key in the database in a special case. We name such tables that correspond to an entity-entity relationship as relation table. As shown in Figure 3, the special case is that the entity-entity relationship has a cardinality of many-to-many (an instance of one entity can correspond to many instances of the other entity, and vice versa), or only part of both entities participates in the relationship. Due to this special case, simply transforming databases according to the correspondence can lead to an inaccurate ER model.
+
+We find that the relation tables typically contain exactly two columns, each of which has a foreign key connection with other tables, and sometimes the relation tables have an extra column as the primary key of the table. Based on our observation, we apply an algorithm to find the relation tables in the database. First, we count the number of foreign keys and the number of columns in each table. Second, we determine relation tables as the tables that contain no more than three columns and exactly two foreign keys.
+
+After finding all the relation tables in the database, we transform the remaining part of the database into an ER model according to the preceding correspondences, and add the relation tables into the ER model as entity-entity relationships.
+
+### Schema Linking
+
+Schema linking is a widely used technique in text-to-SQL (Wang et al. 2020; Guo et al. 2019). The goal of schema linking is to recognize which tokens in the NL utterances correspond to tables and columns. Previous work (Wang et al. 2020; Guo et al. 2019) typically uses string-match to match the tokens of the NL utterances with the names of tables/columns.
+
+For our work, the goal of schema linking is to recognize the entities, attributes, and relationships in an NL utterance. There are some differences between the previous work and ours. In text-to-SQL, the target SQL query is invisible to the model, so the schema linking algorithm needs to match the tokens with all the tables/columns in the database. Our data transformation

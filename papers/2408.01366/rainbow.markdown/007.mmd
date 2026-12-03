@@ -1,0 +1,45 @@
+in each task: MS-Bot (w/o A/D) and MS-Bot (w/o T/R) where one modality in the task is removed (audio and touch for pouring while depth and RGB for peg insertion). 
+
+  ------------------ -------------------------- ------------------------- ------------------------- ------------------------- --------------
+        Method        Pouring-Initial Mass (g)                             Pouring-Target Mass (g)                              Insertion
+                                 90                        120                       40                        60              Success Rate
+        Concat            4.80 $\pm$ 1.14            8.72 $\pm$ 2.39           8.40 $\pm$ 2.21           6.54 $\pm$ 2.14           5/10
+    Du et al. \[\]        4.32 $\pm$ 1.22            7.79 $\pm$ 2.11           8.54 $\pm$ 2.04           6.26 $\pm$ 2.01           5/10
+      MULSA \[\]          3.05 $\pm$ 1.01            6.42 $\pm$ 1.98           7.12 $\pm$ 1.66           4.19 $\pm$ 1.24           6/10
+   MS-Bot (w/o A/D)       10.55 $\pm$ 2.25          15.76 $\pm$ 3.18          15.64 $\pm$ 3.25          13.02 $\pm$ 3.13           5/10
+   MS-Bot (w/o T/R)       8.32 $\pm$ 1.74           12.99 $\pm$ 3.04          13.02 $\pm$ 3.13           9.77 $\pm$ 1.65           5/10
+        MS-Bot        \*\*1.60 $\pm$ 1.10\*\*    \*\*5.58 $\pm$ 1.79\*\*   \*\*6.48 $\pm$ 1.55\*\*   \*\*1.80 $\pm$ 0.95\*\*   \*\*8/10\*\*
+  ------------------ -------------------------- ------------------------- ------------------------- ------------------------- --------------
+  ------------------ -------------------------- ------------------------- ------------------------- ------------------------- --------------
+        Method        Pouring-Initial Mass (g)                             Pouring-Target Mass (g)                              Insertion
+                                 90                        120                       40                        60              Success Rate
+        Concat            4.80 $\pm$ 1.14            8.72 $\pm$ 2.39           8.40 $\pm$ 2.21           6.54 $\pm$ 2.14           5/10
+    Du et al. \[\]        4.32 $\pm$ 1.22            7.79 $\pm$ 2.11           8.54 $\pm$ 2.04           6.26 $\pm$ 2.01           5/10
+      MULSA \[\]          3.05 $\pm$ 1.01            6.42 $\pm$ 1.98           7.12 $\pm$ 1.66           4.19 $\pm$ 1.24           6/10
+   MS-Bot (w/o A/D)       10.55 $\pm$ 2.25          15.76 $\pm$ 3.18          15.64 $\pm$ 3.25          13.02 $\pm$ 3.13           5/10
+   MS-Bot (w/o T/R)       8.32 $\pm$ 1.74           12.99 $\pm$ 3.04          13.02 $\pm$ 3.13           9.77 $\pm$ 1.65           5/10
+        MS-Bot        \*\*1.60 $\pm$ 1.10\*\*    \*\*5.58 $\pm$ 1.79\*\*   \*\*6.48 $\pm$ 1.55\*\*   \*\*1.80 $\pm$ 0.95\*\*   \*\*8/10\*\*
+  ------------------ -------------------------- ------------------------- ------------------------- ------------------------- --------------
+  ------------------ -------------------------- ------------------------- ------------------------- ------------------------- --------------
+        Method        Pouring-Initial Mass (g)                             Pouring-Target Mass (g)                              Insertion
+                                 90                        120                       40                        60              Success Rate
+        Concat            4.80 $\pm$ 1.14            8.72 $\pm$ 2.39           8.40 $\pm$ 2.21           6.54 $\pm$ 2.14           5/10
+    Du et al. \[\]        4.32 $\pm$ 1.22            7.79 $\pm$ 2.11           8.54 $\pm$ 2.04           6.26 $\pm$ 2.01           5/10
+      MULSA \[\]          3.05 $\pm$ 1.01            6.42 $\pm$ 1.98           7.12 $\pm$ 1.66           4.19 $\pm$ 1.24           6/10
+   MS-Bot (w/o A/D)       10.55 $\pm$ 2.25          15.76 $\pm$ 3.18          15.64 $\pm$ 3.25          13.02 $\pm$ 3.13           5/10
+   MS-Bot (w/o T/R)       8.32 $\pm$ 1.74           12.99 $\pm$ 3.04          13.02 $\pm$ 3.13           9.77 $\pm$ 1.65           5/10
+        MS-Bot        \*\*1.60 $\pm$ 1.10\*\*    \*\*5.58 $\pm$ 1.79\*\*   \*\*6.48 $\pm$ 1.55\*\*   \*\*1.80 $\pm$ 0.95\*\*   \*\*8/10\*\*
+  ------------------ -------------------------- ------------------------- ------------------------- ------------------------- --------------
+
+
+Table 1: Comparison of performance on pouring (mean ± standard deviation) and peg insertion with keyway ( **Q1** ). A: Audio, D: Depth, T: Touch, R: RGB. 
+
+Figure 4: Visualization of the aggregated attention scores for each modality and stage scores in the pouring task ( **Q2** ). At each timestep, we average the attention scores on all feature tokens of each modality separately. The stage score is the output of the gate network after softmax normalization. 
+
+### How much improvement does stage-guided dynamic multi-sensory fusion provide? 
+
+To evaluate how much improvement MS-Bot brings compared to previous methods, we conduct comparative experiments on the two tasks. For each task (considering changing initial weight and target weight as two tasks), we collect 30 human demonstrations and use 20 of them as the training set, leaving the remaining 10 as the validation set. For both tasks, we conduct 10 real-world tests. 
+
+Tab.  1  shows the performance of baselines and our method on two tasks. Our MS-Bot outperforms all baselines in both the pouring task and peg insertion task, demonstrating the superiority of stageguided dynamic multi-sensory fusion. Despite using proprioceptive information, the improvement of Du et al. [ 63 ] over the concat model is minimal, indicating that the inadequate understanding of the coarse-grained and fine-grained modality importance change is the critical barrier. Moreover, these two baselines exhibit delayed responses to stage changes, causing excessive pouring in the pouring task and misalignment in the insertion task. MULSA employs self-attention for dynamic fusion, but its lack of a thorough stage understanding prevents it from fully leveraging the advantages of dynamic fusion. Our MS-Bot achieves the best performance by better allocating modality weights during fusion based on the understanding of the fine-grained state within the current stage ( **Q1** ). 
+
+The notable performance drop when one modality is removed indicates that each modality contributes significantly. In the pouring task, removing audio and tactile modalities degrades the model’s ability to assess the quality of poured beads. The impact is more significant when the audio modality is removed, corresponding to the notable decrease in confidence observed after masking the audio features in Stage 3 as shown in Fig.  1 . In the peg insertion task, removing either the RGB or depth modality will degrade the alignment performance. It is worth noting that even without the assistance of the depth or RGB modality, our MS-Bot achieves an equal success rate compared to concat model and Du et al. [ 63 ], demonstrating the superiority of stage comprehension and dynamic fusion ( **Q1** ). 

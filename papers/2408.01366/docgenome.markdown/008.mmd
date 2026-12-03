@@ -1,0 +1,29 @@
+\begin{tabular}{c|cc|cc|c}
+\toprule
+\multirow{2}{*}{Method} &\multicolumn{2}{c|}{Pouring-Initial Mass (g)}&\multicolumn{2}{c|}{Pouring-Target Mass (g)}&Insertion\\
+& 90 & 120 & 40 & 60 &Success Rate\\
+\midrule
+Concat & 4.80 $\pm$ 1.14& 8.72 $\pm$ 2.39& 8.40 $\pm$ 2.21& 6.54 $\pm$ 2.14&5/10\\
+Du et al.~\cite{du2022play}& 4.32 $\pm$ 1.22& 7.79 $\pm$ 2.11& 8.54 $\pm$ 2.04& 6.26 $\pm$ 2.01 &5/10\\
+MULSA~\cite{li2022see}& 3.05 $\pm$ 1.01& 6.42 $\pm$ 1.98& 7.12 $\pm$ 1.66& 4.19 $\pm$ 1.24&6/10\\
+\midrule
+MS-Bot (w/o A/D)& 10.55 $\pm$ 2.25& 15.76 $\pm$ 3.18& 15.64 $\pm$ 3.25& 13.02 $\pm$ 3.13&5/10\\
+MS-Bot (w/o T/R)& 8.32 $\pm$ 1.74& 12.99 $\pm$ 3.04& 13.02 $\pm$ 3.13& 9.77 $\pm$ 1.65&5/10\\
+MS-Bot& \textbf{1.60 $\pm$ 1.10}& \textbf{5.58 $\pm$ 1.79}& \textbf{6.48 $\pm$ 1.55}& \textbf{1.80 $\pm$ 0.95}&\textbf{8/10} \\
+\bottomrule
+
+\end{tabular}
+
+\caption{Comparison of performance on pouring (mean ±
+standard deviation) and peg insertion  with keyway (\textbf{Q1}). A: Audio, D: Depth, T: Touch, R: RGB.}
+
+\caption{Visualization of the aggregated attention scores for each modality and stage scores in the pouring task (\textbf{Q2}). At each timestep, we average the attention scores on all feature tokens of each modality separately. The stage score is the output of the gate network after softmax normalization.}
+
+
+To evaluate how much improvement MS-Bot brings compared to previous methods, we conduct comparative experiments on the two tasks. For each task (considering changing initial weight and target weight as two tasks), we collect 30 human demonstrations and use 20 of them as the training set, leaving the remaining 10 as the validation set. For both tasks, we conduct 10 real-world tests.
+
+Tab.~\ref{tab:compare} shows the performance of baselines and our method on two tasks. Our MS-Bot outperforms all baselines in both the pouring task and peg insertion task, demonstrating the superiority of stage-guided dynamic multi-sensory fusion. 
+Despite using proprioceptive information, the improvement of Du et al.~\cite{du2022play} over the concat model is minimal, indicating that the inadequate understanding of the coarse-grained and fine-grained modality importance change is the critical barrier. 
+Moreover, these two baselines exhibit delayed responses to stage changes, causing excessive pouring in the pouring task and misalignment in the insertion task.
+MULSA employs self-attention for dynamic fusion, but its lack of a thorough stage understanding  prevents it from fully leveraging the advantages of dynamic fusion.
+Our MS-Bot achieves the best performance by better allocating modality weights during fusion based on the understanding of the fine-grained state within the current stage (\textbf{Q1}).

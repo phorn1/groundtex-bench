@@ -1,0 +1,29 @@
+ In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split~\citep{eigen_depth_2014} with previous state-of-the-art methods~\citep{yen_3d-pl_2022,zheng_t2net_2018}. Fig. \ref{fig:kittiresults} shows that  our approach better recovers fine-grained depth details in several examples. In particular, in the upper row our approach produces more accurate results for the lamp post. Similarly, in the second row our approach is capable of detecting the cyclist entirely, compared to 3D-PL.
+
+
+\begin{itemize}
+\item Root Mean Squared Error (RMSE):
+\begin{equation}
+RMSE = \sqrt{\frac{1}{N}\sum_{i=1}^{N}||d_i - \hat{d}_i||^2}
+\end{equation}
+
+\item RMSE log:
+\begin{equation}
+RMSE_{log} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}||\log{d_i} - \log{\hat{d}_i}||^2}
+\end{equation}
+
+\item Squared Relative Error (Sq Rel):
+\begin{equation}
+Sq Rel = \frac{1}{N}\sum_{i=1}^{N}\frac{||d_i - \hat{d}_i||^2}{d_i^2}
+\end{equation}
+
+\item Absolute Relative Error (Abs Rel):
+\begin{equation}
+AbsRel = \frac{1}{N}\sum_{i=1}^{N}\frac{|d_i - \hat{d}_i|}{d_i}
+\end{equation}
+
+\item Accuracy under threshold $\delta$:
+\begin{equation}
+Accuracy_{\delta} = \frac{1}{N}\sum_{i=1}^{N}I(|\hat{d}_i - d_i| < (d_i*\delta))
+\end{equation}
+\end{itemize}

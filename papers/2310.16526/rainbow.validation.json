@@ -1,0 +1,115 @@
+{
+  "markdown": "out/papers/2310.16526/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 2,
+    "wrong_text": 7,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Title has \"starforming\" where the page has the hyphenated compound \"star-forming\". The hyphen was dropped when the line break was merged."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Affiliation 3 reads \"Cardi ff  University\", with a ligature or whitespace artifact, instead of \"Cardiff University\"."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The \"Abstract.\" label appears twice, once as a spurious heading line and once as bold inline text. The page shows it once, as a run-in bold label."
+        }
+      ],
+      "analysis": "The author list and affiliations match the page, and so does the abstract text. I found three discrepancies. The title has \"starforming\" where the page has the hyphenated \"star-forming\", which was split across a line break. Affiliation 3 has the spacing artifact \"Cardi ff  University\" in place of \"Cardiff University\". The extraction also gives the abstract label twice, once as a heading (\"##### Abstract.\") and once as bold inline text, but the page shows it only once, as a bold run-in label.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds an 'Abstract' heading. This page has no such heading; it starts mid-sentence with 'unprecedented sensitivity...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Ligature artifacts split words with spaces: 'e ffi ciently', 'di ffi cult', 'di ff erent', 'di ff erent evolutionary stages'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A leftover line-break hyphen and space remain in 'advan-\\n tage', which should read 'advantage'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The hyphen in 'Rayleigh-Jeans' is lost, giving 'RayleighJeans'. Spaces are also missing in '\\beta=2to' and 'r^{-2}power'."
+        }
+      ],
+      "analysis": "The text matches the page in content and order. The abstract continuation comes first, then the Introduction. The defects are in text fidelity. There is an 'Abstract' heading that does not appear on this page. Ligature words are split by spaces ('e ffi ciently', 'di ffi cult', 'di ff erent', 'di ff erent evolutionary'). The line-break hyphen in 'advan- tage' is left in. 'Rayleigh-Jeans' loses its hyphen ('RayleighJeans'). Spaces are missing in '=2to' and 'r^{-2}power'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The extraction matches the page text, including the figure caption, section headings, the body paragraphs and the equation. The odd markup around the beam sizes (\"±′′0.2′′\") renders as 11.1″ ± 0.2″. This is a notation difference and the content is the same. The ordering is correct. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The Figure 2 caption, the Figure 3 caption, the section 3.2 heading and the body paragraph all match the page. The wording and numbers agree. Examples are 1.9±0.6, 1.8±0.3, 2.0±0.2, 1.2±0.2, 0.9±0.3, 105 objects, 5 objects, and the citations. The Figure 2 and Figure 3 graphics are omitted, which is acceptable. The order is reasonable. The extraction says 'pioneering' where the page says 'pioneering', so there is no change there. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The acknowledgement sentence is truncated and garbled. 'A. R. acknowledges financial support from the Italian Ministry of University and Research - Project Proposal CIR01_00010.' appears as 'financial sup\\(\\_00010\\).' The words 'port from the Italian Ministry of University and Research - Project Proposal CIR01' are missing, and a spurious math fragment replaces them."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "There are whitespace and line-break artifacts: 'dif\\n ff ers', 'esti-\\n mate' with a leftover hyphen, and 'sta ff'."
+        }
+      ],
+      "analysis": "The extraction matches the page's main text, the section heading and the acknowledgements, in the correct order. One passage is damaged: the page reads 'A. R. acknowledges financial support from the Italian Ministry of University and Research - Project Proposal CIR01_00010.' The extraction truncates this to 'financial sup\\(\\_00010\\).' It drops 'port from the Italian Ministry of University and Research - Project Proposal CIR01' and leaves a garbled LaTeX fragment. The other differences are minor whitespace artifacts: a stray line break inside 'dif ff ers' and 'esti- mate', and 'sta ff'. These come from ligature handling and are not significant.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' section heading is rendered as a bullet list item ('* References') instead of a heading."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The reference list is collapsed into two bullet items, each with many entries run together on one line, instead of separate entries [1]–[20]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Ligature splitting leaves spurious spaces in names: 'Carlho ff' should be 'Carlhoff' and 'Kau ff mann' should be 'Kauffmann'."
+        }
+      ],
+      "analysis": "The caption text matches the page. The reference entries [1]–[20] are all present, in order, and with the right content. Three problems remain. The 'References' heading is output as a bullet item ('* References') rather than a heading. The 20 references are merged into two bullet blocks, with several entries run together on one line, instead of being separate list entries. The extraction also has whitespace artifacts inside names: 'Carlho ff' for 'Carlhoff' and 'Kau ff mann' for 'Kauffmann'. Minor spacing in 'B211 / B213' is negligible.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 6,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

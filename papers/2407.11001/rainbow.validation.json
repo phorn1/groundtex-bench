@@ -1,0 +1,152 @@
+{
+  "markdown": "out/papers/2407.11001/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 0,
+    "wrong_text": 6,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image section by section: title, author block, abstract, the Introduction heading, and both body paragraphs. The text matches the page. The title is rendered as an H1 that also contains the author block, which is a minor structural quirk. The Introduction heading is missing its section number \"1\", but that is a small omission. The page number is optional. The final paragraph is cut off at \"Bereska\", exactly as on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Bullet list content is missing. The first three bullets ('How does the design of GenAISys differ from other AI systems like DL systems?', 'How to build GenAISys?', 'How to train GenAISys?') are empty. The fourth is truncated to '_ better_ GenAISys?', dropping 'What can we learn from the system-based perspective so that we can build and train'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading number '2' is missing from 'Compositionality: The main principle behind building systems'."
+        }
+      ],
+      "analysis": "The extraction matches the page prose and the heading, with two defects. The four bullet items are empty: the text of the first three is missing, and the fourth keeps only '_ better_ GenAISys?'. The section heading's number '2' is also missing. Minor spacing artifacts around the italics, such as '_ system_ ', are not significant.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The italic term 'refinement' is misspelled as 'refinment' in the extraction, and there is stray spacing around the underscores (\"_ refinment _\")."
+        }
+      ],
+      "analysis": "The extraction follows the page order: Figure 1 caption, the paragraph beginning 'of arrows and blocks', the Figure 2 caption, then the refinement paragraph. The body text matches the page except for one word. The page says 'refinement' in italics, but the extraction has 'refinment'. The captions, the citations and the (i)/(ii)/(iii) list within the paragraph are correct, and the figure contents are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Figure 3 diagrams are rendered as an empty/garbled table with literal escaped asterisks (\\*\\*A\\*\\*, \\*\\*B\\*\\*) instead of a figure placeholder or diagram content."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Heading numbers '3' and '3.1' are missing from 'Generative AI Systems' and 'LLMs as systems'."
+        }
+      ],
+      "analysis": "The text matches the page: both paragraphs, the headings, the figure caption and the three-item list are present and in order. The extraction has two problems. First, the figure is rendered as a garbled empty table containing only '**A**' and '**B**' with escaped asterisks, instead of a placeholder or the diagram content. Second, the section number '3' and the subsection number '3.1' are missing from the headings, although this is minor. The heading levels themselves are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section numbers '3.2' and '3.3' are missing from the two headings."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'task-specific' is rendered as 'taskspecific'. The hyphen was lost when the line break was joined."
+        }
+      ],
+      "analysis": "The body text, bullet list and reading order match the page. Two discrepancies. First, the section headings drop their numbers: the page shows '3.2 Going beyond LLMs...' and '3.3 Training GenAISys as systems', but the extraction has only the titles. Second, 'task-specific' is split across a line break on the page, and the extraction renders it as 'taskspecific', which loses the hyphen. The stray spaces inside the emphasis markers (e.g. '_ central unit_') are only formatting noise.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page's text. That covers the figure caption, the continuation paragraph, the intro paragraph, the two numbered list items, the Figure 5 paragraph, and the final paragraph. The order follows the page. The figure is represented only by its caption, which is acceptable. The extraction has small spacing quirks around the bold and italic markup (\"_ freezing_\", \"1.** Pre-training** :\"). These are formatting artifacts and not content errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the page with the extraction. The figure caption, the PEFT/LoRA paragraph, the '3.4 Examples of GenAISys' section intro, the '3.4.1 RAGs' heading and the RAGs paragraph all match the page text. Reading order is correct, with the figure first, then its caption, then the body text. The headings are marked up as headings. The section numbers 3.4 and 3.4.1 are left off the headings, which is a minor omission. The '1-5%' span is rendered with LaTeX and is acceptable. I found no spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The hyphen in 'decoder-LLM' was lost at the line break, giving 'decoderLLM'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The hyphen in 'encoder-decoder' was lost at the line break, giving 'encoderdecoder'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers 3.4.2 and 3.4.3 are missing from the headings 'Speech2Txt' and 'Large Vision Models (LVMs)'."
+        }
+      ],
+      "analysis": "The extraction follows the page text in the correct reading order. The figure is replaced by its caption, which is acceptable. There are three discrepancies. Two line-break hyphens in real compound words were dropped: 'decoder-\\nLLM' became 'decoderLLM', and 'encoder-\\ndecoder' became 'encoderdecoder'. The section headings also lost their numbers: the page shows '3.4.2 Speech2Txt' and '3.4.3 Large Vision Models (LVMs)', but the extraction gives only the titles.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading number '4' is missing; the page shows '4 Future & Challenges' but the extraction has only 'Future & Challenges'."
+        }
+      ],
+      "analysis": "The body text, both captions and the section heading match the page. The 'Future & Challenges' heading lacks its number '4', which is a minor loss. Reading order is correct. The figure 8 placeholder is a table containing escaped bold A and B labels, which is acceptable as a stand-in for the graphic. The extraction adds spurious spaces in the markup for the bold and italic text, which is trivial. The heading is rendered as '##' without the '4', so the section number is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' section heading is rendered as a bullet list item ('* References') instead of a heading like the 'Acknowledgments' heading."
+        }
+      ],
+      "analysis": "The body paragraphs, the Acknowledgments section and the eight reference entries all match the page text and reading order. One structural error: the 'References' heading is rendered as a bullet item ('* References') instead of a heading. Acknowledgments is correctly marked as a heading. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 10,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

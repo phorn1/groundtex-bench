@@ -1,0 +1,43 @@
+**1.** 
+
+**2.** 
+
+**3.** 
+
+**4.** 
+
+**4.2** 
+
+ www.kaggle.com 
+
+Finally, given that FA-LR-IS and ANN were the most competitive methods, we conducted direct comparisons bootstrap between them. For each measure ( \(AUC\), \(MSE\) or Accuracy) the following procedure was implemented: 
+
+**Steps** 
+
+ For the 500 sample realizations of the measure obtained for each method (FA-LR-IS and ANN), calculate the difference between the means. 
+
+ Combine all results from both methods and draw two samples with replacements from this combined data, each of size 500. Calculate the means of these samples and then compute the difference between them. 
+
+ Repeat Steps 1 and 2 a total of 10,000 times to obtain an asymptotic bootstrap distribution for the difference in means. 
+
+ Calculate the \(p\)-value as the proportion of bootstrap differences that are less than or equal to the absolute value of the observed difference in means from the initial 500 observations. 
+
+Table 4 shows the \(p\)-values for hypothesis tests assessing the equality of the measurements obtained with each method. For \(AUC\) and \(MSE\), FA-LR-IS significantly outperforms ANN ( \(p\)-value ¡ 0.0001). Although ANN achieved better results in accuracy for Systems 1 and 2, the differences were not statistically significant. In contrast, FA-LR-IS significantly outperformed ANN in Systems 3 and 4. Notably, when FA-LR-IS was superior, the difference was statistically significant, whereas the advantage of ANN was not significant in the cases where it performed better. 
+
+Table 4: Comparing the \(p\)-value for each of the metrics for FA-LR-IS and ANN. 
+
+  \*\*Metrics\*\*    \*\*System 1\*\*   \*\*System 2\*\*   \*\*System 3\*\*   \*\*System 4\*\*
+  ----------------- ------------------ ------------------ ------------------ ------------------
+  $AUC$                  ¡0.0001            ¡0.0001            ¡0.0001            ¡0.0001
+  $MSE$                  ¡0.0001            ¡0.0001            ¡0.0001            ¡0.0001
+  Accuracy                0.5986             0.0304             0.0198            ¡0.0001
+
+
+### Real dataset: Water pump sensor data 
+
+We analyze a dataset concerning an industrial structure, in particular, we have performance measurements of a water pump installed in a small area. The dataset was sourced from the data platform 
+
+, and a statistical analysis of this data is presented in (32). The sample information was collected by a set of sensors monitoring various components of the water pump over time. Specifically, 50 sensors measured parameters such as temperature, pressure, vibration, load capacity, volume, and flow density, among others, every minute from April 1st, 2018 to August 31th, 2018. In total, there are 220.320 observations. 
+
+In our analysis, we did not use all available records, but instead sampled data at onehour intervals, resulting in a sample size of \(n=3672\). Limited information is available
+ regarding the behavior of the sensors, but according to the study of one of the experts who have analyzed the data (available on the data website), the intermediate group of sensors 

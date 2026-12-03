@@ -1,0 +1,38 @@
+• 
+
+• 
+
+• details (15; 17). 
+
+• 
+
+• 
+
+**2.2** 
+
+\(x_{i}^{(l-1)}\)is the output of neuron \(i\) in the previous layer. 
+
+\(b_{j}^{(l)}\)is the bias of neuron \(j\) in layer \(l\). 
+
+\(n\) is the number of neurons in the previous layer. 
+
+Then, an activation function \(g\) is applied to introduce nonlinearity, \(a_{j}^{(l)}=g(z_{j}^{(l)})\); for more
+ Depending on the type of study, selecting the appropriate activation function allows the network to learn more complex patterns and perform more sophisticated tasks. For reliability classification problems, activation functions such as ReLU (Rectified Linear Unit) or the sigmoid are commonly used: 
+
+ ReLU: \(g(z)=\max(0,z)\)
+
+ Sigmoid: \(g(z)=\frac{1}{1+e^{-z}}\)
+
+The sigmoid function is especially popular in the output layer for binary classification problems, as it generates an output in the form of a probability (18). This process is repeated in all the hidden layers. In the last layer (the output layer), the output value \(Y\) , which represents the probability of failure at a given time, is generated using an activation function such as the sigmoid in the case of classification problems. 
+
+The ANN requires a learning process to adjust the weights and biases of the connections, which incurs a computational cost. Algorithms such as gradient descent (GD), stochastic gradient descent (SGD), adaptive gradient descent (AdaGrad), and root mean square propagation (RMSprop) are commonly used to minimize the loss function (15; 19; 20). 
+
+Loss functions are critical in the training and validation stages, as they minimize the difference between the system state predicted by the model and the actual state, allowing for correct fit of the model parameters, i.e., weights and biases. For regression problems, the mean square error is typically used, while binary cross-entropy is an appropriate cost function for binary classification problems. 
+
+### K-Nearest Neighbors 
+
+The K-Nearest Neighbors (KNN) algorithm is a supervised learning technique commonly used in classification and regression problems. In the context of reliability, KNN can be applied to make predictions related to the probability of failure or lifetime of a system based on historical data of similar failures. An example would be the prediction of the remaining lifetime of electronic devices under accelerated stress conditions, where machine learning models such as KNN are used to estimate the reliability of electronic components with high levels of accuracy (21). 
+
+Using KNN, a system is classified based on data from other similar systems (neighbors). If a majority of the nearby neighbors have failed under similar conditions, the algorithm predicts that the system is also at risk of failure. The aim is to assign an unclassified point \({\bf x}\), i.e., a given configuration of component states, to the class state of the system represented by a majority of its \(K\)-nearest neighbors. To do this, the distance between the point of interest \({\bf x}\) and each point \({\bf x}_{i}\) in the data set, \(d({\bf x},{\bf x}_{i})\)is calculated. The
+ \(K\) nearest neighbors are selected, that is, those points that minimize the distance \(d({\bf x},{\bf x}_{i})\). Finally,
+ the majority class of the state of the system is determined among the nearest neighbors; 

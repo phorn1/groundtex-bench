@@ -1,0 +1,35 @@
+contradiction to conjugate cancellation. We postpone the proof that this diamond product indeed satisfies conjugate cancellation on $\mathbb{F} _{2^6} \times\mathbb{F} _{2^6}$ to Section 3.4.
+
+The following theorem is a key step for understanding the diamond products satisfying conjugate cancellation.
+
+**Theorem 2.5**. *Let $\diamond:\mathcal A \times\mathcal B \rightarrow\overline{\mathbb{F}} _q$ be a diamond product. Then it satisfies conjugate cancellation for $\alpha\in\mathcal A^{\textnormal{p}} _m$ and $\beta\in\mathcal B^{\textnormal{p}} _n$ if and only if for every* $0\leq j \leq\gcd(m,n)-1$
+
+$$\mathbb{F} _q(\alpha, \alpha\diamond\beta^{q^j}) = \mathbb{F} _q(\beta, \alpha\diamond\beta^{q^j}) =\mathbb{F} _q(\alpha, \beta)$$
+
+*holds. Equivalently, the diamond product satisfies conjugate cancellation for $\alpha\in\mathcal A^{\textnormal{p}} _m$ and $\beta\in\mathcal B^{\textnormal{p}} _n$ if and only if for every $0\leq j \leq\gcd(m,n)-1$ we have $\alpha\diamond\beta^{q^j} \in\mathcal{F} _q(r_j)$ with $r_j$ satisfying*
+
+$$\operatorname{lcm} (m,n) = \operatorname{lcm} (n,r_j) = \operatorname{lcm} (m,r_j).$$
+
+*Proof*. Using symmetry, we prove the statement only for $j=0$. Suppose $\alpha\diamond\beta\in\mathbb{F} _{q^r}$. Then $r$ is a divisor of $\operatorname{lcm} (m,n)$ since
+
+$$(\alpha\diamond\beta)^{q^{\operatorname{lcm} (m,n)}}=\alpha^{q^{\operatorname{lcm} (m,n)}}\diamond\beta^{q^{\operatorname{lcm} (m,n)}}=\alpha\diamond\beta.$$
+
+Suppose we have
+
+$$\alpha\diamond\beta= \alpha^{q^{k}} \diamond\beta$$
+
+for some $k$ which is divisible by $\gcd(m,n)$. By Lemma 2.2 (ii), $(\alpha, \beta)$ and $(\alpha^{q^{k}}, \beta)$ are in the same orbit of the diamond product. Hence, there is an integer $t$ satisfying
+
+$$\alpha\diamond\beta= \alpha^{q^{k}} \diamond\beta= (\alpha\diamond\beta)^{q^t} = \alpha^{q^t} \diamond\beta^{q^t}.$$
+
+The equality $\alpha\diamond\beta= (\alpha\diamond\beta)^{q^t}$ holds if and only if $t \equiv0 \pmod r$. Further, $\alpha^{q^t} = \alpha^{q^k}$ if and only if $t\equiv k \pmod m$. And finally, $\beta^{q^t} = \beta$ if and only if $t \equiv0 \pmod n$. These three congruences are equivalent to
+
+$$t\equiv k\pmod m, ~~~~~t \equiv0\pmod{\operatorname{lcm} (n,r)}.$$
+
+By Theorem 2.1, the latter congruences have a solution if and only if $\gcd(m, \operatorname{lcm} (n,r))$ divides $k$. This shows that we find a $k$ fulfilling (2.6) and $\alpha^{q^k} \ne\alpha$ (and hence violating the implication in (2.4)) if and only if $\gcd(m, \operatorname{lcm} (n,r)) \ne m$. Similar arguments show that the equation $\alpha\diamond\beta^{q^k} = \alpha\diamond\beta$ holds for some $k$ with $\beta^{q^k} \ne\beta$ if and only if $\gcd(n, \operatorname{lcm} (m,r)) \ne n$. Combining these two observations, we get that conjugate cancellation holds on the orbit of $(\alpha, \beta)$ if and only if $m$ divides $\operatorname{lcm} (n,r)$ and $n$ divides $\operatorname{lcm} (m,r)$. Recall that $r$ must divide $\operatorname{lcm} (m,n)$, too. Now it is easy to see that these divisibility properties imply
+
+$$\operatorname{lcm} (m,n) = \operatorname{lcm} (n,r) = \operatorname{lcm} (m,r),$$
+
+completing the proof.
+
+Theorem 2.5 generalizes Theorem 3.1 from [13], which describes possible degrees of irreducible factors of composed products induced by a diamond product defining a group structure on a set $G$. Recall that such a diamond product satisfies conjugate cancellation, but the converse is not true. It is worth to note, that the set $H_{m,n}$, appearing in [13] having a rather technical definition coincides with the set of permitted values $r$ in Theorem 2.5.

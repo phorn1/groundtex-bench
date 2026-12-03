@@ -1,0 +1,36 @@
+In Figure 6, this 
+
+**Theorem 3.5.** instead of sequence II. Recall that Kobak et al. (2020) keep 
+
+(Nakkiran et al. (2020)). **4** accessions and 700,000 SNPs) described by McCouch et al. (2016) to illustrate our results. to be highly associated with grain length in McCouch et al. (2016). We removed SNP loci 
+
+strong correlations between SNPs at adjacent loci (Ardlie et al. 2002, Malo et al. 2008). 
+
+including too much noise, the optimal action may be to reduce the shrinkage by using a negative ridge parameter. Theorem 3.5 below which extends Theorem 3.4 for sequence II supports this intuition. 
+
+Suppose that for sequence II, we set \(n_{0}=n\nu\)with
+ \(0<\nu<1\).
+ corresponds to making an approximation along the line \(n-n_{0}=n_{0}\nu^{-1}(1-\nu)\)which passes
+ through the origin and has slope \(\nu^{-1}(1-\nu)\). Let
+ \(\hat{{\mbox{\boldmath$\beta$}}}_{(n),\lambda}\)\(\hat{{\mbox{\boldmath$\beta$}}}_{(n),\lambda}\) denote the ridge regression estimator computed along sequence II. Then write  \(\hat{\boldsymbol{\beta}}_{(n),n\lambda}-\hat{\boldsymbol{\beta}}_{n(1-\nu+ \lambda)}={\mathbf{L}}_{(n)}{\mathbf{X}}^{T}{\mathbf{y}}\)\(\hat{\boldsymbol{\beta}}_{(n),n\lambda}-\hat{\boldsymbol{\beta}}_{n(1-\nu+ \lambda)}={\mathbf{L}}_{(n)}{\mathbf{X}}^{T}{\mathbf{y}}\), where the \(d_{0}\times d_{0}\)matrix \({\mathbf{L}}_{(n)}=(\mathbf{X}^{T}\mathbf{X}+{\mathbf{W}}^{T}{\mathbf{W}}+n \lambda{\mathbf{I}}_{d_{0}})^{-1}\{(n-n_{0})\mathbf{I}_{d_{0}}-{\mathbf{W}}^{T }{\mathbf{W}}\}\{{\mathbf{X}}^{T}{\mathbf{X}}+n(1-\nu+\lambda){\mathbf{I}}_{d_ {0}}\}^{-1}\). We have \({\mathbf{L}}_{(n)}=O_{p}(n^{-3/2})\)and
+ \(\|\hat{\boldsymbol{\beta}}_{(n),n\lambda}-\hat{\boldsymbol{\beta}}_{n(1-\nu+ \lambda)}\|=O_{p}(n^{-1/2})\), which proves the following
+ Theorem. 
+
+_ Let_ \(\hat{\boldsymbol{\beta}}_{(n_{0}),\lambda}=(\mathbf{X}^{T}\mathbf{X}+\lambda \mathbf{I}_{d_{0}})^{-1}\mathbf{X}^{T}\mathbf{y}\)\(\hat{\boldsymbol{\beta}}_{(n_{0}),\lambda}=(\mathbf{X}^{T}\mathbf{X}+\lambda \mathbf{I}_{d_{0}})^{-1}\mathbf{X}^{T}\mathbf{y}\)_ be the ridge regression estimator applied_ _to the data_ \(({\mathbf{y}},{\mathbf{X}})\)_. Under sequence II with_ \(n_{0}=n\nu\)_,_ \(\|\hat{\boldsymbol{\beta}}_{(n),n\lambda}-\hat{\boldsymbol{\beta}}_{n(1-\nu+ \lambda)}\|=O_{p}(n^{-1/2})\)_ as_ \(n\rightarrow\infty\)_._ 
+
+The optimal choice of \(n(1-\nu+\lambda)\)for the approximating ridge regression estimator
+ \(\hat{\boldsymbol{\beta}}_{n(1-\nu+\lambda)}\)\(\hat{\boldsymbol{\beta}}_{n(1-\nu+\lambda)}\)is \(\|{\mbox{\boldmath$\beta$}}_{0}\|^{-2}d_{0}\sigma^{2}\)(Nakkiran et al. 2020) so the optimal choice of \(\lambda\) is \(\lambda_{opt}=n^{-1}\|{\mbox{\boldmath$\beta$}}_{0}\|^{-2}d_{0}\sigma^{2}-(1-\nu)\)which can be zero or negative as we showed in Figure 6.
+ 
+
+There is an analogous result for the normalized predictors used by Kobak et al. (2020) \(n_{0}\) fixed and replace \({\mathbf{W}}\) in the training set \(\mathcal{D}_{(n)}\) by  \(\tilde{{\mathbf{W}}}=(n-n_{0})^{-1/2}\lambda_{w}^{1/2}{\mathbf{W}}\)\(\tilde{{\mathbf{W}}}=(n-n_{0})^{-1/2}\lambda_{w}^{1/2}{\mathbf{W}}\) . Then we can show that \(\|\hat{\boldsymbol{\beta}}_{(n),\lambda}-\hat{\boldsymbol{\beta}}_{\lambda+ \lambda_{w}}\|=O_{p}(n^{-1/2})\). The optimal ridge parameter in the approximating ridge regression estimator is
+ \(\lambda_{opt}=\|{\mbox{\boldmath$\beta$}}_{0}\|^{-2}d_{0}\sigma^{2}-\lambda_{w}\) which can also be zero or negative, but does not explicitly depend on \(n\). Figure 6 shows empirically that the optimal \(\lambda\) should depend on \(n\), as shown in our theorem. 
+
+Theorem 3.5 does not hold for sequence I because the noise predictors are independent 
+
+## Data Application 
+
+We used publicly available data from the high-density rice array (HDRA, featuring 1,568 The genotype (allele frequencies) and phenotype (average grain length) data can be downloaded from the Rice Diversity database (http://www.ricediversity.org). We emphasize that our objective is not to reanalyze the dataset but to show that double descent occurs in high-dimensional real-world data. 
+
+We reduced the dataset to 332 accessions by only including those from the indica subpopulation with available phenotypic data. We specifically focused on SNPs located on chromosome-3 because a functional SNP in the GS3 gene on rice chromosome-3 was found from our analysis if the call rate was less than 95% and the minor allele frequency (MAF) was less than 5%. We highlight the fact that the covariates are non-normal and exhibit high correlation with many instances of perfect correlation due to linkage disequilibrium: 
+
+To reduce the high multicollinearity, we selected every fifth marker to produce a subset of 1,867 markers in our analysis. None of the SNPs has more than 5% missing values, and 

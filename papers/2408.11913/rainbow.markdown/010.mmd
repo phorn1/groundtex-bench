@@ -1,0 +1,35 @@
+where 
+
+\[\delta_{B}=\begin{bmatrix}d^{2}(B(t),B(t_{1}))\\ \vdots\\ d^{2}(B(t),B(t_{n}))\end{bmatrix}\] (38)  
+
+and 
+
+\[\delta_{\mu}=\frac{1}{n}\sum_{\ell=1}^{n}\begin{bmatrix}d^{2}(B(t_{1}),B(t_{ \ell}))\\ \vdots\\ d^{2}(B(t_{n}),B(t_{\ell}))\end{bmatrix}.\] (39)  
+
+We use the unnormalized Laplacian network distance, denoted by \(d_{L}\), as \(d\) [24, 25]. The Laplacian matrix \(L(t)\)of the tie-decay network at time
+ \(t\) is defined as \(L(t)\equiv\tilde{D}(t)-B(t)\), where
+ \(\tilde{D}(t)\)\(\tilde{D}(t)\)is the diagonal matrix
+ whose \(i\)th diagonal entry is \(\sum_{j=1}^{N}b_{ij}(t)\). We obtain
+ 
+
+\[d_{L}\left(B(t_{\ell}),B(t_{\ell^{\prime}})\right)=\sqrt{\sum_{k^{\prime}=1}^{ N}\left[\rho_{k^{\prime}}(L(t_{\ell}))-\rho_{k^{\prime}}(L(t_{\ell^{\prime}})) \right]^{2}},\] (40)  
+
+where \(\rho_{k^{\prime}}\) is the \(k^{\prime}\)th smallest eigenvalue of the matrix in the argument [45–47]. One can replace \(\sum_{k^{\prime}=1}^{N}\)by \(\sum_{k^{\prime}=2}^{N}\)\(0\).
+ 
+
+#### Goodness of embedding We evaluate the goodness of network embedding using two criteria. The first criterion stands on the fact that the MDS preserves the pairwise distances between the points in \(S\) in the Euclidean space if and only if matrix 
+
+\(D=-\frac{1}{2}H_{n}\Delta H_{n}\) is positive semi-definite [48, 49]. Therefore, as goodness of fit, we use the ratio of the \(\omega\) largest positive eigenvalues over the sum of the absolute values of all eigenvalues [50], i.e., 
+
+\[g=\frac{\sum_{\ell=1}^{\omega}\lambda_{\ell}}{\sum_{ \ell^{\prime}=1}^{n}\left|\lambda_{\ell^{\prime}}\right|},\] (41)  
+
+where \(\lambda_{1}>\cdots>\lambda_{n}\) are the eigenvalues of \(D\), and we have assumed that \(D\) possesses at least \(\omega\) positive eigenvalues. Index \(g\)\(0\)to
+ \(1\). A larger
+ \(g\) value suggests better embedding. 
+
+The second criterion is the normalized stress function [50, 51] defined by 
+
+\[\theta=\sqrt{\frac{\sum_{\ell=1}^{n}\sum_{\ell^{\prime}=1}^{\ell- 1}\left[d(x_{\ell^{\prime}},x_{\ell})-\left|\psi(x_{\ell^{\prime}})-\psi(x_{ \ell})\right|_{2}\right]^{2}}{\sum_{\ell=1}^{n}\sum_{\ell^{\prime }=1}^{\ell-1}d^{2}(x_{\ell^{\prime}},x_{\ell})}},\] (42)  
+
+where \(\left|\psi(x_{\ell^{\prime}})-\psi(x_{\ell})\right|_{2}\) is the Euclidean distance in \(\mathbb{R}^{\omega}\). One obtains a smaller \(\theta\) if the embedding better preserves the distance between pairs of data points in the original space. A guideline of acceptable \(\theta\) values is \(\theta<0.15\).
+ 

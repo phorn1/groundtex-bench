@@ -1,0 +1,17 @@
+# Play to the Score: Stage-Guided Dynamic Multi-Sensory Fusion for Robotic Manipulation
+
+Ruoxuan Feng<sup>1</sup> Di Hu<sup>1,\*</sup> Wenke Ma<sup>2</sup> Xuelong Li<sup>3</sup> <sup>1</sup>Gaoling School of Artificial Intelligence, Renmin University of China <sup>2</sup>Shenzhen Taobotics Co., Ltd. <sup>3</sup>Institute of Artificial Intelligence (TeleAI), China Telecom {fengruoxuan, dihu}@ruc.edu.cn, wenke@taobotics.com, xuelong\_li@ieee.org
+
+Abstract: Humans possess a remarkable talent for flexibly alternating to different senses when interacting with the environment. Picture a chef skillfully gauging the timing of ingredient additions and controlling the heat according to the colors, sounds, and aromas, seamlessly navigating through every stage of the complex cooking process. This ability is founded upon a thorough comprehension of task stages, as achieving the sub-goal within each stage can necessitate the utilization of different senses. In order to endow robots with similar ability, we incorporate the task stages divided by sub-goals into the imitation learning process to accordingly guide dynamic multi-sensory fusion. We propose MS-Bot, a stage-guided dynamic multi-sensory fusion method with coarse-to-fine stage understanding, which dynamically adjusts the priority of modalities based on the fine-grained state within the predicted current stage. We train a robot system equipped with visual, auditory, and tactile sensors to accomplish challenging robotic manipulation tasks: pouring and peg insertion with keyway. Experimental results indicate that our approach enables more effective and explainable dynamic fusion, aligning more closely with the human fusion process than existing methods. The code and demos can be found at https://gewu-lab.github.io/MS-Bot/.
+
+Keywords: Multi-Sensory, Robotic Manipulation, Multi-Stage
+
+## 1 Introduction
+
+Humans are blessed with the ability to flexibly use various sensors to perceive and interact with the world. Over the years, endowing robots with this potent capability has remained a dream for humanity. Fortunately, with the advancement of computing devices and sensors [1, 2], building a multi-sensory robot system to assist humans has gradually become achievable. We have witnessed the emergence of some exciting multi-sensory robots, such as Optimus [3] and Figure 01 [4].
+
+One challenge in tasks that robots assist humans with is the complex object manipulation task, which requires achieving a series of sub-goals. These sub-goals naturally divide a complex task into multiple stages. Many efforts attempt to make models comprehend these task stages, whether through hierarchical learning [5, 6, 7] or employing LLMs [8, 9, 10]. However, when incorporated into multi-sensory robots, this challenge becomes more profound. We need to not only understand the stages themselves but also rethink multi-sensory fusion from the fresh perspective of task stages.
+
+\* Corresponding author. “Play to the score” is slang for adjusting actions to fit current circumstances.
+
+8th Conference on Robot Learning (CoRL 2024), Munich, Germany.

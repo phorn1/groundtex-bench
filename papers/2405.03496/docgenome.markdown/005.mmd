@@ -1,0 +1,29 @@
+ for $\gamma$ spanning $\mathbb{R}_+$. Traditional optimization problems of this form are known to suffer from time inconsistency due to the variance term. To address this issue, we adopt very close but alternative objective functions that penalize risk. In Eq.~\eqref{PnL}, risk originates from two main sources: the stochastic nature of trade arrivals and price fluctuations. Existing literature on market making (such as \cite{gueant2017optimal} or more recently \cite{barzykin2021market}) suggests that price risk is the dominant factor. Consequently, our subsequent analysis focuses on mitigating price risk. To work with a time-consistent objective function, we replace the variance of $\Pi_T$ in the original optimization problems with the quadratic variation of $\int_0^T (q^1_t-q^1_0) dS_t$, i.e., $\int\limits_{0}^{T} (q_t^1 - q_0^1)^2 d\langle S_t \rangle$. This modification leads to the following objective functions (for $\gamma \ge 0$):
+
+
+\begin{align*}
+\mathbb{E}\Bigg[&\int\limits_{0}^{T}\Bigg\lbrace \int_{z \in \mathbb R_+^*} \Big(z\delta^{0,1}(t,z)  \Lambda^{0,1}(t,z,\delta^{0,1}(t,z))\mathds{1}_{\{q^1_{t-}\ge \frac{z}{S_t}\}}+z\delta^{1,0}(t,z)  \Lambda^{1,0}(t,z,\delta^{1,0}(t,z))\mathds{1}_{\{q^0_{t-}\ge z\}}  \Big)m(dz)\Bigg\rbrace dt\nonumber\\
+& + \int\limits_{0}^{T} (q_t^1 - q_0^1)dS_t - \frac \gamma 2 \int\limits_{0}^{T} (q_t^1 - q_0^1)^2 d\langle S_t \rangle  \Bigg].
+\end{align*}
+
+In the presence of the penalty term $\frac{\gamma}{2} \int\limits_{0}^{T} (q_t^1 - q_0^1)^2 d\langle S_t \rangle$ -- at least for $\gamma > 0$ -- the market making strategy is naturally inclined to adjust prices such that the reserves remain close to their initial values. Therefore, it is justified, following the approach by \cite{bergault2022automated}, to simplify the problem by omitting the indicator functions.\footnote{In practical applications, requests that would deplete the reserves on one side of the pool can simply be prohibited.} This removal of indicator functions also reduces the dimensionality of the problem, as it decreases the number of state variables required. The stochastic optimal control problems are then formulated (for $\gamma \ge 0$) as follows:
+
+
+\footnote{In practical applications, requests that would deplete the reserves on one side of the pool can simply be prohibited.}
+
+\begin{align}
+\sup_{\left(\delta^{0,1},\delta^{1,0}\right) \in \mathcal A}&\mathbb{E}\Bigg[\int\limits_{0}^{T}\Bigg\lbrace \int_{z \in \mathbb R_+^*} \Big(z\delta^{0,1}(t,z)  \Lambda^{0,1}(t,z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)  \Lambda^{1,0}(t,z,\delta^{1,0}(t,z))  \Big)m(dz)\Bigg\rbrace dt\nonumber\\
+& \quad + \int\limits_{0}^{T} (q_t^1 - q_0^1)dS_t - \frac \gamma 2 \int\limits_{0}^{T} (q_t^1 - q_0^1)^2 d\langle S_t \rangle  \Bigg].\label{sto_opt_cont}
+\end{align}
+
+The nature and dimensionality of the stochastic optimal control problems \eqref{sto_opt_cont} are influenced by two types of assumptions: (i) assumptions regarding the dynamics of $(S_t)_t$, and (ii) assumptions concerning the dynamics of liquidity, specifically $(\lambda^{0,1}_t)_t$ and $(\lambda^{1,0}_t)_t$. Section 3 is dedicated to discussing models for the dynamics of~$(S_t)_t$. In Section 4, we explore dynamic models for liquidity.
+
+\section{Efficient market making strategies with advanced price models}
+
+\subsection{Introduction}
+
+The recent paper \cite{bergault2022automated} introduces efficient price-aware market making strategies within a framework assuming constant liquidity and log-normal price distributions. In this section, we retain the assumption of constant liquidity, meaning that $\lambda_t^{0,1} = \lambda^{0,1}$ and $\lambda_t^{1,0} = \lambda^{1,0}$ are held constant,\footnote{Throughout Section \ref{sec_prices}, we omit the time variable in the intensity functions $\Lambda^{0,1}$ and $\Lambda^{1,0}$.} but we broaden our analysis to include models beyond log-normal price distributions. To effectively integrate a dynamic price model into our optimal control framework and avoid the curse of dimensionality, it is crucial to employ continuous-time price models that are both Markovian and low-dimensional.\\
+
+\footnote{Throughout Section \ref{sec_prices}, we omit the time variable in the intensity functions $\Lambda^{0,1}$ and $\Lambda^{1,0}$.}
+
+In the field of derivatives pricing, the Heston model is among the most well-known stochastic volatility models. It employs a Cox-Ingersoll-Ross (CIR) process to model the square of the volatility. This model has been further extended to incorporate jumps in price dynamics, resulting in what is commonly referred to as the Heston-Bates model. In Section~\ref{subHB}, we explore the stochastic optimal control problems \eqref{sto_opt_cont} within the context of Heston-Bates price dynamics. Another seminal model in the option pricing literature is the Stein-Stein model, which uses an Ornstein-Uhlenbeck process to model volatility. Section~\ref{subSSJ} examines the stochastic optimal control problems \eqref{sto_opt_cont} within the Stein-Stein framework, specifically in its Schöbel and Zhu extension \cite{schobel1999stochastic}, to which we have added jumps. In addition to models from the derivatives pricing literature, continuous-time models have also been proposed in the market microstructure literature. Section~\ref{subH} examines the stochastic optimal control problems \eqref{sto_opt_cont} within the framework of a Hawkes model for price dynamics. Section~\ref{subZH} proposes an extension with Z-Hawkes processes following a microstructural model proposed in \cite{ZH}.\\

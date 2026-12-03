@@ -1,0 +1,46 @@
+To estimate $R^{2}_{\mathrm{Bayes}}(\tilde{\bb}, \btheta|\by,\bX)$, we can generate  samples $(\tilde{\bb}_{1}, \btheta_1), \ldots, (\tilde{\bb}_{L}, \btheta_{L}) \, \sim\, \pi(\tilde{\bb}, \btheta|\bX, \by)$ from the posterior distribution~\eqref{eq:posteiordens} to obtain corresponding samples $R^{2}_{\mathrm{Bayes}}(\tilde{\bb}_l, \btheta_l|\by, \bX)$, $l = 1, \ldots, L$. These samples can then be used to approximate the distribution or specific properties (such as the mean) of $R^{2}_{\mathrm{Bayes}}(\tilde{\bb}, \btheta|\by,\bX)$,  which is a standard approach in Bayesian statistical inference.
+
+\section{Partial R-squared}
+
+As proposed by \cite{nakagawa2013general} and \cite{jaeger2017r}, comparing a reduced model that includes either only fixed or only random effects with the full model that consists of both can serve as a basis for defining partial or marginal metrics of goodness of fitting.
+However, the same idea can also be extended to compare any reduced model that is a simpler version of the full model by leaving out specific fixed effects, random effects or smooth terms. For example, by excluding the random effects and smoothing terms from the conditional mean~\eqref{eq:condmean}, we obtain the reduced model
+
+
+\[
+  \mu_0(\bx_i, \bbeta) = g^{-1}\left( \eta_0(\bx_i, \bbeta)\right)
+\]
+
+
+with $\eta_0(\bx_i, \bbeta) = \bx_{i,1}^{\Tr} \bbeta$.
+
+Similar to the concept defined for linear models, we define the partial (also known as marginal or Type III) sum of squares for the terms in the full model that have been excluded in the reduced model.
+This is defined as the conditional expected difference between the residual sum of squares of the full model and that of the reduced model; i.e., (see \autoref{sec:partialdecomp})
+
+
+\begin{align}
+  \widetilde{\mathrm{ESS}}_{1} & (\tilde{\bb}, \btheta | \bX) =  \widetilde{\mathrm{RSS}}_0(\tilde{\bb}, \btheta | \by, \bX) - \widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta | \by, \bX) \label{eq:ssresreduced} \\
+  &= \nonumber \sum_{i=1}^{n} \left( \left( \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_i, \bbeta) \right) - \frac{1}{n} \sum_{j=1}^{n} \left( \mu(\bx_j, \bbeta, \tilde{\bb}, \bgamma) - \mu_0(\bx_j, \bbeta) \right) \right)^2.
+\end{align}
+
+
+Here, $\widetilde{\mathrm{ESS}}_{1}(\tilde{\bb}, \btheta | \bX)$ represents the variation attributable solely to the difference between the full and reduced models.
+In other words, $\widetilde{\mathrm{ESS}}_{1}(\tilde{\bb}, \btheta | \bX)$ can be interpreted as the sum of squares of deviation for including excluded terms (i.e., random effect) in the reduced model.
+
+Equation \eqref{eq:ssresreduced} implies that the posterior predictive residual sum of squares for the reduced model, $\widetilde{\mathrm{RSS}}_0(\tilde{\bb}, \btheta | \by, \bX)$, can be decomposed into two non-negative components:
+
+
+\begin{itemize}
+ \item one component, $\widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta | \by, \bX)$, is the posterior predictive residual sum of squares for the full model, and
+ \item the other component, $\widetilde{\mathrm{ESS}}_{1}(\tilde{\bb}, \btheta |  \bX)$, captures the sum of squared deviations caused by the inclusion of excluded terms in the reduced model.
+\end{itemize}
+
+
+Thus, the ratio
+
+
+\[
+  \frac{\widetilde{\mathrm{ESS}}_{1}(\tilde{\bb}, \btheta |  \bX)}{ \widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta | \by, \bX) + \widetilde{\mathrm{ESS}}_{1}(\tilde{\bb}, \btheta |  \bX) }
+\]
+
+
+represents the amount of total posterior predictive variation not explained by the reduced model that can be attributed to the excluded terms from the full model. This ratio can be considered as a partial Bayesian $R^{2}$ to quantify the contribution of the excluded terms.

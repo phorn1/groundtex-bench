@@ -1,0 +1,39 @@
+A NOTE ON THE MULTIPLICITY OF EIGENVALUES 7
+
+generates R<sup>3</sup>. Let us suppose, by contradiction, that there exists a \(v=(v_1,v_2,v_3)\neq 0\) which is orthogonal to all \(\gamma(b)\). Thus it holds
+
+\(0=v_1\int_\Omega b\varphi_1^2+v_2\int_\Omega b\varphi_2^2+v_3\int_\Omega b\varphi_1\varphi_2=\int_\Omega b(v_1\varphi_1^2+v_2\varphi_2^2+v_3\varphi_1\varphi_2)\)
+
+for all \(b\in C^1\). This would imply \(v_1\varphi_1^2+v_2\varphi_2^2+v_3\varphi_1\varphi_2=0\) almost everywhere on \(\Omega\). At this point showing that \(\left\{\varphi_i\varphi_j\right\}_{ij=1,2}\) are independent as functions on \(\Omega\), ends the proof. We follow the strategy of Micheletti Lupo [9], using as a crucial tool the following result ([4, Teorema 1.4]).
+
+**Lemma 5.1.** _Let_ \(u\in D^{s,2}(\mathbb{R}^n)\) _be a weak solution to (2) or (3) in a bounded domain_ \(\Omega\) _with_ \(s\in(0,1)\) _with a_(_x_) a _C_<sup>1</sup> function. _If_ \(u\equiv 0\) _on a set_ \(E\subset\Omega\) _of positive measure, then_ \(u\equiv 0\) _in_ \(\Omega\)_._
+
+Let us set \(\tau=\varphi_1\) and \(t=\varphi_2\), to simplify notation. We know that \(\tau\) and _t_ are independent functions on \(\Omega\). So also \(\tau^2\) and \(\tau t\), \(\tau t\) are _t_<sup>2</sup> are. We want to rule out that, for some \(A,B\in\mathbb{R}\),
+
+\(\tau^2=At^2+B\tau t.\) (10)
+
+By Lemma 5.1 the an eigenvalue vanish at most on a zero measure set on \(\Omega\). If _x_ is such \(\tau(x)\neq 0\) we can divide (10) by \(\tau^2\) and solve, obtaining
+
+\(\frac{t}{\tau}=\left\{\begin{array}{ c }
+c_1:=\frac{-B+\sqrt{B^2+4A}}{2} \\
+c_2:=\frac{-B-\sqrt{B^2+4A}}{2}
+\end{array}\right..\)
+
+So, there exists a set \(E\subset\Omega\) such that
+
+\(t=\left\{\begin{array}{ c c }
+c_1\tau & \text{on}E \\
+c_2\tau & \text{on}\Omega\backslash E
+\end{array}\right..\)
+
+At least one set between _E_ and \(\Omega\backslash E\) has positive measure. So, we can suppose that _E_ has it. At this point we construct an eigenfunction \(\varphi_2-c_1\varphi_1\) which is zero on _E_. This contradicts Lemma 5.1 , so \(\varphi_1^2,\varphi_2^2\) and \(\varphi_1\varphi_2\) are independent as functions on \(\Omega\) and we had completed the proof.
+
+## 6. Proof of Theorem 1.2
+
+As anticipated in the introduction, we consider a perturbed domain as \(\Omega_\psi:=(I+\psi)\Omega,\) with \(\psi\in C^1(\mathbb{R}^n,\mathbb{R}^n)\), \(\|\psi\|_{C^1}\) small enough to ensure that \((I+\psi)\) is invertible. We denote \(J_\psi\) as the Jacobian determinant of the mapping \(I+\psi\).
+
+By the change of variables given by the mapping \((I+\psi)\), and denoted \(\tilde{u}(\xi):=u(\xi+\psi(\xi))\), we obtain the bilinear form \(\mathcal{B}_s^\psi\) on \(\mathcal{H}_0^s(\Omega)\) defined in the following formula:
+
+\(\mathcal{E}_s^{\Omega_\psi}(u,v)=\frac{1}{2}\int_{\mathbb{R}^n}\int_{\mathbb{R}^n}\frac{(u(x)-u(y))(v(x)-v(y))}{|x-y|^{n+2s}}dxdy\)<br>
+\(=\frac{1}{2}\int_{\mathbb{R}^n}\int_{\mathbb{R}^n}\frac{(\tilde{u}(\xi)-\tilde{u}(\eta))(\tilde{v}(\xi)-\tilde{v}(\eta))}{|\xi-\eta+\psi(\xi)-\psi(\eta)|^{n+2s}}J_\psi(\xi)J_\psi(\eta)d\xi d\eta\)<br>
+\(=:\frac{1}{2}\mathcal{B}_s^\psi(\tilde{u},\tilde{v}).\) (11)

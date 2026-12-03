@@ -1,0 +1,129 @@
+{
+  "markdown": "out/papers/2304.05609/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 10,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "\"non- equilibrium\" has a stray space after the hyphen, a line-break artifact. The page reads \"non-equilibrium\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The § author footnote marker is split off from \"Sashideep Gutti\" into its own paragraph, as a raw \\mathsection LaTeX superscript."
+        }
+      ],
+      "analysis": "The title, authors, affiliation, date, abstract and both columns of the introduction match the page in content and reading order. The footnotes are included. One whitespace artifact: the page's \"non-equilibrium\" (hyphenated at a line break) appears as \"non- equilibrium\". The § author marker is rendered as \\(^\\mathsection\\) and sits on its own line instead of directly after \"Gutti\", which is a minor formatting oddity.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The name 'Hayward' is misspelled as 'Hawyard' in 'Kodama-Hawyard surface gravity' (FLRW sentence). The page reads 'Kodama-Hayward'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The name 'Hayward' is misspelled as 'Hawyard' in 'trapping gravity by Hawyard [3]'. The page reads 'Hayward'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all the paragraphs, the section heading, and equations (1)–(4). The text matches the page except for two misspellings of the name Hayward. In the FLRW sentence the extraction has 'Kodama-Hawyard surface gravity', where the page has 'Kodama-Hayward'. In the last paragraph it has 'trapping gravity by Hawyard [3]', where the page has 'Hayward'. The equations are correct. Stray spaces after hyphens ('Friedmann- Lemaitre', 'energy- momentum') are minor line-break artifacts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Lie derivative symbol (script L) is rendered as the invalid LaTeX token '\\unknown' in eqs. (8), (9), (10), (11), (12) and (14), so these formulas are garbled."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order, covering the left column and then the right. The text and equations (5)-(18) match the page, including the signs and the (n=D-2) and k values. The one defect is the Lie derivative symbol. The page shows a script £ (\\mathcal{L}), but the extraction writes the invalid command \\unknown in eqs. (8)-(12) and (14). This corrupts those formulas.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Lie derivative symbol (script L) in equations 19 and 20 is rendered as the invalid LaTeX command '\\unknown_k' / '\\unknown_l' instead of \\mathcal{L}_k / \\mathcal{L}_l (or similar)."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order, covering the left column and then the right column. Equations 19–24 and the unnumbered R_critical equation match the page, and so does the prose. The page's own typo 'timeline' is preserved. The one defect is in equations 19 and 20. The page shows the script-L Lie derivative symbol, but the extraction writes it as the invalid LaTeX command '\\unknown_k' and '\\unknown_l'. This garbles the operator and the subscripts. The page also shows the ingoing derivative with subscript l, which the extraction has as '_l'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, both columns in reading order. The text, equations 25–35 and the subsection heading all match. The page's equation 27 and the extraction's equation 27 have the same terms and signs. Equation 35 matches. The wording around the equations matches, including the unmatched parenthesis after 'using equations 67 and 68'. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation (36) contains the garbled token \"\\unknown_l\" in place of the Lie derivative symbol \\mathcal{L}_l."
+        }
+      ],
+      "analysis": "I compared the extraction with the page section by section. The prose, headings, and equations (37)–(45) match the page. The one exception is equation (36). The page shows the Lie derivative \\mathcal{L}_l in the second form of κ_H. The extraction renders it as \"\\unknown_l\", which is not valid LaTeX and does not represent the symbol.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The word \"definite\" appears as \"defi nite\". The line-break hyphen was removed and replaced with a space, which splits the word."
+        }
+      ],
+      "analysis": "I compared the extraction with the page and found it matches almost everywhere. That covers equations (46)–(57), the section headings, the paragraphs, and the reading order. The one defect is in the paragraph after (51). The page breaks \"definite\" across a line as \"defi-nite\", and the extraction renders it as \"defi nite\", with a stray space where the line-break hyphen was.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In the G22 equation, `\\sigma^\\prime^2` is a double superscript and will not render as σ'^2. It should be `\\sigma'^2`."
+        }
+      ],
+      "analysis": "I compared the Conclusions text, the Appendix text and equations (58)–(64), and the unnumbered G22 equation against the page. The prose matches the page, including the equation references (32), (34), (37), (38), (49) and (52). The extraction has the stress-tensor components, the Bianchi relations (59) and (60), and the Einstein equations (61)–(64) in the same order as the page. The G22 equation has no number on the page, and none appears in the extraction. The only fault is in the G22 equation. The extraction writes `\\sigma^\\prime^2`, which is a double superscript and invalid LaTeX. The page shows σ'^2. Nothing is missing or spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [12] is split by a paragraph break before 'Sep 1996.', although it is one continuous reference on the page."
+        }
+      ],
+      "analysis": "The equations (65)-(70) match the page: the terms, signs, dots, primes and equation numbers agree. The body text and all 19 references are present and in the right order. The extraction reads the left column first and then the right column. Reference 10 is split across the column break, which is acceptable. Reference 12 has a blank line before 'Sep 1996.' even though it is a single reference in one column, so the reference is wrongly split. This is a small whitespace artifact.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

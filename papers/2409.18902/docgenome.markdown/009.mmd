@@ -1,0 +1,52 @@
+\begin{abstract}
+We study the extended root polytope associated to a directed graph. We show that under the operations of deletion and contraction of an edge of the digraph, none of the coefficients of the $h^*$-polynomial of its associated lattice polytope will increase.
+\end{abstract}
+
+Now we have to deal with the case if $T\notin \tree(D,\sigma)$. That means that for some $f\notin T$, $f\in \sigma(C(T,f))^-$. Let again $\mathbf{p}=\sum_{e\in T}\lambda_e \mathbf{x}_e + \lambda_0 \cdot \mathbf{0}$.
+We employ the same trick as before, that is, let $\lambda_f = 0$, and take the combination 
+
+
+\begin{multline*}
+\mathbf{p}= \sum_{e\in T-C(T,f)} \lambda_e \mathbf{x}_e + \sum_{e\in \sigma(C(T,f))^+}(\lambda_e-\varepsilon)\mathbf{x_e} + \sum_{e\in \sigma(C(T,f))^-}(\lambda_e+\varepsilon)\mathbf{x_e}\\ +(\lambda_0 + (|\sigma(C(T,f))^+|-|\sigma(C(T,f))^-|)\varepsilon)\cdot\mathbf{0},
+\end{multline*}
+
+
+where $\varepsilon =\arg\min\{\lambda_e \mid e\in \sigma(C(T,f))^+ \}$. Since $\sigma$ is long arc positive, $|\sigma(C(T,f))^+|-|\sigma(C(T,f))^-|\geq 0$, thus, the new combination is again a convex combination.
+As $f\in \sigma(C(T,f))^-$ by assumption, the coefficient of some $g\in \sigma(C(T,f))^+$ is 0 in the new convex combination, while the coefficient of $f$ might become positive. Hence we can take $T'=T-g+f$. Now let us show that in a well-defined sense, we improved our solution.
+
+Since $\sigma$ is acyclic, by Proposition \ref{prop:acycl_signature_char}, there exists a weight function $w$ such that $\sigma= \cir^w$. Let $\mathrm{value}(T,p)=\sum_{e\in E} \lambda_e w(e)$. Then 
+
+
+\begin{align*}
+\mathrm{value}(T',p) & =  \mathrm{value}(T,p)-\varepsilon \cdot[ w(\sigma(C(T,f))^+)-w(\sigma(C(T,f))^-)] \\
+& < \mathrm{value}(T,p),
+\end{align*}
+
+
+where $w(\sigma(C(T,f))^+)-w(\sigma(C(T,f))^-)>0$ follows from the definition of $\cir^w=\sigma$.
+This means that if there is any $f\notin T$ such that $f\in \sigma(C(T,f))^-$, then we can get another tree $T'$ such that $\mathbf{p}\in\tcQ_{T'}$ and $\mathrm{value}(T',p)<\mathrm{value}(T,p)$. As there are finitely many trees, we cannot continue this indefinitely, which means that there is a tree $T$ such that $T\in \tree(D,\sigma)$ and $\mathbf{p}\in\tcQ_T$.
+
+
+We note that one could also deduce the previous result from the flat case (discussed in \cite{LiPostnikov}) by embedding each generator of the extended root polytope to one higher dimension, with last coordinate equal to $1$, and setting the weight of $0$ to be a negative number with absolute value an order of magnitude larger than the other vectors.
+
+\section{Proof of Theorem \ref{thm:h_of_contraction}}
+
+Now we are ready to prove our main theorem. 
+
+
+By Claim \ref{cl:loop_and_parallel_edge} we can suppose that $D$ does not have any loops and parallel edges.
+
+We will use Theorem \ref{thm:interior_poly_fixed_order} and the dissecting tree sets discussed in Section \ref{sec:cycle_signa_and_triang} to compare the $h^*$-polynomials of $\tcQ_D$ and $\tcQ_{D/e}$.
+
+First, let's have a formula for $h^*_D$.
+To use Theorem \ref{thm:interior_poly_fixed_order}, we need to specify an ordering of the edges of $D$, and we need to fix a dissecting tree set for $D$.
+
+Let us choose an ordering of the edges of $D$ such that $e$ is the minimal element in the ordering. Let $\pi\colon E\to \{1, \dots , |E|\}$ be the position of each edge in the ordering, that is, if the ordering is $e < e_2 < \dots 
+< e_{|E|}$, then $\pi(e)=1$, and for $i\geq 2$, $\pi(e_i)=i$.
+
+Let's turn to the dissection.
+To choose a dissection (more precisely, a triangulation) of $\tcQ_G$, we will also use $\pi$. More precisely,  we define the following weight function on $E$: For $f\in E$, let $w(f)=1- 2^{-\pi(f)-1}$.
+Notice that $w$ is generic.
+Moreover, notice that for any $F\subseteq E$, $|F|-\frac{1}{2} \leq \sum_{f\in F} w(f) \leq |F|$.
+
+Take $\sigma=\cir^w$ as in Definition \ref{def:signature_from_weight}, and let $\mathcal{T}:=\tree(D,\sigma)$.

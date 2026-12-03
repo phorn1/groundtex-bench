@@ -1,0 +1,31 @@
+### 3.2 Pairwise loss
+
+While the unsupervised perturbation consistency adapts the model to the target domain without source supervision, there is no way to directly assess the quality and accuracy of pseudo-labels $f(\mathbf{x}_u), f(\Tilde{\mathbf{x}}_{u,1})$ and $f(\Tilde{\mathbf{x}}_{u,2})$. Errors can accumulate during training as the network learns potentially incorrect target predictions. For that reason, we regularise the training process, leveraging a pairwise loss $\mathcal{L}^s_{\Sigma}$ in the source domain $D_S$. Specifically, for each source domain batch we sample image pairs $(\mathbf{x}_{s,1},\mathbf{x}_{s,2})$ along with their corresponding depth annotations $(\mathbf{y}_{s,1},\mathbf{y}_{s,2})$, and then compute the $\mathcal{L}_1$ distance between the sum of predictions and labels over a batch of size $N$:
+
+$$\hat{\mathbf{y}}_{s,1} = f(\mathbf{x}_{s,1}),\quad\hat{\mathbf{y}}_{s,2} = f(\mathbf{x}_{s,2})$$
+
+$$\hat{\mathbf{y}}_{\Sigma,s} = \hat{\mathbf{y}}_{s,1} + \hat{\mathbf{y}}_{s,2}$$
+
+$$\mathbf{y}_{\Sigma,s} = \mathbf{y}_{s,1}+\mathbf{y}_{s,2}$$
+
+$$\mathcal{L}_{\Sigma}^s = \sum_{i=1}^N||\mathbf{y}_{\Sigma,s,i} - \hat{\mathbf{y}}_{\Sigma,s,i}||_1.$$
+
+A key observation from our experiments is that the proposed pairwise source regularisation approach from the source domain labels requires using an extremely low learning rate for stable optimisation. Since already seen images are combined in new configurations during each summation, essentially, this approach ends up augmenting the training data online.
+
+### 3.3 Complete loss function
+
+In total, we propose a loss formulation that combines the multiple perturbation consistency constraints imposed on unlabelled target samples with the proposed summation-based pairwise loss computed on the labelled source samples. It is given by:
+
+$$\mathcal{L}_{total} = \frac{1}{2}\sum_i^{N}({\mathcal{L}^s_{\Sigma,i} + \mathcal{L}^u_{cons,i})\Big|_{r=2}}.$$
+
+where $N$ denotes the batch size. Additionally, we introduce the batch ratio hyperparameter $r=\frac{n_{supervised}}{n_{unsupervised}}$ to balance the amount of supervised vs. unsupervised training data. A ratio parameter $2$ indicates that twice as many supervised as unsupervised samples were used during one forward pass (an exact calculation of the total amount of samples in one forward pass with $N=12$ and $r=2$ is shown in the appendix, in Eq. 15). An ablation (see Table 4, in Sec. 4.3) examines various $r$ values, revealing a static value of 2 outperforms other schemes.
+
+### 3.4 Model Pretraining
+
+During model pre-training, images from one single batch are mixed with one another using CutMix (Yun et al., 2019) augmentations. This prevents the depth estimation model from relying too heavily on local image details, as it forces the model to consider information from different regions. We apply CutMix to all source samples $\mathbf{x}_s$ and their corresponding annotations $\mathbf{y}_s$ during pretraining. CutMix randomly combines two different images by cutting out a random patch from one image and replacing it with the same-sized patch from another image. The corresponding ground truth labels are also mixed in proportion to the area of the patches, defined by a hyperparameter $\alpha$. Fig. 3 illustrates this procedure for the virtual KITTI source dataset (Gaidon et al., 2016). We then compute the $\mathcal{L}_1$-distance between depth predictions of these augmented samples $\tilde{\mathbf{x}}_{cm,s}$ and their corresponding ground truth depth annotation $\tilde{\mathbf{y}}_{cm,s}$ over the batch of size $N$:
+
+$$\mathcal{L}^s = \sum_{i=1}^N ||f(\tilde{\mathbf{x}}_{cm,s,i}) - \tilde{\mathbf{y}}_{cm,s,i}||_1.$$
+
+## 4 Experiments
+
+We assess our method on two challenging benchmarks, one indoors and one outdoors. Afterwards, we conduct detailed ablation studies on each benchmark to analyse the importance of the different components in our approach.

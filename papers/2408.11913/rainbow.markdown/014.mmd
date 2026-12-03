@@ -1,0 +1,31 @@
+We show \(N_{\text{R}}(t)\)on the Hospital network in Fig. 5(b). Similar to Fig. 5(a),
+ \(N_{\text{R}}(t)\)roughly monotonically
+ decreases with \(h\). However, this tendency only loosely holds true for this network; the final size (i.e., \(\lim_{t\to\infty}N_{\text{R}}(t)\)) with
+ \(h=10^{3}\)(green line in Fig. 5(b)) is larger than that with \(h=400\)(yellow line).
+ 
+
+Prior research suggested that bursty nature of temporal networks can enhance epidemic spreading by having a higher frequency of short inter-event times and long inter-event times and a lower frequency of intermediately sized inter-event times compared to the Poisson process [54, 55]. This phenomenon is intuitively because an increased frequency of short inter-event times can enhance epidemic spreading. With spline tie-decay networks, one can compare impacts of different kernels with the same mean response delay and different standard deviation, \(\sigma\), of the response delay, as we did for the opinion dynamics model in section 3.3. The kernels with a larger \(\sigma\) imply that the impact of an event on the edge weight tends to be large at both short and long delay, generating a situation analogous to the case of bursty event sequences. 
+
+Motivated by this analogy, we compare epidemic spreading among the kernels shown in Fig. 4(d). Figures 5(c) and 5(d) show \(N_{\text{R}}(t)\)for the different kernels for the Primary School and Hospital networks,
+ respectively. We find that \(N_{\text{R}}(t)\)is not monotonic in terms of
+ \(\sigma\) for both networks. Therefore, the results shown in Fig. 5 as a whole suggest that the impact of the mean response delay (i.e., \(h\)) on epidemic dynamics is larger than that of the standard deviation of the response delay (i.e., \(\sigma\)). 
+
+## Discussion 
+
+We proposed the spline tie-decay network. Compared to its exponential counterpart, the spline tie-decay network enables continuity (more strongly, \(C^{1}\)-continuity) in the edge weight, which we suggest to be a practically useful property for downstream tasks such as network embedding. Our idea is to stitch a cubic polynomial and the exponential function to obtain a \(C^{1}\)-continuous kernel function. The thus obtained spline tie-decay network eliminates the need of tracking all the past event times and provides a computationally efficient algorithm to update the edge weight upon the arrival of any new event, which is a desirable feature shared with the exponential tie-decay network. 
+
+The spline kernel is the same as the exponential kernel at large \(t\). One may want to use kernel functions that decay more slowly than the exponential function. In a related vein, Hawkes processes with powerlaw decay functions have been used for modeling seismological data [15–17, 56], video viewing activity [57], predicting temporal patterns in a social media [36], and modeling the spread of information [37]. Tie-decay networks with such a power-law decaying kernel functions can be mimicked by a mixture of exponentially decaying kernel functions, regardless of whether or not we use spline functions to guarantee the \(C^{1}\)-continuity. One can realize a mixture of exponentials by giving the weight of edge
+ \((i,j)\)at time
+ \(t\)by \(b_{ij}(t)=w_{1}\tilde{b}_{1,ij}(t)+w_{2}\tilde{b}_{2,ij}(t)\), where
+ \(w_{1}+w_{2}=1\)and
+ \(\tilde{b}_{m,ij}(t)\)\(\tilde{b}_{m,ij}(t)\)(with
+ \(m\in\{1,2\}\)) obeys the exponential or spline tie-decay network with the exponential decay rate \(\alpha_{m}\). Then, kernel function \(\phi(t)\)is the weighted
+ average of two kernels with different exponential decay rates. It is known that a mixture of two, or a few, exponentially decaying functions can approximate a power-law decaying function over a reasonably long scale of interest [58–60]. Mixtures of infinitely many exponential functions can even create an exact power-law decaying function [61, 62]. Such a mixture of exponentials combined with the tie-decay network does not disrupt fast and memory-efficient nature of the online updating algorithm for \(b_{ij}(t)\). Therefore, the methods
+ presented in this article are applicable to the cases in which \(\phi(t)\)is a mixture of exponential or spline kernel
+ functions. 
+
+In addition to the variation of the kernel function in monotonically decaying part, or at large \(t\), extensions on the cubic spline polynomial part are possible. We proposed to use just one cubic polynomial covering \(t\in[0,h]\), i.e., a cubic spline with one panel. Alternatively, one can introduce more panels to cover
+ \([0,h]\).
+ In particular, for a fixed number \(q\), we first set
+ \(0<h_{1}<h_{2}<\cdots<h_{q}\equiv h\) and require \(\phi(h_{l})=k_{l}\)\((\geq 0)\)for all \(l\in\{1,\ldots,q\}\). Then, one can define a cubic spline polynomial with \(q\) panels supplied with preferred boundary conditions around \(t=0\)and
+ \(t=h\). By choosing the \(h_{l}\) and \(k_{l}\) values, one can customize the shape of the kernel function. Because we anyways need to track all the event times satisfying \(t-\tilde{t}_{\ell}<h\) to run the spline tie-decay network, using multiple panels for the spline part, which we have outlined here, does not essentially increase the computational or memory burden. By the same token, other types of splines can 

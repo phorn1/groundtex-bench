@@ -1,0 +1,72 @@
+
+We now consider the integral in \eqref{eq:RecConv2b}. By Lemma \ref{lem:gaussian_value}, the mapping $p \mapsto F^{-1}_{-\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t} }(p)$ is continuous for all $p \in (0,1)$. Therefore, from \eqref{conv:Weak123} follows pointwise convergence 
+
+
+$$
+F^{-1}_{-\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z_{\leq t}^n }(p) \to F^{-1}_{-\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t} }(p)
+$$
+
+
+for all $p \in (0,1)$. In particular, the convergence holds at the points $a, b \in (0,1)$. Therefore, using the fact that $p \mapsto F^{-1}_{-\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t} }(p)$ and $p \mapsto F^{-1}_{-\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t} }(p)$ are increasing, we can find $d > 0$, such that 
+
+
+$$
+c'' = \max \bigg(\Big|F^{-1}_{-\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t} }(a)\Big|, \Big|F^{-1}_{-\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t} }(b)\Big| \bigg) + d
+$$
+
+
+uniformly bounds the integrand, i.e.
+
+
+$$
+\Big|F^{-1}_{-\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t} }(p)\Big| \leq c''
+$$
+
+
+for all $p \in [a, b]$ and for all $n \in \N$. Hence, the bounded convergence theorem yields 
+
+
+\begin{align*}
+\int F^{-1}_{-\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z_{\leq t}^n }(p) \mu^2_t(dp) 
+\to \int F^{-1}_{-\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t} }(p) \mu^2_t(dp).
+\end{align*}
+
+
+Hence, we have shown {\bf CC($t$)} and the proof of the induction step is complete. 
+
+It remains to show convergence of $\cvfun^n_0$. By the continuous convergence of $(\cvfun^n_1)$ and the generalized continuous mapping theorem (\cite[Theorem 4.27]{Kallenberg-02}), it follows that $\calL(\cvfun^n_1(Z_1^n)) \weakly \calL(\cvfun_1(Z_1))$, where the limit is Gaussian (cf. Lemma \ref{lem:gaussian_value}). Therefore the convergence of 
+
+
+\begin{align*}
+\cvfun^n_0=
+\lambda_0\int F^{-1}_{\cvfun^n_{1}(Z^n_{1})}(p) \mu_0^1(dp)
+ + (1-\lambda_0)\int F^{-1}_{-\cvfun^n_{1}(Z^n_{1}) }(p) \mu_0^2(dp)
+\end{align*}
+
+
+follows from arguments completely analogous to those verifying the induction step. Lemma \ref{lem:gaussian_value} together with the variance decomposition 
+
+
+\begin{align*}
+\Var\bigg(\E\bigg[\sum_{v=u}^{T}X_v\mid Z_{\leq u}\bigg]\mid Z_{\leq u-1}\bigg)
+&=\Var\bigg(\sum_{v=u}^{T}X_v\mid Z_{\leq u-1}\bigg)\\
+&\quad-\E\bigg[\Var\bigg(\sum_{v=u}^{T}X_v\mid Z_{\leq u}\bigg)\mid Z_{\leq u-1}\bigg]\\
+&=\Var\bigg(\sum_{v=u}^{T}X_v\mid Z_{\leq u-1}\bigg)-\Var\bigg(\sum_{v=u}^{T}X_v\mid Z_{\leq u}\bigg)
+\end{align*}
+
+
+completes the proof.
+
+
+ 
+ The proofs is similar to the above proof of Theorem \ref{thm:convergentvaluations} assuming \eqref{eq:phialtmapping} and \eqref{eq:phinaltmapping}. 
+
+Fix $\mu_0, \dots, \mu_{T-1} \in \calP([0,1])'$.  
+Let $\crfun^n_T(z^n_{\leq T})=\sum_{s=1}^T x^n_s$ and $\cvfun^n_T(z^n_{\leq T})=\sum_{s=1}^T x^n_s$.  
+For $t=1,\dots,T-1$, define mappings $\crfun^n_t,\cvfun^n_t:\supp(\calL(Z^n_{\leq t}))\to \R$ by 
+
+
+\begin{align}
+\crfun^n_{t}(z^n_{\leq t})&=\int F^{-1}_{-\cvfun^n_{t+1}(Z^n_{\leq t+1})\mid Z^n_{\leq t}=z^n_{\leq t}}(p)\mu_t(dp),  \label{eq:ConvRisk3}  \\
+\cvfun^n_{t}(z^n_{\leq t})&=\crfun^n_{t}(z^n_{\leq t})-\gamma_t\E\Big[\Big(\big(\crfun^n_{t}(z^n_{\leq t})-\cvfun^n_{t+1}(Z^n_{\leq t+1})\big)^+\Big)^{\beta_t}\mid Z^n_{\leq t}=z^n_{\leq t}\Big]^{1/\beta_t}. \label{eq:ConvUtility3}
+\end{align}

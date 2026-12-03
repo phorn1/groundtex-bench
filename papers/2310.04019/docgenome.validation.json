@@ -1,0 +1,218 @@
+{
+  "markdown": "out/papers/2310.04019/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 19,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 3,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title 'XLO-II, a high-repetition rate x-ray laser oscillator', the authors (C. Pellegrini, A. Halavanau, A. Benediktovitch, U. Bergmann), their affiliations and the date are missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text after 'will open new' that is not on this page: 'research fields beyond the reach of the existing x-ray FELs. In particular, it will allow new research in x-ray quantum optics, interferometry, coherent imaging and other areas, where a well-defined phase ... is critical.' The page ends at 'will open new'."
+        }
+      ],
+      "analysis": "The abstract and introduction text match the page up to the last line, which ends 'will open new'. The extraction leaves out the title, the author list, the affiliations and the date at the top of the page. It also continues past the end of the page, with a final passage that is not visible on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('In the case that we study and present here ... with a spectral bandwidth ΔE/E ... will open new'). The page does not show it; its first words are 'research fields beyond the reach...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with a stray LaTeX fragment '\\end{figure}}}' and wraps the caption in a \\caption command with no figure environment. Neither appears on the page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'research fields beyond the reach of the existing x-ray FELs. In particular...'. The extraction starts with a longer passage ('In the case that we study and present here ... will open new') that belongs to page 1 and is not on this page. The remainder of that paragraph, the Figure 1 caption, and the following two paragraphs match the page text and citations. The caption comes before the body text it precedes, which is acceptable. The extraction ends with a stray '\\end{figure}}}' LaTeX fragment that is not on the page. The figure content is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a large amount of text that is not on this page. The page ends at 'pump pulse intensity in a'. Everything after that is spurious: '...solid copper foil of 25 μm thickness', the Gaussian pulse formulas, Rayleigh range, power density, and the Figure 2 discussion."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption and figure are at the top of the page, before Section 2. The extraction puts the caption after the Section 3 heading and the figure at the very end, which contradicts the page order."
+        }
+      ],
+      "analysis": "The page has the Figure 2 graphic and caption at the top. Below them are Section 2 and its paragraph, then the Section 3 heading and the first line of its paragraph. That line ends mid-sentence at 'pump pulse intensity in a'. The extraction has Section 2 and the Section 3 heading correct. Two problems remain. First, it places the caption after the Section 3 heading, although on the page it sits above Section 2, so the order is wrong. Second, it continues the Section 3 paragraph far past where the page stops. It adds the text about the 25 μm foil, the Gaussian pulse formulas, the Rayleigh range, power density and the Figure 2 discussion, which belong to the next page. It also ends with an includegraphics placeholder for the figure.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('Recent results in population inversion lasing in solid copper are shown in Fig. ... plotted as a function of the 9 keV pump pulse intensity in a solid copper foil of 25 μm thickness'). The page starts at 'solid copper foil of 25 μm thickness.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last visible words ('crystal reflectivity and') with 'cavity alignment. For instance, in the time interval between 0.5 to 1.2 μs, after about 14 revolutions, the loss is a factor of ten...'. This text is from the next page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray LaTeX fragment '\\end{figure}}}' appears at the end of the extraction and is not page content."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'solid copper foil of 25 μm thickness.' The extraction instead opens with the preceding sentence(s) from the previous page ('Recent results in population inversion lasing ... in a solid copper foil of 25 μm thickness'), which are not on this page. The page ends mid-sentence at 'Subsequent small losses are due to the crystal reflectivity and'. The extraction continues past that with 'cavity alignment. For instance, in the time interval between 0.5 to 1.2 μs...', which belongs to the next page. It also ends with a stray LaTeX fragment '\\end{figure}}}'. The middle content (equations, damage formulas, figure caption, and the paragraphs on the gain medium and cavity losses) matches the page. Citations and figure references appear as raw LaTeX commands, which is acceptable. The caption position is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph and a half from the previous page: 'The third important result ... less than 1%', and 'The large initial losses ... due to the crystal reflectivity and'. This text is not on page 5, which starts at 'cavity alignment.'",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with a paragraph from the next page, starting 'start with a 40 μJ, 9 keV pump pulse...' and ending '...instead of a silicon crystal.' The page cuts off at 'In the first amplification, we'. The extraction also joins the cut-off sentence to this text without a break.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'cavity alignment. For instance, ...' and ends mid-sentence at 'In the first amplification, we'. The extraction also includes text that is not on this page. At the start, it adds the whole paragraph about the 9.831 keV photon pulse (Margraf2023) and the opening of the next paragraph ('The large initial losses ... Subsequent small losses are due to the crystal reflectivity and'). At the end, it adds everything after 'In the first amplification, we', beginning 'start with a 40 μJ, 9 keV pump pulse...' and running to 'instead of a silicon crystal'. The rest matches the page: the Si(4,4,4) paragraph, the Section 4 heading and intro, the figure caption, and the 1 MHz paragraph. The figure is a placeholder, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page ('To design the system, we consider the case studied above ... In the first amplification, we'). The page starts at 'start with a 40 μJ, 9 keV pump pulse...'. This text appears to come from the previous page."
+        }
+      ],
+      "analysis": "The extraction matches the page from 'start with a 40 μJ' onward. The page's text begins mid-sentence at 'start with a 40 μJ, 9 keV pump pulse'. The extraction adds an opening passage that is not on this page: 'To design the system, we consider the case studied above ... we differentiate between the first time the pulse circulates the cavity and the subsequent times. In the first amplification, we'. That text presumably belongs to the previous page. The rest of the paragraphs, the section heading, the numbers and the formulas agree with the page. LaTeX markup such as \\ref, \\cite and \\subsection is an acceptable notation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Text after 'Operating the pump pulse with an energy of 40 μJ' is not on the page. This covers the rest of that sentence ('on target, the average LCLS-II HE ...'), the KB mirror and power-loss discussion, the 125 kHz / 48 mW performance statement, and the final two sentences on Table XLO-II and coherence. It is likely taken from the next page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The stray trailing '\\end{figure}}}' markup has no counterpart on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extracted paragraph ends with full sentences where the page's paragraph breaks off mid-sentence at '40 μJ'. The page's last line is therefore not represented as truncated.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The first part of the extraction matches the page: the opening line, the Figure 5 caption, Table 1 with its caption, and the paragraphs on the bi-focal cavity, losses and CRL. The \\subsection heading corresponds to '4.2 Projected performance'. The page's text stops mid-sentence at 'Operating the pump pulse with an energy of 40 μJ'. The extraction continues well beyond that point. It adds the rest of that sentence, the whole paragraph about KB mirrors, 100 W, 20 W, 125 kHz, 48 mW and Table \\ref{tab:XLO-II}, and a closing sentence about coherence. None of this appears on page 7. The extraction also ends with a stray '\\end{figure}}}'. The extraction renders the opening equation as 7.7×10^{-5}, while the page's first line reads '7.710^{-5}'. This is a typo on the page and is not worth reporting.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('If we had no limitation on the LCLS-II HE current... 40 μJ' and the start of the 'Operating the pump pulse' sentence), which is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page ('example, using the values of diamond crystal Bragg reflections... Depending on the experimental requirements...'). The page ends at 'For'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote text appears twice, once inline and once as a standalone block. The page shows it only once, at the bottom."
+        }
+      ],
+      "analysis": "The table and caption match the page. The extraction starts the body text with a paragraph that is not on this page. The page begins mid-sentence at 'on target, the average LCLS-II HE...', but the extraction adds 'If we had no limitation on the LCLS-II HE current... Operating the pump pulse with an energy of 40 μJ' before it. At the end, the page stops at 'For', but the extraction continues with 'example, using the values of diamond crystal Bragg reflections... Depending on the experimental requirements...', which belongs to the next page. The footnote is placed inline at the first reference and then repeated as a standalone block, so it appears twice. The remaining body text matches the page. The extraction does omit the 'Section' reference number, but that is a minor artifact of the \\ref macro.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the start of the 'It is important to note that the pulse profile... For' paragraph. This text is on the previous page, not this one.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the rest of the gain medium paragraph, from 'interval between pump pulses...' to 'during the oscillator operation'. This text is on the next page. The page ends at 'than the time'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The extraction ends with two duplicate Figure7.pdf includegraphics placeholders after the text. They are placed wrongly, since the figure appears at the top of the page. Fig. 6 gets no placeholder.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows Fig. 6 and Fig. 7 with captions, then a paragraph that begins mid-sentence at 'example, using the values of diamond crystal...', then a paragraph on photons per pulse, the heading '4.3 Gain medium of XLO-II', and the first lines of the next paragraph. That paragraph ends at 'The operation of XLO-II, where the cavity round trip time is much shorter than the time'. The extraction has the captions, the paragraph tail and the heading. It also contains a large amount of text that is not on this page. This includes the start of the 'It is important to note...' paragraph, up to 'For'. It also includes the rest of the gain medium paragraph, from 'interval between pump pulses' to 'during the oscillator operation', which belongs to the next page. The extraction ends with a duplicated Figure7 image placeholder, which is also spurious. Fig. 7 is the only figure with a bitmap, and Fig. 6 has no placeholder.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('As previously discussed \\cite{Alex2}, ... time interval between pump pulses,'). The page starts at 'interval between pump pulses, requires a new design'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The Conclusions paragraph continues past 'highly monochromatic' to the end of the paragraph. That text is not on this page, which cuts off after 'highly monochromatic'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure (the includegraphics line) comes after the Conclusions text instead of before the caption, which is the figure's position on the page. The caption is also placed before its figure."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'interval between pump pulses, requires a new design...'. The extraction adds a preceding passage ('As previously discussed \\cite{Alex2}... The operation of XLO-II, where the cavity round trip time is much shorter than the time interval between pump pulses,') that is not on this page. It comes from the previous page. The Conclusions paragraph is cut off on the page after 'highly monochromatic', but the extraction gives the whole paragraph, including text that belongs to the next page. The figure image is placed at the very end, after the Conclusions, although on the page it sits between the first paragraph and the caption. The caption is therefore separated from its figure and the order is wrong. The main body text otherwise matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The References section is missing. It has the heading and entries [1]-[8] (Raubenheimer, Halavanau, Rohringer, Yoneda, Kroll, Zhang, Doyle, etc.).",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction covers the opening paragraph and the acknowledgements. It omits the whole References section, which has 8 entries on the page. The acknowledgements heading appears as '\\section{Acknowledgements}' in LaTeX rather than a Markdown heading. That is acceptable as markup, though the section number 6 is not shown. The first paragraph and the acknowledgements text match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 11,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 11,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

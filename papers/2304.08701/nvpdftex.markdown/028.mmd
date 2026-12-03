@@ -1,0 +1,38 @@
+**_B_**=diag{_b_<sub>1</sub>_,...,b<sub>n</sub>_} for \(\mathbf{b}=(b_1,\dots,b_n)'\in[0,1]^n\) and \(\mathbf{K}=\mathbf{F}'\mathbf{AF}+\rho\mathbf{R}_i^{-1}\). Define _g_(_t_) as follows.
+
+\(g(t)=logdet\left(\mathbf{F}'\mathbf{AF}+\rho\mathbf{R}_i^{-1}+\mathbf{F}'(t\mathbf{B})\mathbf{F}+\rho\mathbf{R}_i^{-1}\right)\)<br>
+\(=logdet(\mathbf{F}'\mathbf{AF}+\rho\mathbf{R}_i^{-1})\)<br>
+\(+logdet(\mathbf{I}_q+(\mathbf{F}'\mathbf{AF}+\rho\mathbf{R}_i^{-1})^{-1/2}(\mathbf{F}'t\mathbf{BF}+\rho\mathbf{R}_i^{-1})(\mathbf{F}'\mathbf{AF}+\rho\mathbf{R}_i^{-1})^{-1/2})\)<br>
+\(=logdet(\mathbf{F}'\mathbf{AF}+\rho\mathbf{R}_i^{-1})\)<br>
+\(+logdet(\mathbf{I}_q+t\mathbf{K}^{-1/2}\mathbf{F}'\mathbf{BF}\mathbf{K}^{-1/2}+\rho\mathbf{K}^{-1/2}\mathbf{R}_i^{-1}\mathbf{K}^{-1/2})\)<br>
+\(=logdet(\mathbf{F}'\mathbf{AF}+\rho\mathbf{R}_i^{-1})+logdet(\mathbf{I}_q+\rho\mathbf{K}^{-1/2}\mathbf{R}_i^{-1}\mathbf{K}^{-1/2})+\sum_{i=1}^qlog(1+t\lambda_i),\)
+
+where \(\lambda_i\)’s are the eigenvalues of
+
+\((\mathbf{I}_q+\rho\mathbf{K}^{-1/2}\mathbf{R}_i^{-1}\mathbf{K}^{-1/2})^{-1/2}\mathbf{K}^{-1/2}\mathbf{F}'\mathbf{BF}\mathbf{K}^{-1/2}(\mathbf{I}_q+\rho\mathbf{K}^{-1/2}\mathbf{R}_i^{-1}\mathbf{K}^{-1/2})^{-1/2}.\)
+
+Therefore, \(\lambda_i\ge 0\) for _i_=1_,...,q_. Thus _g_(_t_) is a concave function in _t_ for any choice of \(\mathbf{a}\in[0,1]^n\), which is the sufficient and necessary condition for \(logdet(\mathbf{F}'\mathbf{AF}+\rho\mathbf{R}_i^{-1})\) to be a concave function of **_a_**.
+
+**Proof of the deletion function** (31)
+
+_Proof._ Denote **_F_**<sub>-_i_</sub> as the model matrix for **_X_**<sub>-_i_</sub>, which is the design matrix without the _i_th design point, and **_W_**<sub>0_,_-_i_</sub>, **_W_**<sub>1_,_-_i_</sub>, and **_W_**<sub>2_,_-_i_</sub> the weight matrices accordingly. According to the properties of matrix determinants, we can show the following.
+
+\(det\left(\mathbf{F}'_{-i}\mathbf{W}_{0,-i}\mathbf{F}_{-i}\right)=det\left(\sum_{j\neq i}\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))\mathbf{f}(\mathbf{x}_j)\mathbf{f}(\mathbf{x}_j)'\right)\)<br>
+\(=det\left(\mathbf{F}'\mathbf{W}_0\mathbf{F}-\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)'\right)\)<br>
+\(=det(\mathbf{F}'\mathbf{W}_0\mathbf{F})\left[1-\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))\mathbf{f}(\mathbf{x}_i)'(\mathbf{F}'\mathbf{W}_0\mathbf{F})^{-1}\mathbf{f}(\mathbf{x}_i)\right]\)<br>
+\(=det(\mathbf{F}'\mathbf{W}_0\mathbf{F})\left[1-\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))v_0(\mathbf{x}_i)\right].\)<br>
+\(det\left(\mathbf{F}'_{-i}\mathbf{W}_{1,-i}\mathbf{F}_{-i}+\rho\mathbf{R}^{-1}\right)\)<br>
+\(=det\left(\sum_{j\neq i}\pi(\mathbf{x}_i,\unknown)\mathbf{f}(\mathbf{x}_j)\mathbf{f}(\mathbf{x}_j)'+\rho\mathbf{R}^{-1}\right)\)<br>
+\(=det\left(\mathbf{F}'\mathbf{W}_1\mathbf{F}+\rho\mathbf{R}^{-1}-\pi(\mathbf{x}_i,\unknown)\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)'\right)\)<br>
+\(=det\left(\mathbf{F}'\mathbf{W}_1\mathbf{F}+\rho\mathbf{R}^{-1}\right)\left[1-\pi(\mathbf{x}_i,\unknown)\mathbf{f}(\mathbf{x}_i)'(\mathbf{F}'\mathbf{W}_1\mathbf{F}+\rho\mathbf{R}^{-1})^{-1}\mathbf{f}(\mathbf{x}_i)\right]\)<br>
+\(=det\left(\mathbf{F}'\mathbf{W}_1\mathbf{F}+\rho\mathbf{R}^{-1}\right)\left[1-\pi(\mathbf{x}_i,\unknown)v_1(\mathbf{x}_i)\right].\)
+
+Similarly,
+
+\(det\left(\mathbf{F}'_{-i}\mathbf{W}_{2,-i}\mathbf{F}_{-i}+\rho\mathbf{R}_2^{-1}\right)=det\left(\mathbf{F}'\mathbf{W}_2\mathbf{F}+\rho\mathbf{R}^{-1}\right)\left[1-(1-\pi(\mathbf{x}_i,\unknown))v_2(\mathbf{x}_i)\right].\)
+
+The deletion function (31) is then obtained.
+
+**Shortcut formulas for _M_**<sub>_i,_-_j_</sub>**.**
+
+28

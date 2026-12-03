@@ -1,0 +1,27 @@
+life and corresponds to the point \((t_{1},\infty)\) in the diagram (where \(\infty\) is represented by being at the top of the diagram). At \(t_{2}\), there are no changes (no birth or death events). At \(t_{3}\), \(3\) connected components are born. At \(t_{4}\), a component born at \(t_{3}\) merges with another component (and hence dies), which corresponds to the point \((t_{3},t_{4})\). We also see the birth of \(3\) components. At \(t_{5}\), we have a single connected component, formed by the remaining \(2\) components born at \(t_{3}\) merging with the component born at \(t_{1}\), corresponding to the multiplicity \(2\) point \((t_{3},t_{5})\), and all \(3\) components born at \(t_{4}\) merge with the original component as well, corresponding to the multiplicity \(3\) point \((t_{4},t_{5})\).
+
+As a multi-set of points, the persistence diagram is
+
+\[\mathcal{D}=\left\{(t_{1},\infty),(t_{3},t_{4}),(t_{3},t_{5}),(t_ {3},t_{5}),(t_{4},t_{5}),(t_{4},t_{5}),(t_{4},t_{5})\right\},\]
+
+and, since we are only considering the connected components, we call this a _dimension \(0\)_ persistence diagram.
+
+As we are using graphs to represent each contour, we can also consider the information captured by the cycles in the sub-graph filtration. Each contour is a simple, closed curve in \(\mathbb{R}^{2}\), and hence the corresponding graph \(G\) contains a single cycle. Furthermore, this cycle appears only in the filtration when the _last_ vertex appears. While it is an important descriptor of the _size_ of the contour, it is inefficient to capture this information in a _dimension \(1\)_ persistence diagram. Hence, we modify our dimension \(0\) diagram as follows, so that we capture this information: we pair the birth of the essential class in dimension \(0\) with the birth of the essential class in dimension \(1\). In this case, the set of points in the persistence diagram becomes
+
+\[\mathcal{D}=\left\{(t_{1},t_{5}),(t_{3},t_{4}),(t_{3},t_{5}),(t_{ 3},t_{5}),(t_{4},t_{5}),(t_{4},t_{5}),(t_{4},t_{5})\right\}.\]
+
+**Remark 4**.: _Readers familiar with persistent homology and persistence diagrams will notice that this is a non-standard modification. Due to the nature of the contours, performing this essential pairing allows us to more efficiently represent and compare the topological descriptors._
+
+### Comparing two persistence diagrams using the Wasserstein distance
+
+A persistence diagram provides a summary of the changes in the connected components as we progress along the sequence of graphs. Consider two sequences of graphs
+
+\[\mathfrak{G}^{1}=G_{0}^{1}\to G_{1}^{1}\rightarrow\ldots G_{\alpha_{1} }^{1}\]
+
+and
+
+\[\mathfrak{G}^{2}=G_{0}^{2}\to G_{1}^{2}\rightarrow\ldots G_{\alpha_{2} }^{2},\]
+
+corresponding to two cell contours, with their associated persistence diagrams \(D_{1}=\mathfrak{D}(\mathfrak{G}^{1})\), \(D_{2}=\mathfrak{D}(\mathfrak{G}^{2})\). We define the distance between the cell contours as the distance between \(D_{1}\) and \(D_{2}\), where the distance is the _Wasserstein distance_, defined below.
+
+Imagine that there are \(N\) farms that serve \(N\) markets, and assume balance, that is, that each farm produces enough fruits and vegetables as needed by one market. A company in charge of the distribution of the produce from the farms to the market will take into account the individual cost of transport from any farm to any market to find an "optimal transportation plan", namely an assignment of farms to markets that leads to a minimal total cost for the transport. The seemingly simple problem can be traced

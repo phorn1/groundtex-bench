@@ -1,0 +1,27 @@
+
+4. As alluded to in Remark 2 , the design of the step-size in our work, and other relevant papers on TD learning, requires some knowledge of the underlying Markov chain induced by the policy to be evaluated, whether it is in the form of the mixing time \(\tau\) and/or the smallest eigenvalue \(\omega\)\(\Sigma\). Instead of assuming such knowledge ahead of time, one can
+ potentially estimate \(\tau\) and \(\omega\) from samples, using, for instance, the ideas in [ 27 ] and [ 28 ]. These estimates can then be used to design an appropriate step-size sequence. We conjecture that the analysis of such a scheme will be quite non-trivial. To see why, note that if the step-size at each time-step is designed based on data, then it will become a random object that inherits randomness from the underlying Markov chain. This will in turn create further complex correlations between the iterate, the step-size, and the data tuples. We are unaware of any existing work that studies such stochastic dependencies. 
+
+
+5. Finally, extensions of our technique to the multi-agent setting [29 , 30 ] would also be interesting to pursue. 
+
+## Omitted Proofs 
+
+**Proof of Lemma** ** 1** . Our proof will leverage the following result from [ 2 ]. 
+
+**Lemma 5.** _ Given any_ \(x\in\mathbb{R}^{n}\)_, the following is true:_ \[\|P_{\mu}x\|_{D}\leq\|x\|_{D}.\]  
+
+We will also make use of the fact that
+ \(\bar{g}(\theta)=\bar{A}\theta-\bar{b}\)\(\bar{g}(\theta)=\bar{A}\theta-\bar{b}\), where  \(\bar{A}=\Phi^{\top}D\left(\gamma P_{\mu}-I\right)\Phi\)\(\bar{A}=\Phi^{\top}D\left(\gamma P_{\mu}-I\right)\Phi\), and
+ \(\bar{b}=-\Phi^{\top}DR_{\mu}\)\(\bar{b}=-\Phi^{\top}DR_{\mu}\). Using
+ \(\bar{g}(\theta^{*})=0\)\(\bar{g}(\theta^{*})=0\)and
+ \(\hat{V}_{\theta}=\Phi\theta\)\(\hat{V}_{\theta}=\Phi\theta\), we then have 
+
+\[\langle\theta-\theta^{*},\bar{g}(\theta)\rangle =\langle\theta-\theta^{*},\bar{g}(\theta)-\bar{g}(\theta^{*})\rangle\] (23) \[=\langle\theta-\theta^{*},\bar{A}\left(\theta-\theta^{*}\right)\rangle\] \[=\gamma(\theta-\theta^{*})^{\top}\Phi^{\top}DP_{\mu}\Phi(\theta- \theta^{*})\] \[\hskip 7.11317pt-(\theta-\theta^{*})^{\top}\Phi^{\top}D\Phi( \theta-\theta^{*})\] \[=\underbrace{\gamma(\hat{V}_{\theta}-\hat{V}_{\theta^{*}})^{\top} DP_{\mu}(\hat{V}_{\theta}-\hat{V}_{\theta^{*}})}_{(*)}\] \[\hskip 7.11317pt-\underbrace{(\hat{V}_{\theta}-\hat{V}_{\theta^{* }})^{\top}D(\hat{V}_{\theta}-\hat{V}_{\theta^{*}})}_{(**)}.\]  
+
+Observe that
+ (∗∗)=∥V^θ−V^θ∗∥D2. Next, note that given any two vectors \(x,y\in\mathbb{R}^{n}\), it holds that \(x^{\top}Dy=x^{\top}D^{1/2}D^{1/2}y\leq\|D^{1/2}x\|\|D^{1/2}y\|=\|x\|_{D}\|y\|_ {D}.\)Applying this to
+ \((*)\)yields:
+ \[(*)\leq\gamma{\|(\hat{V}_{\theta}-\hat{V}_{\theta^{*}})\|}_{D}{\|P_{\mu}(\hat{ V}_{\theta}-\hat{V}_{\theta^{*}})\|}_{D}\leq\gamma\|\hat{V}_{\theta}-\hat{V}_{ \theta^{*}}\|^{2}_{D},\]  where the second inequality follows from Lemma  5 . Combining this fact with Eq. ( 23 ), we obtain 
+
+\[\langle\theta-\theta^{*},\bar{g}(\theta)\rangle \leq-(1-\gamma)\|\hat{V}_{\theta}-\hat{V}_{\theta^{*}}\|^{2}_{D}\] (24) \[=-(1-\gamma)(\theta-\theta^{*})^{\top}\Phi^{\top}D\Phi(\theta- \theta^{*})\] \[=-(1-\gamma)(\theta-\theta^{*})^{\top}\Sigma(\theta-\theta^{*})\] \[\leq-\omega(1-\gamma)\|\theta-\theta^{*}\|^{2},\]  

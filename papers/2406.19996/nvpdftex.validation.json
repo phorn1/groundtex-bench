@@ -1,0 +1,243 @@
+{
+  "markdown": "out/papers/2406.19996/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 20,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author affiliation superscripts contain stray underscores ('1_,_2', '1_,_3') instead of '1,2' and '1,3'."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, abstract and both columns of the introduction match the page, in the correct reading order. The only discrepancy is in the author superscripts. For Chancellor and Kusumaatmaja the extraction writes `<sup>1_,_2</sup>` and `<sup>1_,_3</sup>`, which leaves stray underscores inside the superscript. The page shows plain \"1,2\" and \"1,3\". The extraction also ends at \"rel\", where the page has \"rel-\" (the line-break hyphen of a word that continues on the next page). That is acceptable truncation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Stray space after a hyphen at a line break: 'predictor- corrector' (first paragraph and the final paragraph). The page shows 'predictor-corrector'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Stray space after a hyphen at a line break: 'post- computation'. The page shows 'post-computation'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The word 'introduce' is split at the column break and appears as 'in troduce'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: left column, then right column, then the Methods heading, the equation and the last line. The text is otherwise complete and faithful. It has line-break artifacts from the column layout. 'predictor- corrector' appears with a stray space in 'utilizing HHL as a predictor- corrector mechanism' and again in 'demonstrate the proposed predictor- corrector'. 'post- computation' has the same space. 'These steps in troduce' splits the word 'introduce' across the column break. The headings and equation are correctly marked up.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The word \"output\" is split across the column break as \"out\" and \"put\", with a blank line between the halves. This is a leftover line-break split that also breaks the bullet in two."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"post- processing\" has a stray space after the hyphen. The page shows \"post-processing\", hyphenated at the line end."
+        }
+      ],
+      "analysis": "The extraction matches the page text and reading order. It includes equation 2, all three bullets, and the closing paragraphs. Two defects come from the column break and line wrapping. The third bullet is split mid-word as \"final out\" then \"put is\", with a paragraph break inserted between the two halves. The same bullet also has \"post- processing\", with a stray space after the hyphen, where the page has \"post-processing\".",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The line-break hyphenation artifact 'Chi- squared' leaves a stray space. The page reads 'Chi-squared', split across a line."
+        }
+      ],
+      "analysis": "The figure panels (a), (b) and (c) are represented by graphics placeholders, and the caption is complete. The heading, the body paragraphs and equation (3) match the page, and the reading order is correct. One small defect: the extraction has 'Chi- squared test' near the end, where the page breaks 'Chi-' and 'squared' across a line. The extraction keeps the line-break hyphen and adds a space, which gives a whitespace artifact. Nothing is missing, and I found no spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page in both columns. The left column covers the end of the null-hypothesis paragraph, the ISPH section, and Equation 4. The right column covers Other Methods, Equations 5 and 6, Results and Discussion, and the start of the Taylor-Green Vortex section. The extraction follows the same order. The text, equations, headings and the page number match the page. The typos \"a Equation 3\" and \"classsical\" are on the page itself, so they are faithful. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break artifact: \"(H- PC)\" has a stray space after the hyphen. It should read \"H-PC\", as it does elsewhere in the extraction."
+        }
+      ],
+      "analysis": "I compared the extraction with the page across both columns, the equation and the page number. The text, equation (7), numbers and reading order match the page. The one discrepancy is \"(H- PC)\" in the Figure 2b paragraph. The page has a line-break hyphen there, \"(H-\" then \"PC)\", and the extraction turned it into \"H- PC\" with a stray space. Everything else, including the page's own typo \"These finding\", is reproduced faithfully.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The word 'initial' is split as 'ini tial'. This is a line/column-break hyphenation artifact that leaves a stray space."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'multi- objective' keeps the line-break hyphen and a space instead of reading 'multi-objective'."
+        }
+      ],
+      "analysis": "The figures, captions and two-column body text are all present and in the correct reading order. The left column is followed by the right column. Two line-break artifacts remain. 'initial' is split as 'ini tial' where it breaks across the column boundary. 'multi-objective' is rendered as 'multi- objective', which keeps the hyphen and adds a space. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text paragraph by paragraph. The figure placeholders, labels (a) and (b), and the Figure 4 caption match the page. The left-column paragraph (Pareto discussion) and the Dam Break heading and paragraphs match the page, as does the right-column text. The page's own typo 'a a' is reproduced. The final line and page number are present. Reading order is left column then right column, which is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Caption contains a stray backslash escape artifact: '[46\\](EXP)' where the page shows '[46](EXP)'."
+        }
+      ],
+      "analysis": "The page has eight simulation panels (a-h) with FCS and Q-PC labels, plots (i) and (j), the Figure 5 caption, and a two-column text fragment ending in 'over-predict', followed by page number 9. The extraction includes all of these in the correct order. The body text matches the page, with the left column read before the right. One discrepancy is in the caption. The page reads '[46](EXP)', but the extraction has '[46\\](EXP)', which has a stray backslash.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Spurious space after the hyphen in 'quasi- neutral', which should be 'quasi-neutral' (line-break artifact)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spurious space after the hyphen in 'divergence- free', which should be 'divergence-free' (line-break artifact)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spurious space after the hyphen in 'counter- rotating', which should be 'counter-rotating' (line-break artifact)."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all paragraphs, including the 'Other Applications' heading. The text matches the page except for three line-break hyphenation artifacts. The page breaks 'quasi-neutral', 'divergence-free' and 'counter-rotating' at line ends, and the extraction renders them as 'quasi- neutral', 'divergence- free' and 'counter- rotating', with a stray space after the hyphen. No content is missing or spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "The extraction has the six figure panels with their labels, then the full Figure 6 caption, then the two-column body text in the right order. The left column's two paragraphs come first. They run on into the right column, where 'as' continues to 'illustrated in Figure 6f.' The Conclusions heading and its start follow, ending at 'neces' where the page breaks mid-word. I found no missing, spurious or garbled text. The caption subscripts and math (U_K, U_E, R_k) match the page. The page number is included, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The left column and then the right column appear in the correct order. The Acknowledgements heading is marked as a heading. The text matches the page, including the '47%' figure, the citations [49] and [50, 21], and the funding grant numbers. Line-break hyphens are correctly rejoined. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Ref [10]: 'twenty- eighth' has a spurious space after the hyphen, a line-break artifact. The page text is 'twenty-eighth'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Ref [12]: 'quant- ph/9511026' has a spurious space after the hyphen. The arXiv identifier is 'quant-ph/9511026'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Ref [25]: 'Np- hard' has a spurious space after the hyphen. The page text is 'Np-hard'."
+        }
+      ],
+      "analysis": "The extraction has all 25 references in the correct order, with the right authors, titles, venues and years. The left column holds refs 1-12 and the right column holds 13-25, which matches the extraction. Page number 13 is included. The problem is line-break hyphens that were kept with a stray space. Ref 10 reads 'twenty- eighth' where the page has 'twenty-eighth'. Ref 12 reads 'quant- ph/9511026' where the page has 'quant-ph/9511026'. Ref 25 reads 'Np- hard' where the page has 'Np-hard'. Everything else matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Spurious spaces after hyphens at line breaks: 'quantum- classical' (page: quantum-classical), 'chi- square' (chi-square), 'semi- implicit' (semi-implicit), 'vlasov- poisson' (vlasov–poisson), and page ranges '421- 434' and '897- 927'."
+        }
+      ],
+      "analysis": "The extraction has all references [26]–[48], including the partial [25] tail, in the correct order. Italics and bold match the page. Several line-break hyphenations are rendered with a stray space after the hyphen, for example 'quantum- classical', 'chi- square', 'semi- implicit', 'vlasov- poisson', '421- 434' and '897- 927'. On the page these are 'quantum-classical', 'chi-square', 'semi-implicit' and 'vlasov–poisson', and the page ranges use en dashes, so the spaces are whitespace artifacts. Apart from these artifacts and the hyphen-for-dash substitutions, the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In reference [51], 'step-by-step' is extracted as 'step- by-step'. The line-break hyphen was kept and a space was inserted, which is a whitespace artifact.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has three references, [49] to [51], and the page number 15. The extraction has all three in order, with the correct authors, titles, journals, volumes, pages and years. Italics and bold are preserved. Line-break hyphens in 'differentiable' and 'Engineering' are correctly rejoined. The one defect is in [51]. The page breaks 'step-by-step' across a line after 'step-', and the extraction renders it as 'step- by-step', leaving a stray space inside the compound word. The en dashes in the page ranges appear as plain hyphens, which is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The author superscripts contain stray underscores ('1_,_2' and '1_,_3'). The page shows '1,2' and '1,3'."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, summary bullets, Supplementary A heading, Figure 7 caption (with a graphics placeholder), the text before and after it, Equation 8 and the page number all match the page in content and order. The only discrepancy is in the author superscripts. For Chancellor and Kusumaatmaja the extraction writes '1_,_2' and '1_,_3', which leaves stray underscores in the text. The page shows '1,2' and '1,3'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. It matches the page. Equations 9–16 are present and correct, and the body paragraphs are complete and in order. The 'Supplementary B' heading and its two paragraphs match the page. The extraction keeps the page's 'refereed' wording and the page number 17. I found no missing, spurious, or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The text paragraphs, equations 17–25, the 'Supplementary C' heading, and the page number all match the page. Equation 19 shows A x1 = b1 and A x1 = b2, and the extraction reproduces this as printed. The page's 'incomprehensibility' is split across a line break as 'incom-prehensibility', and the extraction correctly joins it. I found no missing content, spurious content, or ordering problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found it faithful. All paragraphs, equations 26–29, the 'Supplementary D' heading, the figure placeholder, the caption, and the final paragraph are present and in the right order. The wording matches, including the original typo 'correponds'. The figure's text labels (Time, n, Skip, Solve, CPU, QPU) are graphic content, so leaving them out is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text, the figure caption, the reference list and the page number. The body paragraphs match the page, including the subscripts t_n, t_{n-1} and t_{n-2}. The figure is represented by a placeholder and its caption is correct. All five references are present and in order. The line-break hyphen in 'Understanding' is correctly rejoined, and the page number is included. I found no discrepancies.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 20,
+    "extracted": 20,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 8,
+    "flagged": 12,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

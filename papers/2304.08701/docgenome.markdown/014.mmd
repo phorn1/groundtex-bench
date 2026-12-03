@@ -1,0 +1,65 @@
+The Algorithm \ref{alg:local} can return different optimal designs due to different initial designs and the random sampling in Step 2.
+Thus, we run Algorithm \ref{alg:local} a few times and return the design with the best optimal value. 
+We have several remarks regarding the algorithm.
+(1) The initial design generated via reduction does not have singularity issues.
+(2) The updated design from point-exchange does not have the singularity problem either, based on the way $\bm x^*$ is selected and $\bm M_i^*$ for $i=0, 1, 2$ are computed.
+(3) To avoid being trapped in a local maximum, in Step 2 we randomly sample the design point for an exchange instead of deterministically picking the ``worst'' point.
+(4) Different from some other point-exchange algorithms, the candidate set here remains the same through Steps 1-4 since no points are deleted if they are selected in the design.
+It enables the resultant optimal design having replicated design points.
+
+\subsection{Global Optimal Design}
+
+Based on Algorithm \ref{alg:local} for local $D$-optimal design, we can use the following Algorithm \ref{alg:global} to construct global optimal design.
+
+
+\begin{algorithm}
+\caption{Algorithm for Global $D$-Optimal Design}\label{alg:global}
+\noindent
+
+{\bf Step 0}: If $p(\bm \eta)$ is informative, simulate $\bm \eta_j\sim p(\bm \eta)$ for $j=1,\ldots, B$.
+Otherwise, $\bm \eta$ is uniformly distributed in a rectangular high-dimensional space.
+
+{\bf Step 1}: For each $\bm \eta_j$, call \emph{Algorithm \ref{alg:local}} to construct the local optimal design $\bm X_j$.
+
+{\bf Step 2}: For each point in the candidate set, count its frequency of being selected in the local optimal designs.
+The continuous optimal design is formed by the normalized frequency as a discrete distribution.
+
+{\bf Step 3}: To obtain a discrete optimal design, sample $n$ design points from the continuous optimal design.
+\end{algorithm}
+
+\caption{Algorithm for Global $D$-Optimal Design}
+
+In Step 1 of generating $\bm \eta$ uniformly,
+we can use uniform design \citep{fang2000uniform}, maximin Latin hypercube design \citep{morris1995exploratory}, or other space filling design methods \citep{joseph2008orthogonal,lin2010new,qian2012sliced} to select samples $\bm \eta_j$ for $j=1,\ldots, B$.
+From Algorithm \ref{alg:global}, it is likely that the discrete design obtained in Step 3 has some design points with $n_i=1$.
+When experimenters prefer to have replications at every design point, they can choose a saturated design by sampling $m=q$ unique design points in Step 3.
+Then sample some $\bm \eta$ values as in Step 0.
+Compute the lower bounds for $n_i$ for every $\bm \eta$ sample according to Proposition \ref{prop:cond1} and use the averaged lower bounds to set $n_i$.
+If $\sum_{i=1}^mn_i$ exceeds $n$, the experimenters have to either increase the experiment budget or reduce the $\kappa$ value.
+
+\section{Examples}
+
+In this section, we use two examples to demonstrate the proposed Bayesian $D$-optimal design and the construction method.
+For both examples, we set $r=1/3$ (equivalently $\zeta=1/2$) as explained in Section \ref{subsec:prior_para}.
+Since there are few existing works on experimental design for continuous and binary responses, we compare the proposed method with three alternative designs:
+the optimal designs for the quantitative-only response, the optimal design for the binary-only response, and the naively combined design method as mentioned in Example 1.
+
+\subsection{Artificial Example}
+
+In this artificial experiment, there are three 2-level factors $x_1\sim x_3$, one 3-level categorical factor $x_4$, and one 3-level quantitative factor $x_5$.
+The underlying model assumed is the complete quadratic model and $\bm f(\bm x)$ contains $q=22$ model effects including the intercept and the following model effects.
+
+
+\begin{align*}
+\textrm{First order effects:  }& x_1, x_2, x_3, x_{4,1}, x_{4, 2}, x_{5,l}, \\
+\textrm{Second order effects:  } & x_1x_2, x_1x_3, x_1x_{4,1}, x_1x_{4, 2}, x_1x_{5,l}, x_2x_3, x_2x_{4,1}, x_2x_{4, 2}, \\
+& x_2x_{5,l}, x_3x_{4,1}, x_3x_{4, 2}, x_3x_{5,l}, x_{4,1}x_{5,l}, x_{4, 2}x_{5,l}, \change{x_{5,\text{quad}}}.
+\end{align*}
+
+
+Here for the 3-level factors $x_{4}$ and $x_{5}$, the effects $x_{4,1}$ (1st comparison) and $x_{5, l}$ (linear effect) have values $\left\{-\sqrt{\frac{3}{2}}, 0, \sqrt{\frac{3}{2}}\right\}$,
+and $x_{4,2}$ (2nd comparison) and \change{$x_{5, \text{quad}}$} (quadratic effect) have values $\left\{-\sqrt{\frac{1}{2}}, \sqrt{2}, \sqrt{\frac{1}{2}}\right\}$.
+For the 2-level factors, the effects $x_i$ $i=1, 2, 3$ have the same values as the design settings $\{-1,1\}$.
+We consider independent uniform distribution for each $\eta_i$. Specifically, $\eta_i\sim \textrm{Uniform}[-1, 1]$ for the intercept and the first order effects and Uniform$[-0.5,0.5]$ for the second order effects.
+The ranges of $\eta_i$'s satisfy the effect hierarchy principle.
+

@@ -1,0 +1,69 @@
+    Consider the anomalous clique detection problem, where
+we want to determine whether a given network contains an {anomalous} clique.
+A clique is a fully connected subgraph where all node pairs are connected (Fig. \ref{fig:clique_eg}).
+Note that cliques can form randomly, e.g., a network generated from the ER model contains a clique with $2 \log_{{1}/{p}}(n)$ nodes almost surely \citep{bollobas1976cliques}.
+The goal here is to detect \textit{anomalous} cliques that are very unlikely to appear randomly.
+ This is 
+a famously well-studied problem 
+under the homogeneous ER model
+\citep{alon1998finding,deshpande2015finding}.
+However, the existing methods are based on the premise that
+in order to determine whether a clique is anomalous, we only need to consider the size of the clique.
+While this premise is true for the ER model, it does not carry over to even the simplest inhomogeneous models.
+To illustrate this, 
+10000 networks were generated from a toy SBM (Fig. \ref{fig:clique_eg}, top left) with two communities (red and blue) of 25 nodes each,
+where intra-community edges and inter-community edges
+appear with a probability of 0.8 and 0.1, respectively.
+None of these graphs contained a  10-node ``mixed'' clique consisting of five red nodes and five blue nodes (Fig. \ref{fig:clique_eg}, top right), but 87\% of them contained at 
+     \begin{figure}
+\centering
+\centering
+	\includegraphics[height=0.15\textheight]{sbm.png}
+	\hspace{1ex}
+	\includegraphics[height=0.15\textheight]{clique3.jpeg}\\
+	\vspace{1ex}
+	\includegraphics[height=0.15\textheight]{clique2.jpeg}
+	\hspace{2ex}
+	\includegraphics[height=0.15\textheight]{clique1.jpeg}
+	\caption{SBM (top left) with two communities and 50 nodes. All cliques have 10 nodes, but the ``mixed'' clique (top right) is anomalous while the ``pure'' cliques (bottom) are very likely to appear randomly.
+ \label{fig:clique_eg}}
+\end{figure}
+ least one 10-node ``pure'' clique consisting entirely of red nodes or blue nodes (Fig. \ref{fig:clique_eg}, bottom).
+A 10-node mixed clique is, therefore, highly anomalous for this benchmark model, but a 10-node pure clique is not. 
+Even in this simple model, it is impossible to determine whether a clique is anomalous by only looking at its size.
+ Thus, the very premise of the existing methodology
+fails to generalize to statistical models beyond the ER model.
+
+\caption{SBM (top left) with two communities and 50 nodes. All cliques have 10 nodes, but the ``mixed'' clique (top right) is anomalous while the ``pure'' cliques (bottom) are very likely to appear randomly.
+ \label{fig:clique_eg}}
+
+ Two other related threads in the literature are on using scan statistics and spectral methods for anomalous clique detection.
+The scan statistic approach has been well-studied from a theoretical perspective \citep{arias2014community}, including recent work under the Chung-Lu model by \citep{bogerd2020cliques}. However, the literature is purely theoretical as this method requires scanning over all (or nearly all) subgraphs, which is impossible in finite time, even for small networks (say, $n=50$).
+ Heuristic spectral methods have also been studied \cite{miller2015spectral}, but without any theoretical justification, and \citet{komolafe2019statistical} showed that the heuristics are questionable.
+ Taken together, there is no finite-time method for anomalous clique detection that is statistically valid under non-ER models.
+ This is an important open problem that can greatly benefit from methodological work by the statistics community.
+
+The generalizability bottleneck affects several other areas of network analysis.
+For example, consider the celebrated small-world property, where a network simultaneously exhibits \textit{segregation}, i.e., its nodes form small and tightly knit groups scattered across an otherwise sparse network, and \textit{integration}, i.e., on average, two nodes are at a small distance \citep{watts1998collective}. 
+Recall that the small-world coefficient is defined as $\sigma = \frac{{C}/C_{ER}}{{L}/L_{ER}}$, 
+where $C_{ER}$ and $L_{ER}$ are the expected values of ${C}$ and ${L}$ in an ER model of same density as the observed network \citep{watts1998collective,humphries2005brainstem,guye2010graph}.
+The current approach is to consider a network to be small-world if $\sigma>1$.
+There are several shortcomings of this approach.
+The coefficient $\sigma$ is a purely empirical metric that 
+does not account for the randomness of $A$ \cite{telesford2011ubiquity,hilgetag2016brain}, and uses the simplistic ER model as a ``hard-coded'' benchmark.
+Any network with ${C}$ sufficiently larger than the ER model is deemed to be small-world under the current framework, 
+leading to a false sense that the small-world property is near-universal.
+In related work, \citet{lovekar2021testing} recently proposed a formal inference framework for the small-world property by developing an intersection test that decouples the properties of high transitivity and low average path length as separate events to test for. 
+This is another exciting and important research area where the statistical community can contribute by developing formal statistical frameworks for uncertainty quantification and hypothesis of network phenomena, such as core-periphery structures, small-world property, etc.
+
+fails to generalize to statistical models beyond the ER model.}}
+
+
+fails to generalize to statistical models beyond the ER model.}}
+
+
+fails to generalize to statistical models beyond the ER model.}}
+
+
+fails to generalize to statistical models beyond the ER model.}}
+

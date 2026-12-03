@@ -1,0 +1,212 @@
+{
+  "markdown": "out/papers/2412.10201/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 12,
+    "spurious_content": 6,
+    "wrong_text": 4,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author line 'Alfonso Artigue, Luis Ferrari and Jorge Groisman' is missing. The date is also missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with the self-similar metric definition ('compatible metric d on X is self-similar if there exist constants c>0 and λ>1 ...'). The page ends at 'We say that a', so this text is not on the page."
+        }
+      ],
+      "analysis": "The title, abstract and introduction paragraphs match the page, including equation (1). Two differences: the author line is missing, and the extraction ends with text that is not on this page. The page stops at 'We say that a'. The extraction goes on to 'compatible metric d on X is self-similar if there exist constants ...', which belongs to the next page. The date line is also omitted, but that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page: the paragraph 'It is clear that the existence of doubly-asymptotic points ... Artigue Theorem 2.3.' and the start of the sentence 'We say that a'. This is not on page 2."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page: 'of the language can be formally defined, we will interpret the formulas in an intuitive way. We believe that this approach ... proofs.' The page ends at 'While the semantics'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence at 'compatible metric d on X is self-similar...' and ends mid-sentence at 'While the semantics'. The extraction has the body text, Theorem 1.1, the organization paragraph, the Preliminaries section and the V_n formulas, and these match the page. It also adds text from the neighbouring pages. At the start it includes the first paragraph and the opening of the self-similar sentence ('It is clear that ... We say that a'). At the end it continues past 'While the semantics' with 'of the language can be formally defined ... proofs.' None of that text is on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page: the superstructure definition V(X), the rank sentence, and the first part of the paragraph on the language L_X, up to 'While the semantics of the language can be formally defined'. None of this appears on page 3, which starts with 'of the language can be formally defined'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The labels and attributions of the theorem and propositions are missing: 'Theorem 2.1 (Robinson's Compactness Criterion, [11, p. 86])', 'Proposition 2.2 ([11, Theorem 1.9.2])' and 'Proposition 3.1'. Only the statement bodies are present."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'of the language can be formally defined...'. The extraction begins earlier, with the superstructure definition, the rank sentence and the start of the language paragraph. Those passages are not on page 3. The extraction also drops the headings and labels of the numbered results: 'Theorem 2.1 (Robinson's Compactness Criterion, [11, p. 86])', 'Proposition 2.2 ([11, Theorem 1.9.2])' and 'Proposition 3.1'. Only their statement bodies remain. The rest of the body text, the displayed formulas and the Section 3 heading match the page. The extraction is written in raw LaTeX source, with macros such as \\aster, \\cite and \\section.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Lemma 3.2.' label is missing. The lemma statement ('Suppose that f is an expansive homeomorphism...') appears as plain unlabeled text with no lemma heading.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' labels at the start of both proofs are missing.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference 'Proposition 3.1' appears as the raw '\\ref{proasint}', so the reference is unresolved and does not match the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "other",
+          "description": "The extraction uses undefined custom macros (\\dist, \\aster, \\Z) instead of standard LaTeX. These do not render as 'dist', '*' or ℤ.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text and formulas follow the page in the right order. Three things differ. The 'Proof.' labels are missing. The 'Lemma 3.2.' label is missing, so the lemma statement is not marked as a lemma. The reference to Proposition 3.1 appears as a raw '\\ref{proasint}', so the number is lost. The extraction also relies on custom macros (\\dist, \\aster, \\Z) that do not render as the page shows, and the end-of-proof squares are absent. The macros and the squares are minor, since this notation is acceptable and the squares are decorative.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Unresolved LaTeX references and citations (\\ref{fig:dibujo1}, \\ref{rmkExpInfinitesimos}, \\ref{Robinson}, \\ref{lemasint}, \\cite{Schw}) appear instead of the page's visible 'Figure 1', 'Remark 3.3', 'Theorem 2.1', 'Lemma 3.2' and '[15]'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The headings/labels 'Remark 3.3', 'Theorem 3.4 (Utz [17])', 'Proof.' and 'Remark 3.5' are missing. The theorem statement and the remarks are not marked as such, and the end-of-proof square is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Custom macros (\\dist, \\aster, \\Z) are left undefined, so the math would not render as on the page (e.g. *X, dist). A raw \\caption{...} command also appears in place of the 'Figure 1: ...' caption."
+        }
+      ],
+      "analysis": "The body text and math follow the page in the right order. The extraction is raw LaTeX source, not rendered content. It leaves out the labels 'Remark 3.3', 'Theorem 3.4 (Utz [17])', 'Proof.' and 'Remark 3.5', and the end-of-proof square. Cross-references and citations stay as unresolved commands (\\ref{fig:dibujo1}, \\ref{rmkExpInfinitesimos}, \\ref{Robinson}, \\ref{lemasint}, \\cite{Schw}) where the page shows numbers (Figure 1, Remark 3.3, Theorem 2.1, Lemma 3.2, [15]). The undefined macros \\dist, \\aster and \\Z appear in the math. A stray \\caption{} command sits in place of the figure caption. The figure is only a placeholder, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Theorem 4.1.' label is missing. The statement 'Let f : X → X be a homeomorphism. The following statements are equivalent:' appears as ordinary text, not as a theorem."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' label before '(1→2)' is missing, so the start of the proof is not marked."
+        }
+      ],
+      "analysis": "The body text, formulas and list items match the page. The extraction leaves out the 'Theorem 4.1.' label and the 'Proof.' label. The theorem statement and the proof therefore appear as plain paragraphs with no theorem or proof structure. The section heading, definition, equivalence list and proof steps are otherwise in the correct order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The bold run-in label 'Example 4.2.' before 'Let I = [0,1), 0 < a < b < 1...' is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof QED square (□) after 'thus f is nonstandard expansive.' is missing."
+        }
+      ],
+      "analysis": "The page has a figure with the caption 'Figure 2: Proving that f is nonstandard expansive.', then a proof-ending paragraph with a QED square. After that comes an intro sentence, then 'Example 4.2.' with its definition of T, the sequence x_k, the itinerary, and a commutative diagram. The extraction matches the caption, paragraph text, piecewise formulas, itinerary and diagram in the correct order. The macros such as \\dist, \\st and \\iti stand for the page's notation. Two things are missing. The 'Example 4.2.' label that starts the 'Let I = [0,1)...' paragraph is gone. The QED square at the end of the proof paragraph is also gone. The figure content is a graphic, so omitting it is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Theorem 5.1, the Proof, and Remark 6.1 lose their labels and environments. The theorem statement and the remark appear as plain paragraphs, with no 'Theorem 5.1.' or 'Remark 6.1.' label, no 'Proof.' marker and no closing QED box."
+        }
+      ],
+      "analysis": "The extraction follows the page text in the correct order. It uses LaTeX-source macros such as \\iti, \\aster, \\cite and \\ref, which render as 'it', '*', and numbered citations and links. This is acceptable notation. The one real discrepancy is structural. The page shows 'Theorem 5.1.' with its statement in italics, a 'Proof.' label with a closing QED box, and 'Remark 6.1.' with its text. In the extraction, the theorem statement and the remark are plain paragraphs, with no theorem or remark label or environment. The proof has no 'Proof' marker and no QED symbol. The theorem, proof and remark therefore blend into the surrounding prose.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text not on this page: 'c/2. As we saw in the proof of Utz's theorem, this situation gives us two asymptotic points... We know that the following formula holds:'. The page ends at '... > ' with a page break.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The labels 'Lemma 6.2.', 'Theorem 6.3.', 'Theorem 6.4.' and the 'Proof.' headings are missing, so the statements and proofs are not distinguished.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The unresolved LaTeX reference '\\ref{lemahiper}' appears where the page shows 'Lemma 6.2'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The mathematical content of Lemma 6.2, Theorem 6.3, Theorem 6.4 and their proofs matches the page. The extraction has three problems. It drops the structural labels: 'Lemma 6.2.', 'Theorem 6.3.', 'Theorem 6.4.' and the 'Proof.' headings. It also ends with text that is not on this page. The page stops mid-inequality at '> ' in the proof of Theorem 6.4. The extraction adds 'c/2. As we saw in the proof of Utz's theorem, ... We know that the following formula holds:', which would come from the next page. Finally, the raw '\\ref{lemahiper}' is left in place of the rendered reference '6.2'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with the text 'If γ(*f^N) ≤ C/λ^{N/2}, then there exist x≠y ... such that *dist(*f^m(x), *f^m(y)) > c/2.' This text is not on page 10. The page begins at 'c/2. As we saw in the proof of Utz's theorem'. The text comes from the previous page."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'c/2. As we saw in the proof of Utz's theorem...'. The extraction begins with a whole paragraph that is not on this page: 'If γ(*f^N) ≤ C/λ^{N/2}, then there exist x≠y ... > c/2.'. That text comes from the previous page. The rest matches the page: the formula for k, the Figure 3 configuration and caption, the m' paragraph, and the bi-Lipschitz formula with its transfer. The macros (\\aster, \\ref) are acceptable notation. Reading order is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The References heading and both bibliography entries ([1] Adler, Konheim, McAndrew, Topological Entropy; [2] Artigue, Self-similar hyperbolicity) are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The italic run-in heading 'Proof of Theorem 1.1.' is missing before 'If there are doubly-asymptotic points...'."
+        }
+      ],
+      "analysis": "The extraction covers the caption, the equations and the body text. It leaves out the heading 'Proof of Theorem 1.1.' that opens the proof paragraph. It also omits the whole References section. That section has a heading and two entries (Adler et al. and Artigue), and it is substantive page content. The figure itself may be omitted. Macros and refs such as \\aster and \\ref stand in for the rendered symbols. The sentence 'stated in §\\ref{secIntro}' renders as '§.' on the page, which is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 11,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 11,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

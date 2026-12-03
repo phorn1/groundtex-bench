@@ -1,0 +1,58 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+This type of $\phi$-product is of particular importance, as for every choice of monic irreducible polynomials $f,g,h\in\FF_q[X]$ with $\deg(f) = m$, $\deg(g) = n$, and $\deg(h) = mn$, there exists a $\phi$-product satisfying $\deg_X(\phi) < m$, $\deg_Y(\phi) < n$ and conjugate cancellation on the roots of $f,g$ such that $f\diamond_\phi g = h$. Indeed, let $\alpha$ be a root of $f$ and $\beta$ be a root of $g$. It is easy to see that the elements $\alpha^i\beta^j$ for $0\leq i\leq m-1$ and $0\leq j\leq n-1$ form a basis of $\FF_{q^{mn}}$ over $\FF_q$. Letting $\gamma$ be a root of $h$, there is a unique representation $\gamma = \sum_{ij}c_{ij}\alpha^i\beta^j$ with $c_{ij}\in\FF_q$. Define $\phi(X,Y) = \sum_{ij}c_{ij}X^iY^j$ for which $\phi(\alpha,\beta) = \gamma$ holds. Note that $\phi$ satisfies conjugate cancellation on $\alpha$ and $\beta$ by \Cref{Thm:General-Brawley-Carlitz}.
+
+The next theorem describes a choice for coefficient polynomials $u_s$ and $v_s$ for which the linear independence of the evaluations on $\alpha$ resp. $\beta$ is automatically satisfied and hence \Cref{Lma:Main-Lemma} applies.
+
+
+	Let integers $m,n>1$ be coprime. Let $\phi\in\FF_q[X,Y]$ have a representation
+	
+
+\[ \phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y), \qquad \deg(u_s) < m, ~ \deg(v_s) < n, \]
+
+
+	where the sets of coefficient polynomials $\{u_s\in\FF_q[X]\mid s=1,\dots,r\}$ and $\{v_s\in\FF_q[Y]\mid s= 1,\dots,r\}$ are linearly independent over $\FF_q$.
+	The $\phi$-product satisfies conjugate cancellation on $(\alpha,\beta)\in\Gap_m\times\Gbp_n$ if and only if the following properties hold
+	
+
+\begin{enumerate}
+		\item $\FF_q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)) = \FF_{q^{m}}$, and
+		\item $\FF_q(v_1(\beta),v_2(\beta),\dots,v_r(\beta)) = \FF_{q^{n}}$.
+	\end{enumerate}
+
+
+	Let $\beta\in\FFA_q(n)$ and $g\in\FF_q[X]$ be the minimal polynomial of $\beta$. From \cite[Theorem 3.46]{lidl1996FiniteFields} it follows that $g$ is also irreducible over $\FF_{q^m}$. Therefore, $\beta\in\FFA_{q^m}(n)$. Hence, $\FFA_q(n)\subseteq\FFA_{q^m}(n)$.
+
+	We show that the set of evaluations $\{ v_s(\beta) : s = 1,\dots,r\}$ is linearly independent over $\FF_{q^m}$. Let $c_s\in\FF_{q^m}$ such that
+	
+
+\[ 0 = \sum_{s=1}^r c_sv_s(\beta) = \left(\sum_{s=1}^r c_sv_s \right)(\beta). \]
+
+
+	Since $\beta\in\FFA_{q^m}(n)$, the minimal polynomial of $\beta$ must be of degree $n$. Additionally, since $\deg(v_s) \leqslant n-1$, it follows that $\sum_{s=1}^r c_sv_s = 0$. Consider the $r\times n$ matrix $A = (v_{sj})_{sj}$, where $v_{sj}\in\FF_q$ is the coefficient of $Y^j$ in $v_s$. Now $\sum_{s=1}^r c_sv_s = 0$ is equivalent to
+	
+
+\begin{equation}\label{Equ:Thm34}
+		(0,\dots,0) = (c_1,\dots, c_r)A.
+	\end{equation}
+
+
+	Since the polynomials $v_1,\dots,v_r$ are linearly independent, it follows that the rows of $A$ are linearly independent over $\FF_q$. Equivalently, $A$ has an $r\times r$ submatrix with non-vanishing determinant. The determinant is independent of the field extension we view $A$ in. Hence, the rows of $A$ are linearly independent over $\FF_{q^m}$, and \Cref{Equ:Thm34} implies $c_1,\dots,c_r = 0$. In other words, $v_1(\beta),\dots,v_r(\beta)$ are linearly independent over $\FF_{q^m}$.
+
+	Applying \Cref{Lma:Main-Lemma} shows that $\phi$ satisfies \eqref{Equ:CC-Phi-Prod-a} on $(\alpha,\beta)$ if and only if it holds that
+	$\FF_q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)) = \FF_{q^{m}}$.
+	The equivalence of \eqref{Equ:CC-Phi-Prod-b} and (ii) can be shown in the same way by swapping the roles of $u_s$ and $v_s$.
+
+
+
+	Given $\phi\in\FF_q[X,Y]$, it is always possible to choose $\{u_1,\dots,u_r\}$ and $\{v_1,\dots,v_r\}$ in such a way that both sets of polynomials  are linearly independent over $\FF_q$.
+
+	Let $\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^iY^j$. Then define $C = (c_{ij})_{ij}\in\FF_q^{m\times n}$ and let $r = \rank(C)$. Now, we can decompose $C$ into a sum of rank 1 matrices, i.e., $C = \sum_{s = 1}^r a_sb_s^T$,
+	where $a_1,\dots,a_r\in\FF_q^m$ and $b_1,\dots,b_r\in\FF_q^n$ are two linearly independent collections of vectors.
+	Let $u_s(X) = \sum_{i=0}^{m-1} a_{si} X^i$ and $v_s(Y) = \sum_{j=0}^{n-1} b_{sj}Y^j$, where $a_{si}$ denotes the $i$-th entry of $a_s$ and $b_{sj}$ the $j$-th entry of $b_s$. Then $c_{ij} = \sum_{s=1}^r a_{si}b_{sj}$, which implies
+	

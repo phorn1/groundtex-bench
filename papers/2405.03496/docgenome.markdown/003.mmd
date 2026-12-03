@@ -1,0 +1,40 @@
+\section{General modelling framework}
+
+In this paper, we consider a filtered probability space $\left( \Omega, \mathcal{F},\mathbb{P}; \mathbb{F}= (\mathcal{F}_{t})_{t\geq 0} \right)$ satisfying the usual conditions. All the random variables and stochastic processes are defined on this probability space.\\
+
+We consider a two-currency automated market maker which offers quotes to liquidity takers (LTs) based on a reference price\footnote{This reference price may be derived from an off-chain market feed or from an on-chain price oracle, depending on the setup.} and markups\footnote{The markups are typically computed offchain whenever the computational complexity becomes high. The underlying algorithm can be public or private depending on the setup.}. Throughout this paper, the two currencies will be referred to as currency~$0$ and currency~$1$, with currency~$0$ serving as the accounting currency. The process $(S_t)_{t\in \mathbb{R}_+}$ denotes the reference price, expressing the value of currency~$1$ in terms of currency~$0$.\\
+
+\footnote{This reference price may be derived from an off-chain market feed or from an on-chain price oracle, depending on the setup.}
+
+\footnote{The markups are typically computed offchain whenever the computational complexity becomes high. The underlying algorithm can be public or private depending on the setup.}
+
+Our goal in all the models presented below is to develop efficient markups for liquidity providers (LPs) as defined in~\cite{bergault2022automated}. Specifically, we seek to find markups that maximize the expected excess Profit and Loss (PnL) of LPs relative to the Hodl benchmark,\footnote{The excess PnL relative to Hodl represents the PnL of a representative liquidity provider between two liquidity provision or redemption events, compared to the PnL that would have been realized had the LP remained outside the pool. Other benchmarks and decompositions of LPs' PnL have been proposed in the literature. For CFMMs, a notable decomposition is presented in \cite{cartea2023predictable}, introducing the concept of predictable loss. In a specific model, \cite{milionis2022automated} introduced the related concept of loss-versus-rebalancing and regarded it as a benchmark, albeit an extreme one due to its assumption of back-to-back trading. In the context of price-aware AMMs, the relevant benchmark remains Hodl. However, the idea of reducing risk by enabling AMMs to trade on other platforms is highly relevant. This strategy is reminiscent of the classical internalization versus externalization trade-off in traditional market making (see \cite{barzykin2022dealing, barzykin2021market}).} while ensuring that the variance of this excess PnL remains below a predetermined level.\\
+
+\footnote{The excess PnL relative to Hodl represents the PnL of a representative liquidity provider between two liquidity provision or redemption events, compared to the PnL that would have been realized had the LP remained outside the pool. Other benchmarks and decompositions of LPs' PnL have been proposed in the literature. For CFMMs, a notable decomposition is presented in \cite{cartea2023predictable}, introducing the concept of predictable loss. In a specific model, \cite{milionis2022automated} introduced the related concept of loss-versus-rebalancing and regarded it as a benchmark, albeit an extreme one due to its assumption of back-to-back trading. In the context of price-aware AMMs, the relevant benchmark remains Hodl. However, the idea of reducing risk by enabling AMMs to trade on other platforms is highly relevant. This strategy is reminiscent of the classical internalization versus externalization trade-off in traditional market making (see \cite{barzykin2022dealing, barzykin2021market}).}
+
+Regarding transactions, we consider the same kind of models as in \cite{bergault2022automated}. Transaction sizes are labelled in the accounting currency and transaction prices are decomposed into two parts: one part corresponding to the reference exchange rate and another part corresponding to a markup (that might very rarely be a discount) that is accounted in currency $0$, whatever the side of the transaction, for the sake of simplicity. More precisely, if a liquidity taker wants to sell $z$ coins of currency $0$ at time $t$, then $z/S_t$ coins of currency $1$ will be offered to them and $z\delta^{0,1}(t,z)$ extra coins of currency $0$ will be asked as a markup. Symmetrically, if a liquidity taker wants to buy $z$ coins of currency $0$ at time $t$, then $z/S_t$ coins of currency $1$ will be asked and $z\delta^{1,0}(t,z)$ out of the total of $z$ coins of currency $0$ will not be transferred to them.\\
+
+We assume that the markups $\left(\delta^{0,1}, \delta^{1,0}\right)$ belong to
+
+
+\begin{equation}
+\begin{split}
+\mathcal{A}:= \Bigg\lbrace  \left(\delta^{0,1},\delta^{1,0}\right) : \Omega \times[0,T]& \times \mathbb{R}_{+}^{*} \mapsto \mathbb{R}^{2} \bigg| \left(\delta^{0,1},\delta^{1,0}\right)  \text{ is } \mathcal{P} \otimes \mathcal{B}(\mathbb{R}_{+}^{*})\text{-measurable }\Bigg\rbrace, \nonumber
+\end{split}
+\end{equation}
+
+
+where $\mathcal{P}$ denotes the $\sigma$-algebra of $\mathbb{F}$-predictable subsets of $\Omega \times[0,T]$ and $\mathcal{B}(\mathbb{R}_{+}^{*})$ denotes the Borelian sets of $\mathbb{R}_{+}^{*}$.\\
+
+To simplify the analysis, we accumulate these markups in a process $(X_t)_{t \in [0,T]}$, separated from the pool reserves, whose dynamics is
+
+
+$$dX_t =  \int_{z \in \mathbb R_+^*} z\delta^{0,1} (t,z) J^{0,1}(dt,dz) + \int_{z \in \mathbb R_+^*} z\delta^{1,0} (t,z) J^{1,0}(dt,dz),$$
+
+
+with $X_0=0$, where $J^{0,1}(dt,dz)$ and $J^{1,0}(dt,dz)$ are two $\mathbb R_+^*$-marked point processes modelling respectively transactions through which the AMM sells currency $1$ and receives currency $0$ (for $J^{0,1}(dt,dz)$) and transactions through which the AMM sells currency $0$ and receives currency $1$ (for $J^{1,0}(dt,dz)$).\\
+
+The dynamics of the reserves are then given by:
+
+
+$$dq^0_t =   \int_{z \in \mathbb R_+^*} z \left(J^{0,1}(dt,dz) -  J^{1,0}(dt,dz) \right) \quad \text{and} \quad dq^1_t =  \int_{z \in \mathbb R_+^*} \frac z{S_t} \left(J^{1,0}(dt,dz) -  J^{0,1}(dt,dz) \right).$$

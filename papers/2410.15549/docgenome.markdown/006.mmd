@@ -1,0 +1,62 @@
+As an initial validation, we compared DP-VLA with prior works, such as fine-tuned OpenVLA and BC-Transformer (BC-xfmr), in terms of task success rate and inference time under the RoboCasa evaluation protocol. 
+We trained our DP-VLA on the Generated-3000 dataset with a batch size of 128 for 350,000 iterations, using latent features from the OpenVLA-pt model (pre-trained).
+As shown in Table \ref{tab:comp_other}, the proposed method outperforms previous approaches in task success rate. 
+The overall performance of OpenVLA-ft (fine-tuned version on the Generated-3000 dataset in the RoboCasa dataset) remains considerably low, despite increasing the action token accuracy to over 97\% during training.
+We hypothesize that OpenVLA, which has been pretrained with the OXE \cite{oxe_dataset} dataset focusing on real-world environments, may exhibit limited performance in simulation environments due to its specialization in real-world contexts.
+Specifically, the OpenVLA-ft frequently struggles with the PnP variants. 
+In comparison to tasks like ``CloseDrawer" or ``TurnOffSinkFaucet," PnP tasks require much more precise motions to accurately pick objects. 
+This implies OpenVLA focuses on overall motion rather than fine-grained precision.
+
+BC-Transformer, on the other hand, achieves a higher success rate than OpenVLA by focusing more on detailed motions. 
+However, it often fails at seemingly simple tasks, such as opening and closing doors, except for ``CloseSingleDoor." 
+This indicates that BC-Transformer struggles to differentiate between the detailed meanings of single/double doors or open/close actions.
+In contrast, our DP-VLA achieves a higher success rate than BC-Transformer and maintains consistent performance across diverse tasks. 
+The latent features extracted from the L-Sys2 provide a general understanding of task objectives, while the S-Sys1 module refines this with precise control over detailed motions. 
+By leveraging the complementary strengths of prior approaches, our method demonstrates robust effectiveness across a wide variety of tasks.
+
+\caption{Performance comparison of task success rates with other methods based on the RoboCasa evaluation protocol. OpenVLA-ft is a model fine-tuned on the RoboCasa dataset. BC-xfmr refers to a BC-Transformer model trained from scratch on the same dataset.}
+
+\begin{tabular}{ll|cc|c}
+\toprule
+\textbf{Category} & \textbf{Task} & OpenVLA-ft \cite{kim2024openvla}  & BC-xfmr \cite{robocasa2024} & \textbf{DP-VLA(ours)} \\
+\midrule
+\multirow{8}{*}{Pick and Place} & PnPCabToCounter & 0.00 & 0.18 & 0.10 \\
+ & PnPCounterToCab & 0.00 & 0.28 & 0.32 \\
+ & PnPCounterToMicrowave & 0.00 & 0.18 & 0.24 \\
+ & PnPCounterToSink & 0.02 & 0.44 & 0.30 \\
+ & PnPCounterToStove & 0.00 & 0.06 & 0.22 \\
+ & PnPMicrowaveToCounter & 0.00 & 0.08 & 0.18 \\
+ & PnPSinkToCounter & 0.00 & 0.42 & 0.56 \\
+ & PnPStoveToCounter & 0.00 & 0.28 & 0.62 \\
+\midrule
+\multirow{4}{*}{Open/Close Doors} & OpenSingleDoor & 0.00 & 0.50 & 0.42 \\
+ & OpenDoubleDoor & 0.00 & 0.48 & 0.80 \\
+ & CloseDoubleDoor & 0.02 & 0.46 & 0.84 \\
+ & CloseSingleDoor & 0.24 & 0.94 & 1.00 \\
+\midrule
+\multirow{2}{*}{Open/Close Drawers} & OpenDrawer & 0.00 & 0.74 & 0.66 \\
+ & CloseDrawer & 0.72 & 0.96 & 1.00 \\
+\midrule
+\multirow{2}{*}{Twisting Knobs} & TurnOnStove & 0.06 & 0.46 & 0.64 \\
+ & TurnOffStove & 0.06 & 0.24 & 0.16 \\
+\midrule
+\multirow{3}{*}{Turning Levers} & TurnOnSinkFaucet & 0.10 & 0.34 & 0.56 \\
+ & TurnOffSinkFaucet & 0.56 & 0.72 & 0.72 \\
+ & TurnSinkSpout & 0.36 & 0.96 & 0.90 \\
+\midrule
+\multirow{3}{*}{Pressing Buttons} & CoffeePressButton & 0.00 & 0.74 & 0.86 \\
+ & TurnOnMicrowave & 0.08 & 0.90 & 0.84 \\
+ & TurnOffMicrowave & 0.02 & 0.60 & 0.86 \\
+\midrule
+\multirow{2}{*}{Insertion} & CoffeeServeMug & 0.12 & 0.34 & 0.64 \\
+ & CoffeeSetupMug & 0.00 & 0.12 & 0.30 \\
+\midrule
+\multicolumn{2}{c|}{\textbf{Avg. Task Success Rate}} & 0.098 & 0.476 & \textbf{0.573} \\
+\bottomrule
+\end{tabular}
+
+\subsubsection{Inference Speed}
+
+Another key advantage of our approach is the high inference speed it achieves. By primarily executing the S-Sys1 and only occasionally computing the L-Sys2, our method overcomes the slow inference limitation of OpenVLA. 
+As shown in Table \ref{tab:inference_time}, our DP-VLA achieves an impressive inference time of 0.03 seconds, closely matching the speed of BC-Transformer, while demonstrating 20.4\% better performance.
+Notably, it is significantly faster than OpenVLA, demonstrating that our method accelerates inference while simultaneously improving task success rates.

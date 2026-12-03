@@ -1,0 +1,19 @@
+\begin{tabular}{c c c c c}
+_n_ & _K_ & storage size (Mb.) & memory requirement (Mb.) & runtime (seconds) \\
+100000 & 20 & 120.0 & 9232.5 & 1126.7 \\
+150000 & 30 & 270.0 & 20934.5 & 2439.0 \\
+\end{tabular}
+
+Table 1: Computational cost of spectral clustering, with units in parentheses, on a server with Intel Xeon(R) E5-4627 v3 processors. The R functions _irlba_ and _peakRAM_ were used to implement spectral clustering and to compute the memory requirement, respectively.
+
+stems from the computational limitations of existing methods, making it infeasible to carry out statistical inference tasks on large-scale networks. The second barrier prevents the rich set of statistical models from being utilized in several network problems where current methods are too simplistic to be used beyond the simplest homogeneous models.
+
+## 4.1 Scalable network inference
+
+While existing statistical methods for network data inference are statistically sound, with rigorous theoretical guarantees, they are not computationally feasible for networks larger than a few thousand nodes. Furthermore, since most existing methods do not use distributed storage or parallel processing, they cannot utilize these contemporary computing architectures to improve computational performance. This makes the statistical toolbox of community detection methods impractical in many scientific fields where massive network data are becoming increasingly common, e.g., epidemic modeling [109], online social networks [42, 69], and biomedical text networks [58].
+
+How serious is this problem? To illustrate this, we report a brief computational experiment involving spectral clustering [94], a popular and relatively fast community detection method. We generated networks from the SBM with (_n,K_)=(100000_,_20) and (150000_,_30). In Table 1, we report three aspects of the computational cost from this study: (i) data storage size, (ii) the memory requirement (given by _peakRAM_) for creating/ accessing the intermediate matrices involved in spectral clustering, and (iii) the runtime of the algorithm. We observe that, even for such moderately sized networks, the memory requirement is well over the 8000 Mb RAM of a typical laptop and the runtime is as high as 20-40 minutes. Note that spectral clustering is one of the fastest community detection algorithms [83, 112], especially with our implementation in R using fast spectral algorithms from the package _irlba_. Other community detection algorithms, e.g., likelihood-based methods, are likely to fare much worse.
+
+Classical strategies such as subsampling [76, 90] and divide-and-conquer [55, 53], that have worked well in other areas of massive data inference, unfortunately do not work for networks due to two reasons. First, each node has its own parameter, which rules out subsampling since each node must be included. For example, Consider the RDPG model, where _P_=_XX<sup>T</sup>_ and the _i<sup>th</sup>_ row of \(X_{n\times d}\) represents the latent position of the _i<sup>th</sup>_ node [121]. if the _i<sup>th</sup>_ node is not in the subsample, then the subsample carries no information about the _i<sup>th</sup>_ row of _X_, making it impossible to estimate _X_. Second, the model parameters are not identifiable due to invariance properties, e.g., under the RDPG model, _P_=_XX<sup>T</sup>_=(_XQ_)(_XQ_)_<sup>T</sup>_ for any orthogonal matrix \(Q_{d\times d}\), which means _X_ and _XQ_ are invariant. Therefore, results from disjoint data subsets cannot be aggregated, and divide-and-conquer does not work. To see
+
+15

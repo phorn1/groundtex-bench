@@ -1,0 +1,29 @@
+### 4.2 . Human Segmentation Loss
+
+In human-cenrtic scenarios, accurate estimation of human body boundaries is crucial. In regions where the body movement is complex or there are heavy occlusions, inaccuracies in the estimated body boundaries may lead to visible artifacts in the synthesized video frame. To this end, we propose to incorporate human segmentation as extra supervision to improve the synthesis of intermediate video frames. Human segmentation masks directly tell where human body boundaries are, as shown in Fig. 2, helping to reduce ghost effects. Though instance and panoptic segmentation could both serve for this purpose, we empirically find that the panoptic segmentation models tend to yield better interpolation results than instance segmentation counterparts.
+
+Specifically, we adopt state-of-the-art Mask2Former [10] trained on COCO panoptic dataset [33] with the Swin- L backbone [42] from Detectron2 [74] to generate panoptic segmentation masks _M<sub>t</sub>_ from the ground-truth intermediate frame _I<sub>t</sub>_. During training, the panoptic segmentation results \(\hat{M}_t\) of the synthesized intermediate frame \(\hat{I_t}\) obtained using the same Mask2Former model is compared with _M<sub>t</sub>_. Ideally, if the synthesized intermediate frame \(\hat{I}_t\) is identical to the ground truth _I<sub>t</sub>_, \(\hat{M}_t\) should be the same as _M<sub>t</sub>_. By comparing their difference, the human segmentation loss enhances the consistency of the human body boundaries between _I<sub>t</sub>_ and \(\hat{I_t}\), which helps reduce the ghost effects. We follow the loss function of Mask2Former and use the binary cross-entropy loss _L<sub>ce</sub>_ and the dice loss _L<sub>dice</sub>_ [49] for the human segmentation loss
+
+\(L_{seg}=\lambda_{ce}L_{ce}(\hat{M}_t,M_t)+\lambda_{dice}L_{dice}(\hat{M}_t,M_t),\) (3)
+
+where we set \(\lambda_{ce}=5.0\) and \(\lambda_{dice}=5.0\). The panoptic segmentation model is frozen during training and the gradient of this loss will be backpropagated to a VFI model only in a way similar to the perceptual loss [31], enforcing the model to produce high-quality synthesis results.
+
+### 4.3 . Human Keypoint Detection Loss
+
+In addition to segmentation, we also consider the human keypoints estimation as an extra supervision. Accurate estimation of human keypoints is also crucial for human- centric VFI, which are indicative about the position of each body part, providing additional cues for motion estimation. Hence, by incorporating the supervision of human keypoints, we can better preserve human motions by enforcing coherent motion trajectories and guide the interpolation process to generate more plausible intermediate frames.
+
+Specifically, we adopt the state-of-the-art human pose estimation model ViTPose [78] trained on COCO [40], with the ViT-L backbone [15] initialized with MAE [20] pre- trained weights. We first use an off-the-shelf human detector YOLOv8 [30] to detect person instances in the ground- truth intermediate frame _I<sub>t</sub>_. We then employ ViTPose to estimate the keypoints heatmap _K<sub>t</sub>_ containing the locations of each joint. Similar to the human segmentaiton loss, we estimate the keypoints heatmap \(\hat{K}_t\) using the same ViTPose model on the synthesized intermediate frame \(\hat{I}_t\). The differences between _K<sub>t</sub>_ and \(\hat{K}_t\) are then used as the supervision to improve VFI results. We follow the loss function of ViTPose and use the MSE (mean square error) loss over heatmaps as the human keypoint loss _L<sub>kpt</sub>_.
+
+<graphics>
+
+Figure 6: **VFI results with human-aware loss (HL) terms.** We can see better human segmentation, keypoint detection, and interpolation result can be obtained enhanced by the human-aware loss.
+
+\(L_{kpt}=MSE(K_t,\hat{K}_t).\)(4)
+
+The ViTPose model is frozen during training and the gradient of this loss will be backpropagated to a VFI model to encourage high-quality intermediate frame synthesis so that the estimated human keypoints are close to the ones obtained from the true intermediate frame.
+
+## 5 . Experiments
+
+### 5.1 . Setup
+
+**VFI models.** We benchmark existing VFI approaches by re-training several state-of-the-art methods on our SportsSloMo dataset using their publicly available code, including SuperSlomo [27], AdaCoF [36], M2MVFI [23], RIFE [25], EBME [29], UPR-Net [28], and EMA-VFI [82]. AdaCoF is a flow-agnostic VFI model and the rest are flow-based. All

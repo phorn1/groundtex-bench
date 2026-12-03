@@ -1,0 +1,68 @@
+{
+  "markdown": "out/papers/2312.10711/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 0,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The start of the paragraph is missing: 'nevertheless it is found that the triangle diagram contributions are all small. It is not totally'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 4 caption and Table 1 are placed after the References. On the page, the figure caption comes before the paragraph and the table comes after the paragraph and before the Acknowledgements."
+        }
+      ],
+      "analysis": "The extraction starts mid-sentence at 'clear to us why it behaves...'. It omits the first two lines of the paragraph: 'nevertheless it is found that the triangle diagram contributions are all small. It is not totally'. On the page, the order is Figure 4 and its caption, then the paragraph, then Table 1, then Acknowledgements, then References. The extraction puts the Figure 4 caption and Table 1 after the references, which contradicts the page. The table values, acknowledgements and references otherwise match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared each of the nine references, [9] to [17], against the page. The text, numbers and bold volume numbers match. The 'et al.' italics in [16] are correct. The odd spacing in 'D**104**' and 'G**44**' matches the page. The page number is omitted, which is allowed. I found no discrepancies.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 2,
+    "not_extracted": 4
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 1,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

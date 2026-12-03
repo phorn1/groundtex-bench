@@ -1,0 +1,166 @@
+{
+  "markdown": "out/papers/2310.04019/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 1,
+    "wrong_text": 9,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The title, authors, affiliations, date, abstract and both introduction paragraphs match the page text. The section number \"1\" is missing from the Introduction heading, which is a trivial difference. The inline math (≈35 ns, ≈10 m, 10^8, 10^-5) is rendered correctly. The reading order is correct and I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extracted text with the page paragraph by paragraph. The top fragment, the Figure 1 caption and both body paragraphs all match the page. The numbers and units agree: 10-50 μJ, 10^18-10^19 W/cm², 8.048 keV, 9 keV, 1 μs and 1% per crystal. The citation numbers also match. The figure itself is omitted, which is acceptable. The reading order is correct, and I found no missing, spurious or garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The section 3 heading 'Recent results on population inversion x-ray lasers' is merged with the rest of the figure 2 caption, and the caption text is rendered as part of the heading. The caption is split into two pieces: it breaks after 'undulator' and resumes inside the heading."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure and its caption appear on the page before the section 2 heading, but the extraction places the caption after the section 2 text. The caption is also split around the section 3 heading, which breaks the reading order."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The caption wording is broken in the middle: 'for undulator' is followed by a heading, and 'seeded and unseeded cases' only appears later, inside the heading text."
+        }
+      ],
+      "analysis": "The page has the figure and caption first, then section 2 (\"LCLS-II HE photon pulses characteristics\") and section 3 (\"Recent results on population inversion x-ray lasers\"). The extraction starts with section 2's heading and body. It then gives the caption, and the section 3 heading is merged into the caption. The caption is split across the heading, and its text is cut off after \"undulator\". The remainder of the caption sits under a heading that begins with the section 3 title and continues into caption text. Section 3's heading is therefore wrongly structured, with the caption text folded into the heading. Section numbers \"2\" and \"3\" are omitted, which is minor. The reading order also puts the figure caption after section 2, whereas on the page the figure comes before it. The body text itself matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page text and its reading order. The Figure 3 image is omitted, but its caption is placed after the paragraph, which is acceptable. One small point: the extraction has \"Z_{R}=\\pi w_{0}^{2}/\\lambda_{p}\\)= 200\", while the page reads \"= 200\". This is only a spacing difference and not worth reporting. The formulas and numbers I compared all agree with the page. These include 2w0=203 nm, 1.6×10^-10 cm^2, 6×10^9, 1.6×10^19 and 1.6×10^5. The page number is omitted, which is allowed. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The Figure 4 caption repeats the formula: \"\\(\\L_{C}/2\\)\\(\\L_{C}/2\\)\". The page shows L_C/2 once. The \\L macro is also not valid LaTeX."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text \"feasibility and performance of XLOII\" lost the hyphen of \"XLO-II\", which falls at a line break on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading \"Conceptual design of XLO-II\" omits the section number \"4\" shown on the page."
+        }
+      ],
+      "analysis": "The extraction follows the page text closely and in reading order. There are three discrepancies. The caption's \"L_C/2\" is duplicated. \"XLO-II\" at the line break in the first paragraph of the section lost its hyphen and became \"XLOII\". The section number \"4\" is missing from the heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'In the next passage ... the losses are now due only to the crystals and CRLs absorption and will be in the range of 10% per evolution' is truncated to 'the losses are \\(\\%\\)per evolution.' The text and the 10% value are lost."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '4.1' is missing from the heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation [17] after the delta value for beryllium is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The formula L_C/2 is duplicated and malformed as '\\(\\L_{C}/2\\)\\(\\L_{C}/2\\)'."
+        }
+      ],
+      "analysis": "The extraction matches the page except in three places. (1) The last sentence of the first long paragraph is garbled. The page says 'In the next passage through the optical cavity the losses are now due only to the crystals and CRLs absorption and will be in the range of 10% per evolution.' The extraction has 'the losses are \\(\\%\\)per evolution.', which drops the words and the 10%. (2) The section heading '4.1 The optical cavity focusing system' is rendered as '### The optical cavity focusing system', so the number 4.1 is missing. (3) The page cites Ref. [17] after the beryllium delta value, and the extraction omits it. The 'L_C/2' formula is also duplicated and malformed, but this is minor. The rest of the text and the reading order are faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section heading number '4.2' is missing. The page shows '4.2 Projected performance'; the extraction has only 'Projected performance'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order. The top line, Figure 5 caption, Table 1 and its caption, and all body paragraphs match the page. The table values are all correct. The page's first line renders the exponent as '7.710^{-5}', and the extraction gives '7.7×10^{-5}'. That reads as a reasonable correction. The one discrepancy is the heading, which the page shows as '4.2 Projected performance'. The extraction gives '### Projected performance' with no section number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the table, both body paragraphs, the Figure 6 caption and the footnote with the page. The table values match: 8.048, 3·10^8, 125, 48, 14, 65.6 and 27.4. The caption and its asterisk note are correct. Both paragraphs match the page word for word, including the numbers, the citations and the section and figure references. The footnote text is complete. It is inserted inline after 'Ref. [14]', where the footnote marker sits, with a duplicated '1 1' marker. That is a minor placement artifact and the content is intact. The figure is replaced by its caption, and the page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading has lost its number. The page shows '4.3 Gain medium of XLO-II', but the extraction has only 'Gain medium of XLO-II'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction's caption and body paragraphs match the page text, and the reading order is correct. The figure itself is omitted, which is acceptable. The numbers, equations and citations (10^8, ΔE×τ = 1.8 eV-fs, 0.15 eV, 0.065 eV, 27 fs, [10]) all match. One difference: the page heading reads '4.3 Gain medium of XLO-II', but the extraction has '### Gain medium of XLO-II' with no section number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "The extraction matches the page text in the opening paragraph, the Figure 8 caption, the following paragraph, the Conclusions heading and the first line of the conclusions text. Reading order is correct. The typo 'pules' is on the page too. The figure is omitted, which is allowed. The only difference is that the heading's section number '5' is dropped, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading number '6' is missing; the page shows '6 Acknowledgements'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Contract number 'DE-AC0276SF00515' lost its hyphen. The page reads 'DE-AC02-76SF00515', with a line break after 'AC02-'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [4] has the garbled accent text '1.5-˚ angstr¨ om'. The page shows '1.5-ångström'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all the paragraphs and all eight references. There are three text discrepancies. (1) The heading is '6 Acknowledgements' on the page, but the extraction drops the number 6. (2) In the acknowledgements, the contract number is split across a line as 'DE-AC02-/76SF00515' on the page. The extraction gives 'DE-AC0276SF00515', so a hyphen is lost. (3) In reference [4], the page shows '1.5-ångström', but the extraction has the garbled '1.5-˚ angstr¨ om'. The first paragraph's math, '(ΔE/E ≈ 10^-5)', is rendered acceptably.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 11,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 5,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

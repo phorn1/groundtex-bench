@@ -1,0 +1,23 @@
+<graphics>
+
+Figure 3: An illustration of the task setup for peg insertion with keyway and pouring task.
+
+## 4 Experiments
+
+In this section, we explore the answers to the following questions through experiments: (**Q1**) Compared to previous methods, how much performance improvement does stage-guided dynamic multi- sensory fusion provide? (**Q2**) Why is stage-based dynamic fusion superior to fusion based solely on the input itself? How does stage comprehension help? (**Q3**) Can stage-guided dynamic fusion maintain its advantage over static fusion in out-of-distribution settings?
+
+### 4.1 Task Setup
+
+**Pouring.** For the pouring task, the robot needs to pour tiny steel beads of specific quality from the cylinder in the hand into another cylinder. This task consists of four stages [44]: 1) _Aligning_, where the robot needs to move a graduated cylinder containing beads and align it with the target cylinder, 2) _Start Pouring_, where the robot rotates the end effector to pour out the beads at an appropriate speed, 3) _Holding Still_, where the robot maintains its posture to continue pouring out beads steadily, and 4) _End Pouring_, where the robot rotates the end effector at the appropriate time to stop the flow of beads. The initial mass of the beads is 90g/120g, while the target mass for pouring out is 40g/60g, both indicated by prompts. We use audio, vision (RGB) and touch modalities in this task.
+
+**Peg Insertion with Keyway.** This task is an upgraded version of peg insertion, where the robot needs to align a peg with a key to the keyway on the base by rotating and then insert the peg fully. The alignment primarily relies on tactile feedback, as the camera cannot observe inside the hole. This task consists of three stages: 1) _First Insertion_, where the robot aligns the peg with the hole and inserts it until the key collides with the base, 2) _Rotating_, where the robot aligns the key with the keyway on the base by rotating the peg based on tactile feedback, and 3) _Second Insertion_, where the robot further inserts the peg to the bottom. We use RGB, depth and touch modalities in this task.
+
+Fig. 3 briefly shows the two tasks. See Appendix A for a more detailed task setup for both tasks.
+
+### 4.2 Physical Setup and Experimental Details
+
+**Robot Setup and Data Collection.** We use a 6-DoF UFACTORY xArm 6 robotic arm equipped with a Robotiq 2F-140 gripper in all experiments. For both tasks, we generate Cartesian space displacement commands at a policy frequency of 5 Hz. We use an Intel RealSense D435i camera to record visual data (RGB and depth) with a resolution of \(640\times 480\) at a frequency of 30Hz. We use a desktop microphone to record audio at a sampling rate of 44.1kHz. Tactile data are recorded by a GelSight [1] mini sensor with a resolution of \(400\times 300\) and a frequency of 15Hz.
+
+**Baselines.** We compare our method with three baselines in both tasks: 1) the concat model which directly concatenates all the uni-modal features [12, 13, 14, 15], 2) Du et al. [63] that uses LSTM to fuse the uni-modal features and the additional proprioceptive information, and 3) MULSA [11] which fuses the uni-modal features via self-attention. We also compare our method with two variants in each task: MS-Bot (w/o A/D) and MS-Bot (w/o T/R) where one modality in the task is removed (audio and touch for pouring while depth and RGB for peg insertion).
+
+6

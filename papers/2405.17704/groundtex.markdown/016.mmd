@@ -1,0 +1,17 @@
+![](image)
+
+Figure 5: CutMix augmented images with random jitter and rotation augmentations in $D_S$ for images in vKITTI.
+
+![](image)
+
+Input image $\mathbf{x}_u$ Zheng et al. (2018) Yen et al. (2022) $f(\cdot)$ after refinement
+
+Figure 6: Additional qualitative results on KITTI eigen test samples $x_u$ between other state-of-the-art models.
+
+Qualitative results Further qualitative results in the pretraining stage, where the model $f(\cdot)$ is only trained on heavily augmented source data in $D_S$, can be seen in Fig. 7. A comparison between the pretrained $f(\cdot)$ and $f(\cdot)$ after the proposed approach shows a clear smoothing effect of our approach. Sharp discontinuities present in the boundary regions of the pretrained $f(\cdot)$ maps are noticeably attenuated after refinement. This indicates the model $f(\cdot)$ learns to produce depth outputs that align more smoothly across pixel neighbours after leveraging both labelled source data and unlabelled target images during refinement.
+
+Table 7: Depth estimation performance of our model $f(\cdot)$ after the pretraining in $D_S$. $f(\cdot)$ is trained on vKITTI only and tested on KITTI (50m cap). Different augmentation pipelines are compared.
+
+<table><tr><th>Augmentations</th><th>AbsRel$\downarrow$</th><th>SqRel$\downarrow$</th><th>RMSE$\downarrow$</th><th>RMSE log$\downarrow$</th><th>A1$\uparrow$</th><th>A2$\uparrow$</th><th>A3$\uparrow$</th></tr><tr><td>None</td><td>0.244</td><td>1.771</td><td>5.354</td><td>0.313</td><td>0.647</td><td>0.866</td><td>0.943</td></tr><tr><td>CutMix, rotations, jitter</td><td>0.173</td><td>1.413</td><td>5.062</td><td>0.264</td><td>0.767</td><td>0.906</td><td>0.957</td></tr><tr><td>Rotations, jitter</td><td>0.187</td><td>1.538</td><td>5.104</td><td>0.266</td><td>0.756</td><td>0.901</td><td>0.958</td></tr></table>
+
+Training process During refinement, both the source ($D_S$) and target ($D_T$) datasets are jointly used to update the monocular depth estimation model $f(\cdot)$. To augment the training data, we apply a combination of various techniques, which will be discussed in the following section. Subsequently, we provide more

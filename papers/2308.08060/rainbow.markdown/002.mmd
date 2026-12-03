@@ -1,0 +1,23 @@
+the ability to incorporate prior knowledge, perform model selection, and quantify uncertainty in parameter estimates [17, 37, 19]. Highly-dispersed count data with excess number of zeros is common in various fields such as healthcare (e.g., hospital readmissions), genomics (e.g., gene expression levels), social sciences (e.g., user behaviors), and insurance claims [11, 39]. The Zero-Inflated Poisson (ZIP) distribution is a better model for such data compared to the Poisson distribution [27, 11, 15], and has been successfully used in recommendation systems and other applications [39]. 
+
+In addition to modeling the distribution of data and noise appropriately, another issue to be addressed is the inherent randomness of tensor factorization algorithms. This leads to varying results for multiple runs and negatively impacts the interpretability and reproducibility [24, 41]. In this paper, we propose a novel approach for stable tensor factorization which is robust for high-dimensional sparse count data with excess zeros (Section 3). We claim three ** main contributions** : 
+
+_•_  We propose a novel factorization approach for high-dimensional sparse count data with excess zeros, namely _ Zero Inflated Poisson Tensor Factorization (ZIPTF)_ , which utilizes the Bayesian ZIP model (Section 3). _•_  To address the discussed randomness issue, we develop a meta-analysis method that generalizes consensus matrix factorization [25] and incorporates novel techniques to improve the stability and interpretability of the factorization results (Section 3.4, Figure 1). We specifically focus on its integration with ZIPTF, namely _ Consensus-ZIPTF (C-ZIPTF)_ . Nonetheless, our method is generalizable to other factorization approaches. _•_  We provide an extensive evaluation on three different datasets: (1) synthetic zero-inflated \(\Phi\)of excess zeros (Section 4.1); (2) synthetic multi-
+ sample single-cell RNA sequencing (scRNA-seq) data (Section 4.2); (3) real scRNA-seq dataset of immune cells stimulated with interferon beta (Section 4.3). We compare ZIPTF and C-ZIPTF against baseline matrix and tensor factorization methods. Our results indicate that ZIPTF outperforms the baselines in terms of reconstruction accuracy for zero-inflated data. Specifically, for
+ \(\Phi=0.8\), ZIPTF achieves an average explained variance of 0.92,
+ compared to a maximum of 0.38 achieved by the baseline models. Additionally, C-ZIPTF significantly improves the consistency and accuracy of the factorization results. Finally, both ZIPTF and C-ZIPTF successfully capture biologically meaningful gene expression programs (GEPs) and result in factors with higher Pearson correlations to known GEPs. 
+
+## 2.  Tensor preliminaries 
+
+This section presents the foundational concepts and notations for tensors, with most of the notation borrowed from [24]. We denote the
+ \((i_{1},i_{2},\ldots,i_{N})\)-th entry of an
+ \(N\)- way tensor \(\mathcal{X}\in\mathbb{R}^{I_{1}\times I_{2}\times\ldots\times I_{N}}\)as \(\mathcal{X}_{i_{1}i_{2}\ldots i_{N}}\) . The Frobenius norm of a tensor is similar to the matrix Frobenius norm: 
+
+(11.1) \[\|\mathcal{X}\|_{F}=\sqrt{\sum_{i_{1}=1}^{I_{1}}\sum_{i_{2}=1}^{I_{2}}\ldots \sum_{i_{N}=1}^{I_{N}}\mathcal{X}_{i_{1}i_{2}\ldots i_{N}}^{2}}.\]  
+
+An \(N\)-way tensor \(\mathcal{Y}\) is called a rank-1 tensor if it can be written as outer product of \(N\) vectors, i.e, \(\mathcal{Y}=u^{(1)}\otimes u^{(2)}\otimes\ldots\otimes u^{(N)}\)with \(\mathcal{Y}{i_{1}i_{2}\ldots i_{N}}=u{i_{1}}^{(1)}u_{i_{2}}^{(2)}\ldots u_{i_{ N}}^{(N)}\). A rank \(R\geq 1\)approximation to
+ the tensor \(\mathcal{X}\in\mathbb{R}^{I_{1}\times I_{2}\ldots\times I_{N}}\)can given as: 
+
+(19.1) \[\mathcal{X}=\mathcal{\tilde{X}}+\mathcal{E}~{}\text{where}~{}\mathcal{\tilde{X }}=\sum_{r=1}^{R}a^{(1)}_{r}\otimes a^{(2)}_{r}\otimes\dots\otimes a^{(N)}_{r},\]  
+
+\(A^{(i)}=[a^{(i)}_{1}\ldots a^{(i)}_{R}]\in\mathbb{R}^{I_{i}\times R},1\leq i\leq N\) is the _ factor matrix_  along the \(i-\)th mode, and \(\mathcal{E}\in\mathbb{R}^{I_{1}\times I_{2}\ldots\times I_{N}}\). The factorization given in Eqn. (3.9) is often referred to as the CP (Candecomp / 

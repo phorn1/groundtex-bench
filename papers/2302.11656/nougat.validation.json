@@ -1,0 +1,450 @@
+{
+  "markdown": "out/papers/2302.11656/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 16,
+    "spurious_content": 11,
+    "wrong_text": 7,
+    "wrong_structure": 2,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Abstract is placed before the title and authors, but on the page it comes after them."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray '+' is appended to the end of the title. The page shows no such character."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The page number '1' is marked up as a level-2 heading ('## 1'), although the page has no section heading there."
+        }
+      ],
+      "analysis": "The abstract text, author names, affiliations, email, keywords and footnote all match the page. Three problems: (1) The extraction puts the Abstract before the title and author block, but the page shows title, authors and affiliations first, then the abstract. (2) The title ends with a stray '+', which is not visible on the page. (3) The extraction ends with '## 1', which turns the page number into a section heading. No section heading appears on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading '1 Introduction' is extracted as plain 'Introduction'. The section number '1' is missing and the heading has no heading markup."
+        }
+      ],
+      "analysis": "The body text matches the page in all three paragraphs and in reading order. The heading on the page is '1 Introduction'. The extraction gives 'Introduction' as plain text with no section number and no heading markup. That is a minor structural loss. The pm_{2.5} rendering is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The extraction matches the page text paragraph by paragraph and in the same order. The italics on granularity, groups, a priori and cherry-picking are preserved. Line-break hyphens are correctly joined (strategy, heterogeneous). The last paragraph is cut off at 'si-' on the page, and the extraction ends at 'si', which is the same truncation. The page number and the citations are handled acceptably. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first word 'multaneously_' has a dangling underscore. The italic markup is unbalanced, so the word shows a stray character instead of clean emphasis."
+        }
+      ],
+      "analysis": "The extraction follows the page text in order across all three paragraphs. The wording matches, including the em-dashes, the citations, and 'Montecarlo' and 'mutual exclusive', which are the page's own spellings. The only defect is at the start. The page shows the italic word 'multaneously', but the extraction has a stray closing underscore ('multaneously_') with no opening one. That leaves an unbalanced emphasis marker. The PM_2.5 notation is rendered acceptably as pm with a subscript.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The subsection heading drops its number '2.1'. The page shows '2.1 Setup, Definitions, and Assumptions'."
+        }
+      ],
+      "analysis": "The body text, the equations and the URL match the page. The section heading '2 Confounder-Dependent Mixture Model' is correct. The subsection heading on the page is numbered '2.1 Setup, Definitions, and Assumptions', but the extraction gives '### Setup, Definitions, and Assumptions' with no '2.1'. The extraction also writes \\mathds{R}, which is unusual LaTeX, but the intent is clear and I did not count it as an error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text, equations (1) and (2), the paragraphs, the SUTVA items (i) and (ii), and the start of Assumption 2. All of it matches the page and is in reading order. The extraction omits the page number 6, which is optional. The \\mathds{E} macro is acceptable LaTeX for the blackboard E. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section number '2.2' is missing from the heading 'Bayesian Nonparametric Model Specification'."
+        }
+      ],
+      "analysis": "The body text, equations (3) and (4), and the closing paragraph all match the page and are in the right order. The one difference is the section heading. The page shows '2.2 Bayesian Nonparametric Model Specification', but the extraction drops the number '2.2'. The extraction also uses \\mathds where the page shows blackboard-bold E and P, which is an acceptable notation choice.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The heading drops its section number: the page shows '2.3 Groups Identification and Causal Effects Estimation', but the extraction has only the title."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The breve in 'Meilă' is lost, so the name is extracted as 'Meila'."
+        }
+      ],
+      "analysis": "The body text matches the page in order and wording. Two small differences: the section number '2.3' is missing from the heading, and the name 'Meilă' on the page appears as 'Meila' in the extraction. The em dash rendered as '--' is only a minor notation difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the heading '3 Simulation Study' and the final paragraph. The page shows an em dash ('imagine—i.e.,'), and the extraction renders it as '--'. That is an acceptable typographic difference. The page number is omitted, which is allowed. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author name 'Hernández' is rendered as 'Hernandez', so the accent is lost."
+        }
+      ],
+      "analysis": "The extraction matches the page text in content and reading order. Paragraphs are complete, and the page number and the code font are not an issue. One small discrepancy: the page shows 'Hernández et al., 2018' with an accent, but the extraction has 'Hernandez'. The em dashes were rendered as '--', which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "The extraction matches the page text in order and content. This includes the odd wording such as 'censorious', 'that the other scenarios' and 'a bigger simulated values'. The sigma superscripts, the interval [0,1], and the page's dash characters are all present. The page number is omitted, which is allowed. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page in wording and order, including the opening fragment, the Texas paragraph with its citations, the Medicare paragraph, and the final paragraph that ends at 'invaluable'. The pm2.5 subscripts are rendered acceptably, and 'investi-gate' is correctly joined as 'investigate'. The page number is omitted, which is allowed. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The extraction stops after the heading. It omits the whole paragraph beginning 'We conduct our analysis at the ZIP code level (1,929 units)...' and the paragraph beginning 'The distribution of the population in Texas during 2010...'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading '4.2 Results' and the paragraph under it ('We define the treatment variable as T = 1 ...') are absent."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading is given as 'Data' where the page shows '4.1 Data', so the section number is dropped."
+        }
+      ],
+      "analysis": "The page has a lead-in line, the heading '4.1 Data', a long paragraph on the data, a second paragraph on the Texas population distribution, the heading '4.2 Results', and the start of a paragraph on the treatment variable. The extraction has only the first line and a '### Data' heading, with the number '4.1' missing. All the body text and the 4.2 section are absent.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Three paragraphs are in the extraction but not on this page: the NAAQS/EPA proposal paragraph, the 'CDBMM identifies six mutually exclusive groups' paragraph, and the 'four groups ... positive GATE values' paragraph."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'The majority of the population (90% of ZIP codes) is included in groups (b), (c), and (d)...' is missing. It covers the group percentages, the 45.4%, 13% and 30.5% figures, and the reference to Figure 4."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'The demographic and socio-economic characteristics of the ZIP codes are helpful in understanding...' is missing."
+        }
+      ],
+      "analysis": "The page shows Figure 3 at the top, its caption, and then paragraphs starting 'The majority of the population (90% of ZIP codes)...' and 'The demographic and socio-economic characteristics...'. The extraction instead gives text that is not on this page: the NAAQS proposal paragraph, the CDBMM six-groups paragraph, and the GATE values paragraph. It omits the actual page text: the majority-of-population paragraph and the demographic paragraph. Only the figure caption matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains text from a different page: the group percentages and mortality increments paragraph, and the start of the 'demographic and socio-economic characteristics' paragraph, which ends truncated at 'distribution of t'. None of this is on page 21."
+        },
+        {
+          "kind": "missing_content",
+          "description": "All of the page's content is missing: the opening fragment 'the ZIP codes allocated in the different groups.', the spider plots paragraph, the paragraph on groups (c), (d), (e), (f) with the Jbaily et al. 2022 citation, the paragraph on groups (a) and (b) with the Hispanic composition, and the survival bias sentence."
+        }
+      ],
+      "analysis": "The page shows the end of a sentence (\"the ZIP codes allocated in the different groups.\") followed by four paragraphs: the spider plots, the groups where PM2.5 increases mortality, the juxtaposition of groups (a) and (b), and a final sentence about survival bias. The extraction contains different text: a paragraph on the group percentages and mortality increments, and a paragraph that is cut off at \"distribution of t\". That text is from the previous page. None of the page's actual content appears in the extraction. The extraction is therefore spurious and misses the whole page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes three body paragraphs ('hese characteristics for the ZIP codes...', 'The groups where exposure...', 'In juxtaposition...') that are not on this page. They belong to the previous page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text below the caption is missing. This is the continuation 'e.g., Shaw et al., 2021). Survival bias happens in cohort studies...This is likely to be the case for these two groups.' and the paragraph 'In the Supplementary Materials, we investigate the spatial distribution of the discovered cluster in Texas.'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The first paragraph starts with the truncated word 'hese', which is not on this page."
+        }
+      ],
+      "analysis": "The page shows Figure 4 (six spider plots), its caption, then a continuation paragraph beginning 'e.g., Shaw et al., 2021). Survival bias happens...' and a final paragraph 'In the Supplementary Materials...'. The extraction instead opens with three body paragraphs that do not appear on this page. The first of them starts with the truncated word 'hese'. It includes the caption, which is correct. It omits the text below the caption: the survival-bias paragraph and the Supplementary Materials paragraph.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction text (survival bias, cohort studies, Supplementary Materials on the spatial distribution of the cluster in Texas) does not appear on the page. It is fabricated or taken from a different page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The '5 Discussion' heading and all body paragraphs are missing. These include the CDBMM introduction, the comparison with BART/BCF/BCF+CART, and the start of the simulation studies paragraph."
+        }
+      ],
+      "analysis": "The page shows a Discussion section (heading '5 Discussion') with three full paragraphs, followed by the page number 23. The extraction contains text about survival bias and the Supplementary Materials, which does not appear anywhere on this page. It is spurious, and it omits all of the actual page content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains the Discussion heading and first paragraphs from a different page (page 23). None of this text appears on page 24."
+        },
+        {
+          "kind": "missing_content",
+          "description": "All the visible page content is missing. This covers the paragraph starting 'estimating ATE...' about the PM2.5 Texas application, the paragraph 'Since our applied objective...', the paragraph 'Furthermore, using the CDBMM's approach...', and the paragraph 'While our method is been defined for a binary treatment...'."
+        }
+      ],
+      "analysis": "The page (24) begins with 'estimating ATE. Additionally, CDBMM...' and continues through four more paragraphs, ending with 'post-treatment'. The extraction instead contains the Discussion heading and paragraphs from the previous page (page 23), and ends with 'In our simulation studies, we find that CDBMM is competitive with BART and BCF in terms of'. This text does not appear on this page. The extraction omits all the actual content of page 24: the rest of the summary paragraph, the paragraphs on applied objectives, inference and uncertainty, and the binary-treatment extension.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains text from a different page (the discussion paragraphs on 'estimating ATE', pm2.5 in Texas, etc.) that does not appear on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The page's opening continuation ('variable between the treatment and the outcome of interest... extremely valuable tool.') is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'In conclusion...' paragraph is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'References' heading and all reference entries (Albert & Chib, Austin, Bargagli-Stoffi, Binder, Breiman, Carone) are missing."
+        }
+      ],
+      "analysis": "The page shows the end of a paragraph, a conclusion paragraph, a References heading and several reference entries. The extraction instead contains text from the previous page (starting 'estimating ATE...' through 'mediator/intermediate/post-treatment'). It omits the page's actual content: the continuation 'variable between the treatment...', the conclusion paragraph, and the references list.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 27,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 28,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 29,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 30,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 31,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "All page content is missing: the title, Section A heading, the paragraphs on the Rodriguez and Dunson truncation and Gibbs sampling, the Cluster Allocation text and both formulas, and the Cluster Specific Parameters paragraph."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction consists of reference-list entries (Wendling et al. 2018, Wu et al. 2020, Yeager et al. 2019) that are not on this page. They appear to come from a different page."
+        }
+      ],
+      "analysis": "The page shows the 'SUPPLEMENTARY MATERIAL' title, Section A 'Posterior computation' with paragraphs on the DPSB truncation, the Gibbs sampling algorithm, Cluster Allocation with two formulas, and the start of Cluster Specific Parameters. The extraction instead contains bibliography entries (Wendling, Wu, Yeager) that do not appear on this page. None of the real page content is present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 32,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 33,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 34,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 35,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 36,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 37,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 38,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 39,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the Appendix D heading and paragraphs, the Appendix E heading, and the first part of the run-time paragraph (up to 'complex time to run'). None of this is on page 39. It appears to come from the previous page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text is truncated mid-word at 'all the models have the sam'. The page reads 'the same time magnitude.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The extraction omits the rest of the visible paragraph: 'magnitude. Moreover, we want to underline that the times for the CDBMM include also the time to compute the point estimate of the partition, which uses the R package mcclust that requires a few seconds that increase with the sample size, while for BART and BCF we have not included the time to compute the CART. The current Gibbs sampler used to estimate the CDBMM'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure and its caption sit at the top of the page, before the paragraph text. The extraction places the caption after the text, so the order is wrong."
+        }
+      ],
+      "analysis": "Page 39 shows only Figure D.1 with its caption, followed by the continuation of the run-time paragraph. That paragraph starts mid-sentence at 'time to run the models, including CDBMM...' and runs on to 'The current Gibbs sampler used to estimate the CDBMM'. The extraction instead opens with the Appendix D heading and paragraphs, the Appendix E heading, and the start of the run-time paragraph, none of which are on this page. It also cuts off mid-word at 'the sam' and omits the rest of the visible paragraph. The caption is placed after the text, but the figure comes first on the page. The page also has a page number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 40,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 41,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 42,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 43,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 44,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 45,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction text (estimand definition, equations 10 and 11, and the GARR interpretation paragraph) does not appear on this page. It appears to be taken from a different page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The page's intro sentence, the Figure H.1 caption, the paragraph on the four groups with GARR above 1 and the two groups with GARR below 1, and the closing paragraph on GATE and GARR complementing each other are all missing. The figure itself is also missing, with no placeholder."
+        }
+      ],
+      "analysis": "The page image shows Figure H.1 with its intro text, the caption, and three paragraphs of results discussion. The extraction instead contains text about the GARR estimand: equations (10) and (11) and a paragraph on the GARR definition. None of this appears on the page. Every piece of visible content is missing from the extraction: the intro sentence, the figure and caption, the paragraph on the four groups with GARR above 1, and the closing paragraph on GATE and GARR. The extraction content is spurious, since it comes from a different page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 46,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with three paragraphs about Figure H.1, the GARR values and GATE (\"Figure H.1 reports the distribution of the GARRs...\", \"The four groups...\", \"The results of GATE...\"). None of this text appears on the page, which starts at the Appendix I heading."
+        }
+      ],
+      "analysis": "The page shows only the Appendix I heading, its introductory paragraph, the Texas map (Figure I.1) and its caption. The extraction reproduces these faithfully. It also begins with three paragraphs about Figure H.1, GARR values and GATE, and none of that text is on this page. The heading and paragraph text match the page, including the \"spacial\" spelling.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 46,
+    "extracted": 23,
+    "not_extracted": 23
+  },
+  "judgment_counts": {
+    "clean": 5,
+    "flagged": 18,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

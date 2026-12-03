@@ -1,0 +1,23 @@
+unknown coefficients of the linear regression model and the prior distribution is $\bm\beta\sim N(\bm0, \tau^2\bm R)$. For 2-level factor coded in $-1$ and 1, Joseph (2006) suggests that $\bm R$ is a diagonal matrix and the priors for individual $\beta_j$ is
+
+$$\begin{aligned}&\beta_0\sim N(0, \tau^2), \\&\beta_j\sim N(0, \tau^2r), \qquad i=1, \ldots, p,\\&\beta_j\sim N(0, \tau^2r^2), \qquad i= p+1, \ldots, p+\binom{p}{2},\\&\vdots\\&\beta_{2^p-1}\sim N(0, \tau^2r^p),\end{aligned}$$
+
+where $\beta_j$ $i=1, \ldots, p$ are main effects, $\beta_j$ $j=p+1,\ldots, p+\binom{p}{2}$ are 2-factor-interactions and up to the $p$-factor-interaction $\beta_{2^p-1}$. The variance of $\beta_j$ decreases exponentially with the order of their corresponding effects by $r\in(0, 1)$, thus it incorporates the *effects hierarchy principle* (Wu and Hamada, 2011). Joseph (2006) showed that if $\bm f(\bm x)$ contains all the $2^p$ effects of all $p$ orders, $\tau^2\bm R$ can be represented alternatively by Kronecker product as $\tau^2\bm R=\varsigma^2\bigotimes_{j=1}^p\bm F_j(x_j)^{-1}\bm\Psi_j(x_j)(\bm F_j(x_j))^{-1}$. The model matrix for the 2-level factor and the correlation matrix are
+
+$${\bm F_j(x_j)}= \left( \begin{array}{cc} 1 & -1 \\ 1 & 1 \end{array} \right) \;\; \textrm{and} \;\;\bm\Psi_j(x_j)=\left( \begin{array}{cc} 1 & \zeta\\ \zeta& 1 \end{array} \right).$$
+
+To keep the two different presentations equivalent, let $\zeta=\frac{1-r}{1+r}$ and $\tau^2=(\frac{1+\zeta}{2})^p\varsigma^2$. For the mixed-level of 2- and 3-level experiments, Kang and Joseph (2009) have extended the 2-level case to the format
+
+$$\tau^2\bm R=\varsigma^2\bigotimes_{j=1}^{p_2+p_{3,c}+p_{3,q}}\bm F_j(x_j)^{-1}\bm\Psi_j(x_j)(\bm F_j(x_j)^{-1})',$$
+
+where $p_2$ is the number of 2-level factors, $p_{3,c}$ is the number of 3-level qualitative (categorical) factors, and $p_{3,q}$ is the number of 3-level quantitative factors. For all the 3-level factors, the model matrix is
+
+$${\bm F_j(x_j)}= \left( \begin{array}{ccc} 1 & -\sqrt{\frac{3}{2}} & \sqrt{\frac{1}{2}}\\ 1 & 0 & -\sqrt{2}\\ 1 & \sqrt{\frac{3}{2}} & \sqrt{\frac{1}{2}} \end{array} \right).$$
+
+An isotropic correlation function is recommended for the 3-level qualitative factors and a Gaussian correlation function for quantitative factors. Thus, the correlation matrices for the 3-level qualitative and quantitative factors are
+
+$${\bm\Psi_j(x_j)}= \left( \begin{array}{ccc} 1 & \zeta& \zeta\\ \zeta& 1 & \zeta\\ \zeta& \zeta& 1 \end{array} \right) \;\; \textrm{and} \;\; \bm\Psi_j(x_j)=\left( \begin{array}{ccc} 1 & \zeta& \zeta^4\\ \zeta& 1 & \zeta\\ \zeta^4 & \zeta& 1 \end{array} \right),$$
+
+respectively. To keep the covariance (28) consistent with the 2-level case we still set $\zeta=\frac{1-r}{1+r}$. To keep the variance of the intercept equal to $\tau^2$ (Kang and Joseph, 2009), we set
+
+$$\tau^2=\varsigma^2\left(\frac{1+\zeta}{2}\right)^{p_2}\left(\frac{1+2\zeta}{3}\right)^{p_{3,c}}\left(\frac{3+4\zeta+2\zeta^4}{9}\right)^{p_{3,q}},$$

@@ -1,0 +1,456 @@
+{
+  "markdown": "out/papers/2302.11656/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 32,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "The title, authors, affiliations, email, abstract, keywords and acknowledgement footnote all match the page, in the right order, with no missing or added content. The stray underscores in 'pm<sub>2_._5</sub>' and '2_,_∗' are odd markup, but they look like emphasis delimiters that render as '2.5' and '2,∗'. The page number is optional and is included.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 subscript is garbled. The extraction has `pm<sub>2_._5</sub>` with stray underscores, where the page shows a clean subscript 2.5."
+        }
+      ],
+      "analysis": "The text matches the page in content and order. The heading, all three paragraphs and the page number are present. The one defect is the PM2.5 subscript. The page shows PM with subscript 2.5. The extraction has `pm<sub>2_._5</sub>`, which puts stray underscores inside the subscript. The page's small-caps styling is not required.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break artifact: 'cherry- picking' has a spurious space after the hyphen. The page shows 'cherry-picking', hyphenated across a line break."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order, and nothing is missing or added. The italics (granularity, groups, a priori, cherry-picking, si) match the page. The final paragraph is cut off mid-word ('si-'), as it is on the page. One flaw: the page breaks 'cherry-picking' across a line, and the extraction renders it as 'cherry- picking' with a stray space after the hyphen.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 subscript is garbled as 'pm<sub>2_._5</sub>', with stray underscore/emphasis markers around the period. The page shows a plain subscript '2.5'. This occurs twice: in the application sentence and in the Section 4 sentence."
+        }
+      ],
+      "analysis": "The extracted text matches the page's paragraphs in order and wording. That covers the opening fragment 'multaneously', the BNP paragraph, and the organization paragraph, including the citations. One flaw is in the PM2.5 notation, which appears twice. The page shows small-caps PM with a plain subscript '2.5'. The extraction writes 'pm<sub>2_._5</sub>', which puts stray underscores (emphasis markers) inside the subscript and so garbles '2.5'. The page number is included, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the page image with the extraction paragraph by paragraph. The opening paragraph, the section and subsection headings, the definitions of the potential outcomes, both display formulas, the covariate paragraph, the goal paragraph and the page number all match the page. The math is transcribed correctly. The URL, the em-dash and the italics are also rendered correctly. I found no missing or extra content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page in text, equations (1) and (2), the SUTVA assumption, and reading order. The only difference is that the calligraphic 𝒳 in 'covariates space 𝒳' appears as plain 'X'. That is trivial, so I am not reporting it. Nothing is missing or spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inline probability condition \"and 0 < P(T_i=1|X_i=x_i) < 1, for all i=1,...,n\" is garbled. It uses escaped \\< characters, underscore-based emphasis around fragments, and <sub> tags, and it loses the blackboard-bold P. It should be inline math."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"m>2\" is rendered as \"_m\\>_2\", with stray underscores and an escaped character that the page does not show."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inline conditional expectations in section 2.2 use broken underscore emphasis and <sub> tags, and they drop the blackboard-bold E. The page shows these as plain math, so the markup is wrong."
+        }
+      ],
+      "analysis": "The extraction has the correct content and reading order. The displayed equations (3) and (4) are rendered correctly in LaTeX, and the section heading is present. Several passages have markup problems. The sentence starting \"and 0 < P(T_i=1|X_i=x_i) < 1\" is broken markdown, not LaTeX. It has escaped \\< characters, underscores used as emphasis around fragments, and <sub> tags. It also drops the blackboard-bold P and the spacing. The same kind of garbling appears in \"_m\\>_2\" and in the inline expectations in section 2.2 (E[_Y<sub>i</sub>_|_X<sub>i</sub>_=_x,T<sub>i</sub>_=1]). The page shows no emphasis or italic markup in those places, so this is garbled text markup.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text and equations (5), (6) and (7). The paragraphs, equations, citations and the truncated final sentence all match the page. I found no omissions, additions or reordering. The `<br>` inside equation (5) is only a notation choice, so I did not count it as an issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, paragraph by paragraph and equation by equation. The text, equations (8) and (9), the prior specifications, the inverse-gamma mean and variance, and the closing sentence all match the page. The order is correct. I found no missing or spurious content. The \"for t={0,1}\" wording and the spacing in \"l≥1,and\" both match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The heading and all four body paragraphs are present, in order, and the text matches the page. The page number is included. The extraction renders the dash as '--' where the page shows an em dash, which is a trivial difference. Math and emphasis match the page. The unit index in 'for each unit _i_=1_,...,n_' is slightly odd markdown but still readable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Em dashes on the page ('imagine—i.e., ... pollution—that') are rendered as double hyphens '--'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Confounder-Dependent' was split at the line break and extracted as 'Confounder- Dependent', leaving a spurious space."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, order and section heading. Two small fidelity problems remain. The page's em dashes around 'i.e., in the context of exposure to air pollution' appear as double hyphens. The compound 'Confounder-Dependent', split across a line break on the page, appears as 'Confounder- Dependent' with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The extraction matches the page text in full and in order. Line-break hyphenations (differ-ent, dif-ferent, appli-cations, ho-mogeneous) are correctly rejoined. Em dashes are rendered as '--', which is acceptable. The monospace terms and the page number are fine. No content is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The interval '[0, 1]' is rendered as '[0_,_1]'. The stray underscores are a markup artifact that would italicize the comma, and the page shows plain text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text, order and content. The page's typos, such as 'censorious' and 'that the other scenarios', are reproduced faithfully. The one discrepancy is the interval '[0, 1]', which the extraction renders as '[0_,_1]'. The stray underscores add markup that the page does not show.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "The page shows two box-plot panels (Bias and MSE), the Figure 1 caption, and the page number 14. The extraction has a graphics placeholder, the caption text, and the page number. The caption matches the page. Nothing is missing or spurious, and the order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "PM2.5 is rendered as `pm<sub>2_._5</sub>`, with stray underscores inside the subscript. The page shows subscript 2.5. This occurs twice."
+        }
+      ],
+      "analysis": "The table values, headers and caption match the page. The paragraphs, the section heading and the page number are present and in the right order. The one defect is the PM2.5 rendering, which appears twice. The extraction writes it as `pm<sub>2_._5</sub>`, with stray underscores inside the subscript. The page shows PM with subscript 2.5.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 subscript is garbled as 'pm<sub>2_._5</sub>', with stray underscores, instead of 2.5. It appears three times: in the Jbaily sentence and twice in the Medicare paragraph."
+        }
+      ],
+      "analysis": "The extraction matches the page text, order and paragraphs. The one defect is the PM2.5 subscript. The page shows PM with subscript 2.5, but the extraction writes it as pm<sub>2_._5</sub>, with stray underscores inside the subscript. This happens in all three occurrences. The line-break hyphen in 'investi-gate' is correctly joined. The page number is included, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 subscript is garbled as '<sub>2_._5</sub>' with stray underscores. The page shows a subscript of 2.5. This happens in every occurrence."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page shows an em dash in 'Figure 2—(b)'. The extraction has a double hyphen '--'."
+        }
+      ],
+      "analysis": "The extraction matches the page text, headings and reading order. Two small markup differences. The subscripts are written as pm<sub>2_._5</sub>, which would render as '2_._5' instead of '2.5'. The page uses an em dash in 'Figure 2—(b)', and the extraction has '--'. The page also says '≤ 65', which the extraction keeps. I judge the subscript garbling a real text error and the dash a minor one.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The subscript in the caption is garbled: 'pm<sub>2_._5</sub>' contains stray underscores. The page shows PM with subscript 2.5."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The number in the caption is garbled: '100_,_000' contains stray underscores. The page shows '100,000'."
+        }
+      ],
+      "analysis": "The page has three map panels with a caption and the page number 18. The extraction has a graphics placeholder, the caption text and the page number, in the right order. The caption wording matches the page. Two spots carry stray markup, though. The subscript is written as 'pm<sub>2_._5</sub>' with extra underscores inside it, where the page shows PM with subscript 2.5. The number is written '100_,_000' where the page shows '100,000'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Subscripts are garbled with stray underscores, e.g. 'PM<sub>2_._5</sub>' and 'pm<sub>2_._5</sub>', instead of PM<sub>2.5</sub>. This happens in several places."
+        }
+      ],
+      "analysis": "The extraction matches the page text in content and reading order. The page's own odd wording, 'lower the annual to reduce the annual', is reproduced faithfully. Small-caps 'pm2.5' is rendered as lowercase pm with subscripts, which is acceptable. The subscript markup 'PM<sub>2_._5</sub>' contains stray underscores: it renders as '2_._5' instead of '2.5'. That is a garbled subscript artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Spurious underscores inside numbers and subscripts: '45_,_4%', '30_,_5%', '0_._006', '0_._039', '0_._007', '0_._143', '0_._097', '0_._04'. The page shows '45,4%', '0.006' and so on."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 subscript is garbled as 'pm<sub>2_._5</sub>', with underscores in the subscript and lowercase 'pm'. The page shows PM with subscript 2.5 in small caps."
+        }
+      ],
+      "analysis": "The page has a figure, its caption, and two paragraphs of text. The extraction keeps the text and the order. It has artifacts inside the numbers: '45_,_4%', '0_._006', '30_,_5%', '0_._039', '0_._007', '0_._143', '0_._097', '0_._04' and 'pm<sub>2_._5</sub>'. These underscores do not appear on the page, which shows '45,4%', '0.006' and 'PM2.5'. Also, '--' stands in for the em-dashes, which is minor. The underscores are wrong text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The subscript in PM2.5 is garbled as 'pm<sub>2_._5</sub>', with stray underscores inside the subscript. The page shows PM with subscript 2.5. This recurs in every occurrence in the extraction."
+        }
+      ],
+      "analysis": "The text matches the page in content and order. The only problem is the pm2.5 markup. The page shows small-caps PM with a subscript 2.5. The extraction writes it as pm<sub>2_._5</sub>, which has stray underscores inside the subscript. It reads as garbled, and the same flaw repeats in every occurrence. The em-dashes are rendered as '--', which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "The page shows a figure of six spider plots, the Figure 4 caption, a paragraph that continues from the previous page, a closing sentence about the Supplementary Materials, and the page number 22. The extraction has a graphics placeholder, then the caption, then the paragraph text, the Supplementary Materials sentence and the page number. The caption and body text match the page word for word. The order is correct. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The heading, all three paragraphs, the italic 'simultaneously', the citations and the page number all match the page. I found no missing or extra text, no wording changes, and no reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "PM2.5 subscript is garbled as 'pm<sub>2_._5</sub>' (stray underscores inside the subscript) in both occurrences; the page shows subscript '2.5'."
+        }
+      ],
+      "analysis": "The body text matches the page in content and order, and line-break hyphens are correctly resolved. The one defect is the PM2.5 notation, which the extraction writes as pm<sub>2_._5</sub> in two places. The page shows PM with subscript 2.5, so the extra underscores are garbled markup. The page also uses small caps for PM, which the extraction renders as lowercase, but that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [],
+      "analysis": "The extraction matches the page. The closing paragraphs, the References heading and all seven reference entries are present, in order and with correct text. Italics on journal names are preserved. The last entry is cut off at 'epi', where the page also breaks mid-word with a hyphen. 'imper-fect' is correctly joined. The page number is included, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has the continuation of the first reference and the eight references from Chipman through Hill, in order. Author lists, years, titles, volumes and page ranges all match. The hyphenated line break in 'Statistical Science' is correctly rejoined. Italics are used for the journal names, as on the page. The page number is included, which is optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Jbaily et al. page range is rendered \"228- 233\", with a hyphen and a stray space from the line break. The page shows the range 228–233."
+        }
+      ],
+      "analysis": "The extraction has all nine references in the right order, plus the page number. The text matches the page, and italics are on the journal and book titles as on the page. One flaw: the Jbaily entry reads \"228- 233\", with a stray space left over from the line break after the page-range dash. The page shows \"228–\" at the end of one line and \"233.\" at the start of the next. The extraction also uses hyphens where the page has en dashes in the page ranges, which is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In the Rodriguez & Dunson entry, 'stick-breaking' is extracted as 'stick- breaking', which adds a space after the hyphen at the line break."
+        }
+      ],
+      "analysis": "The extraction has all ten references in the correct order, with the italic journal titles and the page number 28. The one discrepancy is in the Rodriguez and Dunson entry. The page breaks 'stick-breaking' across a line, and the extraction renders it as 'stick- breaking' with a stray space. The other line-break hyphenations (Statistics, Biometrics) were joined correctly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [],
+      "analysis": "I compared all ten reference entries and the page number 29 against the page image. The authors, years, titles, journal names, volumes, issues and page ranges all match, in the same order. Italics are on the journal names and on the EPA report line, as on the page. The URL is formatted as code. The line-break hyphen in 'recon-sideration' is correctly rejoined as 'reconsideration'. The only difference is that page ranges use hyphens where the page shows en dashes, which is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "issues": [],
+      "analysis": "The page shows three references (Wendling et al., Wu et al., Yeager et al.) followed by the page number 30. The extraction contains all three entries with matching text, authors, years, titles, journal names in italics, volume and issue numbers, and page ranges. The page number is included, which is optional. The en dashes in the page ranges are rendered as hyphens, which is a trivial difference. I found no missing, spurious or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 31,
+      "issues": [],
+      "analysis": "The extraction matches the page text, headings, and reading order. The two displayed formulas also match. In the product term, the page shows α_l with r<l under the product, and the extraction keeps α_l, so it copies the page. The page number is included, which is optional. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 32,
+      "issues": [],
+      "analysis": "The extraction matches the page. The three posterior update equations, the V_l definition paragraph, the Augmentation Scheme paragraph, the piecewise Z distribution, the α formula, the Confounder-Dependent Weights paragraph and the two β updates are all present and in reading order. The page number is included. The only slip is an unbalanced parenthesis in the LaTeX of the α formula, which is a cosmetic notation glitch and does not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 33,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering the opening paragraph, Algorithm 1, Section B, and the page number. The text, formulas, and order all match. Algorithm 1's inputs, outputs, and procedure steps are complete. Section B is complete, including the Scenario 5 treatment formula and the final sentence. The page number 3 is present. I found no missing, spurious, or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 34,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inline math such as g=1,2,3, the GATE vectors (-2,-1,0), (0,-2.2,-4.4), (-1,-0.5,0), (-1,-0.5,0,1.5), and X_{1i}, X_{2i} is rendered with stray Markdown underscores (italic fragments around commas and decimal points) and HTML <sub> tags instead of clean math. This is a markup artifact that garbles the text, for example '(0_,_-2_._2_,_-4_._4)', and it is inconsistent with the LaTeX used elsewhere."
+        }
+      ],
+      "analysis": "The extraction matches the page text and its numeric values. Scenario 3 repeats σ^(0) for the second variance vector, but the page does the same, so that is not an extraction error. The only problem is notation. Many inline math expressions are not in LaTeX. They are written as fragmented Markdown italics with HTML subscripts, for example '_g_=1_,_2_,_3', '(-2_,_-1_,_0)', '(0_,_-2_._2_,_-4_._4)' and 'X<sub>1_i_</sub>'. This puts emphasis markup on the commas and decimal points, which the page does not show, and it garbles the numbers. The same expressions appear as proper LaTeX elsewhere in the extraction, so the notation is also inconsistent.",
+      "status": "judged"
+    },
+    {
+      "page_no": 35,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is written as broken underscore-italic fragments, for example the GATE tuples '(-2_,_-1_,_-0_._5_,_0_._5_,_1)' and '(-0_._5_,_-0_._25_,_0)', and the group lists '_g_=1_,_2_,_3_,_4_,_5'. The underscores split the numbers and punctuation, and decimals and commas show italic emphasis that the page does not have."
+        }
+      ],
+      "analysis": "The extraction has all the paragraphs of the page, in reading order, with the correct numbers, parameters and priors. The page's typo-like text is kept as printed: 'cluster-spesific', 'η(0)=2, η(0)=3' in Scenario 7, and 'scenario 5'. The page number is included, which is optional. The only problem is the markup. Parts of the math are written as stray underscore-italic fragments instead of proper math. Examples are the GATE tuple '(-2_,_-1_,_-0_._5_,_0_._5_,_1)' and 'g_=1_,_2_,_3_,_4_,_5'. These markers split the numbers and punctuation and would render with stray underscores or italic commas and decimal points.",
+      "status": "judged"
+    },
+    {
+      "page_no": 36,
+      "issues": [],
+      "analysis": "The page contains a figure of seven histograms, the caption 'Figure B.1: ...', and the page number 6. The extraction has a graphics placeholder, the caption text, and the page number. The caption matches the page. Nothing is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 37,
+      "issues": [],
+      "analysis": "The extraction contains the heading, the full paragraph, a graphics placeholder, the figure caption and the page number. The text matches the page. The figure's contents are optional. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 38,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image. Section D, the display equation, the 'for t=0,1, l≥1, and q=0,1,...,p' line, the sigma_beta^2 sentence, the results paragraph, and all of Section E match the page text. The extraction italicizes 't', 'p' and the numbers in the 'for t=0,1' line. This is math-in-text markup and is acceptable. The page number 8 is included, which is optional. I found no missing or spurious content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 39,
+      "issues": [],
+      "analysis": "The page shows a two-panel boxplot figure (Bias and MSE), the caption 'Figure D.1: ...', a body paragraph and the page number 9. The extraction has a graphics placeholder, the caption, the paragraph text and the page number. The paragraph text matches the page word for word. The figure appears before the caption and the paragraph, as it does on the page. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 40,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Heading subscript is garbled as 'pm<sub>2_._5</sub>' with stray underscores, instead of PM with subscript 2.5."
+        }
+      ],
+      "analysis": "I compared every table value against the page, and all of them match. The caption, the carried-over paragraph, the section F heading, the body text and the page number are also present. The heading 'F Dichotomization of exposure to PM2.5' is rendered with 'pm<sub>2_._5</sub>', which is an odd markup artifact. The page shows PM in small caps with a subscript 2.5. The extraction writes the subscript with stray underscores ('2_._5'), which garbles the heading text slightly. The body text matches the page, including the original 'annual to reduce the annual' wording.",
+      "status": "judged"
+    },
+    {
+      "page_no": 41,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 subscript is garbled as \"PM<sub>2_._5</sub>\" with stray underscores, where the page shows a plain subscript 2.5. This happens in every occurrence."
+        }
+      ],
+      "analysis": "The table values, caption, body paragraphs and page number match the page. The only discrepancy is the subscript in PM2.5. The page shows a clean subscript 2.5, but the extraction writes it as <sub>2_._5</sub>, with stray underscores, in all three occurrences.",
+      "status": "judged"
+    },
+    {
+      "page_no": 42,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 subscripts are rendered as `<sub>2_._5</sub>`, with spurious underscores inside the subscript. The page shows subscript 2.5. This pattern occurs throughout the text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The numeric ranges contain stray underscores: `[8_._5_,_11_._5]`, `[7_,_12]` and `[6_,_13]`. The page shows [8.5, 11.5], [7, 12] and [6, 13]."
+        }
+      ],
+      "analysis": "The text content matches the page in wording, order and numbers. The markup is garbled in two places. Every PM2.5 subscript is written as `<sub>2_._5</sub>`, which contains stray underscores. The ranges are written as `[8_._5_,_11_._5]`, `[7_,_12]` and `[6_,_13]`, again with stray underscores. The page shows plain subscript 2.5 and plain ranges such as [8.5, 11.5], [7, 12] and [6, 13]. The rest of the extraction, including the µg/m³ units, the paragraph breaks and the page number, is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 43,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The interval is garbled with stray underscores: '[-0_._1_,_0_._1]' instead of '[−0.1, 0.1]'."
+        }
+      ],
+      "analysis": "The body text matches the page. The only discrepancy is the interval '[-0_._1_,_0_._1]'. The page shows '[−0.1, 0.1]', so the extraction has stray underscores and garbled math markup. Section H's heading is shortened. The page reads 'H Additional results for the Application: group average treatment effect', and the extraction drops no words from it, so the heading is fine. The page number is included, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 44,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The caption has stray underscores in the numbers: \"-0_._1 and 0_._1\" where the page shows \"−0.1 and 0.1\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The subscript in \"pm<sub>2_._5</sub>\" has stray underscores. The page shows PM2.5, so it should be 2.5."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, equations (10) and (11), figure caption and page number, and the reading order is correct. The figure is only a placeholder, which is acceptable. The only problems are stray underscore markup. In the caption, the values -0.1 and 0.1 are written as \"-0_._1\" and \"0_._1\". In the last paragraph, pm2.5 is written as \"pm<sub>2_._5</sub>\", which also contains underscores.",
+      "status": "judged"
+    },
+    {
+      "page_no": 45,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 subscript is garbled as '<sub>2_._5</sub>', with stray underscores, instead of 2.5. This appears in the intro sentence and in both body paragraphs."
+        }
+      ],
+      "analysis": "The extraction has all the page text in the right order: the intro paragraph, the figure placeholder, the caption, the two body paragraphs and the page number. The wording matches the page. The one defect is the PM2.5 subscript. The page shows PM with subscript 2.5. The extraction writes it as pm<sub>2_._5</sub>, with stray underscores inside the subscript, and repeats this every time PM2.5 appears. The lowercase 'pm' stands in for small caps, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 46,
+      "issues": [],
+      "analysis": "The page has a heading, one paragraph, a map figure and its caption, and the page number 16. The extraction contains all of these in the correct order. The paragraph text matches the page. The page uses em dashes, and the extraction renders them as '--', which is only a typographic difference. The \"spacial\" spelling in the heading is also on the page. The figure is represented by a placeholder.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 46,
+    "extracted": 46,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 22,
+    "flagged": 24,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

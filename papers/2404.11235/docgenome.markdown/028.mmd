@@ -1,0 +1,50 @@
+Also, based on the same Table, for each regime, we choose conditional expectation of the random vector $a_{0,s_t}$ by $c_1:=\mathbb{E}\big[a_{0,s_t}\big|\Sigma_{s_t},s_t=1,\mathcal{F}_0\big]=(0.15,0.06,0.15,0,0,0)'$, $c_2:=\mathbb{E}\big[a_{0,s_t}\big|\Sigma_{s_t},s_t=2,\mathcal{F}_0\big]=(0.04,0.03,0.02,0,0,0)'$, and $c_3:=\mathbb{E}\big[a_{0,s_t}\big|\Sigma_{s_t},s_t=3,\mathcal{F}_0\big]=(-0.07,-0.14,-0.05,0,0,0)'$. For the other hyperparameters, we choose $\varepsilon_j=\lambda_{1,j}=20$ and $\lambda_{2,i}=\tau_{i,j}=1$ for each regime $j=1,2,3$ and each endogenous variable $i=1,\dots,6$. As a result, the matrices of the dummy variables $\hat{y}_{s_t}^\circ$ and $\hat{\mathsf{Y}}_{s_t}^\circ$, which are given in equations \eqref{08100} and \eqref{08101} are represented by
+
+
+\begin{equation}\label{08153}
+\hat{y}_{s_t}^\circ:=20\big[c_{s_t}:\text{diag}\{0,0,0,1,1,1\}:0_{[6\times 20]}\big]
+\end{equation}
+
+
+and
+
+
+\begin{equation}\label{08154}
+\hat{\mathsf{Y}}_{s_t}^\circ:=20\begin{bmatrix}
+1 & 0_{[1\times 24]}\\
+0_{[24\times 1]} & \big(\text{diag}\{1,2,3,4\}\otimes\text{diag}\{1,1,1,1,1,1\}\big)
+\end{bmatrix},
+\end{equation}
+
+
+where dimensions of the matrices of the dummy variables $\hat{y}_{s_t}^\circ$ and $\hat{\mathsf{Y}}_{s_t}^\circ$ are $(6\times 25)$ and $(25\times 25)$, respectively.
+
+In order to obtain future eight quarters' theoretical prices and their 95\% confidence bands of the selected companies, we use equation \eqref{08149} and make a simulation of $\mathcal{L}= 10,000$. The following Table presents the results of the theoretical prices and confidence bands.
+
+\caption{Future Theoretical Prices and 95\% Confidence Bands of Selected Companies}
+
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    \multicolumn{2}{|c|}{Companies} & $P_t$ & $P_{t+1}$ & $P_{t+2}$ & $P_{t+3}$ & $P_{t+4}$ & $P_{t+5}$ & $P_{t+6}$ & $P_{t+7}$ & $P_{t+8}$ \\
+    \hline
+    \multirow{3}[6]{*}{J\&J} & T/Price     & 158.90 & 163.44 & 167.00 & 170.74 & 174.29 & 178.03 & 181.79 & 185.65 & 189.84 \\
+\cline{2-11}          & L/Bound     & 158.90 & 143.04 & 137.33 & 133.97 & 131.30 & 129.46 & 127.21 & 125.87 & 124.01 \\
+\cline{2-11}          & U/Bound     & 158.90 & 184.10 & 199.14 & 213.59 & 225.62 & 238.55 & 250.06 & 261.65 & 273.48 \\
+    \hline
+    \multirow{3}[6]{*}{PepsiCo} & T/Price     & 168.53 & 171.08 & 173.25 & 175.43 & 177.33 & 179.30 & 181.38 & 183.39 & 185.45 \\
+\cline{2-11}          & L/Bound    & 168.53 & 150.54 & 144.19 & 140.09 & 136.47 & 133.36 & 130.78 & 128.37 & 125.59 \\
+\cline{2-11}          & U/Bound    & 168.53 & 191.43 & 203.46 & 213.40 & 222.56 & 231.38 & 239.09 & 248.31 & 255.65 \\
+    \hline
+    \multirow{3}[6]{*}{Walmart} & T/Price     & 55.08 & 57.00 & 58.75 & 60.70 & 62.48 & 64.47 & 66.40 & 68.40 & 67.38 \\
+\cline{2-11}          & L/Bound     & 55.08 & 47.94 & 45.42 & 44.31 & 43.28 & 42.58 & 41.76 & 41.05 & 40.62 \\
+\cline{2-11}          & U/Bound     & 55.08 & 66.19 & 72.91 & 79.20 & 84.91 & 91.24 & 97.23 & 102.37 & 109.35 \\
+    \hline
+    \end{tabular}
+
+For Table \ref{Tab2}, T/Price, L/Bound, and U/Bound mean theoretical price, lower bound, and upper bound, respectively. The column $P_t$ represents real prices at time Q4, 2023 of the selected companies. For each $u=1,\dots,8$, the column $P_{t+u}$ expresses future prices at time $t+u$ (after $u$ quarters from Q4, 2023) of the companies. In particular, the column $P_{t+4}$ represents future prices in Q4, 2024. The same column further explains that the theoretical price in Q4, 2024 of J\&J equals 174.29, and the price in Q4, 2024 of the firm will lie within the (131.30,225.62) interval with a 95\% probability. The same explanations hold for other columns and other companies. From the Table, one can deduce that histograms of the future prices are right skewed, and the skewness increases as time increases.
+
+\section{Conclusion}
+
+In this paper, for the general Bayesian MS--VAR process, we obtain some useful density functions for Monte--Carlo simulations. The density functions tell us that conditional on the regime vectors and initial information, the vector of endogenous variables is independent of model's some random components. Thus, one only needs the prior distributions to calculate the density functions, and the results have yet to be explored before.
+
+In a particular case of the general Bayesian MS--VAR process, we also get closed--form density functions of the random components of the model. In particular, we find that joint distributions of future values of the random coefficient matrix are matrix variate student distribution, see equation \eqref{08047}. Hence, one can analyze impulse response by directly generating the coefficient matrix from the density. Also, we provide a new density function, which has yet to be introduced before of future values of the endogenous variables; see equations \eqref{08043} and \eqref{08071}. Thus, future studies may concentrate on marginal density functions and direct simulation methods for the density function. Further, we obtain a characteristic function of the random coefficient matrix, which can be used to calculate the forecast of the endogenous variables.

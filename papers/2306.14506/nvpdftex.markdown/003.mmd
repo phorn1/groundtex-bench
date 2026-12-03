@@ -1,0 +1,23 @@
+from above each expectation in (1.2). Second, a Neyman-Pearson type argument is employed to show that Expected Shortfall coincides with one of those expectations for a suitable choice of the underlying probability so that one has actually equality in (1.2). A similar two-step argument is used in [28] but the representation is stated for integrable random variables defined on a nonatomic probability space. In the aforementioned references the dual representation was also used to derive - as a direct byproduct - another important property of Expected Shortfall, subadditivity. This duality-based proof of subadditivity is included in the survey article [15], where it is said that "[this proof] is probably the most mathematically advanced among all proofs in this paper". In fact, the authors recommend it "in an advanced course where the axiomatic theory of coherent risk measures is a point of interest".
+
+The goal of this short note is to provide an elementary proof of the dual representation (1.2) of Expected Shortfall, and, as a byproduct, a new proof of its subadditivity, for integrable random variables over a general probability space. Our approach only relies on basic properties of quantile functions and standard results from measure theory. In particular, it does not require the equivalent formulation of Expected Shortfall as a tail conditional expectation. We first obtain the desired representation for simple random variables. A straightforward limiting argument allows to extend it to bounded random variables. Finally, the continuity from above of quantile functions makes it possible to further extend it to all integrable random variables. The advantage of this multi-layer approach is that one can tailor to the reference audience the choice of the model space and, hence, the overall mathematical complexity of the argument (finite/general probability space, simple/bounded/integrable random variables). We believe that the proof in the present note is considerably simpler than the ones in the extant literature and can thus be successfully implemented in any graduate course on risk measures. In this pedagogical spirit, we collect all the basic properties of quantile functions that are used in the note in the appendix and provide a full proof.
+
+## 2 Dual representation
+
+In this section we establish the dual representation (1.2) of Expected Shortfall. As a preliminary step, we collect some elementary properties of Expected Shortfall that are used in the proof. They are direct consequences of elementary properties of quantile functions recorded in Lemma 5 in the appendix. In particular, note that Expected Shortfall is well defined by Lemma 5(a) and is continuous from above by combining Lemma 5(d) with monotone convergence.
+
+**Proposition 1.** _For every_ \(\alpha\in(0,1)\) _the following statements hold:_
+
+(a) \(\mathrm{ES}_\alpha(X)\in\mathbb{R}\) _for every_ \(X\in L^1\)_._
+
+(b) \(\mathrm{ES}_\alpha(X)\le\mathrm{ES}_\alpha(Y)\) _for all_ \(X,Y\in L^1\) _such that_ \(X\ge YP\)_-a.s. (monotonicity)._
+
+(c) \(\mathrm{ES}_\alpha(X+c)=\mathrm{ES}_\alpha(X)-c\) _for all_ \(X\in L^1\) _and_ \(c\in\mathbb{R}\) _(cash invariance)._
+
+(d) \(\mathrm{ES}_\alpha(X_n)\uparrow\mathrm{ES}_\alpha(X)\) _for all_ \((X_n)\subset L^1\) _and_ \(X\in L^1\) _with_ \(X_n\downarrow XP\)_-a.s._
+
+(e) _For every_ \(X\in L^1\)_, there is_ \(k\in\mathbb{N}\) _such that_ \(\mathrm{ES}_\alpha(X)=\mathrm{ES}_\alpha(\mathrm{min}\{X,m\})\) _for_ \(m\in[k,\infty)\)_._
+
+In order to prove (1.2), we first establish a link between the sign of Expected Shortfall and the sign of expectations taken under probabilities in the dual set \(\mathcal{P}_\alpha\) from (1.1). In the language of risk measures, this is equivalent to establishing a dual representation of the acceptance set associated with Expected Shortfall.
+
+3

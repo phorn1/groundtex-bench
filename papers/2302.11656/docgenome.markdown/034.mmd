@@ -1,0 +1,48 @@
+\begin{tabular}{ll|ccc}
+  \hline
+ && $\sigma_{\beta}^2=1$  & $\sigma_{\beta}^2=20$  & $\sigma_{\beta}^2=100$ \\ 
+  \hline
+  \rowcolor{lightGray}
+ \cellcolor{white}
+scenario 1 & mean & 0.997 & 1.000 & 1.000 \\
+\rowcolor{Gray2}
+ \cellcolor{white} & sd & 0.003 & 0.002 & 0.001 \\
+ \rowcolor{lightGray}
+ \cellcolor{white}
+scenario 2 & mean & 0.999 & 0.991 & 0.995 \\ 
+\rowcolor{Gray2}
+ \cellcolor{white} & sd & 0.002 & 0.039 & 0.030 \\ 
+ \rowcolor{lightGray}
+ \cellcolor{white}
+scenario 3 & mean & 0.994 & 1.000 & 0.998 \\ 
+\rowcolor{Gray2}
+ \cellcolor{white} & sd & 0.005 & 0.001 & 0.020 \\ 
+ \rowcolor{lightGray}
+ \cellcolor{white}
+  scenario 4  & mean & 0.970 & 0.993 & 0.993 \\ 
+  \rowcolor{Gray2}
+  \cellcolor{white}& sd & 0.046 & 0.032 & 0.032 \\ 
+  \rowcolor{lightGray}
+ \cellcolor{white}
+scenario 5 & mean & 0.986 & 0.990 & 0.976 \\ 
+\rowcolor{Gray2}
+ \cellcolor{white} & sd & 0.009 & 0.020 & 0.035 \\ 
+ \rowcolor{lightGray}
+ \cellcolor{white}
+scenario 6 & mean & 0.898 & 0.976 & 0.971 \\ 
+\rowcolor{Gray2}
+ \cellcolor{white} & sd & 0.060 & 0.042 & 0.059 \\ 
+ \rowcolor{lightGray}
+ \cellcolor{white}
+scenario 7 & mean & 1.000 & 0.980 & 0.929 \\ 
+\rowcolor{Gray2}
+ \cellcolor{white} & sd & 0.000 & 0.102 & 0.203 \\ 
+   \hline
+\end{tabular}
+
+\caption{Mean and empirical standard deviation (sd) of the adjusted Rand index for the different settings of the sensitivity analysis.}
+
+\section{Run time comparison}
+
+
+We compared the run time for all simulated seven settings across different sample sizes (100,250,500,1000). Table~\ref{table:run_time} below reports the comparison of the run time for BART, BCF, and CDBMM. BART has a superior performance in each scenario and sample size, while BCF and CDBMM have similar run times for the smaller sample size while the time difference increases with the sample size. However, the run times reported are measured in seconds for 1,000 iterations, which means that the complex time to run the models, including CDBMM, is not time-demanding and all the models have the same time magnitude.  Moreover, we want to underline that the times for the CDBMM include also the time to compute the point estimate of the partition, which uses the \texttt{R} package \texttt{mcclust} that requires a few seconds that increase with the sample size, while for BART and BCF we have not included the time to compute the CART. The current Gibbs sampler used to estimate the CDBMM is in plain R language while BCF is mainly written in C++ making the relative difference more a matter of software engineering than statistical modeling. 

@@ -1,0 +1,17 @@
+# A note on Bayesian R-squared for generalized additive mixed models
+
+Abdollah Jalilian Lancaster Ecology and Epidemiology Group, Lancaster University, UK Aki Vehtari Department of Computer Science, Aalto University, Espoo, Finland and Luigi Sedda Lancaster Ecology and Epidemiology Group, Lancaster University, UK
+
+October 29, 2026
+
+**Abstract**
+
+We present a novel Bayesian framework to decompose the posterior predictive variance in a fitted Generalized Additive Mixed Model (GAMM) into explained and unexplained components. This decomposition enables a rigorous definition of Bayesian $R^{2}$. We show that the new definition aligns with the intuitive Bayesian $R^{2}$ proposed by Gelman, Goodrich, Gabry, and Vehtari (2019) [*The American Statistician*, **73**(3), 307–309], but extends its applicability to a broader class of models. Furthermore, we introduce a partial Bayesian $R^{2}$ to quantify the contribution of individual model terms to the explained variation in the posterior predictions.
+
+*Keywords*: Coefficient of determination; Fixed effects; Posterior predictive density; Random effects; Residuals; Sum of squares
+
+*AMS classification*: 62F15, 62J12, 62J20
+
+## 1 Introduction
+
+The coefficient of determination, commonly denoted as $R^2$, is a widely used metric in linear models to assess how well the model explains the variability in the data. Within the framework of frequentist statistical inference, $R^2$ has been adapted to extend its applicability to generalized linear models (GLMs). Notable approaches include definitions based on likelihood ratio (Magee, 1990), Kullback-Leibler divergence (Cameron and Windmeijer, 1997), discrimination (Tjur, 2009), and variance function (Zhang, 2017). However, defining $R^2$ for models with random effects, such as generalized linear mixed models (GLMMs), is not straightforward (Piepho, 2019). As discussed in Nakagawa and Schielzeth (2013), Jaeger et al. (2017) and Rights and Sterba (2019), there is no consensus in the statistical literature on the best definition of $R^{2}$ for GLMMs and existing

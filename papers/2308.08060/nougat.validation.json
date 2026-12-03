@@ -1,0 +1,149 @@
+{
+  "markdown": "out/papers/2308.08060/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 1,
+    "wrong_text": 6,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in heading \"4.1. Synthetic tensor experiment.\" is output as a standalone '###' heading without its \"4.1.\" number. The section number that the text cross-references is lost."
+        }
+      ],
+      "analysis": "The body text, equations (3.22) and (3.23), and the Section 4 intro paragraph match the page. The circled step numbers are written as plain digits, which is acceptable. The one difference is the last section heading. On the page, \"4.1. Synthetic tensor experiment.\" is a bold run-in heading, and the paragraph continues on the same line. The extraction makes it a separate '###' heading and drops the \"4.1.\" number. The text refers to \"Section 4.1\", so the missing number matters.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends the paragraph with 'plan to focus on the careful design of kernel functions that would enable us to effectively capture nonlinear patterns in the data.' The page's paragraph stops at 'In future work, we', so this sentence is not on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows Figure 5 (a grid of factor plots) with its caption, followed by a paragraph at the bottom. The paragraph is cut off at the page end with 'In future work, we'. The extraction's caption matches the page. The paragraph text matches up to 'In future work, we'. The extraction then adds 'plan to focus on the careful design of kernel functions that would enable us to effectively capture nonlinear patterns in the data.' That sentence is not on this page; it continues on the next page. The extraction also puts the paragraph before the figure caption, although the page shows the figure first. That ordering is borderline acceptable, because the paragraph spans pages and the float may move to either end.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The subsection numbers 6.1, 6.2 and 6.3 are missing from the headings. The extraction also turns the run-in paragraph headings into standalone headings. The later cross-reference 'Section 6.1' therefore has no visible target."
+        }
+      ],
+      "analysis": "The body text, bullet list, URLs, numbers and citations all match the page. The only difference is in the subsection headings. On the page, 6.1, 6.2 and 6.3 are numbered run-in headings at the start of their paragraphs. The extraction turns them into separate ### headings and drops the numbers. The text later refers to 'Section 6.1', so the missing numbers matter slightly. The extraction also leaves out the running header and page number, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Diacritic dropped in the author name: 'Domínguez' on the page is rendered 'Dominguez' in reference 12."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Character changed in the author name: 'Mørup' on the page is rendered 'Morup' in reference 17."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Missing space after the reference label in references 5, 7, 11, 24, 25 and 26, e.g. '[5]D. M. Blei'."
+        }
+      ],
+      "analysis": "The extraction contains all 27 references in the correct order, plus the heading. The text matches the page except for a few small character-level errors. Reference 12 shows 'Domínguez' on the page but the extraction has 'Dominguez', so the accent is lost. Reference 17 shows 'Mørup' but the extraction has 'Morup', so the ø is lost. In references 5, 7, 11, 24, 25 and 26 the extraction has no space after the label, for example '[5]D. M.', where the page shows a space. In reference 6 the page has an em dash in 'data—SIGMOD' and the extraction has '--'. Everything else is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Diacritics were stripped from author names in [28]. The page shows 'Lähnemann' and 'Köster', and the extraction has 'Lahnemann' and 'Koster'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In [32], 'Özdemir' on the page appears as 'Ozdemir' in the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In [44], 'Yılmaz' on the page (dotless ı) appears as 'Yilmaz' in the extraction."
+        }
+      ],
+      "analysis": "The extraction has all 19 references, [28] to [46], in the right order. The DOIs, URLs, page ranges and years match the page, including the odd concatenated DOI in [37]. The one systematic problem is that diacritics in author names were dropped. The page shows Lähnemann and Köster in [28], Özdemir in [32] and Yılmaz in [44]. The extraction has Lahnemann, Koster, Ozdemir and Yilmaz.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 15,
+    "extracted": 5,
+    "not_extracted": 10
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

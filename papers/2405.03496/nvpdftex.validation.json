@@ -1,0 +1,301 @@
+{
+  "markdown": "out/papers/2405.03496/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 21,
+    "spurious_content": 0,
+    "wrong_text": 10,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author names are concatenated without spaces or separators after the footnote markers (e.g. \"Bergault<sup>∗</sup>Louis Bertucci<sup>†</sup>David\"), so the names run together."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The abstract has \"Markov- modulated\" with a spurious space. This is a line-break hyphenation artifact, and the word should be \"Markov-modulated\"."
+        }
+      ],
+      "analysis": "The title, abstract, keywords, introduction paragraphs and footnotes all match the page text and order. There are two whitespace defects. In the author line, the names are run together with no separators (\"Bergault<sup>∗</sup>Louis\", \"Bertucci<sup>†</sup>David\", and so on), whereas the page shows them as separate, spaced names. In the abstract, \"Markov- modulated\" has a stray space. The page breaks the line after \"Markov-\" and continues with \"modulated\", so the word should read \"Markov-modulated\".",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. All five paragraphs and the footnote are present, in the right order. The citation lists match: [2, 4, 8, 12, 14, 15, 19, 21], [3, 7, 8, 20, 22], [6], [17], [27], [5], [29], [25] and [9]. Line-break hyphens on the page, such as 'set-ting' and 'sophisti-cated', are correctly rejoined. Footnote marker 1 and its text are included. The en dash on the page is rendered as a hyphen in the extraction, which is trivial. I found no missing, spurious or garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. It matches the page in all of these places: the heading, the intro paragraph, the AMM description, the goal paragraph, the transactions paragraph, the definition of the set A, the dX_t equation, the J-process description, the reserve dynamics, and footnotes 2–4. The equations, the superscripts and the order of content are all correct. The page number is included, which is allowed. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. The intensity kernels, the indicator subscripts, the bullet lists and the logistic f definitions all match. The Pi_T derivation matches line by line, including the equation tag (1). The closing paragraph and the page number also match. The only oddity is the odd emphasis and superscript markup in the first line, which does not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the page and the extraction section by section. The body paragraphs, both displayed objective functions, equation (2), the Section 3 and 3.1 headings, and footnotes 5 and 6 all match the page. The indicator functions, the sup subscript and the equation number are correct, and the reading order is preserved. The italic and subscript markup around (S_t)_t is clumsy but renders as the page does, so I don't count it as a defect.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (4) is truncated. The extraction omits the lines with the ν-derivative terms k(ν̄−ν)∂_νθ, ½νξ²∂²_νν θ and ρνyξ∂²_yν θ, the jump integral λ̄∫(θ(t,y(1+η),ν)−θ(t,y,ν))ζ(dη), and the m(dz) integral with H^{0,1} and H^{1,0}.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The bullet for k is garbled as '_k\\>_0', with italic underscores and an escaped '>' instead of the math expression k>0.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page up to equation (4), but equation (4) is truncated. The page shows four more lines inside the HJB system. These are the k(ν̄−ν)∂_νθ + ½νξ²∂²_νν θ + ρνyξ∂²_yν θ line, the λ̄∫(θ(t,y(1+η),ν)−θ(t,y,ν))ζ(dη) line, and the m(dz) integral line with H^{0,1} and H^{1,0}. The extraction includes only the first line, then the terminal condition. The extraction also puts k in italics with a stray backslash (_k\\>_0), which is a minor markup artifact. Everything else is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (7) is truncated. The lines with the ν-derivative terms (k(ν̄−ν)∂_ν, ½νξ²∂²_νν, ρνyξ∂²_yν), the λ̄∫ζ(dη) integral term, and the ∫ m(dz) term with Ȟ^{0,1} and Ȟ^{1,0} are missing. The extracted system therefore contains only the first line and the terminal condition."
+        }
+      ],
+      "analysis": "The extraction matches the page text and equations up to the quadratic Hamiltonian paragraph. The final system, Eq. (7), is incomplete. The page has an array of five lines: the first line with ∂_t, μy and the γ/2 and ν y² ∂_yy terms, then k(ν̄−ν)∂_ν, then λ̄∫ with ζ(dη), then the ∫ over R_+^* with m(dz), then θ̌(T)=0. The extraction keeps only the first line and the terminal condition. It omits the k(ν̄−ν)∂_νθ̌ + ½νξ²∂²_νν θ̌ + ρνyξ∂²_yν θ̌ line, the λ̄∫ line, and the integral line with Ȟ terms.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The A equation in system (8) is truncated. It omits the second line: -(2ρνξ+k(ν̄-ν))∂_νA - ½νξ²∂²_{νν}A - (γ/2)(ν+λ̄η̄²)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The B equation in system (8) omits three terms: +2A∫z(λ^{0,1}φ^{0,1}α_1^{0,1} - λ^{1,0}φ^{1,0}α_1^{1,0})m(dz), -2A²∫z²(...)m(dz), and +2AB∫z(...)m(dz)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extracted system (8) therefore misrepresents the page's PDEs. The A equation lacks its derivative terms, so it is not the parabolic PDE the following text describes. The B equation lacks its A- and B-dependent source terms."
+        }
+      ],
+      "analysis": "The prose, Eqs. (9)–(10), the headings and the SDE system match the page. The extraction of system (8) is badly truncated. The A equation is missing its terms -(2ρνξ+k(ν̄-ν))∂_νA, -½νξ²∂²_{νν}A and -(γ/2)(ν+λ̄η̄²). The B equation is missing three integral terms: +2A∫z(...α_1...), -2A²∫z²(...), and +2AB∫z(...). The extraction also adds a spurious B-equation term, so the A and B equations are altered. The 'where' in the first sentence is a minor difference from the page's wording and is not worth reporting.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "HJB equation (12) is missing most of its terms: the k(σ̄−σ)∂_σθ, ½ξ²∂²_σσθ and ρσyξ∂²_yσθ line, the λ̄∫(θ(t,y(1+η),σ)−θ(t,y,σ))ζ(dη) line, and the m(dz) integral with H^{0,1} and H^{1,0}."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The bullet 'k>0 is the rate of mean reversion' is garbled as '_k\\>_0' with stray underscores and an escaped >."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'where H^{0,1} and H^{1,0} are defined as above' is rendered with raw '_H_<sup>0_,_1</sup>' markup and stray underscores instead of proper math."
+        }
+      ],
+      "analysis": "The extraction's HJB equation (12) has only the first line and the terminal condition. It omits three groups of terms from the page: the line with k(σ̄−σ)∂_σθ, ½ξ²∂²_σσθ and ρσyξ∂²_yσθ; the line with the λ̄ jump integral over ζ(dη); and the line with the m(dz) integral containing H^{0,1} and H^{1,0}. The sentence after the equation, 'where H^{0,1} and H^{1,0} are defined as above', therefore refers to terms that are no longer there. The k bullet is garbled as '_k\\>_0', and the H superscripts are rendered as raw HTML '<sup>'. The rest of the text, (11), and (13)–(14) match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (15) is truncated. It is missing the lines with the k(σ̄−σ)∂_σθ, ½ξ²∂²_σσθ and ρσy∂²_yσθ terms, the λ̄∫(θ(t,y(1+η),ν)−θ)ζ(dη) term, and the z-integral of the Hamiltonians H̆^{0,1} and H̆^{1,0}."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The ∂_tA equation in (16) is missing its second line: −(2ρσξ+k(σ̄−σ))∂_σA − ½ξ²∂²_σσA − γ/2(σ²+λ̄η̄²)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The ∂_tB equation in (16) is missing the three integral terms: +2A∫z(λ^{0,1}φ^{0,1}α_1^{0,1} − λ^{1,0}φ^{1,0}α_1^{1,0})m(dz), −2A²∫z²(...α_2 difference)m(dz), and +2AB∫z(...α_2 sum)m(dz). Also, the extraction writes the ρσξ+k(σ̄−σ) coefficient without the factor 2."
+        }
+      ],
+      "analysis": "The prose, the equation numbers and equations (17) and (18) match the page. Equations (15) and (16) in the extraction are truncated. In (15), the extraction stops after the first line. It omits three lines: the k(σ̄−σ)∂_σ, ξ²/2 ∂²_σσ and ρσy∂²_yσ terms, the jump integral over η, and the integral over z with the Hamiltonians. In (16), the ∂_tA equation omits its second line. That line holds the ∂_σA term, the ∂²_σσA term and the γ/2(σ²+λ̄η̄²) term. The ∂_tB equation omits three integral terms: 2A∫z(...α_1), −2A²∫z²(...), and 2AB∫z(...).",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (20) omits the second line of the HJB equation, the integral over R_+^* of z λ^{0,1} φ^{0,1}(z) H^{0,1}(z, (θ(t,y,λ̄)-θ(t,y-z,λ̄))/z) + z λ^{1,0} φ^{1,0}(z) H^{1,0}(z, (θ(t,y,λ̄)-θ(t,y+z,λ̄))/z) with respect to m(dz). The H terms mentioned in the closing sentence therefore never appear."
+        }
+      ],
+      "analysis": "The text, headings, equations (19), the dS_t and dλ_t dynamics, and the footnotes all match the page. The exception is equation (20). The page has a second line inside the HJB system: an integral over R_+^* of (zλ^{0,1}φ^{0,1}(z)H^{0,1}(z,(θ(t,y,λ̄)-θ(t,y-z,λ̄))/z) + zλ^{1,0}φ^{1,0}(z)H^{1,0}(z,(θ(t,y,λ̄)-θ(t,y+z,λ̄))/z)) m(dz). The extraction leaves out this whole line. It also shows the closing sentence 'where H^{0,1} and H^{1,0} are defined as above', which refers to those H terms, so the equation is incomplete.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Eq. (23) is missing its second line, the integral over R_+^* of the zλ^{0,1}φ^{0,1}(z)Ȟ^{0,1}(...) + zλ^{1,0}φ^{1,0}(z)Ȟ^{1,0}(...) terms with m(dz)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Eq. (24), A equation: the second line +β(λ̄−λ̄∞)∂_λ̄A − λ̄(A(t,λ̄+βn)(1+η̄²) − A(t,λ̄)) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Eq. (24), B equation: the terms +2A∫z(λφα_1 − λφα_1)m(dz), −2A²∫z²(...)m(dz) and +2AB∫z(...)m(dz) are missing. The B equation is truncated to its first line, and its sign and form are not faithful."
+        }
+      ],
+      "analysis": "Equations (21) and (22) and the prose are extracted correctly. Equation (23) in the extraction omits the second line, which holds the integral over R_+^* with the H-check terms. Equation (24) is also incomplete. The A equation lacks its second line, +β(λ̄−λ̄∞)∂_λ̄A − λ̄(A(t,λ̄+βn)(1+η̄²) − A). The B equation lacks the three integral terms with A and the α coefficients, and it is garbled: it has only the first two terms, and they are mixed with the A equation's lines.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The condition 𝔫_H + 𝔫_Z < 1 is garbled in the extraction as 'n_<sub>H</sub>_+n_<sub>Z</sub>\\<_1.'. It has stray underscores and a backslash, it is not written as math, and it uses plain n instead of the fraktur 𝔫 that the page shows.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page in equations (25)–(27), the headings, the dynamics of h and ξ, the dY equation, and both footnotes. One passage is garbled. The condition 𝔫_H + 𝔫_Z < 1 appears as 'n_<sub>H</sub>_+n_<sub>Z</sub>\\<_1.' This is broken markup with stray underscores and a backslash, and it is not valid math.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (28) is truncated. It omits the jump term +(\\bar\\lambda_\\infty+h+\\xi^2)(∫_{η>0}(θ(t,y(1+η),h+κ𝔫_H,ξ+√(2𝔫_Zω))−θ(t,y,λ))ζ(dη)+∫_{η<0}(...)ζ(dη)). It also omits the integral over R_+^* of zλ^{0,1}φ^{0,1}(z)H^{0,1}(...)+zλ^{1,0}φ^{1,0}(z)H^{1,0}(...) with respect to m(dz)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Equation (31) is truncated in the same way. It omits the two jump integrals with \\check\\theta and the nonlocal integral term with \\check H^{0,1} and \\check H^{1,0} over m(dz)."
+        }
+      ],
+      "analysis": "The extraction of equations (28) and (31) leaves out most of the equations' content. In (28), the page has the jump terms with (\\bar\\lambda_\\infty + h + \\xi^2) and the integrals over eta>0 and eta<0. It also has the integral over R_+^* with the H^{0,1} and H^{1,0} terms and the measure m(dz). The extraction stops after the -omega xi d_xi theta term. It keeps only the terminal condition. The same omission occurs in (31). The surrounding text, (29), (30), the heading and the footnote all match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The A equation in system (32) is truncated. It is missing the lines +κh∂_hA(t,h,ξ)+ωξ∂_ξA(t,h,ξ) and −(λ_∞+h+ξ²)((∫_{η>0}(1+η)²ζ(dη))A(t,h+κn_H,ξ+√(2n_Zω)) + (∫_{η<0}...)A(...) − A(t,h,ξ))."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The B equation in system (32) is truncated. It is missing the nonlocal jump term with ζ(dη) and the three integral terms: +2A∫z(λ^{0,1}φα_1^{0,1} − λ^{1,0}φα_1^{1,0})m(dz), −2A²∫z²(...α_2...)m(dz), and +2AB∫z(...α_2...)m(dz)."
+        }
+      ],
+      "analysis": "The text paragraphs, the heading, and equations (33) and (34) match the page. System (32) is badly truncated. The extracted A equation stops after the first line, so it omits the +κh∂_hA + ωξ∂_ξA line and the nonlocal jump terms with ζ(dη). The extracted B equation is only κh∂_hB + ωξ∂_ξB. It omits the nonlocal jump terms and the three integral terms with A and B. Only the first line of each equation was kept.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The condition '0<𝔪<1' is garbled in the extraction as '0_\\<_m_\\<_1', with stray underscores and backslashes and a plain 'm' where the page has the fraktur 𝔪. It should be math: \\(0<\\mathfrak{m}<1\\).",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction has 'Markov- modulated' with a space after the hyphen. This is a line-break artifact; the page word is 'Markov-modulated'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page's text, headings, equations and footnotes. There are two small defects. The condition after the Hawkes system is garbled: the page shows 'with κ>0 and 0<𝔪<1', but the extraction has 'with \\(\\kappa>0\\) and 0_\\<_m_\\<_1.', which has stray underscores, escaped symbols, and a plain 'm' in place of 𝔪. The other defect is a stray space in 'Markov- modulated'. On the page the word is broken across a line as 'Markov-' and 'modulated', so the extraction should have 'Markov-modulated'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (36) is truncated. The mean-reversion terms -κ(λ^{0,1}-λ_∞^{0,1})∂_{λ^{0,1}}θ and -κ(λ^{1,0}-λ_∞^{1,0})∂_{λ^{1,0}}θ are missing. So is the integral over R_+^* of the zλφ(z)H(z, finite-difference/z) terms with m(dz). The extraction gives only the first line and the terminal condition."
+        }
+      ],
+      "analysis": "The extraction of equation (36) leaves out most of the HJB equation. After the first line, the page shows the mean-reversion terms -κ(λ^{0,1}-λ_∞^{0,1})∂_{λ^{0,1}}θ and -κ(λ^{1,0}-λ_∞^{1,0})∂_{λ^{1,0}}θ. It also shows an integral over R_+^* with H^{0,1} and H^{1,0} terms and the measure m(dz). None of these appear in the extraction, which goes straight to the terminal condition. Equations (37) and (38), the section headings, the paragraphs and the footnote all match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (39) is incomplete. It omits the Q-matrix sum term over k^{0,1},k^{1,0} and the integral term over R_+^* with zλφH^{0,1} and zλφH^{1,0} against m(dz). This changes the meaning of the HJB equation, which is no longer an integro-differential equation."
+        }
+      ],
+      "analysis": "The extraction's HJB equation (39) leaves out two terms that the page shows. The first is the sum over 1≤k^{0,1},k^{1,0}≤p with the Q coefficients and θ(t,y,λ_{k^{0,1}},λ_{k^{1,0}}). The second is the integral term over R_+^* with H^{0,1} and H^{1,0} and m(dz). The extraction stops after the second-derivative term, and the sentence after the equation refers to H^{0,1} and H^{1,0}, which now have no place in the equation. The rest of the page matches: the dynamics, the text, (40), (41), the section heading, the discussion, the quadratic Hamiltonian definitions and the footnote.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Eq. (42) is missing the sum term with Q and the integral term with \\check{H}^{0,1} and \\check{H}^{1,0} over R_+^* with m(dz). The extracted PDE is incomplete.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "In Eq. (43), the A equation is missing the term -\\sum Q ... A(t,\\lambda_{k^{0,1}},\\lambda_{k^{1,0}}).",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "In Eq. (43), the B equation is missing three terms: +2A∫z(λφα_1 − λφα_1)m(dz), −2A²∫z²(...)m(dz), and +2AB∫z(...)m(dz).",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction's Eq. (42) leaves out the Q-sum line and the integral terms involving \\check{H}^{0,1} and \\check{H}^{1,0}. Eq. (43) is also heavily truncated. The A equation is missing its Q-sum term. The B equation keeps only the Q-sum and drops the 2A integral term, the -2A² integral term, and the 2AB integral term. The surrounding prose, Eqs. (44) and (45) and the Conclusion text match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [6] has a whitespace artifact from a line break: 'Mean- variance' where the page reads 'Mean-variance'."
+        }
+      ],
+      "analysis": "The extraction matches the page in content and reading order. This covers the closing paragraphs, the Acknowledgement, Statement on funding and Statement on data availability sections, and references [1]-[9]. The page number is also present. Headings are marked correctly and the italic journal titles are preserved. The one discrepancy is in reference [6], where 'Mean-variance' is written as 'Mean- variance'. The space is a line-break artifact, because the page shows the hyphenated word split across two lines.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "I compared entries [10] to [29] and the page number 21 against the page image. All 20 entries are present and in order. Author names, accents (Álvaro, Fayçal, Guéant, Schöbel, José), titles, journal names, volumes, page ranges and years match the page. Italics for journal and book titles are correct. I found no missing, spurious or garbled text.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 21,
+    "extracted": 21,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 5,
+    "flagged": 16,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

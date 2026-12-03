@@ -1,0 +1,21 @@
+<graphics>
+
+(a)
+
+<graphics>
+
+(b)
+
+Figure 4: (a) Heat map colorized to represent the number of skips for particular combinations of sample size and P-Value. Results were averaged across 25 repetitions for each configuration. (b) Approximate Pareto front when treating each simulation as a multi-objective optimisation problem, seeking to minimize error and maximise skips. Pareto inferior combinations are included in grey as candidates and an inset that ignores outliers is provided.
+
+number of skips while concurrently minimizing error. The tight clustering of points in the low error region close to the Pareto front suggest that large oscillations are rare. Indeed significantly large errors occur for only approximately 4 candidate solutions out of 1500 total simulations (i.e. 25 iterations each for 60 combinations of sample size and P-value). Additionally, the focused inset highlights a significant advantage of the proposed PC algorithm, where a notably sharp increase in skips can be achieved initially with only a marginal elevation in error, as depicted by the steep initial slope of the Pareto curve. This trend, eventually approaches a limit beyond which further skips result in relatively larger errors, evidenced by the curve’s eventual plateau. However, an intelligent predictor-corrector allows users to navigate this Pareto front, leveraging the inherent trade-offs of the problem to optimize performance effectively. The Q-PC scheme was found to be similarly robust, and will be the preferred method of choice henceforth for subsequent examples due to the improved scaling characteristics.
+
+## Dam Break
+
+Furthermore, the proposed PC is about more than just the quantity of skips, but also takes into account their intelligent allotment throughout the simulation. This is demonstrated here using a common real world application for SPH, known as the dam break problem, as illustrated in Figure 5. The configuration consists of a a vertically stacked column of fluid initially held at rest in tank. At the start of the simulation, the barrier restraining the fluid column is removed leading to its subsequent collapse, prior to wave formation and propagation through the domain. This is a commonly used benchmark in the SPH community due to how effectively it assesses a solver’s capability to accommodate free surface flows, boundary interactions and complex fluid interactions. Moreover, the scenario effectively tests the numerical stability of the method under rapid changes in fluid velocity and pressure, as well as its convergence towards a physically accurate solution.
+
+The simulations depicted in Figure 5 utilize a total of 2278 fluid particles and 1660 boundary particles, summing up to 3938 particles. These snapshots illustrate the temporal evolution of the fluid dynamics as modeled by both the FCS and Q-PC algorithms. It is readily apparent that the Q-PC algorithm proficiently captures the essential phenomenological behaviors of the flow. This includes the adept resolution of complex dynamics such as wave formation and propagation, along with the wave’s impact against the wall and its subsequent rebound. The slight variations in the positions of some individual particles between the simulations are of minimal concern, especially considering that particle shifting is a common practice in classical SPH to enhance numerical stability. The primary focus lies in the overall accuracy of the flow dynamics captured by the simulations, which is done by averaging and not by the exact positions of individual particles.
+
+The ability of the Q-PC algorithm to accurately model these critical aspects of the dam break problem are further
+
+8

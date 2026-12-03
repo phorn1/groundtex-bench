@@ -1,0 +1,580 @@
+{
+  "markdown": "out/papers/2404.11235/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 9,
+    "spurious_content": 34,
+    "wrong_text": 37,
+    "wrong_structure": 3,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Footnote text (affiliation, email, phone) is inserted in the middle of the abstract sentence and is itself split mid-phrase. This breaks 'including the importance sampling method' and 'Phone Number'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation 'Bańbura, Giannone, and Reichlin' is truncated to 'Ba´'. The rest of the citation is missing, and '(2010)' is split onto a separate paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading number '1' is missing from 'Introduction'."
+        }
+      ],
+      "analysis": "The extraction has two main faults. First, the footnote is spliced into the middle of the abstract. The text reads 'we provide ∗ closed–form ... including the importance Department of Applied Mathematics ... Phone sampling method. Number: 976–99246036'. The abstract is broken and the footnote text is scrambled into it. Second, the citation 'Bańbura, Giannone, and Reichlin' is truncated to 'Ba´' followed by '(2010).' on a separate line. The rest of the intro text matches the page. The section number '1' on the Introduction heading is missing, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The name 'Battulga' is missing before '(2023a) provided parameter estimation methods'. The text was cut at the page's line break and the author name was lost."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The dividend discount model paragraph is wrongly split into two paragraphs at '(2023a) provided...'. The page shows it as one continuous paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphen handling: 'closedform' should be 'closed-form'. There is also a stray space in 'regime– switching' (appears in two places)."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all paragraphs, the section heading and equation (1). There are two flaws in the dividend discount model paragraph. The page reads 'Battulga et al. (2022) introduced ... Battulga (2023a) provided ...', but the extraction starts a new paragraph with '(2023a) provided', so the name 'Battulga' is missing. That also splits the paragraph in the wrong place. There are also minor whitespace and hyphen artifacts: 'closedform' for 'closed-form', and 'regime– switching' with a stray space, which appears twice.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated expressions that appear only once on the page: \"\\bar{o}_{t}\\bar{o}_{t}\", \"\\bar{o}_{t}^{c}\\bar{o}_{t}^{c}\", and the formulas \\bar{o}_t:=... and \\bar{o}_t^c:=..., each repeated twice."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The conditioning variable \\bar{s}_{t} is duplicated (\"\\bar{s}_{t}\\bar{s}_{t}\") in the Markov chain sentence."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"Lütkepohl\" is garbled: the diaeresis is split off as a stray \"¨\" on its own line, followed by \"utkepohl\"."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all the content. The equations (2)–(5) and the definitions are present. There are three kinds of defects. First, several expressions are duplicated verbatim: \\bar{o}_t, \\bar{o}_t^c, their defining formulas, and \\bar{s}_t in the Markov chain sentence. Second, the name \"Lütkepohl\" is broken into a stray diaeresis \"¨\" followed by a line break and \"utkepohl\". Third, some formulas are plain Unicode text rather than LaTeX (Πst:=[A0,st:…), which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The definition of ŝ is duplicated: '\\hat{s}:=(...)′ \\hat{s}:=(...)′ is an (r_ŝ×1) vector'. The page shows it once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Stray duplicated tokens: 'regime vector ŝ ŝ', the lone 's s' lines before eq. (10), and 'ȳ_t ȳ_t' in Proposition 1 are not on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Π_a=[Π_{a1}:…:Π_{ar_a}], Γ_a=[...] and (Π_a,Γ_a) are given as plain unformatted text, with subscripts lost and no math delimiters.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The equations (6)–(13) and the surrounding prose match the page. The extraction adds some duplicated and stray text. The definition of ŝ appears twice in the regime-vector sentence. 'duplication removed regime vector ŝ' has ŝ doubled. A stray 's / s' fragment appears before eq. (10). Proposition 1 has 'ȳ_t ȳ_t' doubled. The Π_a and Γ_a matrix definitions are also left as unformatted text, but that is only cosmetic.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inline math symbols are duplicated back-to-back in the proof text (e.g. \\(\\bar{y}_{t}\\)\\(\\bar{y}_{t}\\), \\(\\bar{s}_{t}\\)\\(\\bar{s}_{t}\\), \\(\\bar{s}_{t}^{c}\\)\\(\\bar{s}_{t}^{c}\\)). The page shows each symbol only once.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The equations (14)-(25) and the prose match the page in content and order. The extraction repeats several inline math expressions twice in a row, which the page does not show. Examples are \"\\(\\bar{y}_{t}\\)\\(\\bar{y}_{t}\\) and \\(s\\)\", \"\\(\\bar{s}_{t}\\)\\(\\bar{s}_{t}\\)\" and \"\\(\\bar{s}_{t}^{c}\\)\\(\\bar{s}_{t}^{c}\\)\". They appear in the proof paragraphs, so the rendered text would read \"ȳ_t ȳ_t and s\". I found no other discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference to equation (17) is missing in 'we get equation .'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference to equation (20) is missing in 'Equation can be written by'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is duplicated in the extraction, for example '\\bar{s}_{t}^{c}\\)\\(\\bar{s}_{t}^{c}\\)', '\\bar{s}_{t}\\)\\(\\bar{s}_{t}\\)', '\\bar{y}_{t}\\)\\(\\bar{y}_{t}\\)' and the duplicated (\\bar y_t,\\Pi,\\Gamma) tuple. The page shows each of these once."
+        }
+      ],
+      "analysis": "The equations (26)-(34) and the prose match the page, with one exception noted below. The extraction has two groups of problems. First, the equation numbers (17) and (20) are missing from the prose. 'we get equation\\n .' should read 'equation (17)', and 'Equation\\n can be written by' should read 'Equation (20)'. Second, several inline math fragments are duplicated: \\(\\bar{s}_{t}^{c}\\) twice, \\(\\bar{s}_{t}\\) twice, \\(\\bar{y}_{t}\\) twice, and \\((\\bar{y}_{t},\\Pi_{\\hat{s}},\\Gamma_{\\hat{s}})\\) twice. The same duplication appears in the Section 3 text, for example \\(\\pi_{s_t}\\) and \\(\\Pi_{s_t}\\). The duplicated fragments garble the sentences. The section heading is rendered correctly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (38) is duplicated in the extraction; the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Inline symbols such as \\bar{s}_t and \\bar{\\xi}_t are duplicated (e.g. '\\(\\bar{s}_{t}\\)\\(\\bar{s}_{t}\\)'), which gives garbled text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Some math is left as raw unicode instead of LaTeX, for example 𝖸t,αk∘:=[𝖸kt,1:…:𝖸kt,qt,αk], Dα:=[jo1:…:jot]′ and Σα:=[Σα1:…:Σαrα]′. This breaks the notation and the spacing."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and has the heading, equations (35)–(42) and the prose. It has three problems. Equation (38) appears twice in a row, which the page does not show. Several inline expressions are duplicated, such as \\bar{s}_t and \\bar{\\xi}_t, which are each written twice. Some math is also left as raw unicode text instead of LaTeX, for example 𝖸t,αk∘ and Dα:=[jo1:…:jot]′. The heading numbers 3.1 and 3.1.1 are missing, which is minor. The text itself is otherwise the same as the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (45) for B-bar is repeated three times; the extra copies are not on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (48) for the density of π_β° is repeated; the second copy is not on the page, and the first lacks its (48) label."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"positive semi–definite matrix\" is truncated to \"(n×n)–definite matrix\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"Proposition 2.\" loses its number and is rendered as \"Proposition\" followed by a stray underscore."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The duplicated \\bar{s}_t tokens and the garbled o∘ notation come from poor formatting."
+        }
+      ],
+      "analysis": "The extraction covers the page's content, but it duplicates two equations and has several smaller errors. Equation (45), the B-bar definition, appears three times, and the first copy is the only one with its label. Equation (48), the density of π_β°, appears twice, and the first copy lacks its label. These extra copies are spurious. Several text details are also wrong. The page says \"Proposition 2.\", but the extraction has \"Proposition\" followed by a stray underscore and no number. The page says \"positive semi–definite matrix\", but the extraction drops \"positive semi\" and gives \"(n×n)–definite matrix\". The extraction also has some garbled formatting in the o∘ notation and in the repeated \\bar{s}_t tokens. It omits the equation labels (45) and (48) and the page number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (49) is duplicated in the extraction. It appears only once on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (50) is duplicated, and neither copy carries its (50) label."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (52) is duplicated in the extraction. It appears only once on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The first paragraph repeats \\bar{s}_t (\"\\bar{s}_{t}\\bar{s}_{t}\"). The page has it only once."
+        }
+      ],
+      "analysis": "The page shows equations (49)-(55) with the surrounding text. The extraction reproduces all of them, but it repeats eq. (49), eq. (50) and eq. (52) a second time. The repeated copies are spurious. The second copy of (50) also appears without an equation number, and the first copy of (50) is missing its number. The remaining text matches the page, apart from some messy LaTeX in the first paragraph, such as the duplicated \\bar{s}_t.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation (59) has a garbled subscript in the denominator: `|\\Lambda_{0,\\alpha_{k}| t}|^{n/2}` instead of `|\\Lambda_{0,\\alpha_k|t}|^{n/2}`. The brace and bar are misplaced, so the LaTeX is malformed."
+        }
+      ],
+      "analysis": "The extraction matches the page in text, equation order and equation numbers (56–64). The one discrepancy is in equation (59). The page shows the second denominator factor as |Λ_{0,α_k|t}|^{n/2}. The extraction has a garbled subscript, `|\\Lambda_{0,\\alpha_{k}| t}|^{n/2}`, with a misplaced brace and vertical bar. This breaks the LaTeX and misrenders the subscript. The remaining differences are minor spacing artifacts such as `\\(y\\)and`, which don't change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (65) appears twice in the extraction, but only once on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (67) appears twice in the extraction, but only once on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (66) appears twice in the extraction, but only once on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inline symbol \\bar{B}_{t,\\alpha_k} is repeated back to back in 'the matrix \\bar{B}\\bar{B} can be written by' and in 'the matrix \\bar{B}\\bar{B} is a positive semi-definite matrix'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Lütkepohl' is garbled as 'L¨ ¨\\nutkepohl'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Equation (65) has no equation number in the extraction."
+        }
+      ],
+      "analysis": "The page's text and equations (65)–(72) are all present in the extraction. The extraction has several errors. Equations (65) and (67) are each output twice. The inline symbol B̄_{t,α_k} is duplicated in two places. The name Lütkepohl is garbled with stray umlaut characters. The first copy of equation (65) also loses its number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation (77), first product line, is rendered as garbled plain text (e.g. '1πn⁢(T−t)/2⁢∏k=1rα|Λ0,αk|t|n/2...') instead of proper LaTeX. Its fraction structure is lost, and the subscripts, such as the |Λ_{0,α_k|t}| factor, are wrong."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation 'Lütkepohl (2005)' is truncated to 'L¨ (2005)', and the rest of the name is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The expression \\bar{B}_{T,α_k}+V_{0,α_k} is duplicated in the sentence 'the matrix ... equals'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (80) is duplicated. The whole display appears twice."
+        }
+      ],
+      "analysis": "Most of the text and equations (73)-(76), (78), and (79) match the page. Four problems remain. Equation (77) has its first product written as garbled plain text instead of LaTeX, and the text has lost structure and has errors. The citation 'Lütkepohl (2005)' is truncated to 'L¨ (2005)'. The matrix B̄_{T}+V_0 is repeated twice in the sentence before (80). Equation (80) is output twice.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The math for ȳ_t, ȳ_t^c and s̄_t is duplicated, e.g. '\\(\\bar{y}_{t}\\)\\(\\bar{y}_{t}\\)' and '\\(\\bar{s}_{t}\\)\\(\\bar{s}_{t}\\)'. The page shows each only once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading 'Proposition 3.' is truncated to 'Proposition' and the number 3 is missing. A stray '_' follows it."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The definitions of y°_{T,αk} and Y°_{T,αk} are plain Unicode text instead of LaTeX, with the primes and ring accents garbled and the spacing broken."
+        }
+      ],
+      "analysis": "The equations (81)-(87) match the page. Problems are in the surrounding text. The first paragraph gives the matrices y°_{T,αk} and Y°_{T,αk} as plain Unicode text, but the content is still readable. The random vectors ȳ_t, ȳ_t^c and the regime vector s̄_t each appear twice in a row in the extraction, which the page does not show. The heading 'Proposition 3.' has lost its number and shows only 'Proposition'. A stray underscore also appears before 'Let'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Duplicated '\\bar{s}_{t}\\bar{s}_{t}' in the first sentence of the proof; the page has the regime vector only once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading number '3.1.2' is missing from the 'Characteristic Function' heading."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The second line of equation (93) (the exp{...} term) is plain text instead of LaTeX math, and the '×' is split from the formula."
+        }
+      ],
+      "analysis": "The equations (88)-(95) and the surrounding prose match the page. There are three differences. In the first sentence, the extraction repeats the regime vector, writing 's̄_t s̄_t', which the page does not show. The section heading '3.1.2 Characteristic Function' is extracted without its number. The second line of equation (93) is plain text instead of LaTeX, but it is still readable and its content is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (101) is duplicated at the end of the extraction. The second copy has no equation number and is not on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The phrase 'conditional on \\bar{s}_{t+2}\\bar{s}_{t+2}' repeats the symbol. The page shows it once.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page through equation (101). It then repeats equation (101) a second time, which does not appear on the page. The repeat has no equation number. The text also contains a duplicated 'conditional on \\bar{s}_{t+2}\\bar{s}_{t+2}'. The page shows '\\bar{s}_{t+2}' only once. Otherwise, equations (96) to (100) and the surrounding text are faithful. The page prints 'π_{β_k}' and 'π_{δ_ℓ}' as the extraction does.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The author name is truncated to 'nbura et al. (2010)' in two places, instead of 'Bańbura et al. (2010)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Minnesota prior paragraph reads 'Also, Ba´ used Minnesota prior'. The citation is garbled and the text 'ńbura et al. (2010)' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading lacks its number '3.1.3'."
+        }
+      ],
+      "analysis": "The equations (102)-(108) and the surrounding text match the page. The differences are in the author name Bańbura and the heading. The extraction truncates 'Bańbura et al. (2010)' to 'nbura et al. (2010)' twice. In the Minnesota prior paragraph it garbles 'Bańbura et al. (2010) used' to 'Ba´' and drops the rest of the citation. The section heading is shown as '#### Minnesota Prior', without the number '3.1.3' that the page shows.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (112) is duplicated in the extraction; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (113) is duplicated, the second copy in garbled plain Unicode text; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (114) is duplicated in the extraction; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (115) is duplicated in the extraction; the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is repeated, for example ŷ_{s_t}ŷ_{s_t}, Ŷ_{s_t}Ŷ_{s_t}, ξ̂ ξ̂, \\hat{\\pi}_{s_t}\\hat{\\pi}_{s_t}, and the vec definitions. Each symbol is doubled with missing spaces ('and\\hat...are'), which gives garbled text."
+        }
+      ],
+      "analysis": "The page's text and equations (109)-(117) are all present and in the right order. However, many items are duplicated in the extraction. Equation (112) appears twice. Equation (113) appears twice, the second time as garbled plain Unicode. Equation (114) appears twice. Many inline symbols are doubled, for example ŷ_{s_t}ŷ_{s_t}, Ŷ Ŷ, \\hat{\\pi}_{s_t} repeated, and the definitions of ŷ and ξ̂. Equation (115) appears twice. The page shows each of these once. There are also small whitespace artifacts such as 'are\\n(n×d)' and 'is an'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The references in the sentence before (120) are missing: 'equation (17) in Proposition 1, density function (83)' appears as 'equation in Proposition , density function ,'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Inline math is duplicated throughout, e.g. '\\bar{y}_{t}\\(\\bar{y}_{t}\\)', '\\bar{s}_{t}\\(\\bar{s}_{t}\\)', '(\\bar{s}_{t},P)\\((\\bar{s}_{t},P)\\)'. The page shows each expression once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The headings lack their section numbers, 3.2 for 'Simulation Methods' and 3.2.1 for 'General Method'."
+        }
+      ],
+      "analysis": "The page's equations (118)-(120), the list, and the paragraphs are all present and in order. The extraction has three problems. The sentence before (120) lost its references: the page reads 'equation (17) in Proposition 1, density function (83)', but the extraction has 'equation in Proposition , density function ,'. Many inline math expressions are duplicated, for example '\\bar{y}_{t}\\(\\bar{y}_{t}\\)' and '(\\bar{s}_{t},P)(\\bar{s}_{t},P)', which looks like an OCR artifact. The section numbers 3.2 and 3.2.1 are missing from the headings, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'is given by equation (82)' is missing after 'where B_{u,j}'. The extraction leaves the sentence truncated: 'where \\(B_{u,j}\\). For all'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Duplicated math fragments appear throughout, e.g. '\\bar{s}_{t}(\\ell)\\bar{s}_{t}(\\ell)', '\\hat{P}(\\ell)\\hat{P}(\\ell)', and the plain-text unicode versions of P(ℓ) and P̂(ℓ) that repeat the definitions. These are garbled text and whitespace artifacts."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and equations (121)-(123) in order. It has two differences. First, after equation (121) the page reads 'where B_{u,j} is given by equation (82).' The extraction reads 'where B_{u,j}. For all', so the phrase 'is given by equation (82)' is missing. Second, the extraction duplicates some inline math as plain-text renderings, e.g. '𝖯(ℓ):=[𝖯0(ℓ)′:…:𝖯N(ℓ)′]′' and the repeated '\\bar{s}_{t}(\\ell)\\bar{s}_{t}(\\ell)'. These are OCR-style artifacts. Equation (121) is otherwise correct. In the extraction, the P(ℓ) definition appears only as a garbled plain-text form without proper LaTeX, and the P̂ definition is duplicated.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Inline math expressions are duplicated back-to-back, for example \\(\\bar{s}_{t}(\\ell)\\)\\(\\bar{s}_{t}(\\ell)\\), \\(\\bar{s}_{t}^{c}(\\ell)\\) repeated, \\(\\hat{\\beta}(\\ell)\\) repeated, and the definitions \\(\\bar{s}_t(\\ell):=(...)'\\) repeated. The page shows each expression once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray empty \"( )\" appears after \"\\bar{s}_{t}^{c}(\\ell)\" in the third paragraph, and there is a stray \", \" before the bullet items. The page shows neither."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation (126) is given as raw Unicode text (Σβ^⁢(ℓ)(ℓ):=[Σγ1⁢(ℓ)...) with invisible characters instead of LaTeX math, unlike the other equations."
+        }
+      ],
+      "analysis": "The page text and equations (124)-(126) are all present and in the right order. There are three problems. First, many inline math expressions are emitted twice in a row, for example \\(\\bar{s}_{t}(\\ell)\\)\\(\\bar{s}_{t}(\\ell)\\), the same for \\bar{s}_t^c, and \\hat{\\beta}(\\ell) is doubled in two places. Second, the extraction contains a stray empty \"( )\" after the regime vectors in the third paragraph, which the page does not show. Third, equation (126) is plain Unicode text instead of LaTeX, which is a markup inconsistency but still readable. The rest of the content matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (129) is duplicated. It appears twice in the extraction but only once on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Many inline expressions are repeated, for example \\(\\bar{y}_{t}^{c}(\\ell)\\)\\(\\bar{y}_{t}^{c}(\\ell)\\) and \\(\\hat{\\beta}(\\ell)\\)\\(\\hat{\\beta}(\\ell)\\). The page shows each only once. The matrix D definition also appears as garbled Unicode text (Dβ^⁢(ℓ):=[jot+1⁢(ℓ):…:joT⁢(ℓ)]′) rather than proper math."
+        }
+      ],
+      "analysis": "The extraction matches the page text and equations (127)–(131), with one exception. Equation (129) appears twice in the extraction but only once on the page. The duplicated tokens such as \\(\\bar{y}_{t}^{c}(\\ell)\\) are repeated, which looks like an artifact of the extraction. The section heading is rendered without the '3.2.2' number, which is minor. In the extraction, the first line of equation (131) reads A_{1,s_{t+1}}, and the second line reads A_{2,s_{t+2}}. The page shows the same, so this is not a discrepancy. The remaining content is in the right order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equations (133), (134), (135) and (136) are duplicated, appearing two or three times each, but the page shows each once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Garbled plain-text Unicode math fragments (e.g. '×1(2⁢π)n⁢d⁢|Asu|1/2exp{−12(...' and '(134)') are appended to the equations, which are not valid markup and duplicate the formula content."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Inline text has duplicated tilde-P and \\bar{y}_t^c, and \\tilde f expressions repeated back to back (e.g. '\\tilde{\\mathbb{P}}\\tilde{\\mathbb{P}}'), with stray line breaks."
+        }
+      ],
+      "analysis": "The page has equations (132)-(138) with text between them. The extraction gets the content right but repeats several blocks. Eq. (133) appears twice. Eq. (134) appears three times, and each copy carries a garbled plain-text tail made of Unicode math characters. Eq. (135) and eq. (136) are also each repeated three times with the same kind of garbled tail. The inline text has duplicated fragments, for example the repeated \\tilde{\\mathbb{P}} and \\bar{y}_t^c, plus stray line breaks. The extraction also keeps 'Σ_{s_t}', which matches the page's typo 'Σ_{st}'. In the extraction, the second half of (134), (135) and (136) is garbled or duplicated instead of being rendered cleanly as a multiline formula. There is also duplicated text that is not on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (145) appears twice in the extraction, but the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence repeats \\bar{y}_t and \\bar{y}_t^c(\\ell) (\"\\bar{y}_t \\bar{y}_t and \\bar{y}_t^c(\\ell) \\bar{y}_t^c(\\ell)\"), which the page does not show."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The equation numbers are missing from \"calculate θ* using equation\" (should be (141)) and \"calculate L* using equation\" (should be (137))."
+        }
+      ],
+      "analysis": "The extraction matches the page text and equations (139)-(144) in order. Three differences: equation (145) is duplicated. The final sentence repeats \"\\bar{y}_t\" and \"\\bar{y}_t^c(\\ell)\". The equation references (141) and (137) are missing from the \"using equation\" phrases in the bullets, though the first mention is present in the paragraph text. The page shows \"calculate θ* using equation (141)\" and \"calculate L* using equation (137)\", but the extraction has \"using equation\" with the numbers dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (150) is duplicated: the same display equation appears twice in a row, but the page has it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (153) is duplicated: the same display equation appears twice in a row, but the page has it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The inline math for d̃_t := ln(d_t), P̃_{t-1} := ln(P_{t-1}) and α̃_t is repeated twice in the paragraph after (150), which duplicates the text."
+        }
+      ],
+      "analysis": "The extraction follows the page text and equations (146)-(153) in the correct order. The page has equations (150) and (153) once each, but the extraction repeats both. It also repeats the inline definitions of d̃_t, P̃_{t-1} and α̃_t, for example 'd̃_t := ln(d_t)' twice in a row. Everything else matches the page, including the headings, which drop only the section numbers.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The opening text of the page, 'respectively. By repeating equation (151)', is missing. The extraction starts at ', for t=0,1,…', which leaves a truncated fragment."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading number '4.2' is missing. The heading reads only 'Maximum Likelihood Estimation'."
+        }
+      ],
+      "analysis": "The extraction matches the page for equations (154) and (155), the body paragraphs and every Table 1 value. It differs in two places. The first line of the page, 'respectively. By repeating equation (151)', is cut off, so the text starts at ', for'. The section heading '4.2 Maximum Likelihood Estimation' appears without its number '4.2'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The \\hat{\\mathsf{P}} formula is duplicated in the extraction (e.g. '\\(\\hat{\\mathsf{P}}\\)\\(\\hat{\\mathsf{P}}\\)', and '\\(\\hat{\\mathsf{P}}\\pi=\\pi\\)\\(\\hat{\\mathsf{P}}\\pi=\\pi\\)'). The page shows each of these once."
+        }
+      ],
+      "analysis": "The prose, numbers and inline formulas match the page and the reading order is correct. The one defect is that the extraction repeats the formula for \\hat{P} in several places. It prints \\(\\hat{\\mathsf{P}}\\)\\(\\hat{\\mathsf{P}}\\) where the page shows a single \\hat{P}. This happens in the sentence about the 4–6th rows, in the ergodic definition (twice), and in the equation \\hat{P}\\pi=\\pi. The omitted page number and header are optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section number '4.3' is missing from the heading 'Bayesian Estimation'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definition of \\tilde{\\alpha}_t is repeated in the extraction, in the paragraph after (156). The expression '\\tilde{\\alpha}_{t}' also appears twice in a row in the next paragraph. The page shows each only once."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and equation (156). There are three differences. The heading '4.3 Bayesian Estimation' appears without its '4.3' number. The expressions for \\tilde{\\alpha}_t are duplicated in two places in the extraction. The figure is represented only by its caption, which is acceptable. The caption comes first, then the heading, equation and paragraphs, which is the right order. The duplicated expressions are spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (157), the V_0 diag matrices, is duplicated in the extraction. The page shows it once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (158) is repeated, the second time as garbled plain text. Equation (159) is also repeated.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inline dummy-variable symbols are duplicated, e.g. '\\hat{y}\\hat{y} and \\hat{Y}\\hat{Y}' and 'and (6x25) ...' fragments. This produces garbled text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page text, table values and equations match the extraction. However, the extraction duplicates several parts. Equation (157) appears twice. Equations (158) and (159) are each duplicated. The inline symbols ŷ and Ŷ are repeated in the paragraph, as in 'ŷ ŷ and Ŷ Ŷ'. Eq. 158 is given in plain text the second time. The Table 2 values and the heading 'Conclusion' (numbered 5) are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' section heading is marked up as a list bullet ('* References') instead of a heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The name 'Bańbura' is garbled as 'Ba´ nbura', with a detached accent character and a space."
+        }
+      ],
+      "analysis": "The three body paragraphs match the page text and order. All twelve references are present and in order, with their details intact. Two problems: the 'References' section heading is rendered as a bullet item rather than a heading. 'Bańbura' is rendered as 'Ba´ nbura', with a detached accent and a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 30,
+    "extracted": 29,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 29,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

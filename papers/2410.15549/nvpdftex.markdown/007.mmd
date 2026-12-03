@@ -1,0 +1,40 @@
+ference time of 0.03 seconds, closely matching the speed of BC-Transformer, while demonstrating 20.4% better performance. Notably, it is significantly faster than OpenVLA, demonstrating that our method accelerates inference while simultaneously improving task success rates.
+
+Table 2: Performance comparison of average inference time with other methods. The average time refers to the mean inference time measured from 1st to 50th frame of an episode. BC-xfmr encodes the clip language encoder only at the initial frame of the episode, and similarly, our DP-VLA performs L-Sys2 encoding only at the initial frame.
+
+\begin{tabular}{c c c c}
+ & OpenVLA-ft [9] & BC-xfmr [15] & **DP-VLA (ours)** \\
+**Avg. Inference Time** (sec) & 0.253 & **0.022** & 0.030 \\
+\end{tabular}
+
+## 4.3 Ablation Study
+
+Additionally, our method was evaluated through two ablation studies: the first investigates the selection of latent feature types, while the second examines the necessity of tuning the L-Sys2 model.
+
+### 4.3.1 Comparisons across Latent Feature Types
+
+As an ablation study, we analyzed which representation from OpenVLA works best for dual- processing. In our design, selecting the appropriate latent features from OpenVLA to transfer to S-Sys1 is crucial. These features must include an understanding of the given commands from text inputs as well as information about the rough trajectory needed to accomplish the task. To verify this, we evaluated four types of latent features extracted from OpenVLA. For this experiment, we trained each S-Sys1 model on the Generated-3000 dataset with a batch size of 128 for 200,000 iterations, using latent features from the OpenVLA-ft model (fine-tuned).
+
+1. **Mean feature of input text prompt**: an averaged feature of the latent features from the input text sequence.
+
+2. **Intermediate feature at the end of input text prompt**: a latent feature corresponding to the last token in the input text sequence.
+
+3. **Intermediate feature at the start of action decoding**: a latent feature corresponding to the x-axis movement represented by the first output token.
+
+4. **Intermediate feature at the end of action decoding**: a latent feature preceding the gripper motion prediction.
+
+Table 3: Comparison across feature types: mean feature of input text prompt, feature at the end of input text prompt, feature at the start of action decoding, and feature at the end of action decoding.
+
+\begin{tabular}{c c c c c}
+ & \multicolumn{2}{c}{**Prefill Stage**} & \multicolumn{2}{c}{**Decoding Stage**} \\
+ & Mean-of-Text & End-of-Text & Start-of-Action & End-of-Action \\
+**Avg. Task Success Rate** & 0.533 & 0.490 & **0.543** & 0.520 \\
+\end{tabular}
+
+As shown in Table 3, the latent features from the decoding stage slightly outperform those from the prefill stage. In typical VLMs, the next token is predicted during both stages, but the predictions from the prefill stage have only an indirect effect on the final output. In contrast, predictions made during the decoding stage are critical, as they directly influence the final outputs. As a result, the prefill stage features are generally unused, making the output-stage features more practically relevant. This distinction suggests that the decoding stage features are likely to contain more task-relevant, motion-related information.
+
+### 4.3.2 Analysis about the Effectiveness of Finetuning
+
+We compared the contributions of the pretrained and finetuned OpenVLA as L-Sys2. It is well known that the pretrained OpenVLA captures general knowledge about robot manipulation. In this
+
+7

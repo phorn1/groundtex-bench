@@ -1,0 +1,100 @@
+
+where $\beta_j$ $i=1, \ldots, p$ are main effects, $\beta_j$ $j=p+1,\ldots, p+\binom{p}{2}$ are 2-factor-interactions and up to the $p$-factor-interaction $\beta_{2^p-1}$.
+The variance of $\beta_j$ decreases exponentially with the order of their corresponding effects by $r\in (0, 1)$, thus it incorporates the \emph{effects hierarchy principle} \citep{wu2011experiments}.
+ \cite{joseph2006bayesian} showed that if $\bm f(\bm x)$ contains all the $2^p$ effects of all $p$ orders, $\tau^2\bm R$ can be represented alternatively by Kronecker product as  
+$\tau^2\bm R=\varsigma^2\bigotimes_{j=1}^p\bm F_j(x_j)^{-1}\bm \Psi_j(x_j)(\bm F_j(x_j))^{-1}$.
+The model matrix for the 2-level factor and the correlation matrix are
+
+
+\begin{equation}
+\label{eq:code2}
+{\bm F_j(x_j)}=
+\left(
+\begin{array}{cc}
+1 & -1 \\
+1 & 1
+\end{array}
+\right) \;\; \textrm{and} \;\;\bm \Psi_j(x_j)=\left(
+\begin{array}{cc}
+1 & \zeta\\
+\zeta & 1
+\end{array}
+\right).
+\end{equation}
+
+
+To keep the two different presentations equivalent, let $\zeta=\frac{1-r}{1+r}$ and $\tau^2=(\frac{1+\zeta}{2})^p\varsigma^2$.
+For the mixed-level of 2- and 3-level experiments, \cite{kang2009bayesian} have extended the 2-level case to the format
+
+
+\begin{equation}
+\label{eq:prior-R2}
+\tau^2\bm R=\varsigma^2\bigotimes_{j=1}^{p_2+p_{3,c}+p_{3,q}}\bm F_j(x_j)^{-1}\bm \Psi_j(x_j)(\bm F_j(x_j)^{-1})',
+\end{equation}
+
+
+where $p_2$ is the number of 2-level factors, $p_{3,c}$ is the number of 3-level qualitative (categorical) factors, and $p_{3,q}$ is the number of 3-level quantitative factors.
+For all the 3-level factors, the model matrix is
+
+
+\begin{equation}
+\label{eq:code3}
+{\bm F_j(x_j)}=
+\left(
+\begin{array}{ccc}
+1 & -\sqrt{\frac{3}{2}} & \sqrt{\frac{1}{2}}\\
+1 & 0 & -\sqrt{2}\\
+1 & \sqrt{\frac{3}{2}} & \sqrt{\frac{1}{2}}
+\end{array}
+\right).
+\end{equation}
+
+
+An isotropic correlation function is recommended for the 3-level qualitative factors and a Gaussian correlation function for quantitative factors.
+Thus, the correlation matrices for the 3-level qualitative and quantitative factors are
+
+
+\begin{equation}
+\label{eq:code3-corr}
+{\bm \Psi_j(x_j)}=
+\left(
+\begin{array}{ccc}
+1 & \zeta & \zeta\\
+\zeta & 1 & \zeta\\
+\zeta & \zeta & 1
+\end{array}
+\right) \;\; \textrm{and} \;\; \bm \Psi_j(x_j)=\left(
+\begin{array}{ccc}
+1 & \zeta & \zeta^4\\
+\zeta & 1 & \zeta\\
+\zeta^4 & \zeta & 1
+\end{array}
+\right),
+\end{equation}
+
+
+respectively.
+To keep the covariance \eqref{eq:prior-R2} consistent with the 2-level case we still set $\zeta=\frac{1-r}{1+r}$.
+To keep the variance of the intercept equal to $\tau^2$ \citep{kang2009bayesian}, we set
+
+
+\[
+\tau^2=\varsigma^2\left(\frac{1+\zeta}{2}\right)^{p_2}\left(\frac{1+2\zeta}{3}\right)^{p_{3,c}}\left(\frac{3+4\zeta+2\zeta^4}{9}\right)^{p_{3,q}},
+\]
+
+
+and thus
+
+
+\[
+\bm R=\left(\left(\frac{1+\zeta}{2}\right)^{p_2}\left(\frac{1+2\zeta}{3}\right)^{p_{3,c}}\left(\frac{3+4\zeta+2\zeta^4}{9}\right)^{p_{3,q}}\right)^{-1} \times \bigotimes_{j=1}^{p_2+p_{3,c}+p_{3,q}}\bm F_j(x_j)^{-1}\bm \Psi_j(x_j)(\bm F_j(x_j)^{-1})'.
+\]
+
+
+It is straightforward to prove that $\bm R$ is a diagonal matrix if only 2-level and 3-level qualitative factors are involved, but not so if any 3-level quantitative factors are involved, and the first diagonal entry of $\bm R$ is always 1.
+
+To specify different prior distributions for $\bm \beta^{(1)}$ and $\bm \beta^{(2)}$, we only need to use different values $r_1$ (or $\zeta_1$) and $r_2$ (or $\zeta_2$) to construct the prior correlation matrix.
+If the prior knowledge assumes that the two responses $Z$ and $Y$ are independent, one can set $r_1=r_2=r$ so that the two correlation matrices $\bm R_i$'s are the same, denoted as $\bm R$.
+\cite{kang2009bayesian} has used $r=1/3$ (equivalently $\zeta=1/2$) according to a meta-analysis of 113 data sets from published experiments \citep{li2006regularities}.
+Thus we also use $r=1/3$ in all the examples.
+The readers can specify different values for $r_1$ and $r_2$ if needed.

@@ -1,0 +1,21 @@
+expensive hardware, particularly GPUs, which increases complexity and resource consumption.
+
+(3) Fine control: The separation of L-Sys2 and S-Sys1 allows for flexible, precise control. The S-Sys1 can process diverse observations and robot states, incorporating detailed inputs such as gripper images and multiple camera views, enabling accurate control. This approach reduces the computational burden, as VLMs are sensitive to the number of input tokens, which can grow significantly with an increasing number of images or larger image sizes, making it resource-intensive to process.
+
+(4) Model adaptability: A major advantage of this separation is the rapid progress in VLMs. By isolating the L-Sys2, we can easily upgrade to newer models, immediately leveraging their advanced capabilities without altering the rest of the system.
+
+Based on these reasons, we propsoe a flexible framework that leverages the advanced environment understanding capabilities of rapidly evolving VLMs, utilizing pre-trained models. This framework also incorporates robot policies that are relatively easy to train, ensuring fast and accurate action inference. This approach effectively balances the strengths of pre-trained VLMs with the efficiency of a simplified robot policy, providing a robust solution for real-time action prediction.
+
+### 3.1 Large System 2 Model
+
+The L-Sys2 receives both the visual input containing a comprehensive view of the environment and the user’s language instructions. It utilizes a large model, including an LLM, to generate latent features that contain logical and analytical information regarding the movements that should be made within the environment. The L-Sys2 is designed to operate when the environment changes completely, requiring the robot to adapt. In this paper, we apply it specifically when the instructions given to the robot are newly updated (see Figure 1). We assume that the visual information remains largely consistent from the receipt of new instructions to the completion of their execution. The L-Sys2 can be instantiated as a VLM, such as LLaVA [5], GPT-4v [4], or CLIP [22], for interpreting images and text, or as a VLA model, such as OpenVLA [9], Octo [23], or RT-2 [7], for extracting actions. In other words, this can be achieved by interpreting visual and textual information to extract latent features. In our framework, a VLM or a VLA model is represented by a function $f_{\ell}$, which takes as input both visual information $v_t$ and language instruction $\ell_i$. For latent feature extraction as visual context information, we simply use the first image $v_0$ in a sequence of $n$ continuous images $\mathbf{v}$ from one arbitrary robot camera view, chosen by the user when the task changes as follows:
+
+$$\mathbf{v} = \{v_0, v_1, ... , v_{n-1}\}$$
+
+The latent feature $\mathbf{z_i}$ is then computed as:
+
+$$\mathbf{z_i} = f_{\ell}(v_0, \ell_i)$$
+
+### 3.2 Small System 1 Model
+
+The L-Sys2 occasionally provides a latent feature when there are significant changes in the environment or the user’s commands, which acts as a language condition for the S-Sys1. In contrast, the S-Sys1 continuously receives diverse sensory inputs from the environment and processes them in a real-time manner to predict the robot’s actions. Once the instruction is updated, the L-Sys2 generates a latent feature, which the S-Sys1, a robot policy, encodes along with the robot’s observations and states. Specifically, the inputs to the S-Sys1 can be configured in various ways using the robot’s observations and states, independently of the L-Sys2’s inputs. As long as the instruction remains unchanged, the S-Sys1 encodes the

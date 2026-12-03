@@ -1,0 +1,48 @@
+priors for individual \(\beta_j\) is
+
+\(\beta_0\sim N(0,\tau^2),\)(26)
+
+\(\beta_j\sim N(0,\tau^2r),i=1,\dots,p,\)<br>
+\(\beta_j\sim N(0,\tau^2r^2),i=p+1,\dots,p+\genfrac(){pt}{2}{p}{2},\)<br>
+\(\vdots\)<br>
+\(\beta_{2^p-1}\sim N(0,\tau^2r^p),\)
+
+where \(\beta_ji=1,\dots,p\) are main effects, \(\beta_jj=p+1,\dots,p+\genfrac(){pt}{2}{p}{2}\) are 2-factor-interactions and up to the _p_-factor-interaction \(\beta_{2^p-1}\). The variance of \(\beta_j\) decreases exponentially with the order of their corresponding effects by \(r\in(0,1)\), thus it incorporates the _effects hierarchy principle_ (Wu and Hamada, 2011). Joseph (2006) showed that if **_f_**(**_x_**) contains all the 2_<sup>p</sup>_ effects of all _p_ orders, \(\tau^2\mathbf{R}\) can be represented alternatively by Kronecker product as \(\tau^2\mathbf{R}=\varsigma^2\otimes_{j=1}^p\mathbf{F}_j(x_j)^{-1}\unknown_j(x_j)(\mathbf{F}_j(x_j))^{-1}\). The model matrix for the 2-level factor and the correlation matrix are
+
+\(\mathbf{F}_j(x_j)=\left(\begin{array}{ c c }
+1 & -1 \\
+1 & 1
+\end{array}\right)\text{and}\unknown_j(x_j)=\left(\begin{array}{ c c }
+1 & \zeta \\
+\zeta & 1
+\end{array}\right).\) (27)
+
+To keep the two different presentations equivalent, let \(\zeta=\frac{1-r}{1+r}\) and \(\tau^2=(\frac{1+\zeta}{2})^p\varsigma^2\). For the mixed- level of 2- and 3-level experiments, Kang and Joseph (2009) have extended the 2-level case to the format
+
+\(\tau^2\mathbf{R}=\varsigma^2\otimes_{j=1}^{p_2+p_{3,c}+p_{3,q}}\mathbf{F}_j(x_j)^{-1}\unknown_j(x_j)(\mathbf{F}_j(x_j)^{-1})',\) (28)
+
+where _p_<sub>2</sub> is the number of 2-level factors, _p_<sub>3_,c_</sub> is the number of 3-level qualitative (categorical) factors, and _p_<sub>3_,q_</sub> is the number of 3-level quantitative factors. For all the 3-level factors, the model matrix is
+
+\(\mathbf{F}_j(x_j)=\left(\begin{array}{ c c c }
+1 & -\sqrt{\frac{3}{2}} & \sqrt{\frac{1}{2}} \\
+1 & 0 & -\sqrt{2} \\
+1 & \sqrt{\frac{3}{2}} & \sqrt{\frac{1}{2}}
+\end{array}\right).\) (29)
+
+An isotropic correlation function is recommended for the 3-level qualitative factors and a Gaussian correlation function for quantitative factors. Thus, the correlation matrices for the 3-level qualitative and quantitative factors are
+
+\(\unknown_j(x_j)=\left(\begin{array}{ c c c }
+1 & \zeta & \zeta \\
+\zeta & 1 & \zeta \\
+\zeta & \zeta & 1
+\end{array}\right)\text{and}\unknown_j(x_j)=\left(\begin{array}{ c c c }
+1 & \zeta & \zeta^4 \\
+\zeta & 1 & \zeta \\
+\zeta^4 & \zeta & 1
+\end{array}\right),\) (30)
+
+respectively. To keep the covariance (28) consistent with the 2-level case we still set \(\zeta=\frac{1-r}{1+r}\). To keep the variance of the intercept equal to \(\tau^2\) (Kang and Joseph, 2009), we set
+
+\(\tau^2=\varsigma^2\left(\frac{1+\zeta}{2}\right)^{p_2}\left(\frac{1+2\zeta}{3}\right)^{p_{3,c}}\left(\frac{3+4\zeta+2\zeta^4}{9}\right)^{p_{3,q}},\)
+
+11

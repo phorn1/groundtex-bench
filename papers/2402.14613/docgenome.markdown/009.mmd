@@ -1,0 +1,56 @@
+
+	Let $m,n\in\NN$ such that $\nu_p(m) \neq \nu_p(n)$ for any prime $p$ dividing $m \cdot n$, and let $\diamond:\Ga\times\Gb\rightarrow\FFC_q$ be a diamond product satisfying conjugate cancellation on $\Gap_m\times\Gbp_n$. Then for every $(\alpha,\beta)\in\Gap_m \times\Gbp_n$ it holds
+	
+
+\begin{align*}
+	m_\alpha\diamond m_\beta
+		&=\prod_{i=0}^{\gcd(m,n)-1}{\prod_{j=0}^{\lcm(m,n)-1}(X-\alpha^{q^j}\diamond\beta^{q^{i+j}})}\\
+		&=\prod_{i=0}^{\gcd(m,n)-1}{\prod_{j=0}^{\lcm(m,n)-1}(X-\alpha^{q^{i+j}}\diamond\beta^{q^{j}})},
+	\end{align*}
+
+
+	and
+	
+
+\begin{equation*}
+		m_{\alpha\diamond\beta^{q^i}} = \prod_{j=0}^{\lcm(m,n)-1}(X-\alpha^{q^j}\diamond\beta^{q^{i+j}})\quad\text{and}\quad
+		m_{\alpha^{q^i}\diamond\beta}=\prod_{j=0}^{\lcm(m,n)-1}(X-\alpha^{q^{i+j}}\diamond\beta^{q^{j}}).
+	\end{equation*}
+
+
+	In particular, $m_{\alpha\diamond\beta^{q^i}}$ has  $\gcd(m,n)$ distinct irreducible factors over $\FF_q$ if and only if
+	for every $i \ne i',~0\leq i,i' \leq \gcd(m,n)-1$ the elements $\alpha\diamond\beta^{q^i}$ and $\alpha\diamond\beta^{q^{i'}}$
+	are not conjugates over $\FF_q$.
+
+
+\section{Characterization and construction of diamond products satisfying conjugate cancellation}
+
+Theorem~\ref{Thm:Brawley-Carlitz-gcd} and Corollary~\ref{cor:213} show that the factorization of composed products can be explicitly determined if the diamond product satisfies conjugate cancellation. In this section, we give several criteria that ensure that a diamond product satisfies conjugate cancellation. Via Theorem~\ref{Thm:Brawley-Carlitz-gcd}, this can then for example be used to explicitly construct many irreducible polynomials. We give concrete examples later in this section.
+
+We study a natural choice of diamond products, namely diamond products that are described by bivariate polynomials over $\FF_q$, so-called $\phi$-products. More precisely, we call a diamond product $\diamond:\Ga\times\Gb\rightarrow\FFC_q$ a $\phi$-product, if there is a $\phi\in\FF_q[X,Y]$ such that
+
+
+\[ \alpha\diamond\beta = \phi(\alpha,\beta) \]
+
+
+for all $(\alpha,\beta)\in\Ga\times\Gb$. Conversely, every polynomial $\phi\in\FF_q[X,Y]$ induces a diamond product on $\FFC_q\times\FFC_q$. These products were already studied in \cite{brawley1987IrreduciblesComposedProduct,stichtenoth2014NoteComposedProducts}. Algorithms for computing composed products based on $\phi$-products can be found in \cite{brawley1999computing,bostan2006FastComputationSpecial}. It is a natural question which choices of $\phi$ yield diamond products satisfying conjugate cancellation.
+
+In this section, it is advantageous to represent the polynomials $\phi\in\FF_q[X,Y]$ in the following general form:
+
+
+\begin{equation}\label{Equ:Diam-Prod-Repr}
+	\phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y),
+\end{equation}
+
+
+where $u_s\in\FF_q[X]$ and $v_s\in\FF_q[Y]$ are polynomials.
+This representation generalizes many forms of polynomial representation.
+For example, let $m,n$ be arbitrary integers and consider the following three representations:
+
+
+\[
+	\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^iY^j = \sum_{i=0}^{m-1} \chi_i(Y)X^i = \sum_{j=0}^{n-1} \psi_j(X)Y^j
+\]
+
+
+for some coefficients $c_{ij}\in\FF_q$, and coefficient polynomials $\chi_i\in\FF_q[Y]$ and $\psi_j\in\FF_q[X]$ defined in the obvious way. All three of them are instances of \Cref{Equ:Diam-Prod-Repr}. For example, we obtain the last one by letting $r = n$, $v_s(Y) = Y^{s-1}$, and $u_s(X) = \sum_{i=0}^{m-1} c_{i,s-1}X^i$ for $s = 1,\dots,n$.

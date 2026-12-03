@@ -1,0 +1,185 @@
+{
+  "markdown": "out/papers/2310.20644/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 5,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the title, authors, affiliations, email, Abstract, Author summary and footer against the page. All the text matches, including the sentence 'We use topological data analysis to define a signature of that shape...' in the Author summary. The reading order is correct, and the header and footer are acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The opening paragraph, the Introduction heading, and the four following paragraphs all match the page text. The bold italic 'digital image' is correct, and the math (R^2, ∂D, S) is fine. The footer is optional. I found no missing or extra content and no reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the page text with the extraction paragraph by paragraph. The figure caption, the three body paragraphs and the footer all match the page. I found no omissions, no added text and no reading-order problems. The italic and bold-italic emphasis is shown correctly. The extraction renders the footer as 'October 24, 2026 3/22', which matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the two intro paragraphs, the organisation paragraph, the section 2 and 2.1 headings, and the 2.1 body text. The italic emphasis matches too. The math (γ, v′, [v], and the set of components) is represented correctly. The order is correct. The footer is optional. I found no missing, spurious, or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction follows the page's text and reading order. It covers Definition 1, Section 2.2, Remarks 1 and 2, Definition 2, Section 2.3 and the footer. The math is rendered correctly. The odd \"dimension )persistence diagram\" wording is a typo in the source page and is reproduced as it appears. The only differences are minor: fraktur D and G are written as plain D and G, which does not change the meaning. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has the opening line, a graphics placeholder, the Fig 2 caption, Remark 3, the start of the following paragraph, and the footer. The caption text matches. The 'sub-graphs of C' wording matches the page. The extraction's \"R<sup>2</sup>\" stands in for the page's blackboard-bold R squared, which is acceptable. The reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In the sentence 'with their associated persistence diagrams', the page shows D_1 = 𝔇(𝔊^1), D_2 = 𝔇(𝔊^2) with fraktur letters. The extraction renders them as plain 'D(G^1)' and 'D(G^2)' using HTML sub/sup markup, which loses the fraktur notation."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, equations and reading order. The two multiset equations, Remark 4, the section 2.4 heading and the farm and market paragraph all match. There is one discrepancy. The page writes the diagram map as fraktur D applied to fraktur G, i.e. D_1 = 𝔇(𝔊^1). The extraction writes plain D(G^1) in that sentence, so the notation is wrong. It also uses HTML sub/sup markup instead of math for those symbols.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. The opening paragraph, equation (1), the S1/S2 definitions, the cost matrix, the p-Wasserstein formula, the unbalanced-case paragraph, the 2-Wasserstein sentence, the section headings 3 and 3.1, and the hMSC paragraph all match the page. The page's wording quirks are kept, including 'a point is S_1' and 'that the two corresponding sets'. The footer is included, which is optional. The math markup and the escaped '>' in N1>N2 render correctly. I found no missing, spurious, garbled, or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "CO2 is marked with a superscript (<sup>2</sup>) and stray underscores ('5%_CO_<sup>2</sup>'), but the page shows a subscript 2.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Decimal numbers and model numbers carry stray underscore markup, e.g. '0_._25%', '0_._03 N', '0_._5%', '0_._4 mM', '4_._2P USB3_._0'. The page shows plain '0.25%', '0.03', '0.5%', '0.4', '4.2P USB3.0'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The text content matches the page in order and completeness: all paragraphs, the headings 3.2, 3.3 and 3.4, and the footer are present. There are markup problems, though. The extraction wraps the decimal points in stray underscores: '0_._25%', '0_._03 N', '0_._5%', '0_._4 mM', '4_._2P USB3_._0'. This could render as unwanted emphasis or leave literal underscores. 'CO2' is written as '5%_CO_<sup>2</sup>', but the page shows the 2 as a subscript, so it should be <sub>. The page also shows the italic 'CO' as a math-style italic, and the extraction adds stray underscores around it. The extraction also drops the minus-spaced rendering of 'AD 550 − 81', which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The fraktur symbol 𝔊 (sequence of graphs) in Section 3.6 is rendered as a plain 'G'. This makes it look like the single graph G."
+        }
+      ],
+      "analysis": "The extraction matches the page in text, section headings, order, and the Remark 5 content. One symbol differs. In Section 3.6, the page reads 'Before we obtain our sequence of graphs 𝔊' in fraktur. The extraction has a plain 'G'. It uses \\mathfrak{G}' correctly later in Remark 5, so the plain G here is inconsistent. The rest is fine, including the truncated 'The is' at the end of the page, which the page also shows.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: the opening paragraph, the four linkage bullets with their formulas, the two closing paragraphs, and the numbered list item. The text matches the page. The formulas are correct: the Ward formula uses \\bigcup, which matches the page, and the average, single and complete linkage formulas are accurate. The bold-italic labels, the subscripts and the numbered item 1) are all represented. The footer date and page number are optional and are present. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image and found no discrepancies. The list items 2–4, the purity definition, equation (2), the Section 4 text, the Section 4.1 heading and text, and the footer all match the page. The wording matches and the reading order is correct. The inline math and emphasis are rendered correctly. The heading levels are appropriate.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "The extraction matches the page. Both figure captions, all three body paragraphs, and the footer are present, in the right order and with the right wording. The text I compared matches the page: cluster sizes (86, 7, 22, 24), the Section 3.7 reference, the Figure 5 references, and the 'X1-015' identifiers. I found no missing, spurious, or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "The extraction matches the page. The figure caption, body paragraph, Table 1 values and caption, and footer all agree with the image. The extraction puts the caption before the body paragraph, which is also the page order. The table headers and numbers are correct. The graphic is represented by a placeholder, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "The extraction matches the page. The figure appears as a placeholder, and the caption and body paragraph are complete and in the right order. The footer date and page number are included, which is allowed. I found no wording differences, omissions or added content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The page has a period after 'Figure 7' ('Figure 7. In contrast...'). The extraction has a comma ('Figure 7, In contrast'), which splits the sentences wrongly."
+        }
+      ],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The heading, the Fig 7 caption, the cluster counts and colours, and the closing sentence all match the page. The one discrepancy is punctuation. The page reads 'heat map in Figure 7. In contrast to the hMSCs', and the extraction has 'Figure 7, In contrast'. The page's own oddities ('heterogeneity;, i.e.with', 'none for four clusters') are reproduced faithfully. Nothing is missing or out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "The extraction matches the page. The opening text, the Fig 8 caption, the Table 2 values and caption, and the footer all agree with the image. The table keeps the 'pruple' typo that is on the page. The graphics are shown only as a placeholder, which is acceptable. The four panel titles (A–D dendrogram labels) are omitted, but they are part of the graphic.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "The extraction matches the page. The figure is shown as a placeholder, which is allowed. The caption, the section heading 4.3, the three body paragraphs and the footer all match the page text. The heading uses X_1 and Y_1 as italic math, which matches the rendering. I found no missing, extra or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The opening paragraph, the Conclusion heading, the three bullets, and the two closing paragraphs all match the page. The footer date and page number are also present. The repeated phrase \"images from images\" is in the original, so it is not an extraction error. No missing, spurious, garbled or misordered content found.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. The Data Availability text, Acknowledgments, and all eight references match the page, and the section order is the same. The code-formatted dataset names (X1, X2, X3, Y1) are reproduced correctly. The extraction uses hyphens where the page shows en dashes in page ranges, which is trivial. The footer date and page number are included, which is optional. I found no missing, spurious, or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "All 14 references (9–22) appear in the extraction, in the same order as on the page. Author names, titles, journals, volumes and DOIs match, including the accented characters (Amézquita, Birkhäuser, Mémoire). The footer date and page number are included, which is optional. The only differences are that some en dashes in page ranges (for example 1991–2005) became hyphens, and the DOI underscore is escaped as \\_. Both are trivial normalization.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "I compared all 13 references (23–35) and the footer against the page. The author lists, titles, journals, years, volumes, pages, DOIs and URLs match the page. The extraction uses hyphens where the page shows en dashes in page ranges, which is a trivial typographic difference. The order is correct. The footer (date and page number) is optional and is included correctly. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 22,
+    "extracted": 22,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 18,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

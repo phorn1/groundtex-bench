@@ -1,0 +1,5189 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            139.1,
+            158.2,
+            459.5,
+            204.4
+          ],
+          "content": [
+            "A note on Bayesian R-squared for generalized additive mixed models"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            130.8,
+            214.9,
+            494.3,
+            315.4
+          ],
+          "content": [
+            "Abdollah Jalilian Lancaster Ecology and Epidemiology Group, Lancaster University, UK Aki Vehtari Department of Computer Science, Aalto University, Espoo, Finland and Luigi Sedda Lancaster Ecology and Epidemiology Group, Lancaster University, UK"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            252.9,
+            322.2,
+            340.4,
+            339.0
+          ],
+          "content": [
+            "October 29, 2026"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            276.4,
+            361.3,
+            316.9,
+            374.2
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                276.4,
+                361.3,
+                316.9,
+                374.2
+              ],
+              "content": [
+                "Abstract"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            149.7,
+            377.8,
+            447.5,
+            478.3
+          ],
+          "content": [
+            "We present a novel Bayesian framework to decompose the posterior predictive variance in a fitted Generalized Additive Mixed Model (GAMM) into explained and unexplained components. This decomposition enables a rigorous definition of Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                287.3,
+                412.9,
+                298.0,
+                422.6
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            ". We show that the new definition aligns with the intuitive Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                294.8,
+                423.8,
+                305.5,
+                433.5
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " proposed by Gelman, Goodrich, Gabry, and Vehtari (2019) [",
+            {
+              "label": "italic",
+              "bbox": [
+                263.8,
+                432.7,
+                370.9,
+                445.4
+              ],
+              "content": [
+                "The American Statistician"
+              ]
+            },
+            ", ",
+            {
+              "label": "bold",
+              "bbox": [
+                377.6,
+                432.6,
+                388.2,
+                445.4
+              ],
+              "content": [
+                "73"
+              ]
+            },
+            "(3), 307–309], but extends its applicability to a broader class of models. Furthermore, we introduce a partial Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                282.1,
+                456.7,
+                292.8,
+                466.4
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " to quantify the contribution of individual model terms to the explained variation in the posterior predictions."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            149.7,
+            487.4,
+            446.7,
+            511.1
+          ],
+          "content": [
+            {
+              "label": "italic",
+              "bbox": [
+                149.7,
+                487.4,
+                187.7,
+                500.2
+              ],
+              "content": [
+                "Keywords"
+              ]
+            },
+            ": Coefficient of determination; Fixed effects; Posterior predictive density; Random effects; Residuals; Sum of squares"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            149.7,
+            520.3,
+            313.3,
+            533.0
+          ],
+          "content": [
+            {
+              "label": "italic",
+              "bbox": [
+                149.7,
+                520.3,
+                224.3,
+                533.0
+              ],
+              "content": [
+                "AMS classification"
+              ]
+            },
+            ": 62F15, 62J12, 62J20"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            558.0,
+            236.1,
+            578.5
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                558.0,
+                236.1,
+                578.5
+              ],
+              "content": [
+                "1 Introduction"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            585.0,
+            471.8,
+            718.6
+          ],
+          "content": [
+            "The coefficient of determination, commonly denoted as ",
+            {
+              "label": "formula",
+              "bbox": [
+                376.3,
+                587.7,
+                387.9,
+                598.1
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            ", is a widely used metric in linear models to assess how well the model explains the variability in the data. Within the framework of frequentist statistical inference, ",
+            {
+              "label": "formula",
+              "bbox": [
+                438.1,
+                611.6,
+                449.7,
+                622.0
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " has been adapted to extend its applicability to generalized linear models (GLMs). Notable approaches include definitions based on likelihood ratio (Magee, 1990), Kullback-Leibler divergence (Cameron and Windmeijer, 1997), discrimination (Tjur, 2009), and variance function (Zhang, 2017). However, defining ",
+            {
+              "label": "formula",
+              "bbox": [
+                440.3,
+                659.5,
+                451.9,
+                669.8
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " for models with random effects, such as generalized linear mixed models (GLMMs), is not straightforward (Piepho, 2019). As discussed in Nakagawa and Schielzeth (2013), Jaeger et al. (2017) and Rights and Sterba (2019), there is no consensus in the statistical literature on the best definition of ",
+            {
+              "label": "formula",
+              "bbox": [
+                347.0,
+                707.3,
+                358.7,
+                717.7
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " for GLMMs and existing"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            471.8,
+            198.4
+          ],
+          "content": [
+            "definitions face theoretical and practical challenges, such as incomplete partitioning of variance and inconsistent implementation across different software. Because of these issues, finding a universally accepted and comprehensive definition of ",
+            {
+              "label": "formula",
+              "bbox": [
+                169.6,
+                163.2,
+                181.2,
+                173.6
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " for the broader class of generalized additive models (GAMMs), which includes both GLMs and GLMMs as special cases, remains an unsolved problem."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            196.3,
+            471.8,
+            365.8
+          ],
+          "content": [
+            "Within the Bayesian statistical inference paradigm, Gelman and Pardoe (2006) developed a Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                254.1,
+                211.0,
+                265.7,
+                221.4
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " measure by calculating the expected value of the residual sum of squares with respect to the posterior distribution of the vector of all unknowns in the model, including parameters and random effects. This approach aligns with the simple idea of using the posterior mean of the classical definition of ",
+            {
+              "label": "formula",
+              "bbox": [
+                220.7,
+                258.8,
+                232.3,
+                269.2
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            ". However, as demonstrated by Gelman et al. (2019) using a toy example, this Bayesian version of ",
+            {
+              "label": "formula",
+              "bbox": [
+                332.7,
+                270.8,
+                344.3,
+                281.2
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " can produce values greater than one, leading to challenges in both application and interpretation. To resolve this issue, Gelman et al. (2019) proposed an alternative intuitive definition of Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                177.7,
+                306.6,
+                189.3,
+                317.0
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            ", where sums of squares in the classical ",
+            {
+              "label": "formula",
+              "bbox": [
+                363.0,
+                306.6,
+                374.6,
+                317.0
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " are replaced by their corresponding expected values based on observations generated from the predictive posterior distribution. This new definition ensures that the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                456.4,
+                330.5,
+                468.0,
+                340.9
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " remains within the interval ",
+            {
+              "label": "formula",
+              "bbox": [
+                248.1,
+                344.0,
+                268.1,
+                352.9
+              ],
+              "text": "[0,1]",
+              "latex": "$[0, 1]$"
+            },
+            " and offers a more interpretable measure of a model’s explanation power in the Bayesian framework."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            363.6,
+            471.8,
+            461.4
+          ],
+          "content": [
+            "The definition of the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                276.7,
+                366.4,
+                288.4,
+                376.8
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " by Gelman et al. (2019) is intuitive and does not rely on the traditional approach of decomposing total variations and calculating the ratio of explained to total variations. In this paper, we introduce a decomposition of the expected variation in posterior predictions into explained and unexplained components. This decomposition allows us to naturally define the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                182.4,
+                426.2,
+                194.0,
+                436.6
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " as the ratio of explained variations to total variations, resulting in a more consistent and interpretable definition for the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                410.9,
+                438.1,
+                422.5,
+                448.5
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            ". We show that this definition aligns with the one proposed by Gelman et al. (2019)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            459.3,
+            471.8,
+            533.2
+          ],
+          "content": [
+            "Although the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                244.6,
+                462.1,
+                256.2,
+                472.4
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " by Gelman et al. (2019) can be applied to any generalized linear model (GLM), it is currently only implemented for GLMs with Gaussian and binomial distributions in the R (R Core Team, 2024) package rstantools (Gabry et al., 2024). Our definition of Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                419.3,
+                497.9,
+                430.9,
+                508.3
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " extends to a broader class of GAMMs and is implemented for various commonly used distributions."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            531.0,
+            471.8,
+            628.8
+          ],
+          "content": [
+            "The remainder of the paper is structured as follows. First, section 2 provides an overview of GAMMs, the classical ",
+            {
+              "label": "formula",
+              "bbox": [
+                315.6,
+                545.7,
+                327.2,
+                556.1
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " and a naive Bayesian version of ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                557.7,
+                136.4,
+                568.1
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            ". Then, section 3 presents the novel decomposition of posterior predictive variations and the new definition of the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                348.1,
+                569.6,
+                359.8,
+                580.0
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            ". In section 4, we introduce the concept of partial Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                289.1,
+                581.6,
+                300.7,
+                592.0
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            ", which quantifies the contributions of different model terms to the posterior predictive variations. The application of the proposed ",
+            {
+              "label": "formula",
+              "bbox": [
+                185.2,
+                605.5,
+                196.8,
+                615.9
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " to a simulated dataset is demonstrated in section 5. Finally, in section 6 offers some concluding remarks."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            642.6,
+            231.5,
+            663.0
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                642.6,
+                231.5,
+                663.0
+              ],
+              "content": [
+                "2 Background"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            669.5,
+            471.8,
+            695.6
+          ],
+          "content": [
+            "Consider a GAMM for the observations, ",
+            {
+              "label": "formula",
+              "bbox": [
+                306.9,
+                673.8,
+                336.6,
+                683.6
+              ],
+              "text": "(yi,xi)",
+              "latex": "$(y_i, \\mathbf{x} _i)$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                343.4,
+                673.8,
+                394.9,
+                682.6
+              ],
+              "text": "i=1,...,n",
+              "latex": "$i=1,\\ldots, n$"
+            },
+            ", where ",
+            {
+              "label": "formula",
+              "bbox": [
+                431.0,
+                673.8,
+                438.7,
+                683.6
+              ],
+              "text": "yi",
+              "latex": "$y_i$"
+            },
+            " represents the response (dependent or outcome) variable taking values in the space"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            172.1,
+            138.7
+          ],
+          "content": [
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                128.3,
+                152.8,
+                137.7
+              ],
+              "text": "Y⊂R",
+              "latex": "$\\mathcal{Y}\\subset\\mathbb{R} $"
+            },
+            " and"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            188.2,
+            147.8,
+            404.7,
+            161.1
+          ],
+          "latex": "$$\\mathbf{x} _i = \\left(x_{i,1}, \\ldots, x_{i, m_1}, z_{i,1}, \\ldots, z_{i,m_2}, u_{i,1}, \\ldots, u_{m_3} \\right)^{\\mathsf{T} }$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            168.4,
+            471.8,
+            206.4
+          ],
+          "content": [
+            "is the vector of ",
+            {
+              "label": "formula",
+              "bbox": [
+                191.5,
+                172.7,
+                273.7,
+                182.4
+              ],
+              "text": "m=m1+m2+m3",
+              "latex": "$m=m_1 + m_2 + m_3$"
+            },
+            " covariates (independent or explanatory variables). In this model, the conditional mean of the response variable is expressed as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            179.1,
+            204.2,
+            468.5,
+            218.4
+          ],
+          "latex": "$$\\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} ) = \\mathbb{E} \\left[ y_i | \\mathbf{x} _i,\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} \\right] = g^{-1}\\left( \\eta(\\mathbf{x} _i,\\boldsymbol{\\beta} ,\\mathbf{b} , \\boldsymbol{\\gamma} ) \\right),$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            222.2,
+            327.6,
+            236.3
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                153.6,
+                225.9,
+                196.9,
+                235.3
+              ],
+              "text": "g:R→R",
+              "latex": "$g:\\mathbb{R} \\to\\mathbb{R} $"
+            },
+            " is a known link function, and"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            168.2,
+            245.5,
+            425.1,
+            276.0
+          ],
+          "latex": "$$\\eta(\\mathbf{x} _i,\\boldsymbol{\\beta} ,\\mathbf{b} , \\boldsymbol{\\gamma} ) = \\beta_0 + \\sum_{j=1}^{m_1} \\beta_{j} x_{i,j} + \\sum_{j=1}^{m_2} b_j z_{i, j} + \\sum_{j=1}^{m_3} \\mathsf{f}_j(u_{i, j}, \\boldsymbol{\\gamma} _j)$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            284.2,
+            471.8,
+            323.1
+          ],
+          "content": [
+            "is a linear combination of fixed effects ",
+            {
+              "label": "formula",
+              "bbox": [
+                301.0,
+                288.5,
+                396.5,
+                298.8
+              ],
+              "text": "β=(β0,β1,...,βm1)",
+              "latex": "$\\boldsymbol{\\beta} =(\\beta_0,\\beta_1, \\ldots,\\beta_{m_1})$"
+            },
+            ", random effects ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                300.4,
+                198.8,
+                310.8
+              ],
+              "text": "b=(b1,...,bm2)",
+              "latex": "$\\mathbf{b} =(b_1,\\ldots,b_{m_2})$"
+            },
+            " and smooth functions ",
+            {
+              "label": "formula",
+              "bbox": [
+                297.7,
+                300.4,
+                342.2,
+                310.8
+              ],
+              "text": "f1,...,fm3",
+              "latex": "$\\mathsf{f}_1, \\ldots, \\mathsf{f}_{m_3}$"
+            },
+            ". Here, each smooth function ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                312.4,
+                161.3,
+                323.1
+              ],
+              "text": "fj(u,γj)",
+              "latex": "$\\mathsf{f}_j(u, \\boldsymbol{\\gamma} _j)$"
+            },
+            " is assumed to be given by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            241.5,
+            335.1,
+            351.8,
+            366.8
+          ],
+          "latex": "$$\\mathsf{f}_j(u, \\boldsymbol{\\gamma} _j) = \\sum_{l=1}^{k_j} \\gamma_{j,l} h_{j,l}(u),$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            373.6,
+            471.8,
+            423.6
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                153.6,
+                377.9,
+                181.5,
+                387.7
+              ],
+              "text": "hj,l(u)",
+              "latex": "$h_{j,l}(u)$"
+            },
+            " are known spline basis functions chosen to have convenient properties, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                174.2,
+                389.9,
+                187.5,
+                399.6
+              ],
+              "text": "γj,l",
+              "latex": "$\\gamma_{j,l}$"
+            },
+            " are unknown coefficients that need to be estimated. Often, the basis dimension ",
+            {
+              "label": "formula",
+              "bbox": [
+                196.8,
+                401.8,
+                205.3,
+                411.6
+              ],
+              "text": "kj",
+              "latex": "$k_j$"
+            },
+            " is fixed at a sufficiently large size and the smoothness of ",
+            {
+              "label": "formula",
+              "bbox": [
+                460.6,
+                401.8,
+                467.6,
+                411.6
+              ],
+              "text": "fj",
+              "latex": "$\\mathsf{f}_j$"
+            },
+            " function is controlled by imposing a constraint on a ",
+            {
+              "label": "italic",
+              "bbox": [
+                352.4,
+                409.5,
+                395.1,
+                423.6
+              ],
+              "content": [
+                "wiggliness"
+              ]
+            },
+            " measure such as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            257.2,
+            431.4,
+            468.5,
+            446.4
+          ],
+          "latex": "$$\\Omega_j(\\boldsymbol{\\gamma} _j) = \\boldsymbol{\\gamma} _{j}^{\\mathsf{T} } S_{j} \\boldsymbol{\\gamma} _{j},$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            453.3,
+            425.1,
+            467.4
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                153.6,
+                457.6,
+                163.0,
+                467.4
+              ],
+              "text": "Sj",
+              "latex": "$S_j$"
+            },
+            " is a semi-definite matrix of known constants (Wood, 2017)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            465.3,
+            465.2,
+            491.3
+          ],
+          "content": [
+            "Moreover, the conditional distribution of the random effects ",
+            {
+              "label": "formula",
+              "bbox": [
+                409.0,
+                469.6,
+                415.4,
+                478.4
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b} $"
+            },
+            " and the response vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                186.6,
+                480.0,
+                260.7,
+                491.3
+              ],
+              "text": "y=(y1,...,yn)T",
+              "latex": "$\\mathbf{y} =(y_1,\\ldots,y_n)^{\\mathsf{T} }$"
+            },
+            " are given by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            193.9,
+            501.9,
+            468.5,
+            532.4
+          ],
+          "latex": "$$\\left\\{ \\begin{array}{l} \\mathbf{b} | \\mathbf{X} ,\\boldsymbol{\\psi} \\, \\sim\\, q(\\mathbf{b} |\\mathbf{X} ,\\boldsymbol{\\psi} ) \\vspace*{0.2cm} \\\\ \\mathbf{y} | \\mathbf{X} , \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} \\, \\sim\\, \\prod_{i=1}^{n} f(y_i|\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} ) \\end{array}\\right.,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            540.0,
+            471.8,
+            601.9
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                152.9,
+                542.7,
+                230.7,
+                555.0
+              ],
+              "text": "X=[xT1,...,xTn]T",
+              "latex": "$\\mathbf{X} =[\\mathbf{x} _{1}^{\\mathsf{T} },\\ldots, \\mathbf{x} _{n}^{\\mathsf{T} }]^{\\mathsf{T} }$"
+            },
+            " is the matrix of covariates, ",
+            {
+              "label": "formula",
+              "bbox": [
+                349.9,
+                543.7,
+                392.6,
+                553.1
+              ],
+              "text": "q(b|X,ψ)",
+              "latex": "$q(\\mathbf{b} |\\mathbf{X} ,\\boldsymbol{\\psi} )$"
+            },
+            " is the probability density function of random effects with parameter vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                367.7,
+                556.2,
+                375.3,
+                565.1
+              ],
+              "text": "ψ",
+              "latex": "$\\boldsymbol{\\psi} $"
+            },
+            ", and ",
+            {
+              "label": "formula",
+              "bbox": [
+                399.1,
+                555.7,
+                471.5,
+                565.1
+              ],
+              "text": "f(y|x,β,b,γ,ϕ)",
+              "latex": "$f(y|\\mathbf{x} , \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} )$"
+            },
+            " denote the probability density (mass) function of a distribution belonging to the exponential family of distributions which depends on the coefficients ",
+            {
+              "label": "formula",
+              "bbox": [
+                429.2,
+                580.2,
+                435.7,
+                589.0
+              ],
+              "text": "β",
+              "latex": "$\\boldsymbol{\\beta} $"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                442.5,
+                580.2,
+                448.9,
+                589.0
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                592.1,
+                130.7,
+                601.0
+              ],
+              "text": "γ",
+              "latex": "$\\boldsymbol{\\gamma} $"
+            },
+            " and possibly nuisance parameters ",
+            {
+              "label": "formula",
+              "bbox": [
+                284.1,
+                592.1,
+                291.2,
+                601.0
+              ],
+              "text": "ϕ",
+              "latex": "$\\boldsymbol{\\phi} $"
+            },
+            ". The conditional variance"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            161.4,
+            609.7,
+            468.5,
+            623.8
+          ],
+          "latex": "$$\\sigma^{2}(\\mathbf{x} _i,\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} ) = \\mathbb{V}\\mathrm{ar} [y_i|\\mathbf{x} _i,\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} ] = V\\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} ), \\boldsymbol{\\phi} \\right)$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            631.6,
+            471.8,
+            681.6
+          ],
+          "content": [
+            "depends upon the conditional mean (1) through the variance function ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                635.4,
+                468.5,
+                657.7
+              ],
+              "text": "V(·,ϕ):R→R+",
+              "latex": "$V(\\,\\cdot\\,, \\boldsymbol{\\phi} ):\\mathbb{R} \\to\\mathbb{R} _{+}$"
+            },
+            " as well as upon extra parameters ",
+            {
+              "label": "formula",
+              "bbox": [
+                328.9,
+                647.9,
+                336.0,
+                656.7
+              ],
+              "text": "ϕ",
+              "latex": "$\\boldsymbol{\\phi} $"
+            },
+            " (see McCulloch et al., 2008, Chapter 7). Table 1 provides examples of common distributions used for the response variable, along with their corresponding link and variance functions."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "caption",
+          "bbox": [
+            124.8,
+            131.6,
+            471.8,
+            169.6
+          ],
+          "content": [
+            "Table 1: Examples of common conditional distributions for the response variable in a GAMM and their corresponding response space ",
+            {
+              "label": "formula",
+              "bbox": [
+                375.4,
+                147.3,
+                382.0,
+                156.7
+              ],
+              "text": "Y",
+              "latex": "$\\mathcal{Y}$"
+            },
+            ", link function ",
+            {
+              "label": "formula",
+              "bbox": [
+                447.2,
+                147.8,
+                465.7,
+                156.7
+              ],
+              "text": "g(x)",
+              "latex": "$g(x)$"
+            },
+            ", variance function ",
+            {
+              "label": "formula",
+              "bbox": [
+                202.9,
+                159.8,
+                235.9,
+                168.6
+              ],
+              "text": "V(x,ϕ)",
+              "latex": "$V(x, \\boldsymbol{\\phi} )$"
+            },
+            " and dispersion parameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                353.1,
+                159.8,
+                360.2,
+                168.6
+              ],
+              "text": "ϕ",
+              "latex": "$\\boldsymbol{\\phi} $"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            131.9,
+            167.3,
+            461.4,
+            281.7
+          ],
+          "latex": "\\begin{tabular}{l|c|c|c|c}\n distribution & $\\mathcal{Y}$ & $g(x)$ & $V(x, \\boldsymbol{\\phi})$ & dispersion parameter $\\boldsymbol{\\phi}$\\\\\\hline\n Gaussian  & $\\mathbb{R}$ & $x$ & $\\frac{1}{\\phi}$ & $\\phi = 1/\\text{variance}$\\\\\n Gamma     & $\\mathbb{R}_+$ & $1/x$ & $\\frac{x^2}{\\phi}$ & $\\phi=\\text{shape}$ \\\\\n Inverse Gaussian & $\\mathbb{R}_+$ & $1/x^2$ & $\\frac{x^3}{ \\phi}$ & $\\phi=1/\\text{scale}$\\\\\n Beta & $[0,1]$ & $\\log \\frac{x}{1 - x}$ & $\\frac{x(1 - x)}{(1+\\phi)}$ & $\\phi=\\text{shape}_1+\\text{shape}_2$ \\\\\n Bernoulli & $\\{0,1\\}$ & $\\log \\frac{x}{1 - x}$ & $x(1 - x)$ & --- \\\\\n Poisson & $\\mathbb{Z}_+$ &  $\\log(x)$ &  $x$ & --- \\\\\n Negative binomial & $\\mathbb{Z}_+$ & $\\log(x)$ & $x \\left(1 + \\frac{x}{\\phi} \\right)$ & $\\phi=\\text{shape}$\\\\\n\\end{tabular}",
+          "html": "<table><tr><th>distribution</th><th>$\\mathcal{Y}$</th><th>$g(x)$</th><th>$V(x,\\boldsymbol{\\phi} )$</th><th>dispersion parameter $\\boldsymbol{\\phi} $</th></tr><tr><td>Gaussian</td><td>$\\mathbb{R} $</td><td>$x$</td><td>$\\frac{1}{\\phi}$</td><td>$\\phi=1/\\text{variance}$</td></tr><tr><td>Gamma</td><td>$\\mathbb{R} _+$</td><td>$1/x$</td><td>$\\frac{x^2}{\\phi}$</td><td>$\\phi=\\text{shape}$</td></tr><tr><td>Inverse Gaussian</td><td>$\\mathbb{R} _+$</td><td>$1/x^2$</td><td>$\\frac{x^3}{ \\phi}$</td><td>$\\phi=1/\\text{scale}$</td></tr><tr><td>Beta</td><td>$[0,1]$</td><td>$\\log\\frac{x}{1 - x}$</td><td>$\\frac{x(1 - x)}{(1+\\phi)}$</td><td>$\\phi=\\text{shape}_1+\\text{shape}_2$</td></tr><tr><td>Bernoulli</td><td>$\\{0,1\\}$</td><td>$\\log\\frac{x}{1 - x}$</td><td>$x(1-x)$</td><td>—</td></tr><tr><td>Poisson</td><td>$\\mathbb{Z}_+$</td><td>$\\log(x)$</td><td>$x$</td><td>—</td></tr><tr><td>Negative binomial</td><td>$\\mathbb{Z}_+$</td><td>$\\log(x)$</td><td>$x\\left(1+\\frac{x}{\\phi}\\right)$</td><td>$\\phi=\\text{shape}$</td></tr></table>"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            299.4,
+            281.4,
+            316.4
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                299.4,
+                281.4,
+                316.4
+              ],
+              "content": [
+                "2.1 Parameter estimation"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            320.1,
+            471.8,
+            346.2
+          ],
+          "content": [
+            "Let ",
+            {
+              "label": "formula",
+              "bbox": [
+                142.8,
+                324.4,
+                211.9,
+                333.3
+              ],
+              "text": "θ=(β,γ,ψ,ϕ)",
+              "latex": "$\\boldsymbol{\\theta} =(\\boldsymbol{\\beta} , \\boldsymbol{\\gamma} , \\boldsymbol{\\psi} , \\boldsymbol{\\phi} )$"
+            },
+            " denote the vector of all model parameters. The likelihood function for the response ",
+            {
+              "label": "formula",
+              "bbox": [
+                236.5,
+                336.4,
+                242.5,
+                345.2
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            },
+            " and covariates ",
+            {
+              "label": "formula",
+              "bbox": [
+                311.4,
+                336.4,
+                320.1,
+                345.2
+              ],
+              "text": "X",
+              "latex": "$\\mathbf{X} $"
+            },
+            " is given by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            188.6,
+            355.1,
+            404.8,
+            385.5
+          ],
+          "latex": "$$p(\\mathbf{y} |\\mathbf{X} ,\\boldsymbol{\\theta} ) = \\int\\prod_{i=1}^{n} f(y_i|\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} ) q(\\mathbf{b} |\\mathbf{X} ,\\boldsymbol{\\psi} ) \\mathrm{d} \\mathbf{b} .$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            391.5,
+            471.8,
+            429.5
+          ],
+          "content": [
+            "In frequentist statistical inference, the maximum likelihood estimate of ",
+            {
+              "label": "formula",
+              "bbox": [
+                451.1,
+                395.8,
+                456.7,
+                404.6
+              ],
+              "text": "θ",
+              "latex": "$\\boldsymbol{\\theta} $"
+            },
+            " is obtained by maximizing a penalised version of the above likelihood function with respect to ",
+            {
+              "label": "formula",
+              "bbox": [
+                193.8,
+                419.7,
+                199.4,
+                428.6
+              ],
+              "text": "θ",
+              "latex": "$\\boldsymbol{\\theta} $"
+            },
+            "; i.e.,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            203.8,
+            439.1,
+            389.5,
+            472.7
+          ],
+          "latex": "$$\\widehat{\\boldsymbol{\\theta} } = \\arg\\max_{\\boldsymbol{\\theta} } \\left( p(\\mathbf{y} |\\mathbf{X} ,\\boldsymbol{\\theta} ) + \\sum_{j=1}^{m_3} \\lambda_j \\Omega_{j}(\\boldsymbol{\\gamma} _j) \\right),$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            481.8,
+            471.8,
+            507.9
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                153.9,
+                486.1,
+                183.8,
+                496.8
+              ],
+              "text": "Ωj(γj)",
+              "latex": "$\\Omega_{j}(\\boldsymbol{\\gamma} _j)$"
+            },
+            " is a wiggliness measure as in (2) and ",
+            {
+              "label": "formula",
+              "bbox": [
+                353.1,
+                486.1,
+                401.7,
+                496.5
+              ],
+              "text": "λ1,...,λm3",
+              "latex": "$\\lambda_1,\\ldots,\\lambda_{m_3}$"
+            },
+            " are smoothing parameters (Wood, 2017)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            505.7,
+            471.8,
+            567.7
+          ],
+          "content": [
+            "In Bayesian inference (Gelman et al., 2013), model parameters ",
+            {
+              "label": "formula",
+              "bbox": [
+                407.0,
+                510.0,
+                412.6,
+                518.9
+              ],
+              "text": "θ",
+              "latex": "$\\boldsymbol{\\theta} $"
+            },
+            " are regarded as random variables and their uncertainty is quantified using a prior probability distribution with density function ",
+            {
+              "label": "formula",
+              "bbox": [
+                276.2,
+                533.9,
+                393.5,
+                542.8
+              ],
+              "text": "π(θ)=π(β)π(γ)π(ψ)π(ϕ)",
+              "latex": "$\\pi(\\boldsymbol{\\theta} )=\\pi(\\boldsymbol{\\beta} )\\pi(\\boldsymbol{\\gamma} )\\pi(\\boldsymbol{\\psi} )\\pi(\\boldsymbol{\\phi} )$"
+            },
+            ". Random effects ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                545.9,
+                131.2,
+                554.7
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b} $"
+            },
+            " are also considered as unknown parameters of the model, with their prior distribution given by ",
+            {
+              "label": "formula",
+              "bbox": [
+                219.0,
+                557.3,
+                261.7,
+                566.7
+              ],
+              "text": "q(b|X,ψ)",
+              "latex": "$q(\\mathbf{b} |\\mathbf{X} , \\boldsymbol{\\psi} )$"
+            },
+            ". Moreover, improper priors such as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            222.3,
+            577.8,
+            371.0,
+            611.4
+          ],
+          "latex": "$$\\pi(\\boldsymbol{\\gamma} ) \\propto\\exp\\left( -\\sum_{j=1}^{m_3} \\lambda_j \\Omega_{j}(\\boldsymbol{\\gamma} _j) / \\alpha_j \\right)$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            620.1,
+            471.8,
+            658.1
+          ],
+          "content": [
+            "can be defined to control the wiggliness of ",
+            {
+              "label": "formula",
+              "bbox": [
+                306.6,
+                624.4,
+                313.7,
+                634.1
+              ],
+              "text": "fj",
+              "latex": "$\\mathsf{f}_j$"
+            },
+            "’s, where ",
+            {
+              "label": "formula",
+              "bbox": [
+                355.0,
+                624.4,
+                403.7,
+                634.7
+              ],
+              "text": "λ1,...,λm3",
+              "latex": "$\\lambda_1,\\ldots,\\lambda_{m_3}$"
+            },
+            " are smoothing parameters and ",
+            {
+              "label": "formula",
+              "bbox": [
+                198.0,
+                636.3,
+                247.8,
+                646.7
+              ],
+              "text": "α1,...,αm3",
+              "latex": "$\\alpha_1,\\ldots,\\alpha_{m_3}$"
+            },
+            " are hyper parameters (Wood et al., 2013). The posterior density"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            178.4,
+            666.0,
+            468.5,
+            691.5
+          ],
+          "latex": "$$\\pi(\\mathbf{b} , \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} ) = \\frac{\\prod_{i=1}^{n} f(y_i|\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} ) q(\\mathbf{b} |\\mathbf{X} ,\\boldsymbol{\\psi} ) \\pi(\\boldsymbol{\\theta} )}{p(\\mathbf{y} |\\mathbf{X} )}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            698.4,
+            471.8,
+            724.5
+          ],
+          "content": [
+            "is used to make any inference about ",
+            {
+              "label": "formula",
+              "bbox": [
+                284.6,
+                702.7,
+                291.0,
+                711.5
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                313.6,
+                702.7,
+                319.2,
+                711.5
+              ],
+              "text": "θ",
+              "latex": "$\\boldsymbol{\\theta} $"
+            },
+            ". For example, the posterior mean can be used to estimate ",
+            {
+              "label": "formula",
+              "bbox": [
+                231.4,
+                714.6,
+                237.8,
+                723.5
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                260.5,
+                714.6,
+                266.1,
+                723.5
+              ],
+              "text": "θ",
+              "latex": "$\\boldsymbol{\\theta} $"
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            471.8,
+            174.5
+          ],
+          "content": [
+            "Efficient computational implementations of the above-mentioned frequentist and Bayesian estimation approaches of the model parameters in R are available in packages such as gamm4 (Wood and Scheipl, 2020) and rstanarm (Goodrich et al., 2024), respectively."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            185.9,
+            370.1,
+            203.0
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                185.9,
+                370.1,
+                203.0
+              ],
+              "content": [
+                "2.2 Classical coefficient of determination"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            206.7,
+            471.8,
+            244.7
+          ],
+          "content": [
+            "In the case of a linear model (identity link function) with no random effects or smooth terms, and a conditional Gaussian distribution for the response variable, the conditional mean (1) and variance (4) are reduced to"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            200.7,
+            254.8,
+            392.6,
+            282.8
+          ],
+          "latex": "$$\\begin{aligned}\\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} ) &= \\mathbb{E} [y_i|\\mathbf{x} _i,\\boldsymbol{\\beta} ] = \\eta(\\mathbf{x} _i,\\boldsymbol{\\beta} ) = \\mathbf{x} _{i}^{\\mathsf{T} } \\beta, \\\\ \\sigma^{2}(\\mathbf{x} _i,\\boldsymbol{\\beta} , \\sigma^2) &= \\mathbb{V}\\mathrm{ar} [y_i|\\mathbf{x} _i,\\boldsymbol{\\beta} , \\sigma^2] \\equiv\\sigma^{2}.\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            290.6,
+            401.3,
+            304.7
+          ],
+          "content": [
+            "In a frequentist framework, the response ",
+            {
+              "label": "formula",
+              "bbox": [
+                304.4,
+                294.9,
+                312.1,
+                304.7
+              ],
+              "text": "yi",
+              "latex": "$y_i$"
+            },
+            " can be expressed as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            209.8,
+            315.7,
+            383.5,
+            342.9
+          ],
+          "latex": "$$y_i = \\overbrace{\\mu(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} })}^{\\mathrm{model}} \\, + \\, \\overbrace{e_i(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} })}^{\\mathrm{residual}}, \\quad i=1,\\ldots,n,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            351.6,
+            471.8,
+            389.6
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                154.9,
+                355.4,
+                265.7,
+                366.2
+              ],
+              "text": "ei(xi,bβ)=yi−µ(xi,bβ)",
+              "latex": "$e_i(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} }) = y_i - \\mu(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} })$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                291.0,
+                353.6,
+                377.3,
+                366.2
+              ],
+              "text": "bβ=(XTX)−1XTy",
+              "latex": "$\\widehat{\\boldsymbol{\\beta} }=(\\mathbf{X} ^{\\mathsf{T} } \\mathbf{X} )^{-1} \\mathbf{X} ^{\\mathsf{T} } \\mathbf{y} $"
+            },
+            " is the least squares and maximum likelihood estimate of ",
+            {
+              "label": "formula",
+              "bbox": [
+                288.7,
+                367.9,
+                295.2,
+                376.7
+              ],
+              "text": "β",
+              "latex": "$\\boldsymbol{\\beta} $"
+            },
+            ". Moreover, the total sum of squares of deviations for the response vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                274.8,
+                379.8,
+                280.8,
+                388.7
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            },
+            ","
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            254.8,
+            398.8,
+            338.0,
+            429.2
+          ],
+          "latex": "$$\\mathrm{TSS} = \\sum_{i=1}^{n} (y_i - \\bar{y})^2$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            435.5,
+            199.3,
+            449.6
+          ],
+          "content": [
+            "is decomposed to"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            240.6,
+            447.5,
+            468.5,
+            462.0
+          ],
+          "latex": "$$\\mathrm{TSS} = \\mathrm{RSS}(\\widehat{\\boldsymbol{\\beta} }) + \\mathrm{ESS}(\\widehat{\\boldsymbol{\\beta} }),$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            465.4,
+            150.3,
+            479.5
+          ],
+          "content": [
+            "where"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            141.5,
+            487.3,
+            468.5,
+            523.3
+          ],
+          "latex": "$$\\mathrm{RSS}(\\widehat{\\boldsymbol{\\beta} }) = \\sum_{i=1}^{n} \\left( y_i - \\mu(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} }) \\right)^2 = \\sum_{i=1}^{n} \\left( e_i(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} }) - \\frac{1}{n}\\sum_{j=1}^{n} e_j(\\mathbf{x} _j, \\widehat{\\boldsymbol{\\beta} }) \\right)^2$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            532.3,
+            279.6,
+            546.5
+          ],
+          "content": [
+            "is the residual sums of squares, and"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            152.0,
+            556.1,
+            468.5,
+            592.0
+          ],
+          "latex": "$$\\mathrm{ESS}(\\widehat{\\boldsymbol{\\beta} }) = \\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} }) - \\bar{y} \\right)^2 = \\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} }) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\widehat{\\boldsymbol{\\beta} }) \\right)^2$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            601.6,
+            471.8,
+            630.4
+          ],
+          "content": [
+            "is the explained sum of squares. The last two equations in (7) and (8) hold because ",
+            {
+              "label": "formula",
+              "bbox": [
+                161.7,
+                616.3,
+                251.0,
+                630.4
+              ],
+              "text": "∑︁ni=1µ(xi,bβ)/n=\u0016y",
+              "latex": "$\\sum_{i=1}^{n} \\mu(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} }) / n= \\bar{y}$"
+            },
+            " and hence ",
+            {
+              "label": "formula",
+              "bbox": [
+                301.5,
+                616.3,
+                384.4,
+                630.4
+              ],
+              "text": "∑︁nj=1ej(xj,bβ)=0",
+              "latex": "$\\sum_{j=1}^{n} e_j(\\mathbf{x} _j, \\widehat{\\boldsymbol{\\beta} }) = 0$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            626.8,
+            471.8,
+            676.8
+          ],
+          "content": [
+            "This decomposition breaks down the total variations in the observed response vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                155.3,
+                643.1,
+                161.4,
+                651.9
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            },
+            " into two parts: the amount of variation explained by the covariates’ matrix ",
+            {
+              "label": "formula",
+              "bbox": [
+                157.6,
+                655.1,
+                166.3,
+                663.9
+              ],
+              "text": "X",
+              "latex": "$\\mathbf{X} $"
+            },
+            " through the specified model and the residual unexplained variation. Thus, the coefficient of determination"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            209.5,
+            689.7,
+            468.5,
+            715.4
+          ],
+          "latex": "$$R_{\\mathrm{classic}}^{2} = \\frac{\\mathrm{ESS}(\\widehat{\\boldsymbol{\\beta} })}{\\mathrm{TSS}} = \\frac{\\mathrm{ESS}(\\widehat{\\boldsymbol{\\beta} })}{\\mathrm{RSS}(\\widehat{\\boldsymbol{\\beta} }) + \\mathrm{ESS}(\\widehat{\\boldsymbol{\\beta} })}.$$"
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            471.8,
+            150.6
+          ],
+          "content": [
+            "quantifies the proportion of variations in the response vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                387.7,
+                128.8,
+                393.8,
+                137.7
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            },
+            " that is explained by the considered linear model."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            148.4,
+            471.8,
+            198.4
+          ],
+          "content": [
+            "In the case of a GAMM model defined by distribution structure (3) and conditional mean (1), unlike the parameters ",
+            {
+              "label": "formula",
+              "bbox": [
+                320.4,
+                164.7,
+                326.0,
+                173.6
+              ],
+              "text": "θ",
+              "latex": "$\\boldsymbol{\\theta} $"
+            },
+            ", random effects ",
+            {
+              "label": "formula",
+              "bbox": [
+                399.6,
+                164.7,
+                405.9,
+                173.6
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b} $"
+            },
+            " are unobservable random quantities. As a result, the conditional mean ",
+            {
+              "label": "formula",
+              "bbox": [
+                376.8,
+                176.7,
+                433.0,
+                186.4
+              ],
+              "text": "µ(xi,β,b,γ)",
+              "latex": "$\\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} )$"
+            },
+            " and the residual"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            222.7,
+            200.0,
+            370.7,
+            210.3
+          ],
+          "latex": "$$e_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} )= y_i - \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} )$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            214.2,
+            478.8,
+            252.2
+          ],
+          "content": [
+            "are not directly computable. This makes it challenging to define computable equivalents for the residual sum of squares (7) and the explained sum of squares (8) (Jaeger et al., 2017; Piepho, 2019)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            263.6,
+            273.1,
+            280.7
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                263.6,
+                273.1,
+                280.7
+              ],
+              "content": [
+                "2.3 Bayesian alternative"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            284.4,
+            471.8,
+            383.6
+          ],
+          "content": [
+            "In the Bayesian approach, the random effects ",
+            {
+              "label": "formula",
+              "bbox": [
+                328.3,
+                288.7,
+                334.7,
+                297.6
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b} $"
+            },
+            " are treated as parameters, allowing the residual sum of squares (7) and the explained sum of squares (8) to be expressed in terms of the conditional mean ",
+            {
+              "label": "formula",
+              "bbox": [
+                336.0,
+                312.6,
+                392.2,
+                322.4
+              ],
+              "text": "µ(xi,β,b,γ)",
+              "latex": "$\\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} )$"
+            },
+            " and the residual ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                325.9,
+                182.9,
+                335.7
+              ],
+              "text": "ei(xi,β,b,γ)",
+              "latex": "$e_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} )$"
+            },
+            " instead of ",
+            {
+              "label": "formula",
+              "bbox": [
+                232.9,
+                325.9,
+                267.3,
+                336.2
+              ],
+              "text": "µ(xi,bβ)",
+              "latex": "$\\mu(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} })$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                290.6,
+                325.9,
+                327.1,
+                336.2
+              ],
+              "text": "ei(xi,bβ)",
+              "latex": "$e_i(\\mathbf{x} _i, \\widehat{\\boldsymbol{\\beta} })$"
+            },
+            ". In this approach, ",
+            {
+              "label": "formula",
+              "bbox": [
+                413.7,
+                325.9,
+                468.5,
+                334.8
+              ],
+              "text": "RSS(β,b,γ)",
+              "latex": "$\\mathrm{RSS}(\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} )$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                146.1,
+                337.9,
+                200.4,
+                346.7
+              ],
+              "text": "ESS(β,b,γ)",
+              "latex": "$\\mathrm{ESS}(\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} )$"
+            },
+            " are considered random quantities, while the total sum of squares ",
+            {
+              "label": "formula",
+              "bbox": [
+                160.4,
+                349.9,
+                178.6,
+                358.7
+              ],
+              "text": "TSS",
+              "latex": "$\\mathrm{TSS}$"
+            },
+            " remains a constant. Within this framework, the coefficient of determination (9) can be replaced by the Bayesian version (Gelman and Pardoe, 2006)"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            185.4,
+            383.8,
+            407.9,
+            408.8
+          ],
+          "latex": "$$R_{\\mathrm{Bayes}}^{2} = \\mathbb{E} \\left[ R_{\\mathrm{classic}}^{2} \\big| \\mathbf{y} , \\mathbf{X} \\right] = \\frac{\\mathbb{E} \\left[ \\mathrm{ESS}(\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} ) \\big| \\mathbf{y} , \\mathbf{X} \\right]}{\\mathrm{TSS}},$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            409.6,
+            322.9,
+            423.7
+          ],
+          "content": [
+            "where the numerator is the posterior mean of"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            165.9,
+            433.4,
+            427.4,
+            469.3
+          ],
+          "latex": "$$\\mathrm{ESS}(\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} ) = \\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i, {\\boldsymbol{\\beta} }, \\mathbf{b} , \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, {\\boldsymbol{\\beta} }, \\mathbf{b} , \\boldsymbol{\\gamma} ) \\right)^2;$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            478.8,
+            444.1,
+            492.9
+          ],
+          "content": [
+            "i.e., expectation of ",
+            {
+              "label": "formula",
+              "bbox": [
+                208.7,
+                483.1,
+                262.9,
+                492.0
+              ],
+              "text": "ESS(β,b,γ)",
+              "latex": "$\\mathrm{ESS}(\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} )$"
+            },
+            " with respect to the posterior density (5)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            490.8,
+            471.8,
+            565.9
+          ],
+          "content": [
+            "However, as demonstrated in a toy example by Gelman et al. (2019), the posterior mean ",
+            {
+              "label": "formula",
+              "bbox": [
+                191.4,
+                505.1,
+                284.9,
+                517.5
+              ],
+              "text": "E[ESS(β,b,γ)||y,X]",
+              "latex": "$\\mathbb{E} \\left[ \\mathrm{ESS}(\\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} ) \\big| \\mathbf{y} , \\mathbf{X} \\right]$"
+            },
+            " can be larger than the total sum of squares ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                519.0,
+                143.1,
+                527.9
+              ],
+              "text": "TSS",
+              "latex": "$\\mathrm{TSS}$"
+            },
+            ". This means that ",
+            {
+              "label": "formula",
+              "bbox": [
+                224.2,
+                517.5,
+                251.9,
+                530.0
+              ],
+              "text": "R2Bayes",
+              "latex": "$R_{\\mathrm{Bayes}}^2$"
+            },
+            " can exceed one, making it impossible to interpret as the proportion of variations in the data explained by the model. In section 3 we use the posterior predictive density to provide a similar decomposition of the total sum of squares and a definition of ",
+            {
+              "label": "formula",
+              "bbox": [
+                299.6,
+                553.3,
+                327.3,
+                565.9
+              ],
+              "text": "R2Bayes",
+              "latex": "$R^{2}_{\\mathrm{Bayes}}$"
+            },
+            " without the above limitation."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            578.4,
+            407.9,
+            598.9
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                578.4,
+                407.9,
+                598.9
+              ],
+              "content": [
+                "3 Bayesian coefficient of determination"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            605.4,
+            264.2,
+            619.5
+          ],
+          "content": [
+            "The posterior predictive density"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            167.7,
+            629.6,
+            468.5,
+            660.1
+          ],
+          "latex": "$$\\begin{aligned}p^{\\mathrm{pred} }(\\tilde{\\mathbf{y} }|\\mathbf{y} , \\mathbf{X} ) &= \\int\\left( \\prod_{i=1}^{n} f(\\tilde{y}_i|\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\phi} , \\tilde{\\mathbf{b} }) \\right) \\pi(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} ) \\mathrm{d} \\tilde{\\mathbf{b} } \\mathrm{d} \\boldsymbol{\\theta}\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            666.5,
+            471.8,
+            716.5
+          ],
+          "content": [
+            "represents the uncertainty about future observation ",
+            {
+              "label": "formula",
+              "bbox": [
+                357.0,
+                670.7,
+                363.0,
+                679.7
+              ],
+              "text": "˜y",
+              "latex": "$\\tilde{\\mathbf{y} }$"
+            },
+            " for the response vector given the observed data ",
+            {
+              "label": "formula",
+              "bbox": [
+                228.4,
+                682.8,
+                234.4,
+                691.6
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                255.6,
+                682.8,
+                264.3,
+                691.6
+              ],
+              "text": "X",
+              "latex": "$\\mathbf{X} $"
+            },
+            ", after accounting for the uncertainty in random effects ",
+            {
+              "label": "formula",
+              "bbox": [
+                155.2,
+                692.1,
+                161.6,
+                703.6
+              ],
+              "text": "˜b",
+              "latex": "$\\tilde{\\mathbf{b} }$"
+            },
+            " and model parameters ",
+            {
+              "label": "formula",
+              "bbox": [
+                266.3,
+                694.7,
+                271.9,
+                703.6
+              ],
+              "text": "θ",
+              "latex": "$\\boldsymbol{\\theta} $"
+            },
+            " (see Gelman et al., 2013, Section 6.3). Note that the predictive posteior (10) assumes that given ",
+            {
+              "label": "formula",
+              "bbox": [
+                364.1,
+                706.7,
+                372.8,
+                715.5
+              ],
+              "text": "X",
+              "latex": "$\\mathbf{X} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                397.9,
+                706.7,
+                403.5,
+                715.5
+              ],
+              "text": "θ",
+              "latex": "$\\boldsymbol{\\theta} $"
+            },
+            ", the potential"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            471.8,
+            150.6
+          ],
+          "content": [
+            "future response vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                225.2,
+                128.7,
+                231.2,
+                137.7
+              ],
+              "text": "˜y",
+              "latex": "$\\tilde{\\mathbf{y} }$"
+            },
+            " is conditionally independent of the observed response vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                154.7,
+                140.8,
+                160.8,
+                149.6
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            },
+            "; i.e.,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            222.2,
+            152.2,
+            371.1,
+            161.6
+          ],
+          "latex": "$$p(\\tilde{\\mathbf{y} }, \\mathbf{y} | \\mathbf{X} , \\boldsymbol{\\theta} ) = p(\\tilde{\\mathbf{y} }|\\mathbf{X} ,\\boldsymbol{\\theta} ) p(\\mathbf{y} |\\mathbf{X} ,\\boldsymbol{\\theta} ).$$"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            178.7,
+            437.9,
+            195.7
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                178.7,
+                437.9,
+                195.7
+              ],
+              "content": [
+                "3.1 Decomposition of posterior predictive variations"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            199.5,
+            471.8,
+            285.3
+          ],
+          "content": [
+            "If ",
+            {
+              "label": "formula",
+              "bbox": [
+                136.3,
+                203.6,
+                142.4,
+                212.6
+              ],
+              "text": "˜y",
+              "latex": "$\\tilde{\\mathbf{y} }$"
+            },
+            " is generated from the posterior predictive distribution ",
+            {
+              "label": "formula",
+              "bbox": [
+                396.8,
+                202.2,
+                453.8,
+                212.6
+              ],
+              "text": "ppred(˜y|y,X)",
+              "latex": "$p^{\\mathrm{pred} }(\\tilde{\\mathbf{y} }|\\mathbf{y} , \\mathbf{X} )$"
+            },
+            ", it represents a potential new response vector with its associated random effects and parameter vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                203.1,
+                225.1,
+                298.1,
+                236.5
+              ],
+              "text": "(˜b,θ)∼π(˜b,θ|y,X)",
+              "latex": "$(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} ) \\, \\sim\\, \\pi(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )$"
+            },
+            ". In other words, ",
+            {
+              "label": "formula",
+              "bbox": [
+                377.5,
+                227.5,
+                383.6,
+                236.5
+              ],
+              "text": "˜y",
+              "latex": "$\\tilde{\\mathbf{y} }$"
+            },
+            " imitates what new data might look like based on the considered model and the observed data ",
+            {
+              "label": "formula",
+              "bbox": [
+                443.7,
+                239.6,
+                449.7,
+                248.5
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                251.6,
+                133.5,
+                260.4
+              ],
+              "text": "X",
+              "latex": "$\\mathbf{X} $"
+            },
+            ". Thus, variation of ",
+            {
+              "label": "formula",
+              "bbox": [
+                221.7,
+                251.5,
+                227.8,
+                260.4
+              ],
+              "text": "˜y",
+              "latex": "$\\tilde{\\mathbf{y} }$"
+            },
+            " reflects the plausible variability in future observations, stemming not only from the randomness in the observed data but also from the uncertainty in the model’s structure."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            283.1,
+            465.2,
+            309.2
+          ],
+          "content": [
+            "We consider the total sum of squares of posterior predictive deviations defined as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            195.6,
+            315.8,
+            397.7,
+            346.3
+          ],
+          "latex": "$$\\begin{aligned}\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} ) &= \\mathbb{E} \\left[ \\sum_{i=1}^{n} \\left( \\tilde{y}_i - \\bar{\\tilde{y}} \\right)^2 \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right],\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            352.1,
+            471.8,
+            378.2
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                153.7,
+                353.5,
+                217.9,
+                367.6
+              ],
+              "text": "\u0016˜y=∑︁ni=1˜yi/n",
+              "latex": "$\\bar{\\tilde{y}} = \\sum_{i=1}^{n} \\tilde{y}_i / n$"
+            },
+            " is the mean of the future response values. We define the posterior predictive residual"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            222.3,
+            386.0,
+            370.8,
+            399.3
+          ],
+          "latex": "$$\\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) = \\tilde{y}_i - \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} )$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            404.6,
+            471.8,
+            442.6
+          ],
+          "content": [
+            "as differences between future response value ",
+            {
+              "label": "formula",
+              "bbox": [
+                314.5,
+                408.9,
+                322.6,
+                419.6
+              ],
+              "text": "˜yi",
+              "latex": "$\\tilde{y}_i$"
+            },
+            " and its corresponding conditional predictive mean ",
+            {
+              "label": "formula",
+              "bbox": [
+                196.7,
+                418.3,
+                252.9,
+                430.6
+              ],
+              "text": "µ(xi,β,˜b,γ)",
+              "latex": "$\\mu(\\mathbf{x} _i,\\boldsymbol{\\beta} , \\tilde{\\mathbf{b} },\\boldsymbol{\\gamma} )$"
+            },
+            ". Similar to (7), we define the posterior predictive residual sum of squares as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            124.8,
+            451.0,
+            468.7,
+            487.5
+          ],
+          "latex": "$$\\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} ) = \\mathbb{E} \\left[ \\sum_{i=1}^{n} \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} },\\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} },\\boldsymbol{\\gamma} ) \\right)^2 \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right].$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            501.0,
+            471.8,
+            574.8
+          ],
+          "content": [
+            "The quantity ",
+            {
+              "label": "formula",
+              "bbox": [
+                187.8,
+                502.6,
+                252.5,
+                515.6
+              ],
+              "text": "eTSS(˜b,θ|y,X)",
+              "latex": "$\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )$"
+            },
+            " captures the overall deviation of the future response values from their mean, providing insight into the variation in potential future responses based on the considered model and available data ",
+            {
+              "label": "formula",
+              "bbox": [
+                412.0,
+                529.2,
+                418.1,
+                538.0
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                439.6,
+                529.2,
+                448.3,
+                538.0
+              ],
+              "text": "X",
+              "latex": "$\\mathbf{X} $"
+            },
+            ". On the other hand, ",
+            {
+              "label": "formula",
+              "bbox": [
+                197.5,
+                538.5,
+                262.4,
+                551.5
+              ],
+              "text": "eRSS(˜b,θ|y,X)",
+              "latex": "$\\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )$"
+            },
+            " measures the sum of squares of deviations for differences between future response values and their corresponding conditional means, representing the residual unexplained variations."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            573.8,
+            471.8,
+            599.8
+          ],
+          "content": [
+            "Analogous to the decomposition (6), ",
+            {
+              "label": "formula",
+              "bbox": [
+                303.2,
+                575.4,
+                367.9,
+                588.5
+              ],
+              "text": "eTSS(˜b,θ|y,X)",
+              "latex": "$\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )$"
+            },
+            " can be decomposed as (see Appendix A for details)"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            196.5,
+            607.5,
+            468.5,
+            622.2
+          ],
+          "latex": "$$\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} ) = \\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} ) + \\widetilde{\\mathrm{ESS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} ),$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            627.8,
+            346.2,
+            641.9
+          ],
+          "content": [
+            "where, similar to (8), the explained sum of squares"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            168.4,
+            650.5,
+            424.4,
+            686.4
+          ],
+          "latex": "$$\\begin{aligned}\\widetilde{\\mathrm{ESS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{X} ) &= \\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i,\\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j,\\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            696.9,
+            471.8,
+            725.0
+          ],
+          "content": [
+            "captures variations in the conditional mean (1). Unlike ",
+            {
+              "label": "formula",
+              "bbox": [
+                382.9,
+                698.5,
+                447.7,
+                711.5
+              ],
+              "text": "eTSS(˜b,θ|y,X)",
+              "latex": "$\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                712.0,
+                189.7,
+                725.0
+              ],
+              "text": "eRSS(˜b,θ|y,X)",
+              "latex": "$\\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                195.2,
+                712.0,
+                249.3,
+                725.0
+              ],
+              "text": "eTSS(˜b,θ|X)",
+              "latex": "$\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{X} )$"
+            },
+            " does not depend on the observed response vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                462.3,
+                714.6,
+                468.4,
+                723.5
+              ],
+              "text": "y",
+              "latex": "$\\mathbf{y} $"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            471.8,
+            186.5
+          ],
+          "content": [
+            "and only represents variations explained by the considered model over different rows of the covariate matrix ",
+            {
+              "label": "formula",
+              "bbox": [
+                257.2,
+                140.8,
+                265.8,
+                149.6
+              ],
+              "text": "X",
+              "latex": "$\\mathbf{X} $"
+            },
+            ". This decomposition means on average, the total variation in the potential future response vectors can be partitioned into two sources: variation due to the specified conditional mean (1) and residual unexplained variation."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            197.9,
+            329.5,
+            214.9
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                197.9,
+                311.8,
+                214.9
+              ],
+              "content": [
+                "3.2 New definition of Bayesian"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                316.2,
+                201.6,
+                329.5,
+                213.8
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            218.7,
+            471.8,
+            244.7
+          ],
+          "content": [
+            "Building on the same idea and structure as the classical ",
+            {
+              "label": "formula",
+              "bbox": [
+                367.5,
+                221.4,
+                379.1,
+                231.8
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " in (9), we define the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                166.5,
+                233.4,
+                178.1,
+                243.8
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " for GAMMs as the quantity"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            217.7,
+            255.3,
+            375.6,
+            283.9
+          ],
+          "latex": "$$R^{2}_{\\mathrm{Bayes}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} ) = \\frac{ \\widetilde{\\mathrm{ESS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} ) }{\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            290.8,
+            466.4,
+            304.9
+          ],
+          "content": [
+            "This definition aligns with the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                301.7,
+                293.6,
+                313.3,
+                304.0
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " proposed by Gelman et al. (2019),"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            244.3,
+            312.8,
+            349.0,
+            336.2
+          ],
+          "latex": "$$R^{2}_{\\mathrm{Bayes}} = \\frac{\\mathrm{var}_{\\mathrm{fit}} }{\\mathrm{var}_{\\mathrm{res}} + \\mathrm{var}_{\\mathrm{fit}} },$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            344.5,
+            281.1,
+            359.2
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                153.6,
+                346.2,
+                278.3,
+                359.2
+              ],
+              "text": "varfit=eESS(˜b,θ|X)/(n−1)",
+              "latex": "$\\mathrm{var}_{\\mathrm{fit}} = \\widetilde{\\mathrm{ESS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{X} ) / (n-1)$"
+            },
+            ","
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            227.5,
+            368.4,
+            365.9,
+            398.8
+          ],
+          "latex": "$$\\mathrm{var}_{\\mathrm{res}} = \\frac{1}{n} \\sum_{i=1}^{n} \\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} ).$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            406.3,
+            468.5,
+            420.4
+          ],
+          "content": [
+            "and ",
+            {
+              "label": "formula",
+              "bbox": [
+                143.2,
+                409.0,
+                215.4,
+                420.3
+              ],
+              "text": "σ2(xi,β,b,γ,ϕ)",
+              "latex": "$\\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} , \\boldsymbol{\\phi} )$"
+            },
+            " is the conditional variance (4) (see Appendix B for details)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            418.2,
+            481.6,
+            485.0
+          ],
+          "content": [
+            "To estimate ",
+            {
+              "label": "formula",
+              "bbox": [
+                192.1,
+                419.9,
+                266.8,
+                433.5
+              ],
+              "text": "R2Bayes(˜b,θ|y,X)",
+              "latex": "$R^{2}_{\\mathrm{Bayes}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )$"
+            },
+            ", we can generate samples ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                419.9,
+                481.6,
+                445.8
+              ],
+              "text": "(˜b1,θ1),...,(˜bL,θL)∼π(˜b,θ|X,y)",
+              "latex": "$(\\tilde{\\mathbf{b} }_{1}, \\boldsymbol{\\theta} _1), \\ldots, (\\tilde{\\mathbf{b} }_{L}, \\boldsymbol{\\theta} _{L}) \\, \\sim\\, \\pi(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{X} , \\mathbf{y} )$"
+            },
+            " from the posterior distribution (5) to obtain corresponding samples ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                446.2,
+                205.6,
+                459.9
+              ],
+              "text": "R2Bayes(˜bl,θl|y,X)",
+              "latex": "$R^{2}_{\\mathrm{Bayes}}(\\tilde{\\mathbf{b} }_l, \\boldsymbol{\\theta} _l|\\mathbf{y} , \\mathbf{X} )$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                212.4,
+                448.9,
+                264.5,
+                457.7
+              ],
+              "text": "l=1,...,L",
+              "latex": "$l = 1, \\ldots, L$"
+            },
+            ". These samples can then be used to approximate the distribution or specific properties (such as the mean) of ",
+            {
+              "label": "formula",
+              "bbox": [
+                400.3,
+                460.6,
+                475.0,
+                474.3
+              ],
+              "text": "R2Bayes(˜b,θ|y,X)",
+              "latex": "$R^{2}_{\\mathrm{Bayes}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} ,\\mathbf{X} )$"
+            },
+            ", which is a standard approach in Bayesian statistical inference."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            498.8,
+            272.8,
+            519.2
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                498.8,
+                272.8,
+                519.2
+              ],
+              "content": [
+                "4 Partial R-squared"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            525.7,
+            471.8,
+            623.5
+          ],
+          "content": [
+            "As proposed by Nakagawa and Schielzeth (2013) and Jaeger et al. (2017), comparing a reduced model that includes either only fixed or only random effects with the full model that consists of both can serve as a basis for defining partial or marginal metrics of goodness of fitting. However, the same idea can also be extended to compare any reduced model that is a simpler version of the full model by leaving out specific fixed effects, random effects or smooth terms. For example, by excluding the random effects and smoothing terms from the conditional mean (1), we obtain the reduced model"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            239.0,
+            633.2,
+            354.3,
+            645.4
+          ],
+          "latex": "$$\\mu_0(\\mathbf{x} _i, \\boldsymbol{\\beta} ) = g^{-1}\\left( \\eta_0(\\mathbf{x} _i, \\boldsymbol{\\beta} )\\right)$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            653.2,
+            224.0,
+            668.4
+          ],
+          "content": [
+            "with ",
+            {
+              "label": "formula",
+              "bbox": [
+                147.5,
+                656.0,
+                220.9,
+                668.4
+              ],
+              "text": "η0(xi,β)=xTi,1β",
+              "latex": "$\\eta_0(\\mathbf{x} _i, \\boldsymbol{\\beta} ) = \\mathbf{x} _{i,1}^{\\mathsf{T} } \\boldsymbol{\\beta} $"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            665.2,
+            471.8,
+            703.2
+          ],
+          "content": [
+            "Similar to the concept defined for linear models, we define the partial (also known as marginal or Type III) sum of squares for the terms in the full model that have been excluded in the reduced model. This is defined as the conditional"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            471.8,
+            150.6
+          ],
+          "content": [
+            "expected difference between the residual sum of squares of the full model and that of the reduced model; i.e., (see Appendix C)"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            124.8,
+            159.9,
+            481.2,
+            214.3
+          ],
+          "latex": "$$\\begin{aligned}\\widetilde{\\mathrm{ESS}}_{1} & (\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} ) = \\widetilde{\\mathrm{RSS}}_0(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} ) - \\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} ) \\\\ &= \\sum_{i=1}^{n} \\left( \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _i, \\boldsymbol{\\beta} ) \\right) - \\frac{1}{n} \\sum_{j=1}^{n} \\left( \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _j, \\boldsymbol{\\beta} ) \\right) \\right)^2.\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            226.3,
+            471.8,
+            277.9
+          ],
+          "content": [
+            "Here, ",
+            {
+              "label": "formula",
+              "bbox": [
+                150.8,
+                228.0,
+                209.0,
+                241.0
+              ],
+              "text": "eESS1(˜b,θ|X)",
+              "latex": "$\\widetilde{\\mathrm{ESS}}_{1}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} )$"
+            },
+            " represents the variation attributable solely to the difference between the full and reduced models. In other words, ",
+            {
+              "label": "formula",
+              "bbox": [
+                375.9,
+                241.5,
+                434.1,
+                254.5
+              ],
+              "text": "eESS1(˜b,θ|X)",
+              "latex": "$\\widetilde{\\mathrm{ESS}}_{1}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} )$"
+            },
+            " can be interpreted as the sum of squares of deviation for including excluded terms (i.e., random effect) in the reduced model."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            275.7,
+            471.8,
+            315.2
+          ],
+          "content": [
+            "Equation (12) implies that the posterior predictive residual sum of squares for the reduced model, ",
+            {
+              "label": "formula",
+              "bbox": [
+                235.0,
+                290.9,
+                304.4,
+                303.9
+              ],
+              "text": "eRSS0(˜b,θ|y,X)",
+              "latex": "$\\widetilde{\\mathrm{RSS}}_0(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} )$"
+            },
+            ", can be decomposed into two non-negative components:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            137.0,
+            322.1,
+            471.8,
+            348.2
+          ],
+          "content": [
+            "• one component, ",
+            {
+              "label": "formula",
+              "bbox": [
+                223.2,
+                323.8,
+                288.1,
+                336.8
+              ],
+              "text": "eRSS(˜b,θ|y,X)",
+              "latex": "$\\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} )$"
+            },
+            ", is the posterior predictive residual sum of squares for the full model, and"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            137.0,
+            354.0,
+            465.2,
+            380.1
+          ],
+          "content": [
+            "• the other component, ",
+            {
+              "label": "formula",
+              "bbox": [
+                248.3,
+                355.7,
+                306.5,
+                368.7
+              ],
+              "text": "eESS1(˜b,θ|X)",
+              "latex": "$\\widetilde{\\mathrm{ESS}}_{1}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} )$"
+            },
+            ", captures the sum of squared deviations caused by the inclusion of excluded terms in the reduced model."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            385.9,
+            190.5,
+            400.0
+          ],
+          "content": [
+            "Thus, the ratio"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            229.0,
+            400.5,
+            364.3,
+            429.1
+          ],
+          "latex": "$$\\frac{\\widetilde{\\mathrm{ESS}}_{1}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} )}{ \\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} ) + \\widetilde{\\mathrm{ESS}}_{1}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} ) }$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            430.9,
+            471.8,
+            480.9
+          ],
+          "content": [
+            "represents the amount of total posterior predictive variation not explained by the reduced model that can be attributed to the excluded terms from the full model. This ratio can be considered as a partial Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                386.2,
+                457.6,
+                397.8,
+                468.0
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " to quantify the contribution of the excluded terms."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            139.7,
+            478.7,
+            364.9,
+            492.9
+          ],
+          "content": [
+            "Note that the above ratio is different than the ratio"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            264.3,
+            501.5,
+            329.1,
+            530.1
+          ],
+          "latex": "$$\\frac{\\widetilde{\\mathrm{ESS}}_{1}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} )}{\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} )}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            535.9,
+            465.2,
+            562.0
+          ],
+          "content": [
+            "which measures the proportion of the total posterior predictive variation explained by the excluded terms in the full model."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            559.8,
+            471.8,
+            597.8
+          ],
+          "content": [
+            "The same approach can be repeated for any other term of the model by removing it from the conditional mean (1) to obtain the corresponding partial Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                166.5,
+                586.5,
+                178.1,
+                596.9
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            611.6,
+            229.2,
+            632.1
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                611.6,
+                229.2,
+                632.1
+              ],
+              "content": [
+                "5 Application"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            638.5,
+            471.8,
+            688.5
+          ],
+          "content": [
+            "To illustrate the applicability of the introduced ",
+            {
+              "label": "formula",
+              "bbox": [
+                336.8,
+                641.3,
+                364.5,
+                653.8
+              ],
+              "text": "R2Bayes",
+              "latex": "$R^{2}_{\\mathrm{Bayes}}$"
+            },
+            " and its partial variant, we simulated a dataset with ",
+            {
+              "label": "formula",
+              "bbox": [
+                256.1,
+                654.8,
+                294.0,
+                663.6
+              ],
+              "text": "n=200",
+              "latex": "$n=200$"
+            },
+            " observations from a negative binomial model with the shape (size) parameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                296.9,
+                666.7,
+                321.3,
+                675.6
+              ],
+              "text": "ϕ=2",
+              "latex": "$\\phi=2$"
+            },
+            ". The conditional mean is defined as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            166.6,
+            690.7,
+            426.7,
+            700.4
+          ],
+          "latex": "$$\\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\mathbf{b} , \\boldsymbol{\\gamma} ) = \\exp\\left(\\beta_0 + \\beta_1 x_{i,1} + b_{1}z_{i, 1} + b_{2} z_{i,2} + \\mathsf{f}_1(u_{i,1}) \\right),$$"
+        }
+      ]
+    },
+    {
+      "page_no": 10,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            471.8,
+            162.6
+          ],
+          "content": [
+            "where the covariates ",
+            {
+              "label": "formula",
+              "bbox": [
+                218.3,
+                128.8,
+                233.2,
+                138.6
+              ],
+              "text": "xi,1",
+              "latex": "$x_{i,1}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                257.4,
+                128.8,
+                272.3,
+                138.6
+              ],
+              "text": "ui,1",
+              "latex": "$u_{i,1}$"
+            },
+            ", for ",
+            {
+              "label": "formula",
+              "bbox": [
+                295.3,
+                128.8,
+                346.9,
+                137.7
+              ],
+              "text": "i=1,...,n",
+              "latex": "$i=1, \\ldots, n$"
+            },
+            ", are drawn from a uniform distribution on the interval (0, 1), with ",
+            {
+              "label": "formula",
+              "bbox": [
+                293.8,
+                140.8,
+                322.1,
+                150.6
+              ],
+              "text": "β0=3",
+              "latex": "$\\beta_0=3$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                343.3,
+                140.8,
+                371.7,
+                150.6
+              ],
+              "text": "β1=2",
+              "latex": "$\\beta_1=2$"
+            },
+            ". The smooth function ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                152.8,
+                146.5,
+                162.5
+              ],
+              "text": "f1(u)",
+              "latex": "$\\mathsf{f}_1(u)$"
+            },
+            " is constructed as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            192.4,
+            170.2,
+            400.9,
+            192.7
+          ],
+          "latex": "$$\\mathsf{f}_1(u) = 2250\\left( 20 u^{11} (1 - u)^{6} + u{^3} (1 - u)^{10} \\right) - \\frac{3}{4}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            195.1,
+            471.8,
+            257.0
+          ],
+          "content": [
+            "The random effects ",
+            {
+              "label": "formula",
+              "bbox": [
+                211.2,
+                199.4,
+                219.4,
+                209.2
+              ],
+              "text": "b1",
+              "latex": "$b_1$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                242.0,
+                199.4,
+                250.3,
+                209.2
+              ],
+              "text": "b2",
+              "latex": "$b_2$"
+            },
+            " are sampled from a standard normal distribution. The variables ",
+            {
+              "label": "formula",
+              "bbox": [
+                185.6,
+                211.4,
+                199.4,
+                221.1
+              ],
+              "text": "zi,1",
+              "latex": "$z_{i,1}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                221.6,
+                211.4,
+                235.4,
+                221.1
+              ],
+              "text": "zi,2",
+              "latex": "$z_{i,2}$"
+            },
+            " are defined as ",
+            {
+              "label": "formula",
+              "bbox": [
+                300.4,
+                211.4,
+                335.6,
+                221.1
+              ],
+              "text": "zi,1=vi",
+              "latex": "$z_{i,1} = v_i$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                357.8,
+                210.8,
+                408.2,
+                221.1
+              ],
+              "text": "zi,2=1−vi",
+              "latex": "$z_{i,2} = 1 - v_i$"
+            },
+            ", where ",
+            {
+              "label": "formula",
+              "bbox": [
+                442.7,
+                211.4,
+                450.4,
+                221.1
+              ],
+              "text": "vi",
+              "latex": "$v_i$"
+            },
+            ", for ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                223.3,
+                176.0,
+                232.2
+              ],
+              "text": "i=1,...,n",
+              "latex": "$i = 1, \\ldots, n$"
+            },
+            ", is drawn from a Bernoulli distribution with a success probability of ",
+            {
+              "label": "formula",
+              "bbox": [
+                136.0,
+                235.3,
+                148.7,
+                244.1
+              ],
+              "text": "0.5",
+              "latex": "$0.5$"
+            },
+            ". This setup partitions the ",
+            {
+              "label": "formula",
+              "bbox": [
+                267.1,
+                235.3,
+                273.1,
+                244.1
+              ],
+              "text": "n",
+              "latex": "$n$"
+            },
+            " observations into two groups, one associated with random effect ",
+            {
+              "label": "formula",
+              "bbox": [
+                210.3,
+                247.2,
+                218.6,
+                257.0
+              ],
+              "text": "b1",
+              "latex": "$b_1$"
+            },
+            " and the other with ",
+            {
+              "label": "formula",
+              "bbox": [
+                307.7,
+                247.2,
+                315.9,
+                257.0
+              ],
+              "text": "b2",
+              "latex": "$b_2$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "code",
+          "bbox": [
+            124.8,
+            263.6,
+            464.8,
+            360.5
+          ],
+          "text": "n <- 200\nu1 <- runif(n, 0, 1)\nf1 <- 2250 * (20 * u1^11 * (1 - u1)^6 + u1^3 * (1 - u1)^10) - 3/4\nb1 <- rnorm(2, 0, 1)\ndat <- data.frame(x1=runif(n, 0, 1),\n    z1=sample(1:2, size=n, replace=TRUE), u1=u1, f1=f1)\neta <- 3 + 2 * dat$x1 +  b1[dat$z1] + dat$f1\ndat$y <- rnbinom(n, mu=exp(eta), size=2)"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            365.7,
+            471.8,
+            415.9
+          ],
+          "content": [
+            "We fit three models to the simulated data using the model-fitting functions from the rstanarm package in R: a model with only the fixed effect (fit0), a model with both fixed and random effects (fit1), and a model including the fixed and random effects and the smooth term (fit2)."
+          ]
+        },
+        {
+          "label": "code",
+          "bbox": [
+            124.8,
+            422.2,
+            480.5,
+            483.3
+          ],
+          "text": "library(\"rstanarm\")\nfit0 <- stan_glm(y ~ x1, data=dat, family=neg_binomial_2)\nfit1 <- stan_glmer(y ~ x1 + (1|z1), data=dat, family=neg_binomial_2)\nfit2 <- stan_gamm4(y ~ x1 + s(u1), random= ~ (1|z1),\n                   data = dat, family=neg_binomial_2)"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            488.4,
+            471.8,
+            538.4
+          ],
+          "content": [
+            "Histograms of ",
+            {
+              "label": "formula",
+              "bbox": [
+                202.2,
+                491.2,
+                229.9,
+                503.7
+              ],
+              "text": "R2Bayes",
+              "latex": "$R^{2}_{\\mathrm{Bayes}}$"
+            },
+            " for the fitted models, along with a comparison between the true smooth term (dashed line) and the estimated smooth term ",
+            {
+              "label": "formula",
+              "bbox": [
+                423.3,
+                504.7,
+                444.9,
+                514.4
+              ],
+              "text": "f1(u)",
+              "latex": "$\\mathsf{f}_1(u)$"
+            },
+            " from the third model, are shown in Figure 1. Despite some minor discrepancies, the estimated smooth term closely matches the true ",
+            {
+              "label": "formula",
+              "bbox": [
+                337.8,
+                528.6,
+                359.5,
+                538.4
+              ],
+              "text": "f1(u)",
+              "latex": "$\\mathsf{f}_1(u)$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            536.2,
+            471.8,
+            586.5
+          ],
+          "content": [
+            "Figure 1 shows that the three fitted models explain approximately 10%, 35%, and 60% of the variation in the posterior predictions, respectively. The partial Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                167.3,
+                562.9,
+                178.9,
+                573.3
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " can be used to assess how much of the unexplained variation in the model fit0 is due to the exclusion of random effects and the smooth term."
+          ]
+        },
+        {
+          "label": "code",
+          "bbox": [
+            124.8,
+            591.2,
+            328.8,
+            616.5
+          ],
+          "text": "mean(bayes_R2_partial(fit2, term=\"x1\"))\n[1] 0.5641814"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            620.1,
+            471.8,
+            658.1
+          ],
+          "content": [
+            "The partial Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                217.1,
+                622.9,
+                228.8,
+                633.3
+              ],
+              "text": "R2",
+              "latex": "$R^{2}$"
+            },
+            " indicates that around 55% of the unexplained variation in the fit0 model is attributable to the exclusion of random effects and the smooth term."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            671.5,
+            224.5,
+            691.9
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                671.5,
+                224.5,
+                691.9
+              ],
+              "content": [
+                "6 Conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            698.4,
+            471.8,
+            724.5
+          ],
+          "content": [
+            "Despite its limitations and criticisms, such as being sensitive to sample size, not accounting for model overfitting, and potential for misleading interpretations,"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 11,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            124.9,
+            128.8,
+            295.0,
+            298.9
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            298.3,
+            125.8,
+            468.5,
+            298.9
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            124.8,
+            309.6,
+            471.8,
+            371.8
+          ],
+          "content": [
+            "Figure 1: Left: Histograms of ",
+            {
+              "label": "formula",
+              "bbox": [
+                253.9,
+                312.4,
+                281.6,
+                324.9
+              ],
+              "text": "R2Bayes",
+              "latex": "$R^{2}_{\\mathrm{Bayes}}$"
+            },
+            " for the three models fitted to the simulated data: the model with only the fixed effect (fit0), the model with both fixed and random effects (fit1), and the model with fixed effects, random effects, and a smooth term (fit2). Right: The true smooth term (dashed line) compared to the estimated smooth term in the fitted model fit2."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            386.8,
+            471.8,
+            460.7
+          ],
+          "content": [
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                389.6,
+                136.4,
+                400.0
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " remains a popular and widely used diagnostic tool in numerous applications due to its straightforward interpretation. The concept of ",
+            {
+              "label": "formula",
+              "bbox": [
+                387.5,
+                401.5,
+                399.1,
+                411.9
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " has evolved to include a broader range of statistical models beyond traditional linear models under the frequentist statistical framework. Notably, Gelman et al. (2019) proposed an intuitive definition for the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                347.1,
+                437.4,
+                358.7,
+                447.8
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " based on the predictive posterior distribution."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            458.5,
+            471.8,
+            556.4
+          ],
+          "content": [
+            "In this work, we provided a clear decomposition of the total sum of squares of posterior predictive variations into explained and unexplained components, allowing us to naturally define Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                310.8,
+                485.2,
+                322.4,
+                495.6
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " as the ratio of explained variations to total variations. This approach provides a more consistent, applicable and interpretable measure of model fit for complex modelling scenarios such as GAMMs. By integrating these advancements, the Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                407.1,
+                521.1,
+                418.7,
+                531.5
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            " provides a promising method for accurately assessing goodness of fit across a wide range of statistical models."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            196.5,
+            572.4,
+            396.9,
+            589.4
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                196.5,
+                572.4,
+                396.9,
+                589.4
+              ],
+              "content": [
+                "SUPPLEMENTARY MATERIAL"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            595.8,
+            471.8,
+            669.8
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                595.8,
+                385.5,
+                610.1
+              ],
+              "content": [
+                "Implementation of Bayesian R-squared for GAMMs"
+              ]
+            },
+            ": A supplementary file provides code for an updated version of the bayes_R2 function in the rstantools package, extending its applicability to GLMMs and GAMMs via the model fitting functions from the rstanarm package, and introduces a new function, bayes_R2_partial, for calculating partial Bayesian ",
+            {
+              "label": "formula",
+              "bbox": [
+                453.6,
+                646.5,
+                465.2,
+                656.9
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            },
+            ", with applications. (PDF)"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            683.4,
+            200.3,
+            703.9
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                683.4,
+                200.3,
+                703.9
+              ],
+              "content": [
+                "References"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            710.3,
+            465.2,
+            724.5
+          ],
+          "content": [
+            "Cameron, A. C. and Windmeijer, F. A. (1997).  An r-squared measure of good"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 12,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            134.8,
+            124.5,
+            465.0,
+            150.6
+          ],
+          "content": [
+            "ness of fit for some common nonlinear regression models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                124.6,
+                465.0,
+                150.6
+              ],
+              "content": [
+                "Journal of econometrics"
+              ]
+            },
+            ", 77(2):329–342."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            154.5,
+            472.1,
+            180.5
+          ],
+          "content": [
+            "Gabry, J., Goodrich, B., Lysy, M., and Johnson, A. (2024).  ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                154.5,
+                468.5,
+                180.5
+              ],
+              "content": [
+                "rstantools: Tools for Developing R Packages Interfacing with ’Stan"
+              ]
+            },
+            "’.  R package version 2.4.0."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            184.4,
+            471.8,
+            210.5
+          ],
+          "content": [
+            "Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., and Rubin, D. B. (2013).  ",
+            {
+              "label": "italic",
+              "bbox": [
+                194.1,
+                196.4,
+                292.1,
+                210.5
+              ],
+              "content": [
+                "Bayesian data analysis"
+              ]
+            },
+            ".  Chapman and Hall/CRC, third edition."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            214.4,
+            471.8,
+            240.4
+          ],
+          "content": [
+            "Gelman, A., Goodrich, B., Gabry, J., and Vehtari, A. (2019).  R-squared for bayesian regression models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                258.4,
+                226.3,
+                373.2,
+                240.4
+              ],
+              "content": [
+                "The American Statistician"
+              ]
+            },
+            ", 73(3):307–309."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            244.3,
+            471.8,
+            270.4
+          ],
+          "content": [
+            "Gelman, A. and Pardoe, I. (2006).  Bayesian measures of explained variance and pooling in multilevel (hierarchical) models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                326.1,
+                256.3,
+                388.9,
+                270.4
+              ],
+              "content": [
+                "Technometrics"
+              ]
+            },
+            ", 48(2):241–251."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            274.2,
+            471.8,
+            300.3
+          ],
+          "content": [
+            "Goodrich, B., Gabry, J., Ali, I., and Brilleman, S. (2024).  rstanarm: Bayesian applied regression modeling via Stan.  R package version 2.32.1."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            304.2,
+            472.1,
+            342.2
+          ],
+          "content": [
+            "Jaeger, B. C., Edwards, L. J., Das, K., and Sen, P. K. (2017).  An ",
+            {
+              "label": "formula",
+              "bbox": [
+                421.2,
+                306.9,
+                429.9,
+                317.3
+              ],
+              "text": "r2",
+              "latex": "$r^2$"
+            },
+            " statistic for fixed effects in the generalized linear mixed model.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                316.1,
+                468.5,
+                342.2
+              ],
+              "content": [
+                "Journal of applied statistics"
+              ]
+            },
+            ", 44(6):1086–1105."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            346.1,
+            465.2,
+            372.1
+          ],
+          "content": [
+            "Magee, L. (1990).  R2 measures based on wald and likelihood ratio joint significance tests.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                189.1,
+                358.0,
+                303.8,
+                372.1
+              ],
+              "content": [
+                "The American Statistician"
+              ]
+            },
+            ", 44(3):250–253."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            376.0,
+            472.1,
+            402.1
+          ],
+          "content": [
+            "McCulloch, C. E., Searle, S. R., and Neuhaus, J. M. (2008).  ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                376.0,
+                468.5,
+                402.1
+              ],
+              "content": [
+                "Generalized, linear, and mixed models"
+              ]
+            },
+            ".  John Wiley & Sons, second edition."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            405.9,
+            472.1,
+            444.0
+          ],
+          "content": [
+            "Nakagawa, S. and Schielzeth, H. (2013).  A general and simple method for obtaining r2 from generalized linear mixed-effects models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                417.9,
+                468.5,
+                444.0
+              ],
+              "content": [
+                "Methods in ecology and evolution"
+              ]
+            },
+            ", 4(2):133–142."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            447.8,
+            471.8,
+            473.9
+          ],
+          "content": [
+            "Piepho, H.-P. (2019).  A coefficient of determination (",
+            {
+              "label": "formula",
+              "bbox": [
+                360.2,
+                450.6,
+                369.0,
+                461.0
+              ],
+              "text": "r2",
+              "latex": "$r^2$"
+            },
+            ") for generalized linear mixed models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                201.8,
+                459.8,
+                286.5,
+                473.9
+              ],
+              "content": [
+                "Biometrical journal"
+              ]
+            },
+            ", 61(4):860–872."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            477.8,
+            471.8,
+            503.8
+          ],
+          "content": [
+            "R Core Team (2024).  ",
+            {
+              "label": "italic",
+              "bbox": [
+                216.5,
+                477.8,
+                465.7,
+                491.9
+              ],
+              "content": [
+                "R: A Language and Environment for Statistical Computing"
+              ]
+            },
+            ". R Foundation for Statistical Computing, Vienna, Austria."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            507.7,
+            471.8,
+            545.7
+          ],
+          "content": [
+            "Rights, J. D. and Sterba, S. K. (2019).  Quantifying explained variance in multilevel models: An integrative framework for defining r-squared measures. ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                531.6,
+                230.1,
+                545.7
+              ],
+              "content": [
+                "Psychological methods"
+              ]
+            },
+            ", 24(3):309."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            549.6,
+            471.8,
+            587.6
+          ],
+          "content": [
+            "Tjur, T. (2009).  Coefficients of determination in logistic regression models—a new proposal: The coefficient of discrimination.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                350.2,
+                561.6,
+                465.7,
+                575.7
+              ],
+              "content": [
+                "The American Statistician"
+              ]
+            },
+            ", 63(4):366–372."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            591.5,
+            472.1,
+            617.6
+          ],
+          "content": [
+            "Wood, S. and Scheipl, F. (2020).  ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                591.5,
+                468.5,
+                617.6
+              ],
+              "content": [
+                "gamm4: Generalized Additive Mixed Models using ’mgcv’ and ’lme4"
+              ]
+            },
+            "’.  R package version 0.2-6."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            621.4,
+            471.8,
+            647.5
+          ],
+          "content": [
+            "Wood, S. N. (2017).  ",
+            {
+              "label": "italic",
+              "bbox": [
+                224.2,
+                621.5,
+                465.7,
+                635.6
+              ],
+              "content": [
+                "Generalized Additive Models: An Introduction with R"
+              ]
+            },
+            ". Chapman and Hall/CRC, second edition."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            651.4,
+            465.2,
+            689.4
+          ],
+          "content": [
+            "Wood, S. N., Scheipl, F., and Faraway, J. J. (2013).  Straightforward intermediate rank tensor product smoothing in mixed models.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                663.4,
+                465.0,
+                689.4
+              ],
+              "content": [
+                "Statistics and Computing"
+              ]
+            },
+            ", 23:341–360."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            693.3,
+            471.8,
+            719.3
+          ],
+          "content": [
+            "Zhang, D. (2017).  A coefficient of determination for generalized linear models. ",
+            {
+              "label": "italic",
+              "bbox": [
+                134.8,
+                705.2,
+                249.5,
+                719.3
+              ],
+              "content": [
+                "The American Statistician"
+              ]
+            },
+            ", 71(4):310–316."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 13,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            119.5,
+            463.1,
+            157.9
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                119.5,
+                463.1,
+                157.9
+              ],
+              "content": [
+                "A Decomposition of total sum of squares of predictive deviations"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            164.4,
+            147.5,
+            178.5
+          ],
+          "content": [
+            "Since"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            159.5,
+            186.8,
+            433.8,
+            339.9
+          ],
+          "latex": "$$\\begin{aligned}\\tilde{y}_i - \\bar{\\tilde{y}} &= \\left( \\left( \\tilde{y}_i - \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right) - \\frac{1}{n} \\sum_{j=1}^{n} \\left( \\tilde{y}_j - \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right) \\right) \\\\ &+ \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)\\\\ &= \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }) \\right) \\\\ &+ \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right),\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            348.8,
+            159.1,
+            363.0
+          ],
+          "content": [
+            "we have"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            124.8,
+            370.8,
+            540.8,
+            488.4
+          ],
+          "latex": "$$\\begin{aligned}\\sum_{i=1}^{n} \\left( \\tilde{y}_i - \\bar{\\tilde{y}} \\right)^2 &= \\sum_{i=1}^{n} \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2 \\\\ &+ \\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2 \\\\ &+ 2 \\sum_{i=1}^{n} \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }) \\right) \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right).\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            497.5,
+            183.2,
+            511.6
+          ],
+          "content": [
+            "The fact that"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            184.3,
+            519.2,
+            409.1,
+            534.5
+          ],
+          "latex": "$$\\mathbb{E} \\left[ \\tilde{y}_i \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] = \\mathbb{E} \\left[ \\tilde{y}_i \\big| \\mathbf{x} _i,\\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} \\right] = \\mu(\\mathbf{x} _i,\\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} )$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            543.8,
+            168.5,
+            557.9
+          ],
+          "content": [
+            "and hence"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            227.7,
+            555.5,
+            365.6,
+            570.5
+          ],
+          "latex": "$$\\mathbb{E} \\left[ \\tilde{e}_i(\\mathbf{x} _i,\\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\big| \\mathbf{y} , \\mathbf{X} ,\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] = 0$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            576.1,
+            176.9,
+            590.2
+          ],
+          "content": [
+            "implies that"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            124.8,
+            600.2,
+            545.4,
+            690.2
+          ],
+          "latex": "$$\\begin{aligned}\\mathbb{E} & \\left[ \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right) \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right) \\big| \\mathbf{y} , \\mathbf{X} , , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &= \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right) \\mathbb{E} \\left[ \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right) \\big| \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &= 0.\\end{aligned}$$"
+        }
+      ]
+    },
+    {
+      "page_no": 14,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            169.4,
+            138.7
+          ],
+          "content": [
+            "Therefore,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            127.3,
+            148.2,
+            466.0,
+            283.5
+          ],
+          "latex": "$$\\begin{aligned}\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} ) &= \\mathbb{E} \\left[ \\sum_{i=1}^{n} \\left( \\tilde{y}_i - \\bar{\\tilde{y}} \\right)^2 | \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &= \\mathbb{E} \\left[ \\sum_{i=1}^{n} \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2 | \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &+ \\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2 \\\\ &= \\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} ) + \\widetilde{\\mathrm{ESS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} ).\\end{aligned}$$"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            306.1,
+            447.8,
+            326.6
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                306.1,
+                420.3,
+                326.6
+              ],
+              "content": [
+                "B Relation with the Gelman et al. (2019"
+              ]
+            },
+            ") ",
+            {
+              "label": "formula",
+              "bbox": [
+                432.0,
+                310.3,
+                447.8,
+                325.2
+              ],
+              "text": "R2",
+              "latex": "$R^2$"
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            333.0,
+            147.5,
+            347.2
+          ],
+          "content": [
+            "Since"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            171.2,
+            355.0,
+            422.2,
+            455.9
+          ],
+          "latex": "$$\\begin{aligned}\\mathbb{E} & \\left[ \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2 \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &= \\mathbb{V}\\mathrm{ar} \\left[ \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &= \\mathbb{V}\\mathrm{ar} \\left[ \\tilde{y}_i - \\bar{\\tilde{y}} \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right],\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            464.8,
+            159.1,
+            478.9
+          ],
+          "content": [
+            "we have"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            127.2,
+            486.6,
+            466.1,
+            562.0
+          ],
+          "latex": "$$\\begin{aligned}\\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} , \\mathbf{X} ) &= \\mathbb{E} \\left[ \\sum_{i=1}^{n} \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2 | \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &= \\sum_{i=1}^{n} \\mathbb{V}\\mathrm{ar} \\left[ \\tilde{y}_i - \\bar{\\tilde{y}} \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right].\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            567.7,
+            164.4,
+            581.8
+          ],
+          "content": [
+            "However,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            133.8,
+            591.4,
+            459.5,
+            721.9
+          ],
+          "latex": "$$\\begin{aligned}\\mathbb{V}\\mathrm{ar} \\left[ \\tilde{y}_i - \\bar{\\tilde{y}} \\big| \\mathbf{y} , \\mathbf{X} ,\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] &= \\mathbb{V}\\mathrm{ar} \\left[ \\tilde{y}_i \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] + \\mathbb{V}\\mathrm{ar} \\left[ \\bar{\\tilde{y}} \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &- 2 \\mathbb{C}\\mathrm{ov} \\left[ \\tilde{y}_i, \\bar{\\tilde{y}} \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &= \\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\phi} , \\tilde{\\mathbf{b} },\\boldsymbol{\\gamma} ) + \\frac{1}{n^2} \\sum_{i=1}^{n} \\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\phi} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\\\ &- \\frac{2}{n} \\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\phi} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\\\ &= \\frac{n-2}{n} \\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\phi} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) + \\frac{1}{n^2} \\sum_{i=1}^{n} \\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\phi} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ).\\end{aligned}$$"
+        }
+      ]
+    },
+    {
+      "page_no": 15,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            169.4,
+            138.7
+          ],
+          "content": [
+            "Therefore,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            193.0,
+            137.8,
+            400.4,
+            168.2
+          ],
+          "latex": "$$\\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} , \\mathbf{X} ) = (n-1) \\frac{1}{n} \\sum_{i=1}^{n} \\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\phi} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} )$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            169.5,
+            140.9,
+            183.6
+          ],
+          "content": [
+            "and"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            124.8,
+            190.5,
+            512.4,
+            295.3
+          ],
+          "latex": "$$\\begin{aligned}R^{2}_{\\mathrm{Bayes}} &= \\frac{\\widetilde{\\mathrm{ESS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} )}{\\widetilde{\\mathrm{TSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} , \\mathbf{X} )} \\\\ &= \\frac{\\widetilde{\\mathrm{ESS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} )/(n-1)}{\\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} |\\mathbf{y} , \\mathbf{X} )/(n-1) + \\widetilde{\\mathrm{ESS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{X} )/(n-1)} \\\\ & = \\frac{ \\frac{1}{n-1}\\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2 }{ \\frac{1}{n} \\sum_{i=1}^{n} \\sigma^{2}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\phi} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) + \\frac{1}{n-1}\\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2 }.\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            139.7,
+            302.4,
+            333.7,
+            316.5
+          ],
+          "content": [
+            "Gelman et al. (2019) considered the statistic"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            241.4,
+            324.5,
+            351.9,
+            354.9
+          ],
+          "latex": "$$S(\\mathbf{y} ) = \\frac{1}{n-1}\\sum_{i=1}^{n}\\left( y_i - \\bar{y} \\right)$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            359.4,
+            222.3,
+            373.5
+          ],
+          "content": [
+            "and argued that, since"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            244.7,
+            373.7,
+            348.6,
+            396.7
+          ],
+          "latex": "$$R^{2}_{\\mathrm{classic}} = \\frac{S(\\mathbb{E} [\\mathbf{y} |\\mathbf{X} ,\\boldsymbol{\\beta} ])}{S(\\mathbf{y} )},$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            399.4,
+            467.5,
+            413.5
+          ],
+          "content": [
+            "a Bayesian alternative for (9) in GLMs with Gaussian or binomial responses is"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            146.3,
+            422.3,
+            447.0,
+            447.4
+          ],
+          "latex": "$$R_{\\mathrm{Bayes}}^{2} = \\frac{\\mathrm{var}_{\\mathrm{fit}} }{\\mathrm{var}_{\\mathrm{fit}} + \\mathrm{var}_{\\mathrm{res}} } = \\frac{S\\left( \\mathbb{E} [\\tilde{\\mathbf{y} } | \\mathbf{X} ,\\boldsymbol{\\theta} ] \\right)}{ \\mathbb{E} \\left[ S(\\tilde{\\mathbf{y} } - \\mathbb{E} [\\tilde{\\mathbf{y} } |\\mathbf{X} ,\\boldsymbol{\\theta} ]) \\big| \\mathbf{X} ,\\boldsymbol{\\theta} \\right] + S\\left( \\mathbb{E} [\\tilde{\\mathbf{y} } | \\mathbf{X} ,\\boldsymbol{\\theta} ] \\right) },$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            452.3,
+            150.3,
+            466.4
+          ],
+          "content": [
+            "where"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            157.7,
+            472.4,
+            435.1,
+            508.4
+          ],
+          "latex": "$$\\mathrm{var}_{\\mathrm{fit}} = S\\left( \\mathbb{E} [\\tilde{\\mathbf{y} } | \\mathbf{X} ,\\boldsymbol{\\theta} ] \\right) = \\frac{1}{n-1} \\sum_{i=1}^{n} \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} ) \\right)^2$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            515.6,
+            140.9,
+            529.7
+          ],
+          "content": [
+            "and"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            136.8,
+            538.1,
+            456.5,
+            591.1
+          ],
+          "latex": "$$\\begin{aligned}\\mathrm{var}_{\\mathrm{res}} &= \\mathbb{E} \\left[ S\\left(\\tilde{\\mathbf{y} } - \\mathbb{E} [\\tilde{\\mathbf{y} } |\\mathbf{X} ,\\boldsymbol{\\theta} ]\\right) \\big| \\mathbf{X} ,\\boldsymbol{\\theta} \\right] \\\\ &= \\frac{1}{n-1} \\sum_{i=1}^{n} \\mathbb{E} \\left[ \\left( \\left( \\tilde{y}_i - \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} ) \\right) - \\frac{1}{n} \\sum_{j=1}^{n} \\left(\\tilde{y}_j - \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} ) \\right) \\right)^2 \\big| \\mathbf{X} ,\\boldsymbol{\\theta} \\right].\\end{aligned}$$"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            124.8,
+            614.0,
+            444.2,
+            634.5
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                124.8,
+                614.0,
+                444.2,
+                634.5
+              ],
+              "content": [
+                "C Decomposition of residual sum of squares"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            641.0,
+            428.6,
+            655.1
+          ],
+          "content": [
+            "For the reduced model, the posterior predictive residuals are given by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            205.2,
+            664.9,
+            388.0,
+            676.1
+          ],
+          "latex": "$$\\tilde{e}_{0,i}(\\mathbf{x} _i, \\boldsymbol{\\beta} )= \\tilde{y}_i - \\mu_0(\\mathbf{x} _i, \\boldsymbol{\\beta} ), \\quad i=1,\\ldots,n,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            681.3,
+            362.4,
+            695.4
+          ],
+          "content": [
+            "and its conditional expectation under the full model is"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            182.9,
+            703.6,
+            410.4,
+            718.6
+          ],
+          "latex": "$$\\mathbb{E} \\left[ \\tilde{e}_{0,i}(\\mathbf{x} _i, \\boldsymbol{\\beta} ) \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] = \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _i, \\boldsymbol{\\beta} ).$$"
+        }
+      ]
+    },
+    {
+      "page_no": 16,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            124.5,
+            453.6,
+            138.7
+          ],
+          "content": [
+            "They are related to the posterior predictive residuals of the full model with"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            173.7,
+            148.8,
+            419.4,
+            163.1
+          ],
+          "latex": "$$\\tilde{e}_{0,i}(\\mathbf{x} _i, \\boldsymbol{\\beta} ) = \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) + \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _i, \\boldsymbol{\\beta} ) \\right)$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            173.3,
+            168.5,
+            187.5
+          ],
+          "content": [
+            "and hence"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            124.8,
+            195.3,
+            519.3,
+            352.8
+          ],
+          "latex": "$$\\begin{aligned}\\sum_{i=1}^{n} &\\left( \\tilde{e}_{0,i}(\\mathbf{x} _i, \\boldsymbol{\\beta} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_{0,j}(\\mathbf{x} _j, \\boldsymbol{\\beta} ) \\right)^2 = \\sum_{i=1}^{n} \\left( \\tilde{e}_{i}(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_{j}(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right)^2\\\\ &+ \\sum_{i=1}^{n} \\left( \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _i, \\boldsymbol{\\beta} ) \\right) - \\frac{1}{n} \\sum_{j=1}^{n} \\left( \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _j, \\boldsymbol{\\beta} ) \\right) \\right)^2 \\\\ &+2 \\sum_{i=1}^{n} \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right) \\\\ & \\hspace*{2cm} \\times\\left( \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\boldsymbol{\\gamma} ) \\right) - \\frac{1}{n} \\sum_{j=1}^{n} \\left( \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _j, \\boldsymbol{\\beta} ) \\right) \\right).\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            366.1,
+            322.5,
+            381.3
+          ],
+          "content": [
+            "Since ",
+            {
+              "label": "formula",
+              "bbox": [
+                150.8,
+                366.1,
+                282.1,
+                381.3
+              ],
+              "text": "E[˜yi||y,X,˜b,θ]=m(xi,β,˜b)",
+              "latex": "$\\mathbb{E} \\left[ \\tilde{y}_i \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] = m(\\mathbf{x} _i,\\boldsymbol{\\beta} , \\tilde{\\mathbf{b} })$"
+            },
+            ", we have"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            167.2,
+            395.0,
+            426.2,
+            428.5
+          ],
+          "latex": "$$\\begin{aligned}\\mathbb{E} \\left[ \\left( \\tilde{e}_i(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_j(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) \\right) \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] = 0\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            124.8,
+            437.6,
+            471.8,
+            463.7
+          ],
+          "content": [
+            "and hence the posterior predictive residual sum of squares for the reduced model is"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            124.8,
+            471.8,
+            527.2,
+            570.8
+          ],
+          "latex": "$$\\begin{aligned}\\widetilde{\\mathrm{RSS}}_0(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} ) &= \\mathbb{E} \\left[ \\sum_{i=1}^{n} \\left( \\tilde{e}_{0,i}(\\mathbf{x} _i, \\boldsymbol{\\beta} ) - \\frac{1}{n} \\sum_{j=1}^{n} \\tilde{e}_{0,j}(\\mathbf{x} _j, \\boldsymbol{\\beta} ) \\right)^2 \\big| \\mathbf{y} , \\mathbf{X} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} \\right] \\\\ &= \\widetilde{\\mathrm{RSS}}(\\tilde{\\mathbf{b} }, \\boldsymbol{\\theta} | \\mathbf{y} , \\mathbf{X} ) \\\\ &+ \\sum_{i=1}^{n} \\left( \\left( \\mu(\\mathbf{x} _i, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _i, \\boldsymbol{\\beta} ) \\right) - \\frac{1}{n} \\sum_{j=1}^{n} \\left( \\mu(\\mathbf{x} _j, \\boldsymbol{\\beta} , \\tilde{\\mathbf{b} }, \\boldsymbol{\\gamma} ) - \\mu_0(\\mathbf{x} _j, \\boldsymbol{\\beta} ) \\right) \\right)^2.\\end{aligned}$$"
+        }
+      ]
+    }
+  ]
+}

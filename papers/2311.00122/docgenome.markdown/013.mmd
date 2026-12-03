@@ -1,0 +1,43 @@
+A number of methods have been proposed in the literature for estimating the number of communities under the SBM and DCBM. \citet{le2015estimating} proposed a method for estimating the number of communities based on the spectral properties of certain graph operators, such as the non-backtracking matrix and the Bethe Hessian matrix. \citet{lei2016goodness} developed a goodness-of-fit test for the stochastic block model. The test statistic is based on the largest singular value of a residual matrix obtained by subtracting the estimated block mean effect from the adjacency matrix. \citet{bickel2015hypothesis} proposed a hypothesis test based recursive bipartitioning algorithm to estimate the number of communities in an SBM. \citet{ma2021determining} developed a pseudo likelihood ratio statistic to estimate the number of communities in degree-corrected stochastic block models. \citet{hu2020corrected} proposed a corrected Bayesian
+information criterion (CBIC) to determine the number of communities in an SBM. 
+In a recent pre-print, \citet{cerqueira2023consistent} proved strong consistency of penalized marginal likelihood estimator of the number of communities of a DCBM.
+
+In other areas of statistics, cross-validation based methods have proved highly successful and popular in model selection or tuning parameter selection problems.
+Two notable papers using the cross-validation approach to model selection are \citet{chen2018network} and \citet{li2020network}.
+In \cite{chen2018network}, the authors developed a $V$-fold network cross-validation for determining the number of communities in a blockmodel. 
+In \cite{li2020network}, the authors proposed a cross-validation algorithm called Edge Cross Validation ({ECV}) by combining edge sampling and matrix completion. 
+Notably, ECV is applicable to a wide array of network model selection problems, including model-free rank estimations, model selection for blockmodels, tuning parameter selection for graphon estimation, dimension selection under RDPG, etc. 
+
+    \subsection{Network monitoring and change detection}
+Most research in statistical network analysis so far has been focused on static
+networks, in which either a single snapshot or aggregated historical
+data of a system is used for modeling and analysis. 
+However, most
+real-world systems are {\textit{dynamic networks}} that exhibit intrinsic time-evolving
+behavior, i.e., the underlying structure evolves/changes over time. 
+In scientific applications, the occurrence of sudden large changes and shocks
+in a network is an important phenomenon
+\citep{stevens2021interdisciplinary,stevens2021broader}.
+For example, significant changes in the brain connectome network
+\citep{xia2013brainnet} can indicate the onset of
+a neurological disorder like Alzheimer's disease or epilepsy. {Monitoring}
+and {change detection} are therefore crucial for making effective decisions
+in a timely manner. Moreover, abrupt changes often affect a network
+locally, where only a subset of nodes and their corresponding links
+are significantly altered by an event. Consequently, {diagnosis}, defined as identifying
+affected sub-networks, plays an important role in root-cause determination
+and action planning. For example, it is crucial to determine the parts
+of the brain involved in a particular disease, by identifying the
+subset of nodes that caused the change in the brain network.
+
+The well-developed field of statistical process monitoring provides a valuable foundational framework for network monitoring \citep{woodall2017overview, jeske2018statistical, stevens2021foundations}.
+Network monitoring typically involves the classical two-phase process monitoring framework applied to network data \citep{woodall2014some,woodall2017overview, zhao2018performance,zhao2018aggregation,kodali2019value}.
+In Phase I, the user collects a sample of time-varying networks that represent the in-control state, and uses this sample to gain an understanding of the in-control behavior.
+In Phase II, the user observes networks successively over time, and the goal is to determine whether there is a significant deviation from the in-control state.
+To make this determination at a given point of time, the user is only allowed to use the Phase I sample and the Phase II data collected until that specific time point.
+On the other hand, `network change point detection typically involves the scenario where there is no Phase I and Phase II like traditional statistical process monitoring.
+Instead, the entire stream of network data is available to the user, and the goal is to retrospectively estimate time points when the model changed.
+This problem definition that has been used in several recent statistical papers on network change point detection, such as \citep{bhattacharjee2018change,wang2021optimal}. 
+On a related note, it is important to distinguish between \textit{monitoring {of} network data} and \textit{monitoring of data over a network} \citep{sengupta2018discussion}.
+The first case arises when we have time series of networks and the network structure itself, i.e., nodes and edges, is the time series variable of interest, e.g., social networks.
+The second case arises when the network itself is fixed over time, and we observe certain node-level or edge-level variables, and we are interested in monitoring these variables over time, e.g., the transmission of electric power via the power grid network.

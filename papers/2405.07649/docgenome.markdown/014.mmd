@@ -1,0 +1,76 @@
+    Note that since $\mathbf{u_1}$ is the same, $c_1$ is the same in the equations above as
+    that from the first column. Thus, if $\mathbf{u_2}$ has to be the same
+    , then $c_1-c_{s1}$ must be the same for the ground $\mathbf{u_1}$ vector generated from the first column.
+    Thus, $c_{s1}$ must also be the same. Not only this, but $\lvert P_2 \rvert$ and
+    $\lvert P_4 \rvert$ must be the same because there is a one-to-one relationship
+    between the known ground truth $\mathbf{u_1}$ vector and the $\mathbf{u_2}$ vector generated from any column.
+    If $\lvert P_2 \rvert $ is different, the number of entries which are calculated using the above equation
+    for $i \in P_2$ will change. Thus, the $\mathbf{u_2}$ vector generated will be different. The only way it won't change is
+    if $\frac{1}{c_1-c_{s1}}$ is $0$. But this is not possible.
+    Therefore, the only way of getting an identical $\mathbf{u_2}$ vector is if the ground truth $\mathbf{X}$ column vector for the
+    first and second column are identical. But this is a contradiction, since we assume them to be different. Thus, we will
+    be able to recover the ground truth $\mathbf{u_1}$ vector uniquely, by using only 2 columns.
+
+\subsection{Proof of Theorem 2}
+
+
+    We use a proof by counter-example here. We will show that there exists a pair of matrices,
+    $(\mathbf{H_1}, \mathbf{X_1})$ and another pair $(\mathbf{H_2}, \mathbf{X_2})$, such that
+    $\mathbf{H_1}\mathbf{X_1} = \mathbf{H_2}\mathbf{X_2}$. Consider the householder vectors
+    
+
+\begin{align*}
+        \mathbf{u_1} & = \begin{bmatrix}
+                             \sqrt{\frac{1}{3}} \\
+                             \sqrt{\frac{2}{3}} \\
+                         \end{bmatrix}    \\
+        \mathbf{u_2} & = \begin{bmatrix}
+                             \frac{1}{\sqrt{2}} \\
+                             \frac{1}{\sqrt{2}}
+                         \end{bmatrix} \\
+    \end{align*}
+
+
+    The corresponding householder matrices are
+    
+
+\begin{align*}
+        \mathbf{H_1} & = \begin{bmatrix}
+                             \frac{1}{3}          & \frac{-2\sqrt{2}}{3} \\
+                             \frac{-2\sqrt{2}}{3} & \frac{-1}{3}
+                         \end{bmatrix} \\
+        \mathbf{H_2} & = \begin{bmatrix}
+                             0  & -1 \\
+                             -1 & 0
+                         \end{bmatrix}                                             \\
+    \end{align*}
+
+
+    Consider the $p^{th}$ column vector of $\mathbf{X_1}$ and $\mathbf{X_2}$ as
+    
+
+\begin{align*}
+        \mathbf{X_{1p}} & = \begin{bmatrix}
+                                x_{11p} \\
+                                x_{12p}
+                            \end{bmatrix} \\
+        \mathbf{X_{2p}} & = \begin{bmatrix}
+                                x_{21p} \\
+                                x_{22p}
+                            \end{bmatrix} \\
+    \end{align*}
+
+
+    Thus, the corresponding column vectors of the $\mathbf{Y}$ matrices are
+    
+
+\begin{align*}
+        \mathbf{Y_{1p}} & = \begin{bmatrix}
+                                \frac{x_{11p}-2\sqrt{2}x_{12p}}{3} \\
+                                \frac{-x_{12p}-2\sqrt{2}x_{11p}}{3}
+                            \end{bmatrix} \\
+        \mathbf{Y_{2p}} & = \begin{bmatrix}
+                                -x_{22p} \\
+                                -x_{21p}
+                            \end{bmatrix}                     \\
+    \end{align*}

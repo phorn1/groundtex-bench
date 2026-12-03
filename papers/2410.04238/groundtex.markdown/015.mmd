@@ -1,0 +1,25 @@
+v. Define $h_{CV}=\arg\min_h \ Q(h)$.
+
+(d) Let ${\bf x}_{0,\text{train}}$, a particular configuration of states of the components of the system in the train set. Let ${\bf z}_{0,\text{train}}=\left({\bf x}_{0,\text{train}}-(\mu_1, \mu_2, \ldots, \mu_p)\right){\boldsymbol\Sigma}_0^{-1}{\boldsymbol\Gamma_{\text{train}}}$, and let us build a local-logistic model. Then, for ${\bf z}_\text{train}$ such that $\|{\bf z}_\text{train}- {\bf z}_{0,\text{train}}\| < h_{CV}$, the fitted model is given by
+
+$$\widetilde{R}_{CV}({\bf z}_\text{train})= \frac{e^{ (1,({\bf z}_\text{train}-{\bf z}_{0,\text{train}})^t){\bf\widehat{b}}_\text{train}}}{1+e^{ (1,({\bf z}_\text{train}-{\bf z}_{0,\text{train}})^t){\bf\widehat{b}}_\text{train}}},$$
+
+with ${\bf\widehat{b}}_\text{train} =(\widehat{b}_0,\widehat{b}_1,\ldots, \widehat{b}_{p_0})^t$ vector of coefficients obtained using $h_{CV}$.
+
+(e) Let ${\bf x}_{0,\text{train}}$ such that $\|({\bf x}_\text{train}- {\bf x}_{0,\text{train}}) {\boldsymbol\Sigma}_0^{-1} {\boldsymbol\Gamma}_{\text{train}}\| < h_{CV}$, then the local-logistic model in the state space of components is estimated by
+
+$$\widehat{R}^*_{CV}({\bf x}_\text{train})= \frac{e^{(1,({\bf x}_\text{train}-{\bf x}_{0,\text{train}})^t){\widehat{\beta}_{\text{train}}}}}{1+e^{(1,({\bf x}_\text{train}-{\bf x}_{0,\text{train}})^t){\widehat{\beta}_{\text{train}} }}},$$
+
+where the vector of estimated coefficients $\widehat{\beta}_{\text{train}}$ is
+
+$$\begin{aligned}\widehat{\beta}_0&=&\widehat{b}_0,\\ \widehat{\beta}_j&=&\sigma_j^{-1}\boldsymbol{\Gamma}_{j\cdot} \widehat{\bf b}_{-0}, \hspace{0.5cm} j=1,2,\ldots, p;\end{aligned}$$
+
+where we denote $\boldsymbol{\Gamma}_{j\cdot}$ the $j$th row of matrix $\boldsymbol{\Gamma}_{\text{train}}$, and $\widehat{\bf b}_{-0}=(b_1,\ldots, b_{p_0})^t$.
+
+(f) Define $\widehat{R}_{CV}^*({\bf x}_{i,\text{train}})=\frac{e^{b_0}}{1+e^{b_0}}$, for $i=1,2, \ldots, n_1$. Use the isotonization algorithm described in (30) to isotonize these estimated values and then obtain the estimated reliability for the $i$th configuration of states of components, that is $\widehat{R}_{CV}({\bf x}_{i,\text{train}})$, $i=1,2,\ldots, n_1$.
+
+(g) Labeled train data analyzed using the ROC curve to compute the ($AUC$) as in (1), and evaluate the model.
+
+3. Working with test dataset:
+
+(a) Center the columns of matrix ${\bf X}_{\text{test}}$ that is, for each $j=1,2,\ldots, p$, define $U_j=(X_j-\mu_j)/\sigma_j$. Let ${\boldsymbol\Sigma}_0$ a diagonal matrix with $j$th element $\sigma_j$, and ${\bf M}_{\text{test}}={\bf1}_p (\mu_1, \mu_2, \ldots, \mu_p)$, with ${\bf1}_p$ a unitary column vector of size $p$. Let us denote ${\bf U}_{\text{test}}= \left({\bf X}_{\text{test}}- {\bf M}_{\text{test}}\right) {\boldsymbol\Sigma}_0^{-1}$, then ${\bf U}_{\text{test}}$ is a matrix with dimension $n_2 \times p$.

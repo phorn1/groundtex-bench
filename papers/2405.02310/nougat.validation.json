@@ -1,0 +1,323 @@
+{
+  "markdown": "out/papers/2405.02310/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 9,
+    "spurious_content": 13,
+    "wrong_text": 5,
+    "wrong_structure": 0,
+    "reading_order": 8,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author names lose their diacritics: 'Pawel Maczuga' should be 'Paweł', 'Marcin Los' should be 'Marcin Łoś', 'Anna Paszynska' should be 'Paszyńska', and 'Maciej Paszynski' should be 'Paszyński'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Affiliation 7 reads 'Jagiellonian University, Krakow, Poland', but the page shows 'Kraków'."
+        }
+      ],
+      "analysis": "The title, affiliations, abstract and introduction text match the page in content and order. The extraction drops the Polish diacritics in several author names and in one affiliation. The page shows Paweł, Łoś, Paszyńska, Paszyński and Kraków in affiliation 7, but the extraction has Pawel, Los, Paszynska, Paszynski and Krakow. The rest of the body text matches, including the Introduction heading and the abstract.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph, and it matches. The opening paragraph, the scenario paragraph, the three bullets, and the Section 2 heading are all present and in order. The long Rivara paragraph is faithful, and its italic condition sentence is italic on the page too. The final line stops at 'trans', where the page breaks mid-word with a hyphen. The extraction drops that hyphen, which is acceptable. I found no missing, spurious or garbled text, and no structural or ordering problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including both bullet lists, the intro paragraph and the closing production list item. The figure is omitted but its caption is included, which is acceptable. The reading order is correct. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption ('Rivara algorithm of refinement, step by step.') is placed after the section 3 text. On the page it comes right after the figure and before the 'Figure 8 presents derivation...' paragraph.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with the truncated fragment 'within their re'. The page's last line ends at 'within their', so 're' is spurious.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The bullets for the end of the GT1 item, GT2, GT3 and GT4 match the page text. The section heading and paragraph are present. Two problems: (1) The Figure 2 caption is on the page between the figure and the 'Figure 8 presents...' paragraph. The extraction puts it at the very end, after the section 3 text, which breaks the reading order. (2) The page's last line ends with 'within their', but the extraction ends with 'within their re', which adds a fragment that isn't on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The body paragraph under the heading is missing: 'To develop numerical simulations using (4), we discretize in space using the Finite Element method and use the generalized alpha scheme [27] to perform time stepping. After integration by parts and application of'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The heading '4 Numerical scheme' is placed before the figure captions. On the page it comes after the figures and Figure 9's caption, directly before its paragraph."
+        }
+      ],
+      "analysis": "The page has Figures 8 and 9 with their captions, then the heading '4 Numerical scheme', then a body paragraph that starts 'To develop numerical simulations using (4), we discretize in space using the Finite Element method and use the generalized alpha scheme [27] to perform time stepping. After integration by parts and application of'. The extraction has the heading and the two captions, but it omits the body paragraph. It also puts the heading before the captions, whereas the page shows it after Figure 9. The heading is therefore out of reading order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a bullet list and two paragraphs about solver time, step update, file output, Figures 29-32, speedup and efficiency. None of this text is on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading is given as '## 7', but the page shows '9 Computer Code Availability'. The number and title are wrong."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The body text under the heading is missing. This includes the NEED dam break simulation / tsunami-europe / FEniCS paragraph, the fenicsproject.org URL, the Python 3.10 requirements paragraph, and the github.com/marcinlos/tsunami-europe URL."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure captions are placed after the spurious text and the wrong heading. On the page they come before the section heading, so the order does not match."
+        }
+      ],
+      "analysis": "The page shows Figures 19 and 20 with captions, a section heading '9 Computer Code Availability', and a paragraph about the tsunami-europe script with two URLs. The extraction instead contains text about solver, step update and file output, then execution times, Figures 29–32, and speedup and efficiency. None of that appears on this page. It also gives the heading as '## 7' where the page shows '9 Computer Code Availability'. Only the two figure captions match the page. The whole Computer Code Availability section, with its paragraphs and URLs, is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The 'Conclusions' heading and its three paragraphs (NEED damage, graph transformation model simulation, conclusions) are not on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The '## 8' heading is not on the page and is marked up as a heading.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The body text below the figures is missing. This covers 'under MIT License, with a brief instruction.', the paragraph about the tsunami-europe-mesh script by Paweł Maczuga and Albert Oliver-Serra, the Julia code paragraph, the two GitHub URLs, and the 'This library implements the Graph Grammar...' text.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure captions are in the wrong order. Figure 22 appears before Figure 21, but the page shows Figure 21 first.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has two figures with captions (Figures 21 and 22). Below them is body text about the MIT License, the mesh script, the Julia code, and two repository URLs. The page number is 17. The extraction does not match this. It contains a 'Conclusions' section with three paragraphs and a heading '## 8' that appear nowhere on the page. It leaves out all the body text under the figures. It also puts the captions in the wrong order, with Figure 22 before Figure 21.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An Acknowledgements heading and paragraph appear in the extraction but not on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The body text at the bottom of the page is missing: 'ating and refining a mesh.', the TerrainGraphs.jl URL, the paragraph beginning 'This library implements the mesh generation of terrains...', and 'Please note that the software code is available under the MIT license'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The captions are in the wrong order. Figure 24 comes before Figure 23 in the extraction, but on the page Figure 23 is first."
+        }
+      ],
+      "analysis": "The page shows Figure 23 and Figure 24 with captions, followed by body text: 'ating and refining a mesh.', a URL, a paragraph about the library, and 'Please note that the software code is available under the MIT license'. The extraction contains an Acknowledgements section that does not appear on this page, so that is spurious. It leaves out the body text at the bottom of the page. It also lists Figure 24 before Figure 23, which reverses the page order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a '9 Computer Code Availability' section, with text about the tsunami-europe script, FEniCS, meshio, and two URLs. None of this is on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Stray characters '.' and 'u' appear in the extraction and are not on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The References heading and all three reference entries ([1] Groeskamp & Kjellsson BAMS 2020, [2] Europhysics News 2021, [3] AMS 2020) are missing."
+        }
+      ],
+      "analysis": "The page has two figures with captions (Figures 25 and 26), then a References heading with three entries, and page number 19. The extraction does not match this. It contains a section '9 Computer Code Availability' with paragraphs about the script, a GitHub URL and a FEniCS URL. None of that appears on this page. It also has stray '.' and 'u' characters. The captions are present. The References heading and all three reference entries are missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph text from 'nder MIT License...' through 'API for genera' does not appear on the page. It is hallucinated or taken from another page, and it is truncated."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference list entries [4] Church & White, [5] Levermann et al., and [6] DeConto & Pollard are missing from the extraction."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The caption for Figure 28 comes before the caption for Figure 27, but the page shows Figure 27 first."
+        }
+      ],
+      "analysis": "The page shows two figures (27 and 28) with captions, followed by three references [4]-[6] and the page number 20. The extraction contains none of that page's references. It instead has a block of prose (about the MIT License, the tsunami-europe-mesh script, Julia and MeshGraphs.jl) that is not on this page. The captions are also in reverse order, with Figure 28 before Figure 27.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Text paragraph ('ting and refining a mesh.', the GitHub URL, the description of TerrainGraphs.jl, and the MIT license note) does not appear on this page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Stray heading '## R' is not on the page. It is probably a truncated 'References' heading.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference entries [7] (Edwards et al., Nature 566 (2019) 58–64) and [8] (Jevrejeva et al., Environmental Research Letters 9 (2016) 104008) are missing.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "Captions are in the wrong order: Figure 30's caption comes before Figure 29's, but the page shows Figure 29 first.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has Figure 29 (a plot) with its caption, then Figure 30 (a plot) with its caption, then references [7] and [8], then page number 21. The extraction begins with a paragraph about mesh generation, a GitHub URL and an MIT license note. None of that is on this page. It also has a stray '## R' heading, which is not on the page either. The captions are in the wrong order, with Figure 30 before Figure 29. References [7] and [8] are missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains references [1]-[4] (Groeskamp, Kjellsson, Church...) and an 'eferences' heading. None of these appear on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "References [9] (Kopp et al., Earth's Future) and [10] (Bars et al., Environmental Research Letters) are on the page but missing from the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction begins with a truncated 'eferences' heading and ends reference [4] mid-word ('Sea-le')."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The reference text comes before the figure captions. On the page, the figures and captions come first and the references follow."
+        }
+      ],
+      "analysis": "The page shows Figures 31 and 32 with their captions, followed by references [9] and [10] and page number 22. The extraction instead contains a references list for [1]-[4], truncated at 'Sea-le', which does not appear on this page. It omits the actual references [9] and [10]. The 'eferences' heading is also truncated and does not appear on the page. The figure captions are present, but they come after the spurious references, so the order is wrong.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction has text that is not on the page: a fragment about sea-level rise (Surveys in Geophysics), reference [5] (Levermann et al.) and reference [6] (DeConto, Pollard)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "All references [11] to [29] on the page are missing. These include Carrier, Cho, Ryszka, Grabska, Paszyńska, Rivara, Kanoglu, Maczuga, Tan, Pelinovsky, Chung, Grieman and the URLs."
+        }
+      ],
+      "analysis": "The page is a reference list with entries [11] to [29] and the page number 23. The extraction does not match it. It contains text from a different page: the end of a sea-level-rise reference, then references [5] and [6] on sea-level commitment and Antarctica. None of that text is on this page. All of the page's real references, [11] to [29], are missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains references [7] through [29], which are not on this page. The page shows only reference [30]. This is a large amount of spurious content, probably from other pages."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In reference [30], diacritics are lost: 'Podsiadlo' for 'Podsiadło', 'Paszynska' for 'Paszyńska', and 'Paszynski' for 'Paszyński'."
+        }
+      ],
+      "analysis": "The page contains only reference [30] (Podsiadło et al.) plus page number 24. The extraction includes references [7] through [30], so refs [7]-[29] are not on the page. Reference [30] itself is present, though diacritics are dropped (Podsiadlo vs Podsiadło, Paszynska vs Paszyńska, Paszynski vs Paszyński) and the page range uses a hyphen instead of an en dash.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 24,
+    "extracted": 14,
+    "not_extracted": 10
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 12,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

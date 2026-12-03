@@ -1,0 +1,17 @@
+## 4 Numerical Results
+
+In this section, we present a simulation study of several systems, along with an application to a real data set. These analyses demonstrate the strong performance of the FA-LR-IS algorithm compared to the supervised learning methods mentioned above.
+
+### 4.1 Simulations
+
+To evaluate our procedure, we conducted a simulation study with systems based on different configurations. Many scientific fields involve static or dynamic systems composed of multiple components, which can be grouped into distinct, interacting blocks. We assume that the system’s structural logic can be represented using a block diagram. Figure 4 presents a graphical representation of the four cases analyzed in this section.
+
+The data for each case have been generated as follows. We simulate 500 samples with size _n_=125. Let _p_ denote the number of components of the system, then _p_=9_,_10_,_15_,_25 respectively, in our examples. The data consists of a matrix with _p_+1 columns. The first _p_ columns report the state of the components _X_<sub>1</sub>_,X_<sub>2</sub>_,...,X<sub>p</sub>_ where each \(X_k\in[0,1]\), _k_=1_,...,p_; while the _p_+1 column refers to the state of system _Y_ , which takes value 1 if the system is in operation and 0 otherwise. Then the components are combined in blocks, denoted as _F<sub>j</sub>_, for _j_=1_,_2_,_3. for example, in System 1. We assume that \(cor(X_k,X_{k^\prime})=0.9\) if components _k_ and \(k'\) are disposed in the same block _F_; and \(cor(X_k,X_{k^\prime})=0\) otherwise. This point is considered in Figure 4, where the blocks of dependent components have been highlighted using dashed lines.
+
+The state of the system is simulated considering a latent variable that is not directly observed and is assumed to be \(Y\rightarrow N(\Phi(\text{\textbf{X}}),\sigma)\), with **X**=(_X_<sub>1</sub>_,X_<sub>2</sub>_,...,X<sub>p</sub>_) being a particular configuration of the state vector. We fix \(\sigma=0.2\) and finally, the information about the state of system _Y_ is simulated from a Binomial distribution with event probability given by _R_(**x**)=_P_(_Y\>y_<sub>0</sub>), with _y_<sub>0</sub>=0_._5.
+
+The structure function of each model is given in the following.
+
+• **System 1.** We consider a series-parallel system with _p_=9 components, as shown in Figure 4 (top plot). The system is composed of three blocks connected in series. The first two blocks are arranged in parallel and have three and four components,
+
+17

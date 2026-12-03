@@ -1,0 +1,35 @@
+_For all \(t\), let \(V_{t}(X)\) and \(V^{n}_{t}(X^{n})\) be given by (3) and (4) with \(\varphi_{t}\) and \(\varphi^{n}_{t}\) given by either (8) and_
+
+\[\varphi^{n}_{t}(Y)=\frac{1}{1+\eta_{t}}\operatorname{E}[Y\mid \mathcal{F}^{n}_{t}]+\frac{\eta_{t}}{1+\eta_{t}}\rho(-Y\mid\mathcal{F}^{n}_{t} ),\quad\eta_{t}\in\mathbb{R}_{+},\] (17)
+
+_or by (11) and_
+
+(18)
+
+_or by (14) and_
+
+\[\varphi^{n}_{t}(Y)=\rho(-Y\mid\mathcal{F}^{n}_{t})-\operatorname{ E}\Big{[}\big{(}(\rho(-Y\mid\mathcal{F}^{n}_{t})-Y)^{+}\big{)}^{\beta_{t}}\mid \mathcal{F}^{n}_{t}\Big{]}^{1/\beta_{t}},\quad\beta_{t}\in(0,1],\] (19)
+
+_where \(\mathcal{F}_{t}=\sigma((X,Y)_{\leq t})\) and \(\mathcal{F}^{n}_{t}=\sigma((X^{n},Y^{n})_{\leq t})\), and where \(\rho(-Y\mid\mathcal{F}_{t})\) and \(\rho(-Y\mid\mathcal{F}^{n}_{t})\) are of the form (2). Then \(\lim_{n\to\infty}V^{n}_{0}(X^{n})=V_{0}(X)\), where_
+
+\[V_{0}(X)=\operatorname{E}\bigg{[}\sum_{t=1}^{T}X_{t}\bigg{]}+ \sum_{t=1}^{T}\varphi_{t-1}(\varepsilon_{t})\bigg{(}\operatorname{Var}\bigg{(} \sum_{u=t}^{T}X_{u}\mid(X,Y)_{\leq t-1}\bigg{)}-\operatorname{Var}\bigg{(}\sum _{u=t}^{T}X_{u}\mid(X,Y)_{\leq t}\bigg{)}\bigg{)}^{1/2},\] (20)
+
+_where \(\varepsilon_{t}\) is standard normally distributed and independent of \(\mathcal{F}_{t-1}\)._
+
+**Remark 1**.: _Notice that the conditional variances in (20) are nonrandom since the (joint) distribution of \((X,Y)\) is Gaussian. Notice also \(\mathcal{F}_{t}=\sigma((X,Y)_{\leq t})\) generates the natural filtration of \(X\) if \(Y\) is chosen as nonrandom (a degenerate Gaussian process). We emphasize that if the \(\eta_{t}\) in (8) and (11) do not depend on \(t\), and similarly if the \(\beta_{t}\) in (19) do not depend on \(t\), then \(\varphi_{t-1}(\varepsilon_{t})=\varphi_{0}(\varepsilon_{1})\) in (20) does not depend on \(t\)._
+
+**Remark 2**.: _Joint weak convergence \(\mathcal{L}(X^{n},Y^{n})\stackrel{{ w}}{{\to}}\mathcal{L}(X,Y)\) as \(n\to\infty\) does not imply conditional weak convergence such as the convergence in (15). A counterexample as well as sufficient conditions for conditional weak convergence are presented in [13]._
+
+**Remark 3**.: _For \(\varepsilon\) is standard normally distributed and independent of \(\mathcal{F}_{t-1}\),_
+
+\[\operatorname{V@R}_{u}(\varepsilon\mid\mathcal{F}_{t-1})=\Phi^{-1 }(1-u),\quad\operatorname{AV@R}_{u}(\varepsilon\mid\mathcal{F}_{t-1})=\frac{1} {u}\varphi\left(\Phi^{-1}(1-u)\right),\]
+
+_where \(\varphi\) and \(\Phi\) here denote the standard normal density and distribution function, respectively. Hence, with \(\rho_{0}(\varepsilon)\) denoting either \(\operatorname{V@R}_{u}(\varepsilon\mid\mathcal{F}_{t-1})\) or \(\operatorname{AV@R}_{u}(\varepsilon\mid\mathcal{F}_{t-1})\) with values above that do not depend on \(t\), we get_
+
+\[\varphi_{t-1}(\varepsilon)=\frac{\eta_{t-1}}{1+\eta_{t-1}}\rho_{0}(\varepsilon)\]
+
+_in the case of (8), and_
+
+\[\varphi_{t-1}(\varepsilon)=\rho_{0}(\varepsilon)-\frac{1}{1+\eta_ {t-1}}\Big{(}\rho_{0}(\varepsilon)\Phi(\rho_{0}(\varepsilon))+\varphi(\rho_{0} (\varepsilon))\Big{)}\leq\frac{\eta_{t-1}}{1+\eta_{t-1}}\rho_{0}(\varepsilon)\]
+
+_in the case of (11). In case of (14), the expectation \(\operatorname{E}[((\rho_{0}(\varepsilon)-\varepsilon)^{+})^{\beta_{t-1}}]\) has to be computed numerically in order to compute \(\varphi_{t-1}(\varepsilon)\)

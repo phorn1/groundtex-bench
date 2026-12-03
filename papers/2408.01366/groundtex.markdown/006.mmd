@@ -1,0 +1,23 @@
+score on the nearest stage, achieving a soft constraint effect. The loss for the gate net $\mathcal{L}_{gate}$ on the $i$-th sample is as follows:
+
+$$\begin{gathered} \mathcal{L}_{gate,i} = \sum_{j=1}^S (w_i^j\cdot g_i^j), \ j \in\{ 1,2,...,S \}, \\ w_i^j = \left\{ \begin{array}{ll} 0, & (s_i = j) \ or \ (\exists k,\ |k-i| \leq\gamma,\ s_i \ne s_k) , \\ 1, & otherwise, \end{array} \right. \\ \end{gathered}$$
+
+where $k$ indicates a nearby sample in the same trajectory, $s_i$ and $s_k$ represent stage labels and $\gamma$ is a hyper-parameter used to determine the range near the stage boundaries. This soft constraint allows for smoother variations in the predicted stage scores.
+
+Dynamic Fusion Module. Due to variations in modality importance across different stages and the minor importance changes within a stage, we aim for the model to dynamically select the modalities of interest based on the fine-grained state within the current stage. We use the state token with stage information $z^{*}_t$ as query, and the feature tokens $\mathbf{f}_t$ as key and value for cross-attention [17]. This mechanism dynamically allocates attention scores to feature tokens based on the state token $z^{*}_t$, thereby achieving dynamic multi-sensory fusion over time. It also contributes to a more stable multi-sensory fusion, as the anchor $z^{stage}_t$ changes minimally within a stage. The features from all modalities are integrated into a fusion token $z^{fus}_t$ based on the current stage’s requirements. Finally, the fusion token $z^{fus}_t$ is fed into an MLP to predict the next action $a_t$.
+
+In order to prevent the model from simply memorizing the actions corresponding to attention score patterns, we also introduce random attention blur mechanism. For each input, we replace the attention scores on feature tokens with the same average value $\frac{1}{M\times T}$ with a probability $p$. We encourage the model to simultaneously learn both stage information and feature information in the fusion token.
+
+The loss during training consists of two components: the classification loss for action prediction $\mathcal{L}_{cls}$ and the penalty on the scores of the gate network $\mathcal{L}_{gate}$. The total training loss $\mathcal{L}$ is as follows:
+
+$$\begin{gathered} \mathcal{L} = \mathcal{L}_{cls} + \lambda\mathcal{L}_{gate}, \end{gathered}$$
+
+where $\lambda$ is a hyper-parameter to control the intensity of the score penalty.
+
+## 4 Experiments
+
+In this section, we explore the answers to the following questions through experiments: (Q1) Compared to previous methods, how much performance improvement does stage-guided dynamic multi-sensory fusion provide? (Q2) Why is stage-based dynamic fusion superior to fusion based solely on the input itself? How does stage comprehension help? (Q3) Can stage-guided dynamic fusion maintain its advantage over static fusion in out-of-distribution settings?
+
+### 4.1 Task Setup
+
+Pouring. For the pouring task, the robot needs to pour tiny steel beads of specific quality from the cylinder in the hand into another cylinder. This task consists of four stages [44]: 1) Aligning, where the robot needs to move a graduated cylinder containing beads and align it with the target cylinder, 2) Start Pouring, where the robot rotates the end effector to pour out the beads at an appropriate speed, 3) Holding Still, where the robot maintains its posture to continue pouring out beads steadily, and 4) End Pouring, where the robot rotates the end effector at the appropriate time to stop the flow of beads. The initial mass of the beads is 90g/120g, while the target mass for pouring out is 40g/60g, both indicated by prompts. We use audio, vision (RGB) and touch modalities in this task.

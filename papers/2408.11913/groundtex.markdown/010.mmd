@@ -1,0 +1,25 @@
+We use the unnormalized Laplacian network distance, denoted by $d_{L}$, as $d$ [24, 25]. The Laplacian matrix $L(t)$ of the tie-decay network at time $t$ is defined as $L(t)\equiv\tilde{D}(t)-B(t)$, where $\tilde{D}(t)$ is the diagonal matrix whose $i$th diagonal entry is $\displaystyle\sum_{j=1}^{N}b_{ij}(t)$. We obtain
+
+$$d_{L}\left(B(t_\ell), B(t_{\ell'})\right) = \sqrt{\sum_{k'=1}^{N}\left[\rho_{k'}(L(t_\ell))-\rho_{k'}(L(t_{\ell'}))\right]^2},$$
+
+where $\rho_{k'}$ is the $k'$th smallest eigenvalue of the matrix in the argument [45–47]. One can replace $\sum_{k'=1}^{N}$ by $\sum_{k'=2}^N$ in Eq. (40) because the smallest eigenvalue of a Laplacian matrix is always $0$.
+
+#### 3.2.3 Goodness of embedding
+
+We evaluate the goodness of network embedding using two criteria. The first criterion stands on the fact that the MDS preserves the pairwise distances between the points in $S$ in the Euclidean space if and only if matrix $D = -\frac{1}{2}H_n\Delta H_n$ is positive semi-definite [48, 49]. Therefore, as goodness of fit, we use the ratio of the $\omega$ largest positive eigenvalues over the sum of the absolute values of all eigenvalues [50], i.e.,
+
+$$g = \frac{\displaystyle\sum_{\ell=1}^{\omega} \lambda_\ell}{\displaystyle\sum_{\ell'=1}^{n}\left|\lambda_{\ell'}\right|},$$
+
+where $\lambda_1 >\cdots> \lambda_n$ are the eigenvalues of $D$, and we have assumed that $D$ possesses at least $\omega$ positive eigenvalues. Index $g$ ranges from $0$ to $1$. A larger $g$ value suggests better embedding.
+
+The second criterion is the normalized stress function [50, 51] defined by
+
+$$\theta= \sqrt{\frac{\displaystyle\sum_{\ell=1}^{n}\sum_{\ell'=1}^{\ell-1} \left[d(x_{\ell'},x_{\ell}) - \left|\psi(x_{\ell'})-\psi(x_\ell)\right|_2\right]^2}{\displaystyle\sum_{\ell=1}^{n}\sum_{\ell'=1}^{\ell-1}d^2(x_{\ell'},x_{\ell})}},$$
+
+where $\left|\psi(x_{\ell'})-\psi(x_\ell)\right|_2$ is the Euclidean distance in $\mathbb{R}^{\omega}$. One obtains a smaller $\theta$ if the embedding better preserves the distance between pairs of data points in the original space. A guideline of acceptable $\theta$ values is $\theta< 0.15$ [51].
+
+#### 3.2.4 Results
+
+We show in Figs. 2(a) and 2(b) the trajectories of Primary School network for each of the two days in the two-dimensional embedding space with the use of the spline tie-decay network. We set $\alpha= 10^{-2}$, $h=60$, and $k=1$ in this figure and Fig. 3. As expected, the embedded trajectories do not abruptly change as new contact events arrive. This is not the case for the trajectories in the case of the exponential tie-decay network, which we show in Figs. 2(c) and 2(d) for each of the two days. We remark that Figs. 2(c) and 2(d) replicate Figs. 3(a) and 3(b), respectively, in our previous article [24].
+
+In Figs. 2(a) and 2(b), the segments of the trajectory during the morning break (around the points labeled 10:30 AM) and the lunch break (around the points labeled 12 PM to 2 PM) inhabit in the second quadrant and the fourth quadrant, respectively. The segments of the trajectories during these breaks are relatively distinguishable from those for the rest of the day. This feature is shared by the trajectories with the exponential tie-decay network (see Figs. 2(c) and 2(d)).

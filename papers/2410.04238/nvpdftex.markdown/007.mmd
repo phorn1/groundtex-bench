@@ -1,0 +1,13 @@
+Loss functions are critical in the training and validation stages, as they minimize the difference between the system state predicted by the model and the actual state, allowing for correct fit of the model parameters, i.e., weights and biases. For regression problems, the mean square error is typically used, while binary cross-entropy is an appropriate cost function for binary classification problems.
+
+## 2.2 K-Nearest Neighbors
+
+The K-Nearest Neighbors (KNN) algorithm is a supervised learning technique commonly used in classification and regression problems. In the context of reliability, KNN can be applied to make predictions related to the probability of failure or lifetime of a system based on historical data of similar failures. An example would be the prediction of the remaining lifetime of electronic devices under accelerated stress conditions, where machine learning models such as KNN are used to estimate the reliability of electronic components with high levels of accuracy (21).
+
+Using KNN, a system is classified based on data from other similar systems (neighbors). If a majority of the nearby neighbors have failed under similar conditions, the algorithm predicts that the system is also at risk of failure. The aim is to assign an unclassified point **x**, i.e., a given configuration of component states, to the class state of the system represented by a majority of its _K_-nearest neighbors. To do this, the distance between the point of interest **x** and each point **x**_<sub>i</sub>_ in the data set, _d_(**x**_,_**x**_<sub>i</sub>_) is calculated. The _K_ nearest neighbors are selected, that is, those points that minimize the distance _d_(**x**_,_**x**_<sub>i</sub>_). Finally, the majority class of the state of the system is determined among the nearest neighbors; the system state, \(\hat{Y}\in Y\) , for point **x** will be the one that appears most frequently among the _K_ neighbors.
+
+The choice of the parameter _K_ has a significant influence on the performance of the model (22; 23; 24). The importance of normalizing the data is also highlighted since the KNN algorithm is sensitive to the scale of the variables. This algorithm is simple to implement and easy to understand (25), but it can have a high computational cost if working with large datasets due to the calculation of distances.
+
+To choose the parameter _K_ correctly, there are several alternatives, such as opting for
+
+7

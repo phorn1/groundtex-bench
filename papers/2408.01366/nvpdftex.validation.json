@@ -1,0 +1,272 @@
+{
+  "markdown": "out/papers/2408.01366/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 1,
+    "wrong_text": 20,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The email address 'xuelong_li@ieee.org' is written with a backslash escape inside a code span ('xuelong\\_li'). The backslash would show as literal text, which the page does not have."
+        }
+      ],
+      "analysis": "The extraction matches the page's title, authors, affiliations, abstract, keywords, introduction paragraphs, footnote and conference line, in the right order. The one discrepancy is the email address. It is written as `xuelong\\_li@ieee.org` inside a code span, where the backslash is not an escape, so it would render literally as 'xuelong\\_li'. The page shows 'xuelong_li'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image. The caption, all body paragraphs, the three bullets, the closing paragraph and the page number match the page text. The words \"uni-model\" (in the caption) and \"break out\" are on the page as written. The hyphenation \"adjust-ments\" is correctly joined. Emphasis and bold match the page. The figure is represented by a placeholder, which is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphen artifact: 'attention- based fusion methods' has a stray space. The page reads 'attention-based'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphen artifact: 'coarse- to-fine task stage understanding' has a stray space. The page reads 'coarse-to-fine'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's text, headings, section order and citations closely. Two line-break hyphenations were left in as spaced hyphens: 'attention- based' (the page shows 'attention-based') and 'coarse- to-fine' (the page shows 'coarse-to-fine'). The equation is rendered reasonably, though the 'Statet_1' labels lose their spacing and italic styling, which is minor. Nothing is missing, and no spurious content or reading-order problems were found.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page text in every paragraph and in reading order. That covers the figure caption, the Modality Temporality paragraph, the section 3.2 heading and paragraphs, the Feature Extractor paragraph and the State Tokenizer paragraph. The math is rendered correctly. The graphic is represented by a placeholder, which is allowed. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the page image with the extraction paragraph by paragraph. The text, equations (2) to (5), the bold headings, the emphasis, the order and the page number all match the page. The L_gate and L_cls mentions are written as plain text with subscript markup instead of LaTeX, but they read the same as on the page. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifact: \"multi- sensory\" should be \"multi-sensory\" (stray space left after the hyphen)."
+        }
+      ],
+      "analysis": "The extraction matches the page in section headings, paragraphs, the figure caption, stage lists, numbers and citations. The one flaw is in the Q1 question. The page breaks \"multi-sensory\" across a line, and the extraction renders it as \"multi- sensory\", which leaves a stray space after the line-break hyphen. Figure content is represented by a placeholder, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Tables 2 and 3 are rendered as garbled inline LaTeX \\text blobs, not tables. Rows and columns are lost, cells are merged, there are stray \\pm\\pm\\pm\\pm sequences, and the bold markup is unbalanced."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Table 2 content, Table 3 content and both captions are repeated two to three times in the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Caption text is interleaved with table cell content, for example 'Q2). ... Method Overall MS-Bot 3.88). ...' and 'Table 3: ... (Q3} Table 3: ...'. This produces garbled text and broken captions."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Table 3 header structure (Pouring/Color and Insertion/Color/Mess grouping) is flattened into 'Method Pouring Insertion Color Color Mess'."
+        }
+      ],
+      "analysis": "The body text (paragraphs, section 4.5 heading, conclusion, limitations, page number) matches the page. The table region of the extraction is badly broken. Tables 2 and 3 are not real tables. They appear as garbled LaTeX \\text blobs with stray \\pm\\pm\\pm\\pm, unbalanced bold markup and merged cells. The same table content and captions are repeated two to three times, which is spurious duplication. The captions are fused into the table text, with a stray '(Q2). ... MS-Bot 3.88)' fragment. The column structure (Pouring Color, Insertion Color/Mess) is lost.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [10] has a stray space after the hyphen, 'Dulac- Arnold'. The name is 'Dulac-Arnold', and the space is a leftover from the line break.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [13] has a stray space after the hyphen, 'pre- training'. The word is 'pre-training', and the space is a leftover from the line break.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page: the Acknowledgments text, all 16 references, the italics for venues, the URLs and the page number are all present and in order. Two line-break artifacts remain. Reference [10] has 'Dulac- Arnold', but the page shows 'Dulac-Arnold' broken across lines. Reference [13] has 'pre- training', but the page shows 'pre-training' broken across lines. The extraction handled 'Web- site' and 'trans- former' correctly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [22]: 'pre- trained' has a stray space left over from the line break. The page reads 'pre-trained'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [24]: the page range is '10608- 10615', with a stray space from the line break. The page reads '10608–10615'."
+        }
+      ],
+      "analysis": "All references [17]–[32] and the page number are present, in order, and the italics match the page. Two line-break artifacts remain. In [22], 'pre-' at a line end is rendered 'pre- trained', with a stray space. In [24], the page range '10608–10615' is rendered '10608- 10615', also with a stray space. The en dashes in page ranges appear as hyphens, which is a minor difference and not worth reporting.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Page range in [33] is rendered 'pages 10045- 10051', with a hyphen and a space. The page shows an en dash with no space, '10045–10051'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "[36] has 'Computer Vision- ECCV 2020'. The page shows 'Computer Vision–ECCV' with no space."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "[37] has 'Audio- visual navigation'. The space after the hyphen is a line-break artifact; the page shows 'Audio-visual'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "[46] has 'long- horizon'. The space after the hyphen is a line-break artifact; the page shows 'long-horizon'."
+        }
+      ],
+      "analysis": "The extraction has all 15 references ([33]–[47]) in the correct order, with the right authors, titles, venues and numbers, and the page number 11. Line-break hyphens in 'Process-ing', 'Engineer-ing' and 'sys-tems' are correctly rejoined. Several spots have stray spaces after hyphens. In [33], 'pages 10045- 10051' is a page range that the page prints as 10045–10051 with an en dash. In [36], 'Computer Vision- ECCV' should be 'Vision–ECCV'. In [37], 'Audio- visual' is a space inserted into a hyphenated compound that only wraps across a line on the page. In [46], 'long- horizon' has the same problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In reference [62] the page range is rendered \"1735- 1780\". It keeps a space left over from the line break, and the en dash became a hyphen. It should read \"1735-1780\"."
+        }
+      ],
+      "analysis": "All 16 references (48-63) and the page number appear in order with matching authors, titles, venues, volumes, pages and years. Italics for venue names are preserved. The one discrepancy is in [62]. The page shows the page range \"1735–\" breaking across a line before \"1780\". The extraction renders this as \"1735- 1780\", with a hyphen and a stray space, instead of the continuous range \"1735-1780\".",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In reference [67], the URL contains a spurious space after 'news/' (a line-break artifact), so the URL reads incorrectly."
+        }
+      ],
+      "analysis": "The page has six references, [64] to [69], and the page number 13. The extraction has all six in order, with the right authors, titles, venues, pages and years. Italics match the page. The one problem is in [67]. The URL is written as `https://www.anthropic.com/news/ claude-3-5-sonnet`, with a space after 'news/'. That space comes from the line break on the page and is not part of the URL.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "The extraction matches the page text closely. This covers the heading, section A, A.1, the figure caption, Setup Details, Robot Action Space, Stage Division, A.2, and the truncated final sentence. The figure is replaced by a placeholder, which is allowed. The math notation is fine. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "The extraction matches the page text: the Figure 6 caption, the continuing paragraph, the Robot Action Space and Stage Division paragraphs, section A.3, section B, and the page number. The figure appears as a placeholder, which is acceptable. The headings, math, and reading order all agree with the page. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "The extraction matches the page. It includes the three Figure 7 subfigure labels and the caption, the continuing paragraph about training and the action history, the section C heading, the Figure 8 caption, and the two closing paragraphs. The text, the math, and the order all agree with the page. The extraction has a graphics placeholder for Figure 8 and omits that figure's inner text, which is optional content. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "The body text, the section heading and the figure caption all match the page. The figure's internal text (the user prompt and the LLM response) is replaced by a graphics placeholder, which is acceptable. The page number is present. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Numbers contain spurious underscores: '95_._68%', '99_._65%', and '(0_._0∼1_._0)' instead of 95.68%, 99.65%, 0.0∼1.0."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Line-break artifact 'self- attention' with a stray space; the page reads 'self-attention'."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, headings, table, caption and reading order. The table values and bolding match the page. Three defects appear. The numbers 95.68%, 99.65% and the range 0.0∼1.0 are rendered with stray underscores (95_._68%, 99_._65%, 0_._0∼1_._0). The page shows these as plain numbers. Also, 'self- attention' has a leftover line-break hyphen and space where the page reads 'self-attention'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "The extraction has a placeholder for the figure, which is acceptable. It reproduces the caption faithfully, including the original 'an target' wording and the bold title. It also reproduces the body paragraph in full and in order, and includes the page number. I found no missing or spurious content and no reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "The extraction contains the Figure 11 caption, the body paragraph, the section G heading, and the section G paragraph. All of that text matches the page. The figure is represented only by a graphics placeholder, which is acceptable. The text inside the figure (the user prompt and the LLM response) is omitted, but graphic content is optional. The reading order is correct and the heading is marked up as a heading. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "The extraction matches the page. Both figures with their sub-captions and captions are present. The body text paragraph, the section H heading, the section H paragraph and the page number all appear in the right order. I found no wording differences, missing text, or spurious text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "I compared the page with the extraction. The three tables (Tables 5, 6 and 7), their captions, the continuing paragraph, the Section I and Section J headings and the body text all match the page. The values and reading order are correct. The bold entries are written as **13/15** inside a LaTeX tabular, which is a minor notation quirk and not a content error. The final line ends mid-word ('MS-'), as it does on the page. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The math expression \"p > 0.3\" is garbled as \"(_p\\>_0_._3\", with broken italic markup and an escaped '>'. The page shows italic p, then \"> 0.3\" in plain text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifacts leave a stray space: \"multi- sensor fusion\", \"multi- sensory large foundation model\", and \"multi- sensory fusion architecture\" appear where the page has \"multi-sensor\" or \"multi-sensory\"."
+        }
+      ],
+      "analysis": "The text content matches the page in order: the opening paragraph, the heading, the intro sentence, and the six bold-lead paragraphs. Two problems are in the markup. First, the math \"p > 0.3\" is rendered as \"(_p\\>_0_._3\", which has broken italics and underscores around the digits and decimal point. Second, line-break hyphenation was left as \"multi- sensor\" (twice) and \"multi- sensory\" (twice), each with a stray space. On the page these are \"multi-sensor\" and \"multi-sensory\", split across lines.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 24,
+    "extracted": 22,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 11,
+    "flagged": 11,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

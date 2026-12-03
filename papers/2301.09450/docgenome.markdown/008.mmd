@@ -1,0 +1,61 @@
+
+As stated in Theorem \ref{thm:convergentvaluations}, the result holds when $\phi_t$ and $\phi^n_t$ are given by \eqref{eq:phiCoCnoLL} and \eqref{eq:phiCoCnoLL_n}. However, the theorem is actually proven for mappings of a more general kind, namely, for $\lambda_t\in [0,1]$ and $\mu^1_t,\mu^2_t\in \calP([0,1])'$, the mappings $\phi_t : L^1(\calF_{T})\to L^1(\calF_{t})$, $\phi^n_t : L^1(\calF^n_{T})\to L^1(\calF^n_{t})$  given by \eqref{eq:phialtmapping} and \eqref{eq:phinaltmapping} below:    
+
+
+\begin{align}
+\phi_t(Y)&=\lambda_t\int F^{-1}_{Y \mid \calF_t}(p)\mu_t^1(dp)+(1-\lambda_t)\int F^{-1}_{-Y \mid \calF_t}(p)\mu_t^2(dp), \label{eq:phialtmapping}\\
+\phi^n_t(Y)&=\lambda_t\int F^{-1}_{Y \mid \calF^n_t}(p)\mu_t^1(dp)+(1-\lambda_t)\int F^{-1}_{-Y \mid \calF^n_t}(p)\mu_t^2(dp).   \label{eq:phinaltmapping}
+\end{align}
+
+
+Note that \eqref{eq:phiCoCnoLL} and \eqref{eq:phiCoCnoLL_n} correspond to $\mu_t^1(dp)=dp$ and $\lambda_t=(1+\eta_t)^{-1}$. 
+
+
+
+Both \eqref{eq:phiCoCLL}, \eqref{eq:phiCoCLL_n} and \eqref{eq:phiPULL}, \eqref{eq:phiPULL_n} are special cases of 
+
+
+\begin{align}
+\phi_t(Y)&=\rho(-Y\mid \calF_t)-\gamma_t\E\Big[\big((\rho(-Y\mid\calF_t)-Y)^{+}\big)^{\beta_t}\mid\calF_t\Big]^{1/\beta_t}, \label{eq:phiPULLgen}\\
+\phi^n_t(Y)&=\rho(-Y\mid \calF^n_t)-\gamma_t\E\Big[\big((\rho(-Y\mid\calF^n_t)-Y)^{+}\big)^{\beta_t}\mid\calF^n_t\Big]^{1/\beta_t}, \label{eq:phiPULLgen_n}
+\end{align}
+
+
+as seen by choosing $(\gamma_t,\beta_t)=((1+\eta_t)^{-1},1)$ in case of   \eqref{eq:phiCoCLL}, \eqref{eq:phiCoCLL_n}, and $\gamma_t=1$ in case of \eqref{eq:phiPULL}, \eqref{eq:phiPULL_n}.  
+
+
+Our next result shows convergence of multi-period values in the case of where the one period valuation mapping is defined as a sum of a conditional expectation and a constant times a conditional standard deviation. 
+Let $c_t \in \R_+$ and
+$\phi_t : L^2(\calF_{T})\to L^2(\calF_{t})$, $\phi^n_t : L^2(\calF^n_{T})\to L^2(\calF^n_{t})$ be given by
+
+
+\begin{align}
+\phi_t(Y)&=\E \big[Y \mid \calF_t \big] + c_t \var \big[Y \mid \calF_t \big]^{1/2}, \label{eq:phimappingII} \\
+\phi^n_t(Y)&=\E \big[Y \mid \calF^n_t \big] + c_t \var \big[Y \mid \calF^n_t \big]^{1/2}. \label{eq:phinmappingII} 
+\end{align}
+
+
+$(V_t(X))_{t=0}^T$ and $(V^n_t(X^n))_{t=0}^T$ are defined backward recursively by \eqref{eq:VtVal} and \eqref{eq:VntVal}, and \eqref{eq:phitab} and \eqref{eq:Vtab} hold.  
+
+
+Let $X,X^1,X^2,\dots$ be random vectors in $\R^T$ and let $Y,Y^1,Y^2,\dots$ be random vectors in $(\R^d)^T$, $d\in\N$. Suppose that $\calL(X^n,Y^n)\weakly \calL(X,Y)$ as $n\to\infty$, where $\calL(X,Y)$ is Gaussian, and such that $(\calL(\Vert X^n\Vert^2))_{n\in\N}$ is uniformly integrable. Suppose also that, for each $t$ and each convergent sequence $(x^n,y^n)_{\leq t}\to (x,y)_{\leq t}$ with $(x^n,y^n)_{\leq t}\in \supp(\calL((X^n,Y^n)_{\leq t}))$,     
+
+
+\begin{align}
+& \calL\Big((X^n,Y^n) \mid (X^n,Y^n)_{\leq t}=(x^n,y^n)_{\leq t}\Big) \weakly \calL\Big((X,Y) \mid (X,Y)_{\leq t}=(x,y)_{\leq t}\Big) \quad \text{as } n\to\infty, \label{eq:contconvII} \\
+& \Big(\calL(\Vert X^n\Vert^2 \mid (X^n,Y^n)_{\leq t}=(x^n,y^n)_{\leq t})\Big)_{n\in\N} \quad \text{is uniformly integrable}. \label{eq:condxnuiII} 
+\end{align}
+
+
+Let $V_t(X)$ and $V^n_t(X^n)$ be given by \eqref{eq:VtVal} and \eqref{eq:VntVal} with $\phi_t$ and $\phi^n_t$ given by \eqref{eq:phimappingII} and \eqref{eq:phinmappingII} with $\calF_t=\sigma((X,Y)_{\leq t})$ and $\calF^n_t=\sigma((X^n,Y^n)_{\leq t})$. 
+Then $\lim_{n\to\infty}V^n_0(X^n)=V_0(X)$, where 
+
+
+\begin{align*}
+V_0(X)=\E\bigg[\sum_{t=1}^T X_t\bigg]+\sum_{t=1}^T\phi_{t-1}(\varepsilon_t)\bigg(\Var\bigg(\sum_{u=t}^TX_u\mid (X,Y)_{\leq t-1}\bigg)
+-\Var\bigg(\sum_{u=t}^TX_u\mid (X,Y)_{\leq t}\bigg)\bigg)^{1/2},
+\end{align*}
+
+
+where $\varepsilon_t$ is standard normally distributed and independent of $\calF_{t-1}$. 
+

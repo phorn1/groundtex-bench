@@ -1,0 +1,506 @@
+{
+  "markdown": "out/papers/2408.07914/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 14,
+    "spurious_content": 39,
+    "wrong_text": 3,
+    "wrong_structure": 1,
+    "reading_order": 7,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "The page contains an 'Abstract' heading, the abstract paragraph, a Keywords line and the page number 1. The extraction writes the abstract in a LaTeX abstract environment. Its text matches the page: the line-break hyphen in 'observations' is correctly joined, and the quotation marks around 'condition number anomaly' are kept. The Keywords line is complete and in the correct order. The page number is omitted, which is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the last paragraph beyond where the page ends. The page stops at 'underfitting'. The extracted text after it, from '($d<d_0$) by excluding variables...' through '...vast literature on these methods.', is not visible on this page."
+        }
+      ],
+      "analysis": "The page shows the heading '1 Introduction' and three paragraphs. The text matches the extraction through the third paragraph, which on the page ends at the word 'underfitting' at the bottom. The extraction continues past that point with '($d<d_0$) by excluding variables related to the response ... a vast literature on these methods.' That text is not on this page and presumably comes from the next page. The rest of the extraction is faithful: the math, the heading and the paragraph order all match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a passage from the previous page ('Under sparsity, only d_0 of the available predictors ... is typically roughly U-shaped; underfitting'). This text is not on page 3, where the first line starts with '(d < d_0) by excluding'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'large models.', but the word 'models.' is on the next page. The page's last line ends at 'fitting large'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with '(d<d_0) by excluding variables related to the response...'. The extraction begins earlier, with 'Under sparsity, only d_0 of the available predictors... When d_0 << n, the test error over the underparameterized regime (d<n) is typically roughly U-shaped; underfitting'. That text is not on this page and comes from the previous page. The page's last line ends 'fitting small models is better than fitting large'. The extraction ends '...than fitting large models.', and the word 'models.' is not on this page. The rest of the extraction matches the page in order, and the citations are rendered as cite commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph ('Double descent directly challenges conventional statistical thinking... larger models') that is not on this page. It belongs to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the last line of the page ('...measurement error to the predictors.'). It adds text that is not on page 4, from 'nakkiran2021deep increased the number of predictors...' through 'They did not consider noise observations.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The page's opening fragment 'models.' (the end of the previous sentence) is missing."
+        }
+      ],
+      "analysis": "The page starts with the fragment 'models.', then the heading '1.1 Our setting', then one long paragraph. It then begins a second paragraph, which ends at 'introduced noise by adding measurement error to the predictors.' The extraction begins with a paragraph about double descent that is not on this page; it appears to come from the previous page. It then repeats the heading and the setting paragraph, which match the page. After that it continues past the page's last line with material that is not visible on page 4. That material starts at 'nakkiran2021deep increased the number of predictors...' and runs through the Kobak, Muthukumar and Hellkvist discussion. The extraction also leaves out the opening 'models.' fragment. The unrendered LaTeX macros such as \\yy and \\citep are just notation and are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'As we are interested in the conflicting consequences ... \\cite{hastie2022surprises} introduced noise by adding measurement error to the predictors.' It appears to come from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence is completed with 'two important sets of results.', but the page text stops at 'we establish'."
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with 'Nakkiran et al. (2021) increased the number of predictors...'. The extraction starts earlier, with text that is not on this page: 'As we are interested in the conflicting consequences ... These authors make all the predictors important ... introduced noise by adding measurement error to the predictors.' That text appears to come from the previous page. The rest of the paragraph matches the page, including the Mitra, Kobak, Muthukumar and Hellkvist sentences. The heading '1.2 Our results' is present. The page's last line ends at 'we establish', but the extraction adds 'two important sets of results.', which is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with 'In our empirical and theoretical study of the estimators and their test errors, we establish', which is not on this page. The page starts with 'two important sets of results.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the last visible line (which ends 'as in Hastie et al.') with a long passage that is not on this page. It runs from 'We suggest that in a limited training set...' to '...driving double descent.' This text belongs to the following page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'two important sets of results.' and ends mid-sentence at 'as in Hastie et al.'. The extraction matches the visible text in the middle. However, it prepends a sentence start ('In our empirical and theoretical study of the estimators and their test errors, we establish') that is not on this page. It also continues past the page's last line with a long passage ('(2022)), and for sequence II. We suggest ... Showing this for both sequence I and II ... driving double descent.') that belongs to the next page. Citations are rendered as raw LaTeX commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a long passage from the previous page, from \"Although there are results relevant to sequence I...\" through \"...as in Hastie et al.), and for sequence II.\" None of it is visible on this page, which starts at \"(2022)), and for sequence II.\""
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the last visible line (\"avoid the need to normalize the\"). It adds text from the next page: \"noise predictors and observations differently from the true versions. The seminal paper on ridge regression ... This is a completely new result.\""
+        }
+      ],
+      "analysis": "The page begins mid-sentence with \"(2022)), and for sequence II. We suggest that...\" and ends mid-sentence with \"Our results for the full regression parameter estimator avoid the need to normalize the\". The extraction has the middle of the page correct. It also begins with a long passage that is not on this page. That passage runs from \"Although there are results relevant to sequence I...\" to \"...(rather than predictors with measurement error as in \\cite{hastie2022surprises}), and for sequence II.\" It also continues past the last line of the page. The extra text starts at \"noise predictors and observations differently from the true versions.\" and runs through the Hoerl, Dobriban, Nakkiran, Liang, Kobak and Tsigler discussion to \"This is a completely new result.\" Both the leading and trailing passages appear to come from the previous and next pages.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page. It includes the sentences from 'The interpretation of least squares estimators applied to noisy data...' through 'Our results for the full regression parameter estimator avoid the need to normalize the', which belong to the previous page. The page itself begins with the fragment 'noise predictors and observations differently from the true versions.'"
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'noise predictors and observations differently from the true versions.' The extraction instead begins with several sentences from the previous page. These run from 'The interpretation of least squares estimators...' through '...Our results for the full regression parameter estimator avoid the need to normalize the'. None of that appears on this page, and the extraction omits the page's actual opening fragment. The rest matches the page: the Hoerl, Dobriban, Nakkiran, Liang, Kobak and Tsigler sentences, and the final paragraph on double descent and shrinkage. The math and the order of that text are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text after 'Clearly, we need to' (from 'consider the dimension $d_0$ of the data generating model' to the end, including the signal-to-noise sentences). This text is not on page 9; it belongs to the next page."
+        }
+      ],
+      "analysis": "The page text runs from the intro paragraph through Section 2, and its last line ends mid-sentence at 'Clearly, we need to'. The extraction matches all of that. It then continues past the page end with 'consider the dimension $d_0$ of the data generating model ... Figures 1d, 1e, and 1f.' None of that continuation is visible on this page. The \\ref commands render as empty or numeric references, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious opening text from the previous page ('Figure \\ref{DDcurvesWS} shows the effect on the test error ... Clearly, we need to') is not on this page, which starts at 'consider the dimension d_0'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The second paragraph is extended past the page's last visible words ('irrelevant'). The extraction adds the continuation from 'in the overparameterized regime. However, the test error can be decomposed...' through '...asymptotically', which is on the next page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figures and caption come first on the page, followed by the text. The extraction puts the text first, then the caption, then the figures at the end."
+        }
+      ],
+      "analysis": "The page shows a six-panel figure (a–f), the Figure 1 caption, and then the tail of a paragraph. That paragraph runs from 'consider the dimension d_0 ...' to 'Figures 1d, 1e, and 1f.' A new paragraph follows, beginning 'The second descent ... because bias and variance are considered irrelevant' and cut off at the page bottom. The extraction adds a whole opening paragraph that is not on this page, from 'Figure shows the effect on the test error...' up to 'Clearly, we need to'. It also adds the rest of the second paragraph, from 'in the overparameterized regime. However, ...' through '...σ^2=0.25 for these data) asymptotically.' None of that is on the page. The order is also wrong: the extraction puts the text before the caption and the figures at the end, while the page has the figures and caption first, then the text. The caption text itself is accurate. The six includegraphics placeholders are acceptable, but they come last.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'The second descent in the overparameterized regime has led to questioning the classical bias-variance trade-off principle because bias and variance are considered irrelevant'. It appears to come from the previous page. The page itself starts at 'in the overparameterized regime. However,...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('The variances of the estimates increase'). The extra text is 'as we approach the interpolation point in the underparameterized regime, peaking ... Thus, the noise predictors have a shrinkage effect ... as d-d_0 increases.' It belongs to the next page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'in the overparameterized regime. However, the test error...'. The extraction adds an opening passage, 'The second descent ... because bias and variance are considered irrelevant', that is not on this page. The page also ends at 'The variances of the estimates increase'. The extraction continues past that point with 'as we approach the interpolation point ... results not shown ... Thus, the noise predictors have a shrinkage effect...', which is not on this page either. The rest of the extraction matches the page text. The figure references are rendered as \\ref commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the start of the paragraph, 'Examining the effect of including noise predictors ... The variances of the estimates increase', which is not on this page. The page text begins mid-sentence with 'as we approach the interpolation point'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that continues past the page's last line 'in which': 'd is fixed and n increases as we add irrelevant noise observations... Algorithm S2 in the Supplementary Material.' This text is not on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholders come at the end, after the text. On the page the figure is at the top, before the caption and the text."
+        },
+        {
+          "kind": "other",
+          "description": "The figure shows 6 subplots, and the extraction repeats the same two image filenames, Bias_d025n050.png and Var_d025n050.png, three times each. The caption also says 'Figure \\ref{DDcurvesWS}' where the page shows 'Figure 1', and the caption is placed first, ahead of the figure."
+        }
+      ],
+      "analysis": "The page has a figure with six plots, a caption, and then a paragraph that begins mid-sentence ('as we approach the interpolation point...'). The page then continues with a paragraph that starts 'So far, we have...' and ends 'in which'. The extraction includes a whole paragraph that is not on this page: 'Examining the effect of including noise predictors...' up to 'Thus, the coefficient...'. It also includes text that comes after the page ends: 'd is fixed and n increases...' and 'Full details...Algorithm S2'. The first part of the extracted paragraph, up to 'The variances of the estimates increase', is not on the page. The extraction also places the figure images at the end, after the text, whereas on the page they come before the caption. Reading order is therefore wrong.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds the sentences 'So far, we have treated the size of the training set n as fixed ... Therefore, we consider the problem in which' at the start of the last paragraph. The page starts that paragraph at 'd is fixed and n increases...'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image is placed after the caption and the following paragraph. On the page the figure comes first, then the caption, then the paragraph."
+        }
+      ],
+      "analysis": "The caption text matches the page. The extraction's paragraph begins with 'So far, we have treated the size of the training set n as fixed ... Therefore, we consider the problem in which', but the page's paragraph starts at 'd is fixed and n increases...'. That opening text is not on this page; it presumably belongs to the previous page. The figure sits above the caption on the page, but the extraction puts the caption and paragraph first and the image last.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'data. Figure \\ref{NegLambdaIdentityCov} illustrates that the optimal value of $\\lambda$ can be negative when there are large numbers of noise observations.' The page cuts off at 'present in the'."
+        }
+      ],
+      "analysis": "The extraction matches the page text through the paragraph beginning 'We find that OLS...'. That includes the figure references, the Kobak citation and the ridge regression discussion. The page's last line ends mid-sentence at 'when noise is present in the'. The extraction goes on past that point with 'data. Figure \\ref{NegLambdaIdentityCov} illustrates that the optimal value of $\\lambda$ can be negative when there are large numbers of noise observations.' Neither the word 'data' nor that final sentence appears on this page, so they are probably carried over from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extra text that is not on this page: the paragraph 'We find that OLS/minimum norm OLS estimation ... when noise is present in the data.' and the preceding material, since the page's text starts at 'data. Figure 6 illustrates...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues past the page's final line 'not on the same' with 'scale; however, double descent remains inevitable... Figure S1 in the Supplementary Material.', which is not on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The six subplot images appear after the caption and body text, but on the page they sit at the top, above the caption and text."
+        }
+      ],
+      "analysis": "The page shows six subplots (a)-(f) at the top, then the Figure 4 caption, then the tail of a paragraph beginning 'data. Figure 6 illustrates...', then a paragraph that ends mid-sentence at 'not on the same'. The caption text matches the page. The extraction has two problems. First, its text runs well beyond what is on the page. It starts the paragraph at 'We find that OLS/minimum norm OLS...' and carries on to 'ridge regression ... negative', although the page begins at 'data.'. It also continues the last paragraph past 'same' to 'scale ... Figure S1 in the Supplementary Material', which is not on this page. Second, the figures come first on the page but are placed last in the extraction, after the caption and text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the start of the paragraph ('It has been established numerically in the literature... predictors are not on the same scale') that is not on this page. The page's paragraph begins at 'scale and that multiple descents'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the 3.1 text well past the page's last line ('...ordinary least squares (OLS) and'). It adds the minimum norm OLS description, the matrix formulas for M^(d) and M_(n), and the partitioned-inverse explanation, none of which appear on this page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure is placed at the end of the extraction, after the caption and all the text. On the page the figure comes first, then the caption below it."
+        }
+      ],
+      "analysis": "The page shows the figure (four boxplot subplots), the Figure 5 caption, the tail of a paragraph beginning 'scale and that multiple descents...', the heading '3 Theoretical results', the heading '3.1 The estimators', and the start of a paragraph ending '...(OLS) and'. The extraction's caption and headings match the page. The extraction also includes the start of the paragraph ('It has been established numerically... not on the same scale'), which belongs to the previous page. Its estimators paragraph runs far past '(OLS) and', through all the matrix formulas, which belong to the next page. The figure is placed after all the text, although on the page it comes before the caption.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens the body text with a passage ('We construct the two sequences of training data ... using the ordinary least squares (OLS) and') that is not on this page. The page's paragraph begins at 'minimum norm OLS estimators when d < n0'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('and then for n > n0'). It adds text from the next page: the formula for M_(n) with W, the d0 > n0 case with A^{11} and A^{21}, and the partitioned-inverse explanation."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image is placed after all the text. On the page the heatmap comes first, above its caption."
+        }
+      ],
+      "analysis": "The page has the heatmap figure at the top, then the Figure 6 caption, then a paragraph that starts mid-sentence at 'minimum norm OLS estimators when d < n0...' and ends at 'and then for n > n0'. The extraction has the caption first and the image at the very end, so the figure and caption are in the wrong order. It adds an opening passage ('We construct the two sequences... using the ordinary least squares (OLS) and') that is not on this page. The paragraph also continues past the page's last words 'for n > n0' with text that belongs to the next page: '$\\MM_{(n)} = (\\XX^T\\XX+\\WW^T\\WW)^{-1}\\XX^T$; if d0>n0...' through the partitioned-inverse explanation. The caption and the middle of the paragraph match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a whole preceding paragraph (from 'We construct the two sequences of training data...' up to 'if d_0 < n_0, ... M_(n) = (X^TX+W^TW)^{-1}X^T') that is not on this page. The page starts mid-formula."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page end. After 'In theoretical work, we cal-' it adds the rest of the test-error paragraph, from 'culate the model-expectation of the squared error...' to '...conditional (on the training data) test errors'. None of this is on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Figure references are raw '\\ref{BoxPlts}' and '\\ref{BoxPltsRowNoise}' where the page shows 'Figures 3 and 5'. The section heading is '\\subsection{The test error}' where the page shows '3.2 The test error'. Custom macros (\\MM, \\XX, \\be, \\zer) are left unexpanded."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'M_(n) = (X^T X + W^T W)^{-1} X^T; if d_0 > n_0, ...' and ends mid-sentence with 'In theoretical work, we cal-'. The extraction starts earlier, with 'We construct the two sequences of training data...', and includes the whole preceding paragraph, which is not on this page. It also continues past the page end, from 'we calculate the model-expectation...' through 'we have the conditional (on the training data) test errors'. The middle part, from 'before we switch to the OLS estimator' to 'we examine the performance...', matches the page. The extraction also uses unrendered custom macros (\\be, \\MM, \\XX), raw '\\ref{BoxPlts}' instead of the figure numbers 3 and 5, and '\\subsection{The test error}' without the number 3.2. The final paragraph is cut off on the page at 'cal-' but appears complete in the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'We examine the performance of the working models ... In theoretical work, we calculate'. The page starts at 'culate the model-expectation'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Theorem 3.1 is missing: the heading, the citations, and the statement ('Suppose that the training set is constructed as in sequence I. If d<d0, partition beta_0...'). The extraction has only the displayed formula, as an orphan.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text after the theorem formula is missing: 'for d in {n0-1, n0, n0+1}, the test error is infinite, and for d >= n0+2, the estimator is'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'culate the model-expectation...'. The extraction begins with extra text, 'We examine the performance ... In theoretical work, we calculate', which is not on this page. The body text and the conditional test error formula otherwise match. The page ends with Theorem 3.1, which has a statement and a formula. The extraction has only the displayed formula for R^(d). It omits the theorem heading and statement, and the text after the formula ('for d in {n0-1, n0, n0+1}, the test error is infinite, and for d >= n0+2, the estimator is'). The formula's tilde-beta is written as \\tilde\\be_0, which is a questionable rendering of beta.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The lead-in text before equation (1), 'minimum norm OLS and the test error is', is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Theorem 3.2 heading and statement is missing ('Suppose the training set is constructed as in sequence II. For n < min(n0,d0), the estimator is minimum norm OLS and the test error is')."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'If n0 < d0 and n0 ≤ n < d0, the estimator is minimum norm OLS so the test error is' that introduces the second R_(n) formula is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The final line is missing: 'where A^11 = {XX^T − XW^T(WW^T)^{-1}WX^T}^{-1} and A^21 = −(WW^T)^{-1}WX^T A^11'."
+        }
+      ],
+      "analysis": "The extraction reproduces equation (1), the paragraph after it, and the two displayed formulas for R_(n). It leaves out several pieces of running text. These are the lead-in line before equation (1) ('minimum norm OLS and the test error is'), the Theorem 3.2 statement with its condition n < min(n0,d0), and the line 'If n0 < d0 and n0 ≤ n < d0, the estimator is minimum norm OLS so the test error is' that introduces the second formula. The closing line defining A^11 and A^21 is also missing. Without the theorem statement, the two R_(n) displays have no context. The formulas that are present match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The introductory sentence before the piecewise formula ('If d0<n0 and d0≤n<n0, the estimator is OLS and the test error is') is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'If n>max(n0,d0), the training set is augmented by noise observations, and the estimator is OLS, so the test error is' before equation (2) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading and statement of Theorem 3.3 ('Under sequence I, as d→∞ with d0 fixed,') before the final formula is missing, so the formula appears orphaned."
+        }
+      ],
+      "analysis": "The extraction is missing several pieces of text that appear on the page. Those are the italic sentence 'If d0<n0 and d0≤n<n0, the estimator is OLS and the test error is', the sentence 'If n>max(n0,d0), the training set is augmented by noise observations, and the estimator is OLS, so the test error is', and the line 'Theorem 3.3. Under sequence I, as d→∞ with d0 fixed,'. The extraction also leaves its LaTeX macros (\\XX, \\E, \\be_0) and references (\\ref, \\cite) unresolved, but those are acceptable markup. The equation content, section heading and paragraph otherwise match. The final formula appears with no theorem statement before it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The italic lead-in line 'Under sequence II, as n → ∞ with n_0 fixed,' that introduces the displayed equation is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page. After 'rank r ≤ min(n,d)' it adds text from the following page, from 'is κ(D)=γ_1/γ_r...' to '...second row of Figure BiasVarDec'. None of this is visible on the page."
+        }
+      ],
+      "analysis": "The page opens with an italic line, 'Under sequence II, as n → ∞ with n_0 fixed,', then the displayed equation. The extraction omits that line and starts at the equation. The body text, the heading 3.4 and the first paragraph match the page. The last paragraph on the page ends mid-sentence at 'of rank r ≤ min(n,d)'. The extraction continues well past that point, from 'is κ(D)=γ1/γr...' through the Cauchy Interlacing Theorem, the condition number anomaly and Figure S2. That text is not on this page and appears to come from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'What makes the test error increase ... generalized condition number κ(D) of a n×d rectangular matrix D of rank r ≤ min(n,d)'. This text belongs to the previous page. The page itself starts at 'is κ(D)=γ1(D)/γ_r(D)'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'is κ(D)=γ1(D)/γ_r(D), where...'. The extraction begins earlier, with the paragraph opening 'What makes the test error increase above the null model...' through 'of rank r ≤ min(n,d)'. None of that opening text is on this page, so it comes from the previous page. From 'is κ(D)=...' onward, the paragraph matches the page. The section heading, the ridge regression text, the formulas and the closing sentence 'We gather the results into a Theorem.' all match. The heading appears as a \\subsection command, which is acceptable notation. The citations and figure reference appear as LaTeX commands, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Theorem 3.4 at the top of the page (ridge estimator statement and the rates under sequences I and II) is missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page. After 'which passes' it adds text that is not on this page: 'through the origin and has slope ν^{-1}(1-ν)', the definition of the ridge estimator and L_(n), and the O_p(n^{-3/2}) statements and the sentence 'which proves the following Theorem'."
+        }
+      ],
+      "analysis": "The page opens with Theorem 3.4, a full italic statement block. The extraction omits it. The paragraph on Kobak et al., the 3.6 'Negative ridging' heading and the paragraph after it match the page. The page ends mid-sentence at 'which passes'. The extraction continues past that point with text that is not on this page: 'through the origin and has slope...', the definition of the ridge estimator and L_(n), and the closing O_p statements. That continuation is spurious here.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page ('Suppose that for sequence II, we set n_0=nν ... along the line n-n_0 = n_0ν^{-1}(1-ν) which passes'). It comes from the previous page. The page starts at 'through the origin...'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Theorem 3.5 is missing. This is the statement 'Let \\hat\\beta_{(n_0),λ} = (X^T X+λ I)^{-1}X^T y be the ridge regression estimator applied to the data (y,X). Under sequence II with n_0 = nν, ||...|| = O_p(n^{-1/2}) as n→∞.' It should come after 'which proves the following Theorem.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page: 'results. The genotype (allele frequencies) and phenotype ... real-world data.' The page stops at 'to illustrate our'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'through the origin and has slope...'. The extraction begins earlier, with 'Suppose that for sequence II, we set n_0 = nν...', which is not on this page. The page has a boxed Theorem 3.5 between 'which proves the following Theorem.' and 'The optimal choice of n(1-ν+λ)...'. The extraction omits it. The Data Application section on the page ends at 'to illustrate our'. The extraction continues past that with text that is not on the page: 'results. The genotype ... We emphasize ... real-world data.' The rest of the extraction (the formulas, the Kobak paragraph, and the sequence I remark) matches the page. The figure and theorem references appear as macros instead of numbers, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the sentence 'We used publicly available data from the high-density rice array (HDRA, featuring 1,568 accessions and 700,000 SNPs) described by mccouch2016open to illustrate our results.' The page starts mid-sentence at 'results.', so this text comes from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence is completed with 'SNP previously identified as significantly associated with grain length.' The page ends at 'highlights a', so the completion comes from the next page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'results. The genotype (allele frequencies)...'. The extraction instead opens with a full sentence that is not on this page: 'We used publicly available data from the high-density rice array (HDRA, featuring 1,568 accessions and 700,000 SNPs) described by ... to illustrate our results.' That sentence comes from the previous page. The page also ends mid-sentence at 'highlights a', but the extraction completes it with 'SNP previously identified as significantly associated with grain length.' That text belongs to the next page. The rest of the body text matches the page: the 332 accessions, the 1,867 markers, the 300/32 split, and the 100 iterations. Citations and the figure reference are written as raw LaTeX commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious text at the start: 'The test error in Figure ... shows double descent, reaching its minimum ... just after d=800 highlights a' is not on this page. Only the fragment 'SNP previously identified as significantly associated with grain length.' appears."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues past the page end ('predictors) ... shows that it is not directly driven by overparameterization ... due to fitting noise.'). The page stops at '(when fitting noise'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure is placed at the end of the extraction, but on the page it is at the top, before the caption and the text."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The caption is emitted as a bare \\caption command without the 'Figure 7:' label. The caption sits before the figure in the output, whereas the figure comes first on the page."
+        }
+      ],
+      "analysis": "The page has the figure at the top, then the caption 'Figure 7: ...', then a fragment 'SNP previously identified as significantly associated with grain length.' (the end of a paragraph that began on the previous page). Next come the '5 Discussion' heading and two paragraphs. The last paragraph is cut off at the page bottom, ending '(when fitting noise'. The extraction differs in four ways. It begins with text that is not on this page ('The test error in Figure ... shows double descent ... just after d=800 highlights a'). It puts the figure at the end instead of the top. It carries the last paragraph past the page break, with text that is on the next page. It uses a raw \\caption with no 'Figure 7' label, and the heading is written as a LaTeX \\section.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading 'SUPPLEMENTARY MATERIAL' is missing from the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation is left as the raw LaTeX command '\\citep{tibshirani1996regression}' instead of the rendered text 'Tibshirani 1996'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction has '\\ref{application}' (an unresolved reference) where the page shows a blank after 'section'. The text is not faithful to the page."
+        }
+      ],
+      "analysis": "The extraction's body paragraphs match the page. Three differences: (1) The page has a centered heading 'SUPPLEMENTARY MATERIAL' above the list, and the extraction omits it. (2) The extraction renders the citation as raw LaTeX '\\citep{tibshirani1996regression}' instead of the visible text 'Tibshirani 1996'. (3) The extraction has '\\ref{application}' where the page shows a blank after 'section'. It also wraps the list in a LaTeX description environment, which is acceptable. The '\\href{}' markup is raw LaTeX, but the visible URL text is present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 30,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 31,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 32,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 32,
+    "extracted": 28,
+    "not_extracted": 4
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 27,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,37 @@
+Supplementary Information For
+
+Integrating Quantum Algorithms Into Classical Frameworks: A Predictor-corrector Approach Using HHL
+
+Omer Rathore<sup>1∗</sup>, Alastair Basden<sup>1</sup>, Nicholas Chancellor<sup>1_,_2</sup>, Halim Kusumaatmaja<sup>1_,_3</sup>
+
+<sup>1</sup> Department of Physics, Durham University, Durham DH1 3LE, United Kingdom
+
+<sup>2</sup> School of Computing, Newcastle University, Newcastle upon Tyne NE4 5TG, United Kingdom
+
+<sup>3</sup> Institute for Multiscale Thermofluids, School of Engineering, University of Edinburgh,
+
+Edinburgh EH9 3FD, United Kingdom
+
+A brief summary of the supplementary material included here is as follows:
+
+• Supplementary A - Overview of HHL circuit
+
+• Supplementary B - Details on how HHL output was simulated
+
+• Supplementary C - Mathematical background on incompressible smoothed particle hydrodynamics (ISPH)
+
+• Supplementary D - Notes on asynchronous implementation of the proposed predictor-correctors
+
+## Supplementary A
+
+<graphics>
+
+Figure 7: Summary circuit diagram for the HHL algorithm. The five main components are (a) State preparation, (b) Quantum phase estimation, (c) Controlled rotation, (d) Inverse quantum phase estimation and (e) Ancilla qubit measurement. Quantum phase estimation consists of Hadamard gates (H), controlled unitaries (U) and the inverse quantum Fourier transform (IQFT). Meanwhile, the input consists of three registers, referred to here as the ancilla, clock and input registers.
+
+The goal of the HHL algorithm is to find the solution to a Quantum Linear System Problem (QLSP), which is given by:
+
+\(|x\rangle=A^{-1}|b\rangle.\) (8)
+
+By decomposing the matrix A into its eigenvalues \(\lambda_i\) and eigenvectors _u<sub>i</sub>_, as well as expressing \(\vec{b}\) in the basis formed by these eigenvectors, we can simplify Equation 8 to:
+
+16

@@ -1,0 +1,31 @@
+In [9], it was shown that the _deterministic_ steady-state recursion \(\theta_{t+1}=\theta_t+\alpha\bar{g}(\theta_t)\) converges _linearly_ to \(\theta^*\) with a suitable constant step-size \(\alpha\). To extend this result to the stochastic recursion in (3), we will require the notion of a mixing time.
+
+**Definition 1.** _Define_ \(\tau_\epsilon\unknown min\{t\ge 1:\|\mathbb{E}\left[g(\theta;X_k)|X_0\right]-\bar{g}(\theta)\|\le\epsilon\left(\|\theta\|+1\right),\forall k\ge t,\forall\theta\in\mathbb{R}^K,\forall X_0\}.\)
+
+A key implication of Assumption 1 is that the total variation distance between the conditional distribution \(\mathbb{P}\left(s_t=\cdot|s_0=s\right)\) and the stationary distribution \(\pi\) decays geometrically fast, regardless of the initial state \(s\in\mathcal{S}\) [15]. This, in turn, immediately implies that \(\tau_\epsilon\) in Definition 1 is \(O\left(log(1/\epsilon)\right)\) [16]. For our purpose, we will set the precision \(\epsilon=\alpha\), and henceforth simply use \(\tau\) as a shorthand for \(\tau_\alpha\). By exploiting the geometric mixing property above, and by making elegant connections to smooth and strongly convex optimization using (stochastic) gradient descent, the authors in [9] were able to provide a finite-time convergence rate for `TD`(0). However, as explained in the Introduction, the analysis in [9] crucially relies on a projection step to control the effect of temporal correlations in the data tuples - a consequence of Markovian sampling. _Can we continue to leverage the insights from optimization in [9], while analyzing the `TD`(0) update rule in_ (3) _without projection?_ The next section answers this question in the affirmative.
+
+## 3 Convergence Analysis
+
+We start by compiling a few basic results that will aid our subsequent analysis. The first such result provides the connection to optimization: it shows that the steady-state `TD`(0) update direction \(\bar{g}(\theta)\) acts like a "pseudo-gradient", driving the `TD`(0) iterates towards the solution \(\theta^*\) of the projected Bellman equation. A proof of this result was provided in [9]. We provide an alternate proof in the Appendix to keep the paper self-contained.
+
+**Lemma 1.** _The following holds_ \(\forall\theta\in\mathbb{R}^K\)_:_
+
+\(\langle\theta^*-\theta,\bar{g}(\theta)\rangle\ge\omega(1-\gamma)\|\theta^*-\theta\|^2,\)
+
+_where_ \(\omega\) _is the smallest eigenvalue of the matrix_ \(\Sigma=\Phi^\top D\Phi\)_._
+
+Under the assumptions on the feature matrix \(\Phi\) in Section 2, and Assumption 1, it is easy to see that \(\Sigma\) is positive definite with \(\omega\in(0,1).\) We will make use of the fact that the `TD`(0) update direction, along with its steady-state version, are both 2-Lipschitz, i.e., \(\forall t\in\mathbb{N}\), and \(\forall\theta_1,\theta_2\in\mathbb{R}^K\),
+
+\(max\{\|\bar{g}(\theta_1)-\bar{g}(\theta_2)\|,\|g_t(\theta_1)-g_t(\theta_2)\|\}\le 2\|\theta_1-\theta_2\|.\) (5)
+
+Next, at several points in our analysis, we will invoke the following bound on the norm of the `TD`(0) update direction:
+
+\(\|g_t(\theta)\|\le 2\|\theta\|+2\bar{r}\le 2\|\theta\|+2\sigma,\forall t\in\mathbb{N},\forall\theta\in\mathbb{R}^K,\) (6)
+
+where \(\sigma=max\{1,\bar{r},\|\theta^*\|\}.\) This immediately yields:
+
+\(\|g_t(\theta)\|\le 2\|\theta-\theta^*\|+4\sigma,\forall t\in\mathbb{N},\forall\theta\in\mathbb{R}^K.\) (7)
+
+The bounds in Eq. (5) and Eq. (6) follow straightforwardly from the fact that the TD(0) update direction \(g_t(\theta)\) is affine in the parameter \(\theta\). Hence, we omit the proof here; an interested reader can take a look at [17]. Since \(\bar{g}(\theta^*)=0\) (see [2]), the Lipschitz property in (5) implies
+
+\(\|\bar{g}(\theta)\|\le 2\|\theta-\theta^*\|,\forall\theta\in\mathbb{R}^K.\) (8)

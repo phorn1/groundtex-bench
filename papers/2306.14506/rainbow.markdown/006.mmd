@@ -1,0 +1,45 @@
+Lemma
+ _ For all_ \(X\in L^{1}\)_and_ \(\alpha\in(0,1)\)_ the following statements hold:_ 
+
+\(q^{+}_{\alpha}(X)\in\mathbb{R}\)_ and_ \(\int_{0}^{1}|q^{+}_{\beta}(X)|\,\mathrm{d}\beta<\infty\)_._ \(q^{+}_{\alpha}(X)\geq q^{+}_{\alpha}(Y)\)_ for all_ \(X,Y\in L^{1}\)_ with_ \(X\geq Y\)\(P\)_-a.s._ \(q^{+}_{\alpha}(X+c)=q^{+}_{\alpha}(X)+c\)_ for all_ \(X\in L^{1}\)_ and_ \(c\in\mathbb{R}\)_._ \(q^{+}_{\alpha}(X_{n})\downarrow q^{+}_{\alpha}(X)\)_ for every_ \((X_{n})\subset L^{1}\)_ with_ \(X_{n}\downarrow X\)_._ (e) _ There is_ \(k\in\mathbb{N}\)_ such that_ \(q^{+}_{\beta}(X)=q^{+}_{\beta}(\min\{X,m\})\)_ for all_ \(\beta\in(0,\alpha)\)_ and_ \(m\in\mathbb{N}\)_ with_ \(m\geq k\)_._ 
+
+_Proof._  We only prove integrability in (a) and the assertions in (d) and (e) as the other statements are straightforward to verify by definition. 
+
+To establish integrability in (a), assume first that \(X\geq 0\)\(P\)-a.s., in which case \(q^{+}_{\beta}(X)\geq 0\)for
+ every \(\beta\in(0,1)\). For all
+ \(x\in\mathbb{R}\) and \(\beta\in(0,1)\)we have
+ \[q^{+}_{\beta}(X)>x\ \implies\ F_{X}(x)\leq\beta\ \implies\ q^{+}_{\beta}(X) \geq x.\]  By Fubini’s theorem, we therefore obtain 
+
+\[E(X) =\int_{0}^{\infty}(1-F_{X}(x))\,\mathrm{d}x=\int_{0}^{\infty}\int _{0}^{1}\mathbbm{1}_{[F_{X}(x),1]}(\beta)\,\mathrm{d}\beta\,\mathrm{d}x\] \[=\int_{0}^{1}\int_{0}^{\infty}\mathbbm{1}_{[0,q^{+}_{\beta}(X)]}( x)\,\mathrm{d}x\,\mathrm{d}\beta=\int_{0}^{1}q^{+}_{\beta}(X)\,\mathrm{d}\beta,\]  
+
+proving the desired assertion. For a generic \(X\in L^{1}\)it suffices to observe that, for every \(\beta\in(0,1)\),
+ we have \(q^{+}_{\beta}(X)=q^{+}_{\beta}(X^{+})\)if
+ \(q^{+}_{\beta}(X)\geq 0\)and
+ \(q^{+}_{\beta}(X)=q^{+}_{\beta}(-X^{-})\)if
+ \(q^{+}_{\beta}(X)<0\), whence we derive
+ that \(|q^{+}_{\beta}(X)|=q^{+}_{\beta}(X^{+})-q^{+}_{\beta}(-X^{-})\leq 2q^{+}_{ \beta}(|X|)\)by (b).
+ 
+
+β
+β
+β
+To prove (d), take a sequence
+ \((X_{n})\subset L^{1}\)such that \(X_{n}\downarrow X\) but assume that \(q^{+}_{\alpha}(X)<\inf_{n\in\mathbb{N}}q^{+}_{\alpha}(X_{n})\). Being increasing,
+ \(F_{X}\)has at most countably many discontinuity points. Hence, we find a continuity point \(x\in\mathbb{R}\) for \(F_{X}\) such that \(q^{+}_{\alpha}(X)<x<\inf_{n\in\mathbb{N}}q^{+}_{\alpha}(X_{n})\). As a result,
+ \(F_{X_{n}}(x)\leq\alpha<F_{X}(x)\)for every
+ \(n\in\mathbb{N}\) but \(F_{X_{n}}(x)\to F_{X}(x)\)by convergence in distribution, which
+ is implied by almost-sure convergence. This is impossible and yields \(q^{+}_{\alpha}(X_{n})\downarrow q^{+}_{\alpha}(X)\)by (b).
+ 
+
+Finally, to prove (e), take \(\gamma\in(\alpha,1)\)and
+ \(k\in\mathbb{N}\) such that \(k>q^{+}_{\gamma}(X)>q^{+}_{\alpha}(X)\). By (b), to
+ conclude the proof, it suffices to show that, for all \(\beta\in(0,\alpha)\)and
+ \(m\in\mathbb{N}\) with \(m\geq k\), we have \(q^{+}_{\beta}(X)\leq q^{+}_{\beta}(\min\{X,m\})\). To this effect, take an arbitrary
+ \(x\in\mathbb{R}\) such that \(F_{\min\{X,m\}}(x)>\beta\). As \(q^{+}_{\beta}(\min\{X,m\})\leq q^{+}_{\beta}(X)<q^{+}_{\gamma}(X)\)again by (b), we may assume without loss of generality that
+ \(x<q^{+}_{\gamma}(X)\). It is then easy to see that
+ \(F_{X}(x)=F_{\min\{X,m\}}(x)>\beta\), implying that \(q^{+}_{\beta}(X)\leq x\). This yields \(q^{+}_{\beta}(X)\leq q^{+}_{\beta}(\min\{X,m\})\)as desired.
+ 
+* References 
+* [1] Acerbi, C., and B. Szekely (2014), Back-testing expected shortfall.  Risk  27(11):76–81. 
+* [2] Acerbi, C., and D. Tasche (2002), On the coherence of expected shortfall.  Journal of Banking & Finance  26(7):1487–1503. 
+* [3] Arduca, M., and C. Munari (2023), Fundamental theorem of asset pricing with acceptable risk in markets with frictions.  Finance and Stochastics , to appear. 

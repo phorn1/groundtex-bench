@@ -1,0 +1,312 @@
+{
+  "markdown": "out/papers/2408.11913/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 15,
+    "spurious_content": 4,
+    "wrong_text": 12,
+    "wrong_structure": 2,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The end of the second introduction paragraph is truncated and garbled. The text 'events as input. Tie-decay networks assume that the edge weight instantaneously increases by 1' is missing. A stray '\\(1\\)' is left directly before 'upon an'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphens were dropped, producing 'shortterm' (should be 'short-term') and 'timedependent' (should be 'time-dependent')."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The 'Keywords:' label appears twice, once as a heading and again in bold, but the page shows it only once."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, abstract and the first two paragraphs of the introduction match the page. There are three problems. The end of the second introduction paragraph is garbled. The page reads 'given a sequence of time-stamped events as input. Tie-decay networks assume that the edge weight instantaneously increases by 1 upon an'. The extraction has 'time-stamped \\(1\\)upon an', which drops the text between 'time-stamped' and 'upon' and leaves a stray '1'. Line-break hyphens are lost, giving 'shortterm' for 'short-term' and 'timedependent' for 'time-dependent'. The Keywords label is duplicated, once as a heading and once in bold. The section number '1' is also missing from the Introduction heading, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Duplicated inline math: \\tilde{t}_{\\ell} is rendered twice in a row in two places ('and \\(\\tilde{t}_{\\ell}\\)\\(\\tilde{t}_{\\ell}\\)is the time' and 'edge index in \\(\\tilde{t}_{\\ell}\\)\\(\\tilde{t}_{\\ell}\\)for simplifying'). The page shows each symbol once."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, headings and equations (1)–(3) in the correct order. The only difference is a duplicated token in the extraction: '\\tilde{t}_{\\ell}\\)\\(\\tilde{t}_{\\ell}\\)' appears twice, in the sentence 'and \\tilde{t}_ℓ is the time of the ℓth event' and again in 'we do not indicate the edge index in \\tilde{t}_ℓ'. The page shows each symbol once. The page text says 'least one event' and the extraction matches it. The remaining differences are only whitespace and line breaks inside the inline math.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'which represents the contribution of the event occurring at time' is missing after 'a general kernel function, φ(t) (t≥0),'. The sentence is truncated and leaves a dangling '0 to the edge weight at time t'."
+        }
+      ],
+      "analysis": "The extraction matches the page almost everywhere: Eqs. 4–8, the section heading and the paragraph order are all correct. The one real discrepancy is in the paragraph that introduces the general kernel function. The page reads 'φ(t) (t ≥ 0), which represents the contribution of the event occurring at time 0 to the edge weight at time t.' The extraction reads 'φ(t)(t≥0), 0 to the edge weight at time t.' So the phrase 'which represents the contribution of the event occurring at time' is missing and a stray '0' is left in its place.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Proposition 1.' label is missing before the statement 'φ(t)=ke^{-αt} almost everywhere as h→0'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proposition 2.' label is missing before the statement 'φ(t) ≤ ke^{-α(t-h)} for any t ≥ 0'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation reference in Eq. (14) is unresolved, garbled LaTeX ('\\text{RHS of Eq.~{}}\\eqref{eq:g'_1-original}'). The page shows 'RHS of Eq. (13)'."
+        }
+      ],
+      "analysis": "The equations and prose match the page, with two exceptions. The extraction drops the bold 'Proposition 1.' and 'Proposition 2.' labels, so both statements appear without them. It also leaves the reference in Eq. (14) as raw LaTeX, 'RHS of Eq.~{}}\\eqref{eq:g'_1-original}', where the page shows 'RHS of Eq. (13)'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Math fragments in the paragraph are duplicated and garbled, for example '\\tilde{t}_{n}\\tilde{t}_{n}' to '\\tilde{t}_{n+1}\\tilde{t}_{n+1}'. The duplicates also appear in '\\tilde{t}_{m},\\ldots,\\tilde{t}_{n}' and the inequality conditions. The line breaks and spacing are broken too, e.g. 'as\\n \\(t\\) advances'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentences 'The algorithm to update B(t) as t advances from t_n to t_{n+1} is similar. Algorithm 1 works by expressing' are mangled: 'is similar. Algorithm 1' is missing. Also 'Algorithm 1 removes the need...' has lost 'Algorithm 1', leaving 'to Q removes'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Algorithm 1 is rendered as a single run-on paragraph with garbled spacing and a mangled argmin. Its numbered steps 1-9 are not structured as a list or algorithm block, and the 'Input' text is merged with the steps. The title is placed after the body instead of before it."
+        }
+      ],
+      "analysis": "The Remark, Eq. (17), Eq. (18) and the prose match the page in substance. But the prose has duplicated math fragments, e.g. 't̃_n t̃_n' and '\\tilde{t}_{n}-h ... \\tilde{t}_{n}-h'. It also drops some words, and the algorithm is flattened into one run-on text block.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The caption's inline math is duplicated: '\\tilde{t}_{1}=1,\\tilde{t}_{2}=5\\)\\(\\tilde{t}_{1}=1,\\tilde{t}_{2}=5' and '\\tilde{t}_{3}=7\\)\\(\\tilde{t}_{3}=7'. The page shows each only once."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption is placed after the Algorithm 1 derivation and Eq. (19). On the page the figure and caption come first, at the top, before 'Algorithm 1 is justified because'. The figure does not interrupt a paragraph, so this is a reading-order error."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '2.3' is missing from the heading 'A different parameterization of the spline tie-decay network'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spacing is broken in the caption math, e.g. '\\(\\alpha=0.7\\)in both' and '\\(h=2\\)and', with no space after the math."
+        }
+      ],
+      "analysis": "The equations (19)–(21) and body text match the page. Problems: the figure caption appears after Eq. (19), although on the page the figure sits at the top, before 'Algorithm 1 is justified because'. The caption also has duplicated math fragments (the t-tilde values are repeated, and so are the h and k values). The section heading lacks its number '2.3'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared each equation, (22) to (29), term by term against the page. All coefficients, exponents and limits match. The surrounding text, the theorem statement and the proof steps are also complete and in the right order. I found no missing, spurious or garbled content. The only differences are minor whitespace in the LaTeX, which is harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Hospital paragraph omits 'ward in Lyon, France [40]. The network has' and reads 'obtained from a hospital 75 individuals'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'We use the network from 6 AM to 8 PM on Tuesday. The Tuesday network contains 49 nodes...' is cut down to 'We use the 49 nodes with...', so the Tuesday information is lost."
+        }
+      ],
+      "analysis": "The equations, remark, and Primary School paragraphs match the page. The Hospital paragraph is garbled in the extraction. The page says 'obtained from a hospital ward in Lyon, France [40]. The network has 75 individuals, which consist of 11 medical doctors, 35 nurses, and 29 patients.' The extraction drops 'ward in Lyon, France [40]. The network has'. The page also says 'We use the network from 6 AM to 8 PM on Tuesday. The Tuesday network contains 49 nodes with 454 edges...' The extraction reads 'We use the 49 nodes with 454 edges...', which drops the Tuesday sentences. The extraction also puts inline math and line breaks in the Hospital paragraph, but that is only a notation matter.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The description of J_n is truncated. The page reads 'J_n is n×n matrix whose all entries are 1', but the extraction reads 'J_n is n×n 1.' The words 'matrix whose all entries are' are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'Using Eq. (33),' is missing before 'we obtain' in the final paragraph. The preceding sentence is wrongly merged with the next clause."
+        }
+      ],
+      "analysis": "The extraction matches the page except for two text omissions. Equations (32)–(37) are correct and in the right order. The two section headings are present, and omitting their numbers is acceptable. First, the sentence about J_n is cut short. The page says 'J_n is n×n matrix whose all entries are 1', but the extraction gives 'J_n is n×n 1.' Second, the last paragraph drops the sentence 'Using Eq. (33),' before 'we obtain'. As a result it reads 'for t∉{t1,…,tn}, we obtain', which merges two sentences.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Sentence after Eq. 40 is truncated and garbled: 'in Eq. (40) because the smallest eigenvalue of a Laplacian matrix is always' is missing, leaving '...=2}^{N}\\)\\(0\\).'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\\tilde{D}(t) is duplicated ('\\(\\tilde{D}(t)\\)\\(\\tilde{D}(t)\\)is'), and the sum over j=1..N is dropped from the 'ith diagonal entry' text, which leaves it garbled"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading '3.2.3 Goodness of embedding' loses its number and is merged into the paragraph text instead of standing as a separate heading"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Index g ranges from 0 to 1' is garbled: the words 'ranges from' are missing, leaving 'Index \\(g\\)\\(0\\)to \\(1\\)'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Citation [51] at the end of the final sentence is missing"
+        }
+      ],
+      "analysis": "Equations 38–42 match the page. The prose has several defects. (1) The sentence after Eq. 40 is truncated and garbled. The page reads 'One can replace sum_{k'=1}^N by sum_{k'=2}^N in Eq. (40) because the smallest eigenvalue of a Laplacian matrix is always 0.' The extraction gives 'by \\(\\sum_{k^{\\prime}=2}^{N}\\)\\(0\\).', which drops 'in Eq. (40) because the smallest eigenvalue of a Laplacian matrix is always'. (2) \\tilde{D}(t) is duplicated in the Laplacian sentence. (3) The heading '3.2.3 Goodness of embedding' is merged into body text as a '####' heading with the paragraph text following it, and the section number is missing. (4) 'Index g ranges from 0 to 1' is garbled into 'Index \\(g\\)\\(0\\)to \\(1\\)', which drops 'ranges from'. (5) The final citation '[51]' after 'θ < 0.15' is missing. (6) The sum in the Laplacian definition is split from the rest of the sentence, which is a minor point.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The expression \\vec{x}(t)=[x_1(t) ... x_N(t)]^T is duplicated immediately after Eq. (43). The page shows it only once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference \"Fig. 3(a)\" is truncated to \"Fig. (a)\" in the Hospital results paragraph. The figure number 3 is missing."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, numbers and reading order closely. It has two real discrepancies. First, the vector definition after Eq. (43) appears twice, but the page shows it once. Second, one figure reference is truncated. The page says \"for Fig. 3(a), and\", while the extraction says \"for Fig. (a), and\". Section numbers are omitted from the headings, which is acceptable. The missing spaces after some inline math, such as \"k=1in\", are minor artifacts of the markup.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The expression \\tilde{\\sigma}(t) is duplicated back-to-back in several places: 'which we denote by σ̃(t)σ̃(t)', 'at which we measure σ̃(t)σ̃(t)', and 'we average σ̃(t)σ̃(t)'. The page shows each only once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading numbers '3.3.2' and '3.3.3' are missing from the 'Simulation methods' and 'Results' headings."
+        }
+      ],
+      "analysis": "The table caption and all 27 data rows match the page. The values for α, h, k, g and θ agree for Primary School and Hospital. The prose text of the simulation methods and the start of the results also matches. Two flaws appear. First, the extraction repeats \\(\\tilde{\\sigma}(t)\\) several times in a row: after 'denote by', after 'measure', and after 'average'. The page shows each only once. Second, the section headings lose their numbers: '3.3.2' and '3.3.3' are missing, though this is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The start of the paragraph is missing: 'Next, we compare among kernel functions that share the same mean response delay of'. The extraction begins at '150 and have'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and matches the text closely, including the math, the headings and the numbers. The one exception is the start of the paragraph that begins 'Next, we compare among kernel functions...'. The page reads 'Next, we compare among kernel functions that share the same mean response delay of 150 and have different standard deviations...'. The extraction begins at '\\(150\\)and have', so the opening clause is missing and the paragraph starts mid-sentence. The section numbers 3.4, 3.4.1 and so on are omitted from the headings, which is a minor loss.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The expression \\tilde{b}_{m,ij}(t) is duplicated in the sentence 'where w1+w2=1 and b̃_{m,ij}(t) (with m∈{1,2}) obeys...'. The page shows it only once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading number '4' is missing. The page shows '4 Discussion' and the extraction has '## Discussion'."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and reading order closely. There are two discrepancies. In the mixture-of-exponentials sentence, the expression for b̃_{m,ij}(t) appears twice in a row, but the page shows it once. The section heading also loses its number: the page shows '4 Discussion' and the extraction has '## Discussion'. The rest of the text matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section number '5' is missing from the heading '5 Acknowledgments'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'tie-decay' was split across a line break on the page. The extraction merges it as 'tiedecay' and drops the hyphen that belongs to the compound word."
+        }
+      ],
+      "analysis": "The extraction matches the page's body text and reading order, with two small differences. First, the page heading is '5 Acknowledgments', but the extraction gives '## Acknowledgments' with no section number. Second, the page breaks 'tie-decay' across a line as 'tie-' / 'decay', and the extraction joins it as 'tiedecay', which drops the real hyphen. The rest of the text, the math '[0,h]' and the grant details are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "The extraction contains only the figure caption. It matches the page text: the panel descriptions, the parameters (α=10^-2, h=60, k=1), and the null-network coordinates (-61.59, 17.00) and (-51.42, 14.93). The plots are graphics, so leaving them out is acceptable. The only artifacts are minor whitespace oddities, such as 'k=1for', which come from the LaTeX spacing and do not change the text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "The page shows two plots (a) and (b) with a caption. The extraction contains only the caption. Its text matches the page: the parameters and the coordinates (-18.49,-6.41) and (-15.39,-5.82) are correct. Graphic content may be omitted, so the missing plots are acceptable. The caption has minor spacing artifacts, such as a missing space before 'in (a)', but these are trivial. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Caption for panel (d) omits the words 'mean response delay of'. The page says 'the same mean response delay of 150 seconds', but the extraction says 'the same 150 seconds'. The sentence is incomplete and reads wrongly."
+        }
+      ],
+      "analysis": "The extraction matches the caption except in the description of panel (d). The page reads 'Kernels with the same mean response delay of 150 seconds and different standard deviations'. The extraction reads 'Kernels with the same \\(150\\)seconds and different standard deviations', so the words 'mean response delay of' are missing. The kernel parameters and the h values (10, 400, 1000, 2000, 3000) match the page. The figure panels themselves are omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "The page shows a four-panel figure (a–d) with a caption. The extraction contains the caption text, and it matches the page: the panel descriptions, the β and γ values, and the figure references. The only differences are whitespace artifacts in the LaTeX, such as the missing space in '\\(\\beta=0.5\\)and' and a line break inside the γ sentence. These are trivial and render fine. The figure content and the page number are optional, so leaving them out is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 23,
+    "extracted": 19,
+    "not_extracted": 4
+  },
+  "judgment_counts": {
+    "clean": 4,
+    "flagged": 15,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

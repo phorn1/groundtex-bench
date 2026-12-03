@@ -1,0 +1,254 @@
+{
+  "markdown": "out/papers/2408.07914/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 7,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image. The title, authors, affiliation, date, abstract, keywords, footnote and page number all match the page. The abstract text is accurate, and the line-break hyphens (\"obser-vations\", \"inclu-sion\") were joined correctly. The extraction adds no content that isn't on the page, and nothing is missing. The reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Malformed LaTeX for x'^T: `x^\\prime^T\\hat{\\beta}` and `x'_i^T\\hat{\\beta}` contain double superscripts, so they will not render as the page's x'^T β̂ and x_i'^T β̂.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The prose matches the page: the heading, all three paragraphs, and the sentence cut off at the page end. The inline math is mostly right. There are two LaTeX problems. The extraction writes x'^T as `x^\\prime^T`, and x_i'^T as `x'_i^T`. Both are double superscripts, which are invalid and would fail to render, even though the page shows a single x with a prime and a T superscript. The page's \"<<\" is rendered as an escaped `\\<\\<`, which is acceptable. Nothing is missing, and nothing was added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page in wording, citation lists and order. The math fragments (d=d0, d=n, d>n, d<n, n) are rendered as italic markup. The page number is included, which is optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction contains the section heading, the full first paragraph and the start of the second paragraph. That includes both sequence definitions (I and II), the Kobak et al. sentence, and the Bartlett, Hastie and Nakkiran references. The text matches the page in order and wording. The notation is messy, with mixed HTML sub/superscripts, Markdown emphasis and LaTeX, but it renders the same content. The page has no missing or extra text. The page number 4 is included, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text in full and in order. It keeps the Kobak et al. normalization formulas, including the bold Z and W, the d_0 << n case, the interpolation point d=n, and the Hellkvist et al. sentence. The d_0 << n markup is slightly unusual (`_d_<sub>0</sub>_\\<\\<n_`) but renders as the same content. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page. The heading, the numbered item 1), both paragraphs and the final sentence fragment 'We show empirically and theoretically' are all present and in order. The math (d → ∞, n → ∞, d → 0) is correct. The italics on 'signal bleeding' and 'overfitting of noise' match the page. The citations and theorem references are intact. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the citations, the quoted phrases \"condition number anomaly\" and \"double shrunk\", and the math d = d_0 and n → ∞. The line-break hyphenations (be-nign, esti-mators, shrink-ing) are correctly joined. The reading order is correct, and the page number 7 is included, which is optional. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "The extraction matches the page text in order and completely. All sentences, the citations and the page number are present. The rendering of 'd<n' and 'd' as italic text with an escaped '<' is a small notation quirk, but it displays as the page does. The bold Σ and β appear as plain math, which is a minor difference. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The extraction matches the page text in order: the opening paragraph, the organisation paragraph, the 'Empirical results' heading, and the three following paragraphs, ending with the page number 9. Hyphenated line breaks (irrel-evant, Algo-rithm) are correctly joined. Math such as d=d0, d>>d0, d0<n, n=n0=50 and d0=n is rendered acceptably with italics, subscripts and escaped symbols. Section numbers and figure references are present. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "The extraction reproduces the six figure placeholders, the full Figure 1 caption, the body paragraph and the page number. The text matches the page: n0=50, d0 values of 25, 50 and 75, the weak and strong signal-to-noise descriptions, the grey and black line descriptions, and the paragraph about second descent. The only difference is that the page shows the beta symbols in bold, which the extraction renders as plain \\beta. That is a minor notation difference. I found no missing or spurious content and no reading-order problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page. The 'classical' line-break hyphen was correctly joined. The math (σ²=0.25, d0=50, n=n0=50) is rendered acceptably, the dash is fine, and the page number is included. I found no omissions, additions, or reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The page has a six-panel figure, the Figure 2 caption, a paragraph, and the page number 12. The extraction uses graphics placeholders for the six panels. It reproduces the caption and body text accurately, including d-d_0 as math (written with italics and subscript markup, which is acceptable). The reading order is correct and I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "The caption text and the body paragraph match the page. The extraction writes '(_d\\<d_<sub>0</sub>)' with a stray backslash, but this is an escaping artifact that renders as d<d0. The figure is represented by a placeholder, which is acceptable. The reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact from the line break: \"signal-to- noise ratio is high\" should be \"signal-to-noise ratio is high\"."
+        }
+      ],
+      "analysis": "The extraction matches the page text and reading order. It keeps the \"Supplementary Material.\" line, both paragraphs, the math (n=d, d_0, λ>0), and the page number. It correctly rejoins the line-break hyphenations \"under-parameterized\", \"pres-ence\" and \"ad-dressed\". One defect: \"signal-to-noise\" at the end of the second-to-last sentence of the first paragraph is rendered as \"signal-to- noise\", with a stray space left over from the line break.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "The extraction has six graphics placeholders for panels (a) to (f). The Figure 4 caption matches the page: d=d0=15, the n0 values for each panel pair, the weak and strong signal-to-noise definitions, and the description of the grey, black and horizontal lines. The body text matches too: 'to such specific cases ... large numbers of noise observations' and 'It has been established numerically ... For independent'. The page number is included. Bold on the beta symbols is dropped, which is only a minor formatting difference. The reading order is correct and nothing is missing or spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "The extraction contains the figure caption, the continuing paragraph, the section heading '3 Theoretical results', the subsection '3.1 The estimators', the closing paragraph and the page number, all in the right order. The caption and paragraph text match the page. The page shows calligraphic D in the closing paragraph, and the extraction renders it as plain D with sub/superscripts. That is a minor notation difference and acceptable. The figure is represented by a placeholder, which is allowed. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "The figure caption is complete and correct. The body text matches the page: the OLS and minimum-norm estimators, the definitions of M^(d) and M_(n), the case conditions (d ≤ min(n0,d0), n0<d≤d0, d>d0, d0<d≤n0, d≥n0), and the final sentence ending 'we switch to the OLS estimator for'. The odd escaped markup, such as '\\>' and '\\<' inside italics, renders as the correct symbols and doesn't change the content. I found no missing or spurious content and no ordering problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inequalities are rendered with stray backslash escapes (`n\\>n_0`, `d\\>max`, `d_0\\>n_0`, `n\\>d_0`). The page shows plain `>`. The markup is also mixed and broken, with emphasis wrapped around sub/superscripts, for example `_n\\>n_<sub>0</sub>**_M_**<sub>(_n_)</sub>`."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inline math span `\\(n_0<n\\le d_0M_{(n)}=X^TA^{11}+W^TA^{21}\\)` merges the condition `n ≤ d_0` with the formula `M_(n) = ...`. The page has them as separate items."
+        }
+      ],
+      "analysis": "The extraction contains all of the page's content in the right order. That covers the M_(n) formulas, the partitioned-inverse explanation, the shrinkage paragraph, and the norm bounds. The markup is badly broken, though. Math is split between LaTeX and ad-hoc HTML/Markdown italics. Several fragments are mangled: an unclosed math span runs into the next formula (`\\(n_0<n\\le d_0M_{(n)}=...`, with no space before M), and escaped characters appear as `\\>` in place of `>` (`_n\\>n_<sub>0</sub>`, `_d\\>_max`, `_d_<sub>0</sub>_\\>n_<sub>0</sub>`). Italic markers sit around subscripts and superscripts in ways the page does not show. The result is garbled text with stray escape characters and malformed emphasis.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "The extraction matches the page text, formulas, and reading order. The only differences are notation quirks. The extraction writes `x^{^\\prime(d)}` where the page shows x'^(d). It also mixes LaTeX and HTML in a few places, such as '_d\\>d_<sub>0</sub>', which is clumsy but renders as d>d0. The page shows 'if d > d0', and the extraction's escaped form conveys the same content. No content is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, including the Theorem 3.1 continuation, the two formulas (including equation (1)), the paragraph on component terms, the sequence II paragraph, and Theorem 3.2 with its piecewise formula. The text, formulas, reading order and page number all match. The only differences are minor escaping and spacing, such as 'Etrace' versus 'E trace' and the markdown escapes around 'd>' and 'n<'. I don't count these as errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "I compared the extraction with the page line by line. It covers the minimum-norm OLS case, the A^11 and A^21 definitions, the OLS piecewise case, the n>max(n0,d0) case with equation (2), the sentence after (2), and the Section 3.3 heading and paragraph. The formulas, conditions, cases, equation number and text match the page, and the order is correct. The italic and subscript markup is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The opening sentence, Theorem 3.3 and its two formulas, the paragraph after the theorem, the 3.4 heading, and both body paragraphs all match the page. The extraction also keeps the page's last line, which ends with X_(n). I found no missing or added content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [],
+      "analysis": "The extraction matches the page's text in order. It covers the end of the section on condition numbers, the heading 3.5, and the ridge regression paragraph, with all formulas and citations present. The only blemishes are markup quirks: a few inline expressions mix italic and HTML sub/superscript tags awkwardly, such as '-1_/_2'. The rendered content is still equivalent to the page. I found no missing, spurious, or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. It has the opening paragraph with the L_(n)(λ) formula, Theorem 3.4, the Kobak et al. paragraph, the 3.6 heading and its partial paragraph, and the page number. The math matches the page: rates such as O_p(n^{-3/2}), O_p(d^{-1}), O_p(d^{-1/2}) and O_p((d-d_0)^{-1/2}), the tilde definitions, and the o(1) a.s. claim. The order is correct. The mix of HTML sub/sup markup and LaTeX is only a notation difference. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text, formulas, Theorem 3.5, the Kobak et al. paragraph, the final sentence and the page number all match the page. The extraction has some inconsistent bold and italic markup, for example on L_(n), but this does not change the content. I found no missing, spurious or garbled content, and the order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The heading, all three paragraphs and the page number match the page. The line-break hyphenations (down-loaded, sub-population) are correctly joined. The numbers, citations and wording match, and I found no omissions or additions.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifact: 'over- parameterized' should be 'over-parameterized', with no space after the hyphen.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has a figure, its caption, a stray line ('random data split into training and testing sets.'), a paragraph, the Section 5 heading, a discussion paragraph and the page number. The extraction contains all of these in the right order. The one defect is 'over- parameterized'. The page breaks 'over-parameterized' across a line, and the extraction keeps the line-break hyphen and adds a space. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [],
+      "analysis": "I compared the page and the extraction paragraph by paragraph. The opening line, the 'Moreover' paragraph and the 'Our results raise' paragraph match the page. Line-break hyphens in 'overparameterized', 'performance' and 'models' are correctly joined. The beta-hat notation is represented properly. The SUPPLEMENTARY MATERIAL heading, the two labelled entries and the page number 28 are all present and in the right order. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has the dataset paragraph, the References heading, and all nine reference entries in order, from Ardlie to the truncated Deng entry. Journal titles are italic and volume numbers bold, as on the page. The Deng entry ends with 'high-' because the page ends mid-word there. The only differences are typographic: the page's en dashes in page ranges and in 'bias–variance' appear as plain hyphens. I did not count these as substantive errors. The page number is included, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Stray space after the hyphen in 'high- dimensional' (Hastie et al. entry). The page shows 'high-dimensional' wrapped across a line, so this is a line-wrap artifact."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Stray space in the page range '949- 986' (Hastie et al. entry). The page shows '949–986' wrapped across a line, so this is a line-wrap artifact."
+        }
+      ],
+      "analysis": "The extraction has all the references in the right order, from the continuation of the Dobriban entry at the top to the start of the Liang, Rakhlin & Zhai entry at the bottom. Italics and bold match the page. The line-break hyphens in 'nonorthogonal' and 'generalize' were correctly rejoined. Two entries carry line-wrap artifacts. In the Hastie entry, 'high-/dimensional' wraps at a real hyphen and the extraction renders it as 'high- dimensional', with a stray space. In the same entry, the page range 949–986 wraps after the dash and the extraction renders it as '949- 986', again with a stray space. Page ranges use hyphens instead of en dashes, which is a minor difference I did not count.",
+      "status": "judged"
+    },
+    {
+      "page_no": 31,
+      "issues": [],
+      "analysis": "The page is a reference list. The extraction has all eight entries in the same order with the same authors, years, titles, journals, volumes and page ranges. Italics for journal names and \"in\", and bold for volume numbers, match the page. The page prints a literal \"l_2\" and \"l_1\", and the extraction reproduces this with an escaped underscore. The page number 31 is included, which is optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 32,
+      "issues": [],
+      "analysis": "The extraction has all seven references in the same order as the page, and it includes the page number 32. The text matches the page, including the volume numbers in bold and the journal titles in italics. The only difference is the page ranges. The page prints them with en dashes (267–288, 123–1, 363–371, 107–115, 29–41). The extraction uses plain hyphens. That is a trivial typographic difference, not a content error.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 32,
+    "extracted": 32,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 27,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

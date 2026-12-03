@@ -1,0 +1,300 @@
+{
+  "markdown": "out/papers/2405.02310/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 6,
+    "spurious_content": 1,
+    "wrong_text": 17,
+    "wrong_structure": 2,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author names are garbled: 'Pawe  l' and 'Lo' split across lines, with the 'Ł' and 'ś' lost; 'Paszy´ nska' has a detached accent; the superscript for Eirik Valseth is written as '_2,3,4_' (italic subscript markup)."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The title is scrambled by the author fragment ', Maciej Paszy´ nski' inserted in the middle. The extraction also adds a stray '¹' after 'break' and puts 'and flooding of European coast' after it. The last author, Maciej Paszyński, appears inside the title instead of in the author line."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The affiliation block is missing: AGH University of Krakow; Norwegian University of Life Sciences; Oden Institute at UT Austin; Simula Research Laboratory; University of Las Palmas de Gran Canaria; University of the Basque Country; Jagiellonian University."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading is 'Introduction' without its number '1'."
+        }
+      ],
+      "analysis": "The abstract and introduction body text match the page. The author line is garbled: 'Pawe  l', 'Lo' on its own line, and 'Paszy´ nska' with a detached accent, where the page shows 'Paweł', 'Łoś' and 'Paszyńska'. The title is scrambled: the page has 'Simulating the aftermath of Northern European Enclosure Dam (NEED) break and flooding of European coast'. The extraction puts the author 'Maciej Paszy´ nski' into the title, and a stray superscript '¹' appears after 'break'. The extraction also omits the affiliations list (AGH University, Norwegian University of Life Sciences, and so on). The '_2,3,4_' markup renders as italic text instead of a superscript. The heading '1 Introduction' is missing its number, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The opening paragraph, the hypothetical-scenario paragraph, the three bullets, the Section 2 heading and body, and the final partial paragraph all match the page text. The figure and section references match. The italic sentence is kept. The section number \"2\" is missing from the heading, which is a minor omission. The page ends mid-word at \"trans-\", and the extraction cuts off at the same point. I found no missing, spurious, garbled or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The phrase 'which equals' is missing from the definitions of attributes B and BR. The extraction gives '\\(B\\)\\(1\\)if' and '\\(BR\\)\\(1\\)if', which garbles the sentences and leaves whitespace artifacts."
+        }
+      ],
+      "analysis": "The bullets, paragraphs and order match the page. The extraction does not match the page in the definitions of attributes B and BR. The page reads 'attribute B, which equals 1 if the edge is boundary edge' and 'attribute BR, which equals 1 if the edge should be broken'. The extraction reads '\\(B\\)\\(1\\)if' and '\\(BR\\)\\(1\\)if', so the words 'which equals' are missing and the sentence is garbled. The other text is faithful, apart from small whitespace artifacts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first paragraph is truncated. 'The value of the attribute BR for the longest edge is set to 1.' appears as 'The value of the attribute BR 1.', so the words 'for the longest edge is set to' are missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The GT2 bullet ends 'for the longest edge is 1', but the page says 'is set to 1'. The words 'set to' are missing."
+        }
+      ],
+      "analysis": "The extraction follows the page order: the first paragraph fragment, the GT2, GT3 and GT4 bullets, the Figure 2 caption, the Figure 8/9 sentence, the section heading and the closing paragraph. The first fragment is truncated. The page reads 'The value of the attribute BR for the longest edge is set to 1.' The extraction reads 'The value of the attribute BR 1.' and drops 'for the longest edge is set to'. In the GT2 bullet the page says 'is set to 1' and the extraction says 'is 1', so 'set to' is missing there too. The rest matches, including the GT3 and GT4 text, the figure caption, and the heading apart from the missing section number '3', which is a minor omission. The figure panels are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction includes the three figure captions, with the graphics omitted, and the two body paragraphs below them. All of this matches the page and is in the right order. Text inside the figures, such as the condition formulas, may be left out as graphic content. Nothing is garbled, and nothing is added that the page doesn't show.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Equation (3) is not rendered as math. It is flattened Unicode text ('∇{g(u−hb)(Rcosϕ0)−1∂u∂λ,...}T'), so the fractions ∂u/∂λ and ∂u/∂ϕ and the transpose superscript are garbled.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'longitude-latitude' is rendered as 'longitudelatitude', so the hyphen at the line break was dropped and the two words were merged.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page text, figure captions and equations (1), (2) and (4) are present and in reading order. Two defects remain. Equation (3) is emitted as flattened Unicode text, not LaTeX: the fractions and the superscript T are lost, which garbles the formula. The compound 'longitude-latitude' appears as 'longitudelatitude', so the hyphen was dropped at the line break. The typo 'baoundary' is also on the page, so it is not an extraction error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section heading is missing its number: the page shows '4 Numerical scheme', but the extraction has '## Numerical scheme'."
+        }
+      ],
+      "analysis": "The page has two figures (Figure 8 and Figure 9) with captions, a section heading '4 Numerical scheme', and one line of body text. The extraction has both captions in the correct order and the heading, with the heading numbered '4' missing. The extraction writes '## Numerical scheme' without the number 4. The body text matches. The graphic content is optional. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "The page shows three stacked rendered images of a meshed sphere, a caption, and the page number 8. The extraction contains only the caption, and its text matches the page exactly. The images may be omitted or replaced by a placeholder, and the page number is optional. Nothing required is missing and nothing extra appears.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The page shows three stacked 3D renderings of a mesh sphere and the caption 'Figure 11: Generation of the topography of the Earth (2/3) with composition graph grammar expressing the Rivara method.' The page number 9 is also shown. The extraction has the caption text exactly. The figure content may be omitted, and the page number is optional. Nothing is missing, spurious or garbled.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "The page shows three stacked renderings of a topographic globe, a caption, and the page number 10. The extraction has only the caption, and its text matches the page exactly. The images can be left out as graphics. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The hyphen in 'generalized-α' is lost. The extraction has 'generalized\\(\\alpha\\)' (in 'We use the generalized\\(\\alpha\\) scheme' and twice more) where the page has 'generalized-α'."
+        }
+      ],
+      "analysis": "The extraction matches the page in content and reading order. All equations (5)–(13) are present and match the page, including the page's own quirks such as the α_m and α_f subscripts and the u_{n+1-α_2} index. The one discrepancy is the hyphen in 'generalized-α', which the page shows in three places. The extraction writes 'generalized\\(\\alpha\\)' with no hyphen. The stray '\\\\' in eq. 10 is harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading numbers '5' and '6' are dropped from the headings 'Simulation of a tsunami caused by dam break' and 'Parallel computations'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 13 caption appears after the second paragraph of section 5. On the page the figure and caption come at the top, before the section 5 heading."
+        }
+      ],
+      "analysis": "The body text, the list and the figure caption all match the page. Three things differ. The section headings lose their numbers: the page shows '5 Simulation of a tsunami caused by dam break' and '6 Parallel computations', but the extraction gives only the titles. The text refers to 'Section 6', so the numbers matter. The Figure 13 image and caption sit at the top of the page, before the section 5 heading. The extraction puts the caption after the second paragraph of section 5, which does not match the page. The figure does not interrupt a paragraph, so the 'float may move' allowance does not apply.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "I compared the table rows, the caption, the figure caption, the bullet list and the closing paragraphs with the page. All table values match, as do the captions, the three bullets and the two paragraphs. The map graphic is omitted, which is acceptable. The page number is omitted, which is also acceptable. The reading order matches the page. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'generalized-α method' is rendered as 'generalized\\(\\alpha\\)method'. The hyphen is missing, and so is the space before 'method', so the words run together.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading lacks the section number '7' shown on the page ('7 Conclusions').",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction contains both figure captions, the conclusions heading and all three paragraphs. The text matches the page. Two small differences: the heading is '## Conclusions' without the section number 7, and 'generalized-α' is rendered as 'generalized\\(\\alpha\\)method' with the hyphen and the space after it missing. The omitted section number is a minor point. The missing hyphen and space is a real text glitch. Reading order is fine, since the figure captions come before the heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section number '8' is missing from the heading, which should read '8 Acknowledgements'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The accented characters are garbled with detached accent marks and stray spaces: 'recualificaci´ on' and 'espa˜ nol' should be 'recualificación' and 'español'."
+        }
+      ],
+      "analysis": "The page has two figures with captions (Figure 17 and Figure 18) followed by the section heading '8 Acknowledgements' and one paragraph. The extraction's captions and reading order match the page. There are two differences. The heading is rendered as '## Acknowledgements' and drops the section number 8. The paragraph has broken accent encoding, 'recualificaci´ on' and 'espa˜ nol', where the page shows 'recualificación' and 'español'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The heading number '9' is missing from the section heading 'Computer Code Availability'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Łoś' is garbled as 'Lo´ s', with a broken accent and a stray space. There is also a double space after 'Marcin'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The URL https://fenicsproject.org/download/archive/ after 'FEniCS framework' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The URL https://github.com/marcinlos/tsunami-europe at the end of the paragraph is missing, so the text ends at 'available at'."
+        }
+      ],
+      "analysis": "The page has two figures with captions, then the heading '9 Computer Code Availability' and a paragraph that contains two URLs. The extraction keeps the captions and the paragraph text. It differs from the page in these ways: (1) The heading number '9' is missing. (2) The name 'Łoś' is rendered 'Lo´ s', which is garbled and has a stray space, and there is a double space after 'Marcin'. (3) Both URLs are missing: https://fenicsproject.org/download/archive/ after 'FEniCS framework', and https://github.com/marcinlos/tsunami-europe at the end. The sentence 'freely available at' is therefore left dangling.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The URL https://github.com/albert-oliver/Tsunami-Europe-mesh is missing after 'publicly available repository:'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The URL https://github.com/albert-oliver/MeshGraphs.jl is missing after 'the following two libraries ... :'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The name 'Paweł' is garbled as 'Pawe  l' with extra spaces, in both places it appears."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The last sentence is truncated as 'API for gener'. The page shows 'gener-' at the line break."
+        }
+      ],
+      "analysis": "The extraction has both figure captions and the body text in the right order. It omits the three URLs shown on the page. It also has garbled 'Pawe  l' where the page shows 'Paweł', and it ends mid-word at 'gener' where the page has the hyphenated 'gener-'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The URL line https://github.com/albert-oliver/TerrainGraphs.jl, which sits between \"ating and refining a mesh.\" and \"This library implements...\", is missing from the extraction."
+        }
+      ],
+      "analysis": "The extraction matches the page except for one omission. The page shows the URL https://github.com/albert-oliver/TerrainGraphs.jl between \"ating and refining a mesh.\" and \"This library implements...\". The extraction leaves it out. The captions and the remaining text are correct. The page number is not extracted, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' section heading is rendered as a list item ('* References') instead of a heading.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction has both figure captions (25 and 26) and all three references. The text matches the page, including the page's own typo 'Metheorological' and the 'for if' wording. The one problem is structural. The 'References' section heading is written as a bullet item ('* References'), not as a heading. The references are also bulleted, where the page shows bracketed numbers, which is a minor point.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "The page has two map figures with captions (Figures 27 and 28) followed by references [4], [5] and [6]. The extraction has both captions and all three references in the right order. The text matches the page, including the italic journal names. The line-break hyphen in 'mul-timillennial' is correctly joined as 'multimillennial'. The page number and the graphics are optional. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Stray bullet items \"* 10\" and \"* 4 1\" appear in the extraction. They are garbled axis-tick fragments from the plots, formatted as list items, and are not real page text."
+        }
+      ],
+      "analysis": "The page has two figures with captions and two references, [7] and [8]. The extraction includes both captions and both references. It also contains two stray bullets, \"* 10\" and \"* 4 1\". These look like axis tick labels pulled from the plots, and they are garbled. They also appear after the captions rather than within the figures. The first caption and figure appear before the second, so the order is fine. The references match the page text. The \"* 10\" and \"* 4 1\" items are spurious fragments, not page content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "The page has Figure 31 and its caption, Figure 32 and its caption, references [9] and [10], and the page number 22. The extraction has both captions and both references in the right order. The text matches the page, including the italic journal names. The figures are omitted, which is allowed. The page number is also omitted, which is optional. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 24,
+    "extracted": 22,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 8,
+    "flagged": 14,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

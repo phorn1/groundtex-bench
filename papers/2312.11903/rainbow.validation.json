@@ -1,0 +1,177 @@
+{
+  "markdown": "out/papers/2312.11903/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 0,
+    "wrong_text": 11,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: title, authors, affiliation, date, abstract, keywords, the Introduction heading, subsection 1.1, and the three body paragraphs. The text matches the page. Section numbers are omitted from the headings, which is acceptable. The Abstract heading level and the page number being left out are also acceptable. I found no missing or spurious content, no wrong text, and no reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Missing space: 'resultsand' should be 'results and' (the page has a line break there, not a merged word).",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Missing space: 'interpretationusing' should be 'interpretation using'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number '1.2' is missing from the heading 'Related Work'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page's content and reading order. The figure caption, heading, intro paragraph and both list items are present, and the numbers and citations are correct. There are three defects. The heading is 'Related Work' but the page shows '1.2 Related Work', so the number is dropped. Two words are wrongly merged: 'resultsand' (page: 'results and') and 'interpretationusing' (page: 'interpretation using'). The page's 'scentences' typo is faithfully kept.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The Citation column of Table 1 is empty. The reference numbers (2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16, 13, 14, 15, 17, 18) are missing. One row has a garbled ', []' in place of '7, 8'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading number '1.3' is missing from the 'Flow of Sequence' heading."
+        }
+      ],
+      "analysis": "The body text matches the page. The table is placed before the paragraph that continues across it, and the extraction splits that paragraph around the table. That is acceptable for a float. The table rows and cell values match the page. However, the Citation column is empty, apart from a stray ', []' in one row. The page shows reference numbers there: 2, 3, 4, 5, 6, '7, 8', 9, 10, 10, 12, 16, 13, 14, 15, 17, 18. The heading also loses its section number: the page shows '1.3 Flow of Sequence' and the extraction has only 'Flow of Sequence'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page text in full and in order: the intro paragraph, the Materials and Methods section, the two numbered concepts, the seven constraint bullets, the Language Setup section, the Hardware Setup section, and the closing sentence about Figure 2. The section numbers (2, 2.1, 2.2, 2.3) are missing from the headings, but the heading levels are correct and this is an acceptable notation difference. The bold markup on the numbered items is slightly malformed but doesn't change the content. I found no missing, spurious, or garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Table header cells are written as literal escaped asterisks (\\*\\*Notation\\*\\*, \\*\\*Word\\*\\*). The page shows bold headers, so these stray characters are an artifact. The table is also space-aligned plain text, not proper table markup."
+        }
+      ],
+      "analysis": "The page has the Table 2 caption, a 2-column table (Notation, Word) with 21 rows, a figure with two images, and the Figure 2 caption. The extraction has all 21 rows with matching text and the same order. It has the table caption and the figure caption. It omits the page number, which is optional. The headers are shown with escaped asterisks (\\*\\*Notation\\*\\*), so the bold markup appears as literal characters. This is a minor notation artifact. The table is rendered as a plain-text, space-aligned table instead of proper Markdown or HTML. The content is still faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The heading number '2.4' is missing. The extraction has only 'Software setup'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The emphasis markup around 'hru' has stray whitespace ('_ hru_ '), and 'nice2meetu' has a similar spacing artifact."
+        }
+      ],
+      "analysis": "The body text matches the page word for word, including the missing closing parenthesis after '5 (d)', which the page also lacks. The captions for Figures 3 and 4 are present. The figures are floats, so their placement is acceptable. Two small differences remain. The heading on the page is numbered '2.4 Software setup', but the extraction drops the '2.4'. The italic words are written as '_ hru_' and '_nice2meetu_ ' with stray spaces inside the emphasis markers, which are whitespace artifacts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Emphasis markup around sklearn is malformed, with stray spaces inside the underscores ('_ sklearn_'), so it adds whitespace artifacts."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The dash at the end of the line after '835 words and expressions)' is dropped, giving 'expressions)is'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers '3' and '3.1' are missing from the headings 'Experimental evaluation' and 'Experimental setup'."
+        }
+      ],
+      "analysis": "The body text matches the page almost word for word. It includes the continued paragraph, the Figure 5 paragraph, the model list, the headings, the setup paragraphs, and the final truncated sentence. The figure is at the top of the page, and the extraction places its caption after the first two paragraphs. That is acceptable for a float. Small defects: the italic sklearn is rendered as '_ sklearn_' with stray spaces inside the emphasis markers. The page shows '(that is: 835 words and expressions)-' at the line end, and the extraction drops that dash, giving 'expressions)is'. The section numbers '3' and '3.1' are omitted from the headings, which is a minor loss.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Table 3 is inserted mid-sentence, between 'a comparison ... is drawn in Table 3 showing' and 'the weighted averages of the accuracy...'. This splits the paragraph. The table should come before or after the whole paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The underscores in the hyperparameter names are lost. The extraction has 'n estimators', 'max depth', 'random state' and 'n neighbors' where the page has n_estimators, max_depth, random_state and n_neighbors."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The table header cells contain literal escaped asterisks (\\*\\*Criteria\\*\\*, and so on) instead of clean bold text. The list items also have malformed bold markup ('1.** RF**')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section numbers are missing from the headings. The page shows 3.2, 3.3, 4 and 4.1, and the extraction has none of them."
+        }
+      ],
+      "analysis": "The extraction follows the page text closely, but I found four discrepancies. Table 3 is a float at the top of the page, and the extraction inserts it in the middle of the sentence 'showing / the weighted averages…'. The hyperparameter names lose their underscores. The table headers contain literal escaped asterisks. The section numbers are dropped from the headings. The table values match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The page shows six confusion-matrix images, a caption, and the page number 9. The extraction has the caption text and the page number. Graphic content may be omitted or replaced by a placeholder. The caption matches the page: 'Figure 6: Confusion matrices of (a) RF, (b) SVM, (c) KNN -k=5-, (d) KNN -k=3-, (e) LR, (f) DT'. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Heading numbers are missing: 'Scaling up expectations' should be numbered 4.2 and 'Future work directions' should be numbered 4.3."
+        }
+      ],
+      "analysis": "The body text, bullets and order match the page. The extraction omits the section numbers 4.2 and 4.3 from the two headings. The bold markers are written as '** RF**', with a space after the opening asterisks. That breaks bold in strict Markdown, though the text itself is right. 'nonsmooth' may be a line-break hyphen that was dropped from 'non-smooth', but this is ambiguous. The text is otherwise faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' section heading is marked up as a bullet list item ('* References') instead of a heading."
+        }
+      ],
+      "analysis": "The body text of Conclusions, Contribution and Acknowledgement matches the page, including the typos 'B.K and Z.D..' and 'aquisition'. All ten references are present, in order, with correct content. The 'Conclusions' heading omits its section number '5', which is minor. The 'References' heading is rendered as a bullet item ('* References') and the entries as a bullet list, instead of a heading followed by entries.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 11,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

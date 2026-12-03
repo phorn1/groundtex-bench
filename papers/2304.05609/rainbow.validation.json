@@ -1,0 +1,192 @@
+{
+  "markdown": "out/papers/2304.05609/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 9,
+    "wrong_text": 10,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author footnotes with email addresses (p20190459@hyderabad.bits-pilani.ac.in, konka.raviteja@gmail.com, swastik@hyderabad.bits-pilani.ac.in, sashideep@hyderabad.bits-pilani.ac.in) are missing. Their markers appear in the author line with nothing to refer to."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading numeral 'I.' is missing. The page shows 'I. INTRODUCTION'."
+        }
+      ],
+      "analysis": "The title, authors, affiliation, date, abstract and both columns of the introduction match the page, and the reading order is correct. Two things are missing. The footnotes with the four author email addresses are absent, and the markers (*, †, ‡, §) are left dangling in the author line. The section heading reads 'INTRODUCTION' instead of 'I. INTRODUCTION', so the numeral is dropped. Everything else is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The word 'constant' is missing: the page says 'the cosmological constant Λ', but the extraction says 'the cosmological \\(\\Lambda\\)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation (4) is plain garbled text, 'ka=(e−σ2,e−λ2,0,0….,0)', instead of math. The index a is not a superscript and the exponents -σ/2 and -λ/2 are flattened into 'σ2' and 'λ2'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading number 'II.' is missing, and the heading is not marked with the numeral as it appears on the page."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order across both columns, and the text matches closely. Two discrepancies stand out. First, the page reads 'the cosmological constant Λ', but the extraction drops the word 'constant'. Second, equation (4) is not rendered as math. It appears as flattened plain text, 'ka=(e−σ2,e−λ2,0,0….,0)', so the superscript a on k and the exponents -σ/2 and -λ/2 are garbled. The section number 'II.' is missing from the heading, which is minor. 'FriedmannLemaitre' joins a word split at a line-break hyphen. The page's own typos, such as 'Hawyard', are reproduced faithfully.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Eq. (16) and (17): the square root over (1−kr²) is missing. The text is flattened to 'la=(1,−1−k⁢r2a⁢(t),...)' and 'ka=(1,1−k⁢r2a⁢(t),...)', with no sqrt and no fraction. The page shows −√(1−kr²)/a(t) and √(1−kr²)/a(t).",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Eq. (5): the null vector is plain garbled text 'la=(e−σ2,−e−λ2,0,0….,0)'. The exponents −σ/2 and −λ/2 are flattened to 'σ2' and 'λ2', and the expression is not in math markup.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order, and the displayed equations (6)-(15) and the prose match the page. The exceptions are equations (5), (16) and (17), which are plain-text fragments instead of LaTeX. In (16) and (17) the square root over 1−kr² is lost, so the text reads as '−1−kr2 a(t)', which is wrong. In (5) the exponents are flattened ('e−σ2', 'e−λ2'), which loses the fractions σ/2 and λ/2 shown on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the two-column page. The left column comes first, then the right column, which matches the page. Equations (18)–(24) and the unnumbered R_critical formula match the page. The prose matches too, including the original's 'timeline' typo and the 'ρ = ωP' text. The section headings are present. They lack the 'III.' and 'A.' numbering, which is a minor omission. I found no missing, spurious or garbled content, and no ordering errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (29) is duplicated: the same display equation with tag (29) appears twice."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"\\sqrt{-h}\\sqrt{-h}\" is repeated before \"= e^{σ/2}e^{λ/2}\". The page shows only one √-h, and the exponentials are garbled into italic markup."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The definition \"\\dot{R}=\\partial R/\\partial t\" is repeated twice in the sentence after (27)."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and equations (25)-(35) in the right order. The differences are duplicated fragments. Equation (29) appears twice. In the sentence after (26), the \"√-h = e^{σ/2}e^{λ/2}\" fragment has a duplicated \"√-h\". In the sentence after (27), the definition of \\dot{R} is repeated. The heading's \"1.\" numbering is missing, which is minor. The equations otherwise match the page, including the 2κ̃ in the numerator of (35).",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (43) appears twice in the extraction, but only once on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The equation λ̇ = 2Ṙ′/R′ is duplicated, but it appears once on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The inline math fragments Ṙ²=+1, Ṙ and Ṙ=−1 are each repeated twice, for example '\\(\\dot{R}^{2}=+1\\)\\(\\dot{R}^{2}=+1\\)'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spacing artifacts: 'p=\\rho/3\\)and' and 'σ=0\\)and' are missing a space, and there are stray line breaks mid-sentence.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all the text and equations (36)–(44). Three things differ from the page. Equation (43) is duplicated. The expression λ̇ = 2Ṙ′/R′ is duplicated. The inline statement that Ṙ² = +1 holds is also repeated, as are the inline Ṙ and Ṙ = −1. The statement 'R-dot squared = +1' has a duplicate fragment, and the same applies to 'Ṙ = −1'. Section headings are rendered as '###' without the 'B.' and 'C.' labels, which is acceptable. The extraction also has minor spacing glitches, such as '\\(p=\\rho/3\\)and'. The page's 'trapping horizon' wording is reproduced faithfully.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (46) is duplicated; it appears twice in a row, but the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (48) is duplicated; it appears twice in a row, but the page shows it once."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The subsection heading 'Causal correlation of κ_F' is merged into the paragraph that follows it. The paragraph text 'For correlating with...' sits inside the heading line."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In the sentence 'and λ̇ is evaluated in Fodor's method', the symbol \\dot{\\lambda} is duplicated."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and the equations match the page. There are three defects. Equations (46) and (48) each appear twice. The subsection heading 'Causal correlation of κ_F' is fused with the following paragraph. In the sentence after Eq. (56), '\\dot{\\lambda}' is duplicated.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (59) is duplicated in the extraction; it appears once on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (64) is duplicated in the extraction; it appears once on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'However, for the slowly evolving scenario...' and the 'here κ̃ κ̃' text contain duplicated or garbled fragments: the extraction repeats \\tilde{\\kappa} twice ('here \\(\\tilde{\\kappa}\\)\\(\\tilde{\\kappa}\\) is a constant', '(\\(\\tilde{\\kappa}\\)\\(\\tilde{\\kappa}\\) = 8πG_n)')."
+        }
+      ],
+      "analysis": "The extraction matches the page text and reading order. The conclusions paragraph and appendix text are faithful. The one exception is duplicated equations: (59) appears twice, and (64) appears twice, in the extraction, while each appears once on the page. Minor issue: the Bianchi identity is rendered as plain text, not as math. Eq. 64 also has a small difference, since the page shows (Ṙσ̇−2R̈) inside the e^λ term and the extraction matches that. The first heading 'Causal correlation...' is a subsection, which is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equations (67), (68) and (70) are each duplicated. The second copy of each is not on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The reference list is in the wrong order. The right-column items ('2015.', [10]–[18]) come before the left-column items [1]–[9], and the tail of ref [9] is separated from its start."
+        }
+      ],
+      "analysis": "The equations and text match the page, but there are two kinds of problems. First, equations (67), (68) and (70) each appear twice in the extraction, and the page shows each only once. Second, the reference list is out of order. The extraction starts with the right-column fragment '2015.', then refs [10]–[18], and only then refs [1]–[9]. On the page the left column ([1]–[9]) comes first and the right column ([9] continuation, [10]–[18]) second. The ref [9] text is therefore split, with its tail '2015.' placed at the very start. Ref [18] is truncated at 'nu', which matches the page, where it continues on the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 9,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

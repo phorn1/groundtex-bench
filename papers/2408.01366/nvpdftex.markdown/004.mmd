@@ -1,0 +1,19 @@
+<graphics>
+
+Figure 2: **The pipeline of our method MS-Bot.** It consists of four parts: feature extractor, state tokenizer, stage comprehension module, and dynamic fusion module.
+
+multiple sensors. Some works have already relaxed the Markov assumption and utilized action history as an additional input or leveraged sequence models to enhance performance [60, 61]. We identify the action history as a crucial cue for understanding the current stage and the fine-grained state within the stage, and use it to predict stages rather than directly predicting the next action.
+
+**Modality Temporality.** In a complex manipulation task, the importance of various uni-modal features could change over stages. At timesteps from different stages, a particular modality may contribute significantly to the prediction, or serve as a supplementary role to the primary modality, or provide little useful information. Moreover, different states within a stage, such as the beginning and end, may also exhibit minor changes in modality importance. We distinguish them as coarse-grained and fine-grained importance change. However, previous works typically treated each modality equally and did not consider the issue of changing modality importance in method design. This could lead to sub-optimal outcomes as uni-modal features with low quality could disrupt the overall prediction. On the contrary, we utilize task stage information to guide multi-sensory fusion, dynamically assigning weights of modalities based on the fine-grained state in the current stage.
+
+## 3.2 Stage-Guided Dynamic Multi-Sensory Fusion for Robot (MS-Bot)
+
+In this section, we introduce how our method MS-Bot addresses the above challenges. Considering _Non-Markovity_, we use action history as input to assist the model in assessing the current task state. For _Modality Temporality_, we establish a coarse-to-fine stage comprehension, decomposing the task state into coarse-grained stages and fine-grained states within a stage. Dynamic fusion guided by the fine-grained state within the current stage is employed to handle the changing modality importance.
+
+To introduce the understanding of stages into the process of imitation learning, we incorporate task stages divided by sub-goals into the training samples. Given a sample (**X**_<sub>t</sub>,a<sub>t</sub>_) at timestep _t_ in a trajectory where \(\text{\textbf{X}}_t=\{X_t^1,X_t^2,\dots,X_t^M\}\) is the observation of _M_ modalities and _a<sub>t</sub>_ is the corresponding action, a stage label \(s_t\in\{1,2,\dots,S\}\) is added, where S is the number of stages in the task divided by different sub-goals. The sample at timestep _t_ is then represented as (**X**_<sub>t</sub>,a<sub>t</sub>,s<sub>t</sub>_). Based on the sample with stage division, we then introduce the four main components of our method MS-Bot:
+
+**Feature Extractor.** This component consists of several uni-modal encoders. Each encoder takes a brief history of observations \(X_t^m\in\mathbb{R}^{T\times H_m\times W_m\times C_m}\) of the modality _m_ as input, where _T_ is the timestep number of the brief history and _H<sub>m</sub>,W<sub>m</sub>,C<sub>m</sub>_ indicates the input shape of modality _m_. These observations are then encoded into feature tokens \(\mathbf{f}_t\in\mathbb{R}^{M\times T\times d}\) where _d_ denotes dimension.
+
+**State Tokenizer.** This component aims to encode the observations and action history (_a_<sub>1</sub>_,a_<sub>2</sub>_,...,a_<sub>_t_-1</sub>) into a token that can represent the current state. Action history is similar to human memory and can help to indicate the current state within the whole task. We input the action history
+
+4

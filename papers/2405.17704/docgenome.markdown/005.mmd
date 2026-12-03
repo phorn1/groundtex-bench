@@ -1,0 +1,46 @@
+
+where $N$ denotes the batch size.
+Additionally, we introduce the batch ratio hyperparameter $r=\frac{n_{supervised}}{n_{unsupervised}}$ to balance the amount of supervised vs. unsupervised training data. A ratio parameter $2$ indicates that twice as many supervised as unsupervised samples were used during one forward pass (an exact calculation of the total amount of samples in one forward pass with $N=12$ and $r=2$ is shown in the appendix, in Eq.~\ref{eq:pairlossbs}).
+An ablation (see Table~\ref{tab:valuesr}, in Sec. \ref{sec:ablations}) examines various $r$ values, revealing a static value of 2 outperforms other schemes.
+
+\subsection{Model Pretraining}
+
+
+During model pre-training, images from one single batch are mixed with one another using CutMix~\citep{yun_cutmix_2019} augmentations. 
+This prevents the depth estimation model from relying too heavily on local image details, as it forces the model to consider information from different regions. 
+We apply CutMix to all source samples $\mathbf{x}_s$ and their corresponding annotations $\mathbf{y}_s$ during pretraining. 
+CutMix randomly combines two different images by cutting out a random patch from one image and replacing it with the same-sized patch from another image. The corresponding ground truth labels are also mixed in proportion to the area of the patches, defined by a hyperparameter $\alpha$. Fig. \ref{fig:cutmix} illustrates this procedure for the virtual KITTI source dataset~\citep{gaidon_vkitti_2016}.  We then compute the $\mathcal{L}_1$-distance between depth predictions of these augmented samples $\tilde{\mathbf{x}}_{cm,s}$ and their corresponding ground truth depth annotation $\tilde{\mathbf{y}}_{cm,s}$ over the batch of size $N$:
+
+
+\caption{CutMix augmented input images $\mathbf{x}_{cm,s}$ in the source domain along with their corresponding augmented ground truth depth annotation $\mathbf{y}_{cm,s}$. We choose $\alpha = 0.5$, controlling the patch size of the CutMix augmentation.}
+
+\begin{equation}
+    \mathcal{L}^s  = \sum_{i=1}^N ||f(\tilde{\mathbf{x}}_{cm,s,i}) - \tilde{\mathbf{y}}_{cm,s,i}||_1.
+\end{equation}
+
+\section{Experiments}
+
+
+We assess our method on two challenging benchmarks, one indoors and one outdoors. Afterwards, we conduct detailed ablation studies on each benchmark to analyse the importance of the different components in our approach.
+
+\subsection{Datasets}
+
+
+We utilise the virtual KITTI (vKITTI)~\citep{gaidon_vkitti_2016} dataset, with 21,260 synthetic image-depth pairs as our labeled source domain, and the real KITTI dataset~\citep{geiger_vision_2013_kitti}, containing 22,600 images as the unlabeled target domain. As vKITTI and KITTI contain outdoor street scenes, we preprocessed both and clip maximum depth values to 80~m to ensure consistency when applying our approach during training, similar to \citep{zheng_t2net_2018}. Following prior works~\citep{zheng_t2net_2018,yen_3d-pl_2022,gasda_2019}, we evaluate the performance on the Eigen test split~\citep{eigen_depth_2014}. For the final test evaluation, we use the Garg crop~\citep{garg2016unsupervised} and clamp the ground truth depth to 50~m and 80~m following prior work~\citep{yen_3d-pl_2022}. 
+
+
+For our second experiment, we employ the large-scale SceneNet synthetic dataset~\citep{handa_scenenet_2015} as the source and evaluated the real-world NYUv2~\citep{nyu_depth} indoor dataset as the target domain. Additionally, we apply a filtering procedure to the SceneNet dataset to better match the characteristics of NYUv2. Specifically, we aim to resemble the depth distribution of NYUv2, as SceneNet is considerably larger. After filtering, our source SceneNet set contains 4,737 samples. We combine this filtered SceneNet set with a randomly selected subset of 5,000 samples from the raw NYUv2 data as our target domain samples. By selecting a target domain subset of similar size to our source domain set, we aim to keep the ratio of unsupervised to supervised samples close to $1:1$ during training.
+
+Given these datasets capture indoor room layouts and objects, significantly shorter maximum depths are present. Therefore, we clip the maximum depth to 8~m for this indoor adaptation problem, following prior work~\citep{zheng_t2net_2018}.
+Our final evaluation is then performed on the Eigen split~\citep{eigen_depth_2014} of the NYU depth data, clipped to 8~m.
+
+
+
+We adopt a  U-Net like~\citep{ronneberger_u-net_2015} architecture similar to \cite{zheng_t2net_2018} as our depth prediction model $f(\cdot)$. The model is trained on an NVIDIA GTX 6000 GPU using the Adam optimizer~\citep{Kingma2014AdamAM}, pretraining is done with a learning rate of $4 * 10^{-3}$ for $250$ epochs while our domain adaptation is applied at learning rate of $4*10^{-8}$ for $10$ epoch with a linear decay after 4 epochs. In total pretraining takes about six hours for the outdoor benchmarks and about one hour for the indoor benchmarks.
+
+
+Consistent with previous research~\citep{yen_3d-pl_2022,zheng_t2net_2018,kundu_adadepth_2018,gasda_2019}, we assess unsupervised domain adaptation for monocular depth prediction. To evaluate the adapted depth estimation model, we utilize common metrics, including absolute relative error (AbsRel), root mean squared error (RMSE), squared relative error (SqRel), logarithm of root mean squared error (RMSE Log), and accuracy under different threshold values ($A1$ at threshold $\delta < 1.25$, $A2$ at $\delta < 1.25^2$ and $A3$ at $\delta<1.25^3$).
+
+
+    \includegraphics[width=0.98\textwidth]{cm.png}
+

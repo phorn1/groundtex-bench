@@ -1,0 +1,39 @@
+## 2 Proof strategy
+
+Let _G_ be a graph in C_<sub>n,m</sub>_. An _edge-cut_ of _G_ is a set _F_ of edges of _G_ such that _G_-_F_ is disconnected. A _k-edge-cut_ is an edge-cut of size _k_. We denote \(\mu_k(G)\) the number of _k_-edge-cuts in _G_. Clearly, for each \(\rho\in[0,1]\),
+
+\(R_G(\rho)=1-\sum_{k=0}^m\mu_k(G)\rho^k(1-\rho)^{m-k}.\)
+
+The following theorem can be proved using elementary calculus.
+
+**Theorem 3** (Brown and Cox [3])**.** _Let G and H be graphs in_ C_<sub>n,m</sub>._
+
+(_i)_ _If there exists_ \(i\in\{0,1,\dots,m\}\) _such that_ \(\mu_k(G)=\mu_k(H)\) _for all_ \(k\in\{0,1,\dots,i-1\}\) _and_ \(\mu_i(G)<\mu_i(H)\)_, then there exists some_ \(\delta>0\) _such that_ \(R_G(\rho)>R_H(\rho)\) _for every_ \(\rho\in(0,\delta)\)_._
+
+_(ii)_ _If there exists_ \(j\in\{0,1,\dots,m\}\) _such that_ \(\mu_k(G)=\mu_k(H)\) _for all_ \(k\in\{j+1,j+2,\dots,m\}\) _and_ \(\mu_j(G)<\mu_j(H)\)_, then there exists some_ \(\delta>0\) _such that_ \(R_G(\rho)>R_H(\rho)\) _for every_ \(\rho\in(1-\delta,1)\)_._
+
+Consider any nonempty class C_<sub>n,m</sub>_ and any graph _G_ in C_<sub>n,m</sub>_. If _k\>m_-_n_+1 then, clearly, \(\mu_k(G)=\genfrac(){pt}{2}{m}{k}\). Let _t_(_G_) be the number of spanning trees of _G_. Observe that \(\mu_{m-n+1}(G)=\genfrac(){pt}{2}{m}{m-n+1}-t(G)\).
+
+**Definition 4.** A graph _H_ in C_<sub>n,m</sub>_ is _t-optimal_ if \(\mu_{m-n+1}(H)\le\mu_{m-n+1}(G)\) for each _G_ in C_<sub>n,m</sub>_.
+
+The following remark is essential for our proof strategy of nonexistence. It is just an application of Theorem 3(ii) using _j_=_m_-_n_+1.
+
+**Remark 5.** Each uniformly most reliable graph in C_<sub>n,m</sub>_ is _t_-optimal.
+
+Now, consider any nonempty class C_<sub>n,m</sub>_. Sort all graphs _G_ in C_<sub>n,m</sub>_ using the lexicographic order among all tuples \((\mu_0(G),\mu_1(G),\dots,\mu_m(G))\). Define \(\mathcal{C}_{n,m}^0\) as C_<sub>n,m</sub>_ and \(\mathcal{C}_{n,m}^{i+1}=\{G:G\in\mathcal{C}_{n,m}^i,\forall H\in\mathcal{C}_{n,m}^i,\mu_{i+1}(G)\le\mu_{i+1}(H)\}\) for each \(i\in\{0,1,\dots,m-1\}\). As C_<sub>n,m</sub>_ is finite and nonempty, each set \(\mathcal{C}_{n,m}^i\) is finite and nonempty as well. Our proof strategy is summarized in the following lemma.
+
+**Lemma 6.** _If_ C_<sub>n,m</sub> is nonempty,_ \(\mathcal{C}_{n,m}^j=\{G\}\) _for some positive integer j and G is not t-optimal, then there is no UMRG in_ C_<sub>n,m</sub>._
+
+_Proof._ As _G_ is not _t_-optimal, by Remark 5 we know that _G_ is not UMRG. Let _H_ be any other graph in C_<sub>n,m</sub>_. As \(\mathcal{C}_{n,m}^j=\{G\}\), there exists some integer \(i\in\{0,1,\dots,j-1\}\) such that \(\mu_k(G)=\mu_k(H)\) for all \(k\in\{0,1,\dots,i-1\}\) but \(\mu_i(G)<\mu_i(H)\). By Theorem 3(i), there exists some \(\delta>0\) such that \(R_G(\rho)>R_H(\rho)\) for every \(\rho\in(0,\delta)\). Consequently, _H_ is not UMRG. The lemma follows.
+
+In Section 5 we will find the only graph _G<sub>n</sub>_ in C<sub>_n,n_+4</sub> such that \(\mathcal{C}_{n,n+4}^4=\{G_n\}\). Then we will find a graph _H<sub>n</sub>_ in each set C<sub>_n,n_+4</sub> such that \(\mu_5(H_n)<\mu_5(G_n)\) for all \(n\ge n_0\). The main theorem will then follow from Lemma 6.
+
+## 3 Background
+
+In this section we include some concepts that already appeared in [8] as well as some preliminary results that will be useful for our purpose.
+
+All graphs in this work are finite and undirected. We denote the path, the cycle, and the complete graph on _n_ vertices by _P<sub>n</sub>_, _C<sub>n</sub>_, and _K<sub>n</sub>_, respectively. The Wagner graph _W_ and the cube graph _Q_ are depicted in Figure 1. For each positive integer _p_ such that \(p\ge 2\), the Möbius graph, denoted _M<sub>p</sub>_, consists of _C_<sub>2_p_</sub> plus _p_ edges each one joining opposite vertices in _C_<sub>2_p_</sub>.
+
+The _edge-connectivity_ of a graph \(G\neq K_1\), denoted \(\lambda(G)\), is the minimum _k_ such that _G_ has a _k_-edge- cut. Let _F_ be an edge-cut of _G_. We say _F separates_ a set _S_ of vertices of _G_ if _F_ contains all edges with precisely one endpoint in _S_ and no edge with both endpoints in _S_. Notice that _F_ may also contain some edges with no endpoints in _S_. If _S_={_v_} for some vertex _v_ of _G_, we say that _F_ is _vertex-separating_. If _S_={_u,v_} where _u_ and _v_ are the endpoints of an edge _e_ of _G_, we say that _F_ is _edge-separating_. An edge-cut is _nontrivial_ if it is neither vertex-separating nor edge-separating. If _S_ induces a graph _H_ in _G_, we say _F_ is _H-separating_.
+
+2

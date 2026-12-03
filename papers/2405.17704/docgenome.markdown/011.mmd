@@ -1,0 +1,25 @@
+ In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split~\citep{eigen_depth_2014} with previous state-of-the-art methods~\citep{yen_3d-pl_2022,zheng_t2net_2018}. Fig. \ref{fig:kittiresults} shows that  our approach better recovers fine-grained depth details in several examples. In particular, in the upper row our approach produces more accurate results for the lamp post. Similarly, in the second row our approach is capable of detecting the cyclist entirely, compared to 3D-PL.
+
+
+\caption{CutMix augmented images with random jitter and rotation augmentations in $D_S$ for images in vKITTI.}
+
+\caption{Additional qualitative results on KITTI eigen test samples $x_u$ between other state-of-the-art models.}
+
+\caption{Depth estimation performance of our model $f(\cdot)$ after the pretraining in $D_S$. $f(\cdot)$ is trained on vKITTI only and tested on KITTI (50m cap). Different augmentation pipelines are compared.}
+
+\begin{tabular}{cccccccccccccc}
+\hline
+Augmentations & AbsRel$\downarrow$ & SqRel$\downarrow$ &RMSE$\downarrow$ & RMSE log$\downarrow$ & A1$\uparrow$&A2$\uparrow$&A3$\uparrow$ \\
+\hline
+None& 0.244 & 1.771 & 5.354 & 0.313 & 0.647 & 0.866 & 0.943 \\
+CutMix, rotations, jitter&0.173&1.413&5.062&0.264&0.767&0.906&0.957\\
+Rotations, jitter&0.187&1.538&5.104&0.266&0.756&0.901&0.958\\
+
+\hline
+\end{tabular}
+
+   \includegraphics[width=0.9\linewidth]{jitter.PNG}
+
+
+   \includegraphics[width=0.9\linewidth]{kittisup.png}
+

@@ -1,0 +1,19 @@
+responses, we compare the proposed method with three alternative designs: the optimal designs for the quantitative-only response, the optimal design for the binary-only response, and the naively combined design method as mentioned in Example 1.
+
+### 6.1 Artificial Example
+
+In this artificial experiment, there are three 2-level factors $x_1\sim x_3$, one 3-level categorical factor $x_4$, and one 3-level quantitative factor $x_5$. The underlying model assumed is the complete quadratic model and $\bm f(\bm x)$ contains $q=22$ model effects including the intercept and the following model effects.
+
+$$\begin{aligned}\textrm{First order effects: }& x_1, x_2, x_3, x_{4,1}, x_{4, 2}, x_{5,l}, \\ \textrm{Second order effects: } & x_1x_2, x_1x_3, x_1x_{4,1}, x_1x_{4, 2}, x_1x_{5,l}, x_2x_3, x_2x_{4,1}, x_2x_{4, 2}, \\ & x_2x_{5,l}, x_3x_{4,1}, x_3x_{4, 2}, x_3x_{5,l}, x_{4,1}x_{5,l}, x_{4, 2}x_{5,l}, \textcolor{black}{x_{5,\text{quad}}}.\end{aligned}$$
+
+Here for the 3-level factors $x_{4}$ and $x_{5}$, the effects $x_{4,1}$ (1st comparison) and $x_{5, l}$ (linear effect) have values $\left\{-\sqrt{\frac{3}{2}}, 0, \sqrt{\frac{3}{2}}\right\}$, and $x_{4,2}$ (2nd comparison) and $x_{5, \text{quad}}$ (quadratic effect) have values $\left\{-\sqrt{\frac{1}{2}}, \sqrt{2}, \sqrt{\frac{1}{2}}\right\}$. For the 2-level factors, the effects $x_i$ $i=1, 2, 3$ have the same values as the design settings $\{-1,1\}$. We consider independent uniform distribution for each $\eta_i$. Specifically, $\eta_i\sim\textrm{Uniform}[-1, 1]$ for the intercept and the first order effects and Uniform$[-0.5,0.5]$ for the second order effects. The ranges of $\eta_i$’s satisfy the effect hierarchy principle.
+
+Table 1: An example of $\bm\eta$ value for the local $D$-optimal design.
+
+<table><tr><th>Effect</th><th>$\eta$</th><th>Effect</th><th>$\eta$</th><th>Effect</th><th>$\eta$</th><th>Effect</th><th>$\eta$</th></tr><tr><td>Intercept</td><td>-0.0153</td><td>$x_1$</td><td>-0.6067</td><td>$x_2$</td><td>0.7212</td><td>$x_1x_2$</td><td>0.0080</td></tr><tr><td>$x_3$</td><td>-0.1682</td><td>$x_1x_3$</td><td>0.0010</td><td>$x_2x_3$</td><td>0.1349</td><td>$x_{4,1}$</td><td>0.0283</td></tr><tr><td>$x_1x_{4,1}$</td><td>0.0594</td><td>$x_2x_{4,1}$</td><td>-0.1719</td><td>$x_3x_{4,1}$</td><td>0.1492</td><td>$x_{4,2}$</td><td>-0.1468</td></tr><tr><td>$x_1x_{4,2}$</td><td>0.0553</td><td>$x_2x_{4,2}$</td><td>-0.0634</td><td>$x_3x_{4,2}$</td><td>-0.2629</td><td>$x_{5,l}$</td><td>-0.0660</td></tr><tr><td>$x_1x_{5,l}$</td><td>-0.1054</td><td>$x_2x_{5,l}$</td><td>-0.0857</td><td>$x_3x_{5,l}$</td><td>-0.0807</td><td>$x_{4,1}x_{5,l}$</td><td>-0.1198</td></tr><tr><td>$x_{4,2}x_{5,l}$</td><td>-0.0292</td><td>$x_{5,\text{quad}}$</td><td>-0.1336</td><td colspan="4"></td></tr></table>
+
+We set the experimental run size to be $n=66$. Table 1 illustrates the values of a randomly chosen $\bm\eta$. Using Algorithm 2 with this $\bm\eta$, we construct the proposed local $D$-optimal designs for QQ model $D_{QQ}$ for $\rho=0$ and $\rho=0.3$, respectively. For comparison, we also generate three alternative designs via R package *AlgDesign* developed by Wheeler (2014). Specifically, they are (i) the 66-run classic $D$-optimal design for linear regression model, denoted as $D_L$, (ii) the 66-run local $D$-optimal design for logistic regression model given the $\bm\eta$, denoted as $D_G$, (iii) and the naively combined design of $44$-run local $D$-optimal design for logistic regression model and 22-run $D$-optimal design for the linear regression model, denoted as $D_C$. The details of these designs can be found in Table A1 in Appendix.
+
+To evaluate the performance of the proposed design in comparison with alternative designs, we consider the efficiency between two designs (Woods et al., 2006) as
+
+$$\begin{aligned}\textrm{eff}(D_{1},D_{2}|\bm\eta)=\exp\left\{\frac{1}{q}\left(Q(D_{1}|\bm\eta)-Q(D_{2}|\bm\eta)\right)\right\}.\end{aligned}$$

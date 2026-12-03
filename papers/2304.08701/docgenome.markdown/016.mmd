@@ -1,0 +1,30 @@
+\caption{Artificial example: the efficiency between each local $D_{QQ}$ and $D_C$ under different $\bm \eta$ values: (a) $\rho=0$ (b) $\rho=0.3$. \label{fig:arti-eff-local}}
+
+Based on Algorithm \ref{alg:global}, we accumulate frequencies of locally optimal designs and obtain the global $D$-optimal designs shown in Figure \ref{fig:arti-global}.
+Denote $d_{QQ}$ and $d_{C}$ are the proposed global optimal design for the QQ model and the global optimal combined design, respectively.
+The bar plots show the normalized frequencies for all the candidate points with the largest 22 frequencies colored blue.
+From Figure \ref{fig:arti-global}, for $d_{QQ}$, the points in the middle have much smaller frequencies than the other points.
+It is known that these points in the middle correspond to the points with $x_5=0$ in Table \ref{tab:arti-fix}.
+Note that these points are only necessary for estimating the coefficient for $x_{5,q}$, whose variances are the smallest in the prior for $\bm \beta^{(i)}$'s based on the effects hierarchy principle.
+In contrast, such a pattern is not observed for points with $x_4=0$. 
+The reason is that $x_4$ is a categorical variable and $x_4=-1, 0, 1$ are equally necessary to estimate the effects $x_{4,1}$ and $x_{4,2}$.
+For $d_C$, the points with the largest 22 frequencies correspond to the 22-run $D$-optimal design for the linear regression model, which is independent of $\bm \eta$ and remains the same every time.
+The points with $x_5=1$ and $-1$ only have slightly higher frequencies than the ones with $x_5=0$, due to the way we specify the prior distribution of $\bm \eta$.
+
+To compare the performances of the global designs, the design efficiencies in \eqref{eq: efficiency} is used with $Q(d|\bm \eta)$ adapted as 
+
+
+\begin{align*}
+Q(d|\bm \eta)&=\log\det\left(n\sum_{i=1}^N d(\bm x_i)\pi(\bm x_i,\bm\eta)(1-\pi(\bm x_i,\bm \eta))\bm f(\bm x_i)f(\bm x_i)'\right)\\
+&+\frac{1}{2}\log\det\left(n\sum_{i=1}^N d(\bm x_i)\pi(\bm x_i, \bm \eta)\bm f(\bm x_i)\bm f(\bm x_i)'+\rho\bm R\right)\\
+&+\frac{1}{2}\log\det\left(n\sum_{i=1}^N d(\bm x_i)(1-\pi(\bm x_i, \bm \eta))\bm f(\bm x_i)\bm f(\bm x_i)'+\rho\bm R\right)
+\end{align*}
+
+
+for a global optimal design $d$ given $\bm \eta$ value.
+Here $d(\bm x_i)$ is the probability frequency for candidate design point $\bm x_i$ specified by the design $d$ and $\sum_{i=1}^N d(\bm x_i)=1$.
+For the global optimal designs $d_{QQ}$ and $d_C$ obtained previously, Figure \ref{fig:arti-eff-global} shows the histograms of the $\textrm{eff}(d_{QQ}, d_C|\bm \eta)$ values, where the $\bm \eta$ values are generated from another 100-run maximin Latin hypercube design.
+It is clear that $d_{QQ}$ is universally better than $d_C$, thus the proposed design is more robust to different values of $\bm \eta$.
+
+\includegraphics[scale=0.52]{arti_eff_local.png}
+

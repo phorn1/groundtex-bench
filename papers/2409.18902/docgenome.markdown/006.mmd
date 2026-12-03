@@ -1,0 +1,30 @@
+\begin{abstract}
+We study the extended root polytope associated to a directed graph. We show that under the operations of deletion and contraction of an edge of the digraph, none of the coefficients of the $h^*$-polynomial of its associated lattice polytope will increase.
+\end{abstract}
+
+\caption{Illustration for Example \ref{ex}.}
+
+\section{Circuit signatures and dissections}
+
+
+To apply the formula of Theorem \ref{thm:interior_poly_fixed_order}, we need to construct a dissecting tree set for $\tcQ_D$. 
+In fact, we will construct a regular triangulation, though we do not need this stronger property, and we will not explicitly prove it. To describe the dissection, it will be  
+convenient to use the language of acyclic circuit signatures.
+
+Let $D$ be a digraph, and let $C$ be a cycle in $D$. A \emph{signed cycle} is an ordered partition $\overrightarrow{C}=C^+\sqcup C^-$ with the property that $C^+$ contains the edges of $C$ going in one of the cyclic directions, and $C^-$ contains the edges of $C$ going in the other cyclic direction. Naturally, each cycle supports two signed cycles that can be obtained from each other by switching the roles of $C^+$ and $C^-$. We call $C^+$ and $C^-$ the two \emph{arcs} of $\overrightarrow{C}$. The \emph{vector} of a signed cycle $\overrightarrow{C}$ is the vector $\chi_{\overrightarrow{C}}\in\mathbb{Z}^E$, where the coordinate of $\chi_{\overrightarrow{C}}$ corresponding to $e$ is $+1$ if $e\in C^+$, $-1$ if $e\in C^-$, and $0$ if $e\notin C$.
+
+A \emph{circuit signature} $\sigma$ is a collection of signed cycles such that for each cycle $C$, $\sigma$ contains exactly one of the signed cycles supported on $C$. By a slight abuse of notation, we denote by $\sigma(C)$ the signed cycle in $\sigma$ supported on $C$.
+
+A circuit signature $\sigma$ is called \emph{acyclic} if for any non-empty set of cycles $C_1, \dots, C_s$ and nonnegative coefficients $a_1, \dots, a_s$, we have $\sum_{i=1}^s a_i\cdot \chi_{\sigma(C_i)}\neq \mathbf{0}$. 
+
+Let $w\colon E\to\mathbb{R}$ be a weight function. 
+We call $w$ generic if we have $\sum_{f\in C^+} w(f) \neq \sum_{f\in C^-} w(f)$ for each signed cycle of $D$. 
+
+We can associate a circuit signature $\cir^w$ to a generic weight function $w$ in the following way:
+
+
+It is easy to see that such a signature is acyclic, since the vector $\sum_{i=1}^s a_i \chi_{\sigma(C_i)}$ for $a_i > 0$ always has a positive scalar product with $w\in \mathbb{R}^E$. In fact, it is a consequence of Farkas' lemma that all acyclic signatures arise this way.
+
+Let us also recall a way to construct an acyclic circuit signature of $D/e$ based on an acyclic circuit signature of $D$.
+
+Recall how the cycles of $D/e$ look like: If $e\in C$ for a cycle, then $C-e$ is a cycle of $D/e$. If $e\notin C$ for a cycle, then it might happen that $C$ is still a cycle in $D/e$ (if the cycle does not contain both endpoints of $e$), or it might be that  $C$ becomes two cycles $C_1$ and $C_2$ glued at a vertex (if both endpoints of $e$ are on the cycle). However, in this case $C_1\cup e$ and $C_2\cup e$ are also cycles of $D$, and we get $C_1$ and $C_2$ from them by the first method. Hence we can say that the cycles of $D/e$ are either also cycles in $D$, or of the form $C-e$ where $e\in C$ is a cycle of $D$.

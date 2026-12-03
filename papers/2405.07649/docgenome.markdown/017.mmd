@@ -1,0 +1,62 @@
+. Thus, 
+
+
+\[k_i^2  = u_{i}^2\left( \sum_{z=1}^{n} k_z \right)\]
+
+
+ which gives 
+
+\[u_{i}  = \frac{k_i}{\sqrt{\sum_{z=1}^{n} k_z}}\]
+
+For each $u_{1i}$, we take the sign of each $u_{1i}$ to be the same as that of $k_i$. 
+        The computational complexity involved in the calculation of $\mathbf{u}$ is $O(np)$. We get the desired result by applying Hoeffding's inequality, once for the calculation of $c$ and once for the calculation of the $u_i$'s. \\
+        Note that we find the variation from $c/\sqrt{n}$ and use this in finding a bound for the overall 
+        error. 
+        Hoeffding's Inequality for $c$ calculation:
+        Define $Z_m$ as $\mathbf((-1/2)({Y_{ij}}-\theta)/{np\theta})$ for $m=1,2,...,np$. This can be written as 
+        
+
+\[ Z_m = \frac{-1}{2}\left ( \frac{\left ( \sum_{k=1}^{n}(\delta_{ik}-2u_iu_k)\mathbf{X_{kj}} \right  )-\theta}{np\theta} \right ) \]
+
+
+        Define $S = \sum_{m=1}^{np} Z_m$ 
+        
+
+\[\mathbb{E}[S] = \mathbb{E} \left[\sum_{m=1}^{np}Z_m \right ] = \frac{c^2}{n} = \left (\frac{c}{\sqrt{n}} \right )^2  \]
+
+
+       Again, similar to lemma \ref{lem:1}, we have: $a_m = 1/{2np}$ and $b_m = (-1/2)(1-2u_ic)+1/{2np}$. Thus, $a_m-b_m=(-1/2)(1-2u_ic)$. Finally
+       $\sum_{m=1}^{np}(a_m-b_m)^2=\sum_{m=1}^{np}(1/4)(1-4u_ic+4u_i^2c^2)=np/4$. Hence, according to Hoeffding's inequality:
+        
+
+\begin{align*}
+    \mathbb{P}\left[ \left\lvert \left(\left(\frac{\sum_{i=1}^{n} \sum_{j=1}^{p} \mathbf{Y_{ij}}}{np\theta}\right)-1\right)\frac{-1}{2} - \left(\frac{c}{\sqrt{n}}\right)^2 \right\rvert > t \right] \leq 2 \exp\left( -8t^2  \theta^2 np \right) 
+\end{align*}
+
+Finally, we analyze the calculation of the $u_i$'s.
+We can either set the $u_i$'s based on Algorithm \ref{find_V_X} or we can directly set the $u_i$'s based on the following:
+
+Note that both the method explained in Algorithm \ref{find_V_X} and what we have described here are equivalent.
+They represent two different ways of expressing the same quantity. \\
+Set 
+
+\[u_i= \left (\frac{\sum_{j=1}^{p} {\mathbf{Y_{ij}}}}{p\theta}-1 \right ) \left(\frac{-1}{2c} \right) \]
+
+
+Set $c' = c/\sqrt{n}$. Then we have:
+
+
+\[u_i= \left (\frac{\sum_{j=1}^{p} {\mathbf{Y_{ij}}}}{p\theta}-1 \right )\left(\frac{-1}{2c'\sqrt{n}}\right)=y\left(\frac{-1}{2c'\sqrt{n}}\right)\]
+
+
+As a consequence, the error in any given \(u_i\) has two components - due to the error in $c'$ and the deviation in the empirical correlation above. We bound this by taking the union bound over the probability of error in each case. For \(p=\Omega(1)\), the error in \(c'\) is low. Thus, the governing term is the error in the first term.
+Just like the previous proofs, we once again define a random variable $Z_m = (-1/2c)(\mathbf{Y_{ij}}-\theta)/{p\theta}$. Effectively,
+
+
+\[ Z_m = \frac{-1}{2c}\left ( \frac{\left ( \sum_{k=1}^{n}(\delta_{ik}-2u_iu_k)\mathbf{X_{kj}} \right  )-\theta}{p\theta} \right )\]
+
+
+Define $S=\sum_{m=1}^{p} Z_m$. 
+
+
+\[\mathbb{E}[S]=\mathbb{E}\left[\sum_{m=1}^{p} Z_m \right ]=u_i\]

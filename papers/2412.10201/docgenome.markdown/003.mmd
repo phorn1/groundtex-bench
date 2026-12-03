@@ -1,0 +1,70 @@
+
+The set \(V(X) = \bigcup_{n \in \mathbb{N}} V_n(X)\) is called the \emph{superstructure} over \(X\). 
+The elements in \(X\) are said to be of rank 0, and for all \(n \geq 1\), elements in \(V_n(X) \setminus V_{n-1}(X)\) are said to be of rank \(n\).
+Every superstructure \(S = V(X)\) is associated with a language \(\mathcal{L}_X\), which is defined in the usual manner in mathematical logic, see \cite{loebwolf}*{p.~38}. While the semantics of the language can be formally defined, we will interpret the formulas in an intuitive way. We believe that this approach, which prioritizes clarity and accessibility, does not compromise the understanding of the proofs.
+
+Given a superstructure \(S\) we can extend any mathematical structure 
+\(\mathcal{X} = (X, R_1, \ldots, R_k, f_1, \ldots, f_k)\), where \(R_i\) are relations and \(f_j\) are functions, to the nonstandard extension 
+$
+\mathcal{\aster X} = \left(\aster X, \aster R_1, \ldots, \aster R_k, \aster f_1, \ldots, \aster f_k\right)
+$
+within the superstructure \(\aster S\)
+constructed in \cite{loebwolf}*{p.~44}.
+The fundamental tool of nonstandard analysis, which we will use in this paper, is the theorem known as the \emph{Transfer Principle}. This theorem is a consequence of the classical Łoś's theorem (see \cite{loebwolf}*{Theorem 2.5.6}), and it states that a formula \(\varphi\) holds in \(\mathcal{X}\) if and only if \(\aster \varphi\) holds in \(\mathcal{\aster X}\), where \(\aster \varphi\) is obtained by replacing each constant \(c\) in \(\varphi\) with \(\aster c\).
+We consider \(\aster \mathbb{Z}\) and \(\aster \mathbb{R}\), the extensions of \(\mathbb{Z}\) and \(\mathbb{R}\) respectively, as included in the nonstandard extension of a superstructure. We denote \(\mathbb{Z}_{\infty}\) as the set of infinite integers.
+
+Now we introduce some known relations between nonstandard analysis and metric spaces. 
+Also, we derive some results concerning expansivity. Thoughout this paper $(X,\dist )$ will denote a metric space with nonstandard extension $(\aster X, \aster \dist )$. 
+Let $\aster \R$ be the nonstandard extension of $\R$.
+For $x, y \in \aster X$ we say that $x \sim y$ if $\aster \dist (x,y)$ is an infinitesimal.
+If $r \in \aster \R$ is a bounded real number we define the \emph{standard part} of $r$ as $\st(r) \in \R$ such that $\st(r) \sim r$.
+The next results will be used later.
+
+
+
+The metric space $X$ is compact if and only if for every $y \in {^*}X$, there exists $x \in X$ such that $x \sim y$.
+
+
+
+If $x_0 \in X$, then $f\colon X\to X$ is continuous at $x_0$ if and only if for every $x \in {^*}X$ with $x \sim x_0$, we have ${^*}f(x) \sim f(x_0)$.
+
+
+From now on $f\colon X \rightarrow X$ will denote a homeomorphism. 
+
+Let us finally state some known facts about certain metric properties of expansive homeomorphisms.
+We say that a metric $\dist$ is \textit{bi-Lipschitz} for $f$ with \textit{Lipschitz constant} $\lambda$ if for all $x, y \in X$ the following holds:
+
+
+$$\max_{|i|=1} \dist (f^{i}(x), f^{i}(y)) \leq \lambda \dist (x,y).$$
+
+
+We say that $\dist$ is a \textit{hyperbolic metric} for $f$ with \textit{expanding factor} $\lambda >1$ if for an expansivity constant $c$ it holds that if $\dist (x,y) \leq c$ then
+
+
+$$\underset{\abs{i} =1}{\max} \dist(f^{i}(x), f^{i}(y)) \geq \lambda \dist (x,y).$$
+
+
+In 
+\cite{Fathi} Fathi proved that every expansive homeomorphism on a compact metric space admits a hyperbolic metric.
+Given a homeomorphism $f\colon X \rightarrow X$, we say that a compatible hyperbolic metric $\dist$ on $X$ is \textit{self-similar} \cite{Artigue}
+if there are constants $c > 0$, $\lambda > 1$ such that if $\dist (x,y) \leq c$, then
+
+
+$$\underset{\abs{i} =1}{\max} \dist (f^{i}(x), f^{i}(y)) = \lambda \dist (x,y).$$
+
+
+In \cite{Artigue}*{Theorem 2.3} it is shown that every expansive homeomorphism on a compact metric space admits a self-similar metric.
+The expanding factor $\lambda$ can be taken as the bi-Lipschitz constant for $f$.
+
+\section{Applications of Nonstandard Analysis}
+
+
+In this section we start applying nonstandard analysis to study expansivity.
+First we show a nonstandard characterization of asymptotic points 
+for a continuous map $f\colon X\to X$. 
+Its proof is similar to \cite{Hurd}*{Theorem 3.1}.
+
+
+Two points $x,y\in X$ are asymptotic if and only if for every infinitely positive integer $m\in\aster\Z$ we have 
+$\aster f^{m}(x) \sim \aster f^m(y).$
+

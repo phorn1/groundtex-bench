@@ -1,0 +1,37 @@
+$$|x \rangle=A^{-1}|b \rangle=\sum\lambda_i^{-1}b_i|u_i \rangle.$$
+
+The HHL algorithm achieves this solution using the quantum circuit illustrated in Figure 7. This circuit involves three input registers: the ancilla, clock, and input registers. Together, they initially form the state:
+
+$$\Psi=|0 \rangle^{\otimes b}|0 \rangle^{\otimes n}|0 \rangle.$$
+
+The total number of qubits is composed of one ancilla qubit, $n$ clock qubits (which determine the precision for the phase estimation step), and the $b$ qubits required to encode the vector state $\Vec{b}$. The first step is to rotate the components of the input register in order to encode $\Vec{b}$ into the amplitudes. Assuming this can be achieved via QRAM, the resultant state is:
+
+$$\Psi_a =|b \rangle^{\otimes b}|0 \rangle^{\otimes n}|0 \rangle.$$
+
+Given a unitary operator with eigenstates $|\zeta_i \rangle$, and eigenvalues $e^{i \phi_i}$, QPE facilitates the mapping,
+
+$$|0 \rangle|\zeta_i \rangle\rightarrow|\Tilde{\phi}_i \rangle|\zeta_i \rangle,$$
+
+where $\Tilde{\phi}_i$ is an approximation of the eigenvalue phase. This approximation is due to the binary nature of basis encoding, which limits precision based on the number of qubits in the clock register.
+
+In HHL, the controlled unitary operation encodes the LSP matrix as its Hamiltonian ($U=e^{iAt}$), such that the eigenvalues of the gate are proportional to the eigenvalues of $A$. After QPE, the resultant state becomes:
+
+$$\Psi_b =|b \rangle^{\otimes b}|\Tilde{\lambda} \rangle^{\otimes n}|0 \rangle,$$
+
+where $\Tilde{\lambda}$ is an approximation to a scaled version of the eigenvalues of the LSP matrix. Subsequently a controlled rotation is applied to the ancilla qubit, conditioned on the clock register, resulting in the state,
+
+$$\Psi_c =|b_i \rangle^{\otimes b}|\Tilde{\lambda_i} \rangle^{\otimes n} \left( \sqrt{1-\frac{C^2}{\Tilde{\lambda}_i^2}}|0 \rangle+\frac{C}{\Tilde{\lambda}_i}|1 \rangle\right),$$
+
+with normalisation constant $C$. To disentangle the input and clock registers, inverse QPE is applied, removing the now redundant information stored in the clock register. The state then becomes:
+
+$$\Psi_d =|b_i \rangle^{\otimes b} \left( \sqrt{1-\frac{C^2}{\Tilde{\lambda}_i^2}}|0 \rangle+\frac{C}{\Tilde{\lambda}_i}|1 \rangle\right).$$
+
+Expressing $|b \rangle$ in the eigenbasis of $A$ (i.e. $|b \rangle=\sum b_i |u_i \rangle$, it is evident by only selecting the state corresponding to an ancilla bit measurement of 1, the final state is
+
+$$\Psi_e =b_i|u_i \rangle\frac{C}{\Tilde{\lambda}_i}|1 \rangle,$$
+
+which corresponds to the desired solution as defined in Equation 9. For a more detailed walk-through the interested reader is refereed to relevant literature [51, ?].
+
+## Supplementary B
+
+In this work, the predictor-corrector methods hinge on the ability to reproduce outputs from HHL. Unfortunately, the limitations of current quantum hardware preclude direct quantum simulation of the HHL circuit. Nevertheless, since our methods focus primarily on processing the output of HHL, simulating these outputs directly is a viable and justifiable approach.

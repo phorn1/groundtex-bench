@@ -1,0 +1,52 @@
+
+We only need to show that $\log\det(\bm F'\bm A\bm F+\rho \bm R_i^{-1})=\log\det(\sum_{i=1}^n a_i\bm f(\bm x_i)\bm f(\bm x_i)'+\rho \bm R_i^{-1})$ with $\bm A=\diag\{a_1, \ldots, a_n\}$ is a concave function of $\bm a=(a_1, \ldots, a_n)'$ for $\bm a\in [0, 1]^n$.
+Denote $\bm B=\diag\{b_1,\ldots, b_n\}$ for $\bm b=(b_1,\ldots,b_n)'\in [0, 1]^n$ and $\bm K=\bm F'\bm A\bm F+\rho\bm R_i^{-1}$.
+Define $g(t)$ as follows.
+
+
+\begin{align*}
+g(t)&=\log\det\left(\bm F'\bm A\bm F+\rho \bm R_i^{-1}+\bm F'(t\bm B)\bm F+\rho \bm R_i^{-1}\right)\\
+&=\log\det(\bm F'\bm A\bm F+\rho\bm R_i^{-1})\\
+&+\log\det(\bm I_q+(\bm F'\bm A\bm F+\rho \bm R_i^{-1})^{-1/2}(\bm F't\bm B\bm F+\rho \bm R_i^{-1})(\bm F'\bm A\bm F+\rho \bm R_i^{-1})^{-1/2})\\
+&=\log\det(\bm F'\bm A\bm F+\rho\bm R_i^{-1})\\
+&+\log\det(\bm I_q+t\bm K^{-1/2}\bm F'\bm B\bm F\bm K^{-1/2}+\rho\bm K^{-1/2}\bm R_i^{-1}\bm K^{-1/2})\\
+&=\log\det(\bm F'\bm A\bm F+\rho\bm R_i^{-1})+\log\det(\bm I_q+\rho\bm K^{-1/2}\bm R_i^{-1}\bm K^{-1/2})+\sum_{i=1}^q\log(1+t\lambda_i),
+\end{align*}
+
+
+where $\lambda_i$'s are the eigenvalues of
+
+
+\[(\bm I_q+\rho\bm K^{-1/2}\bm R_i^{-1}\bm K^{-1/2})^{-1/2}\bm K^{-1/2}\bm F'\bm B\bm F\bm K^{-1/2}(\bm I_q+\rho\bm K^{-1/2}\bm R_i^{-1}\bm K^{-1/2})^{-1/2}.\]
+
+
+Therefore, $\lambda_i\geq 0$ for $i=1, \ldots, q$.
+Thus $g(t)$ is a concave function in $t$ for any choice of $\bm a\in [0,1]^n$, which is the sufficient and necessary condition for $\log\det(\bm F'\bm A\bm F+\rho \bm R_i^{-1})$ to be a concave function of $\bm a$.
+
+
+ Denote $\bm F_{-i}$ as the model matrix for $\bm X_{-i}$, which is the design matrix without the $i$th design point, and $\bm W_{0,-i}$, $\bm W_{1,-i}$, and $\bm W_{2,-i}$ the weight matrices accordingly.
+According to the properties of matrix determinants, we can show the following.
+
+
+\begin{align*}
+\det\left(\bm F'_{-i}\bm W_{0, -i}\bm F_{-i}\right)&=\det\left(\sum_{j\neq i}\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta))\bm f(\bm x_j)\bm f(\bm x_j)'\right)\\
+&=\det\left(\bm F'\bm W_0\bm F-\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta))\bm f(\bm x_i)\bm f(\bm x_i)'\right)\\
+&=\det(\bm F'\bm W_0\bm F)\left[1-\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta))\bm f(\bm x_i)'(\bm F'\bm W_0\bm F)^{-1}\bm f(\bm x_i)\right]\\
+&=\det(\bm F'\bm W_0\bm F)\left[1-\pi(\bm x_i, \bm \eta)(1-\pi(\bm x_i, \bm \eta))v_0(\bm x_i)\right].
+\end{align*}
+
+\begin{align*}
+&\det\left(\bm F'_{-i}\bm W_{1, -i}\bm F_{-i}+\rho\bm R^{-1}\right)\\
+=&\det\left(\sum_{j\neq i}\pi(\bm x_i, \bm \eta)\bm f(\bm x_j)\bm f(\bm x_j)'+\rho\bm R^{-1}\right)\\
+=&\det\left(\bm F'\bm W_1\bm F+\rho\bm R^{-1}-\pi(\bm x_i, \bm \eta)\bm f(\bm x_i)\bm f(\bm x_i)'\right)\\
+=&\det\left(\bm F'\bm W_1\bm F+\rho\bm R^{-1}\right)\left[1-\pi(\bm x_i, \bm \eta)\bm f(\bm x_i)'(\bm F'\bm W_1\bm F+\rho\bm R^{-1})^{-1}\bm f(\bm x_i)\right]\\
+=&\det\left(\bm F'\bm W_1\bm F+\rho\bm R^{-1}\right)\left[1-\pi(\bm x_i, \bm \eta)v_1(\bm x_i)\right].
+\end{align*}
+
+
+Similarly,
+
+
+\[
+\det\left(\bm F'_{-i}\bm W_{2, -i}\bm F_{-i}+\rho\bm R_2^{-1}\right)=\det\left(\bm F'\bm W_2\bm F+\rho\bm R^{-1}\right)\left[1-(1-\pi(\bm x_i, \bm \eta))v_2(\bm x_i)\right].
+\]

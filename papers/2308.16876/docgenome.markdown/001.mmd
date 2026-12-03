@@ -1,0 +1,34 @@
+\title{SportsSloMo: A New Benchmark and Baselines for \\Human-centric Video Frame Interpolation}
+
+\begin{abstract}
+Human-centric video frame interpolation has great potential for enhancing entertainment experiences and finding commercial applications in the sports analysis industry, \eg, synthesizing slow-motion videos.
+Although there are multiple benchmark datasets available for video frame interpolation in the community, none of them is dedicated to human-centric scenarios.
+To bridge this gap, we introduce \textbf{SportsSloMo}, a benchmark featuring over 130K high-resolution ($\geq$720p) slow-motion sports video clips, totaling over 1M video frames, sourced from YouTube.
+We re-train several state-of-the-art methods on our benchmark, and we observed a noticeable decrease in their accuracy compared to other datasets. This highlights the difficulty of our benchmark and suggests that it poses significant challenges even for the best-performing methods, as human bodies are highly deformable and occlusions are frequent in sports videos.
+To tackle these challenges, we propose human-aware loss terms, where we add auxiliary supervision for human segmentation in panoptic settings and keypoints detection.
+These loss terms are model-agnostic and can be easily plugged into any video frame interpolation approach.
+Experimental results validate the effectiveness of our proposed human-aware loss terms, leading to consistent performance improvement over existing models.
+The dataset and code can be found at: \href{https://neu-vi.github.io/SportsSlomo/}{https://neu-vi.github.io/SportsSlomo/}.
+\end{abstract}
+
+\section{Introduction \label{1}}
+
+
+Video frame interpolation (VFI) is a technique that synthesizes intermediate frames from input images, enhancing the clarity of content that may be difficult to see otherwise. 
+This technique finds wide-ranging applications, including slow-motion video generation~\cite{jiang2018superslomo}, novel view synthesis~\cite{li2021neural}, video compression~\cite{wu2018video}, cartoon and rendered content generation~\cite{li2021deep,briedis2021neural}, etc.
+In recent years, we have witnessed significant advances in this field, due in large part to the development of various benchmarks~\cite{baker2011database,soomro2012ucf101,perazzi2016benchmark,su2017deep,xue2019video,choi2020channel,sim2021xvfi}.
+
+Humans feature prominently in most contemporary videos. With the widespread use of mobile devices, people can easily record and share their daily experiences with family, friends, and colleagues.
+Meanwhile, live broadcasts of sporting events attract a large audience. 
+Automatically generated slow-motion videos can create a more immersive and engaging experience for users by highlighting details and valuable moments of their lives that may be missed in real-time. 
+Therefore, improving video frame interpolation results for human-centric videos has great potential for enhancing user experiences in entertainment.
+Human-centric video frame interpolation approaches can also be beneficial in various industries. 
+Athletes and coaches, for example, can use slow-motion synthesis to identify flaws in techniques, highlight areas for improvement, and gain a more detailed understanding of how different factors may contribute to the success.
+
+
+\textbf{A new benchmark.} Despite the availability of various benchmarks for video frame interpolation, a notable gap exists in datasets specifically tailored for human-centric scenarios.
+To bridge this gap and to foster the research in this important direction, we introduce \textbf{SportsSloMo}, a new dataset comprising high-resolution ($\geq$720p) slow-motion sports videos crawled from YouTube under the Common Creative Licence. This dataset encompasses a diverse range of sports, such as football, basketball, baseball, hockey, etc.
+Since a video may contain advertisement, transition frames, changes of shot, and non-slow-motion content, we carefully curate the data to remove such unwanted content and finally split each long video into a set of short slow-motion clips of 9 frames.
+The first and last frames are used as input and the rest 7 intermediate frames are reserved as ground truths for training and evaluating VFI models.
+In total, our benchmark has 130K video clips and more than 1M video frames. 
+Compared with existing datasets, as shown in Table~\ref{tab:dataset_statistics}, our proposed SportsSloMo benchmark is the largest one so far, with high resolution and focus on human-centric scenarios.

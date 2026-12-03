@@ -1,0 +1,28 @@
+11.9 **1** 
+
+second descent with increasing model complexity (Belkin et al. 2019, Geiger et al. 2019, Belkin et al. 2020, Bartlett et al. 2020, Kobak et al. 2020, Liang and Rakhlin 2020, Liang et al. 2020, Muthukumar et al. 2020, Nakkiran et al. 2021, Zhang et al. 2021, Hastie et al. 2022, Deng et al. 2022, Rocks and Mehta 2022). The second minimum (in the overpa
+
+“double descent” by Belkin et al. (2019); “triple” (Nakkiran et al. 2020) and even “multiple 
+
+neural networks (Belkin et al. 2019, Spigler et al. 2019, Nakkiran et al. 2021) and random forests (Belkin et al. 2019). 
+
+## Introduction 
+
+Statistical learning, particularly with large, high-dimensional datasets, currently rests on two opposing ideas, namely sparsity and overfitting. Sparsity is the idea that a small (unknown) number of predictors are related to the response, and the remaining predictors are irrelevant noise variables that should be identified and discarded. Overfitting is the idea that very complex models (i.e., models with a very large number of predictors and/or parameters) can perform better than simpler models in prediction and classification. In this paper, we explore the effect of overfitting linear regression models when sparsity holds. 
+
+We consider the prediction task in which we use predictors \(\mathbf{x^{\prime}}\)to predict the response or label \(y^{\prime}\)in an observation
+ \((y^{\prime},\mathbf{x^{\prime}})\)drawn from an unknown distribution
+ \(\mathcal{D}\). Suppose we have an independent training dataset consisting of \(n\)observations
+ \((y_{1},\mathbf{x}_{1})\ldots,(y_{n},\mathbf{x}_{n})\in\mathbb{R}\times\mathbb{ R}^{d}\)drawn independently from \(\mathcal{D}\). We use the training data to fit a working linear regression model to the test data by calculating  \(\hat{\boldsymbol{\beta}}\in\mathbb{R}^{d}\)\(\hat{\boldsymbol{\beta}}\in\mathbb{R}^{d}\), and then predict \(y^{\prime}\)by \(\mathbf{x^{\prime}}^{T}\hat{\boldsymbol{\beta}}\). We take  \(\hat{\boldsymbol{\beta}}\)\(\hat{\boldsymbol{\beta}}\) to be the least squares estimator when \(d<n\) (the underparameterized regime) and the minimum norm least squares estimator when \(d\geq n\) (the overparameterized regime). Suppose we also have a test data set
+ \((y^{\prime}_{1},\mathbf{x}^{\prime}_{1})\ldots,(y^{\prime}_{n^{\prime}}, \mathbf{x}^{\prime}_{n^{\prime}})\)of size
+ \(n^{\prime}\) drawn independently from \(\mathcal{D}\) that is independent of the training data. Then we compare different models (e.g. using different elements of \(\mathbf{x^{\prime}}\)) through their test error \(n^{\prime-1}\sum_{i=1}^{n^{\prime}}(y^{\prime}_{i}-\mathbf{x}^{\prime T}_{i} \hat{\boldsymbol{\beta}})^{2}\)and base the prediction on the model with the minimum test error. 
+
+Under sparsity, only \(d_{0}\) of the available predictors are related to the response, and the remaining variables are irrelevant noise variables. When \(d_{0}<<n\), the test error over the underparameterized regime ( \(d<n\)) is typically roughly U-shaped; underfitting ( \(d<d_{0}\)) by excluding variables related to the response increases the bias in the test error while overfitting by including irrelevant noise variables in the model ( \(d>d_{0}\)) increases the variance in the test error. Selecting the model with minimum test error is intended to produce a model of dimension \(d=d_{0}\) that includes only the relevant predictors by balancing the effects of under- and over-fitting, referred to as the bias-variance trade-off. There are many different methods for model selection and a vast literature on these methods. 
+
+Recent work exploring increasing \(d\) past the interpolation point ( \(d=n\)) into the overparameterized regime ( \(d>n\)) has found that the test error decreases again, exhibiting a 
+
+rameterized regime) can be smaller than the first minimum (in the underparameterized regime), implying that large models with \(d>n\) may give better predictions. This is called 
+
+descent” (Liang et al. 2020) have been demonstrated. Double descent also occurs in deep 
+
+Double descent directly challenges conventional statistical thinking by suggesting that fitting large models in the overparameterized regime ( \(d>n\)) is better than trying to fit 

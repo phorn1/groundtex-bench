@@ -1,0 +1,45 @@
+The debate on capital adequacy and solvency regulation in the past thirty years has been dominated by two competing risk measures: Value at Risk and Expected Shortfall. As is well known, Value at Risk became popular as part of the RiskMetrics package developed by J.P.\ Morgan in the 1990s with the aim to provide market participants with a set of techniques and data
+to measure market risks in their portfolios; see \cite{RiskMetrics}. Shortly after, Value at Risk was chosen by the Basel Committee on Banking Supervision as the reference market risk measure in the Basel II framework and was later to become the reference credit risk measure in the Basel III framework as well as the reference metric used by European insurance regulators for the computation of solvency capital requirements within the Solvency II framework; see \cite{BaselII,BaselIIIb,SolvencyII}. The introduction of Value at Risk raised a number of concerns about its ability to properly capture (tail) risks and to create the right incentives towards portfolio diversification, which eventually led to the definition of Expected Shortfall in the early 2000s; see \cite{AcerbiTasche2002,ArtznerDelbaenEberHeath1999,BertsimasLaupreteSamarov2004,Pflug2000,RockafellarUryasev2000,RockafellarUryasev2002}. Currently, Expected Shortfall has replaced Value at Risk as the reference market risk measure in the Basel III framework and is employed to compute solvency capital requirements for insurance and reinsurance companies in the Swiss Solvency Test; see \cite{BaselIII,SST}. Both risk measures have been the subject of an intense research program that was aimed to uncover their relative merits and drawbacks both from a theoretical and empirical point of view; see, e.g., \cite{AcerbiSzekely2014,BarrieuScandolo2015,BignozziBurzoniMunari2020,BurzoniMunariWang2022,ContDeguestScandolo2010,KochMunari2016,KraetschmerSchiedZaehle2014,MaoWang2020,MunariWeberWilhelmy2022,WangZitikis2021,Weber2018,YamaiYoshiba2005,Ziegel2016}.
+
+A key difference at a theoretical level is that Expected Shortfall is a coherent risk measure in the sense of \cite{ArtznerDelbaenEberHeath1999} whereas Value at Risk is not as it fails to satisfy the important property of subadditivity. Being coherent, Expected Shortfall can be equivalently described as a ``robust expectation'', i.e., as a supremum of expectations over a suitable family of probability measures. More precisely, let $(\Omega,\cF,\probp)$ be a probability space 
+and denote by $L^1$ and $L^\infty$ the space of $\probp$-integrable and $\probp$-almost surely bounded random variables, respectively. Following \cite{FoellmerSchied2002}, we define the \emph{Expected Shortfall}, also called {\em Average Value at Risk}, of $X\in L^1$ at level $\alpha\in(0,1)$ by
+
+
+\[
+\ES_\alpha(X) := \frac{1}{\alpha}\int_0^\alpha \VaR_\beta(X) \dd \beta,
+\]
+
+
+where $\VaR_\beta(X) := -\inf\{x\in\R \,; \ \probp(X\le x)>\beta\}$ is the \emph{Value at Risk} of $X$ at level $\beta \in (0, 1)$, which coincides, up to a sign, with the upper quantile of $X$ at level $\beta$. We denote by $\cP$ the collection of all probability measures on $\cF$, and for $\alpha \in (0, 1)$ we set
+
+
+\begin{equation}
+\label{eq:cP alpha}
+\cP_\alpha := \left\{\probq\in\cP \,; \ \probq\ll\probp, \ \frac{\dd\probq}{\dd\probp}\le\frac{1}{\alpha} \ \mbox{$\probp$-a.s.}\right\}.
+\end{equation}
+
+
+We can then express the Expected Shortfall of $X\in L^1$ as a ``robust expectation'' over $\cP_\alpha$, namely
+
+
+\begin{equation}
+\label{eq: ES intro}
+\ES_\alpha(X) = \sup_{\probq\in\cP_\alpha}\E_\probq(-X).
+\end{equation}
+
+
+This representation corresponds to the classical ``Fenchel-Moreau-Rockafellar'' dual representation from convex analysis applied to Expected Shortfall; see \cite[Theorem 2.3.3]{Zalinescu} for a general formulation. The representation is informative {\em per se} and becomes a useful tool in a variety of applications featuring Expected Shortfall, e.g., to pricing, hedging, portfolio selection; see \cite{ArducaMunari2023,Cherny2008,HerdegenKhan2022,MadanCherny2010,PflugRuszczynski2005,Rockafellar1974,RockafellarUryasev2000,RockafellarUryasev2002,RuszczynskiShapiro2006}.
+
+Historically, the intuition behind the dual representation of Expected Shortfall can be traced back to the link between Expected Shortfall and the Worst Conditional Expectation at level $\alpha\in(0,1)$, which, following \cite{ArtznerDelbaenEberHeath1999}, is defined for every $X\in L^1$ by
+
+
+\[
+\WCE_\alpha(X) := \sup_{A\in\cF,\,\probp[A]>\alpha}\E_\probp(-X\vert A).
+\]
+
+
+In a nonatomic setting, the Worst Conditional Expectation admits a dual representation in the form of the right hand side of \eqref{eq: ES intro}; this was established in  \cite[Example 4.2]{Delbaen2002}.\footnote{The result can already be found in the preprint version from March 2000.} This result then automatically delivers the dual representation of Expected Shortfall for atomless probability spaces because the two risk measures coincide in this setting; see, e.g., \cite[Theorem 6.10]{Delbaen2002}. However, as shown in \cite{AcerbiTasche2002}, the two risk measures (and their dual representations) do not coincide on general probability spaces, thereby requiring an independent study of Expected Shortfall in a general setting.
+
+\footnote{The result can already be found in the preprint version from March 2000.}
+
+To the best of our knowledge, the first complete derivation of the dual representation of Expected Shortfall was obtained in \cite[Theorem 4.39]{FoellmerSchied2002} for bounded random variables. The proof is based on two steps. First, the equivalent formulation of Expected Shortfall as a tail conditional expectation, which was originally proved in \cite{AcerbiTasche2002,Pflug2000}, is used to show that Expected Shortfall dominates from above each expectation in \eqref{eq: ES intro}. Second, a Neyman-Pearson type argument is employed to show that Expected Shortfall coincides with one of those expectations for a suitable choice of the underlying probability so that one has actually equality in \eqref{eq: ES intro}. A similar two-step argument is used in \cite{PflugRoemisch2007} but the representation is stated for integrable random variables defined on a nonatomic probability space. In the aforementioned references the dual representation was also used to derive -- as a direct byproduct -- another important property of Expected Shortfall, subadditivity. This duality-based proof of subadditivity is included in the survey article \cite{EmbrechtsWang2015}, where it is said that ``[this proof] is probably the most mathematically advanced among all proofs in this paper''. In fact, the authors recommend it ``in an advanced course where the axiomatic theory of coherent risk measures is a point of interest''.

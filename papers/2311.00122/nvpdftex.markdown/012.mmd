@@ -1,0 +1,25 @@
+[39]. Second, one could have two networks _A_<sub>1</sub>∼_P_<sub>1</sub> and _A_<sub>2</sub>∼_P_<sub>2</sub> on possibly non-matching sets of nodes, e.g., legislative co-sponsorship networks from two different US Congresses [32]. Third, we may not know which node in _A_<sub>1</sub> corresponds to which node in _A_<sub>2</sub>, which is the well-studied network alignment problem [26].
+
+While matched network inference is a relatively new area, some exciting progress has been made in recent years [104, 105, 36, 35, 37, 71, 2]. In [104], [105], and [2], the authors studied the problem under the random dot product graph framework and its generalization. In [71], the authors studied the problem under the stochastic blockmodel. In [37], the authors proposed a test based on the spectral norm, and in [36, 35] the authors studied the problem from an information theoretic perspective to derive minimax bounds. In [104], the authors studied the problem under the RDPG model, proposing
+
+\(T_{ase}(A_1,A_2)=min_{W\in\mathcal{O}_n}||\hat{X}_1-\hat{X}_2W||_F,\) (1)
+
+as the test statistic. Here \(\hat{X}_1\) and \(\hat{X}_2\) are estimated from _A_<sub>1</sub> and _A_<sub>2</sub> by using ASE and O_<sub>n</sub>_ is the set of all _n_-by-_n_ orthogonal matrices. Two independent sets of parametric bootstrap iterations are carried out, using the generative models \(\hat{X}_1\hat{X}_1^T\) and \(\hat{X}_2\hat{X}_2^T\), and the p-value is defined as the larger of the two bootstrap p-values.
+
+In [37], the authors studied the problem under the generic inhomogeneous Erdös-Renýi model. Given _A_<sub>1</sub>∼_P_<sub>1</sub> and _A_<sub>2</sub>∼_P_<sub>2</sub>, they propose estimating \(\hat{P}_1\) and \(\hat{P}_2\) as stochastic blockmodel approximations with _r_ communities. Then, they consider the differenced adjacency matrix, _C_, and construct a scaled version given by
+
+\(\tilde{C}(i,j)=\frac{A_1(i,j)-A_2(i,j)}{\sqrt{(n-1)\left(\hat{P}_1(i,j)(1-\hat{P}_1(i,j)+\hat{P}_2(i,j)(1-\hat{P}_2(i,j)\right)}}.\)
+
+The test statistic is given by
+
+\(T_{eig}(A_1,A_2)=n^{2/3}(||\tilde{C}||-2),\) (2)
+
+where \(||\cdot||\) denotes the spectral norm of a matrix. The test is rejected for large values of _T<sub>eig</sub>_ with p-values computed from the standard Tracy-Widom distribution [107]. The _T<sub>eig</sub>_ test has two advantages: first, it is computationally efficient since no bootstrapping is needed, and second, it is highly versatile as it does not require model specification.
+
+There are several important open problems in this research area. The present literature encompasses two matched networks. There’s potential to scale this up to consider multiple matched networks simultaneously. Another important next step is to consider more intricate notions of similarity, moving beyond equality and scaling, and extending to other important network features in scientific domains, e.g., epidemic thresholds [68, 23], and networks with node/edge covariates.
+
+## 3.4 Model selection
+
+Model selection is the problem of determining the most appropriate statistical model for a given network. All the network inference methodologies discusssed so far are dependent
+
+12

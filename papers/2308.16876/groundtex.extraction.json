@@ -1,0 +1,3132 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            140.7,
+            100.8,
+            454.6,
+            138.9
+          ],
+          "content": [
+            "SportsSloMo: A New Benchmark and Baselines for Human-centric Video Frame Interpolation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            177.3,
+            159.3,
+            417.9,
+            203.2
+          ],
+          "content": [
+            "Jiaben Chen",
+            {
+              "label": "footnote_mark",
+              "bbox": [
+                245.9,
+                159.4,
+                250.2,
+                170.7
+              ],
+              "content": [
+                "∗"
+              ]
+            },
+            " UC San Diego jic088@ucsd.edu Huaizu Jiang Northeastern University h.jiang@northeastern.edu"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            254.9,
+            289.7,
+            591.8
+          ],
+          "content": [
+            "Human-centric video frame interpolation has great potential for enhancing entertainment experiences and finding commercial applications in the sports analysis industry, e.g., synthesizing slow-motion videos. Although there are multiple benchmark datasets available for video frame interpolation in the community, none of them is dedicated to human-centric scenarios. To bridge this gap, we introduce SportsSloMo, a benchmark featuring over 130K high-resolution (",
+            {
+              "label": "formula",
+              "bbox": [
+                254.3,
+                354.3,
+                262.0,
+                363.7
+              ],
+              "text": "≥",
+              "latex": "$\\geq$"
+            },
+            "720p) slow-motion sports video clips, totaling over 1M video frames, sourced from YouTube. We re-train several state-of-the-art methods on our benchmark, and we observed a noticeable decrease in their accuracy compared to other datasets. This highlights the difficulty of our benchmark and suggests that it poses significant challenges even for the best-performing methods, as human bodies are highly deformable and occlusions are frequent in sports videos. To tackle these challenges, we propose human-aware loss terms, where we add auxiliary supervision for human segmentation in panoptic settings and keypoints detection. These loss terms are model-agnostic and can be easily plugged into any video frame interpolation approach. Experimental results validate the effectiveness of our proposed human-aware loss terms, leading to consistent performance improvement over existing models. The dataset and code can be found at: https://neu-vi.github.io/SportsSlomo/."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            612.9,
+            127.2,
+            629.7
+          ],
+          "level": "section",
+          "content": [
+            "1. Introduction"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            634.6,
+            289.7,
+            684.6
+          ],
+          "content": [
+            "Video frame interpolation (VFI) is a technique that synthesizes intermediate frames from input images, enhancing the clarity of content that may be difficult to see otherwise. This technique finds wide-ranging ap-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "footnote",
+          "bbox": [
+            50.1,
+            692.0,
+            289.2,
+            713.3
+          ],
+          "content": [
+            {
+              "label": "footnote_label",
+              "bbox": [
+                63.9,
+                692.0,
+                67.5,
+                700.5
+              ],
+              "content": [
+                "∗"
+              ]
+            },
+            "Work mainly done when Jiaben Chen was an intern at Northeastern University."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            230.4,
+            548.4,
+            304.3
+          ],
+          "content": [
+            "plications, including slow-motion video generation [27], novel view synthesis [39], video compression [73], cartoon and rendered content generation [37, 4], etc. In recent years, we have witnessed significant advances in this field, due in large part to the development of various benchmarks [1, 65, 57, 66, 79, 14, 64]."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            303.7,
+            548.4,
+            521.1
+          ],
+          "content": [
+            "Humans feature prominently in most contemporary videos. With the widespread use of mobile devices, people can easily record and share their daily experiences with family, friends, and colleagues. Meanwhile, live broadcasts of sporting events attract a large audience. Automatically generated slow-motion videos can create a more immersive and engaging experience for users by highlighting details and valuable moments of their lives that may be missed in real-time. Therefore, improving video frame interpolation results for human-centric videos has great potential for enhancing user experiences in entertainment. Human-centric video frame interpolation approaches can also be beneficial in various industries. Athletes and coaches, for example, can use slow-motion synthesis to identify flaws in techniques, highlight areas for improvement, and gain a more detailed understanding of how different factors may contribute to the success."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            520.4,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "A new benchmark. Despite the availability of various benchmarks for video frame interpolation, a notable gap exists in datasets specifically tailored for human-centric scenarios. To bridge this gap and to foster the research in this important direction, we introduce SportsSloMo, a new dataset comprising high-resolution (",
+            {
+              "label": "formula",
+              "bbox": [
+                359.2,
+                595.9,
+                367.0,
+                605.3
+              ],
+              "text": "≥",
+              "latex": "$\\geq$"
+            },
+            "720p) slow-motion sports videos crawled from YouTube under the Common Creative Licence. This dataset encompasses a diverse range of sports, such as football, basketball, baseball, hockey, etc. Since a video may contain advertisement, transition frames, changes of shot, and non-slow-motion content, we carefully curate the data to remove such unwanted content and finally split each long video into a set of short slow-motion clips of 9 frames. The first and last frames are used as input and the rest 7 intermedi"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            50.1,
+            72.0,
+            286.4,
+            189.6
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            200.3,
+            289.7,
+            274.2
+          ],
+          "content": [
+            "Figure 1: Human-centric video frame interpolation results. We propose human-aware auxiliary losses to improve interpolation accuracy at motion boundaries. From left to right: (a): Overlayed inputs, (b): Ground truth, (c): Interpolation results, (d): Interpolation results with our proposed human-aware loss terms."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            54.4,
+            281.7,
+            278.8,
+            416.6
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            421.3,
+            289.7,
+            447.4
+          ],
+          "content": [
+            "Figure 2: Visualization of human keypoints [78] and panoptic segmentation masks [10]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            458.2,
+            289.7,
+            544.0
+          ],
+          "content": [
+            "ate frames are reserved as ground truths for training and evaluating VFI models. In total, our benchmark has 130K video clips and more than 1M video frames. Compared with existing datasets, as shown in Table 1, our proposed SportsSloMo benchmark is the largest one so far, with high resolution and focus on human-centric scenarios."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            543.1,
+            289.7,
+            664.8
+          ],
+          "content": [
+            "While primarily designed for human-centric VFI in this paper, we believe SportsSloMo dataset may also have the potential to aid research in other tasks such as video super-resolution [6, 38], group activity recognition [67, 83, 81], and dynamic view synthesis [39, 17, 75]. By releasing this dataset to the entire community, we hope to encourage technical advancement in human-centric video frame interpolation and empower researchers to explore innovative applications in other adjacent fields."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            663.9,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "Benchmarking existing approaches. To facilitate development and evaluation of human-centric video frame interpolation methods, we re-train several state-of-the-art approaches [27, 36, 23, 25, 29, 28, 82] using their"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            70.7,
+            548.4,
+            216.4
+          ],
+          "content": [
+            "publicly released code on our SportsSloMo dataset. As the human bodies are highly deformable and occlusions are frequent in sports videos, the accuracy of all the methods decrease compared to their performance on other datasets. For instance, EBME [29] and EMA-VFI [82], two of the top-performing approaches on SportsSloMo, produce PSNR scores of 30.15 and 30.70, respectively - markedly lower than their scores of 36.19 and 36.64 on Viemo90K [79], as well as 30.64 and 30.94 on the hard split of the SNU-FILM [14] benchmarks. It highlights the difficulty of our benchmark and suggests significant challenges need to be addressed."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            215.6,
+            548.4,
+            552.5
+          ],
+          "content": [
+            "Enhancing models for human-centric VFI. To improve the existing VFI models on our benchmark, we introduce human-aware priors to enhance the model training. Specifically, we propose loss terms based on human segmentation in the panoptic setting [10] and human keypoints estimation [78] as extra supervision for intermediate frame synthesis. Fig. 2 shows a visualization of detected human keypoints and segmentation masks in our dataset. Human segmentation masks help delineate human body boundaries, which are helpful for reducing ghost effects around the motion boundaries. At the same time, human keypoints estimation can also indicate where each body part is, enforcing coherent motion trajectories in the synthesized video frames. Specifically, we compare the output from pre-trained panoptic segmentation and keypoints detection models taking input as a synthesized and the ground-truth intermediate frame, respectively, and use the consistency as supervision. As shown in Fig. 1, by supervising with our proposed human-aware loss terms, we improve the interpolation quality at motion boundaries with less blurry results in scenarios with large motion and occlusion. Both of these human-aware loss terms are model agnostic and can be easily integrated into any video frame interpolation approach. Experimental results show that they can consistently improve the accuracy of seven existing approaches, leading to strong baselines on our benchmark."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            551.8,
+            541.8,
+            577.8
+          ],
+          "content": [
+            "To sum up, this paper makes the following contributions:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            304.6,
+            577.1,
+            548.4,
+            651.0
+          ],
+          "content": [
+            "• We introduce SportsSloMo, a new benchmark dataset consisting of a large amount of slow-motion sports videos. To the best of our knowledge, this is the first high-resolution dataset tailored for human-centric video frame interpolation, supporting synthesis of multiple intermediate frames."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            304.6,
+            656.4,
+            548.4,
+            694.4
+          ],
+          "content": [
+            "• We benchmark state-of-the-art approaches on the new benchmark, highlighting the challenges of the human-centric video frame interpolation task."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            304.6,
+            699.8,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "• We propose two human-aware loss terms, which take"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            77.8,
+            289.7,
+            115.8
+          ],
+          "content": [
+            "Table 1: Comparisons of different benchmark datasets for video frame interpolation. (#inter. frames indicates the number of intermediate frames to synthesize.)"
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            51.6,
+            117.5,
+            304.5,
+            217.0
+          ],
+          "latex": "\\begin{tabular}{c|c|c|c|c|c}\n    \\toprule\n    \\multirow{2}{*}{Dataset} & \\multirow{2}{*}{\\#clips} & \\multirow{2}{*}{\\#images} & \\#inter. & \\multirow{2}{*}{resolution} & human- \\\\\n     & & & frames & & centric \\\\\n    \\midrule\n     UCF101 \\cite{soomro2012ucf101} & 0.4K & 1K &1 & 256$\\times$256 & \\ding{51}\\\\\n     Adobe240fps \\cite{su2017deep} & 0.1K   &  80K & 7 & 1280$\\times720$ & \\scalebox{0.85}[1]{\\ding{55}}\\\\\n     Vimeo90K \\cite{xue2019video} & 70K   &  220K & 1 & 448$\\times$256 & \\scalebox{0.85}[1]{\\ding{55}} \\\\\n     SNU-FILM \\cite{choi2020channel} & 1.2K & 3.6K & 1 & 1280$\\times720$ & \\scalebox{0.85}[1]{\\ding{55}}\\\\\n     X4K1000FPS \\cite{sim2021xvfi} & 4.4K & 286K & 7 & 4096$\\times$2160 & \\scalebox{0.85}[1]{\\ding{55}}\\\\\n    \\midrule\n    SportsSloMo & 130K & 1183K & 7 & 1280$\\times$720 & \\ding{51}\\\\\n    \\bottomrule\n    \\end{tabular}",
+          "html": "<table><tr><th rowspan=\"2\">Dataset</th><th rowspan=\"2\">#clips</th><th rowspan=\"2\">#images</th><th>#inter.</th><th rowspan=\"2\">resolution</th><th>human-</th></tr><tr><th>frames</th><th>centric</th></tr><tr><td>UCF101 [65]</td><td>0.4K</td><td>1K</td><td>1</td><td>256$\\times$256</td><td>✓</td></tr><tr><td>Adobe240fps [66]</td><td>0.1K</td><td>80K</td><td>7</td><td>1280$\\times720$</td><td>✗</td></tr><tr><td>Vimeo90K [79]</td><td>70K</td><td>220K</td><td>1</td><td>448$\\times$256</td><td>✗</td></tr><tr><td>SNU-FILM [14]</td><td>1.2K</td><td>3.6K</td><td>1</td><td>1280$\\times720$</td><td>✗</td></tr><tr><td>X4K1000FPS [64]</td><td>4.4K</td><td>286K</td><td>7</td><td>4096$\\times$2160</td><td>✗</td></tr><tr><td>SportsSloMo</td><td>130K</td><td>1183K</td><td>7</td><td>1280$\\times$720</td><td>✓</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            58.6,
+            240.1,
+            289.7,
+            314.0
+          ],
+          "content": [
+            "the human priors into account for video frame interpolation and can easily be plugged into existing video frame interpolation approaches. Experimental results validate that they can consistently improve existing models, yielding strong baseline models on our new benchmark."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            323.4,
+            133.8,
+            340.2
+          ],
+          "level": "section",
+          "content": [
+            "2. Related Work"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            345.2,
+            164.6,
+            359.3
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                50.1,
+                348.9,
+                164.6,
+                358.7
+              ],
+              "content": [
+                "2.1. Benchmark datasets"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            363.8,
+            289.7,
+            437.7
+          ],
+          "content": [
+            "Existing publicly available datasets already provide a valuable resource for developing and evaluating video frame interpolation methods. We would briefly introduce these datasets and reveal some limitations in this section. Table. 1 shows a comparison between existing datasets and our proposed SportsSloMo dataset."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            436.1,
+            289.7,
+            665.4
+          ],
+          "content": [
+            "The SNU-FILM [14] dataset is a widely-used benchmark for VFI evaluation, containing 1240 frame triplets of 1280 ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.0,
+                463.8,
+                93.7,
+                473.2
+              ],
+              "text": "×",
+              "latex": "$\\times$"
+            },
+            " 720 resolution. And it is divided into four different parts, namely, Easy, Medium, Hard, and Extreme according to motion magnitude. The Middlebury benchmark [1] is another widely used dataset, image resolution in this dataset is around ",
+            {
+              "label": "formula",
+              "bbox": [
+                240.4,
+                511.6,
+                283.6,
+                521.0
+              ],
+              "text": "640×480",
+              "latex": "$640 \\times480$"
+            },
+            ". However, it is commonly only used to evaluate VFI methods for 8 sequences. UCF101 [65] is originally a dataset for human action recognition, containing a variety of human actions. With the test set constructed by [43], it is also used to evaluate VFI methods, containing 379 triplets of 256 ",
+            {
+              "label": "formula",
+              "bbox": [
+                164.8,
+                583.3,
+                172.6,
+                592.8
+              ],
+              "text": "×",
+              "latex": "$\\times$"
+            },
+            " 256 frame size. Nevertheless, its scale is rather small and its resolution is also low. The Adobe240fps dataset [66], originally for video deblurring, is another widely used dataset for VFI. It is consisted of high frame-rate videos (240 fps) with a resolution of 1280 ",
+            {
+              "label": "formula",
+              "bbox": [
+                131.0,
+                643.1,
+                138.7,
+                652.5
+              ],
+              "text": "×",
+              "latex": "$\\times$"
+            },
+            " 720, yet the videos are from only 118 clips."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            663.9,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "The mostly used dataset for training and evaluating VFI methods is the Vimeo90K dataset [79]. It contains 73171 frame triplets from 14777 video clips extracted from real-life video clips with a fps ",
+            {
+              "label": "formula",
+              "bbox": [
+                202.0,
+                703.5,
+                222.5,
+                712.9
+              ],
+              "text": "≤30",
+              "latex": "$\\le30$"
+            },
+            ". Nevertheless,"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            70.7,
+            548.4,
+            216.4
+          ],
+          "content": [
+            "one of its main drawback is the low resolution of 448 ",
+            {
+              "label": "formula",
+              "bbox": [
+                308.9,
+                86.4,
+                316.6,
+                95.9
+              ],
+              "text": "×",
+              "latex": "$\\times$"
+            },
+            " 256 obtained by downscaling the original high resolution frames. Moreover, as VFI methods have been rapidly improving in recent years, their performance on the widely-used Vimeo90K dataset has approached saturation. To further advance the state-of-the-art in video frame interpolation, a new dataset with bigger scale, higher resolution and more challenging scenarios is necessary. X4K1000FPS is a recently released high frame rate (1000 fps) with 4K spatial resolution to promote the study of VFI for very high resolution videos."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            215.0,
+            548.4,
+            300.8
+          ],
+          "content": [
+            "As a result, none of existing datasets contains rich human-centric data with high resolution and big scale. To bridge this gap, we introduce the SportsSloMo dataset, a human-centric VFI dataset with 130K video clips and 1M video frames at 240 fps with a resolution of ",
+            {
+              "label": "formula",
+              "bbox": [
+                340.0,
+                278.5,
+                385.6,
+                287.9
+              ],
+              "text": "1280×720",
+              "latex": "$1280 \\times720$"
+            },
+            ", aiming to foster research in human-centric VFI."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            308.9,
+            491.6,
+            323.0
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                312.6,
+                491.6,
+                322.4
+              ],
+              "content": [
+                "2.2. Video frame interpolation methods"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            327.6,
+            548.4,
+            353.7
+          ],
+          "content": [
+            "Existing VFI methods could be generally classified into flow-agnostic and flow-based methods."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            352.3,
+            548.4,
+            593.6
+          ],
+          "content": [
+            "Flow-agnostic approaches model VFI without explicit intermediate motion representation. Phase-based methods [48, 47] directly predict the phase decomposition of the intermediate frame, but can only handle motion within a limited range. Kernel-based methods are the mainstream approach in this category, which typically aims to estimate intermediate frames by learning adaptive kernels to convolve input frames [53, 54]. Over the years, numerous improvements are proposed in this field, including using deformable convolution [11, 12], formulating interpolated motion estimation as classification [56], blending deep features [19], introducing dual-frame adversarial loss [36], performing channel attention [14] and utilizing 3D space-time convolutions [32]. Recently, Shi et al. [63] introduced a Transformer-based framework to model long-range dependencies with the aid of attention mechanisms. By directly hallucinating pixel values, these methods tend to generate blurry results and artifacts, especially in fast-moving scenes [44]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            592.2,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "Flow-based approaches currently serve as a promising direction in VFI. Generally speaking, flow-based method takes a paradigm of a two-stages pipeline: (1) flow estimation, and (2) frame synthesis. They first estimate optical flow between input frames, and then synthesize intermediate frames using image warping [26]. As a representative work, SuperSlomo [27] by Jiang et al. adopted a skip-connected U-Net to estimate bi-directional optical flows under the assumption of linear motion. Quadratic [77] and cubic [13, 69] trajectory"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            50.1,
+            72.0,
+            545.1,
+            270.1
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            280.8,
+            548.4,
+            318.8
+          ],
+          "content": [
+            "Figure 3: The SportsSloMo dataset. (a) Sampled frames, covering various sports categories and challenging human-centric content for VFI; (b) Histogram of flow magnitude of all pixels in the dataset; (c) Histogram of mean flow magnitude of all images in the dataset."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            109.2,
+            327.9,
+            227.3,
+            417.8
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            428.5,
+            289.7,
+            454.6
+          ],
+          "content": [
+            "Figure 4: Distribution of different sports categories in our SportsSloMo benchmark."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            472.6,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "assumptions have also been made to approximate intermediate motion. Recent work has explored various techniques to improve intermediate flow estimation and interpolation accuracy, including forward-warping via softmax splatting [52, 23], voxel flow [43], cycle consistency loss[61, 41], task-oriented flow distillation loss [35], Gram matrix loss [60], implicit neural function [9], occlusion mask [3], anchor points alignment [64], privileged distillation [25], and pyramid recurrent flow estimation [28]. Considering additional information like contextual maps [51], depth maps [2] and auxiliary visual information from event cameras [70, 21, 8] can also further improve interpolation accuracy. Park et al. employed symmetric bilateral motion field estimation, and further improved intermediate motion estimation accuracy through asymmetric bilateral motion field [55]. Lu et al. [44] leveraged Transformer architecture [71] to model long-term dependency. Jin et al. [29] proposed a novel bi-directional motion estimator in a pyramid structure. Zhang et al. [82] proposed a novel feature"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            326.7,
+            548.4,
+            364.7
+          ],
+          "content": [
+            "extraction strategy to combine motion and appearance information via a hybrid CNN and Transformer architecture."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            363.8,
+            548.4,
+            521.4
+          ],
+          "content": [
+            "In a nutshell, although previous methods have proposed successful designs to handle complex motion and occlusion, none of them is carefully designed for human-centric scenes. As discussed in Sec. 1, human-centric VFI is confronted with various challenges including dynamic pose variation, complex human motion patterns and occlusion in crowded scenes. Additionally, accurately synthesizing fine details such as facial expressions and hand gestures can be challenging. To this end, we propose to consider human-aware loss terms through incorporating extra supervision to both human keypoints detection and segmentation in the panoptic setting."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            532.6,
+            448.6,
+            549.5
+          ],
+          "level": "section",
+          "content": [
+            "3. SportsSloMo Benchmark"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            555.1,
+            548.4,
+            664.8
+          ],
+          "content": [
+            "A myriad of benchmark datasets for video frame interpolation are available, including Middlebury [1], GoPro [50], UCF101 [65], DAVIS [57], Adobe240fps [66], Vimeo90K [79], SNU-FILM [14] and X4K1000FPS [64]. But none of these them focuses on human-centric VFI, e.g., in sports scenes. This limits the study of VFI methods targeted for human-centric applications such as enhanced entertainment experiences, commercial deployment, etc."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            663.9,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "To bridge this gap and to foster future research, we propose SportsSloMo, a challenging dataset consisting of high-resolution (",
+            {
+              "label": "formula",
+              "bbox": [
+                391.6,
+                691.6,
+                399.3,
+                701.0
+              ],
+              "text": "≥",
+              "latex": "$\\geq$"
+            },
+            " 720p) sports videos crawled from YouTube under the Common Creative License. Careful"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            129.3,
+            72.0,
+            465.9,
+            274.5
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            279.2,
+            548.4,
+            305.3
+          ],
+          "content": [
+            "Figure 5: Illustration of our proposed human-aware loss terms, consisting of losses about human segmentation in the panoptic setting and keypoint detection."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            315.2,
+            289.7,
+            580.3
+          ],
+          "content": [
+            "curation has been taken to remove the unwanted content in the videos, including advertisement, transition frames, changes of shot, flashing lights, and non-slow-motion content. Specifically, we first conduct human detection on all the videos by utilizing Yolov3 [62] and remove video frames without detected humans. Second, we remove frames with flashing lights by setting a threshold about the brightness change between consecutive frames (large brightness change indicates the existence of a flashing light). Third, we use RAFT [68] to measure motion magnitude and set a threshold to discard non-slow-motion video segments. Finally, we carefully curate the the extracted clips manually to keep only high-quality self-consistent videos. With such semi-automatic curation, we end up having a set of short slow-motion clips of 9 frames, where each frame has a spatial resolution of at least 1280 ",
+            {
+              "label": "formula",
+              "bbox": [
+                217.5,
+                510.2,
+                225.2,
+                519.6
+              ],
+              "text": "×",
+              "latex": "$\\times$"
+            },
+            " 720. The first and last frames are used as input for a VFI method and the 7 intermediate frames as ground truths for model training and evaluation, approximately corresponding to converting a video of 30-fps (frames per second) to 240-fps."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            579.2,
+            289.7,
+            689.0
+          ],
+          "content": [
+            "In total, we collect 131,464 video clips and 1.2M individual video frames from 259 raw YouTube videos, which covers 22 various sports categories in our dataset with different content and motion patterns, including hockey, baseball, skating, basketball, running, volleyball, etc. Fig. 4 shows the proportion of different sports categories. Visualizations of randomly sampled video frames are available in Fig. 3. We refer the readers to the supplementary material for more results."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            687.8,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "As shown in Table 1, compared with existing datasets, not only our dataset is tailored for human-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            315.2,
+            548.4,
+            508.6
+          ],
+          "content": [
+            "centric scenarios, but also surpasses others in terms of scale, resolution, and frame rate. Fig. 3 demonstrates the histogram of flow magnitude of all pixels and mean flow magnitude of all images in our dataset (calculated using GMFlow [76]), with a comparison with the widely-used SNU-FILM [14] dataset (which has the same spatial resolution as ours) and the recently introduced X4k1000FPS [64] dataset. As can be seen, our SportsSloMo benchmark contains more large-displacement motion compared to the SNU-FILM dataset. For instance, for the avarege flow magnitude on the image-level (Fig. 3(c)), our dataset has way more images, whose mean flow magnitude is greater than 20 pixels. And we can also observe that both our SportsSloMo and X4K1000FPS datasets contain large motions."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            506.6,
+            548.4,
+            568.6
+          ],
+          "content": [
+            "We split our proposed SportsSloMo dataset into train and test, containing 115,421 and 16,043 video clips, respectively. For each sports category, videos are split into train and test without intersection, so that the test videos are completely unseen during training."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            576.6,
+            532.4,
+            593.4
+          ],
+          "level": "section",
+          "content": [
+            "4. Human-aware Video Frame Interpolation"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            598.0,
+            372.9,
+            612.1
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                601.6,
+                372.9,
+                611.5
+              ],
+              "content": [
+                "4.1. Overview"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            616.1,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "Given two input frames ",
+            {
+              "label": "formula",
+              "bbox": [
+                428.7,
+                620.4,
+                437.1,
+                630.2
+              ],
+              "text": "I0",
+              "latex": "$I_0$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                461.2,
+                620.4,
+                469.5,
+                630.2
+              ],
+              "text": "I1",
+              "latex": "$I_1$"
+            },
+            ", the goal of VFI is to synthesize the intermediate frame ",
+            {
+              "label": "formula",
+              "bbox": [
+                483.3,
+                632.4,
+                490.7,
+                642.1
+              ],
+              "text": "It",
+              "latex": "$I_t$"
+            },
+            " at an intermediate time step ",
+            {
+              "label": "formula",
+              "bbox": [
+                391.6,
+                643.8,
+                430.9,
+                653.2
+              ],
+              "text": "t∈(0,1)",
+              "latex": "$t \\in(0,1)$"
+            },
+            ". A VFI method needs to find the pixel-wise correspondences between ",
+            {
+              "label": "formula",
+              "bbox": [
+                504.4,
+                656.3,
+                512.8,
+                666.0
+              ],
+              "text": "I0",
+              "latex": "$I_0$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                536.3,
+                656.3,
+                544.6,
+                666.0
+              ],
+              "text": "I1",
+              "latex": "$I_1$"
+            },
+            " and adaptively fuse corresponding pixels to synthesize each pixel in ",
+            {
+              "label": "formula",
+              "bbox": [
+                364.3,
+                680.2,
+                371.7,
+                689.9
+              ],
+              "text": "It",
+              "latex": "$I_t$"
+            },
+            ". Flow-based approaches, such as SuperSloMo [27] and EBME [29], usually explicitly model the correspondences as optical flow, whereas flow-agnostic"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            70.7,
+            289.7,
+            96.8
+          ],
+          "content": [
+            "methods, such as AdaCof [36], use learned kernels to process the visual correspondence implicitly."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            94.7,
+            289.7,
+            168.6
+          ],
+          "content": [
+            "To supervise the network training, the reconstruction error of the intermediate frame is used as the loss. For instance, in [29], the weighted sum of the Charbonnier loss [7]",
+            {
+              "label": "formula",
+              "bbox": [
+                117.1,
+                134.8,
+                140.2,
+                144.6
+              ],
+              "text": "Lchar",
+              "latex": "$L_{char}$"
+            },
+            " and census loss [46]",
+            {
+              "label": "formula",
+              "bbox": [
+                229.0,
+                134.8,
+                248.1,
+                144.6
+              ],
+              "text": "Lcen",
+              "latex": "$L_{cen}$"
+            },
+            " between the ground truth intermediate frame ",
+            {
+              "label": "formula",
+              "bbox": [
+                208.3,
+                146.8,
+                215.7,
+                156.6
+              ],
+              "text": "It",
+              "latex": "$I_t$"
+            },
+            " and synthesized frame ",
+            {
+              "label": "formula",
+              "bbox": [
+                78.1,
+                156.2,
+                86.3,
+                168.5
+              ],
+              "text": "ˆIt",
+              "latex": "$\\hat{I}_t$"
+            },
+            " are adopted"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            68.0,
+            176.4,
+            286.4,
+            190.9
+          ],
+          "latex": "$$\\begin{aligned} L_{basic} = L_{char}(I_t - \\hat{I}_t) + \\lambda_{cen} \\cdot L_{cen}(I_t, \\hat{I}_t), \\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            199.5,
+            255.7,
+            213.6
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                78.9,
+                201.9,
+                252.4,
+                213.6
+              ],
+              "text": "Lchar(x)=(x2+ϵ2)α,α=0.5,ϵ=10−6",
+              "latex": "$L_{char}(x) = (x^2 + \\epsilon^2)^\\alpha, \\alpha= 0.5, \\epsilon= 10^{-6}$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            211.5,
+            289.7,
+            333.2
+          ],
+          "content": [
+            "Such reconstruction loss, however, may not provide enough supervision for human-centric VFI due to the challenges of highly deformable human motion and frequent occlusion. To address these challenges, we propose to incorporate ",
+            {
+              "label": "formula",
+              "bbox": [
+                136.6,
+                263.6,
+                154.8,
+                273.4
+              ],
+              "text": "Lseg",
+              "latex": "$L_{seg}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                177.6,
+                263.6,
+                195.9,
+                273.4
+              ],
+              "text": "Lkpt",
+              "latex": "$L_{kpt}$"
+            },
+            " into the network supervision based on human segmentation in the panoptic setting and keypoint detection, respectively, enforcing the model to produce high-quality synthesis results over human boundaries and along the keypoint trajectories. The final loss is"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            95.2,
+            341.0,
+            286.4,
+            355.1
+          ],
+          "latex": "$$\\begin{aligned}L=L_{basic} + \\lambda_{seg}L_{seg} + \\lambda_{kpt}L_{kpt}.\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            363.0,
+            289.7,
+            424.9
+          ],
+          "content": [
+            "It is worth noting that our proposed human-aware loss terms are flexible, which can be plugged into other flow-based (e.g., SuperSloMo [27] and EBME [29]) or flow-agnostic VFI models (e.g., AdaCoF [36]), as shown in Section 5."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            430.8,
+            195.3,
+            444.9
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                50.1,
+                434.4,
+                195.3,
+                444.3
+              ],
+              "content": [
+                "4.2. Human Segmentation Loss"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            448.7,
+            289.7,
+            630.2
+          ],
+          "content": [
+            "In human-cenrtic scenarios, accurate estimation of human body boundaries is crucial. In regions where the body movement is complex or there are heavy occlusions, inaccuracies in the estimated body boundaries may lead to visible artifacts in the synthesized video frame. To this end, we propose to incorporate human segmentation as extra supervision to improve the synthesis of intermediate video frames. Human segmentation masks directly tell where human body boundaries are, as shown in Fig. 2, helping to reduce ghost effects. Though instance and panoptic segmentation could both serve for this purpose, we empirically find that the panoptic segmentation models tend to yield better interpolation results than instance segmentation counterparts."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            628.0,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "Specifically, we adopt state-of-the-art Mask2Former [10] trained on COCO panoptic dataset [33] with the Swin-L backbone [42] from Detectron2 [74] to generate panoptic segmentation masks ",
+            {
+              "label": "formula",
+              "bbox": [
+                228.8,
+                668.2,
+                241.4,
+                678.0
+              ],
+              "text": "Mt",
+              "latex": "$M_t$"
+            },
+            " from the ground-truth intermediate frame ",
+            {
+              "label": "formula",
+              "bbox": [
+                197.8,
+                680.2,
+                205.2,
+                689.9
+              ],
+              "text": "It",
+              "latex": "$I_t$"
+            },
+            ". During training, the panoptic segmentation results ",
+            {
+              "label": "formula",
+              "bbox": [
+                205.2,
+                689.6,
+                219.0,
+                701.9
+              ],
+              "text": "ˆMt",
+              "latex": "$\\hat{M}_t$"
+            },
+            " of the synthesized intermediate frame ",
+            {
+              "label": "formula",
+              "bbox": [
+                164.2,
+                701.6,
+                171.6,
+                713.8
+              ],
+              "text": "ˆIt",
+              "latex": "$\\hat{I_t}$"
+            },
+            " obtained using the same"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            320.7,
+            72.0,
+            533.3,
+            328.6
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            308.9,
+            339.3,
+            548.4,
+            389.3
+          ],
+          "content": [
+            "Figure 6: VFI results with human-aware loss (HL) terms. We can see better human segmentation, keypoint detection, and interpolation result can be obtained enhanced by the human-aware loss."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            395.6,
+            548.4,
+            505.4
+          ],
+          "content": [
+            "Mask2Former model is compared with ",
+            {
+              "label": "formula",
+              "bbox": [
+                482.1,
+                399.9,
+                494.7,
+                409.7
+              ],
+              "text": "Mt",
+              "latex": "$M_t$"
+            },
+            ". Ideally, if the synthesized intermediate frame ",
+            {
+              "label": "formula",
+              "bbox": [
+                470.0,
+                409.4,
+                478.2,
+                421.6
+              ],
+              "text": "ˆIt",
+              "latex": "$\\hat{I}_t$"
+            },
+            " is identical to the ground truth ",
+            {
+              "label": "formula",
+              "bbox": [
+                389.5,
+                423.8,
+                396.8,
+                433.6
+              ],
+              "text": "It",
+              "latex": "$I_t$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                404.9,
+                421.3,
+                418.7,
+                433.6
+              ],
+              "text": "ˆMt",
+              "latex": "$\\hat{M}_t$"
+            },
+            " should be the same as ",
+            {
+              "label": "formula",
+              "bbox": [
+                529.2,
+                423.8,
+                541.8,
+                433.6
+              ],
+              "text": "Mt",
+              "latex": "$M_t$"
+            },
+            ". By comparing their difference, the human segmentation loss enhances the consistency of the human body boundaries between ",
+            {
+              "label": "formula",
+              "bbox": [
+                398.8,
+                459.7,
+                406.2,
+                469.5
+              ],
+              "text": "It",
+              "latex": "$I_t$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                430.1,
+                457.2,
+                437.5,
+                469.5
+              ],
+              "text": "ˆIt",
+              "latex": "$\\hat{I_t}$"
+            },
+            ", which helps reduce the ghost effects. We follow the loss function of Mask2Former and use the binary cross-entropy loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                493.9,
+                483.6,
+                508.0,
+                493.4
+              ],
+              "text": "Lce",
+              "latex": "$L_{ce}$"
+            },
+            " and the dice loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                348.3,
+                495.6,
+                369.3,
+                505.3
+              ],
+              "text": "Ldice",
+              "latex": "$L_{dice}$"
+            },
+            " [49] for the human segmentation loss"
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            322.2,
+            511.2,
+            545.1,
+            525.7
+          ],
+          "latex": "$$\\begin{aligned} L_{seg} = \\lambda_{ce} L_{ce}(\\hat{M}_t, M_t) + \\lambda_{dice} L_{dice}(\\hat{M}_t, M_t), \\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            531.2,
+            548.4,
+            605.1
+          ],
+          "content": [
+            "where we set ",
+            {
+              "label": "formula",
+              "bbox": [
+                368.4,
+                535.5,
+                408.7,
+                545.3
+              ],
+              "text": "λce=5.0",
+              "latex": "$\\lambda_{ce} = 5.0$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                431.8,
+                535.5,
+                479.0,
+                545.3
+              ],
+              "text": "λdice=5.0",
+              "latex": "$\\lambda_{dice} = 5.0$"
+            },
+            ". The panoptic segmentation model is frozen during training and the gradient of this loss will be backpropagated to a VFI model only in a way similar to the perceptual loss [31], enforcing the model to produce high-quality synthesis results."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            610.1,
+            480.3,
+            624.2
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                613.8,
+                480.3,
+                623.6
+              ],
+              "content": [
+                "4.3. Human Keypoint Detection Loss"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            628.0,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "In addition to segmentation, we also consider the human keypoints estimation as an extra supervision. Accurate estimation of human keypoints is also crucial for human-centric VFI, which are indicative about the position of each body part, providing additional cues for motion estimation. Hence, by incorporating the supervision of human keypoints, we can better preserve"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            74.9,
+            72.0,
+            520.4,
+            261.2
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            271.9,
+            548.4,
+            298.0
+          ],
+          "content": [
+            "Figure 7: Qualitative comparisons on SportsSloMo dataset. With the enhancement of the human-aware (HL) losses, EBME achieves better interpolation results."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            305.7,
+            289.7,
+            343.8
+          ],
+          "content": [
+            "human motions by enforcing coherent motion trajectories and guide the interpolation process to generate more plausible intermediate frames."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            341.7,
+            289.7,
+            535.2
+          ],
+          "content": [
+            "Specifically, we adopt the state-of-the-art human pose estimation model ViTPose [78] trained on COCO [40], with the ViT-L backbone [15] initialized with MAE [20] pre-trained weights. We first use an off-the-shelf human detector YOLOv8 [30] to detect person instances in the ground-truth intermediate frame ",
+            {
+              "label": "formula",
+              "bbox": [
+                50.1,
+                417.8,
+                57.5,
+                427.5
+              ],
+              "text": "It",
+              "latex": "$I_t$"
+            },
+            ". We then employ ViTPose to estimate the keypoints heatmap ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.5,
+                429.7,
+                136.0,
+                439.5
+              ],
+              "text": "Kt",
+              "latex": "$K_t$"
+            },
+            " containing the locations of each joint. Similar to the human segmentaiton loss, we estimate the keypoints heatmap ",
+            {
+              "label": "formula",
+              "bbox": [
+                182.9,
+                451.1,
+                195.1,
+                463.4
+              ],
+              "text": "ˆKt",
+              "latex": "$\\hat{K}_t$"
+            },
+            " using the same ViTPose model on the synthesized intermediate frame ",
+            {
+              "label": "formula",
+              "bbox": [
+                274.9,
+                463.1,
+                283.1,
+                475.4
+              ],
+              "text": "ˆIt",
+              "latex": "$\\hat{I}_t$"
+            },
+            ". The differences between ",
+            {
+              "label": "formula",
+              "bbox": [
+                154.5,
+                477.5,
+                166.0,
+                487.3
+              ],
+              "text": "Kt",
+              "latex": "$K_t$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                187.2,
+                475.0,
+                199.4,
+                487.3
+              ],
+              "text": "ˆKt",
+              "latex": "$\\hat{K}_t$"
+            },
+            " are then used as the supervision to improve VFI results. We follow the loss function of ViTPose and use the MSE (mean square error) loss over heatmaps as the human keypoint loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                50.1,
+                525.4,
+                68.4,
+                535.1
+              ],
+              "text": "Lkpt",
+              "latex": "$L_{kpt}$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            119.7,
+            544.5,
+            286.4,
+            558.7
+          ],
+          "latex": "$$\\begin{aligned}L_{kpt} = MSE(K_t, \\hat{K}_t).\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            566.7,
+            289.7,
+            640.6
+          ],
+          "content": [
+            "The ViTPose model is frozen during training and the gradient of this loss will be backpropagated to a VFI model to encourage high-quality intermediate frame synthesis so that the estimated human keypoints are close to the ones obtained from the true intermediate frame."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            648.5,
+            127.4,
+            665.3
+          ],
+          "level": "section",
+          "content": [
+            "5. Experiments"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            669.8,
+            96.1,
+            683.9
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                50.1,
+                673.4,
+                96.1,
+                683.3
+              ],
+              "content": [
+                "5.1. Setup"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            687.8,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "VFI models. We benchmark existing VFI approaches by re-training several state-of-the-art methods on"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            308.9,
+            312.8,
+            548.4,
+            362.8
+          ],
+          "content": [
+            "Table 2: Quantitative results of different approaches on the SportsSloMo dataset. As can be seen, our proposed human-aware loss (HL) terms consistently improve all VFI models’ performance."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            312.8,
+            363.9,
+            543.8,
+            565.1
+          ],
+          "latex": "\\begin{tabular}{c|c|c|c|c}\n    \\toprule\n     Method & Venue & PSNR$\\uparrow$ & SSIM$\\uparrow$ & IE$\\downarrow$ \\\\\n    \\midrule\n     SuperSlomo \\cite{jiang2018superslomo} & CVPR 2018 & 29.77 & 0.910 & 9.14\\\\\n     SuperSloMo + HL & - & \\textbf{30.24} & \\textbf{0.917} & \\textbf{8.46} \\\\\n    \\midrule\n      AdaCoF \\cite{lee2020adacof} & CVPR 2020  & 28.79 & 0.926 & 5.84\\\\\n      AdaCoF + HL & -  & \\textbf{28.94} & 0.926 & \\textbf{5.72}\\\\\n    \\midrule\n     M2MVFI \\cite{hu2022manytomany} & CVPR 2022 & 29.03 & 0.935 & 5.16\\\\\n     M2MVFI + HL & - & \\textbf{29.29} & \\textbf{0.936} & \\textbf{5.07} \\\\\n    \\midrule\n     RIFE \\cite{huang2022real} & ECCV 2022 & 29.69 & 0.931 & 5.25\\\\\n     RIFE + HL & - & \\textbf{29.87} & \\textbf{0.933} & \\textbf{5.16} \\\\\n    \\midrule\n     EBME \\cite{jin2023enhanced} & WACV 2023 & 30.15 & 0.941 & 4.66\\\\\n     EBME + HL & - & \\textbf{30.48} & \\textbf{0.944} & \\textbf{4.40}\\\\\n    \\midrule\n     UPR-Net \\cite{jin2023unified} & CVPR 2023 & 30.25 & 0.945 & 4.56\\\\\n     UPR-Net + HL & - & \\textbf{30.50} & 0.945 & \\textbf{4.38} \\\\\n     \\midrule\n     EMA-VFI \\cite{zhang2023extracting} & CVPR 2023 & 30.70 & 0.949 & 4.28\\\\\n     EMA-VFI + HL & - & \\textbf{30.75} & \\textbf{0.952} & \\textbf{4.19} \\\\\n    \\bottomrule\n    \\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Venue</th><th>PSNR$\\uparrow$</th><th>SSIM$\\uparrow$</th><th>IE$\\downarrow$</th></tr><tr><td>SuperSlomo [27]</td><td>CVPR 2018</td><td>29.77</td><td>0.910</td><td>9.14</td></tr><tr><td>SuperSloMo + HL</td><td>-</td><td>30.24</td><td>0.917</td><td>8.46</td></tr><tr><td>AdaCoF [36]</td><td>CVPR 2020</td><td>28.79</td><td>0.926</td><td>5.84</td></tr><tr><td>AdaCoF + HL</td><td>-</td><td>28.94</td><td>0.926</td><td>5.72</td></tr><tr><td>M2MVFI [23]</td><td>CVPR 2022</td><td>29.03</td><td>0.935</td><td>5.16</td></tr><tr><td>M2MVFI + HL</td><td>-</td><td>29.29</td><td>0.936</td><td>5.07</td></tr><tr><td>RIFE [25]</td><td>ECCV 2022</td><td>29.69</td><td>0.931</td><td>5.25</td></tr><tr><td>RIFE + HL</td><td>-</td><td>29.87</td><td>0.933</td><td>5.16</td></tr><tr><td>EBME [29]</td><td>WACV 2023</td><td>30.15</td><td>0.941</td><td>4.66</td></tr><tr><td>EBME + HL</td><td>-</td><td>30.48</td><td>0.944</td><td>4.40</td></tr><tr><td>UPR-Net [28]</td><td>CVPR 2023</td><td>30.25</td><td>0.945</td><td>4.56</td></tr><tr><td>UPR-Net + HL</td><td>-</td><td>30.50</td><td>0.945</td><td>4.38</td></tr><tr><td>EMA-VFI [82]</td><td>CVPR 2023</td><td>30.70</td><td>0.949</td><td>4.28</td></tr><tr><td>EMA-VFI + HL</td><td>-</td><td>30.75</td><td>0.952</td><td>4.19</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            590.4,
+            548.4,
+            664.3
+          ],
+          "content": [
+            "our SportsSloMo dataset using their publicly available code, including SuperSlomo [27], AdaCoF [36], M2MVFI [23], RIFE [25], EBME [29], UPR-Net [28], and EMA-VFI [82]. AdaCoF is a flow-agnostic VFI model and the rest are flow-based. All these models are trained from scratch on our SportsSloMo dataset."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            663.9,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "We also incorporate our proposed human-aware loss terms into these models to validate the effectiveness of explicitly taking human priors into account to improve human-centric VFI."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            70.7,
+            289.7,
+            144.6
+          ],
+          "content": [
+            "Evaluation metrics. Following previous VFI methods [27, 24], we adopt the widely-used signal-to-noise ratio (PSNR), structural similarity (SSIM) [72], and interpolation error (IE) [1] to evaluate the interpolation results. For PSNR and SSIM, higher indicates better performance. And for IE, the lower the better."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            142.8,
+            289.7,
+            240.6
+          ],
+          "content": [
+            "Implementation details. For the human segmentation and keypoint loss terms, to avoid the influence of Batch Normalization (BN) layers on the training phase, we replaced the BN layers with frozen Batch Normalization (frozen BN) layers. We use the default hyperparameters provided by each VFI model. Training and evaluation are both conducted on 8 NVIDIA RTX A6000 GPUs."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            238.8,
+            289.7,
+            396.4
+          ],
+          "content": [
+            "During training, we randomly sample a frame between the first and the ninth (last) frame for VFI methods supporting arbitrary time frame interpolation like SuperSlomo [27], M2MVFI [23], RIFE [25], EBME [29], UPR-Net [28], and EMA-VFI [82]. For VFI methods that can only synthesize the middle frame like AdaCoF [36], we randomly generate triplets within the nine frames such that the target frame is always in the middle of the input two frames. During evaluation, arbitrary-time-supported VFI methods take the time step as input and interpolate every intermediate frame, while single-frame methods recursively generate each intermediate frame."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            403.2,
+            223.3,
+            417.3
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                50.1,
+                406.9,
+                223.3,
+                416.7
+              ],
+              "content": [
+                "5.2. Benchmarking Existing Methods"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            421.5,
+            289.7,
+            602.9
+          ],
+          "content": [
+            "Table 2 shows quantitative comparisons between existing VFI methods on our proposed SportsSloMo dataset. We can see that EMA-VFI [82] performs the best interms of all three evaluation metrics. It is worth noting that the performance for each model decreases compared with results on popular datasets. For instance, two top-performing approaches on SportsSloMo, EBME [29] and EMA-VFI [82] produce PSNR scores of 30.15 and 30.70, respectively, compared with 36.19 and 36.64 on the Viemo90K [79] as well as 30.64 and 30.94 on the hard split of the SNU-FILM [14] benchmarks. It highlights the difficulty of our benchmark and suggests significant challenges need to be addressed. We provide more details in the supplementary material."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            609.8,
+            207.9,
+            623.9
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                50.1,
+                613.4,
+                207.9,
+                623.3
+              ],
+              "content": [
+                "5.3. Enhanced Human-aware VFI"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            628.0,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "Table 2 also demonstrates the effectiveness of our proposed human-aware losses. Specifically, we incorporate the proposed human segmentation and keypoint losses into each of the VFI models. As can be seen, they consistently improve the performance of every single VFI method for all three evaluation metrics. Specifically, in terms of PSNR, our proposed human-aware"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            308.9,
+            77.8,
+            545.1,
+            91.9
+          ],
+          "content": [
+            "Table 3: Effectiveness of different auxiliary loss terms."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            312.8,
+            93.2,
+            563.7,
+            214.5
+          ],
+          "latex": "\\begin{tabular}{c|c|c|c|c|c}\n    \\toprule\n         \\multirow{2}{*}{Model} & segmentation & keypoint & \\multirow{2}{*}{PSNR$\\uparrow$} & \\multirow{2}{*}{SSIM$\\uparrow$} & \\multirow{2}{*}{IE$\\downarrow$} \\\\\n     & loss & loss & & & \\\\\n     \\midrule\n     \\multirow{4}{*}{SuperSloMo} & \\ding{55} & \\ding{55} & 29.77 & 0.910 & 9.14\\\\\n      & \\ding{51} & \\ding{55} & 30.19 & 0.916 & 8.56\\\\ \n     & \\ding{55} & \\ding{51} & 30.22 & 0.916 & 8.49\\\\\n     & \\ding{51} & \\ding{51} & \\textbf{30.24} & \\textbf{0.917} & \\textbf{8.46} \\\\\n     \\midrule\n     \\multirow{4}{*}{EBME} & \\ding{55} & \\ding{55} & 30.15 & 0.941 & 4.66\\\\\n      & \\ding{51} & \\ding{55} & 30.26 & 0.942 & 4.61\\\\\n     & \\ding{55} & \\ding{51} & 30.34 & 0.943 & 4.46\\\\\n     & \\ding{51} & \\ding{51} & \\textbf{30.48} & \\textbf{0.944} & \\textbf{4.40}\\\\\n    \\bottomrule\n    \\end{tabular}",
+          "html": "<table><tr><th rowspan=\"2\">Model</th><th>segmentation</th><th>keypoint</th><th rowspan=\"2\">PSNR$\\uparrow$</th><th rowspan=\"2\">SSIM$\\uparrow$</th><th rowspan=\"2\">IE$\\downarrow$</th></tr><tr><th>loss</th><th>loss</th></tr><tr><td rowspan=\"4\">SuperSloMo</td><td>✗</td><td>✗</td><td>29.77</td><td>0.910</td><td>9.14</td></tr><tr><td>✓</td><td>✗</td><td>30.19</td><td>0.916</td><td>8.56</td></tr><tr><td>✗</td><td>✓</td><td>30.22</td><td>0.916</td><td>8.49</td></tr><tr><td>✓</td><td>✓</td><td>30.24</td><td>0.917</td><td>8.46</td></tr><tr><td rowspan=\"4\">EBME</td><td>✗</td><td>✗</td><td>30.15</td><td>0.941</td><td>4.66</td></tr><tr><td>✓</td><td>✗</td><td>30.26</td><td>0.942</td><td>4.61</td></tr><tr><td>✗</td><td>✓</td><td>30.34</td><td>0.943</td><td>4.46</td></tr><tr><td>✓</td><td>✓</td><td>30.48</td><td>0.944</td><td>4.40</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            237.2,
+            548.4,
+            335.0
+          ],
+          "content": [
+            "losses lead to improvement of 1.6% and 1.1% for SuperSloMo [27] and EBME [29], respectively. In terms of IE, the improvement for these two methods are 7.4% and 5.6%, respectively. Qualitatively, we can see from Fig. 6 and Fig. 7, our proposed human-aware loss terms can improve interpolation results for the highly deformable arms of the athletes and the background under occlusions."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            342.1,
+            399.0,
+            356.2
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                345.8,
+                399.0,
+                355.6
+              ],
+              "content": [
+                "5.4. Ablation Study"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            360.5,
+            548.4,
+            506.1
+          ],
+          "content": [
+            "In this section, we present ablation study on SuperSloMo [27] and EBME [29] to analyze the design choices of our proposed human-aware losses in Table 3. As can be seen, both human segmentation and keypoint detection losses can successfully improve the performance of SuperSloMo and EBME. This justifies our motivation to leverage human-aware priors to improve the human-centric VFI. By combining these two losses, the largest performance gain can be obtained for both methods. Furthermore, from Fig. 6, we can clearly see that better interpolation results can be obtained around the elbow and hand."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            513.2,
+            459.0,
+            527.3
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                516.9,
+                459.0,
+                526.7
+              ],
+              "content": [
+                "5.5. Limitations and Discussions"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            531.6,
+            548.4,
+            581.5
+          ],
+          "content": [
+            "While we have introduced human-aware loss terms to handle challenging human-centric scenarios in our proposed dataset, there still remains noteworthy limitations for future exploration."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            579.8,
+            548.4,
+            665.6
+          ],
+          "content": [
+            "First of all, for human-centric scenes, the presence of large, complex, and highly deformable human motions and occlusion by crowds make finding correspondences of humans (i.e., optical flow) between input frames a challenging task. Recent studies [25, 35] have demonstrated the effectiveness of knowledge distillation [22] to improve the intermediate optical flow estimation."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            663.9,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "We also explored this loss to incorporate extra supervision for flow-based VFI methods (e.g., SuperSloMo [27], EBME [29]). Specifically, we use the optical flow results obtained from state-of-the-art model"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            70.7,
+            289.7,
+            252.2
+          ],
+          "content": [
+            "GMFlow [76], which is pre-trained on the optical flow benchmarks [16, 45, 5], as the teacher network to perform flow distillation. We found, however, mixed results on our SportsSloMo benchmark. While it indeed improves the performance for SuperSlomo [27] (PSNR: 29.77 vs. 30.18), it hurts the performance for EBME [29] (PSNR: 30.15 vs. 29.85). We also fine-tune the GMFlow model on the human flow dataset [59], consisting of synthetic human figures overlaied on top of real world images as background. However, we observed significant domain gap between the synthetic training images and real-world test images, which lead to poor optical flow estimation results. How to improve human-centric optical flow to improve VFI is still a challenging problem."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            256.1,
+            289.7,
+            365.9
+          ],
+          "content": [
+            "Second, we only utilize 2D cues of human bodies in our proposed loss terms to enhance VFI. Recently, there has been significant advance made in 3D human body reconstruction from videos, for instance, [18, 80, 58, 34], considering both the spatial and temporal information. By lifting 2D videos into the 3D space, occlusions may be better solved. More advanced loss terms involving 3D human reconstruction is worth exploring. We leave this as future work to explore."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            369.7,
+            289.7,
+            443.6
+          ],
+          "content": [
+            "Finally, in the SportsSloMo dataset, various sports involve fast-moving balls and sports equipment. In this paper, we only consider human boundary and body parts for motion estimation. Fast-moving objects, however, in these scenarios are also challenging for VFI. More effort is needed for such a problem."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            469.3,
+            119.1,
+            486.1
+          ],
+          "level": "section",
+          "content": [
+            "6. Conclusion"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            496.5,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "In this paper, we introduced a new benchmark, SportsSloMo, focusing on human-centric video frame interpolation. Our benchmark contains 130K video clips and more than 1M video frames obtained from high-resolution (",
+            {
+              "label": "formula",
+              "bbox": [
+                124.8,
+                548.1,
+                132.5,
+                557.5
+              ],
+              "text": "≥",
+              "latex": "$\\geq$"
+            },
+            " 720p) slow-motion sports videos crawled from YouTube with careful curation. Due to the complex, highly deformation human motion and frequent occlusion, this benchmark imposes significant challenges to existing VFI models. To enhance their accuracy, we introduce human-aware loss terms to improve existing methods, where the supervision of human segmentation and keypoints detection are incorporated. Our loss terms are model agnostic and have been successfully applied to seven existing VFI methods, leading to better accuracy consistently. Our benchmark dataset and code will be publicly released to foster future research in the new exciting direction of human-centric VFI."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            68.5,
+            400.6,
+            85.3
+          ],
+          "level": "section",
+          "content": [
+            "Acknowledgement"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            89.7,
+            548.4,
+            139.6
+          ],
+          "content": [
+            "We thank Thuy-Tien Bui and Devroop Kar for their help on data collection. This work was partially supported by the National Science Foundation under Award IIS-2310254."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            146.7,
+            362.7,
+            163.5
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            168.0,
+            548.2,
+            224.6
+          ],
+          "content": [
+            "[1] Simon Baker, Daniel Scharstein, JP Lewis, Stefan Roth, Michael J Black, and Richard Szeliski.  A database and evaluation methodology for optical flow. International journal of computer vision, 92(1):1–31, 2011. 1, 3, 4, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            223.6,
+            548.2,
+            280.1
+          ],
+          "content": [
+            "[2] Wenbo Bao, Wei-Sheng Lai, Chao Ma, Xiaoyun Zhang, Zhiyong Gao, and Ming-Hsuan Yang.  Depth-aware video frame interpolation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 3703–3712, 2019. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            279.1,
+            548.2,
+            346.7
+          ],
+          "content": [
+            "[3] Wenbo Bao, Wei-Sheng Lai, Xiaoyun Zhang, Zhiyong Gao, and Ming-Hsuan Yang.  Memc-net: Motion estimation and motion compensation driven neural network for video interpolation and enhancement.  IEEE transactions on pattern analysis and machine intelligence, 43(3):933–948, 2019. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            345.6,
+            548.2,
+            402.2
+          ],
+          "content": [
+            "[4] Karlis Martins Briedis, Abdelaziz Djelouah, Mark Meyer, Ian McGonigal, Markus H. Gross, and Christopher Schroers.  Neural frame interpolation for rendered content.  ACM Trans. Graph., 40(6):239:1–239:13, 2021. 1"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            401.2,
+            548.2,
+            435.8
+          ],
+          "content": [
+            "[5] D. J. Butler, J. Wulff, G. B. Stanley, and M. J. Black. A naturalistic open source movie for optical flow evaluation.  In ECCV, 2012. 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            434.8,
+            548.2,
+            469.5
+          ],
+          "content": [
+            "[6] Kelvin C.K. Chan, Shangchen Zhou, Xiangyu Xu, and Chen Change Loy.  Investigating tradeoffs in real-world video super-resolution.  In CVPR, 2022. 2"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            468.5,
+            548.2,
+            536.0
+          ],
+          "content": [
+            "[7] Pierre Charbonnier, Laure Blanc-Feraud, Gilles Aubert, and Michel Barlaud.  Two deterministic half-quadratic regularization algorithms for computed imaging.  In Proceedings of 1st international conference on image processing, volume 2, pages 168–172. IEEE, 1994. 6"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            535.0,
+            548.2,
+            591.5
+          ],
+          "content": [
+            "[8] Jiaben Chen, Yichen Zhu, Dongze Lian, Jiaqi Yang, Yifu Wang, Renrui Zhang, Xinhang Liu, Shenhan Qian, Laurent Kneip, and Shenghua Gao.  Revisiting event-based video frame interpolation.  arXiv preprint arXiv:2307.12558, 2023. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            313.5,
+            590.5,
+            548.2,
+            669.0
+          ],
+          "content": [
+            "[9] Zeyuan Chen, Yinbo Chen, Jingwen Liu, Xingqian Xu, Vidit Goel, Zhangyang Wang, Humphrey Shi, and Xiaolong Wang.  Videoinr: Learning video implicit neural representation for continuous space-time super-resolution.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 2047–2057, 2022. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            668.0,
+            548.2,
+            713.6
+          ],
+          "content": [
+            "[10] Bowen Cheng, Ishan Misra, Alexander G Schwing, Alexander Kirillov, and Rohit Girdhar.  Masked-attention mask transformer for universal image segmentation.  In Proceedings of the IEEE/CVF Con"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 10,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            69.4,
+            71.8,
+            289.4,
+            95.5
+          ],
+          "content": [
+            "ference on Computer Vision and Pattern Recognition, pages 1290–1299, 2022. 2, 6"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            95.2,
+            289.4,
+            140.8
+          ],
+          "content": [
+            "[11] Xianhang Cheng and Zhenzhong Chen.  Video frame interpolation via deformable separable convolution.  In Proceedings of the AAAI Conference on Artificial Intelligence, volume 34, pages 10607–10614, 2020. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            140.4,
+            289.4,
+            186.0
+          ],
+          "content": [
+            "[12] Xianhang Cheng and Zhenzhong Chen.  Multiple video frame interpolation via enhanced deformable separable convolution.  IEEE Transactions on Pattern Analysis and Machine Intelligence, 44(10):7029–7045, 2021. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            185.6,
+            289.4,
+            253.1
+          ],
+          "content": [
+            "[13] Zhixiang Chi, Rasoul Mohammadi Nasiri, Zheng Liu, Juwei Lu, Jin Tang, and Konstantinos N Plataniotis. All at once: Temporally adaptive multi-frame interpolation with advanced motion modeling.  In European Conference on Computer Vision, pages 107–123. Springer, 2020. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            252.8,
+            289.4,
+            309.3
+          ],
+          "content": [
+            "[14] Myungsub Choi, Heewon Kim, Bohyung Han, Ning Xu, and Kyoung Mu Lee.  Channel attention is all you need for video frame interpolation.  In Proceedings of the AAAI Conference on Artificial Intelligence, volume 34, pages 10663–10671, 2020. 1, 2, 3, 4, 5, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            309.0,
+            289.4,
+            376.5
+          ],
+          "content": [
+            "[15] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, et al.  An image is worth 16x16 words: Transformers for image recognition at scale.  arXiv preprint arXiv:2010.11929, 2020. 7"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            376.1,
+            289.4,
+            432.7
+          ],
+          "content": [
+            "[16] Alexey Dosovitskiy, Philipp Fischery, Eddy Ilg, Caner Hazirbas, Vladimir Golkov, Patrick van der Smagt, Daniel Cremers, Thomas Brox, et al.  FlowNet: Learning optical flow with convolutional networks.  In ICCV, 2015. 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            432.3,
+            289.4,
+            466.9
+          ],
+          "content": [
+            "[17] Chen Gao, Ayush Saraf, Johannes Kopf, and Jia-Bin Huang.  Dynamic view synthesis from dynamic monocular video.  In ICCV, 2021. 2"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            466.6,
+            289.4,
+            523.1
+          ],
+          "content": [
+            "[18] Shubham Goel, Georgios Pavlakos, Jathushan Rajasegaran, Angjoo Kanazawa*, and Jitendra Malik*. Humans in 4D: Reconstructing and tracking humans with transformers.  In International Conference on Computer Vision (ICCV), 2023. 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            522.8,
+            289.4,
+            579.3
+          ],
+          "content": [
+            "[19] Shurui Gui, Chaoyue Wang, Qihua Chen, and Dacheng Tao.  Featureflow: Robust video interpolation via structure-to-texture generation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 14004–14013, 2020. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            578.9,
+            289.4,
+            635.5
+          ],
+          "content": [
+            "[20] Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Dollár, and Ross Girshick.  Masked autoencoders are scalable vision learners.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 16000–16009, 2022. 7"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            635.1,
+            289.4,
+            713.6
+          ],
+          "content": [
+            "[21] Weihua He, Kaichao You, Zhendong Qiao, Xu Jia, Ziyang Zhang, Wenhui Wang, Huchuan Lu, Yaoyuan Wang, and Jianxing Liao.  Timereplayer: Unlocking the potential of event cameras for video interpolation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 17804–17813, 2022. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            71.8,
+            548.2,
+            106.5
+          ],
+          "content": [
+            "[22] Geoffrey Hinton, Oriol Vinyals, and Jeff Dean.  Distilling the knowledge in a neural network.  arXiv preprint arXiv:1503.02531, 2015. 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            105.9,
+            548.2,
+            140.6
+          ],
+          "content": [
+            "[23] Ping Hu, Simon Niklaus, Stan Sclaroff, and Kate Saenko.  Many-to-many splatting for efficient video frame interpolation.  In CVPR, 2022. 2, 4, 7, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            140.0,
+            548.2,
+            185.6
+          ],
+          "content": [
+            "[24] Zhewei Huang, Tianyuan Zhang, Wen Heng, Boxin Shi, and Shuchang Zhou.  Rife: Real-time intermediate flow estimation for video frame interpolation.  arXiv preprint arXiv:2011.06294, 2020. 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            185.0,
+            548.2,
+            252.5
+          ],
+          "content": [
+            "[25] Zhewei Huang, Tianyuan Zhang, Wen Heng, Boxin Shi, and Shuchang Zhou.  Real-time intermediate flow estimation for video frame interpolation.  In Computer Vision–ECCV 2022: 17th European Conference, Tel Aviv, Israel, October 23–27, 2022, Proceedings, Part XIV, pages 624–642. Springer, 2022. 2, 4, 7, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            251.9,
+            548.2,
+            286.6
+          ],
+          "content": [
+            "[26] Max Jaderberg, Karen Simonyan, Andrew Zisserman, et al.  Spatial transformer networks.  Advances in neural information processing systems, 28, 2015. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            286.0,
+            548.2,
+            342.5
+          ],
+          "content": [
+            "[27] Huaizu Jiang, Deqing Sun, Varun Jampani, Ming-Hsuan Yang, Erik G. Learned-Miller, and Jan Kautz. Super slomo: High quality estimation of multiple intermediate frames for video interpolation.  In CVPR, 2018. 1, 2, 3, 5, 6, 7, 8, 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            341.9,
+            548.2,
+            398.5
+          ],
+          "content": [
+            "[28] Xin Jin, Longhai Wu, Jie Chen, Youxin Chen, Jayoon Koo, and Cheul-hee Hahm.  A unified pyramid recurrent network for video frame interpolation.  In Proceedings of the IEEE conference on computer vision and pattern recognition, 2023. 2, 4, 7, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            397.9,
+            548.2,
+            465.4
+          ],
+          "content": [
+            "[29] Xin Jin, Longhai Wu, Guotao Shen, Youxin Chen, Jie Chen, Jayoon Koo, and Cheul-hee Hahm.  Enhanced bi-directional motion estimation for video frame interpolation.  In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, pages 5049–5057, 2023. 2, 4, 5, 6, 7, 8, 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            464.8,
+            548.2,
+            488.5
+          ],
+          "content": [
+            "[30] Glenn Jocher, Ayush Chaurasia, and Jing Qiu.  YOLO by Ultralytics, 1 2023. 7"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            487.9,
+            545.1,
+            522.6
+          ],
+          "content": [
+            "[31] Justin Johnson, Alexandre Alahi, and Li Fei-Fei.  Perceptual losses for real-time style transfer and super-resolution.  In ECCV, 2016. 6"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            522.0,
+            548.2,
+            589.5
+          ],
+          "content": [
+            "[32] Tarun Kalluri, Deepak Pathak, Manmohan Chandraker, and Du Tran.  Flavr: Flow-agnostic video representations for fast frame interpolation.  In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, pages 2071–2082, 2023. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            588.9,
+            548.2,
+            645.5
+          ],
+          "content": [
+            "[33] Alexander Kirillov, Kaiming He, Ross Girshick, Carsten Rother, and Piotr Dollár.  Panoptic segmentation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 9404–9413, 2019. 6"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            644.9,
+            548.2,
+            690.5
+          ],
+          "content": [
+            "[34] Muhammed Kocabas, Chun-Hao P. Huang, Otmar Hilliges, and Michael J. Black.  PARE: Part attention regressor for 3D human body estimation.  In ICCV, 2021. 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            689.9,
+            548.2,
+            713.6
+          ],
+          "content": [
+            "[35] Lingtong Kong, Boyuan Jiang, Donghao Luo, Wenqing Chu, Xiaoming Huang, Ying Tai, Chengjie Wang, and"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 11,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            69.4,
+            71.8,
+            289.4,
+            117.5
+          ],
+          "content": [
+            "Jie Yang.  Ifrnet: Intermediate feature refine network for efficient frame interpolation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 1969–1978, 2022. 4, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            116.1,
+            289.4,
+            183.6
+          ],
+          "content": [
+            "[36] Hyeongmin Lee, Taeoh Kim, Tae-young Chung, Daehyun Pak, Yuseok Ban, and Sangyoun Lee.  Adacof: Adaptive collaboration of flows for video frame interpolation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 5316–5325, 2020. 2, 3, 6, 7, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            182.2,
+            289.4,
+            227.8
+          ],
+          "content": [
+            "[37] Siyao Li, Shiyu Zhao, Weijiang Yu, Wenxiu Sun, Dimitris N. Metaxas, Chen Change Loy, and Ziwei Liu. Deep animation video interpolation in the wild.  In CVPR, 2021. 1"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            226.5,
+            289.4,
+            272.1
+          ],
+          "content": [
+            "[38] Yinxiao Li, Pengchong Jin, Feng Yang, Ce Liu, Ming-Hsuan Yang, and Peyman Milanfar.  Comisr: Compression-informed video super-resolution.  In ICCV, 2021. 2"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            270.7,
+            289.4,
+            305.4
+          ],
+          "content": [
+            "[39] Zhengqi Li, Simon Niklaus, Noah Snavely, and Oliver Wang.  Neural scene flow fields for space-time view synthesis of dynamic scenes.  In CVPR, 2021. 1, 2"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            304.0,
+            289.4,
+            382.5
+          ],
+          "content": [
+            "[40] Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Dollár, and C Lawrence Zitnick.  Microsoft coco: Common objects in context.  In Computer Vision–ECCV 2014: 13th European Conference, Zurich, Switzerland, September 6-12, 2014, Proceedings, Part V 13, pages 740–755. Springer, 2014. 7"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            381.1,
+            289.4,
+            437.7
+          ],
+          "content": [
+            "[41] Yu-Lun Liu, Yi-Tung Liao, Yen-Yu Lin, and Yung-Yu Chuang.  Deep video frame interpolation using cyclic frame generation.  In Proceedings of the AAAI Conference on Artificial Intelligence, volume 33, pages 8794–8802, 2019. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            436.3,
+            289.4,
+            503.8
+          ],
+          "content": [
+            "[42] Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng Zhang, Stephen Lin, and Baining Guo.  Swin transformer: Hierarchical vision transformer using shifted windows.  In Proceedings of the IEEE/CVF international conference on computer vision, pages 10012–10022, 2021. 6"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            502.4,
+            289.4,
+            559.0
+          ],
+          "content": [
+            "[43] Ziwei Liu, Raymond A Yeh, Xiaoou Tang, Yiming Liu, and Aseem Agarwala.  Video frame synthesis using deep voxel flow.  In Proceedings of the IEEE International Conference on Computer Vision, pages 4463–4471, 2017. 3, 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            557.6,
+            289.4,
+            614.2
+          ],
+          "content": [
+            "[44] Liying Lu, Ruizheng Wu, Huaijia Lin, Jiangbo Lu, and Jiaya Jia.  Video frame interpolation with transformer.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 3532–3542, 2022. 3, 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            612.8,
+            289.4,
+            669.4
+          ],
+          "content": [
+            "[45] Nikolaus Mayer, Eddy Ilg, Philip Häusser, Philipp Fischer, Daniel Cremers, Alexey Dosovitskiy, and Thomas Brox.  A large dataset to train convolutional networks for disparity, optical flow, and scene flow estimation.  In CVPR, 2016. 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            668.0,
+            289.4,
+            713.6
+          ],
+          "content": [
+            "[46] Simon Meister, Junhwa Hur, and Stefan Roth.  Unflow: Unsupervised learning of optical flow with a bidirectional census loss.  In Proceedings of the AAAI conference on artificial intelligence, volume 32, 2018. 6"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            71.8,
+            548.2,
+            139.4
+          ],
+          "content": [
+            "[47] Simone Meyer, Abdelaziz Djelouah, Brian McWilliams, Alexander Sorkine-Hornung, Markus Gross, and Christopher Schroers.  Phasenet for video frame interpolation.  In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 498–507, 2018. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            139.0,
+            548.2,
+            195.6
+          ],
+          "content": [
+            "[48] Simone Meyer, Oliver Wang, Henning Zimmer, Max Grosse, and Alexander Sorkine-Hornung.  Phase-based frame interpolation for video.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 1410–1418, 2015. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            195.2,
+            548.2,
+            251.8
+          ],
+          "content": [
+            "[49] Fausto Milletari, Nassir Navab, and Seyed-Ahmad Ahmadi.  V-net: Fully convolutional neural networks for volumetric medical image segmentation.  In 2016 fourth international conference on 3D vision (3DV), pages 565–571. Ieee, 2016. 6"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            251.4,
+            548.2,
+            307.9
+          ],
+          "content": [
+            "[50] Seungjun Nah, Tae Hyun Kim, and Kyoung Mu Lee. Deep multi-scale convolutional neural network for dynamic scene deblurring.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 3883–3891, 2017. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            307.6,
+            548.2,
+            353.2
+          ],
+          "content": [
+            "[51] Simon Niklaus and Feng Liu.  Context-aware synthesis for video frame interpolation.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 1701–1710, 2018. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            352.8,
+            548.2,
+            398.4
+          ],
+          "content": [
+            "[52] Simon Niklaus and Feng Liu.  Softmax splatting for video frame interpolation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 5437–5446, 2020. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            398.0,
+            548.2,
+            443.6
+          ],
+          "content": [
+            "[53] Simon Niklaus, Long Mai, and Feng Liu.  Video frame interpolation via adaptive convolution.  In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 670–679, 2017. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            443.3,
+            548.2,
+            488.9
+          ],
+          "content": [
+            "[54] Simon Niklaus, Long Mai, and Feng Liu.  Video frame interpolation via adaptive separable convolution.  In Proceedings of the IEEE international conference on computer vision, pages 261–270, 2017. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            488.5,
+            548.2,
+            545.1
+          ],
+          "content": [
+            "[55] Junheum Park, Chul Lee, and Chang-Su Kim.  Asymmetric bilateral motion estimation for video frame interpolation.  In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 14539–14548, 2021. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            544.7,
+            548.2,
+            601.2
+          ],
+          "content": [
+            "[56] Tomer Peleg, Pablo Szekely, Doron Sabo, and Omry Sendik.  Im-net for high resolution video frame interpolation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 2398–2407, 2019. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            600.9,
+            548.2,
+            668.4
+          ],
+          "content": [
+            "[57] Federico Perazzi, Jordi Pont-Tuset, Brian McWilliams, Luc Van Gool, Markus Gross, and Alexander Sorkine-Hornung.  A benchmark dataset and evaluation methodology for video object segmentation.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 724–732, 2016. 1, 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            668.0,
+            548.2,
+            713.6
+          ],
+          "content": [
+            "[58] Jathushan Rajasegaran, Georgios Pavlakos, Angjoo Kanazawa, Christoph Feichtenhofer, and Jitendra Malik.  On the benefits of 3d pose and tracking for human action recognition.  In CVPR, 2023. 9"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 12,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            71.8,
+            289.4,
+            117.5
+          ],
+          "content": [
+            "[59] Anurag Ranjan, David T. Hoffmann, Dimitrios Tzionas, Siyu Tang, Javier Romero, and Michael J. Black.  Learning multi-human optical flow.  Int. J. Comput. Vis., 128(4):873–890, 2020. 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            117.1,
+            289.4,
+            184.6
+          ],
+          "content": [
+            "[60] Fitsum Reda, Janne Kontkanen, Eric Tabellion, Deqing Sun, Caroline Pantofaru, and Brian Curless. Film: Frame interpolation for large motion.  In Computer Vision–ECCV 2022: 17th European Conference, Tel Aviv, Israel, October 23–27, 2022, Proceedings, Part VII, pages 250–266. Springer, 2022. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            184.2,
+            289.4,
+            251.8
+          ],
+          "content": [
+            "[61] Fitsum A Reda, Deqing Sun, Aysegul Dundar, Mohammad Shoeybi, Guilin Liu, Kevin J Shih, Andrew Tao, Jan Kautz, and Bryan Catanzaro.  Unsupervised video interpolation using cycle consistency.  In Proceedings of the IEEE/CVF international conference on computer Vision, pages 892–900, 2019. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            251.4,
+            289.4,
+            286.0
+          ],
+          "content": [
+            "[62] Joseph Redmon and Ali Farhadi.  Yolov3: An incremental improvement.  arXiv preprint arXiv:1804.02767, 2018. 5"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            285.6,
+            289.4,
+            342.2
+          ],
+          "content": [
+            "[63] Zhihao Shi, Xiangyu Xu, Xiaohong Liu, Jun Chen, and Ming-Hsuan Yang.  Video frame interpolation transformer.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 17482–17491, 2022. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            341.8,
+            289.4,
+            387.4
+          ],
+          "content": [
+            "[64] Hyeonjun Sim, Jihyong Oh, and Munchurl Kim.  Xvfi: Extreme video frame interpolation.  In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 14489–14498, 2021. 1, 3, 4, 5"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            387.1,
+            289.4,
+            432.7
+          ],
+          "content": [
+            "[65] Khurram Soomro, Amir Roshan Zamir, and Mubarak Shah.  Ucf101: A dataset of 101 human actions classes from videos in the wild.  arXiv preprint arXiv:1212.0402, 2012. 1, 3, 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            432.3,
+            289.4,
+            499.8
+          ],
+          "content": [
+            "[66] Shuochen Su, Mauricio Delbracio, Jue Wang, Guillermo Sapiro, Wolfgang Heidrich, and Oliver Wang.  Deep video deblurring for hand-held cameras. In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 1279–1288, 2017. 1, 3, 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            499.4,
+            289.4,
+            545.1
+          ],
+          "content": [
+            "[67] Masato Tamura, Rahul Vishwakarma, and Ravigopal Vennelakanti.  Hunting group clues with transformers for social group activity recognition.  In ECCV, 2022. 2"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            544.7,
+            289.4,
+            601.2
+          ],
+          "content": [
+            "[68] Zachary Teed and Jia Deng.  Raft: Recurrent all-pairs field transforms for optical flow.  In Computer Vision–ECCV 2020: 16th European Conference, Glasgow, UK, August 23–28, 2020, Proceedings, Part II 16, pages 402–419. Springer, 2020. 5"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            600.9,
+            289.4,
+            679.3
+          ],
+          "content": [
+            "[69] Stepan Tulyakov, Alfredo Bochicchio, Daniel Gehrig, Stamatios Georgoulis, Yuanyou Li, and Davide Scaramuzza.  Time lens++: Event-based frame interpolation with parametric non-linear flow and multi-scale fusion.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 17755–17764, 2022. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            679.0,
+            289.4,
+            713.6
+          ],
+          "content": [
+            "[70] Stepan Tulyakov, Daniel Gehrig, Stamatios Georgoulis, Julius Erbach, Mathias Gehrig, Yuanyou Li, and Davide Scaramuzza.  Time lens: Event-based video"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            328.2,
+            71.8,
+            548.2,
+            106.5
+          ],
+          "content": [
+            "frame interpolation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 16155–16164, 2021. 4"
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            105.4,
+            548.2,
+            162.0
+          ],
+          "content": [
+            "[71] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin.  Attention is all you need. Advances in neural information processing systems, 30, 2017. 4"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            160.8,
+            548.2,
+            206.4
+          ],
+          "content": [
+            "[72] Zhou Wang, Alan C Bovik, Hamid R Sheikh, and Eero P Simoncelli.  Image quality assessment: from error visibility to structural similarity.  IEEE transactions on image processing, 13(4):600–612, 2004. 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            205.3,
+            548.2,
+            240.0
+          ],
+          "content": [
+            "[73] Chao-Yuan Wu, Nayan Singhal, and Philipp Krähenbühl.  Video compression through image interpolation. In ECCV, 2018. 1"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            238.9,
+            545.1,
+            273.5
+          ],
+          "content": [
+            "[74] Yuxin Wu, Alexander Kirillov, Francisco Massa, Wan-Yen Lo, and Ross Girshick.  Detectron2. https://github.com/facebookresearch/detectron2, 2019. 6"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            272.4,
+            548.2,
+            307.0
+          ],
+          "content": [
+            "[75] Wenqi Xian, Jia-Bin Huang, Johannes Kopf, and Changil Kim.  Space-time neural irradiance fields for free-viewpoint video.  In CVPR, 2021. 2"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            305.9,
+            548.2,
+            362.5
+          ],
+          "content": [
+            "[76] Haofei Xu, Jing Zhang, Jianfei Cai, Hamid Rezatofighi, and Dacheng Tao.  Gmflow: Learning optical flow via global matching.  In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 8121–8130, 2022. 5, 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            361.4,
+            548.2,
+            407.0
+          ],
+          "content": [
+            "[77] Xiangyu Xu, Li Siyao, Wenxiu Sun, Qian Yin, and Ming-Hsuan Yang.  Quadratic video interpolation.  Advances in Neural Information Processing Systems, 32, 2019. 3"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            405.9,
+            548.2,
+            451.5
+          ],
+          "content": [
+            "[78] Yufei Xu, Jing Zhang, Qiming Zhang, and Dacheng Tao.  Vitpose: Simple vision transformer baselines for human pose estimation.  arXiv preprint arXiv:2204.12484, 2022. 2, 7"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            450.4,
+            548.2,
+            496.0
+          ],
+          "content": [
+            "[79] Tianfan Xue, Baian Chen, Jiajun Wu, Donglai Wei, and William T Freeman.  Video enhancement with task-oriented flow.  International Journal of Computer Vision, 127(8):1106–1125, 2019. 1, 2, 3, 4, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            494.9,
+            548.2,
+            551.4
+          ],
+          "content": [
+            "[80] Vickie Ye, Georgios Pavlakos, Jitendra Malik, and Angjoo Kanazawa.  Decoupling human and camera motion from videos in the wild.  In IEEE Conference on Computer Vision and Pattern Recognition (CVPR), June 2023. 9"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            550.3,
+            548.2,
+            585.0
+          ],
+          "content": [
+            "[81] Hangjie Yuan, Dong Ni, and Mang Wang.  Spatio-temporal dynamic inference network for group activity recognition.  In ICCV, 2021. 2"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            583.8,
+            548.2,
+            651.4
+          ],
+          "content": [
+            "[82] Guozhen Zhang, Yuhan Zhu, Haonan Wang, Youxin Chen, Gangshan Wu, and Limin Wang.  Extracting motion and appearance via inter-frame attention for efficient video frame interpolation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 5682–5692, 2023. 2, 4, 7, 8"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            650.3,
+            548.2,
+            706.8
+          ],
+          "content": [
+            "[83] Honglu Zhou, Asim Kadav, Aviv Shamsian, Shijie Geng, Farley Lai, Long Zhao, Ting Liu, Mubbasir Kapadia, and Hans Peter Graf.  Composer: Compositional reasoning of group activity in videos with keypoint-only modality.  In ECCV, 2022. 2"
+          ]
+        }
+      ]
+    }
+  ]
+}

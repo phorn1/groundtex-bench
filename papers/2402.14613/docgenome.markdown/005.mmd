@@ -1,0 +1,86 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+
+	Let $q = 2$ and $m = 2$ and $n = 3$. Take $f=X^2+X+1$ and $g = X^3+X+1$ and let $\alpha,\beta$ be zeros of $f,g$ respectively. Notice that the other two conjugates of $\beta$ are given by $\beta^2$ and $\beta(\beta+1)$. For $\FF_{2^6} \times \FF_{2^6}$, we define a diamond product by $x\diamond y = x\cdot u(y)$, where $u(y) = y(y+1)$. Since $u(\beta) = u(\beta+1)$, we have  $\alpha\diamond\beta = \alpha\diamond(\beta+1)$. As $\beta\neq\beta+1$, the diamond product $\diamond$ does not satisfy the weak cancellation. However, since $\beta$ and $\beta+1$ are not conjugates, this is not a contradiction to conjugate cancellation. We postpone the proof that this diamond product indeed satisfies conjugate cancellation on $\FF_{2^6} \times \FF_{2^6}$ to \Cref{Sec:Construction-Simple}.
+
+
+The following theorem is a key step for understanding the diamond products satisfying conjugate cancellation.
+
+
+
+	Let $\diamond:\Ga\times \Gb\rightarrow \FFC_q$ be a diamond product. Then it satisfies conjugate cancellation for $\alpha\in\Gap_m$ and $\beta\in\Gbp_n$ if and only if for every $0\leq j \leq  \gcd(m,n)-1$
+	
+
+\[\FF_q(\alpha, \alpha \diamond \beta^{q^j}) = \FF_q(\beta, \alpha \diamond \beta^{q^j}) =\FF_q(\alpha, \beta)\]
+
+
+    holds.
+	Equivalently, the diamond product satisfies conjugate cancellation for $\alpha\in\Gap_m$ and $\beta\in\Gbp_n$ if and only if for every $0\leq j \leq \gcd(m,n)-1$ we have
+	$\alpha\diamond\beta^{q^j} \in\FFA_q(r_j)$ with $r_j$ satisfying
+	
+
+\[\lcm(m,n) = \lcm(n,r_j) = \lcm(m,r_j).\]
+
+
+	Using symmetry, we prove the statement only for $j=0$. Suppose $\alpha \diamond \beta \in \FF_{q^r}$. Then
+	$r$ is a divisor of $\lcm(m,n)$ since
+	
+
+\begin{equation*}
+		(\alpha \diamond \beta)^{q^{\lcm(m,n)}}=\alpha^{q^{\lcm(m,n)}}\diamond \beta^{q^{\lcm(m,n)}}=\alpha \diamond \beta.
+	\end{equation*}
+
+
+	Suppose we have
+	
+
+\begin{equation}\label{g:eq_k}
+		\alpha \diamond \beta = \alpha^{q^{k}} \diamond \beta
+	\end{equation}
+
+
+	for some $k$ which is divisible by $\gcd(m,n)$. By \Cref{g_orbits}~(ii),
+	$(\alpha, \beta)$ and $(\alpha^{q^{k}}, \beta)$ are in the same orbit of the diamond product. Hence, there is an integer $t$ satisfying
+	
+
+\[\alpha \diamond \beta = \alpha^{q^{k}} \diamond \beta = (\alpha \diamond \beta)^{q^t} = \alpha^{q^t} \diamond \beta^{q^t}.\]
+
+
+	The equality $\alpha \diamond \beta = (\alpha \diamond \beta)^{q^t}$ holds if and only if $t \equiv 0 \pmod r$.
+	Further, $\alpha^{q^t} = \alpha^{q^k}$ if and only if $t\equiv k \pmod m$. And finally,
+	$\beta^{q^t} = \beta$ if and only if   $t \equiv 0 \pmod n$.
+	These three congruences are equivalent to
+	
+
+\[t\equiv k\pmod m, ~~~~~t \equiv 0\pmod{\lcm(n,r)}.\]
+
+
+	By \cref{g:CRT}, the latter congruences have a solution if and only if
+	$\gcd(m, \lcm(n,r))$ divides $k$. This shows that we find a $k$   fulfilling \cref{g:eq_k} and $\alpha^{q^k} \ne \alpha$ (and hence
+	violating the implication in \cref{Equ:CC-Diam-Prod-a})
+	if and only if $\gcd(m, \lcm(n,r)) \ne m$.
+	Similar arguments show that the equation $\alpha \diamond \beta^{q^k} = \alpha \diamond \beta$ holds
+	for some $k$ with $\beta^{q^k} \ne \beta$ if and only if $\gcd(n, \lcm(m,r)) \ne n$.
+	Combining these two observations, we get that conjugate cancellation  holds on the orbit of
+	$(\alpha, \beta)$ if and only if $m$ divides $\lcm(n,r)$ and $n$ divides $\lcm(m,r)$.
+	Recall that $r$ must divide $\lcm(m,n)$, too. Now it is easy to see that these divisibility
+	properties imply
+	
+
+\[\lcm(m,n) = \lcm(n,r) = \lcm(m,r),\]
+
+
+	completing the proof.
+
+
+ generalizes Theorem 3.1  from \cite{mills2001FactorizationsRootbasedPolynomial}, which describes possible degrees of irreducible factors of
+composed products induced by a diamond product defining a
+group structure on a set $G$. Recall that such a diamond product satisfies conjugate cancellation, but the converse
+is not true. It is worth to note, that the set $H_{m,n}$,
+appearing in \cite{mills2001FactorizationsRootbasedPolynomial} having a rather technical definition coincides
+with the set of permitted values $r$ in \Cref{th:g_values}.

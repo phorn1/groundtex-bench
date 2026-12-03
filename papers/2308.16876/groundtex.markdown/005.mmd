@@ -1,0 +1,17 @@
+![](image)
+
+Figure 5: Illustration of our proposed human-aware loss terms, consisting of losses about human segmentation in the panoptic setting and keypoint detection.
+
+curation has been taken to remove the unwanted content in the videos, including advertisement, transition frames, changes of shot, flashing lights, and non-slow-motion content. Specifically, we first conduct human detection on all the videos by utilizing Yolov3 [62] and remove video frames without detected humans. Second, we remove frames with flashing lights by setting a threshold about the brightness change between consecutive frames (large brightness change indicates the existence of a flashing light). Third, we use RAFT [68] to measure motion magnitude and set a threshold to discard non-slow-motion video segments. Finally, we carefully curate the the extracted clips manually to keep only high-quality self-consistent videos. With such semi-automatic curation, we end up having a set of short slow-motion clips of 9 frames, where each frame has a spatial resolution of at least 1280 $\times$ 720. The first and last frames are used as input for a VFI method and the 7 intermediate frames as ground truths for model training and evaluation, approximately corresponding to converting a video of 30-fps (frames per second) to 240-fps.
+
+In total, we collect 131,464 video clips and 1.2M individual video frames from 259 raw YouTube videos, which covers 22 various sports categories in our dataset with different content and motion patterns, including hockey, baseball, skating, basketball, running, volleyball, etc. Fig. 4 shows the proportion of different sports categories. Visualizations of randomly sampled video frames are available in Fig. 3. We refer the readers to the supplementary material for more results.
+
+As shown in Table 1, compared with existing datasets, not only our dataset is tailored for humancentric scenarios, but also surpasses others in terms of scale, resolution, and frame rate. Fig. 3 demonstrates the histogram of flow magnitude of all pixels and mean flow magnitude of all images in our dataset (calculated using GMFlow [76]), with a comparison with the widely-used SNU-FILM [14] dataset (which has the same spatial resolution as ours) and the recently introduced X4k1000FPS [64] dataset. As can be seen, our SportsSloMo benchmark contains more large-displacement motion compared to the SNU-FILM dataset. For instance, for the avarege flow magnitude on the image-level (Fig. 3(c)), our dataset has way more images, whose mean flow magnitude is greater than 20 pixels. And we can also observe that both our SportsSloMo and X4K1000FPS datasets contain large motions.
+
+We split our proposed SportsSloMo dataset into train and test, containing 115,421 and 16,043 video clips, respectively. For each sports category, videos are split into train and test without intersection, so that the test videos are completely unseen during training.
+
+## 4. Human-aware Video Frame Interpolation
+
+### 4.1. Overview
+
+Given two input frames $I_0$ and $I_1$, the goal of VFI is to synthesize the intermediate frame $I_t$ at an intermediate time step $t \in(0,1)$. A VFI method needs to find the pixel-wise correspondences between $I_0$ and $I_1$ and adaptively fuse corresponding pixels to synthesize each pixel in $I_t$. Flow-based approaches, such as SuperSloMo [27] and EBME [29], usually explicitly model the correspondences as optical flow, whereas flow-agnostic

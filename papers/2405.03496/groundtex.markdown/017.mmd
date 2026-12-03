@@ -1,0 +1,31 @@
+and we see therefore that $(Y_t, \lambda_t^{0,1}, \lambda_t^{1,0})_{t \in\mathbb R_+}$ is Markovian.
+
+The stochastic optimal control problems (2) write therefore
+
+$$\begin{aligned}\sup_{\left(\delta^{0,1},\delta^{1,0}\right) \in\mathcal A}&\mathbb{E}\Bigg[\int\limits_{0}^{T}\Bigg\lbrace\int_{z \in\mathbb R_+^*} \Big(z\delta^{0,1}(t,z) \Lambda^{0,1}(t,z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z) \Lambda^{1,0}(t,z,\delta^{1,0}(t,z)) \Big)m(dz)\Bigg\rbrace dt\\ & + \int\limits_{0}^{T} \mu Y_t dt - \frac{\gamma}{2} \sigma^2 \int\limits_{0}^{T} Y_t^2 dt \Bigg].\end{aligned}$$
+
+For a given $\gamma$, we associate with (35) a value function $\theta:[0,T]\times\mathbb R \times\mathbb R_+^* \times\mathbb R_+^* \rightarrow\mathbb{R}$ and the following Hamilton-Jacobi-Bellman equation:
+
+$$\begin{cases} \!&0 = \partial_t \theta(t,y, \lambda^{0,1}, \lambda^{1,0}) + \mu y \left( 1 + \partial_y \theta(t,y, \lambda^{0,1}, \lambda^{1,0}) \right) - \frac{\gamma}{2} \sigma^2 y^2 + \frac12 \sigma^2 y^2 \partial^2_{yy} \theta(t,y, \lambda^{0,1}, \lambda^{1,0})\\ \!& \quad-\kappa(\lambda^{0,1} - \lambda_\infty^{0,1}) \partial_{\lambda^{0,1}} \theta(t,y, \lambda^{0,1}, \lambda^{1,0}) -\kappa(\lambda^{1,0} - \lambda_\infty^{1,0}) \partial_{\lambda^{1,0}} \theta(t,y, \lambda^{0,1}, \lambda^{1,0})\\ \!& \qquad+ \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda^{0,1} \phi^{0,1}(z)H^{0,1} \left(z,\frac{\theta(t,y, \lambda^{0,1}, \lambda^{1,0}) - \theta(t,y- z, \lambda^{0,1} + \kappa\frak{m}, \lambda^{1,0}) }{z}\right)\right.\\ \!&\qquad\qquad\quad\left. + z\lambda^{1,0} \phi^{1,0}(z)H^{1,0} \left(z,\frac{\theta(t,y, \lambda^{0,1}, \lambda^{1,0}) - \theta(t,y+z, \lambda^{0,1}, \lambda^{1,0}+\kappa\frak{m}) }{z}\right) \right)m(dz),\\ \!&\theta(T,y, \lambda^{0,1}, \lambda^{1,0}) = 0, \end{cases}$$
+
+where $H^{0,1}$ and $H^{1,0}$ are defined as in Section 3.
+
+Using the same ideas as in [20] and with the same notations as above, we find that the markups that maximize our modified objective function are
+
+$$\begin{aligned}\delta^{0,1*}(t,z) = \bar\delta^{0,1} \left(z, \frac{\theta(t,Y_{t-}, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) - \theta(t,Y_{t-}-z, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) }{z} \right)\end{aligned}$$
+
+and
+
+$$\begin{aligned}\delta^{1,0*}(t,z) = \bar\delta^{1,0} \left(z, \frac{\theta(t,Y_{t-}, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) - \theta(t,Y_{t-}+z, \lambda^{0,1}_{t-}, \lambda^{1,0}_{t-}) }{z} \right).\end{aligned}$$
+
+#### 4.2.2 Curse of dimensionality
+
+The principal challenge with the above model is its dimensionality. In the basic geometric Brownian setting for prices, solving the optimal stochastic control problems (35) necessitates a value function with time and three state variables. Incorporating the models from Section 3 would increase the number of state variables to four or even five. Relying on such high-dimensional equations for a market making strategy is highly problematic. Moreover, the situation becomes even more critical as the quadratic Hamiltonian approximation technique, often utilized in Section 3, does not provide a means to reduce this dimensionality. This limitation arises because assuming the value function to be quadratic in $y$ does not result in linear terms in $y$ when computing finite differences in the Hamiltonian terms, due to simultaneous jumps in both the $y$ variable and the intensity variables.
+
+While liquidity models based on Hawkes processes may offer a good statistical representation, they prove inadequate for our stochastic optimal control problems. The next section presents an alternative approach that effectively sidesteps the complications associated with Hawkes processes, thereby providing a more tractable solution for incorporating varying liquidity into our quoting strategies.
+
+### 4.3 Markov-modulated Poisson processes as a reasonable alternative
+
+#### 4.3.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+The main challenge with the liquidity model based on Hawkes processes is the simultaneity of trades and changes in intensities. To disentangle these two aspects and thus circumvent the curse of dimensionality, we can

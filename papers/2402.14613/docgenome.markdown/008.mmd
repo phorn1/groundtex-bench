@@ -1,0 +1,65 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+For a given diamond product and two elements $\alpha \in \FFA_q(m)$ and $\beta \in \FFA_q(n)$,
+
+
+ implies that over $\FF_q$ the diamond product of their minimal polynomials is a product
+of minimal polynomials of $\alpha \diamond \beta^{q^j}$, where $0\leq j \leq \gcd(m,n)-1$. We denote by
+$m_\gamma$ the minimal polynomial of $\gamma$ over $\FF_q$. Then we have
+
+
+\begin{equation}\label{g:eq_prod}
+	m_\alpha\diamond m_\beta = \prod_{j=0}^{\gcd(m,n)-1}m_{\alpha\diamond \beta^{q^j}}^{\lcm(m,n)/r_j},
+\end{equation}
+
+
+where the number $r_j$ is the degree of the extension $\FF_q(\alpha\diamond \beta^{q^j})$ over $\FF_q$.
+Moreover, by \cref{th:g_values} the diamond product $\diamond$ fulfills conjugate cancellation for $\alpha$ and $\beta$
+if and only if every $r_j$ appearing in the factorization \eqref{g:eq_prod} satisfies $\lcm(r_j,m)=\lcm(r_j,n)=\lcm(m,n)$.
+Note that in general it is possible that the
+$m_{\alpha\diamond \beta^{q^j}}$ coincide for different $j$ with $0\leq j  <\gcd(m,n)$.
+
+In the remainder of this section we characterize numbers $r$ satisfying $\lcm(r,m)=\lcm(r,n)=\lcm(m,n)$ in terms of prime decomposition
+of $m$ and $n$. Further, we use it to describe the pairs $m,n$ for which the decomposition \cref{g:eq_prod} contains only factors
+of maximal possible degree $\lcm(m,n)$ for every $(\alpha, \beta) \in \FFA_q(m) \times \FFA_q(n)$.  \\
+
+For a prime $p$ and an integer $a$, we define the integer $\nu_p(a) \geq 0$ such that
+$p^{\nu_p(a)} \mid a$ and $p^{\nu_p(a)+1} \nmid a$.
+
+
+	For given integers $n$ and $m$ define the pairwise coprime divisors $o,n_1,n_2$ of $n$, and resp. the pairwise coprime divisors
+	$o, m_1,m_2$ of $m$, to satisfy:
+	
+
+\[n=o\cdot n_1\cdot n_2, ~~ m=o\cdot m_1\cdot m_2\]
+
+
+	such that $\nu_p(n) >\nu_p(m)$ for any prime divisor $p$ of $n_1$ and $\nu_{p'}(m) > \nu_{p'}(n)$ for any prime divisor $p'$
+	of $m_1$. Then a divisor $r$ of $\lcm(n,m) = o\cdot n_1 \cdot m_1$ fulfills $\lcm(r,m)=\lcm(r,n)=\lcm(m,n)$ if and only if
+	$r=o'\cdot n_1 \cdot m_1$ with $o'$ dividing $o$. In particular, there is no nontrivial divisor $r$ of $\lcm(m,n)$ satisfying
+	the condition if and only if $o=1$, or equivalently if $\nu_s(m) \ne \nu_s(n)$ for any prime $s$ dividing $m\cdot n$.
+
+
+ The statement follows directly from the prime factor decomposition of the numbers $m,n,r$.
+
+
+
+	Let $m,n\in\NN$ be such that $\nu_p(m) \neq \nu_p(n)$ for any prime $p$ dividing $m \cdot n$, and let $\diamond:\Ga\times\Gb\rightarrow\FFC_q$ be a diamond product. Then the following statements are equivalent:
+	
+
+\begin{enumerate}
+		\item For every $(\alpha,\beta)\in\Gap_m \times\Gbp_n$ it holds that $\alpha\diamond\beta\in\FFA_q(\lcm(m,n))$.
+		\item For every $(\alpha,\beta)\in\Gap_m \times\Gbp_n$, any irreducible factor of $m_\alpha\diamond m_\beta$ has degree $\lcm(m,n)$.
+		\item $\diamond$ satisfies conjugate cancellation on $\Gap_m\times\Gbp_n$.
+	\end{enumerate}
+
+
+	The statement follows from \Cref{th:g_values}, \Cref{g:eq_prod} and \Cref{g:lem_char_r}.
+
+
+The next corollary specifies the factorization of \Cref{Thm:Brawley-Carlitz-gcd}~(ii):

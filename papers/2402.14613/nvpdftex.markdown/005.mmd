@@ -1,0 +1,37 @@
+FACTORIZATION AND IRREDUCIBILITY OF COMPOSED PRODUCTS 5
+
+product by \(x\diamond y=x\cdot u(y)\), where _u_(_y_)=_y_(_y_+1). Since \(u(\beta)=u(\beta+1)\), we have \(\alpha\diamond\beta=\alpha\diamond(\beta+1)\). As \(\beta\neq\beta+1\), the diamond product \(\diamond\) does not satisfy the weak cancellation. However, since \(\beta\) and \(\beta+1\) are not conjugates, this is not a contradiction to conjugate cancellation. We postpone the proof that this diamond product indeed satisfies conjugate cancellation on \(\mathbb{F}_{2^6}\times\mathbb{F}_{2^6}\) to Section 3.4.
+
+The following theorem is a key step for understanding the diamond products satisfying conjugate cancellation.
+
+**Theorem 2.5.** _Let_ \(\diamond:\mathcal{A}\times\mathcal{B}\rightarrow\overline{\mathbb{F}_q}\) _be a diamond product. Then it satisfies conjugate cancellation for_ \(\alpha\in\mathcal{A}_m^\text{p}\) _and_ \(\beta\in\mathcal{B}_n^\text{p}\) _if and only if for every_ \(0\le j\le gcd(m,n)-1\)
+
+\(\mathbb{F}_q(\alpha,\alpha\diamond\beta^{q^j})=\mathbb{F}_q(\beta,\alpha\diamond\beta^{q^j})=\mathbb{F}_q(\alpha,\beta)\)
+
+_holds. Equivalently, the diamond product satisfies conjugate cancellation for_ \(\alpha\in\mathcal{A}_m^\text{p}\) _and_ \(\beta\in\mathcal{B}_n^\text{p}\) _if and only if for every_ \(0\le j\le gcd(m,n)-1\) _we have_ \(\alpha\diamond\beta^{q^j}\in\mathcal{F}_q(r_j)\) _with r<sub>j</sub> satisfying_
+
+\(lcm(m,n)=lcm(n,r_j)=lcm(m,r_j).\)
+
+_Proof._ Using symmetry, we prove the statement only for _j_=0. Suppose \(\alpha\diamond\beta\in\mathbb{F}_{q^r}\). Then _r_ is a divisor of lcm(_m,n_) since
+
+\((\alpha\diamond\beta)^{q^{lcm(m,n)}}=\alpha^{q^{lcm(m,n)}}\diamond\beta^{q^{lcm(m,n)}}=\alpha\diamond\beta.\)
+
+Suppose we have
+
+(2.6) \(\alpha\diamond\beta=\alpha^{q^k}\diamond\beta\)
+
+for some _k_ which is divisible by gcd(_m,n_). By Lemma 2.2 (ii), \((\alpha,\beta)\) and \((\alpha^{q^k},\beta)\) are in the same orbit of the diamond product. Hence, there is an integer _t_ satisfying
+
+\(\alpha\diamond\beta=\alpha^{q^k}\diamond\beta=(\alpha\diamond\beta)^{q^t}=\alpha^{q^t}\diamond\beta^{q^t}.\)
+
+The equality \(\alpha\diamond\beta=(\alpha\diamond\beta)^{q^t}\) holds if and only if \(t\equiv 0(modr)\). Further, \(\alpha^{q^t}=\alpha^{q^k}\) if and only if \(t\equiv k(modm)\). And finally, \(\beta^{q^t}=\beta\) if and only if \(t\equiv 0(modn)\). These three congruences are equivalent to
+
+\(t\equiv k(modm),t\equiv 0(modlcm(n,r)).\)
+
+By Theorem 2.1, the latter congruences have a solution if and only if gcd(_m,_lcm(_n,r_)) divides _k_. This shows that we find a _k_ fulfilling (2.6) and \(\alpha^{q^k}\neq\alpha\) (and hence violating the implication in (2.4)) if and only if \(gcd(m,lcm(n,r))\neq m\). Similar arguments show that the equation \(\alpha\diamond\beta^{q^k}=\alpha\diamond\beta\) holds for some _k_ with \(\beta^{q^k}\neq\beta\) if and only if \(gcd(n,lcm(m,r))\neq n\). Combining these two observations, we get that conjugate cancellation holds on the orbit of \((\alpha,\beta)\) if and only if _m_ divides lcm(_n,r_) and _n_ divides lcm(_m,r_). Recall that _r_ must divide lcm(_m,n_), too. Now it is easy to see that these divisibility properties imply
+
+\(lcm(m,n)=lcm(n,r)=lcm(m,r),\)
+
+completing the proof. □
+
+Theorem 2.5 generalizes Theorem 3.1 from [13], which describes possible degrees of irreducible factors of composed products induced by a diamond product defining a group structure on a set _G_. Recall that such a diamond product satisfies conjugate cancellation, but the converse is not true. It is worth to note, that the set _H<sub>m,n</sub>_, appearing in [13] having a rather technical definition coincides with the set of permitted values _r_ in Theorem 2.5.

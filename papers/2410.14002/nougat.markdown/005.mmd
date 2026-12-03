@@ -1,0 +1,37 @@
+the conditional mean (1) and variance (4) are reduced to
+
+\[\mu(\mathbf{x}_{i},\boldsymbol{\beta})\] \[\sigma^{2}(\mathbf{x}_{i},\boldsymbol{\beta},\sigma^{2}) =\mathbb{V}\mathrm{ar}[y_{i}|\mathbf{x}_{i},\boldsymbol{\beta}, \sigma^{2}]\equiv\sigma^{2}.\]
+
+In a frequentist framework, the response \(y_{i}\) can be expressed as
+
+\[y_{i}=\overbrace{\mu(\mathbf{x}_{i},\widehat{\boldsymbol{\beta}})}^{\mathrm{ model}}\,+\,\overbrace{e_{i}(\mathbf{x}_{i},\widehat{\boldsymbol{\beta}})}^{ \mathrm{residual}},\quad i=1,\ldots,n,\]
+
+where \(e_{i}(\mathbf{x}_{i},\widehat{\boldsymbol{\beta}})=y_{i}-\mu(\mathbf{x}_{i}, \widehat{\boldsymbol{\beta}})\) and \(\widehat{\boldsymbol{\beta}}=(\mathbf{X}^{\mathsf{T}}\mathbf{X})^{-1}\mathbf{X }^{\mathsf{T}}\mathbf{y}\) is the least squares and maximum likelihood estimate of \(\boldsymbol{\beta}\). Moreover, the total sum of squares of deviations for the response vector \(\mathbf{y}\),
+
+\[\mathrm{TSS}=\sum_{i=1}^{n}(y_{i}-\bar{y})^{2}\]
+
+is decomposed to
+
+\[\mathrm{TSS}=\mathrm{RSS}(\widehat{\boldsymbol{\beta}})+\mathrm{ESS}(\widehat{ \boldsymbol{\beta}}),\] (6)
+
+where
+
+\[\mathrm{RSS}(\widehat{\boldsymbol{\beta}})=\sum_{i=1}^{n}\left(y_{i}-\mu( \mathbf{x}_{i},\widehat{\boldsymbol{\beta}})\right)^{2}=\sum_{i=1}^{n}\left(e_ {i}(\mathbf{x}_{i},\widehat{\boldsymbol{\beta}})-\frac{1}{n}\sum_{j=1}^{n}e_{j }(\mathbf{x}_{j},\widehat{\boldsymbol{\beta}})\right)^{2}\] (7)
+
+is the residual sums of squares, and
+
+\[\mathrm{ESS}(\widehat{\boldsymbol{\beta}})=\sum_{i=1}^{n}\left(\mu(\mathbf{x}_ {i},\widehat{\boldsymbol{\beta}})-\bar{y}\right)^{2}=\sum_{i=1}^{n}\left(\mu( \mathbf{x}_{i},\widehat{\boldsymbol{\beta}})-\frac{1}{n}\sum_{j=1}^{n}\mu( \mathbf{x}_{j},\widehat{\boldsymbol{\beta}})\right)^{2}\] (8)
+
+is the explained sum of squares. The last two equations in (7) and (8) hold because \(\sum_{i=1}^{n}\mu(\mathbf{x}_{i},\widehat{\boldsymbol{\beta}})/n=\bar{y}\) and hence \(\sum_{j=1}^{n}e_{j}(\mathbf{x}_{j},\widehat{\boldsymbol{\beta}})=0\).
+
+This decomposition breaks down the total variations in the observed response vector \(\mathbf{y}\) into two parts: the amount of variation explained by the covariates' matrix \(\mathbf{X}\) through the specified model and the residual unexplained variation. Thus, the coefficient of determination
+
+\[R_{\mathrm{classic}}^{2}=\frac{\mathrm{ESS}(\widehat{\boldsymbol{\beta}})}{ \mathrm{TSS}}=\frac{\mathrm{ESS}(\widehat{\boldsymbol{\beta}})}{\mathrm{RSS}( \widehat{\boldsymbol{\beta}})+\mathrm{ESS}(\widehat{\boldsymbol{\beta}})}.\] (9)
+
+quantifies the proportion of variations in the response vector \(\mathbf{y}\) that is explained by the considered linear model.
+
+In the case of a GAMM model defined by distribution structure (3) and conditional mean (1), unlike the parameters \(\boldsymbol{\theta}\), random effects \(\mathbf{b}\) are unobservable random quantities. As a result, the conditional mean \(\mu(\mathbf{x}_{i},\boldsymbol{\beta},\mathbf{b},\boldsymbol{\gamma})\) and the residual
+
+\[e_{i}(\mathbf{x}_{i},\boldsymbol{\beta},\mathbf{b},\boldsymbol{\gamma})=y_{i}- \mu(\mathbf{x}_{i},\boldsymbol{\beta},\mathbf{b},\boldsymbol{\gamma})\]
+
+are not directly computable. This makes it challenging to define computable equivalents for the residual sum of squares (7) and the explained sum of squares (8) (Jaeger et al., 2017; Piepho, 2019).

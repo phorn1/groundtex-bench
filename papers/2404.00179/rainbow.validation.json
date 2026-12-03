@@ -1,0 +1,151 @@
+{
+  "markdown": "out/papers/2404.00179/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 0,
+    "wrong_text": 9,
+    "wrong_structure": 2,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The copyright footnote at the bottom of the left column ('Copyright © 2023, Association for the Advancement of Artificial Intelligence (www.aaai.org). All rights reserved.') is missing from the extraction."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, abstract, introduction and Figure 1 caption all match the page text. The two-column order is correct. The Figure 1 caption sits in the middle of the sentence 'adoption of effective / solutions by...', which is acceptable for a float. The title and authors share one heading line, but this is only cosmetic. The one omission is the copyright footnote at the bottom of the left column ('Copyright © 2023, Association for the Advancement of Artificial Intelligence (www.aaai.org). All rights reserved.'), which is not in the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Text is missing at the column break: 'man, and Belliss (2018); Thomas et al. (2020); Estes et al.' is dropped. The citation is left as 'North, Pair ... (2021))', so the word 'Pair' is truncated and two citations (Belliss 2018, Thomas et al. 2020) are lost."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A spurious paragraph break splits the sentence mid-citation between 'North, Pair' and '(2021)).'"
+        }
+      ],
+      "analysis": "The extraction follows the page text in reading order, covering the left column and then the right column, and the 'Related work' heading is correct. The one discrepancy is at the column break. The page reads 'North, Pairman, and Belliss (2018); Thomas et al. (2020); Estes et al. (2021)).' The extraction instead reads 'North, Pair\\n\\n(2021)).' That drops the text 'man, and Belliss (2018); Thomas et al. (2020); Estes et al.', leaves 'Pair' truncated, and inserts a paragraph break in the middle of the sentence. The remaining text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Figure 2 caption is split and interleaved with body text and the Methods heading: \"transfer learning apsegmentation. ## Methods proach.\". The caption is broken mid-word, and the heading is placed inside it."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The paragraph's final word \"segmentation.\" is detached from \"prior to\" and appears after the figure caption text, so the sentence is cut off and the reading order is wrong."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in bold paragraph heading \"Instance labels\" is rendered as a standalone #### heading, although on the page it begins the paragraph."
+        }
+      ],
+      "analysis": "The extraction's body text matches the page, but the left column's end is garbled. The paragraph ends with \"prior to\", and then the Figure 2 caption is spliced with the paragraph's last word and the \"Methods\" heading. The result reads \"Figure 2: ... transfer learning apsegmentation. ## Methods proach. Model architecture...\". The caption is split mid-word (\"ap\" / \"proach\"). The word \"segmentation.\" is pulled into the caption. The \"Methods\" heading is inserted inside the caption. Everything after that point (the right column and the other left-column sections) is in the correct order and accurate. The \"Instance labels\" run-in heading is rendered as a #### heading, which is a minor structural stretch.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The citation text '(Planet, Radiant Earth Foundation, Western Cape Department of Agriculture, and German Aerospace Center (DLR)' is missing after 'Radiant Earth MLHub', leaving a dangling '2021).'"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 3 caption is interleaved with the body sentence 'accessible at (Zenodo link redacted for double-blind review).' The caption ends up reading 'Example images and ground-truth masks from link redacted for double-blind review). Sentinel-2 and PlanetScope images from France dataset.' This merges the two texts wrongly and breaks the reading order."
+        }
+      ],
+      "analysis": "The extraction follows the page text closely, but it has two defects. First, the South Africa citation is cut short. The page reads 'MLHub (Planet, Radiant Earth Foundation, Western Cape Department of Agriculture, and German Aerospace Center (DLR) 2021)', and the extraction has only 'MLHub' and then '2021)'. Second, the Figure 3 caption is spliced into the middle of the Zenodo sentence. The extraction reads 'These datasets are publicly accessible at (Zenodo' then 'Figure 3: Example images and ground-truth masks from link redacted for double-blind review). Sentinel-2 and PlanetScope images from France dataset.' This merges the caption with the tail of the body sentence and scrambles both. The remaining text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'spatial-only U-net' is extracted as 'spatialonly U-net'. The hyphen belongs to the compound word and was lost at the line break, so the words are wrongly merged."
+        }
+      ],
+      "analysis": "The table, both columns of body text, the two equations, the headings and the reading order all match the page. The one text error is in the Experimental protocol paragraph. The page has 'spatial-only U-net', split across a line as 'spatial-' / 'only'. The extraction renders it as 'spatialonly', which drops a real hyphen. The 'TP _i_is' and 'FP _i_is' spacing around the italic subscripts is a minor markup artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'ResNet-18' is rendered as 'ResNet18'. The hyphen at the line break was lost, while 'ResNet-101' keeps its hyphen."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'France (Sentinel-2)' is rendered as 'France (Sentinel2)'. The hyphen at the line break was dropped."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'without the fine-tuning from the previous experiment' is rendered as 'without the finetuning'. The hyphen was dropped."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The word 'location' is split as 'loca' and 'tion' with a paragraph break between the halves. The sentence is interrupted at the column transition."
+        }
+      ],
+      "analysis": "The extraction follows the two-column page and the prose is otherwise faithful. The Figure 4 caption sits at the column break, which is acceptable. There are small text errors where hyphens were dropped at line breaks or a word was split. Page text 'ResNet-18' appears as 'ResNet18'. 'Sentinel-2' appears as 'Sentinel2'. 'fine-tuning' appears as 'finetuning'. The word 'location' is split into 'loca' and 'tion' by a paragraph break at the column transition.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extracted table with the page image row by row. The row labels, the numeric values, the bold placements and the footnote markers all match. The group labels (France, South Africa (SA), Kenya) and the caption also match. The gray shading on the Kenya fine-tune rows is not carried over, but the caption says so in text, so this is a minor formatting loss. The Kenya Canny dash is rendered as '----' instead of an em dash, which is trivial. I found no content that is missing, added or garbled, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' heading is marked up as a bullet list item ('* References'), not as a heading like the other section titles. All reference entries are merged into a single block, not a list of separate entries."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The accented word 'îlots' is garbled as 'ˆ ılots' (separate circumflex and dotless i) in the France Services and Payment Agency reference."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The GitHub URL has a stray space ('kerner-lab/ transfer-field-delineation') left over from the line break."
+        }
+      ],
+      "analysis": "The body text (end of the previous section, Discussion, Conclusion, Acknowledgments) matches the page in content and order. The References section has problems. Its heading is rendered as a bullet item, and all the entries are merged into one run-on paragraph instead of separate entries. The accented word 'îlots' is garbled as 'ˆ ılots'. The URL contains a stray space after the line-break slash.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 8,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

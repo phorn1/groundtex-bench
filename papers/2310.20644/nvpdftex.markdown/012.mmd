@@ -1,0 +1,24 @@
+2) We identify the leaf of _T_<sub>2</sub> corresponding to _S_<sub>1</sub>, and add to the list _O_ the object that has the same parent _P_<sub>1</sub> in _T_<sub>2</sub> as _S_<sub>1</sub>.
+
+3) We find the parent _P_<sub>2</sub> of _P_<sub>1</sub> and add to _O_ all objects that are in the sub-tree of _T_<sub>2</sub> starting from _P_<sub>2</sub>. We then set \(P_1\leftarrow P_2\).
+
+4) We repeat step 3 until _O_ contains all objects in _C_<sub>1</sub>
+
+If the results with the linkage _L_<sub>2</sub> match exactly the results with the linkage _L_<sub>1</sub>, _O_ will be equal to _C_<sub>1</sub>. However, in general, _O_ will be bigger because it will include objects that are found by _L_<sub>2</sub> to be similar to objects in _C_<sub>1</sub> that were not identified by _L_<sub>1</sub>. The _purity P_(_C_<sub>1</sub>_/L_<sub>2</sub>) of _C_<sub>1</sub> with respect to _L_<sub>2</sub> is then defined as:
+
+\(P(C_1/L_2)=\frac{N-|O|}{N-|C_1|}\) (2)
+
+where \(|\cdot|\) stands for cardinality and _N_ is the total number of objects. Note that _P_ is between 0 and 1. The closer _P_ is to one, the more consistent the two linkage strategies _L_<sub>1</sub> and _L_<sub>2</sub> are with respect to _C_<sub>1</sub>.
+
+## 4 Results and discussion
+
+In this section, we report how our method for comparing the shapes of cells can be used to identify unusual cells (i.e., outliers) and subpopulations within a cell population. We consider both human mesenchymal stem cells (hMSCs) and HeLa cells. HeLa cells are a long-established, immortalised cancer cell line. They are a commonly used cell line for culturing in _in vitro_ conditions, showing relatively consistent growth patterns and morphologies within a population, despite some heterogeneity. hMSCs are primary cells, on the other hand, derived from bone marrow directly from patients. They are not immortalised or further altered and exhibit an inherent natural heterogeneity, both in morphology and function, due to their preparation and selection method.
+
+We analyse a population of hMSCs, _X_1 (Section 4.1) and a population of HeLa cells, _Y_1 (Section 4.2), with the experimental setup and analysis pipeline described in Section 3.
+
+### 4.1 _X_1: sub-populations of hMSCs
+
+The set _X_1 consists of 140 cells. These cells have already been selected based on manual inspection, as described in Section 3.4. To further analyse the homogeneity of this set of cells, we computed all pairwise distances between the cell contours using the persistence homology technique described above. The corresponding distance matrix is visualised as a heat map in Figure 3. The column/row of mostly bright yellow suggests that there is one cell that differs significantly from the others. This cell is shown in Figure 4. Clearly, this cell is oddly shaped: it is long and thin, with three long filipods, significantly different from the expected shape of an hMSC (see Figure 1 and Figure 6). Such a shape is usually considered an outlier.
+
+October 24, 2026<br>
+12/22

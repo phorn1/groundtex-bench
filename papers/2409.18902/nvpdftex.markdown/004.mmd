@@ -1,0 +1,29 @@
+4 TAMÁS KÁLMÁN AND LILLA TÓTHMÉRÉSZ
+
+For the facet description, we need some additional notions. To a directed cut _C_<sup>∗</sup>, we associate a vector _f_<sub>_C_<sup>∗</sup></sub> in the following way. Suppose that _V_<sub>0</sub> and _V_<sub>1</sub> are the shores of _C_<sup>∗</sup> with each edge pointong from _V_<sub>0</sub> to _V_<sub>1</sub>. Then we define _f_<sub>_C_<sup>∗</sup></sub>(_v_)=1 for \(v\in V_1\) and _f_<sub>_C_<sup>∗</sup></sub>(_v_)=0 for \(v\in V_0\). Note that in this case \(f_{C^*}\cdot\mathbf{x}_e=1\) if \(e\in C^*\), and \(f_{C^*}\cdot\mathbf{x}_e=0\) if \(e\notin C^*\).
+
+An _admissible layering_ is a function \(\ell:V\rightarrow\mathbb{Z}\), or in other words, a vector \(\ell\in\mathbb{Z}^V\), so that \(\ell\cdot\mathbf{x}_e\le 1\) for all edges _e_ of _D_, and the edges _e_ with \(\ell\cdot\mathbf{x}_e=1\) form a weakly connected subgraph of _D_. We call two such objects _equivalent_ if they differ by some (integer) constant function, i.e., by a multiple of the vector \(\mathbf{1}\in\mathbb{Z}^V\).
+
+**Proposition 2.3.** [10, Corollary 2.11] _For any weakly connected digraph D, the facets of_ \(\tilde{\mathcal{Q}}_D\) _are as follows:_
+
+(_1)_ \(C^*\mapsto\{\mathbf{x}\in\tilde{\mathcal{Q}}_D|f_{C^*}\cdot\mathbf{x}=0\}\) _gives a one-to-one correspondence between the elementary directed cuts of G and facets containing_ **0**_._
+
+_(2)_ \(\ell\mapsto\{\mathbf{x}\in\tilde{\mathcal{Q}}_D|\ell\cdot\mathbf{x}=1\}\) _induces a bijection between the equivalence classes of admissible layerings described above and facets not containing_ **0**_._
+
+## 3. A formula for the _h_<sup>∗</sup>-polynomial
+
+To prove Theorem 1.2, we need a formula for the _h_<sup>∗</sup>-polynomial of the extended root polytope. For this we will rely on an extension of [11, Theorem 1.8] from bidirected graphs to arbitrary directed graphs.
+
+To compute the _h_<sup>∗</sup>-polynomial of a polytope, it is very useful to dissect it into simplices, especially unimodular ones. Note the following simple and well known fact, whose proof can be found for example in [9, Lemma 3.5].
+
+**Proposition 3.1.** _Let D be a digraph and let T be a spanning tree of D. Then_ \(\tilde{\mathcal{Q}}_T\) _is a unimodular simplex of maximal dimension within_ \(\tilde{\mathcal{Q}}_D\)_._
+
+It will be beneficial to us to consider dissections of \(\tilde{\mathcal{Q}}_D\) into simplices of the above form.
+
+**Definition 3.2.** We call a set of spanning trees T of _D_ a _dissecting tree set_ of _D_ if the simplices in \(\{\tilde{\mathcal{Q}}_T|T\in\mathcal{T}\}\) form a dissection of \(\tilde{\mathcal{Q}}_D\), that is, they are interior disjoint, and their union is \(\tilde{\mathcal{Q}}_D\).
+
+We will use a formula that gives the _h_<sup>∗</sup>-polynomial of the extended root polytope as the generating function of a certain passivity statistic over a dissecting tree set. (We will generally use ‘passive’ as the negation of the more common term ‘active.’) To describe these passivities, we need some additional definitions.
+
+For a spanning tree _T_ of _D_ and an edge \(e\in T\), the _fundamental cut_ of _e_ with respect to _T_, denoted by _C_<sup>∗</sup>(_T,e_), is the set of edges of _D_ connecting the two components of _T_-_e_ (whose vertex sets are the _shores_ of the cut). We write \(C_D^*(T,e)\) if we want to emphasize the underlying digraph _D_. We say that an edge \(e'\in C^*(T,e)\) _stands parallel_ to _e_ if the heads of _e_ and \(e'\) are in the same shore. Otherwise we say that \(e'\) _stands opposite_ to _e_.
+
+For a spanning tree _T_ and an edge \(e\notin T\), the _fundamental cycle_ of _e_ with respect to _T_, denoted by _C_(_T,e_), is the unique cycle in the subgraph \(T\cup e\). We say that an edge \(e'\in C(T,e)\) _stands parallel_ to _e_ if they point in the same cyclic direction within _C_(_T,e_). Otherwise we say that \(e'\) _stands opposite_ to _e_.

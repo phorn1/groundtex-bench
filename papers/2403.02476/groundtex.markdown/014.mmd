@@ -1,0 +1,29 @@
+## A Omitted Proofs
+
+**Proof of Lemma 1**. Our proof will leverage the following result from [2].
+
+**Lemma 5**. *Given any $x \in\mathbb{R}^n$, the following is true*:
+
+$$\Vert P_{\mu} x \Vert_D \leq\Vert x \Vert_D.$$
+
+We will also make use of the fact that $\bar{g}(\theta)=\bar{A}\theta-\bar{b}$, where $\bar{A} = \Phi^{\top} D \left(\gamma P_{\mu} - I \right) \Phi$, and $\bar{b} = - \Phi^{\top} D R_{\mu}$ [2]. Using $\bar{g}(\theta^*)=0$ and $\hat{V}_{\theta} = \Phi\theta$, we then have
+
+$$\begin{aligned} \langle\theta- \theta^*, \bar{g}(\theta) \rangle&= \langle\theta- \theta^*, \bar{g}(\theta) - \bar{g}(\theta^*) \rangle\\ &= \langle\theta- \theta^*, \bar{A} \left(\theta- \theta^*\right) \rangle\\ &=\gamma(\theta- \theta^*)^{\top} \Phi^{\top} D P_{\mu} \Phi(\theta- \theta^*)\\ &\hspace{2.5mm} - (\theta- \theta^*)^{\top} \Phi^{\top} D \Phi(\theta- \theta^*)\\ &=\underbrace{\gamma(\hat{V}_{\theta} - \hat{V}_{\theta^*})^{\top} D P_{\mu} (\hat{V}_{\theta} - \hat{V}_{\theta^*})}_{(*)} \\ &\hspace{2.5mm} - \underbrace{(\hat{V}_{\theta} - \hat{V}_{\theta^*})^{\top} D (\hat{V}_{\theta} - \hat{V}_{\theta^*})}_{(**)}.\\ \end{aligned}$$
+
+Observe that $(**) = \Vert\hat{V}_{\theta} - \hat{V}_{\theta^*} \Vert^2_D.$ Next, note that given any two vectors $x,y \in\mathbb{R}^n$, it holds that $x^{\top} D y = x^{\top} D^{1/2} D^{1/2} y \leq\Vert D^{1/2} x \Vert\Vert D^{1/2} y \Vert= \Vert x \Vert_D \Vert y \Vert_D.$ Applying this to $(*)$ yields:
+
+$$(*) \leq\gamma{\Vert(\hat{V}_{\theta} - \hat{V}_{\theta^*}) \Vert}_D {\Vert P_{\mu} (\hat{V}_{\theta} - \hat{V}_{\theta^*}) \Vert}_D \leq\gamma\Vert\hat{V}_{\theta} - \hat{V}_{\theta^*} \Vert^2_D,$$
+
+where the second inequality follows from Lemma 5. Combining this fact with Eq. (23), we obtain
+
+$$\begin{aligned} \langle\theta- \theta^*, \bar{g}(\theta) \rangle&\leq- (1-\gamma) \Vert\hat{V}_{\theta} - \hat{V}_{\theta^*} \Vert^2_D\\ &= -(1-\gamma) (\theta- \theta^*)^{\top} \Phi^{\top} D \Phi(\theta- \theta^*)\\ &= - (1-\gamma) (\theta- \theta^*)^{\top} \Sigma(\theta- \theta^*)\\ & \leq- \omega(1-\gamma) \Vert\theta- \theta^*\Vert^2, \end{aligned}$$
+
+where in the last step, we used that $\Sigma$ is positive definite with smallest eigenvalue $\omega.$ This completes the proof of Lemma 1.
+
+**Proof of Theorem 3**. Our first goal is to get an estimate of $e_t$ in Eq. (9) for $t \in[\tau-1].$ To that end, fix any $t\in[\tau-1]$, and observe that
+
+$$\begin{aligned} \langle\theta_t -\theta^*, g_t(\theta_t) - \bar{g}(\theta_t)\rangle&\leq\Vert\theta_t - \theta^*\Vert\left(\Vert g_t(\theta_t) \Vert+ \Vert\bar{g}(\theta_t)\Vert\right)\\ & \leq4 \Vert\theta_t - \theta^* \Vert\left(\Vert\theta_t - \theta^* \Vert+ \sigma\right)\\ & \leq8B, \end{aligned}$$
+
+where in the second inequality, we used equations (6) and (7), and for the last inequality, we used $\Vert\theta_t - \theta^* \Vert\leq\sqrt{B}, \forall t \in[\tau-1]$ from Lemma 2. Thus, $e_t \leq8B, \forall t \in[\tau-1].$ Plugging this bound in Eq. (10), we obtain
+
+$$d_{t+1} \leq(1-\alpha\omega(1-\gamma))d_t + O(\alpha B), \forall t \in[\tau-1],$$

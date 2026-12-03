@@ -1,0 +1,98 @@
+        \begin{enumerate}
+            \item \begin{proof}
+                      Consider the equation obtained from the sums of entries of the
+                      $\mathbf{u}$ vectors.
+                      \begin{align*}
+                          \sum_{i=1}^{n} u_{2i} & = c_2
+                      \end{align*}
+                      Plugging in the expressions from Lemma \ref{lem:2}, we get
+                      \begin{align*}
+                          \sum_{i \notin S_{1j} \ and \ i \notin S_{2j}} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}\right) +
+                          \sum_{i \notin S_{1j} \ and \ i \in S_{2j}} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i} - \frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right)\right)  +      \\
+                          \sum_{i \in S_{1j} \ and \ i \in S_{2j}} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}\right)                                                    +
+                          \sum_{i \in S_{1j} \ and \ i \notin S_{2j}} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i} + \frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right)\right) & = c_2 \\
+                      \end{align*}
+                      Thus,
+                      \begin{align*}
+                          \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}\right) \left(\sum_{P_1 \cup P_2 \cup P_3 \cup P_4} u_{1i}\right)
+                          - \sum_{P_2}\frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right) + \sum_{P_4}\frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right) & = c_2
+                      \end{align*}
+                      This gives
+                      \begin{align*}
+                          c_1\left(\frac{c_1-c_{s1}}{c_2-c_{s2}}\right)
+                          - \sum_{P_2}\frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right) + \sum_{P_4}\frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right) & = c_2
+                      \end{align*}
+                      On cross multiplying, we get
+                      \begin{align*}
+                          c_1\left(c_1-c_{s1} \right)
+                          - \sum_{P_2}\frac{1}{2} + \sum_{P_4}\frac{1}{2} & = c_2(c_2-c_{s2})
+                      \end{align*}
+                      On simplifying, we have,
+                      \begin{equation}
+                          \begin{aligned}
+                              \implies - \sum_{P_2}\frac{1}{2} +
+                              \sum_{P_4}\frac{1}{2} & = c_2(c_2-c_{s2}) - c_1\left(c_1-c_{s1}\right) \label{eq:4}
+                          \end{aligned}
+                      \end{equation}
+                      We then consider sums over $P2$ and $P3$:
+
+                      \begin{align*}
+                          \sum_{P2 \cup P3} u_{2i} = c_{s2}
+                      \end{align*}
+                      This gives
+                      \begin{align*}
+                          \sum_{P2}u_{2i} + \sum_{P3}u_{2i} & = c_{s2}
+                      \end{align*}
+                      Substituting the expressions from Lemma \ref{lem:2}, we get
+                      \begin{align*}
+                          \sum_{P2 \cup P3} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}\right)u_{1i}
+                          - \sum_{P_2}\frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right) & = c_{s2}
+                      \end{align*}
+                      On cross-multiplying and rearranging,
+                      \begin{equation}
+                          \begin{aligned}
+                              \sum_{P2 \cup P3} \left(c_1-c_{s1}\right)u_{1i}
+                              - \sum_{P_2}\frac{1}{2} & = c_{s2}(c_2-c_{s2}) \label{eq:5}
+                          \end{aligned}
+                      \end{equation}
+                      Correpondingly, consider the sums over $P3$ and $P4$:
+                      \begin{align*}
+                          \sum_{P3 \cup P4} u_{1i} = c_{s1}
+                      \end{align*}
+                      Decomposing similar to the previous case,
+                      \begin{align*}
+                          \sum_{P2}u_{1i} + \sum_{P3}u_{1i} = c_{s1}
+                      \end{align*}
+                      Substituting the expressions from Lemma \ref{lem:2},
+                      \begin{align*}
+                          \sum_{P3 \cup P4} \left(\frac{c_2-c_{s2}}{c_1-c_{s1}}\right)u_{2i}
+                          - \sum_{P_4}\frac{1}{2}\left(\frac{1}{c_1-c_{s1}}\right) & = c_{s1}
+                      \end{align*}
+                      Simplifying and rearranging,
+                      \begin{equation}
+                          \begin{aligned}
+                              \sum_{P3 \cup P4} \left(c_2-c_{s2}\right)u_{2i}
+                              - \sum_{P_4}\frac{1}{2} & = c_{s1}(c_1-c_{s1}) \label{eq:6}
+                          \end{aligned}
+                      \end{equation}
+
+                      Thus, we get (from $\ref{eq:5} \ - \ \ref{eq:6}$):
+                      \begin{equation}
+                          \begin{aligned}
+                              c_{s2}(c_2-c_{s2}) - c_{s1}\left(c_1-c_{s1}\right) & =  \sum_{P2} (c_1-c_{s1})u_{1i}
+                              -  \sum_{P4} (c_2-c_{s2})u_{2i} - \sum_{P_2}\frac{1}{2} +
+                              \sum_{P_4}\frac{1}{2} \label{eq:7}
+                          \end{aligned}
+                      \end{equation}
+
+                      On subtracting from the previous equation ($\ref{eq:4} \ - \ \ref{eq:7}$):
+                      \begin{align*}
+                          c_2(c_2-c_{s2}) - c_1\left(c_1-c_{s1}\right)-(c_{s2}(c_2-c_{s2}) - c_{s1}\left(c_1-c_{s1}\right))
+                           & = - \left(\sum_{P2} (c_1-c_{s1})u_{1i} -  \sum_{P4} (c_2-c_{s2})u_{2i}\right)
+                      \end{align*}
+                      This gives us:
+                      \begin{equation}
+                          \begin{aligned}
+                              (c_2-c_{s2})^2-(c_1-c_{s1})^2 & = - \sum_{P2} (c_1-c_{s1})u_{1i} +  \sum_{P4} (c_2-c_{s2})u_{2i} \label{eq:8}
+                          \end{aligned}
+                      \end{equation}

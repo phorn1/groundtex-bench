@@ -1,0 +1,26 @@
+ In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split~\citep{eigen_depth_2014} with previous state-of-the-art methods~\citep{yen_3d-pl_2022,zheng_t2net_2018}. Fig. \ref{fig:kittiresults} shows that  our approach better recovers fine-grained depth details in several examples. In particular, in the upper row our approach produces more accurate results for the lamp post. Similarly, in the second row our approach is capable of detecting the cyclist entirely, compared to 3D-PL.
+
+
+\caption{Comparison of required GPU memory and performance metrics for two,three and four perturbations of target images for the target loss $\mathcal{L}_{cons}^t$.}
+
+\begin{tabular}{cccccccccccccc}
+\hline
+\# of perturbations & required GPU memory  & Abs Rel$\downarrow$ & A1$\uparrow$\\\hline
+2&30GB&0.165&0.779\\
+3&35GB&\textbf{0.161}&0.785\\
+4&40GB&\textbf{0.161}&\textbf{0.786}\\
+\hline
+\end{tabular}
+
+\caption{Comparison of the proposed approach with other methods in terms of the total training time, the number of additionally trained models and two performance metrics.}
+
+\begin{tabular}{cccccccccccccc}
+\hline
+Method & Total training time & \# of trainable models &Abs Rel$\downarrow$ & A2$\uparrow$\\
+\hline
+Ours & $\approx$6h &1&0.161&0.918\\
+~\cite{zheng_t2net_2018}&$\approx$8h&3&0.168&0.912\\
+~\cite{yen_3d-pl_2022}&-&2&0.162&0.916\\
+~\cite{lopez-rodriguez_desc_2020}&$\approx$18h&3&0.161&0.915\\
+\hline
+\end{tabular}

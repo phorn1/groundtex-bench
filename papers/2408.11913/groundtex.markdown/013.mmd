@@ -1,0 +1,23 @@
+the standard deviation of each kernel. We consider $\sigma= 55$, $75$, $95$, $115$, and $135$. We show in Figs. 4(e) and 4(f) time courses of the opinion spread for the Primary School and Hospital networks, respectively, under the different kernel functions shown in Fig. 4(d). We find that the opinions converge faster in both networks when $\sigma$ is larger. Similar to the results shown in Figs. 4(b) and 4(c), we suggest that the faster convergence of opinions with a larger $\sigma$ may owe to a longer time window in which the kernel is active.
+
+### 3.4 SIR dynamics
+
+As a third demonstration of the spline tie-decay network, we investigate a stochastic epidemic dynamics model.
+
+#### 3.4.1 Stochastic SIR model
+
+We consider the stochastic SIR model with which each node is either susceptible (S), infectious (I), or recovered (R) at any time $t$. An infectious node, denoted by $i$, independently infects each of its susceptible neighbors, denoted by $j$, at a rate $\beta b_{ij}(t) > 0$, where $\beta$ is the infection rate. Each infectious node recovers at a rate $\gamma>0$, called the recovery rate.
+
+For both Primary School and Hospital networks, we set $\beta=0.5$. We set $\gamma=5\times10^{-4}$ for the Primary School network and $\gamma=10^{-4}$ for the Hospital network. We use different $\gamma$ values for the two data sets to keep the epidemic dynamics ongoing until the time of later events in the respective network in many runs.
+
+#### 3.4.2 Simulation methods
+
+To simulate the stochastic SIR model on the spline tie-decay network, we employ the rejection sampling algorithm [53] with a time step of two seconds. We confirmed that the following results are quantitatively similar when we use a time step of one second. We launch each simulation with the sole initially infectious $i$th node. All the other $N-1$ nodes are initially susceptible. For a given tie-decay network, we run the simulation $40$ times for each of the $N$ possible initially infectious nodes $i\in\{1,\ldots, N\}$. Therefore, for a given kernel function for the spline tie-decay network, we run $236 \times40 = 9,440$ simulations for the Primary School network $(N=236)$ and $49 \times40 = 1,960$ simulations for the Hospital network $(N=49)$. We then compute the number of recovered nodes averaged over all simulations at each time $t$, which we denote by $N_{\text{R}}(t)$. Because a recovered node has necessarily undergone the infectious state, $N_{\text{R}}(t)$ is a standard index for quantifying the magnitude of epidemic spreading.
+
+#### 3.4.3 Results
+
+We begin by comparing the SIR dynamics for the different kernels shown in Fig. 4(a). Figure 5(a) shows $N_{\text{R}}(t)$ for the Primary School network. We observe larger epidemic spreading when $h$ is smaller. This result is intuitive because, if it takes longer time for the weight of the edge between an infectious node and a susceptible node to grow large after a contact event (i.e., larger $h$), then it is more probable that the infectious node recovers before infecting the susceptible neighbor.
+
+We show $N_{\text{R}}(t)$ on the Hospital network in Fig. 5(b). Similar to Fig. 5(a), $N_{\text{R}}(t)$ roughly monotonically decreases with $h$. However, this tendency only loosely holds true for this network; the final size (i.e., $\lim_{t\to\infty} N_{\text{R}}(t)$) with $h=10^3$ (green line in Fig. 5(b)) is larger than that with $h=400$ (yellow line).
+
+Prior research suggested that bursty nature of temporal networks can enhance epidemic spreading by having a higher frequency of short inter-event times and long inter-event times and a lower frequency of intermediately sized inter-event times compared to the Poisson process [54, 55]. This phenomenon is intuitively because an increased frequency of short inter-event times can enhance epidemic spreading. With spline tie-decay networks, one can compare impacts of different kernels with the same mean response delay and different standard deviation, $\sigma$, of the response delay, as we did for the opinion dynamics model in section 3.3. The kernels with a larger $\sigma$ imply that the impact of an event on the edge weight tends to be large at both short and long delay, generating a situation analogous to the case of bursty event sequences.

@@ -1,0 +1,43 @@
+    \subsection{Hypothesis testing}
+    Consider a set of $n$ entities labeled as $1, \ldots, n$, and two  undirected networks (with no multiple edges or self-loops) representing interactions between them.
+This is represented by two $n$-by-$n$ symmetric adjacency matrices $A_1$ and $A_2$, where $A_1(i,j) = 1$ if entities $i$ and $j$ interact in the first network and $A_1(i,j) = 0$ otherwise, and similarly for $A_2$.
+The statistical model is given by $A_1 \sim P_1$ (and $A_2 \sim P_2$), which is short-hand for $A_1(i,j) \sim \text{Bernoulli}(P_1(i,j))$ for $1 \le i < j \le n$.
+Let $\tau(P)$ represent a network feature of interest, i.e., a function of the probability matrix and the model parameter of interest.
+The inference task of interest is to test whether the networks are similar in terms of the feature quantified by $\tau(\cdot)$, i.e., whether $\tau(P_1) = \tau(P_2)$.
+
+This general setting covers a range of problems, depending on the definition of $\tau$.
+Two special cases have been studied in the literature: equality and scaling.
+Under the equality problem, we want to test whether $P_1 = P_2$,
+akin to the classical paired sample testing problem.
+However, equality might be too restrictive as a notion of similarity.
+For example, consider the Aarhus network representing five pairwise interactions (coauthor, leisure, work, lunch, and Facebook) between  $61$ researchers \cite{rossi2015towards}.
+Due to the fundamentally different frequencies of these activities, even if two interactions follow similar patterns, one might occur more commonly than the other (e.g., lunch vs. Facebook).
+This notion of similarity can be tested via the \textit{scaling} problem, i.e., testing whether $P_1 = cP_2$ for some $c>0$.
+Note that equality is a special case (more restrictive version) of scaling.
+The equality problem
+corresponds to $\tau(P) = P$ and the scaling problem corresponds to $\tau(P) = P/||P||_F$ where $||\cdot||_F$ represents the Frobenius norm of a matrix.
+
+We call this problem the \textit{matched} network inference problem
+to emphasize the fact that the nodes in the two networks are matched, i.e., the $i^{th}$ row of $A_1$ and the $i^{th}$ row of $A_2$ represent the same entity.
+This helps us distinguish this problem from three closely related problems.
+First, one could have several networks from both distributions, i.e., $A_1, \ldots, A_{m_1} \sim P_A$ and $B_1, \ldots, B_{m_2} \sim P_B$, which is closer to the classical two-sample problem, studied in \cite{ginestet2017hypothesis}.
+Second, one could have two networks $A_1 \sim P_1$ and $A_2 \sim P_2$ on possibly non-matching sets of nodes, e.g., legislative co-sponsorship networks from two different US Congresses \cite{fowler2006legislative}.
+Third, we may not know which node in $A_1$ corresponds to which node in $A_2$,
+which is the well-studied network alignment problem \citep{emmert2016fifty}.
+
+While matched network inference is a relatively new area, some exciting progress has been made in recent years \cite{tang2017semiparametric,tang2017nonparametric,ghoshdastidar2017two, ghoshdastidar2017,ghoshdastidar2018practical,li2018two,agterberg2020nonparametric}.
+In \cite{tang2017semiparametric}, \cite{tang2017nonparametric}, and \cite{agterberg2020nonparametric}, the authors studied the problem under the random dot product graph framework and its generalization.
+In \cite{li2018two}, the authors studied the problem under the stochastic blockmodel.
+In \cite{ghoshdastidar2018practical}, the authors proposed a test based on the spectral norm, and in \citep{ghoshdastidar2017two, ghoshdastidar2017} the authors studied the problem from an information theoretic perspective to derive minimax bounds.
+In \cite{tang2017semiparametric}, the authors studied the problem under the RDPG model, proposing 
+
+
+\begin{equation}
+T_{ase}(A_1, A_2) = \min_{W \in \mathcal{O}_n}||\hat{X}_1-\hat{X}_2W||_F,
+\label{eq-tase}
+\end{equation}
+
+
+as the test statistic.
+Here $\hat{X}_1$ and $\hat{X}_2$ are estimated from $A_1$ and $A_2$ by using ASE and $\mathcal{O}_n$ is the set of all $n$-by-$n$ orthogonal matrices.
+Two independent sets of parametric bootstrap iterations are carried out, using the generative models $\hat{X}_1\hat{X}_1^T$ and $\hat{X}_2\hat{X}_2^T$, and the p-value is defined as the larger of the two bootstrap p-values.

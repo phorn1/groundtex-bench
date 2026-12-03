@@ -1,0 +1,68 @@
+{
+  "markdown": "out/papers/2305.06210/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The '+' in '10+ years' is wrapped in a code span (10`+`), a text-markup artifact that the page does not show.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, author, affiliation, abstract, Introduction, section 2 and subsection 2.1 headings, and body text all match the page in content and reading order. The photo is represented by a graphics placeholder, which is acceptable. There is one markup artifact: '10+' is written as 10`+`, which would render as an inline code span. The '_\\>_30' and '2_,_3_,...' italic-underscore fragments are odd but should render as plain text. The hyphen in '2016-2018' stands for an en dash, which is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Caption has a whitespace artifact: 'signal-plus- background' where the page reads 'signal-plus-background'. It comes from a line break after a real hyphen.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text, headings, section numbering and figure caption match the page in content and reading order. The one discrepancy is in the caption. The page shows 'signal-plus-background', which wraps at a line break after a real hyphen. The extraction renders it as 'signal-plus- background', with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the page text with the extraction paragraph by paragraph. The opening paragraph, section 3.2, section 4 and section 4.1 all match the page. Wording, numbers, citations and section headings are the same, and the figure caption is complete. The figure content is represented by a graphics placeholder, which is acceptable. I found no missing or spurious content, and the reading order matches the page. The only uncertainty is whether the page shows the subscript as ℓℓνj or ℓνj in the text. I could not resolve that at this resolution, so I did not report it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The t-tbar symbol is garbled as \\(t\\mathaccent\\unknown{t}\\). It is invalid LaTeX and does not show the overline on the second t."
+        }
+      ],
+      "analysis": "The page text, section headings, acknowledgments and all 17 references appear in the extraction in the correct order. The one real defect is the t-tbar background term. The page shows t followed by t-bar, and the extraction renders it as \\(t\\mathaccent\\unknown{t}\\). That is broken LaTeX that does not display the bar accent. The odd emphasis markup around the comma in the superscript 16,17 is cosmetic and I did not flag it.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "extracted": 4,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,29 @@
+where we used (7) in the second step. Iterating the above inequality yields the following \(\forall k\in[\tau]\):
+
+\(\|\theta_k-\theta^*\|\le(1+2\alpha)^k\|\theta_0-\theta^*\|+4\alpha\sigma\sum_{j=0}^{k-1}(1+2\alpha)^j\le(1+2\alpha)^\tau\|\theta_0-\theta^*\|+4\alpha\tau(1+2\alpha)^\tau\sigma\le 2\|\theta_0-\theta^*\|+8\alpha\tau\sigma\le 2\|\theta_0-\theta^*\|+\sigma,\)
+
+where in the third step, we used \((1+x)\le exp(x),\forall x\in\mathbb{R}\) to deduce that \((1+2\alpha)^\tau\le exp(0.25)<2\), for \(\alpha\le 1/(8\tau).\) Squaring both sides of the final inequality above leads to the desired claim.
+
+Our next goal is to show that a bound akin to that in the above lemma applies to time-steps greater than \(\tau\) as well. To that end, we need the following intermediate result.
+
+**Lemma 3.** _Consider any_ \(t\ge\tau.\) _Suppose_ \(d_k\le B,\forall k\in[t].\) _Then, the following is true:_
+
+\(\mathbb{E}[\|\theta_t-\theta_{t-\tau}\|^2]\le O(\alpha^2\tau^2B).\)
+
+_Proof._ Observe:
+
+\(\|\theta_t-\theta_{t-\tau}\|\le\sum_{k=t-\tau}^{t-1}\|\theta_{k+1}-\theta_k\|\le\alpha\sum_{k=t-\tau}^{t-1}\|g_k(\theta_k)\|\le O(\alpha)\sum_{k=t-\tau}^{t-1}\left(\|\theta_k-\theta^*\|+\sigma\right),\) (13)
+
+where in the last step, we used (7). Squaring both sides of the above inequality, and taking expectations, we obtain
+
+\(\mathbb{E}[\|\theta_t-\theta_{t-\tau}\|^2]\le O(\alpha^2\tau)\sum_{k=t-\tau}^{t-1}(d_k+\sigma^2)\le O(\alpha^2\tau^2B),\) (14)
+
+where we used \(d_k\le B,\forall k\in[t]\), and \(\sigma^2\le B\).
+
+The final piece we need to complete our main inductive argument is the following lemma.
+
+**Lemma 4.** _Consider any_ \(t\ge\tau.\) _Suppose_ \(d_k\le B,\forall k\in[t].\) _Then, the following is true:_ \(e_t\le O(\alpha\tau B).\)
+
+_Proof._ Let us start with the following decomposition: \(\langle\theta_t-\theta^*,g_t(\theta_t)-\bar{g}(\theta_t)\rangle=T_1+T_2+T_3+T_4\), where
+
+\(T_1=\langle\theta_t-\theta_{t-\tau},g_t(\theta_t)-\bar{g}(\theta_t)\rangle,T_2=\langle\theta_{t-\tau}-\theta^*,g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle,T_3=\langle\theta_{t-\tau}-\theta^*,g_t(\theta_t)-g_t(\theta_{t-\tau})\rangle,\text{and}T_4=\langle\theta_{t-\tau}-\theta^*,\bar{g}(\theta_{t-\tau})-\bar{g}(\theta_t)\rangle.\)

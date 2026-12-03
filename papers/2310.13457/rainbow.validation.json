@@ -1,0 +1,229 @@
+{
+  "markdown": "out/papers/2310.13457/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 6,
+    "spurious_content": 1,
+    "wrong_text": 16,
+    "wrong_structure": 2,
+    "reading_order": 8,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author name 'Daniel Canarutto' is missing between the title and the affiliation."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Contents' heading is missing, and the TOC entries lack their section numbers (1-6) and page numbers (2, 3, 4, 5, 7, 9)."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The table of contents entries are marked up as '##' section headings instead of a contents list or table with page numbers. The page has no such section bodies."
+        }
+      ],
+      "analysis": "The page has the title, the author name 'Daniel Canarutto', the affiliation, the ORCID, the date, the abstract, and a Contents table with six entries and page numbers. The extraction keeps the title, affiliation, ORCID, date and abstract. It omits the author name. It lists the six TOC entries as '##' headings without the 'Contents' heading, the section numbers or the page numbers. That presents the TOC entries as real section headings, and the page contains no such sections.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 4 text is inserted in the middle of the final sentence ('The discovery of regularities Lorenz calls this inclination ‘hypothetic realism’. forms the basis for abstract thinking…'). This garbles the sentence and misplaces the footnote."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The running header 'ON KNOWLEDGE' is rendered as a '##' heading, so it duplicates the actual section heading 'On knowledge'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The URL in footnote 3 is written 'OODA loop' where the page shows 'OODA_loop'. The footnote markers are also doubled ('1 1', '2 2', '3 3', '4 4')."
+        }
+      ],
+      "analysis": "The body text matches the page closely, including the page's own oddities such as 'ne notion' and 'e.g. by example'. Footnotes 1–3 are placed after the paragraphs that cite them, which is acceptable. Footnote 4 is handled badly. Its text ('Lorenz calls this inclination ‘hypothetic realism’.') is spliced into the middle of the sentence 'The discovery of regularities forms the basis for abstract thinking…', so that sentence is broken. The running header '1 ON KNOWLEDGE' is rendered as a level-2 heading, which duplicates the real heading. Footnote markers appear doubled ('1 1', '4 4'). The URL 'OODA loop' lost its underscore.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Footnote 5 text is inlined mid-sentence ('a theory, 5 5 We are not making ... larger scope. always has a limited scope'), splitting the sentence. The footnote should go at the end of the paragraph."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote 6 text is inserted inside the word 'self-consistent' ('self' + footnote text + 'consistent'), which garbles the sentence. The footnote also appears mid-paragraph."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote 7 text ('This distinction may fade in the future...') is inserted in the middle of the sentence 'One important 7 observation', not at the end of the paragraph. The footnote markers are also duplicated as '5 5', '6 6' and '7 7'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading is missing its number: the page shows '2 On mathematics' and the extraction has only 'On mathematics'."
+        }
+      ],
+      "analysis": "The body text matches the page, and the formula is correct. There are two problems. First, the footnote texts for footnotes 5, 6 and 7 are inserted in the middle of sentences instead of at the end of the paragraph. This also breaks the word 'self-consistent' with footnote 6 text. Second, the heading is '## On mathematics' and drops the section number 2.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 9 text ('Apart from the obvious career hunger that drives all research.') is inserted in the middle of the sentence 'After all, in that field there is no limit...', which garbles it. The footnote marker is also duplicated ('9 9')."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote 8 text is placed inline at the end of the paragraph, preceded by a duplicated marker ('8 8'). It should be a footnote at the bottom of the page and should not interrupt the body text."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The running header 'THE BEAUTY OF MATHEMATICS' is output as a section heading, followed by a duplicate heading. The real heading lacks its number '3'."
+        }
+      ],
+      "analysis": "The body text matches the page, including the two displayed equations, the italics, and the quotation. Three problems. (1) The running header 'THE BEAUTY OF MATHEMATICS' is rendered as a '##' heading, and the real section heading is then '## The beauty of mathematics' without its number 3. The header is a duplicate heading, which is spurious. (2) Footnote 9 is spliced into the middle of the sentence 'After all, in that field there is no limit or rule...', which breaks the text. (3) Footnote 8 is placed inline mid-paragraph, after the marker, as '8 8 My daughter...', and the footnote markers are doubled. The page keeps the footnotes at the bottom.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 10 is split. Its start is inserted after 'nature of God.', and its ending ('eme de Dieu ...' (Grothendieck [6], p. 100 ch. 31).) is spliced into the middle of the Dirac paragraph, corrupting both the footnote and the body text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The French footnote text has broken accents, with detached marks and spaces ('math´ ematiques', 'ˆ etre', 'cr´ e´ es', 'mˆ'), instead of proper characters such as é, ê and î."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote 11 text ('As evidenced, in particular, by the structure of the inner ear...') is inserted mid-sentence between 'Moreover, strange or unusual geometries tend to exert a great fascination' and 'on speculative minds', which breaks the sentence."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote 12 text is inserted mid-sentence ('This aspect is essential ‘The intuitive mind...’ in explaining...'), so the body text and footnote are merged."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading is missing its number: the page shows '4 Empiricism and idealism', but the extraction gives only 'Empiricism and idealism'."
+        }
+      ],
+      "analysis": "The body text matches the page, but the footnotes are mishandled. Footnote 10 is dropped into the middle of the first paragraph. Its tail ('eme de Dieu ...' (Grothendieck [6], p. 100 ch. 31)) is split off and spliced into the Dirac paragraph. Footnote 11 is inserted mid-sentence, so 'fascination ... on speculative minds' is broken up. Footnote 12 is inserted mid-sentence in the same way, before 'in explaining'. The French accents in footnote 10 are garbled into separate accent marks, for example 'math´ ematiques'. The section heading 'Empiricism and idealism' has lost its number 4. Footnote 13 sits mid-paragraph but is otherwise fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Footnote 14 text is inserted in the middle of the body paragraph, and the following paragraph's start 'The observations offered in §2 lead us...' is garbled: the footnote's last sentence is spliced in and the '2' is displaced after it."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote 15 text is embedded in the middle of the paragraph, splitting 'Furthermore, some of the idealist approaches...' and interleaving footnote text with body text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Footnote markers are duplicated as '14 14' and '15 15' rather than as superscripts."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The formula 1/2 + 1/4 + 1/8 + ··· = 1 is truncated to '1 8 + _ · · ·_ = 1'. The terms 1/2 and 1/4 are missing and stray emphasis underscores appear."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'generalitions' appears instead of 'generalizations'; the line-break hyphenation 'generali-tions' was merged incorrectly."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Emphasis markup around 'entities are not to be multiplied beyond necessity' is broken, with stray underscores and spacing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The running header drops the section number 4."
+        }
+      ],
+      "analysis": "The extraction has several problems. (1) The footnote 14 text is placed in the middle of the body paragraph and runs into the next paragraph; the sentence 'The observations offered in § ... always finding the solution is an illusion. 2 lead us' is garbled, because footnote text is spliced into it and the section number is displaced. (2) Footnote 15 text is likewise inserted mid-paragraph, splitting 'Furthermore, some of the idealist approaches...'. The footnote's ending 'classical and quantum field theory).' lands in the middle of the next sentence. (3) The footnote markers appear as '14 14' and '15 15', which is duplicated. (4) 'generalitions' is a typo for 'generalizations'; the page hyphenates it as 'generali-tions', so the extraction gets it wrong. (5) In the Zeno bullet, the formula is truncated to '1 8 + _ · · ·_ = 1', so '1/2 + 1/4 +' is missing and the markup is broken. (6) 'Occam's razor principle: _ entities are_ _not to be multiplied beyond necessity_' has broken emphasis spacing. (7) The header is shown as 'EMPIRICISM AND IDEALISM' without the section number 4, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Garbled umlaut: 'Schr¨ odinger's' instead of 'Schrödinger's'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The footnote marker is duplicated ('16 16') and the footnote text is inserted inline mid-sentence with stray spaces in the emphasis markup, instead of being a separate footnote."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading lacks its number '5' ('5 Particles, fields, and geometry' on the page)."
+        }
+      ],
+      "analysis": "The body text matches the page in order and content across the bullets, the section heading and the final paragraph. There are three small discrepancies. (1) The extraction has 'Schr¨ odinger's', a broken umlaut with a stray space, where the page has 'Schrödinger's'. (2) The footnote appears inline as 'role, 16 16 A clearer formulation...'. The marker is duplicated and the footnote text sits in the middle of the sentence, which is acceptable for position, but the doubled '16 16' is an artifact. The emphasis markup is also written '_ rigged Hilbert space_' with stray spaces. (3) The heading is '## Particles, fields, and geometry' and omits the section number '5' shown on the page. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 17 text is inserted mid-sentence ('once 17 17 Unfortunately I cannot find the precise reference any more. went more or less...'), with the marker duplicated. This breaks the sentence.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 18 text ('See for example the introduction of Weinberg's book [20].') is inserted in the middle of the sentence 'Now, the discrete aspects in the ... physics of quantum particles', with the marker duplicated. This garbles the sentence.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text matches the page, including the Baez quote, the Penrose block quote and the closing paragraph. The two footnotes are the problem. Footnote 17 is spliced into the middle of the sentence 'An argument I read once ... went more or less like this', and its marker is duplicated ('17 17'). Footnote 18 is spliced into the middle of 'Now, the discrete aspects in the ... physics of quantum particles', which breaks that sentence, and its marker is duplicated too. The footnotes should sit at the end of the paragraph or the page, not inside sentences. The running header is reduced to a heading, which is acceptable. The Penrose ellipsis and emphasis are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The cross-reference '§1' is garbled into 'In § 19 . 1'. The footnote number 19 is spuriously merged in, and there are extra spaces."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading lacks its section number '6', so it reads 'Conclusions' instead of '6 Conclusions'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The emphasis markup has whitespace artifacts ('_ is_', '_ falsify_'), and the footnote marker is doubled ('20 20')."
+        }
+      ],
+      "analysis": "The body text matches the page almost word for word, and the paragraph order is correct. The extraction has these problems. (1) The cross-reference '§1' is rendered as '§ 19 . 1'. The '19' comes from the empty footnote 19 and was merged into the reference, with stray spaces around the period. (2) The section number '6' is missing from the heading, which should read '6 Conclusions'. (3) The emphasis markers have spacing artifacts ('_ is_', '_ falsify_'). (4) Footnote 20 is appended at the end of the final paragraph with a doubled marker ('20 20'). That placement is acceptable. Footnote 19 is empty on the page, so omitting it is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 9,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

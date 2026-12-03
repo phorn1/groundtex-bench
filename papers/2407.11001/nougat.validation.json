@@ -1,0 +1,190 @@
+{
+  "markdown": "out/papers/2407.11001/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 5,
+    "wrong_text": 7,
+    "wrong_structure": 0,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Missing space after the emphasized word: \"_compositionality_Bereska and Gavves\" should be \"compositionality Bereska & Gavves\". The page also shows \"&\" in the citation, and the extraction renders it as \"and\"."
+        }
+      ],
+      "analysis": "The title, author, affiliation, abstract, section heading and both intro paragraphs match the page in wording and order. The only flaw is a whitespace artifact: the extraction has \"_compositionality_Bereska\", with no space after the emphasized word, whereas the page shows \"compositionality Bereska\". The page number and the rule at the top are optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation \"Bubnicki et al. (2005)\" appears as \"Bubnicki and others (2005)\", so the page's wording is changed."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with \"depicts a system a\". The final \"a\" is not on the page, which ends at \"depicts a system\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The space is missing in \"_system_Tripakis (2016)\", so the italic word and the citation run together. The page has a space between them."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all paragraphs, the bullet list and the section heading. It has three small text errors. The citation \"Bubnicki et al. (2005)\" is rendered as \"Bubnicki and others (2005)\". The last line ends with a stray \"a\" after \"depicts a system\". A space is missing in \"_system_Tripakis (2016)\", which the page shows as a separate word.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first word is truncated: 'at its inference stage' is extracted as 't its inference stage'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text at the end is cut off: it stops at 'a specification can define f' and omits 'unctional correctness, a'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'refinement' is misspelled as 'refinment' in the italic term."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Both figure captions are placed at the end. Figure 1 should come before the first paragraph and Figure 2 between the first and second paragraphs."
+        }
+      ],
+      "analysis": "Compared with the page, the extraction has several faults. The first word is truncated: the page reads 'at its inference stage' and the extraction starts 't its'. The last line is cut off: the page continues 'functional correctness, a' and the extraction stops at 'can define f'. The word 'refinement' is misspelled as 'refinment'. Figure 1 sits at the top of the page, above the first paragraph, and Figure 2 sits between the first and second paragraphs. The extraction puts both captions after all the body text, which breaks the reading order. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a fragment, 'unctional correctness, a', that is not on this page. The page text starts at 'world model can provide constraints...'. This is a leftover from the previous page's split word."
+        }
+      ],
+      "analysis": "The page opens with 'world model can provide constraints on the inputs...'. The extraction opens with 'unctional correctness, a world model can provide...', which adds a text fragment that is not on this page. It probably comes from the previous page. The rest of the body text, the section heading, the subsection heading, the numbered list with its bold and italic markup, and the Figure 3 caption match the page. Citations are rendered as 'Author and Author (year)' rather than 'Author & Author', which is a minor difference. The subsection heading drops its '3.1' number, which is also minor. The figure diagram is not transcribed, and that is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section numbers \"3.2\" and \"3.3\" are missing from the two headings."
+        }
+      ],
+      "analysis": "The extraction matches the page text, including the bullets, emphasis and reading order. The only difference is in the headings. The page numbers them \"3.2 Going beyond LLMs...\" and \"3.3 Training GenAISys as systems\", and the extraction drops the \"3.2\" and \"3.3\" numbers. This is a minor omission. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "A stray truncated fragment \"Th\" appears after the last paragraph and before the figure caption. It is not on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has Figure 4 at the top (a diagram plus its caption), followed by body text. The extraction puts the body text first and the caption last, and the caption position is acceptable because the figure is a float. The body text matches the page. The extraction has a stray truncated \"Th\" before the caption, which is not on the page. The figure content is omitted, and that is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first word is truncated: 'e problem with fine-tuning' should be 'The problem with fine-tuning'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading 'Examples of GenAISys' is missing its section number '3.4'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The sentence 'A huge breakthrough, especially in real-life applications, came with Retrieval Augmented Generations (' is not on this page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 5 caption is placed at the end of the extraction, but the figure and caption are at the top of the page, before the body text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "Compared the extraction with the page. The first paragraph starts with 'e problem' where the page has 'The problem', so the first letter is missing. The section heading '3.4 Examples of GenAISys' appears without its number '3.4'. The extraction includes 'A huge breakthrough, especially in real-life applications, came with Retrieval Augmented Generations (', which is not on this page. The Figure 5 diagram and caption sit at the top of the page, before the body text, but the extraction puts the caption at the very end. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The start of the first paragraph is missing: 'A huge breakthrough, especially in real-life applications, came with Retrieval Augmented Generations (' is absent, so the extraction begins mid-sentence at 'RAGs)'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph continues past the end of the page. The text 'image encoder (for either training or reconstruction) are DEs while a combination of a diffusion model and' is not on the page, which ends with 'a text encoder and an'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 6 caption, which sits at the top of the page above the body text, is placed at the end of the extraction."
+        }
+      ],
+      "analysis": "The page opens with the Figure 6 diagram and caption, then the RAG paragraph, which begins 'A huge breakthrough, especially in real-life applications, came with Retrieval Augmented Generations (RAGs)'. The extraction starts mid-sentence at 'RAGs) Lewis et al.', so the opening is missing. The Speech2Txt section matches the page. The last paragraph of the extraction continues past where the page ends. The page's text stops at 'a text encoder and an', but the extraction goes on to 'image encoder (for either training or reconstruction) are DEs while a combination of a diffusion model and', which is not on the page. The Figure 6 caption is placed at the end of the extraction, although on the page it comes before all of the body text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The start of the first paragraph is missing: 'image encoder (for either training or reconstruction) are DEs while a combination of a diffusion model and'. The extraction begins mid-sentence at 'a decoder is a GeM.'"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 7 caption is at the top of the page, before the body text, but the extraction places it at the end, after the Figure 8 caption. The figure order is therefore reversed."
+        }
+      ],
+      "analysis": "The extraction omits the first line of the first paragraph. The page begins 'image encoder (for either training or reconstruction) are DEs while a combination of a diffusion model and', and the extraction starts mid-sentence at 'a decoder is a GeM.' The rest of the body text matches the page: the ImaGen paragraph, the section 4 heading, and the two paragraphs of section 4, including the italic co-pilots and auto-pilots. Figure 7 sits at the top of the page, before the body text. The extraction places its caption at the very end, after the Figure 8 caption, so the figure order is reversed and Figure 7 is out of position.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 9,
+    "not_extracted": 3
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

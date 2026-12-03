@@ -1,0 +1,369 @@
+{
+  "markdown": "out/papers/2408.07914/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 5,
+    "spurious_content": 13,
+    "wrong_text": 8,
+    "wrong_structure": 3,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The date 'October 20, 2026' under the affiliation is missing from the extraction.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The page number '1' is rendered as a level-2 heading ('## 1'). It is not a heading on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the title, authors, affiliation, abstract, keywords and footnote. It leaves out the date line 'October 20, 2026', which sits under the affiliation. The extraction ends with a stray '## 1', which is the page number turned into a heading. The page number itself is optional, but marking it as a heading is wrong. The abstract text otherwise matches the page, and the quotation marks around 'condition number anomaly' are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The formula x'^T β̂ is missing after 'predict y' by', leaving the sentence ending 'by .'"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading appears as plain 'Introduction'. It lacks the section number '1' and has no heading markup."
+        }
+      ],
+      "analysis": "The extraction matches the page text except for two things. The page shows 'predict y' by x'^T β̂.', but the extraction has 'predict \\(y^{\\prime}\\) by .', so the formula is missing. The heading '1 Introduction' is also rendered without the number '1' and without heading markup, but that is minor. The rest of the text, including the math and the paragraph order, is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The final sentence is missing its terminal period. The page reads '...fitting large models.' and the extraction stops at 'large models'."
+        }
+      ],
+      "analysis": "The extraction matches the page in all three paragraphs, including the citation lists, the math, and the reading order. The only difference is at the end. The page's last sentence ends with 'models.', and the extraction ends at 'large models' with no closing period. This is a minor truncation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Stray '.' at the very start of the extraction that does not appear on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Heading '1.1 Our setting' is extracted without its section number '1.1'."
+        }
+      ],
+      "analysis": "The body text and math match the page: the setting paragraph, sequences I and II, the Kobak et al. sentence, and the second paragraph through 'number of observations'. Two small problems are at the start. The extraction begins with a stray '.' that is not on the page. The heading is rendered as 'Our setting' without its section number '1.1'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text in full and in order. The math for the Z and W normalizations, the d_0 << n comparison and the citations are all rendered correctly. The line-break hyphenations on the page (in-sofar, al-beit, normal-ized, con-sidered) are properly joined. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "A stray '.' appears at the very start of the extraction. It is not on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading drops its section number. The page shows '1.2 Our results' and the extraction has only 'Our results'."
+        }
+      ],
+      "analysis": "The body text matches the page in content and reading order. It includes the 'signal bleeding' and 'overfitting of noise' italics and the math for d→∞, n→∞ and so on. Two differences remain. The extraction begins with a stray '.' that is not on the page. The page heading reads '1.2 Our results', but the extraction gives '### Our results' with the section number dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches in order and wording. That covers the end of the previous paragraph, point 2 on the ridge estimators and \"double shrunk\", and the final paragraph on Kobak et al. The math (n → ∞, d = d_0) is correct. The line-break hyphenation on the page (\"be-nign\", \"re-sult\", \"esti-mators\") is properly joined in the extraction. The only differences are citation punctuation, such as commas and semicolons added inside parentheses. These are trivial and come from the rendering of the hyperlinked citations. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the citations, the math (d<n, λ, Σ, β, d/n=γ, λ_opt) and the sequence I and II references. The hyphenated 'irrele-vant' at a line break is correctly joined. The page number is omitted, which is acceptable. I found no missing, extra or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The first paragraph matches the page, including the sigma^2 = 0.25 detail. The second paragraph also matches, and it ends at 'Larger' just as the page does. The page number is omitted, which is allowed. I found no missing, spurious or garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The final line is truncated: 'may be noi' instead of 'may be noise observations that are'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption appears after the body text, but on the page the figure and caption are at the top, before the body text."
+        }
+      ],
+      "analysis": "The extraction has the right text, but it is truncated and out of order. On the page, the figure and its caption come first, followed by the body text, which starts with 'coefficients shrink...' and ends with 'noise observations that are'. The extraction places the body paragraphs before the Figure 2 caption. It also cuts the last line off at 'may be noi', so 'se observations that are' is missing. The math d-d_0 is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph starts with 'se observations that are' before 'not generated by the data generating model'. This text is not on the page. It probably comes from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph ends with 'Supplementary Material.', but the page's text ends at 'in the' and the rest is on the next page."
+        }
+      ],
+      "analysis": "The page has a figure with a caption at the top. Below it is a body-text fragment that starts 'not generated by the data generating model...' and ends 'set out in Algorithm S2 in the'. The caption text in the extraction matches the page. The paragraph text does not match at either end. The extraction starts with 'se observations that are not generated', but the page starts at 'not generated'. The extraction ends with 'Supplementary Material.', but the page text stops at 'in the' and continues on the next page. Placing the caption after the paragraph is acceptable for a float. The figure itself is omitted, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's first line begins with 't in Algorithm S2 in the', which is not on the page. The page's first line is only 'Supplementary Material.'"
+        }
+      ],
+      "analysis": "The body text matches the page. The one discrepancy is the opening line. The page's first line is only 'Supplementary Material.' The extraction starts with 't in Algorithm S2 in the Supplementary Material.' That adds a stray 't' and the words 'in Algorithm S2 in the', which are not on this page. The page may continue a sentence from the previous page, but this fragment is not visible here. The remaining paragraphs, the math (d_0, λ>0, n=d) and the reading order are correct. The blank lines in the extraction are harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The final paragraph is truncated. It ends at 'Liang et al.' and omits the rest of the sentence, '2020). For independent'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure caption comes after the text paragraphs and splits the last sentence mid-citation. On the page the figure and caption are at the top, before the body text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The caption and the first paragraph match the page. The last paragraph is cut off. The page ends it with 'Liang et al., 2020). For independent', but the extraction stops at 'Liang et al.' and drops '2020). For independent'. The extraction also puts the Figure 4 caption after that cut-off sentence. On the page the figure and caption come first, so the order is reversed, although a float may move to the end of a paragraph. The figure itself is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with \", 2020). For independent\", which does not appear on this page. The page's paragraph starts at \"predictors, we found...\".",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 5 caption appears at the end of the page, after the section 3 and 3.1 headings and body text. On the page it is at the top, before the paragraph.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The subsection heading \"3.1 The estimators\" is extracted as \"### The estimators\", without the number 3.1.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has Figure 5 and its caption at the top. Below them are the paragraph ending \"predictors, we found ... Supplementary Material.\", the heading \"3 Theoretical results\", the subheading \"3.1 The estimators\", and the paragraph \"We construct ...\". The extraction opens with \", 2020). For independent\", which is not on this page (the page's paragraph starts at \"predictors, we found\"). The extraction also places the Figure 5 caption at the very end, after the section 3.1 text. The caption belongs at the top of the page, before the paragraph. It was moved past the headings and the following paragraph, not just to the other end of the paragraph it interrupts. The heading \"3.1 The estimators\" is rendered as an unnumbered \"### The estimators\", so the number 3.1 is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 25,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text, the formulas, the Theorem 3.5 statement, the optimal-λ expressions and the final sentence all match the page, in the same order. I found no missing or extra content and no markup errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The text ends with a stray, truncated 'r' after 'each with new'. The page's last word is 'new', so the 'r' is an artifact."
+        }
+      ],
+      "analysis": "The extraction matches the page text and order. The heading and all three paragraphs are present. The line-break hyphens in 'downloaded' and 'subpopulation' are correctly joined. The last line is wrong: the page ends '...each with new', but the extraction ends '...each with new r'. The stray 'r' is not on the page. The citation punctuation differs slightly ('Ardlie et al., 2002; Malo' versus the page's 'Ardlie et al. 2002, Malo'), which is negligible.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 7 caption appears at the end of the page, after the Discussion section. On the page it is at the top, before 'random data split into training and testing sets.' This breaks the page's reading order."
+        }
+      ],
+      "analysis": "The body text matches the page: the leftover line 'random data split into training and testing sets.', the paragraph about Figure 7, the '5 Discussion' heading, and the Discussion paragraph up to 'double'. The only problem is the position of the Figure 7 caption. On the page, the figure and caption sit at the top, before 'random data split...'. The extraction puts the caption at the very end, after the Discussion section text. That moves it past the paragraph it interrupts and past a new section.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The final line is truncated: the closing parenthesis is missing, giving '(zipped file' instead of '(zipped file)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The labels 'Supplementary material:' and 'R code:' each carry a spurious extra colon ('**...:**:') that the page does not show."
+        }
+      ],
+      "analysis": "The body paragraphs match the page, including the lasso/ridge paragraph and the hat-beta math. The heading and the two supplementary-material entries are also present and in order. Two small defects appear at the end. The label markup renders as '**Supplementary material:**:' and '**R code:**:', which adds a stray second colon that the page does not show. The last line ends '(zipped file' without the closing parenthesis shown on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Stray ')' at the very start of the extraction that does not appear on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Spurious reference list item '(1)' before the Ardlie entry; the page has no such entry."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Doubled colon after the bold label ('dataset:**:'); the page shows a single colon."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The last line is cut off at 'for high' and drops the line-end hyphen shown on the page ('high-'), so the word is split and unfinished."
+        }
+      ],
+      "analysis": "The extraction matches the page's main content: the rice dataset paragraph and the References heading with the entries from Ardlie through Deng, in order. Four discrepancies. (1) It begins with a stray ')' that isn't on the page. (2) It has an empty reference entry '* (1)' that isn't on the page. (3) The bold label is written as 'dataset:**:', which gives a doubled colon, but the page shows one colon. (4) The last line ends 'for high' and drops the trailing hyphen shown on the page ('high-'). The en dashes in 'bias–variance' and the page ranges were turned into hyphens, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Each reference entry is prefixed with a short citation label (e.g. 'Dobriban & Wager (2018)', 'Geiger et al. (2019)', 'Hastie et al. (2022)', 'Hellkvist et al. (2023)', 'Hoerl & Kennard (1970)', 'Horn & Johnson (2012)', 'Kobak et al. (2020)', 'Liang & Rakhlin (2020)', 'Liang et al. (2020)') that does not appear on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Diacritics are lost in the Hellkvist entry: 'Özçelikkale' is rendered 'Ozcelikkale' and 'Ahlén' is rendered 'Ahlen'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page is a reference-list page that begins with the tail of the Dobriban & Wager entry's predecessor and ends with the start of the Liang, Rakhlin & Zhai entry. The extraction keeps the order and most of the text. However, every entry after the first is prefixed with a duplicated short citation label, such as 'Dobriban & Wager (2018)', that is not on the page. The Hellkvist entry also loses the diacritics in the author names: the page shows 'Özçelikkale' and 'Ahlén', and the extraction has 'Ozcelikkale' and 'Ahlen'. Page ranges use hyphens where the page shows en dashes, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 31,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Citation labels such as 'Malo et al. (2008)', 'McCouch et al. (2016)', 'Mitra (2019)', 'Muthukumar et al. (2020)', 'Nakkiran (2019)', 'Nakkiran et al. (2021)' and 'Nakkiran et al. (2020)' are prepended to each entry. They are not visible on the page, so they duplicate the author and year text."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The trailing entry 'Rocks & Mehta (2022)' is not on this page."
+        }
+      ],
+      "analysis": "The page is the reference list, with entries from the tail of a Kovachki/Liang-style entry through Nakkiran et al. 2020, followed by page number 31. The entry texts match the page. However, the extraction adds a label before each entry, such as 'Malo et al. (2008)' and 'McCouch et al. (2016)'. These labels are not on the page. The extraction also ends with 'Rocks & Mehta (2022)', which does not appear on the page. The Mitra title uses \\(l\\_2\\) math markup where the page shows plain 'l_2'. This is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 32,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious author-year labels (e.g. 'Spigler et al. (2019)', 'Tibshirani (1996)', 'Tsigler & Bartlett (2023)', 'Webb (1994)', 'Zhang et al. (2021)', 'Zielke (1988)') are prepended to the entries. They are not on the page, so the author and year text is duplicated.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The extraction marks the entries as bullets, and the first entry has no bullet, so the list markup is inconsistent. The page shows plain hanging-indent reference entries.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has seven reference entries. The extraction has all seven in the right order. However, it adds author-year labels such as 'Spigler et al. (2019)', 'Tibshirani (1996)', 'Tsigler & Bartlett (2023)', 'Webb (1994)', 'Zhang et al. (2021)' and 'Zielke (1988)' in front of the entries, and these labels are not on the page. The extraction also formats the entries as a bullet list except for the first, which has no bullet. Page ranges use a hyphen instead of the en dash shown on the page (267-288, 123-1, 363-371, 107-115, 29-41), which is a minor difference.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 32,
+    "extracted": 22,
+    "not_extracted": 10
+  },
+  "judgment_counts": {
+    "clean": 5,
+    "flagged": 17,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

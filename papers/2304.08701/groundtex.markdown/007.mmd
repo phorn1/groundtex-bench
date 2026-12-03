@@ -1,0 +1,27 @@
+chosen, the design points can be optimally arranged by maximizing $Q(\bm X)$. The weight matrix $\bm W_1$ (or $\bm W_2$) gives more weight to the feasible design points that are more likely to lead to $Z=1$ (or $Z=0$) observations so that the parameters $\bm\beta^{(1)}$ (or $\bm\beta^{(2)}$) of the linear model $Y|Z=1$ (or $Y|Z=0$) are more likely to be estimable. Next, we introduce some regularity conditions on the run size and number of replications to alleviate the singularity problem.
+
+### 3.2 Regularity Conditions
+
+Let $m$ be the number of distinct design points in the design matrix $\bm X$, $n_i$ be the number of repeated point $\bm x_i$ in $\bm X$ for $i=1, \ldots, m$. Thus $n=\sum_{i=1}^m n_i$ and $n_i\geq1$ for $i=1, \ldots, m$. First, it is necessary that $m\geq q$ for the linear regression model to be estimable under the noninformative priors. The if-and-only-if condition for $\bm F'\bm W_0\bm F$ to be nonsingular is that $\textrm{rank}(\bm F'\bm W_0\bm F)\geq q$. If $m\geq q$ and $\pi(\bm x_i, \bm\eta)\in(0, 1)$ for $i=1, \ldots, m$, then $\bm F'\bm W_i\bm F$ for $i=0,1,2$ are all nonsingular and thus positive definite. To make sure $\pi(\bm x_i, \bm\eta)\in(0, 1)$ for $i=1, \ldots, m$, it is sufficient to assume that $\bm\eta$ is finitely bounded. This condition is typically used for the frequentist $D$-optimal design for GLMs. For instance, Woods et al. (2006) suggested using the centroids of the finite bounded space of $\bm\eta$ to develop the local $D$-optimal design for GLMs. Dror and Steinberg (2006) clustered different local $D$-optimal designs with $\bm\eta$ randomly sampled from its bounded space.
+
+The if-and-only-if condition for $\bm F'\bm V_1\bm F$ and $\bm F'\bm V_2\bm F$ being nonsingular is
+
+$$\sum_{i=1}^m I(\sum_{j=1}^{n_i}Z_{ij}>0)\geq q \quad\textrm{and} \quad\sum_{i=1}^m I(\sum_{j=1}^{n_i}Z_{ij}<n_i)\geq q,$$
+
+where $Z_{ij}$ is the $j$th random binary response at the unique design point $\bm x_i$ and $I(\cdot)$ is the indicator function. In the following, we discuss how to choose sample sizes $n_i$ and $n$ under two scenarios (i) $m=q$ and (ii) $m>q$.
+
+**Proposition 1**. *Assume $m=q$. Both $\bm F'\bm V_1\bm F$ and $\bm F'\bm V_2\bm F$ are nonsingular if and only if $I(0<\sum_{j=1}^{n_i} Z_{ij}<n_i)=1$ for $i=1, 2,\ldots,m$. For any given $\kappa\in(0, 1)$, a sufficient condition on $n_i$ for $\Pr(0<\sum_{j=1}^{n_i} Z_{ij}<n_i)\geq\kappa$ is*
+
+$$n_i\geq1+\left\lceil\frac{\log(1-\kappa)}{\log\left(\max\left\{\pi(\bm x_i, \bm\eta), 1-\pi(\bm x_i, \bm\eta)\right\}\right)}\right\rceil\quad\textrm{for }i=1, 2, \ldots, m,$$
+
+*and a necessary condition is*
+
+$$n_i\geq\left\lceil\frac{2\log\left(\frac{1-\kappa}{2}\right)}{\log\pi(\bm x_i,\bm\eta)+\log(1-\pi(\bm x_i, \bm\eta))}\right\rceil\quad\textrm{for }i=1, 2, \ldots, m.$$
+
+**Proposition 2**. *Assume $m>q$. To make both $\bm F'\bm V_1\bm F$ and $\bm F'\bm V_2\bm F$ nonsingular with large probability, or equivalently*,
+
+$$\mathbb{E}\left\{\sum_{i=1}^m I(\sum_{j=1}^{n_i}Z_{ij}>0)\right\}\geq q \quad\textrm{and} \quad\mathbb{E}\left\{\sum_{i=1}^m I(\sum_{j=1}^{n_i}Z_{ij}<n_i)\right\}\geq q,$$
+
+(*i) a sufficient condition is*
+
+$$n_0\geq\max\left\lceil\left\{1, \frac{\log(1-q/m)}{\log(1-\pi_{\min})}, \frac{\log(1-q/m)}{\log\pi_{\max}}\right\}\right\rceil,$$

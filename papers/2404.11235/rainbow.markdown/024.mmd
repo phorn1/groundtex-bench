@@ -1,0 +1,54 @@
+## Numerical Results 
+
+Now we consider numerical results. For means of illustration, we have chosen three companies, listed in the S&P 500 index from different sectors. In order to increase the number of price and dividend observation points, we take quarterly data instead of yearly data. Our data covers a period from Q1, 1985 to Q4, 2023. That leads to \(t=156\)observations for Johnson & Johnson (J&J), PepsiCo, and
+ Walmart. All quarterly price and dividend data have been collected from Yahoo Finance. 
+
+### Dividend Discount Model 
+
+Before we move to the numerical results, we provide a brief review of the dividend discount model (DDM), which is useful for the numerical results. Let us assume that there are \(m\) companies, and the companies will not default in the future. For DDM with default risk, we refer to Battulga et al. (2022). As mentioned before, the basic idea of all DDMs is that the market price of a stock equals the sum of the stock’s next period price and dividend discounted at the required rate of return. Therefore, for successive prices of \(i\)–th company, the following relation holds 
+
+\[P_{i,t}=(1+k_{i,t})P_{i,t-1}-d_{i,t},~{}~{}~{}i=1,\dots,m,~{}t=1,2,\dots,\] (146)  
+
+where \(k_{i,t}\) is the required rate of return on stock, \(P_{i,t}\) is the stock price, and \(d_{i,t}\) is the dividend, respectively, at time \(t\) of \(i\)–th company. In vector form, the above equation is written by 
+
+\[P_{t}=(i_{m}+k_{t})\odot P_{t-1}-d_{t},~{}~{}~{}t=1,2,\dots,\] (147)  
+
+where \(k_{s_{t}}:=(k_{1,t},\dots,k_{m,t})^{\prime}\)is an
+ \((m\times 1)\)vector of the required rate of returns on stocks at time
+ \(t\), \(P_{t}:=(P_{1,t},\dots,P_{m,t})^{\prime}\)is an
+ \((m\times 1)\)price vector at time
+ \(t\), and \(d_{t}:=(d_{1,t},\dots,d_{m,t})^{\prime}\)is an
+ \((m\times 1)\)dividend vector at time \(t\) of the companies. On the other hand, we assume that a dividend of \(i\)–th company is proportional to stock price of the company. To price dividend paying option, Merton (1974) used the assumption. Consequently, dividends of the companies are modeled by 
+
+\[d_{t}=\alpha_{t}\odot P_{t-1},~{}~{}~{}t=1,2,\dots,\] (148)  
+
+where \(\alpha_{t}=(\alpha_{1,t},\dots,\alpha_{m,t})^{\prime}\)is an
+ \((m\times 1)\)vector of dividend
+ –to
+ –price ratios at time
+ \(t\) of the companies. Consequently, by equation (147) and (148), the price vector at time \(t\) is written by 
+
+\[P_{t}=(i_{m}+k_{t}-\alpha_{t})P_{t-1}.\] (149)  
+
+To the vector of dividend–to–price ratios take positive values, instead of equation (148), we work a vector of log dividend–to–price ratios, which is given by the following equation 
+
+\[\tilde{d}_{t}=\tilde{\alpha}_{t}-\tilde{P}_{t-1},\] (150)  \[\tilde{d}_{t}=\tilde{\alpha}_{t}-\tilde{P}_{t-1},\] (150)  
+
+where  \(\tilde{d}_{t}:=\ln(d_{t})\)\(\tilde{d}_{t}:=\ln(d_{t})\)is an
+ \((m\times 1)\)log dividend vector at time
+ \(t\),  \(\tilde{P}_{t-1}:=\ln(P_{t-1})\)\(\tilde{P}_{t-1}:=\ln(P_{t-1})\)is an
+ \((m\times 1)\)log price
+ vector at time \(t-1\),
+ \(\tilde{\alpha}_{t}\)\(\tilde{\alpha}_{t}\)is the
+ \((m\times 1)\)vector of log dividend–to–price ratios at time
+ \(t\). As a result, equation (149) becomes 
+
+\[P_{t}=\big{(}i_{m}+k_{t}-\exp\{\tilde{\alpha}_{t}\}\big{)}P_{t-1}.\] (151)  
+
+It follows from equations (147) and (150) that for \(t=1,2,\dots\) , vectors of the required rate of returns and log dividend–to–price ratios of the companies are obtained by 
+
+\[k_{t}=(P_{t}+d_{t})\oslash P_{t-1}-i_{m}\] (152)  
+
+and 
+
+\[\tilde{\alpha}_{t}=\ln(d_{t}\oslash P_{t-1}),\] (153)  \[\tilde{\alpha}_{t}=\ln(d_{t}\oslash P_{t-1}),\] (153)  

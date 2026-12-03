@@ -1,0 +1,17 @@
+respectively. To keep the covariance ( 28 ) consistent with the 2-level case we still set \(\zeta=\frac{1-r}{1+r}\). To keep the variance of the intercept equal to \(\tau^{2}\)( Kang and Joseph ,  2009 ), we set \[\tau^{2}=\varsigma^{2}\left(\frac{1+\zeta}{2}\right)^{p_{2}}\left(\frac{1+2 \zeta}{3}\right)^{p_{3,c}}\left(\frac{3+4\zeta+2\zeta^{4}}{9}\right)^{p_{3,q}},\]  and thus \[\bm{R}=\left(\left(\frac{1+\zeta}{2}\right)^{p_{2}}\left(\frac{1+2\zeta}{3} \right)^{p_{3,c}}\left(\frac{3+4\zeta+2\zeta^{4}}{9}\right)^{p_{3,q}}\right)^{ -1}\times\bigotimes_{j=1}^{p_{2}+p_{3,c}+p_{3,q}}\bm{F}_{j}(x_{j})^{-1}\bm{ \Psi}_{j}(x_{j})(\bm{F}_{j}(x_{j})^{-1})^{\prime}.\]  It is straightforward to prove that \(\bm{R}\) is a diagonal matrix if only 2-level and 3-level qualitative factors are involved, but not so if any 3-level quantitative factors are involved, and the first diagonal entry of \(\bm{R}\) is always 1. 
+
+To specify different prior distributions for \(\bm{\beta}^{(1)}\)and \(\bm{\beta}^{(2)}\), we only need to use different values \(r_{1}\)(or \(\zeta_{1}\)) and \(r_{2}\) (or \(\zeta_{2}\)) to construct the prior correlation matrix. If the prior knowledge assumes that the two responses \(Z\) and \(Y\) are independent, one can set \(r_{1}=r_{2}=r\) so that the two correlation matrices \(\bm{R}_{i}\)’s are the same, denoted as \(\bm{R}\).  Kang and Joseph  ( 2009 ) has used \(r=1/3\)(equivalently
+ \(\zeta=1/2\)) according to a meta-analysis of 113 data sets from published experiments (
+ Li et al. ,  2006 ). Thus we also use \(r=1/3\)in all the examples. The readers can specify different values for
+ \(r_{1}\) and \(r_{2}\) if needed. 
+
+In computation, we construct \(\bm{R}\) using the Kronecker product in ( 28 ). But such \(\bm{R}\) is for \(\bm{f}(\bm{x})\)containing effects of all possible orders. Usually, we would assume the model just contains lowerorder effects. So we just pick the rows and columns that correspond to the lower-order effects assumed in the model as the correlation matrix. 
+
+## Design Search Algorithm 
+
+In this work, we focus on the construction of optimal design based on factorial design, which is suited for the prior distribution introduced in Section  4.3 . For optimizing the design criterion \(Q(\bm{X})\)we consider two cases. First, for fixed \(\bm{\eta}\) value, we develop a point-exchange algorithm to construct a _ local optimal design_  that maximizes the criterion \(Q(\bm{X}|\bm{\eta})\). Second, we construct a
+ _ global optimal_ _design_  based on the prior distribution of \(\bm{\eta}\). Specifically, we construct the local optimal designs for different \(\bm{\eta}\)’s sampled from its prior distribution. Then the global optimal continuous design is obtained by accumulating the frequencies of design points selected into those local optimal designs. 
+
+### Local Optimal Design for Fixed \(\eta\)For a fixed \(\bm{\eta}\), we adapt the point-wise exchange algorithm to maximize the criterion \[Q(\bm{X}|\bm{\eta})=\log\det(\bm{F}^{\prime}\bm{W}_{0}\bm{F})+\frac{1}{2}\sum_ {i=1}^{n}\log\det(\bm{F}^{\prime}\bm{W}_{i}\bm{F}+\rho\bm{R}_{i}^{-1}).\]  The point-wise exchange algorithm is commonly used to construct \(D\)-optimal designs. It was first introduced by  Fedorov  ( 1972 ) and then widely used in many works ( Cook and Nachtrheim ,  1980 ; Nguyen and Miller ,  1992 ). 
+
+The point-wise exchange algorithm finds the optimal design from a candidate set. Here the candidate set is chosen to be the full factorial design without replicates. For now, we develop the 

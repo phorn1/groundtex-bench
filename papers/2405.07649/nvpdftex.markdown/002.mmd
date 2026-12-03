@@ -1,0 +1,32 @@
+2. Most of the existing work is on unstructured orthogonal dictionary learning
+
+3. Most of the existing techniques are iterative, and are sensitive to initialization [23]
+
+This naturally motivates us to investigate the effect of significant structural constraints on the orthogonal matrix. We start the above investigation by assuming that the orthogonal matrix is a Householder matrix. We note that every orthogonal matrix can be expressed as a product of Householder matrices [5, 6], thus allowing for the development of a new procedure to solve the orthogonal dictionary factorization problem in the future. Solutions to this problem could potentially lead to a new set of non-iterative and initialization-free algorithms to solve the above problem.
+
+In this paper, we analyze the fundamental unit of orthogonal matrices, Householder matrices, as a first step to solving the general orthogonal dictionary factorization problem. We utilize the correlation between the entries of a Householder matrix to develop an algorithm which can recover the factor matrices completely deterministically. As compared to the \(\Omega(nlogn)\) [22] bound on the number of columns in the coefficient matrix for orthogonal dictionary learning, we show that recovery of Householder matrices is possible in \(\Omega(1)\) columns; albeit with exponential time. To recover the matrices in polynomial time, we allow for some small errors. We show that (with a Bernoulli model on the coefficient matrix), not only is the recovery possible in polynomial time, but it achieves the \(\Omega(logn)\) columns bound in the \(l_\infty\) sense. It is also an ’all at a time’ recovery, i.e., it doesn’t find the matrices one column at a time. This paves the way for a new approach to possibly solve the orthogonal dictionary factorization problem. As compared to previous methods, our technique is completely free of initialization and is a non-iterative approach with theoretical guarantees for recovery. The computational complexity involved in the calculation of the factors is _O_(_np_), which is substantially smaller than previous methods such as [21].
+
+## 2 Problem Formulation
+
+We describe the 2 primary scenarios under which we solve our problem.
+
+### 2.1 Matrix Recovery for General Binary Matrix
+
+Consider the following setup: Following up on the introduction, consider the product **Y**=**HX**, where **H**=**I**-2**uu<sup>T</sup>** is an orthogonal matrix for some (unknown) unit vector **u**. We refer by _u<sub>i</sub>_ the entries of **u**. Given the data matrix **Y**, we want to try and estimates \(\hat{\mathbf{H}}\) (and consequently the vector \(\hat{u}\)) and \(\hat{\mathbf{X}}\). We also want to establish why this is tractable for a binary matrix **X** but not for a general matrix. Our error metric is \(e=\|\mathbf{u}-\hat{\mathbf{u}}\|_\infty=max|u_i-\hat{u}_i|\). Some of our results pertain to perfect recovery, i.e. \(\mathbf{u}=\hat{\mathbf{u}}\).<br>
+Note that we say \(f(n)=\Omega_r(g(n))\) if \(f(n)\ge C_rg(n)\) for some constant _C<sub>r</sub>_ depending only on _r_; for all _n_ large enough.
+
+### 2.2 Matrix Recovery for Bernoulli Matrix
+
+We make the following changes to the previous case: Define a sparsity model on **X**, where elements are filled by drawing from an iid Bernoulli distribution with a parameter \(\theta\).
+
+\(X_{ij}=1\text{w.p.}\theta,0\text{w.p.}1-\theta.\) (1)
+
+## 3 Main Results
+
+### 3.1 Matrix Recovery for General Binary Matrix
+
+**Theorem 1.** _(_Zero error achievability_) For the general model,_ **Y**=**HX**_, where_ **H**=**I**-2**uu<sup>T</sup>** _and_ **X** _is an arbitrary binary matrix,_ **X** _can be_ uniquely _recovered with_ \(p=\Omega(1)\) _columns in_ **Y** _(In fact, just two (distinct) columns suffice). Note that there is no assumption of a probabilistic model for the entries of_ **X**_._
+
+**Theorem 2.** _If_ **X** _is an arbitrary (non-binary) matrix,_ **H**_,_**X** cannot _be_ uniquely _recovered (even up to permutation and sign) with any number of columns p. Thus, the assumption that_ **X** _is a binary matrix is justified for recovery of the Householder dictionary._
+
+2

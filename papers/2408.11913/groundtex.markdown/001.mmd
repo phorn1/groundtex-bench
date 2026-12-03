@@ -1,0 +1,23 @@
+# Spline tie-decay temporal networks
+
+Chanon Thongprayoon$^1$, Naoki Masuda$^{1,2,3,*}$
+
+$^1$Department of Mathematics, State University of New York at Buffalo, Buffalo, NY, USA.
+
+$^2$Institute for Artificial Intelligence and Data Science, State University of New York at Buffalo, Buffalo, NY, USA
+
+$^3$Center for Computational Social Science, Kobe University, Kobe, Japan
+
+\*Corresponding author: naokimas@buffalo.edu
+
+**Abstract**
+
+Increasing amounts of data are available on temporal, or time-varying, networks. There have been various representations of temporal network data each of which has different advantages for downstream tasks such as mathematical analysis, visualizations, agent-based and other dynamical simulations on the temporal network, and discovery of useful structure. The tie-decay network is a representation of temporal networks whose advantages include the capability of generating continuous-time networks from discrete time-stamped contact event data with mathematical tractability and a low computational cost. However, the current framework of tie-decay networks is limited in terms of how each discrete contact event can affect the time-dependent tie strength (which we call the kernel). Here we extend the tie-decay network model in terms of the kernel. Specifically, we use a cubic spline function for modeling short-term behavior of the kernel and an exponential decay function for long-term behavior, and graft them together. This spline version of tie-decay network enables delayed and $C^1$-continuous interaction rates between two nodes while it only marginally increases the computational and memory burden relative to the conventional tie-decay network. We show mathematical properties of the spline tie-decay network and numerically showcase it with three tasks: network embedding, a deterministic opinion dynamics model, and a stochastic epidemic spreading model.
+
+**Keywords**: Temporal networks, network embedding, opinion dynamics, SIR model
+
+## 1 Introduction
+
+Various complex systems are modeled by networks consisting of nodes and edges [1, 2]. In fact, many networks evolve over time much like the case of dynamical processes occurring on them. Such networks are known as temporal networks [3–6]. Examples of temporal networks include contact networks among human or animal individuals whose dynamics of connectivity are in most cases driven by mobility of individuals, and air transportation networks in which time-stamped flights connect pairs of airports (i.e., nodes) in a time-dependent manner as the flight schedule changes over weeks and months. Incorporating temporality into network analysis has proved to be successful in performing downstream tasks. For instance, time-dependent communities in temporal networks can be more informative than communities in static networks, with the former providing features such as birth, death, merger, and split of communities [7, 8]. Other examples of the utility of temporal network analysis are link prediction [9, 10] (but see [11]) and network control [12].
+
+There are various representations of temporal networks, some of which are lossy and others are not [5, 6, 13]. In the simplest case of the so-called event-based representation of temporal network, we ignore the duration of each time-stamped event and view a temporal network as a set of triplets. A triplet encodes a time-stamped edge, or contact event by specifying the two nodes involved in the event and the time of the event. Empirical data are given in this format in a majority of cases. Another popular representation of temporal networks is the snapshot representation, with which one considers a temporal network as a sequence of static networks switching from one to another at discrete points of time. Between two consecutive switches, the network stays static. Mathematically, a sequence of static networks can be represented by a sequence of adjacency, Laplacian, or other matrices, which often allows us to exploit matrix algebra techniques to theoretically analyze temporal networks. The snapshot representation is essentially a discrete-time representation in the sense that the network is piecewise constant over time. The tie-decay network model enables one to construct a genuinely continuous-time time-dependent adjacency matrix given a sequence of time-stamped events as input. Tie-decay networks assume that the edge weight instantaneously increases by $1$ upon an

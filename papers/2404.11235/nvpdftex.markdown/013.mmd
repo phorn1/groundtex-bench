@@ -1,0 +1,40 @@
+functions. Using the idea of proof of Proposition 2, one obtains conditional density function of the random vector _y<sub>t</sub>_ for given _s<sub>t</sub>_ and F_<sub>t</sub>_
+
+\(f(y_t|s_t,\mathcal{F}_t)=\frac{1}{\pi^{n/2}}\frac{|\Lambda_{0,s_t}|^{-n/2}\Gamma_n\big((\nu_{0,s_t}+1)/2\big)|V_{0,s_t}|^{\nu_{0,s_t}/2}}{\big(1+\mathsf{Y}'_t\Lambda_{0,s_t}\mathsf{Y}_t\big)^{n/2}\Gamma_n(\nu_{0,s_t}/2)\big|B_{t,s_t}+V_{0,s_t}\big|^{(\nu_{0,s_t}+1)/2}},\) (81)
+
+where
+
+\(B_{t,s_t}:=\frac{1}{1+\mathsf{Y}'_t\Lambda_{0,s_t}\mathsf{Y}_t}\big(y_t-\pi_{0,s_t}^\circ\mathsf{Y}_t\big)\big(y_t-\pi_{0,s_t}^\circ\mathsf{Y}_t\big)'\) (82)
+
+is a symmetric positive semi-definite \((n\times n)\) matrix. Note that the conditional density function only depends on the regime _s<sub>t</sub>_ and does not depend on the other regimes. To calculate smoothed probabilities, the conditional density function will be used, see below.
+
+Let us assume that the prior density functions of each row of the transition probability matrix P follow Dirichlet distribution and they are mutually independent. Under the assumption, a joint density function of them is given by
+
+\(f(\mathsf{P}|\mathcal{F}_0)=\prod_{i=0}^N\frac{\Gamma\big(\sum_{j=1}^N\alpha_{ij}\big)}{\prod_{j=1}^N\Gamma(\alpha_{ij})}\prod_{j=1}^Np_{ij}^{\alpha_{ij}-1}\) (83)
+
+where \(\Gamma(\cdot)\) is the gamma function and the parameters of Dirichlet distribution satisfy \(\alpha_{ij}>0\) for _i_=0_,...,N_ and _j_=1_,...,N_. Let us denote _i_-th row of the random transition probability matrix P by P_<sub>i</sub>_, corresponding prior hyperparameter by \(\alpha_i:=(\alpha_{i1},\dots,\alpha_{iN})'\), and Dirichlet distribution by \(\text{Dir}(\alpha_i)\). Then, the following Lemma holds.
+
+**Proposition 3.** _Let for i_=0_,...,N,_ \(\mathsf{P}_i\sim\mathrm{Dir}(\alpha_i)\) _and they are mutually independent. Then, the followings are hold_
+
+(_i)_ _for t_=1_,...,T, conditional on the information_ F<sub>0</sub>_, a density function of regime vector_ \(\bar{s}_t\) _is given by_
+
+\(f(\bar{s}_t|\mathcal{F}_0)=\prod_{i=0}^N\frac{\Gamma\big(\sum_{j=1}^N\alpha_{ij}\big)}{\prod_{j=1}^N\Gamma(\alpha_{ij})}\frac{\prod_{j=1}^N\Gamma(\alpha_{ij}+n_{ij}(\bar{s}_t))}{\Gamma\big(\sum_{j=1}^N(\alpha_{ij}+n_{ij}(\bar{s}_t))\big)}\) \(\text{(84)}\)
+
+_(ii)_ _and for t_=2_,...,T, conditional on the regime vector_ \(\bar{s}_t\) _and information_ F<sub>0</sub>_, a density function of regime s<sub>t</sub> is given by_
+
+\(f(s_t|\bar{s}_{t-1},\mathcal{F}_0)=\frac{\alpha_{s_{t-1}s_t}+n_{s_{t-1}s_t}(\bar{s}_{t-1})}{\sum_{s_t=1}^N\big(\alpha_{s_{t-1}s_t}+n_{s_{t-1}s_t}(\bar{s}_{t-1})\big)},\) \(\text{(85)}\)
+
+_where the random variable_ \(n_{ij}(\bar{s}_t)\) _equals_
+
+\(n_{ij}(\bar{s}_t):=\#\big\{m\in\{0,1,\dots,t-1\}\big|s_{m-1}=i,s_m=j,m=2,\dots,t\big\}\) (86)
+
+_for t_=2_,...,T, i_=1_,...,N, and j_=1_,...,N and_
+
+\(n_{ij}(s_1):=\left\{\begin{array}{ c c }
+1 & \mathrm{if}i=0,s_1=j \\
+0 & \mathrm{ifotherwise}
+\end{array}\right.\) (87)
+
+_for i_=0_,...,N and j_=1_,...,N._
+
+13

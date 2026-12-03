@@ -1,0 +1,203 @@
+{
+  "markdown": "out/papers/2405.07649/groundtex.markdown",
+  "source_pdf": "groundtex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 0,
+    "wrong_text": 7,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The two-column author block is flattened row by row. Names, departments, institutes, cities and emails from the two authors are interleaved in one line instead of being grouped per author. This garbles the author and affiliation association.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, abstract, keywords, section heading and all four body paragraphs match the page. The wording, citations and math are correct. The one problem is the author block. The page shows two side-by-side author columns, each with a name, department, institute, city and email. The extraction flattens them row by row into one run-on line, so the two authors' affiliations and emails are interleaved and not attributed to either author.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. It matches the page in the three-item list, the two body paragraphs, sections 2, 2.1, 2.2, 3 and 3.1, and Theorem 1. The wording, math, citations and reading order all agree. Line-break hyphens, such as the one in 'orthog-onal', are correctly joined. The only difference is that the equation number (1) is left out. That is trivial and does not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Algorithm 1 is rendered as one run-on paragraph, with Input/Output and the numbered steps 1–6 inline. The page shows a structured algorithm block with separate lines and indentation.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The text and formulas match the page: Theorem 2, Lemma 1, Theorem 3 with its equations, the Section 4 text, the Algorithm 1 content and the Remark. The paragraph split around the algorithm float is moved to the end of the paragraph, which is allowed. The one real problem is that Algorithm 1 is flattened into a single run-on paragraph. On the page it is a block with Input/Output lines and numbered steps 1–6, with indentation inside the while loop. The emphasis and italics differences in the theorem statements are trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page. Algorithm 2 and Algorithm 3 are present with all steps and formulas. The Simulations section text is complete and correct, the two figures are represented by placeholders, and the caption is present. The algorithms are collapsed into run-on paragraphs, but the content and order are right. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared all 19 reference entries against the page. The authors, years, titles, venues, volumes and page ranges all match. The italic titles are italic on the page too. The 'References' heading and the entry order are correct. The extraction renders '\\ell 1' in [15] as math, which matches the page's 'ℓ 1-minimization'. It omits the page number, which is optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the five references [20]–[24] on the page with the extraction. The author names, years, titles, venues, page numbers and arXiv ID all match. The italic titles are preserved. The extraction leaves out the page number 6, which is optional. I found no missing, spurious, garbled or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The equation number (2) on the second displayed equation (Y_ij = sum (delta_ik - 2u_i u_k) X_kj) is missing. The later text refers to (2), so the reference has no visible target.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page's text, headings, equations, Lemma 2 cases and the numbered list of four cases, in the right order. The only difference I found is that the second displayed equation carries the label (2) on the page, and the extraction leaves it out. The later text refers to (2) several times, so the missing label matters a little.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The equation number (3) on the unit-norm equation sum u_{2i}^2 = 1 is missing. The following text refers to it as \"(3)\".",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "I compared the extraction with the page section by section. The opening fragment, the four equality constraints, the simplified equations, Lemma 3 (items 1–4), and the two displayed expansions all match the page. The page numbers equation (3), but the extraction leaves off that label, even though the text later says \"into (3)\". The end-of-proof square after \"We assume that we do not divide by 0 in any case.\" is also missing, but that is a trivial omission.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The extraction matches the page's text and equations in the same reading order. The equations are rendered correctly. The only differences are the omitted equation numbers (4) and (5) and the page number, and these are optional, so they don't count as issues.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Cross-references are unresolved LaTeX \\ref commands and do not match the page. The page says 'from 6 − 7', the extraction has '\\ref{eq:5} - \\ref{eq:6}'. The page says '(5 − 8)', the extraction has '(\\ref{eq:4} - \\ref{eq:7})'. The page says 'Comparing with 4', the extraction has '\\ref{eq:3}'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The equation numbers (6), (7), (8) and (9) shown at the right of the displayed equations are missing from the extraction.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The text and the displayed equations match the page in content and order. The differences are in the equation numbers and cross-references. The page numbers equations (6), (7), (8) and (9), but the extraction has no tags. It also writes cross-references as raw \\ref{eq:N} commands. These are unresolved, and their labels are off by one from the printed numbers. The page reads 'from 6 − 7', '(5 − 8)' and 'Comparing with 4'. The extraction has eq:5 − eq:6, eq:4 − eq:7 and eq:3.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Item 2 cross-references are unresolved LaTeX labels (\\ref{eq:9} in \\ref{eq:4}) instead of the rendered 'Using 10 in 5'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Item 4 cross-references are unresolved labels (\\ref{eq:9} in \\ref{eq:7}) instead of the rendered 'Using 10 in 8'. The label numbers also do not match the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Item 3 and the result-2 mentions use \\ref{lem:2} and \\ref{lem:3} instead of the rendered 'lemma 2' and 'lemma 3'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The equations, text and reading order match the page. The extraction's math content is the same as the page in every displayed equation. The one difference is the cross-references. The page shows 'Using 10 in 5' (item 2) and 'Using 10 in 8' (item 4). The extraction has raw unresolved LaTeX \\ref{eq:9}/\\ref{eq:4}/\\ref{eq:7} and \\ref{lem:2}/\\ref{lem:3} instead of the rendered numbers. The page shows 'lemma 2' and 'lemma 3'. The equation numbers (10), (11), (12), (13) and the QED boxes are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Cross-references are left as unresolved LaTeX \\ref commands (eq:13, eq:11, lem:3, eq:3). The page shows the numbers 12, 13, lemma 3 and 4, so the visible reference text is missing or wrong.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The equation numbers (14) and (15) and the two end-of-proof QED boxes shown after Eq. (14) are not in the extraction.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The prose and all equations match the page in content and order. The differences are in the cross-references and the equation numbering. The extraction uses raw LaTeX \\ref commands (eq:13, eq:11, lem:3, eq:3) where the page shows resolved numbers: \"Using 12 in 13\", \"lemma 3\", \"Equation 4\" and \"From 4\". The page also shows equation numbers (14) and (15) and two QED boxes after (14), and the extraction omits these. The omitted QED boxes and equation numbers are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Cross-references are left as raw LaTeX \\ref{...} commands (eq:15, lem:2, eq:10, eq:13) instead of the numbers the page shows (15, lemma 2, 11 and 12). The labels do not match the visible equation numbers, and the references do not render as text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's text, equations, and reading order. The equations match the page: the discriminant lines, the max/sqrt line, Δ ≤ 0, and the three-line u_{1i} system. The one defect is cross-references. The page shows resolved numbers (\"From 15\", \"lemma 2\", \"Using 11 and 12\"). The extraction instead has raw LaTeX \\ref{eq:15}, \\ref{lem:2}, \\ref{eq:10} and \\ref{eq:13}. These are unresolved label commands, and the labels do not match the numbers on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "The extraction matches the page. The opening paragraph, the A.2 heading, the proof text, the vectors u1 and u2, the matrices H1 and H2, the column vectors X1p and X2p, Y1p and Y2p, and the two equations all agree with the image. The first paragraph and the final sentence are complete. The page number is omitted, which is allowed. The end-of-proof square after the first paragraph is also omitted, which is a trivial difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The two X vectors, the closing paragraph, the A.3 heading, the proof setup, the trace and expectation derivation, the Hoeffding paragraph, and the final probability bound all match the page. The wording, the equations and the reading order are the same. I found no missing, spurious or garbled content. The end-of-proof square symbols are omitted, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inline expression for Z_m is malformed LaTeX, '\\mathbf((-1/2)({Y_{ij}}-\\theta)/{np\\theta})'. It will not render, and it wrongly applies bold to an expression that the page shows in plain math.",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "I compared the page and the extraction section by section. The heading, the matrix definitions, the derivation equations, the k_i definition, the ratio, the k_i^2 and u_i results, the concluding paragraph and the final E[S] equation all match the page in content and order. The one defect is the inline expression for Z_m in the Hoeffding paragraph. The page shows ((−1/2)(Y_ij − θ)/npθ). The extraction writes it as $\\mathbf((-1/2)({Y_{ij}}-\\theta)/{np\\theta})$, which is malformed LaTeX (\\mathbf followed by a parenthesis) and would not render correctly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image, covering the text, the equations and the order of content. The text matches the page. The equations also match, including the Hoeffding bounds, the definitions of u_i, Z_m and E[S], and the final expression for p. The page's closing QED box is not in the extraction. A closing QED box is minor and arguably optional, so I am not reporting it. Reading order is correct.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 17,
+    "extracted": 17,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 8,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,64 @@
+Thus, equating equation (24) with the above equation, we get equation (15). If we integrate equation (24) by
+ \((\Pi_{\epsilon},\Gamma_{\epsilon})\), then by equation (7) and (9), we obtain equation (16). Integrating equation (13) by
+ \((\Pi_{\hat{s}},\Gamma_{\hat{s}})\), one obtains that
+ 
+
+\[f(\bar{y}_{t},s,\mathsf{P}|\mathcal{F}_{0})=f\big{(}\bar{y}_{t}, \bar{s}_{t}\big{|}\mathcal{F}_{0}\big{)}f(s,\mathsf{P}|\mathcal{F}_{0})\big{/} f(\bar{s}_{t}|\mathcal{F}_{0}).\] (26)  
+
+Consequently if we integrate equation (26) by
+ \(\bar{s}_{t}^{c}\)\(\bar{s}_{t}^{c}\)and divide \(f(\bar{y}_{t},\bar{s}_{t}|\mathcal{F}_{0})\), we get equation
+ . Thus,
+ conditional on
+ \(\bar{s}_{t}\)\(\bar{s}_{t}\) and \(\mathcal{F}_{0}\),
+ \(\bar{y}_{t}\)\(\bar{y}_{t}\) and \(\mathsf{P}\) are independent. Also, it follows from equation (26) that 
+
+\[f(\bar{s}_{t}^{c},\mathsf{P}|\bar{s}_{t},\mathcal{F}_{t})=f(s, \mathsf{P}|\mathcal{F}_{0})\big{/}f(\bar{s}_{t}|\mathcal{F}_{0}).\] (27)  
+
+By dividing the above equation by equation (17), we obtain equation (18). To prove equation (19), let us consider a conditional density function \(f(\Pi_{\hat{s}},\Gamma_{\hat{s}},\mathsf{P}|s,\mathcal{F}_{t})\). Equation
+ can be written by
+ 
+
+\[f(\bar{y}_{t},\Pi_{\hat{s}},\Gamma_{\hat{s}},s,\mathsf{P}|\mathcal{F}_{0})=f( \bar{y}_{t},\Pi_{\hat{s}},\Gamma_{\hat{s}}|s,\mathcal{F}_{0})f(s,\mathsf{P}| \mathcal{F}_{0}).\] (28)  
+
+On the other hand, by the conditional probability formula, it holds 
+
+\[f(\bar{y}_{t},\Pi_{\hat{s}},\Gamma_{\hat{s}},s,\mathsf{P}|\mathcal{F}_{0})=f( \bar{y}_{t},\Pi_{\hat{s}},\Gamma_{\hat{s}}|s,\mathsf{P},\mathcal{F}_{0})f(s, \mathsf{P}|\mathcal{F}_{0}).\] (29)  
+
+Therefore, one conclude that conditional on \(s\) and \(\mathcal{F}_{0}\), the random matrix
+ \((\bar{y}_{t},\Pi_{\hat{s}},\Gamma_{\hat{s}})\)\((\bar{y}_{t},\Pi_{\hat{s}},\Gamma_{\hat{s}})\)and transition
+ probability matrix \(\mathsf{P}\) are independent. Thus, equation (19) holds. That completes the proof. 
+
+It should be noted that according to the Markov property (4), it follows from equation (18) that the assumption for a Markov chain in the book of Hamilton (1994) always holds, namely, 
+
+\[f(s_{t+1}|\bar{s}_{t},\mathsf{P},\mathcal{F}_{t})=f(s_{t+1}|s_{t },\mathsf{P},\mathcal{F}_{0}).\] (30)  
+
+## Special Case of Bayesian MS–VAR( \(p\)) process 
+
+In this section, we consider a special case of the Bayesian MS–VAR( \(p\)) process. The Bayesian MS– VAR( \(p\)) process can be written by the following equation 
+
+\[y_{t}=\Pi_{s_{t}}\mathsf{Y}_{t}+\xi_{t}=(\mathsf{Y}_{t}^{\prime}\otimes I_{n}) \pi_{s_{t}}+\xi_{t},~{}~{}~{}t=1,\dots,T,\] (31)  
+
+where \(\otimes\)is the Kronecker product of two matrices and \(\pi_{s_{t}}:=\text{vec}(\Pi_{s_{t}})\)is an
+ \((nd\times 1)\)vectorization of
+ the random coefficient matrix
+ \(\Pi_{s_{t}}\). Now we define distributions of the random coefficient vector \(\pi_{s_{t}}\)and covariance matrix
+ \(\Sigma_{s_{t}}\). We assume that conditional on the regime \(s_{t}\) and initial information \(\mathcal{F}_{0}\), a distribution of the random covariance matrix
+ \(\Sigma_{s_{t}}\) is given by 
+
+\[\Sigma_{s_{t}}~{}|~{}s_{t},\mathcal{F}_{0}\sim\mathcal{IW}(\nu_{0,s_{t}},V_{0, s_{t}})\] (32)  
+
+where the notation \(\mathcal{IW}\) denotes the Inverse–Wishart distribution, \(\nu_{0,s_{t}}>n-1\)is a degrees of freedom
+ and \(V_{0,s_{t}}\) is a positive definite scale matrix and both are prior hyperparameters, corresponding to the regime \(s_{t}\). Consequently, a distribution of the residual vector \(\xi_{t}\) equals 
+
+\[\xi_{t}~{}|~{}\Sigma_{s_{t}},s_{t},\mathcal{F}_{0}\sim\mathcal{N}\Big{(}0, \Sigma_{s_{t}}\Big{)},\] (33)  
+
+where \(\mathcal{N}\) denotes the normal distribution. Also, we assume that conditional on the covariance matrix \(\Sigma_{s_{t}}\), regime \(s_{t}\), and initial information \(\mathcal{F}_{0}\), a distribution of the random coefficient vector \(\pi_{s_{t}}\) is given by 
+
+\[\pi_{s_{t}}~{}|~{}\Sigma_{s_{t}},s_{t},\mathcal{F}_{0}\sim\mathcal{N}\Big{(} \pi_{0,s_{t}},\Lambda_{0,s_{t}}\otimes\Sigma_{s_{t}}\Big{)},\] (34)  
+
+where \(\pi_{0,s_{t}}\)is an
+ \((nd\times 1)\)prior hyperparameter vector at regime
+ \(s_{t}\)and
+ \(\Lambda_{0,s_{t}}\) is a symmetric positive definite
+ \((d\times d)\)prior hyperparameter matrix at regime
+ \(s_{t}\). 

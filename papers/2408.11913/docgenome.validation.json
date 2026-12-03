@@ -1,0 +1,237 @@
+{
+  "markdown": "out/papers/2408.11913/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 9,
+    "spurious_content": 11,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author line 'Chanon Thongprayoon^1, Naoki Masuda^{1,2,3,*}' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Keywords: Temporal networks, network embedding, opinion dynamics, SIR model' line is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction runs past the end of the page. From 'input. Tie-decay networks assume that the edge weight...' to the end, including the Hawkes process sentence and the list of applications, it contains text that is not on this page."
+        }
+      ],
+      "analysis": "The extraction covers the title, affiliations, abstract and the start of the introduction. It leaves out the author line and the keywords line. The page's visible text stops at 'given a sequence of time-stamped events as', but the extraction continues with a further paragraph on tie-decay assumptions, Hawkes processes and applications that is not on this page. The citation commands stand in for the '?' marks the page shows, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a long paragraph ('There are various representations of temporal networks... given a sequence of time-stamped events as input.') that is not on page 2. It comes from page 1, and the page itself starts with the fragment 'input.'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'input. Tie-decay networks assume...'. The extraction opens with a full paragraph that is not on this page: 'There are various representations of temporal networks... as input.' That text belongs to page 1. The rest matches the page: the Hawkes paragraph, the limitations paragraph, the 'To alleviate' paragraph, Section 2, Subsection 2.1, and equations (1)-(3). Citations appear as raw \\cite commands, which is acceptable. The final comma after Eq. (3) is present on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the page with the extraction section by section. The text, equations (4)–(9), the section heading and the piecewise definition of φ(t) all match the page. The extraction keeps raw LaTeX \\ref and \\cite commands where the page shows rendered numbers and '[? ? ? ? ?]'. That is a normal source-to-render difference and not an extraction error. I found no missing, spurious, reordered or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The statement of Proposition 1 ('Proposition 1. φ(t)=ke^{-αt} almost everywhere as h→0.') is missing. Only the proof content appears."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The statement of Proposition 2 ('φ(t) ≤ ke^{-α(t-h)} for any t ≥ 0') is missing. The proof content is shown without its proposition."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark 2.1.' heading is missing. The remark text runs on as unlabeled text, and the 'Proof.' labels are absent too."
+        }
+      ],
+      "analysis": "The extraction follows the page order and the equations match the page. It leaves out the structural text that frames the proofs. The statement of Proposition 1 (φ(t)=ke^{-αt} almost everywhere as h→0) is missing between the intro paragraph and the proof. The statement of Proposition 2 (φ(t) ≤ ke^{-α(t-h)} for any t ≥ 0) is also missing. The Remark 2.1 heading and its lead-in (\"Using Proposition 2, we obtain\") are reduced to a bare \"Using Proposition~\\ref{...}\" sentence with no label. The \"Proof.\" labels and the QED boxes are also absent. Figure and equation references are rendered as raw \\ref commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "A duplicate caption, 'Updating the edge weight of the spline tie-decay network', sits outside the algorithm environment after it. The page shows this title only once, in the Algorithm 1 header."
+        }
+      ],
+      "analysis": "I compared the page with the extraction. The body text, Eq. 18, Algorithm 1 (steps 1–9) and the multi-line Eq. 19 derivation all match the page, and the final sentence matches too. The only discrepancy is a stray second `\\caption{Updating the edge weight of the spline tie-decay network}` after the algorithm environment. This repeats the algorithm title, which appears only once on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure (the two-panel plot with its image include) is at the top of the page, before the caption. The extraction puts the caption first and the figure include at the end, after equation (24). This contradicts the page order."
+        }
+      ],
+      "analysis": "The caption text, section heading, paragraphs and equations (20)–(24) all match the page. The equation content is correct: the formulas for A, k, μ and ⟨τ²⟩ are transcribed accurately, and the equation labels are rendered as references. The only discrepancy is the figure. On the page it sits at the top, above its caption. In the extraction the caption comes first and the figure include is at the very end, after all the equations. That puts the figure out of its page position.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Theorem 2.2.' label is missing before the statement 'For a fixed value μ, it holds true that σ monotonically decreases...'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proof.' label is missing before 'Substitution of x=αh in Eq. (23) yields'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof QED square after 'and so does σ' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark 2.3.' label is missing before 'Given a fixed value of σ...'."
+        }
+      ],
+      "analysis": "The extracted equations and body text match the page's numbers and polynomials. Eqs. 25 to 31 are correct, including the coefficients and the limits. The extraction drops the structural labels that the page shows. These are the bold 'Theorem 2.2.' label, the italic 'Proof.' label, the end-of-proof square, and the bold 'Remark 2.3.' label. The theorem and remark statements therefore read as ordinary paragraphs. Cross-references are left as raw \\eqref and Theorem~\\ref commands instead of rendered numbers, which is a notation choice and not penalised here.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: headings 3, 3.1, 3.2 and 3.2.1, all body paragraphs, and equation (32). The wording and every number match the page. These include 242 individuals, 8,317 edges, 125,773 events, 236 individuals, 5,901 edges, 60,623 events, 75 individuals (11, 35 and 29), 1,139 edges, 32,424 events, 49 nodes, 454 edges, 8,790 events, and 95.6%. The citations show as [? ? ?] on the page and appear as \\cite commands in the extraction, which is acceptable. The equation is a correct matrix; the tag (32) is omitted, which is acceptable. The reading order is correct and I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The extraction matches the page. The text, the equations (33)–(40), the subsection heading and the citations (shown as '?' on the page, as cite keys in the extraction) all correspond. Reading order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph includes text that is not on this page. The page ends at 'using the exponential'. The extraction adds the rest of that sentence and the following sentences, starting 'tie-decay network. Similar to the case of the Primary School data...' and ending '...consistent with our previous results'. They look carried over from the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page for the section headings, both equations (41 and 42), and the Goodness of embedding and Results paragraphs. Citations are rendered as \\cite and refs as \\ref, which is acceptable. The last paragraph is the problem. On the page it stops mid-sentence at 'We show in Fig. 3(b) the corresponding trajectory using the exponential'. The extraction continues past that point with 'tie-decay network. Similar to the case of the Primary School data... consistent with our previous results'. That text is not on this page. It appears to come from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with sentences that are not on this page: 'We show in Fig. 3(a) the two-dimensional trajectory… We show in Fig. 3(b) the corresponding trajectory using the exponential'. The page text begins mid-sentence at 'tie-decay network. Similar to…'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'driven deterministic opinion dynamics on temporal networks given by~\\cite{mirzaev2013laplacian, sugishita2021opinion}'. This text is not on the page, which ends at 'Laplacian-'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The table and caption are at the top of the page, before the body paragraphs. The extraction places them after those paragraphs."
+        }
+      ],
+      "analysis": "The table values match the page row for row, and so does the caption. The extraction has three problems. (1) It opens with text from the previous page: 'We show in Fig. 3(a) the two-dimensional trajectory… spline tie-decay network. We show in Fig. 3(b) … exponential'. The page's body text starts mid-sentence at 'tie-decay network. Similar to…'. (2) It ends with text that continues onto the next page: 'driven deterministic opinion dynamics on temporal networks given by~\\cite{…}'. The page stops at 'We consider the Laplacian-'. (3) The table and caption sit at the top of the page, above the body text, but the extraction puts them after the two paragraphs. The rest of the text, including the headings, is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text from the previous page ('Let x_i(t) in R be the opinion of the ith node... We consider the Laplacian-driven deterministic opinion dynamics...'). The page starts at 'driven deterministic opinion dynamics'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('we employ the rejection sampling') with the rest of 3.4.2: the time step, the 236×40 and 49×40 simulations, and the definition of N_R(t). This text is from the next page and is not visible here."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'driven deterministic opinion dynamics...' and ends mid-sentence at 'we employ the rejection sampling'. The extraction matches the page body: Eq. 43, sections 3.3.2, 3.3.3, 3.4, 3.4.1 and 3.4.2, and the opinion-dynamics and SIR text. However, it also has text that is not on this page. It opens with two sentences from the previous page ('Let x_i(t) ∈ R be the opinion...' and 'We consider the Laplacian-driven...'). It also continues past the page's last line with the rest of 3.4.2, which starts 'algorithm... with a time step of two seconds' and runs through 'N_R(t)... epidemic spreading'. The page shows none of this.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a sentence fragment ('To simulate the stochastic SIR model ... we employ the rejection sampling algorithm') that belongs to the previous page. This page starts at 'algorithm [? ] with a time step...'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('...over a reasonably long scale') with 'of interest \\cite{...}. Mixtures of infinitely many exponential functions ... Therefore, the methods presented in this article are applicable...'. This text is not on the page and appears to come from the next page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'algorithm [? ] with a time step of two seconds.' The extraction instead begins with 'To simulate the stochastic SIR model on the spline tie-decay network, we employ the rejection sampling algorithm', which is not on this page. The page ends mid-sentence at 'approximate a power-law decaying function over a reasonably long scale'. The extraction continues past that point with 'of interest \\cite{...}. Mixtures of infinitely many exponential functions ... Therefore, the methods presented in this article are applicable...', which is also not on this page. The rest of the content (Results, Discussion) matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a long paragraph that is not on this page (from 'The spline kernel is the same as the exponential kernel at large t' to 'over a reasonably long scale of interest'). The page starts mid-sentence at 'of interest [? ? ?].' The earlier text appears to come from the previous page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'of interest [? ? ?]. Mixtures of infinitely many...'. The extraction starts with an earlier paragraph that is not on this page. It opens with 'The spline kernel is the same as the exponential kernel at large t' and runs through 'over a reasonably long scale'. That text probably belongs to page 13. From 'Mixtures of infinitely many exponential functions' onward, the extraction matches the page. This covers the paragraphs on panels, future work and the acknowledgments. The citations appear as \\cite keys where the page shows '[? ? ?]', which is acceptable. The Acknowledgments heading is written as \\section{}, which is acceptable notation. The page number is omitted, which is allowed. One small wording difference: the page says 'Mixtures of infinitely many exponential functions can even create', and the extraction says 'Mixtures of infinitely many exponential functions can even create', so there is no discrepancy there.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "The page shows a four-panel figure and the caption for Figure 2. The extraction has the caption text and an image placeholder. The caption matches the page, including the parameters and coordinates. It is wrapped in a \\caption{} command and the image is a placeholder, which is acceptable. The 'Figure 2:' label is missing from the caption, but that is minor. I found no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "The page shows a figure with two panels, (a) and (b), and a caption. The extraction gives a caption and an image placeholder. The caption text matches the page: the kernel parameters, the null network coordinates (-18.49, -6.41) and (-15.39, -5.82), and the 'Figure 3' label, which was dropped. The wording is the same, and the figure content may be left out. The caption is placed before the image in the extraction, but the page has the image first. Float ordering is flexible, and the caption's position relative to the graphic is minor. There are no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "The page shows a six-panel figure and its caption. The extraction gives the caption and an image placeholder. I compared the caption text, including all the numbers (k values, h values, sigma values and the (alpha, h, k) triples), and it matches the page. The 'Figure 4:' label is dropped, which is normal because the caption environment supplies it. The page number is optional. The extraction has no spurious content or reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "The page shows a four-panel figure and its caption, Figure 5. The extraction reproduces the caption text in full and includes a graphic placeholder for the figure. The figure references render as Fig. 4(a) and Fig. 4(d), which matches the page. The parameters β=0.5, γ=5×10^-4 and γ=10^-4 are correct. The page number is optional and was omitted. I found no discrepancies.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 18,
+    "extracted": 18,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 7,
+    "flagged": 11,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

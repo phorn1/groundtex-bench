@@ -1,0 +1,38 @@
+for each \(\ell\in\{1,\dots,n-1\}\). Moreover, for any \(t\in[t_1,\infty)\), there is a unique \(\ell\in\{1,\dots,n-1\}\) such that \(t_\ell\le t<t_{\ell+1}\) with the interpretation of \(t_{n+1}=\infty\). Therefore,
+
+\(B(t)=e^{-\alpha(t-t_\ell)}B(t_\ell),\) (4)
+
+for all \(t\in[t_\ell,t_{\ell+1})\). By combining Eqs. (3) and (4), one can conveniently compute _B_(_t_) at any time _t_.
+
+## 2.2 Spline tie-decay network and its mathematical properties
+
+As we discussed in the introduction section, there are two problems in the exponential tie-decay network. First, the edge weight _b<sub>ij</sub>_(_t_) discontinuously changes in time upon an event. Second, related to the first problem, the exponential tie-decay network assumes that the response of the edge weight to a single event is fast. We say so because the exponential function, \(e^{-\alpha t}\) (\(t\ge 0\)), which represents the effect of a single event on _b<sub>ij</sub>_(_t_), is peaked at _t_=0. Although one can implement a delayed response by making \(\alpha(>0)\) small, the exponential function is still peaked at _t_=0. In contrast, to model realistic situations, we may want to assume that the effect of a single event on the edge takes some time to build up, reflecting response times needed for human individuals or the time needed for chemical or electrical signals to diffuse, for example.
+
+A straightforward solution to these two problems is to introduce a general kernel function, \(\phi(t)(t\ge 0)\), which represents the contribution of the event occurring at time 0 to the edge weight at time _t_. The exponential tie-decay network corresponds to \(\phi(t)=e^{-\alpha t}\). We can resolve the two problems by imposing \(\phi(0)=0\) and using an arbitrary continuous unimodal function \(\phi(t)\), for example. However, the use of a general function \(\phi(t)\) disables a simple and efficient updating rule for _B_(_t_) available in the case of the exponential tie-decay network. With a general \(\phi(t)\), one needs to keep track of all the past event times, not just \(B(t_\ell)\) and \(A_{\ell+1}\), to calculate \(B(t_{\ell+1})\). The same trade-off between the analytical tractability with the use of the exponential kernel function and enhanced realism with the use of a more general \(\phi(t)\) also exists for the Hawkes process [6, 18, 36-38].
+
+Therefore, as a compromise, we propose to use the cubic spline interpolation to implement \(\phi(t)\) at small _t_, respecting \(\phi(0)=0\) and a delayed response nature of \(\phi(t)\), and an exponential kernel function to implement \(\phi(t)\) at large _t_. We stitch these two functions together by imposing that \(\phi(t)\) is _C_<sup>1</sup>-continuous in _t_. We refer to this variant of tie-decay network the spline tie-decay network.
+
+We assume that an event occurs on edge (_i,j_) at time _t_=0 and define \(\phi(t)\) by
+
+\(\phi(t)=\left\{\begin{array}{ c c }
+f(t) & \text{if}t\in[0,h], \\
+ke^{-\alpha(t-h)} & \text{if}t\in(h,\infty).
+\end{array}\right.\) (5)
+
+In Eq. (5), _f_(_t_) denotes a cubic spline, and _h,k\>_0 are parameters. For continuity, we impose _f_(0)=0.
+
+There are variants of cubic spline depending on the choice of the boundary conditions and the number of panels. We use the clamped boundary spline interpolation with one panel. In other words, we use a single cubic polynomial to cover \(t\in[0,h]\) and impose that \(\phi(t)\) is _C_<sup>1</sup>-continuous at _t_=0 and _t_=_h_, i.e., _f_(0)=0, which we already imposed, \(\left.\frac{\text{d}f(t)}{\text{d}t}\right|_{t=0}=0\), _f_(_h_)=_k_, and \(\left.\frac{\text{d}f(t)}{\text{d}t}\right|_{t=h}=-k\alpha\).
+
+Because _f_(0)=0 and \(\left.\frac{\text{d}f(t)}{\text{d}t}\right|_{t=0}=0\), we can write
+
+\(f(t)=rt^3+st^2,\) (6)
+
+where \(r,s\in\mathbb{R}\). Conditions _f_(_h_)=_k_ and \(\left.\frac{\text{d}f(t)}{dt}\right|_{t=h}=-k\alpha\) yield
+
+\(rh^3+sh^2=k\) (7)
+
+and
+
+\(3rh^2+2sh=-\alpha k,\) (8)
+
+3

@@ -1,0 +1,72 @@
+
+Let $m$ be the number of distinct design points in the design matrix $\bm X$, $n_i$ be the number of repeated point $\bm x_i$ in $\bm X$ for $i=1, \ldots, m$.
+Thus $n=\sum_{i=1}^m n_i$ and $n_i\geq 1$ for $i=1, \ldots, m$.
+First, it is necessary that $m\geq q$ for the linear regression model to be estimable under the noninformative priors.
+The if-and-only-if condition for $\bm F'\bm W_0\bm F$ to be nonsingular is that $\textrm{rank}(\bm F'\bm W_0\bm F)\geq q$.
+If $m\geq q$ and $\pi(\bm x_i, \bm \eta)\in (0, 1)$ for $i=1, \ldots, m$, then $\bm F'\bm W_i\bm F$ for $i=0,1,2$ are all nonsingular and thus positive definite.
+To make sure $\pi(\bm x_i, \bm \eta)\in (0, 1)$ for $i=1, \ldots, m$, it is sufficient to assume that $\bm \eta$ is finitely bounded.
+This condition is typically used for the frequentist $D$-optimal design for GLMs.
+For instance, \cite{woods2006designs} suggested using the centroids of the finite bounded space of $\bm \eta$ to develop the local $D$-optimal design for GLMs.
+\cite{dror2006robust} clustered different local $D$-optimal designs with $\bm \eta$ randomly sampled from its bounded space.
+
+The if-and-only-if condition for $\bm F'\bm V_1\bm F$ and $\bm F'\bm V_2\bm F$ being nonsingular is
+
+
+\begin{equation}
+\label{eq:iffcond}
+\sum_{i=1}^m I(\sum_{j=1}^{n_i}Z_{ij}>0)\geq q \quad\textrm{and} \quad \sum_{i=1}^m I(\sum_{j=1}^{n_i}Z_{ij}<n_i)\geq q,
+\end{equation}
+
+
+where $Z_{ij}$ is the $j$th random binary response at the unique design point $\bm x_i$ and $I(\cdot)$ is the indicator function.
+In the following, we discuss how to choose sample sizes $n_i$ and $n$ under two scenarios (i) $m=q$ and  (ii) $m>q$.
+
+
+Assume $m=q$. Both $\bm F'\bm V_1\bm F$ and $\bm F'\bm V_2\bm F$ are nonsingular if and only if $I(0<\sum_{j=1}^{n_i} Z_{ij}<n_i)=1$ for $i=1, 2,\ldots,m$.
+For any given $\kappa\in (0, 1)$, a sufficient condition on $n_i$ for $\Pr(0<\sum_{j=1}^{n_i} Z_{ij}<n_i)\geq \kappa$ is
+
+
+\begin{equation}
+\label{eq:regcond1_s}
+n_i\geq 1+\left\lceil\frac{\log(1-\kappa)}{\log\left(\max\left\{\pi(\bm x_i, \bm \eta), 1-\pi(\bm x_i, \bm \eta)\right\}\right)}\right\rceil \quad\textrm{for }i=1, 2, \ldots, m,
+\end{equation}
+
+
+and a necessary condition is
+
+
+\begin{equation}
+\label{eq:regcond1_n}
+n_i\geq \left\lceil\frac{2\log\left(\frac{1-\kappa}{2}\right)}{\log\pi(\bm x_i,\bm \eta)+\log(1-\pi(\bm x_i, \bm \eta))}\right\rceil  \quad\textrm{for }i=1, 2, \ldots, m.
+\end{equation}
+
+
+Assume $m>q$.
+To make both $\bm F'\bm V_1\bm F $ and $\bm F'\bm V_2\bm F$ nonsingular with large probability, or equivalently\change{,}
+
+
+\[
+\mathbb{E}\left\{\sum_{i=1}^m I(\sum_{j=1}^{n_i}Z_{ij}>0)\right\}\geq q \quad\textrm{and} \quad \mathbb{E}\left\{\sum_{i=1}^m I(\sum_{j=1}^{n_i}Z_{ij}<n_i)\right\}\geq q,
+\]
+
+\begin{itemize}
+\item[(i)] a sufficient condition is
+\begin{equation}
+\label{eq:regcond2_suf}
+n_0\geq \max\left\lceil\left\{1, \frac{\log(1-q/m)}{\log(1-\pi_{\min})}, \frac{\log(1-q/m)}{\log\pi_{\max}}\right\}\right\rceil,
+\end{equation}
+which is the same as
+\begin{equation}
+\label{eq:regcond2_stg}
+n \geq \left\lceil m\cdot \max\left\{1, \frac{\log(1-q/m)}{\log(1-\pi_{\min})}, \frac{\log(1-q/m)}{\log\pi_{\max}}\right\}\right\rceil, \end{equation}
+where $n_0=\min\{n_1,\ldots, n_m\}$, $\pi_{\min}=\min_{i=1}^m\pi(\bm x_i, \bm \eta)$, $\pi_{\max}=\max_{i=1}^m\pi(\bm x_i, \bm \eta)$ and $\bm x_i$'s are the unique design points;
+\item[(ii)] a necessary condition is
+\begin{equation}
+\label{eq:regcond2_weak}
+n_0 \geq\left\lceil \max\left\{1, \frac{\log(1-q/m)}{\log(1-\pi_{\max})}, \frac{\log(1-q/m)}{\log\pi_{\min}}\right\}\right\rceil 
+\end{equation}
+which is the same as
+\begin{equation}
+\label{eq:regcond2_weak_all}
+n \geq\left\lceil  m \cdot \max\left\{1, \frac{\log(1-q/m)}{\log(1-\pi_{\max})}, \frac{\log(1-q/m)}{\log\pi_{\min}}\right\}\right\rceil.\end{equation}
+\end{itemize}

@@ -1,0 +1,17 @@
+gy to combine motion and appearance information via a hybrid CNN and Transformer architecture.
+
+In a nutshell, although previous methods have proposed successful designs to handle complex motion and occlusion, none of them is carefully designed for human-centric scenes. As discussed in Sec. 1, human-centric VFI is confronted with various challenges including dynamic pose variation, complex human motion patterns and occlusion in crowded scenes. Additionally, accurately synthesizing fine details such as facial expressions and hand gestures can be challenging. To this end, we propose to consider human-aware loss terms through incorporating extra supervision to both human keypoints detection and segmentation in the panoptic setting.
+
+## 3 SportsSloMo Benchmark
+
+A myriad of benchmark datasets for video frame interpolation are available, including Middlebury [1], GoPro [50], UCF101 [65], DAVIS [57], Adobe240fps [66], Vimeo90K [79], SNU-FILM [14] and X4K1000FPS [64]. But none of these them focuses on human-centric VFI, , in sports scenes. This limits the study of VFI methods targeted for human-centric applications such as enhanced entertainment experiences, commercial deployment, etc.
+
+
+
+To bridge this gap and to foster future research, we propose **SportsSloMo**, a challenging dataset consisting of high-resolution (\(\geq\) 720p) sports videos crawled from YouTube under the Common Creative License. Careful curation has been taken to remove the unwanted content in the videos, including advertisement, transition frames, changes of shot, flashing lights, and non-slow-motion content. Specifically, we first conduct human detection on all the videos by utilizing Yolov3 [62] and remove video frames without detected humans. Second, we remove frames with flashing lights by setting a threshold about the brightness change between consecutive frames (large brightness change indicates the existence of a flashing light). Third, we use RAFT [68] to measure motion magnitude and set a threshold to discard non-slow-motion video segments. Finally, we carefully curate the the extracted clips manually to keep only high-quality self-consistent videos. With such semi-automatic curation, we end up having a set of short slow-motion clips of 9 frames, where each frame has a spatial resolution of at least 1280 \(\times\) 720. The first and last frames are used as input for a VFI method and the 7 intermediate frames as ground truths for model training and evaluation, approximately corresponding to converting a video of 30-fps (frames per second) to 240-fps.
+
+In total, we collect 131,464 video clips and 1.2M individual video frames from 259 raw YouTube videos, which covers 22 various sports categories in our dataset with different content and motion patterns, including hockey, baseb
+
+Figure 4: **Distribution of different sports categories** in our SportsSloMo benchmark.
+
+Figure 3: **The SportsSloMo dataset.** (a) Sampled frames, covering various sports categories and challenging human-centric content for VFI; (b) Histogram of flow magnitude of all pixels in the dataset; (c) Histogram of mean flow magnitude of all images in the dataset.

@@ -1,0 +1,64 @@
+
+where $g:\RR\to \RR$ is a known link function, and
+
+
+\[
+  \eta(\bx_i,\bbeta,\bb, \bgamma) = \beta_0 + \sum_{j=1}^{m_1} \beta_{j} x_{i,j} + \sum_{j=1}^{m_2} b_j z_{i, j} + \sum_{j=1}^{m_3} \mathsf{f}_j(u_{i, j}, \bgamma_j)
+\]
+
+
+is a linear combination of fixed effects $\bbeta=(\beta_0,\beta_1, \ldots,\beta_{m_1})$, random effects $\bb=(b_1,\ldots,b_{m_2})$ and smooth functions $\mathsf{f}_1, \ldots, \mathsf{f}_{m_3}$. Here, each smooth function $\mathsf{f}_j(u, \bgamma_j)$ is assumed to be given by
+
+
+\[
+  \mathsf{f}_j(u, \bgamma_j) = \sum_{l=1}^{k_j} \gamma_{j,l} h_{j,l}(u),
+\]
+
+
+where $h_{j,l}(u)$ are known spline basis functions chosen to have convenient properties, and $\gamma_{j,l}$ are unknown coefficients that need to be estimated. Often, the basis dimension $k_j$ is fixed at a sufficiently large size and the smoothness of $\mathsf{f}_j$ function is controlled by imposing a constraint on a \emph{wiggliness} measure such as
+
+
+\begin{equation}\label{eq:wiggliness}
+  \Omega_j(\bgamma_j) = \bgamma_{j}^{\Tr} S_{j} \bgamma_{j},
+\end{equation}
+
+
+where $S_j$ is a semi-definite matrix of known constants \citep{wood2017generalised}.
+
+Moreover, the conditional distribution of the random effects $\bb$ and the response vector $\by=(y_1,\ldots,y_n)^{\Tr}$ are given by
+
+
+\begin{equation}\label{eq:conddist}
+ \left\{ \begin{array}{l}
+          \bb | \bX,\bpsi \, \sim\, q(\bb|\bX,\bpsi) \vspace*{0.2cm} \\
+          \by | \bX, \bbeta, \bb, \bgamma, \bphi \, \sim \, \prod_{i=1}^{n} f(y_i|\bx_i, \bbeta, \bb, \bgamma, \bphi)
+         \end{array}\right.,
+\end{equation}
+
+
+where $\bX=[\bx_{1}^{\Tr},\ldots, \bx_{n}^{\Tr}]^{\Tr}$ is the matrix of covariates, $q(\bb|\bX,\bpsi)$ is the probability density function of random effects with parameter vector $\bpsi$, and  $f(y|\bx, \bbeta, \bb, \bgamma, \bphi)$ denote the probability density (mass) function of a distribution belonging to the exponential family of distributions which depends on the coefficients $\bbeta$, $\bb$ and $\bgamma$ and possibly nuisance parameters $\bphi$. The conditional variance
+
+
+\begin{equation}\label{eq:condvar}
+  \sigma^{2}(\bx_i,\bbeta, \bb, \bgamma, \bphi) = \Var[y_i|\bx_i,\bbeta, \bb, \bgamma, \bphi] = V\left( \mu(\bx_i, \bbeta, \bb, \bgamma), \bphi\right)
+\end{equation}
+
+
+depends upon the conditional mean~\eqref{eq:condmean} through the variance function $V(\,\cdot\,, \bphi):\RR\to\RR_{+}$ as well as upon extra parameters $\bphi$ \citep[see][Chapter~7]{mcculloch2008generalized}. \autoref{tab:glmmexamp} provides examples of common distributions used for the response variable, along with their corresponding link and variance functions.
+
+\subsection{Parameter estimation}
+
+Let $\btheta=(\bbeta, \bgamma, \bpsi, \bphi)$ denote the vector of all model parameters. The likelihood function for the response $\by$ and covariates $\bX$ is given by
+
+
+\[
+  p(\by|\bX,\btheta) = \int \prod_{i=1}^{n} f(y_i|\bx_i, \bbeta, \bb, \bgamma, \bphi) q(\bb|\bX,\bpsi) \dd \bb.
+\]
+
+
+In frequentist statistical inference, the maximum likelihood estimate of $\btheta$ is obtained by maximizing a penalised version of the above likelihood function with respect to $\btheta$; i.e.,
+
+
+\[
+  \widehat{\btheta} = \arg\max_{\btheta} \left( p(\by|\bX,\btheta) + \sum_{j=1}^{m_3} \lambda_j \Omega_{j}(\bgamma_j) \right),
+\]

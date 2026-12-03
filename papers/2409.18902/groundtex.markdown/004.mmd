@@ -1,0 +1,29 @@
+For the facet description, we need some additional notions. To a directed cut $C^*$, we associate a vector $f_{C^*}$ in the following way. Suppose that $V_0$ and $V_1$ are the shores of $C^*$ with each edge pointong from $V_0$ to $V_1$. Then we define $f_{C^*}(v)=1$ for $v\in V_1$ and $f_{C^*}(v)=0$ for $v\in V_0$. Note that in this case $f_{C^*}\cdot\mathbf{x}_e=1$ if $e\in C^*$, and $f_{C^*}\cdot\mathbf{x}_e=0$ if $e\notin C^*$.
+
+An *admissible layering* is a function $\ell\colon V\to\mathbb{Z} $, or in other words, a vector $\ell\in\mathbb{Z} ^V$, so that $\ell\cdot\mathbf x_e\le1$ for all edges $e$ of $D$, and the edges $e$ with $\ell\cdot\mathbf x_e=1$ form a weakly connected subgraph of $D$. We call two such objects *equivalent* if they differ by some (integer) constant function, i.e., by a multiple of the vector $\mathbf1\in\mathbb{Z} ^V$.
+
+**Proposition 2.3**. [10, Corollary 2.11]  *For any weakly connected digraph $D$, the facets of ${\tilde{\mathcal{Q}}} _D$ are as follows*:
+
+(*1) $C^*\mapsto\{\mathbf x\in{\tilde{\mathcal{Q}}} _D\mid f_{C^*}\cdot\mathbf x=0\}$ gives a one-to-one correspondence between the elementary directed cuts of $G$ and facets containing* $\mathbf0$.
+
+(*2) $\ell\mapsto\{\mathbf x\in{\tilde{\mathcal{Q}}} _D\mid\ell\cdot\mathbf x=1\}$ induces a bijection between the equivalence classes of admissible layerings described above and facets not containing* $\mathbf0$.
+
+## 3 A formula for the $h^*$-polynomial
+
+To prove Theorem 1.2, we need a formula for the $h^*$-polynomial of the extended root polytope. For this we will rely on an extension of [11, Theorem 1.8] from bidirected graphs to arbitrary directed graphs.
+
+To compute the $h^*$-polynomial of a polytope, it is very useful to dissect it into simplices, especially unimodular ones. Note the following simple and well known fact, whose proof can be found for example in [9, Lemma 3.5].
+
+**Proposition 3.1**. *Let $D$ be a digraph and let $T$ be a spanning tree of $D$. Then ${\tilde{\mathcal{Q}}} _T$ is a unimodular simplex of maximal dimension within* ${\tilde{\mathcal{Q}}} _D$.
+
+It will be beneficial to us to consider dissections of ${\tilde{\mathcal{Q}}} _D$ into simplices of the above form.
+
+**Definition 3.2**. We call a set of spanning trees $\mathcal{T}$ of $D$ a *dissecting tree set* of $D$ if the simplices in $\{{\tilde{\mathcal{Q}}} _T\mid T\in\mathcal{T}\}$ form a dissection of ${\tilde{\mathcal{Q}}} _D$, that is, they are interior disjoint, and their union is ${\tilde{\mathcal{Q}}} _D$.
+
+We will use a formula that gives the $h^*$-polynomial of the extended root polytope as the generating function of a certain passivity statistic over a dissecting tree set. (We will generally use ‘passive’ as the negation of the more common term ‘active.’) To describe these passivities, we need some additional definitions.
+
+For a spanning tree $T$ of $D$ and an edge $e\in T$, the *fundamental cut* of $e$ with respect to $T$, denoted by $C^*(T,e)$, is the set of edges of $D$ connecting the two components of $T-e$ (whose vertex sets are the *shores* of the cut). We write $C^*_D(T,e)$ if we want to emphasize the underlying digraph $D$. We say that an edge $e'\in C^*(T,e)$ *stands parallel* to $e$ if the heads of $e$ and $e'$ are in the same shore. Otherwise we say that $e'$ *stands opposite* to $e$.
+
+For a spanning tree $T$ and an edge $e\notin T$, the *fundamental cycle* of $e$ with respect to $T$, denoted by $C(T,e)$, is the unique cycle in the subgraph $T\cup e$. We say that an edge $e'\in C(T,e)$ *stands parallel* to $e$ if they point in the same cyclic direction within $C(T,e)$. Otherwise we say that $e'$ *stands opposite* to $e$.
+
+**Definition 3.3** (internal semi-activity in digraphs [8]). Let $D$ be a digraph with a fixed ordering of the edges. Let $T$ be a spanning tree of $D$. An edge $e\in T$ is *internally semi-active* for $T$ if in the fundamental cut $C^*(T,e)$, the minimal edge

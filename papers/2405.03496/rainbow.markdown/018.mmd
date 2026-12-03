@@ -1,0 +1,26 @@
+### Markov-modulated Poisson processes as a reasonable alternative 
+
+#### Model, Hamilton-Jacobi-Bellman equation and optimal markups 
+
+The main challenge with the liquidity model based on Hawkes processes is the simultaneity of trades and changes in intensities. To disentangle these two aspects and thus circumvent the curse of dimensionality, we can adopt a framework involving Markov-modulated Poisson processes, as proposed in [9]. This approach implies that the process \((\lambda^{0,1}_{t},\lambda^{1,0}_{t})_{t\in\mathbb{R}_{+}}\)is a continuous-time Markov chain, taking values in a finite set \(\{\lambda_{1},\ldots,\lambda_{p}\}^{2}\)– where \(p\) is small, typically \(2\) or \(3\), to represent low, high, and possibly medium levels of liquidity. The transitions between these states are governed by a rate matrix \(Q\in M_{p^{2}}\). 15 15 In what follows, we shall order the states in lexicographic order, i.e. \[(\lambda_{1},\lambda_{1}),\ldots,(\lambda_{1},\lambda_{p}),\ldots,(\lambda_{p} ,\lambda_{1}),\ldots,(\lambda_{p},\lambda_{p}).\]  
+
+Assuming that the price process is a geometric Brownian motion with drift, i.e. \(dS_{t}=\mu S_{t}dt+\sigma S_{t}dW_{t}\), \(Y_{t}=(q_{t}^{1}-q_{0}^{1})S_{t}\)has the dynamics \[dY_{t}=\mu Y_{t}dt+\sigma Y_{t}dW_{t}+\int_{z\in\mathbb{R}_{+}^{*}}\!\!\!\!\! \!\!\!z\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right)\]  and we see therefore that \((Y_{t},\lambda_{t}^{0,1},\lambda_{t}^{1,0})_{t\in\mathbb{R}_{+}}\)is Markovian as above. 
+
+The stochastic optimal control problems (2) writes (35) as above but the nature of the value function and the Hamilton-Jacobi-Bellman are different. For a given \(\gamma\), the value function is a function \(\theta:[0,T]\times\mathbb{R}\times\{\lambda_{1},\ldots,\lambda_{p}\}\times\{ \lambda_{1},\ldots,\lambda_{p}\}\rightarrow\mathbb{R}\) and the associated Hamilton-Jacobi-Bellman equation is 
+
+{0=∂tθ⁢(t,y,λj0,1,λj1,0)+μ⁢y⁢(1+∂yθ⁢(t,y,λj0,1,λj1,0))−γ2⁢σ2⁢y2+12⁢σ2⁢y2⁢∂y⁢y2θ⁢(t,y,λj0,1,λj1,0)+∑1≤k0,1,k1,0≤p⁢Q(j0,1−1)⁢p+j1,0,(k0,1−1)⁢p+k1,0⁢θ⁢(t,y,λk0,1,λk1,0)+ℝ+∗(zλj0,1ϕ0,1(z)H0,1(z,θ⁢(t,y,λj0,1,λj1,0)−θ⁢(t,y−z,λj0,1,λj1,0)z)+zλj1,0ϕ1,0(z)H1,0(z,θ⁢(t,y,λj0,1,λj1,0)−θ⁢(t,y+z,λj0,1,λj1,0)z))m(dz),θ⁢(T,y,λj0,1,λj1,0)=0, (39)  
+
+for all \(\lambda_{j^{0,1}},\lambda_{j^{1,0}}\in\{\lambda_{1},\ldots,\lambda_{p}\}\), where \(H^{0,1}\)and \(H^{1,0}\).
+ 
+
+Using the same ideas as in [20] and with the same notations as above, we find that the markups that maximize our modified objective function are 
+
+\[\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t- },\lambda^{0,1}_{t-},\lambda^{1,0}_{t-})-\theta(t,Y_{t-}-z,\lambda^{0,1}_{t-}, \lambda^{1,0}_{t-})}{z}\right)\] (40)  
+
+and 
+
+\[\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t- },\lambda^{0,1}_{t-},\lambda^{1,0}_{t-})-\theta(t,Y_{t-}+z,\lambda^{0,1}_{t-}, \lambda^{1,0}_{t-})}{z}\right).\] (41)  
+
+#### Discussion and numerical methods 
+
+Under the above dynamics for the intensities, computing the optimal markups primarily involves solving the partial integro-differential equations (39) to derive the value function \(\theta\), which depends on time and three state variables: the spread to Hodl \(y\), and the two intensities \(\lambda^{0,1}\)and \(\lambda^{1,0}\). While this setup may appear similar to the liquidity model based on Hawkes processes, here the significant difference is that the two intensities 

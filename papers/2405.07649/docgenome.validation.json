@@ -1,0 +1,255 @@
+{
+  "markdown": "out/papers/2405.07649/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 9,
+    "spurious_content": 12,
+    "wrong_text": 6,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "List items 2 and 3 ('Most of the existing work is on unstructured orthogonal dictionary learning' and 'Most of the existing techniques are iterative, and are sensitive to initialization') do not appear on this page. The page ends after item 1."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The title 'Efficient Matrix Factorization Via Householder Reflections' and the author names, affiliations and emails (Anirudh Dash, Aditya Siripuram, IIT Hyderabad) are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Keywords line (Orthogonal Dictionary Learning, Matrix Factorization, Householder Matrices, Guaranteed Recovery, Reduced Complexity, Non-Iterative Approach) is missing."
+        }
+      ],
+      "analysis": "The abstract and the introduction paragraphs match the page text. Citations are rendered as \\cite keys, which is acceptable. The extraction leaves out the title, the author block and the Keywords line. The page's numbered list contains only item 1, which ends with 'onal dictionary' at the bottom. The extraction adds items 2 and 3, which are not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds a list item ('Some applications, specifically graph learning, place additional structural assumptions on the orthogonal dictionary') that is not on this page. The page begins at item 2. This also shifts the list numbering to 1-3 instead of 2-3."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Theorem 1.' and 'Theorem 2.' labels are missing. The theorem statements appear as plain paragraphs, and the page presents them as numbered theorem environments."
+        }
+      ],
+      "analysis": "The page opens with list items 2 and 3, and the extraction matches their text. The extraction also adds a first item, 'Some applications, specifically graph learning, place additional structural assumptions...', which is not on this page. It probably comes from the previous page. Because of this, the enumerate numbering becomes 1-3 instead of the page's 2-3. The body paragraphs, section headings, definitions and Eq. (1) match the page. The two theorems appear as unlabeled text. The page shows 'Theorem 1.' and 'Theorem 2.' labels, which the extraction omits.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Lemma 1.' label before the Parameter Recovery statement is missing. The statement starts with '(Parameter Recovery)' and has no lemma header."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Theorem 3.' label before the Householder Recovery statement is missing. The statement starts with '(Householder Recovery)' and has no theorem header."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A duplicate standalone \\caption{Finding H, X for Y=HX with zero error} appears after the algorithm block. The page shows this caption only once, inside the algorithm."
+        }
+      ],
+      "analysis": "The extraction follows the page's structure: section 3.2, the parameter recovery statement, the Householder recovery statement, section 4, the algorithm float, the closing paragraph and the remark. The formulas match the page, including the 2n exp(-8t²c²θ²p) bound and log(2n²). The algorithm steps match. I found three discrepancies. The page's bold 'Lemma 1.' and 'Theorem 3.' headers are absent, so the two statements appear as unlabeled text. The algorithm's caption is repeated as a stray \\caption after the algorithm block. The Algorithm 1 header 'Finding H, X for Y=HX with zero error' appears on the page only once, in the algorithm itself.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Stray standalone \\caption commands repeat the captions of Algorithm 2, Algorithm 3 and Figure 1 outside their floats. These duplicates are not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Both includegraphics entries reference the same file (theta0.1). The page shows two different plots, and the right one is for θ=0.4. The second figure is misrepresented, and the figure is not wrapped in a figure environment."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference \\ref{thm:2} would render as Theorem 2, but the page shows Theorem 3."
+        }
+      ],
+      "analysis": "The page has Algorithm 2 (finding θ), Algorithm 3 (finding H, X), a Simulations section, and Figure 1 with two plots and a caption. The algorithm content matches the extraction, including the formulas and steps. The Simulations paragraph also matches. Problems: (1) The extraction repeats each algorithm caption and the figure caption as a standalone \\caption outside any float. Those lines are not on the page. (2) The two includegraphics lines use the same filename, theta0.1. The page shows two different plots, with θ=0.1 on the left and θ=0.4 on the right, so the second reference is likely wrong. (3) The text refers to Theorem \\ref{thm:2}, but the page prints Theorem 3. This may only be a LaTeX reference that resolves differently, so it is a minor concern.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains content after the four-case list that is not on this page: 'Define the 4 sets as P_1..P_4...', the two align blocks of equality constraints and simplifications, and 'On rearranging the terms, we get the required result...'. The page ends after case 4, so this text probably belongs to the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page from the heading through the start of the Lemma proof. That covers the intro paragraph, the equations, eq. (2), the definitions paragraph, the Lemma statement with its four cases, and the 'Now, we have 4 cases' list. The page ends after item 4 of the list. The extraction goes on to include text and equations that are not on this page: 'Define the 4 sets as P_1...', the 'equality constraints' align block, the 'These can be simplified as' block, and 'On rearranging the terms...'. They probably come from the next page. A minor point is that the page's first proof opens with 'Proof.' and has no theorem-proof environment. That is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with 'Now, we have 4 cases:' and an enumerated list of four cases, followed by a \\begin{proof}. This text is not on page 8, which starts at 'Define the 4 sets as...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "After the substituted unit-norm sum, the extraction continues with 'On grouping the terms appropriately...', the unit-norm simplification, 'On cross multiplying and expanding', and 'Which on simplifying leads to' with equation (eq:3). None of this is on page 8. The page ends at the sum equal to 1."
+        }
+      ],
+      "analysis": "The page starts at 'Define the 4 sets as...'. It contains the equality constraints, the simplified equations, the end of the proof, Lemma 3, and the start of its proof. The proof ends with the unit-norm equation (3), the sentence 'Substituting the equations from lemma 2 into (3)', and the displayed sum equal to 1. The extraction matches this content faithfully. It also adds two blocks that are not on this page. The first is the opening 'Now, we have 4 cases' with the four-case list, which belongs to the previous page. The second is everything after the substituted sum: 'On grouping the terms appropriately', the unit-norm simplification, the cross-multiplication, and equation (eq:3). That material would appear on the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with content from the previous page: the proof opening, the unit-norm equation sum u_{2i}^2 = 1, 'Substituting the equations from lemma 2...', and the long four-term sum display. None of this appears on page 9."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with the line 'We then consider sums over P2 and P3:'. This line is not on the page, which ends with equation (5)."
+        }
+      ],
+      "analysis": "The page begins at 'On grouping the terms appropriately, we get'. From there it runs through the unit-norm step, cross multiplying, equation (4), the enumerated item 1 proof with the sum of entries, and equation (5). The extraction reproduces all of these equations and connecting text correctly. However, it also starts with material that is not on this page: the opening of the proof ('First, we use the fact that any solution to u must be unit norm'), the sum of u_{2i}^2 equal to 1, and the 'Substituting the equations from lemma 2' display. That material belongs to the previous page. The extraction also ends with 'We then consider sums over P2 and P3:', which does not appear on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a block that is not on this page: the enumerate/proof start, 'Consider the equation obtained from the sums of entries of the u vectors', the sum u_{2i}=c_2, the Lemma 2 substitution, and the derivation of eq:4. Page 10 begins at 'We then consider sums over P2 and P3'."
+        }
+      ],
+      "analysis": "The page starts at 'We then consider sums over P2 and P3' and runs through the final equation (9). The extraction's second half matches this: the P2∪P3 sum, the P3∪P4 sum, the cross-multiplied equations, the subtraction steps and the final result. The extraction also begins with a long block that is not on this page. That block covers the sums of u vectors, the Lemma 2 substitution, the cross-multiplication and the derivation of an equation labelled eq:4. It is probably from the previous page. It also adds an enumerate/proof wrapper. The equation numbers in the extraction are LaTeX labels, which would render with different numbers, but that is not a content error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with content that is not on this page. This is the \"Thus, we have:\" equation with the sums over P2∪P3∪P4, the \"Or equivalently,\" text, and the equation for c1/c2 as a ratio of sums. The page stops after the c_{s2}(c1/c2) - c_{s1} line."
+        }
+      ],
+      "analysis": "The extraction matches the page through the line c_{s2}(c1/c2) - c_{s1} = sum_{P2} u_{1i} - sum_{P4} (c1/c2) u_{2i}. The earlier parts also match: the P2/P4 derivation, eq. 10, the proofs of items 2 and 3, and the first steps of item 4. The page ends at that line, with the page number 11 directly below it. The extraction then adds \"Thus, we have:\", an equation for (c1/c2) times a sum over P2∪P3∪P4, \"Or equivalently,\", and a further equation for c1/c2 as a ratio of sums. None of this is visible on page 11. It most likely comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with content from the previous page that is not visible here. This is the proof opening 'Using (9) in (7), we get...', the division by c1-cs1, and 'Using result 2. from lemma 3', with their three equations."
+        }
+      ],
+      "analysis": "The page starts at 'Thus, we have:'. The extraction begins earlier, with a proof opening that is not on this page. That opening is 'Using 9 in 7...', the division by c1-cs1, and 'Using result 2. from lemma 3...', with its equations. The rest matches the page: eq. 13, the 'Using 12 in 13' step, the separated terms, result 3, eq. 14, the closing paragraphs, and eq. 15. The two box symbols at the end of the proof are only the proof environments closing, which is acceptable. The LaTeX refs resolve to the numbers shown on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has all the text paragraphs and displayed equations in the right order: the non-negativity inequality, the two forms of the discriminant, the max statement, Δ ≤ 0, the long paragraph, the lemma 2 reference and the three-line system of equations. The math content looks correct. The raw \\ref labels (eq:15, eq:10, eq:13, lem:2) stand in for the rendered numbers 15, 11, 12 and 2. That is an artifact of the LaTeX source, not a content error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "The extraction matches the page in text and order. The first paragraph's wording is the same, including the odd spacing before the comma in 'same , then'. The u1/u2 vectors, the H1/H2 matrices, the X1p/X2p columns and the Y1p/Y2p columns all match the page. The heading becomes a \\subsection without the 'A.2' number, which is acceptable. The italic 'Proof.' label and the end-of-proof square are left out, but they are minor and do not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The italic \"Proof.\" label at the start of the Lemma 1 proof, before \"Consider the matrices...\", is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof square (QED symbol) after \"recovery is not possible.\" is missing."
+        }
+      ],
+      "analysis": "The extraction matches the page's equations, the example vectors, the paragraph text, the heading and the order. Two small omissions: the italic \"Proof.\" label that begins the proof of Lemma 1, and the end-of-proof square (QED) after the paragraph ending \"recovery is not possible.\"",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The italic 'Proof.' label that begins the proof of Theorem 3 is omitted."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, equations and reading order. The Hoeffding bound, the Theorem 3 derivation, the definition of k_i, the ratio and the final line are all present and correct. The citation appears as \\cite instead of [24], which is acceptable. The heading appears as \\subsection, which is acceptable. Two small items are absent: the end-of-proof square after the first proof, and the italic 'Proof.' label at the start of the Theorem 3 proof. Both are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The page reads 'similar to lemma 1', but the extraction has the unresolved command 'lemma \\ref{lem:1}'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page reads 'Algorithm 3' (twice), but the extraction has the unresolved command 'Algorithm \\ref{find_V_X}'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inline definition of Z_m is garbled. The extraction has '$\\mathbf((-1/2)({Y_{ij}}-\\theta)/{np\\theta})$', which is a broken \\mathbf usage. The page shows ((-1/2)(Y_ij - θ)/npθ) as ordinary math."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Literal '\\\\' line-break artifacts appear in the paragraph text, for example after 'u_i's.' and after 'same quantity.'."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order, and the equations match. There are rendering defects in the text. Cross-references appear as raw LaTeX commands instead of the rendered text, and the Z_m definition sentence is malformed. Stray \\\\ line breaks also appear inside paragraphs.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof QED square symbol at the right below the final formula is not in the extraction."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and formulas: the a_m and b_m derivation, the sum of squares, the Hoeffding bound, the union-bound paragraph, and the final Omega expression. It drops the end-of-proof square (QED) symbol at the right margin below the final formula. Everything else is in reading order. The page number is optional.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 18,
+    "extracted": 16,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 14,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,32 @@
+
+    \LARGE \textbf{SUPPLEMENTARY MATERIAL}
+
+
+\section{Posterior computation}
+
+\citet{rodriguez2011nonparametric} proves that the finite truncation of the DPSB process is a good approximation; therefore, we can rewrite Equation 5 as a finite mixture to $L<\infty$ components with $L$ a reasonable conservative upper bound. \citet{rodriguez2011nonparametric}'s proof is a key point that allows us to provide a simpler algorithm without losing the robustness of the model. 
+
+The Gibbs sampling algorithm for model fitting, which we define below, is inspired by the algorithm proposed by \citet{rodriguez2011nonparametric} to obtain draws from the posterior distribution. Following the steps in the algorithm~\ref{alg:gibbs}, in each iteration $r=1,\dots, R$, we use the observed data $(y,t,x)$ to update the parameters and the augmented variables and impute the missing potential outcomes $y^{mis}$.
+
+ {\em Cluster Allocation.}
+The latent variables $S_i^{(t)}$ identifies the cluster allocation for each units $i \in \{1,\dots,n\}$ at the treatment level $t$. Its posterior distribution is a multinomial distribution where
+
+
+\begin{equation*}
+    \mathbb{P}\{S_{i}^{(t)}=l \} \propto \omega_{l}^{(t)}(\x_i)\Norm(y_i;\eta_{l}^{(t)},\sigma_{l}^{(t)2}),
+\end{equation*}
+
+
+for $i=1,\dots,n$ and $l=1,\dots,L$, with $\omega^{(t)}_{l}$ defined as:
+
+
+\begin{equation*}
+    \omega_{l}^{(t)}(\x_i)=\Phi(\alpha_{l}^{(t)}(\x_i)) \prod_{r<l} (1-\Phi(\alpha_{l}^{(t)}(\x_i))),
+\end{equation*}
+
+ 
+for $l=1,\dots,L-1$ and with $\Phi(\alpha_{L}^{(t)}(\x_i))=1$.
+
+ {\em Cluster Specific Parameters.}
+Thanks to the latent variables $S_i^{(t)}$, that cluster the units by the value of their outcome for the treatment level $t$, we know for each cluster $l \in \{1,\dots, L\}$, the allocated units and we can update the values of the parameters from their posterior distributions:
+

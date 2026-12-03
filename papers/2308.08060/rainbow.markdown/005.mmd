@@ -1,0 +1,45 @@
+### Variational Inference for ZIPTF
+ 
+
+3.3. 
+
+.
+  For given position \(I=i_{1}i_{2}\ldots i_{N},\) we consider the rank \(R\) decomposition in Eqn. (3.10). In Bayesian Poisson factorizations, the Gamma distribution is utilized as a prior to induce sparsity, and it is assumed that each latent factor matrix \(A^{(k)}=[a^{(k)}_{1}\ldots a^{(k)}_{R}]\in\mathbb{R}_{+}^{I_{k}\times R},~{}1 \leq k\leq N\), follows a Gamma distribution [8, 37]. Therefore, for each \(a^{(k)}_{jr}\)in Eqn. (3.10), we have: 
+
+(91.1) \[a^{(k)}_{jr}\sim Gamma(\alpha^{(k)},\beta^{(k)}),\quad 1\leq k\leq N,\]  
+
+where \(\alpha^{(k)}>0\)and
+ \(\beta^{(k)}>0\)represent the shape and rate parameters of the distribution, with the
+ expectation \(E[a^{(k)}_{jr}]=\frac{\alpha^{(k)}}{\beta^{(k)}}\) and \(Var[a^{(k)}_{jr}]=\frac{\alpha^{(k)}}{{\beta^{(k)}}^{2}}\) . Additionally, for ZIP models a latent variable \(\xi\)β
+is introduced to capture the hidden state of the probability of extra zeros which specify
+ \(\Phi\sim Bernoulli(p_{I})\). Let
+ S(.)denote the
+ _ logistic sigmoid_  function, given by \(S(x)=\frac{1}{1+e^{-x}}\) , then: 
+
+(100.1) \[\xi=S(\zeta)~{}~{}\text{where}~{}~{}\zeta\sim Normal(\mu,\sigma).\]  
+
+Let \(Z=\{A^{(1)},A^{(2)},\ldots,A^{(N)},\Phi\},\) consider the posterior distribution \(P(Z|\mathcal{X},\mathcal{H}),\) given a model hyperparameter set \(\mathcal{H}=\{\alpha^{(1)},\beta^{(1)},\alpha^{(2)},\ldots,\beta^{(2)},\ldots, \alpha^{(N)},\beta^{(N)},\mu,\sigma\}.\)
+
+Variational inference approximates the true posterior distribution using a family of probability distributions \(\mathcal{Q}\) over hidden variables [5]. This family of distributions is characterized by free parameters, and the key assumption is that each latent variable is independently distributed given these parameters. We assume a variational family of distributions \(\mathcal{Q}\) indexed by a set of variational parameters \(V=\{\gamma^{(1)},\delta^{(1)},\gamma^{(2)},\delta^{(2)},\dots,\gamma^{(N)}, \delta^{(N)},\overline{\mu},\overline{\sigma}\}\)where
+ \((\gamma^{(k)},\delta^{(k)})\)are variational shape and
+ rate parameters of the Gamma distribution for the latent factor along the \(k-\)th mode, and
+ \((\overline{\mu},\overline{\sigma})\)are the variational parameters for \(\zeta\). We use a fully factorized mean-field approximation [5] and the variational distribution factors as the following: 
+
+(111.1) \[\mathcal{Q}(A^{(1)},A^{(2)},\ldots,A^{(N)},\Phi)=\mathcal{Q}(\Phi;\overline{ \mu},\overline{\sigma})\prod_{k=1}^{N}\mathcal{Q}(A^{(k)};\gamma^{(k)},\delta^ {(k)}).\]  
+
+where \(a^{(k)}_{jr}\sim Gamma(\gamma^{(k)}_{jr},\delta^{(k)}_{jr})\)and
+ \(\Phi_{I}\sim Bernoulli(S(\zeta))~{}\text{for}~{}\zeta\sim Normal(\overline{\mu },\overline{\sigma})\). The goal
+ is to choose a member \(q^{*}\)of the variational family variational distributions which minimizes the Kullback-Leibler (KL) divergence of the exact posterior from \(\mathcal{Q}\): 
+
+(116.1) q∗(Z)=argminq⁢(Z)∈𝒬DK⁢L(q(Z)∥P(Z|𝒳,ℋ)).  
+
+Upon examining the KL divergence, we encounter a significant challenge: it involves the true posterior distribution \(P(Z|\mathcal{X},\mathcal{H})\), which is not known. Nevertheless, we can rewrite the KL divergence
+ as follows: 
+
+(118.1) DK⁢L(q(Z)∥P(Z|𝒳,ℋ)) \[= \int q(Z)\log\left(\frac{q(Z)}{P(Z|\mathcal{X},\mathcal{H})} \right)dZ~{}~{}~{}~{}~{}~{}~{}~{}`\ \[= \int q(Z)\log\left(\frac{q(Z)P(\mathcal{X},\mathcal{H})}{P(Z, \mathcal{X},\mathcal{H})}\right)dZ\ \[= \log\left(P(\mathcal{X},\mathcal{H})\right)\int q(Z)dZ-\int q(Z) \log\left(\frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ~{}~{}~{}~{}~{}~{} ~{}~{}\ \[= \log\left(P(\mathcal{X},\mathcal{H})\right)-\int q(Z)\log\left( \frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ.~{}~{}~{}\]  
+
+(118.1) DK⁢L(q(Z)∥P(Z|𝒳,ℋ)) \[= \int q(Z)\log\left(\frac{q(Z)}{P(Z|\mathcal{X},\mathcal{H})} \right)dZ~{}~{}~{}~{}~{}~{}~{}~{}`\ \[= \int q(Z)\log\left(\frac{q(Z)P(\mathcal{X},\mathcal{H})}{P(Z, \mathcal{X},\mathcal{H})}\right)dZ\ \[= \log\left(P(\mathcal{X},\mathcal{H})\right)\int q(Z)dZ-\int q(Z) \log\left(\frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ~{}~{}~{}~{}~{}~{} ~{}~{}\ \[= \log\left(P(\mathcal{X},\mathcal{H})\right)-\int q(Z)\log\left( \frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ.~{}~{}~{}\]  
+
+(118.1) DK⁢L(q(Z)∥P(Z|𝒳,ℋ)) \[= \int q(Z)\log\left(\frac{q(Z)}{P(Z|\mathcal{X},\mathcal{H})} \right)dZ~{}~{}~{}~{}~{}~{}~{}~{}`\ \[= \int q(Z)\log\left(\frac{q(Z)P(\mathcal{X},\mathcal{H})}{P(Z, \mathcal{X},\mathcal{H})}\right)dZ\ \[= \log\left(P(\mathcal{X},\mathcal{H})\right)\int q(Z)dZ-\int q(Z) \log\left(\frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ~{}~{}~{}~{}~{}~{} ~{}~{}\ \[= \log\left(P(\mathcal{X},\mathcal{H})\right)-\int q(Z)\log\left( \frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ.~{}~{}~{}\]  
+
+(118.1) DK⁢L(q(Z)∥P(Z|𝒳,ℋ)) \[= \int q(Z)\log\left(\frac{q(Z)}{P(Z|\mathcal{X},\mathcal{H})} \right)dZ~{}~{}~{}~{}~{}~{}~{}~{}`\ \[= \int q(Z)\log\left(\frac{q(Z)P(\mathcal{X},\mathcal{H})}{P(Z, \mathcal{X},\mathcal{H})}\right)dZ\ \[= \log\left(P(\mathcal{X},\mathcal{H})\right)\int q(Z)dZ-\int q(Z) \log\left(\frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ~{}~{}~{}~{}~{}~{} ~{}~{}\ \[= \log\left(P(\mathcal{X},\mathcal{H})\right)-\int q(Z)\log\left( \frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ.~{}~{}~{}\]  

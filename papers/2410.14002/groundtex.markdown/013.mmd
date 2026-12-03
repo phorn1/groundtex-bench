@@ -1,0 +1,21 @@
+## A Decomposition of total sum of squares of predictive deviations
+
+Since
+
+$$\begin{aligned}\tilde{y}_i - \bar{\tilde{y}} &= \left( \left( \tilde{y}_i - \mu(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right) - \frac{1}{n} \sum_{j=1}^{n} \left( \tilde{y}_j - \mu(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right) \right) \\ &+ \left( \mu(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \mu(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right)\\ &= \left( \tilde{e}_i(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }) \right) \\ &+ \left( \mu(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \mu(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right),\end{aligned}$$
+
+we have
+
+$$\begin{aligned}\sum_{i=1}^{n} \left( \tilde{y}_i - \bar{\tilde{y}} \right)^2 &= \sum_{i=1}^{n} \left( \tilde{e}_i(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right)^2 \\ &+ \sum_{i=1}^{n} \left( \mu(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \mu(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right)^2 \\ &+ 2 \sum_{i=1}^{n} \left( \tilde{e}_i(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }) \right) \left( \mu(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \mu(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right).\end{aligned}$$
+
+The fact that
+
+$$\mathbb{E} \left[ \tilde{y}_i \big| \mathbf{y} , \mathbf{X} , \tilde{\mathbf{b} }, \boldsymbol{\theta} \right] = \mathbb{E} \left[ \tilde{y}_i \big| \mathbf{x} _i,\boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} \right] = \mu(\mathbf{x} _i,\boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} )$$
+
+and hence
+
+$$\mathbb{E} \left[ \tilde{e}_i(\mathbf{x} _i,\boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \big| \mathbf{y} , \mathbf{X} ,\tilde{\mathbf{b} }, \boldsymbol{\theta} \right] = 0$$
+
+implies that
+
+$$\begin{aligned}\mathbb{E} & \left[ \left( \tilde{e}_i(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right) \left( \mu(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \mu(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right) \big| \mathbf{y} , \mathbf{X} , , \tilde{\mathbf{b} }, \boldsymbol{\theta} \right] \\ &= \left( \mu(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \mu(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right) \mathbb{E} \left[ \left( \tilde{e}_i(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) \right) \big| \mathbf{X} , \tilde{\mathbf{b} }, \boldsymbol{\theta} \right] \\ &= 0.\end{aligned}$$

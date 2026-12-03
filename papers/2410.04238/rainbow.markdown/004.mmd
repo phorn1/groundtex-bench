@@ -1,0 +1,25 @@
+**2.1** 
+
+• 
+
+• 
+
+figuring out its solution to the problem at hand. What changed in 2006 was the discovery of learning techniques in so-called deep neural networks (13). 
+
+ML methods have to be adapted according to the area of application and it is necessary to incorporate the knowledge of experts to improve the accuracy and reliability of the predictions (14). Below are some of the ML methods that can be applied to predict the reliability of a complex system with multiple components and possible correlations between them. 
+
+To formalize the reliability prediction problem, let us define a set of random variables representing the components of the system and its operational status. Let \(\textbf{X}=(X_{1},\ldots,X_{p})\)where \(X_{k}\) is a random variable representing the level of performance of the \(k\)-th component of the system. We assume that \(X_{k}\in[0,1]\),
+ \(k=1,\ldots,p\) and let \(Y\) be a binary random variable taking value 1 where the system is working and 0 otherwise. 
+
+Let \(\{\textbf{X},Y\}\) be the observed data where **X** is a matrix of dimension \(n\times p\). Each row of the matrix is a configuration of the components states of system \(i\), with \(i=1,2,\ldots,n\). \(Y\) is the \(n\)-dimensional vector of all systems of the sample. The objective is to predict whether the system is operational given the state of the components. In the following, we describe the basic elements of some ML methods that we will apply in our numerical analysis in Section 4. 
+
+### Artificial Neural Networks 
+
+Artificial neural networks (ANN) are ML algorithms that simulate the learning mechanisms of biological organisms (15). The application of neural networks in reliability estimation is based on their ability to model complex relationships between input data (e.g. historical failure data or operating conditions) and output results (such as failure probability, remaining useful life, etc.). Neural networks significantly improve the ability to anticipate failures, optimize maintenance, and ensure reliability in complex systems, especially in industries where the cost of a failure can be high (16). 
+
+ANNs are made up of units called neurons, which are interconnected in a structure consisting of at least two layers: an input layer and an output layer. In the case of having a hidden layer, it must have at least one hidden layer. The input layer receives the data (relevant features such as operating conditions, runtime, sensor variables, etc.), while the hidden layers process the information in an intermediate manner. Each neuron in these layers performs a mathematical transformation based on the learned weights and biases. Finally, the output layer produces the reliability estimate, such as the probability of failure or the remaining lifetime. Each neuron takes a linear combination of the inputs and then applies a nonlinear activation function. This process can be described as follows: \[z_{j}^{(l)}=\sum_{i=1}^{n}w_{ij}^{(l)}x_{i}^{(l-1)}+b_{j}^{(l)}\]  where: 
+
+\(z_{j}^{(l)}\)is the value of neuron \(j\) in layer \(l\). 
+
+\(w_{ij}^{(l)}\)is the weight connecting neuron \(i\) in the previous layer \(l-1\)to neuron
+ \(j\) in the current layer \(l\). 

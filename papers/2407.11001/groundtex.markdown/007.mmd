@@ -1,0 +1,13 @@
+![](image)
+
+Figure 5: An example of a learning system with GenAISys: Data is taken from the environment and it is used to first pre-train a DE (the first dotted subsystem) and subsequently a GeM is fine-tuned (the second dotted subsystem). Eventually, both trained subsystems are used for inference (the dashed subsystem).
+
+The problem with fine-tuning DEs and/or GeMs lies in their size. Ideally, fine-tuning should be quick and cheap but it is hard to achieve if we deal with models with billions of weights. A possible solution is to use one of the techniques known as Parameter-Efficient Fine-Tuning methods (PEFT) Mangrulkar et al. (2022) like Low-Rank Adaptation (LoRA) Hu et al. (2021). The general idea lies in adding low-rank matrices to frozen pre-trained weights and fine-tuning only these low-rank matrices. As a result, after applying LoRA, the additional overhead is at a level of $1-5\%$ of the original number of weights.
+
+### 3.4 Examples of GenAISys
+
+Following the general scheme for GenAISys in Figure 4, we can indicate how currently used Generative AI approaches fit this scheme. We focus on Large Vision Models and a specific LLM-based solution for reliable text generation. There are other examples and we present an arbitrary subset of those, however, we believe they properly present the ideas presented in this paper.
+
+#### 3.4.1 RAGs
+
+The main drawback of decoder-based LLMs is hallucinating when a prompt takes the model away from its "comfort zone" (i.e., from regions where training data lie in the representation space). This could be fixed to some degree with proper fine-tuning, however, LLMs tend to make up or skip some facts. Since their responses are typically very colorful with distinctive and unusual wording, human beings can miss some deficiencies and false statements. In many applications, there is no place for fake news or, in general, outcomes cannot be untrustworthy. For instance, in health-related situations like medicine, drug discovery, or manufacturing (e.g., diagnostics), there is no space for made-up facts. Therefore, even though generative LLMs are so popular, they do not pose a possible solution due to their high risk of hallucinating.

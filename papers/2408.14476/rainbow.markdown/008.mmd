@@ -1,0 +1,20 @@
+## New paradigm: two bracket case 
+
+Let us extend the analysis of the previous section to the piecewise linear tax with two brackets, that is, with the tax function (3). 
+
+Recall that the budget constraint yields the value for \(\alpha\) given by (5) and (6). To calculate the variance \(\sigma_{u}^{2}\)of the utility, we again take into account that it does not depend on \(\alpha\). 
+
+In case \(\beta_{1}\leq\beta_{2}\) we have: 
+
+\[\sigma_{u}^{2}=\int_{0}^{n_{3}}\frac{1}{4}\beta_{1}^{4}n^{4}f(n)dn+\int_{n_{3} }^{\infty}[\frac{1}{2}\beta_{2}^{2}n^{2}-y_{1}(\beta_{2}-\beta_{1})]^{2}f(n)dn -(U-\alpha)^{2},\]  \[U=\alpha+\int_{0}^{n_{3}}\frac{1}{2}\beta_{1}^{2}n^{2}f(n)dn+\int_{n_{3}}^{ \infty}[\frac{1}{2}\beta_{2}^{2}n^{2}-y_{1}(\beta_{2}-\beta_{1})]f(n)dn\]  \[=\int_{0}^{n_{3}}\frac{1}{2}(\beta_{1}-\frac{1}{2}\beta_{1}^{2})n^{2}f(n)dn+ \int_{n_{3}}^{\infty}(\beta_{2}-\frac{1}{2}\beta_{2}^{2})n^{2}f(n)dn,\]  where \(\alpha\) is given by the formula (5). And in case \(\beta_{1}\geq\beta_{2}\) we have: 
+
+\[\sigma_{u}^{2}=\int_{0}^{n_{1}}\frac{1}{4}\beta_{1}^{4}n^{4}f(n)dn+\int_{n_{1} }^{n_{2}}\left[\beta_{1}y_{1}-\frac{y_{1}^{2}}{2n^{2}}\right]^{2}f(n)dn\]  \[+\int_{n_{2}}^{\infty}[\frac{1}{2}\beta_{2}^{2}n^{2}-y_{1}(\beta_{2}-\beta_{1} )]^{2}f(n)dn-(U-\alpha)^{2},\]  \[U=\alpha+\int_{0}^{n_{1}}\frac{1}{2}\beta_{1}^{2}n^{2}f(n)dn+\int_{n_{1}}^{n_{ 2}}\left[\beta_{1}y_{1}-\frac{y_{1}^{2}}{2n^{2}}\right]f(n)dn+\int_{n_{2}}^{ \infty}[\frac{1}{2}\beta_{2}^{2}n^{2}-y_{1}(\beta_{2}-\beta_{1})]f(n)dn\]  \[=\int_{0}^{n_{1}}(\beta_{1}-\frac{1}{2}\beta_{1}^{2})n^{2}f(n)dn\]  \[+\int_{n_{1}}^{n_{2}}(y_{1}-\frac{y_{1}^{2}}{2n^{2}})f(n)dn+\int_{n_{2}}^{ \infty}(\beta_{2}-\frac{1}{2}\beta_{2}^{2})n^{2}f(n)dn,\]  where \(\alpha\) is given by the formula (6). As in the previous section the standard problems with two criteria is either maximise \(U\)given \(\sigma_{u}\) or minimise \(\sigma_{u}\) given \(U\). Both can be achieved by the analysis of the Lagrange function \(V=U-c\sigma_{u}\). 
+
+As we mentioned in introduction, analytic solution is not easy here and shall perform numeric calculations assuming that \(N\)is uniformly distributed over
+ \([0,10]\), that is,
+ \(f(n)=0.1\)for
+ \(n\in[0,10]\)and
+ \(f(n)=0\)otherwise. It is worth noting that governments rarely
+ use fractional interest rates, so the precision suggested below will satisfy the necessary practical accuracy. 
+
+In this analysis, we have pairs of \(\beta_{1}\) and \(\beta_{2}\) values ranging from 0.01 to 1.00 with a step size of 0.01. In addition to the tax rate parameters, the model incorporates the breakpoint parameter \(y_{1}\), which varies from 0.01 to 0.1 with a step size of 0.01. Consequently, the grid size is 10 x 100 x 100. 

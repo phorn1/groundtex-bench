@@ -1,0 +1,48 @@
+models have also been proposed in the market microstructure literature. Section 3.4 examines the stochastic optimal control problems (2) within the framework of a Hawkes model for price dynamics. Section 3.5 proposes an extension with Z-Hawkes processes following a microstructural model proposed in [10].
+
+## 3.2 Introducing stochastic volatility and jumps through the Heston-Bates model
+
+### 3.2.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+In this section, we consider for the price process \((S_t)_{t\in\mathbb{R}_+}\) the following model:
+
+\(\left\{\begin{array}{ c }
+dS_t=\mu S_tdt+\sqrt{\nu_t}S_tdW_t^S+S_t\int_{\eta\in\mathbb{R}}\eta\bar{J}(dt,d\eta) \\
+d\nu_t=k(\bar{\nu}-\nu_t)dt+\sqrt{\nu_t}\xi dW_t^\nu
+\end{array}\right.\)
+
+where:
+
+• \(\mu\in\mathbb{R}\) is a known deterministic drift;
+
+• \((\nu_t)_{t\in\mathbb{R}_+}\) is the instantaneous variance process with values in R<sub>+</sub>;
+
+• \(\bar{J}\) is a marked point process with constant-in-time kernel \(\bar{\lambda}\zeta(d\eta)\) where \(\bar{\lambda}\) is the rate of jumps and \(\zeta\) the probability measure of jump sizes in relative value (assumed to be such that \(\int_{\eta\in\mathbb{R}}\eta\zeta(d\eta)=0\));
+
+• _k\>_0 is the rate of mean reversion of the instantaneous variance;
+
+• \(\xi>0\) measures the stochasticity of the instantaneous variance process;
+
+• \(\bar{\nu}>0\) is the long-term instantaneous variance;
+
+• \(\left(W_t^S,W_t^\nu\right)_{t\in\mathbb{R}_+}\) is a 2-dimensional standard Brownian motion independent of \(\bar{J}\) with \(d\langle W^S,W^\nu\rangle_t=\rho dt\) for \(\rho\in[-1,1]\).
+
+In this framework, it is interesting to introduce \(Y_t=(q_t^1-q_0^1)S_t\). We have indeed that \((Y_t,\nu_t)_{t\in\mathbb{R}_+}\) is Markovian since
+
+\(dY_t=\mu Y_tdt+\sqrt{\nu_t}Y_tdW_t^S+Y_t\int_{\eta\in\mathbb{R}}\eta\bar{J}(dt,d\eta)+\int_{z\in\mathbb{R}_+^*}z\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right)\)
+
+and (2) writes
+
+\(sup_{\left(\delta^{0,1},\delta^{1,0}\right)\in\mathcal{A}}\mathbb{E}\big[\int_0^T\big\{\int_{z\in\mathbb{R}_+^*}\big(z\delta^{0,1}(t,z)\Lambda^{0,1}(z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)\Lambda^{1,0}(z,\delta^{1,0}(t,z))\big)m(dz)\big\}dt\)<br>
+\(+\int_0^T\mu Y_tdt-\frac{\gamma}{2}\int_0^T\left(\nu_t+\bar{\lambda}\bar{\eta}^2\right)Y_t^2dt\big],\)(3)
+
+where \(\bar{\eta}=\left(\int_{\eta\in\mathbb{R}}\eta^2\zeta(d\eta)\right)^\frac{1}{2}\).
+
+For a given \(\gamma\), we associate with (3) a value function \(\theta:[0,T]\times\mathbb{R}\times\mathbb{R}_+\rightarrow\mathbb{R}\) and the following Hamilton- Jacobi-Bellman equation:
+
+\(\left\{\begin{array}{ c }
+0=\partial_t\theta(t,y,\nu)+\mu y\left(1+\partial_y\theta(t,y,\nu)\right)-\frac{\gamma}{2}\left(\nu+\bar{\lambda}\bar{\eta}^2\right)y^2+\frac{1}{2}\nu y^2\partial_{yy}^2\theta(t,y,\nu) \\
+\theta(T,y,\nu)=0,
+\end{array}\right.\) (4)
+
+6

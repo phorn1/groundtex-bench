@@ -1,0 +1,21 @@
+the causal effects are defined as functions of the two potential outcomes. While it is possible to define the causal effect in many ways, we are particularly interested in the GATE. Generally, the CATE can be defined as
+
+$$\tau(x):=\mathds{E} [Y_i(1)-Y_i(0) \mid X_i = x].$$
+
+In this paper, we assume that the heterogeneity of the treatment effect is induced by a latent group structure of the observation. Conditional to the subject-specific group label indicator $G_i$, which in practice is never observed and will be estimated, the GATE causal estimand for group $g$ is defined as
+
+$$\tau_g:=\mathds{E} [Y_i(1)-Y_i(0) \mid G_i=g].$$
+
+As a specific case of CATE, GATE depends on subsets of the covariates space $\mathcal{X}$. The group treatment effect is used to investigate and quantify the heterogeneity in the causal effects. Its estimation is useful to analyze how the effects of the treatment vary among different groups of the population.
+
+A key goal of our proposed method is to identify the covariates $X_i$ that play a key role in the characterization of the population groups that lead to heterogeneous treatment effects.
+
+As customary in causal inference, to identify a causal effect from the observed data, we have to make the following assumptions (Rubin, 1980).
+
+*Assumption 1: Stable Unit Treatment Value Assumption (SUTVA*).
+
+$$\begin{aligned} (i) \:\:\: &Y_i(T_i) = Y_i, \quad\mbox{for $i =1,\dots, n$};\\ (ii) \:\:\: &Y_i(T_1, T_2, \cdots, T_i, \cdots, T_{n}) = Y_i(T_i) \quad\mbox{for $i =1,\dots, n$}. \end{aligned}$$
+
+SUTVA enforces that each unit’s outcome is a function of its treatment only. This is a combination of (i) consistency (no different versions of the treatment levels assigned to each unit) and (ii) no interference assumption (among the units) (Rubin, 1986).
+
+*Assumption 2: Strong Ignorability*. Given the observed covariate vector $x_i$, the treatment assign

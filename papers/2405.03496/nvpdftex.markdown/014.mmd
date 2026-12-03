@@ -1,0 +1,35 @@
+For a given \(\gamma\), we associate with (27) a value function \(\theta:[0,T]\times\mathbb{R}\times\mathbb{R}_+^*\times\mathbb{R}\rightarrow\mathbb{R}\) and the following Hamilton-Jacobi-Bellman equation:
+
+\(\left\{\begin{array}{ c }
+0=\partial_t\theta(t,y,h,\xi)-\frac{\gamma}{2}(\lambda_\infty+h+\xi^2)\bar{\eta}^2y^2-\kappa h\partial_h\theta(t,y,h,\xi)-\omega\xi\partial_\xi\theta(t,y,h,\xi) \\
+\theta(T,y,\lambda)=0,
+\end{array}\right.\) (28)
+
+where _H_<sup>0_,_1</sup> and _H_<sup>1_,_0</sup> are defined as above.
+
+Using the same ideas as in [20] and with the same notations as above, we find that the optimal markups are given by
+
+\(\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t-},h_{t-},\xi_{t-})-\theta(t,Y_{t-}-z,h_{t-},\xi_{t-})}{z}\right)\)(29)
+
+and
+
+\(\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t-},h_{t-},\xi_{t-})-\theta(t,Y_{t-}+z,h_{t-},\xi_{t-})}{z}\right).\)(30)
+
+## 3.5.2 Discussion and numerical methods
+
+Under the specified dynamics for the price, computing the optimal markups largely entails solving the partial integro-differential equation (28) to determine the value function \(\theta\), which is dependent on time and three state variables: the spread to Hodl _y_, and the intensity drivers _h_ and \(\xi\).<sup>11</sup> Due to its high dimensionality, this equation poses significant challenges for numerical solutions. However, the dimensionality can be reduced by one using the quadratic Hamiltonian approximation technique, though this approach still results in more complex equations compared to those found in stochastic volatility models. Let us indeed define \(\check{\theta}\) as the approximation of \(\theta\) associated with the functions
+
+\(\check{H}^{0,1}:(z,p)\mapsto\alpha_0^{0,1}(z)+\alpha_1^{0,1}(z)p+\frac{1}{2}\alpha_2^{0,1}(z)p^2\text{and}\check{H}^{1,0}:(z,p)\mapsto\alpha_0^{1,0}(z)+\alpha_1^{1,0}(z)p+\frac{1}{2}\alpha_2^{1,0}(z)p^2.\)
+
+\(\check{\theta}\) then solves
+
+\(\left\{\begin{array}{ c }
+0=\partial_t\check{\theta}(t,y,h,\xi)-\frac{\gamma}{2}(\lambda_\infty+h+\xi^2)\bar{\eta}^2y^2-\kappa h\partial_h\check{\theta}(t,y,h,\xi)-\omega\xi\partial_\xi\check{\theta}(t,y,h,\xi) \\
+\check{\theta}(T,y,h,\xi)=0.
+\end{array}\right.\) (31)
+
+As above, Eq. (31) has a quadratic solution of the form \(\check{\theta}(t,y,h,\xi)=-A(t,h,\xi)y^2-B(t,h,\xi)y-C(t,h,\xi)\), where \((t,h,\xi)\mapsto A(t,h,\xi)\in\mathbb{R}\), \((t,h,\xi)\mapsto B(t,h,\xi)\in\mathbb{R}\) and \((t,h,\xi)\mapsto C(t,h,\xi)\in\mathbb{R}\) solve a system of PDEs with nonlocal terms. As the value of _C_ is irrelevant for what follows, we only report the equations for _A_ and _B_:
+
+<sup>11</sup>Similar to the intensity in the classical Hawkes model, _h_ and \(\xi\) can be regarded as observable variables.
+
+14

@@ -1,0 +1,83 @@
+
+where $h_n(w) = \big(\big(\crfun^n_t(z^n_{\leq t}) - w\big)^{+}\big)^{\beta_t}$ converges continuously towards $h(w) = \big(\big(\crfun_t(z_{\leq t}) - w\big)^{+}\big)^{\beta_t}$. Moreover, since 
+
+
+$$
+|h_n(w)| \leq \bigg(\sup_n(\crfun^n_t(z^n_{\leq t})) + |w|\bigg)^{\beta_t}, \quad \sup_n(\crfun^n_t(z^n_{\leq t})) < \infty,
+$$
+
+
+and $\beta_t\in (0,1]$, uniform integrability of $\calL\big(h_n\big(\cvfun^n_{t+1}(Z^n_{\leq t+1})\big) \mid Z^n_{\leq t} = z^n_{\leq t}\big)$ follows from {\bf UI($t+1$)}. This means convergence 
+
+
+\begin{align*}\E\Big[h_n\big(\cvfun^n_{t+1}(Z^n_{\leq t+1})\big) \mid Z^n_{\leq t} = z^n_{\leq t}\Big]
+\to \E\Big[h\big(\cvfun_{t+1}(Z_{\leq t+1})\big) \mid Z_{\leq t} = z_{\leq t}\Big]
+\end{align*}
+
+
+which implies {\bf CC($t$)} and the proof of the induction step is complete. 
+
+Finally, the proof of the convergence $\lim_{n\to\infty}\cvfun^n_0=\cvfun_0$ follows by arguments analogous to those in the proof of Theorem \ref{thm:convergentvaluations} assuming \eqref{eq:phialtmapping} and \eqref{eq:phinaltmapping}. 
+
+
+
+Let $W$ be a random variable with quantile function $F^{-1}(p)=\min\{x\in\R:F_{W}(x)\geq p\}$. If $\mu\in\calP([0,1])'$, then there exists $c\in (0,\infty)$ such that 
+
+
+\begin{align*}
+\Big |\int F^{-1}_{W}(p)\mu(dp) \Big | \leq c\E[|W|].
+\end{align*}
+
+
+We have the general bounds $l,u$ given by 
+
+
+\begin{align*}
+l=\int F^{-1}_{-|W|}(p)\mu(dp) \leq \int F^{-1}_{W}(p)\mu(dp) \leq \int F^{-1}_{|W|}(p)\mu(dp)=u.
+\end{align*}
+
+
+Moreover, 
+
+
+\begin{align*}
+F^{-1}_{-|W|}(p)=-F^{-1}_{|W|}((1-p)+)=-\lim_{v\downarrow 1-p}F^{-1}_{|W|}(v).
+\end{align*}
+
+
+For any $p\in (0,1)$, 
+
+
+\begin{align*}
+pF^{-1}_{|W|}(1-p)&\leq \int_{1-p}^{1}F^{-1}_{|W|}(v)dv\leq \E[|W|], \\
+pF^{-1}_{-|W|}(p)&\geq \int_{0}^{p}F^{-1}_{-|W|}(v)dv\geq -\E[|W|].
+\end{align*}
+
+
+Consequently, if $\supp(\mu)\subset[a,b]\subset (0,1)$, then 
+
+
+\begin{align*}
+l\geq -\frac{1}{a}\E[|W|], \quad u\leq \frac{1}{1-b}\E[|W|], \quad \Big | \int F^{-1}_{W}(p)\mu(dp)\Big | \leq \max\Big(\frac{1}{a},\frac{1}{1-b}\Big)\E[|W|].
+\end{align*}
+
+
+If $\mu$ has a density bounded by $c'\in (0,\infty)$, then 
+
+
+\begin{align*}
+l\geq -c'\E[|W|], \quad u\leq c'\E[|W|], \quad \Big | \int F^{-1}_{W}(p)\mu(dp)\Big | \leq c'\E[|W|].
+\end{align*}
+
+
+If $\cvfun^n_t$ is given by \eqref{eq:cvfun_ta} and \eqref{eq:cvfun_0a}, then exists $c\in (0,\infty)$ such that 
+
+
+\begin{align*} 
+|\cvfun^n_{0}| \leq c \E[|\cvfun_{1}^n(Z^n_{1})|] \quad \text{and} \quad 
+|\cvfun^n_{t}(z)| \leq c \E[|\cvfun_{t+1}^n(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z]
+\end{align*}
+
+
+for any $z\in\supp(\calL(Z^{n}_{\leq t}))$. 
+

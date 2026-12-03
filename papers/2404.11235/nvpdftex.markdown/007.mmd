@@ -1,0 +1,45 @@
+## 3.1 Distributions
+
+For the regime vector \(\bar{s}_t\) and regime \(\alpha_k\), we define sets
+
+\(S_{t,\alpha_k}:=\big\{u\in\{1,\dots,t\}\big|s_u=\alpha_k,u=1,\dots,t\big\},k=1,\dots,r_\alpha.\) (35)
+
+For \(k=1,\dots,r_\alpha\), the set \(S_{t,\alpha_k}\) consists of indexes of regimes in the regime vector \(\bar{s}_t\) that equal the regime \(\alpha_k\). Let us suppose that \(q_{t,\alpha_k}:=|S_{t,\alpha_k}|\) is a number of regimes in the regime vector \(\bar{s}_t\) that equal the regime \(\alpha_k\) and elements of the set \(S_{t,\alpha_k}\) are given by
+
+\(S_{t,\alpha_k}=\{k_{t,1},\dots,k_{t,q_{t,\alpha_k}}\},k=1,\dots,r_\alpha.\) (36)
+
+Further, we define indexes
+
+\(o_t:=\big\{k\in\{1,\dots,r_\alpha\}\big|s_t=\alpha_k,k=1,\dots,r_\alpha\big\},t=1,\dots,t.\) (37)
+
+The index _o<sub>t</sub>_ represents a position of the regime _s<sub>t</sub>_ in the regime vector \(\alpha\). Let \(\pi_\alpha:=\big(\pi'_{\alpha_1},\dots,\pi'_{\alpha_{r_\alpha}}\big)'\) be an \(([ndr_\alpha]\times 1)\) random coefficient vector, whose sub-vectors are different and which corresponds to the regime vector \(\bar{s}_t\), \(y_{t,\alpha_k}:=\big(y'_{k_{t,1}},\dots,y'_{k_{t,q_{t,\alpha_k}}}\big)'\) be an \(([nq_{t,\alpha_k}]\times 1)\) vector of endogenous variables, corresponding to the regime \(\alpha_k\), and \(\mathsf{Y}_{t,\alpha_k}^\circ:=\big[\mathsf{Y}_{k_{t,1}}:\cdots:\mathsf{Y}_{k_{t,q_{t,\alpha_k}}}\big]\) be a \((d\times q_{t,\alpha_k})\) matrix of exogenous and endogenous variables, corresponding to the regime \(\alpha_k\). By using a \((t\times r_\alpha)\) matrix \(D_\alpha:=[j_{o_1}:\cdots:j_{o_t}]'\) one can revive the vector \(\pi_{\bar{s}_t}:=\text{vec}(\Pi_{\bar{s}_t})\) from the vector \(\pi_\alpha\), that is, \(\pi_{\bar{s}_t}=(D_\alpha\otimes I_{nd})\pi_\alpha\), where _j<sub>o</sub>_ is an \((r_\alpha\times 1)\) unit vector, whose _o_-th element equals one and others zero.
+
+### 3.1.1 Conditional Distributions
+
+It follows from equations (33) and (34) that distributions of the random vectors \(\bar{\xi}_t\) and \(\pi_\alpha\) are obtained by
+
+\(\bar{\xi}_t|\Sigma_\alpha,\bar{s}_t,\mathcal{F}_0\sim\mathcal{N}\big(0,\Sigma_{\bar{s}_t}\big),\) (38)
+
+and
+
+\(\pi_\alpha|\Sigma_\alpha,\alpha,\mathcal{F}_0\sim\mathcal{N}\big(\pi_{0,\alpha},\Sigma_{\pi_\alpha}\big),\) (39)
+
+respectively, where \(\Sigma_{\bar{s}_t}:=\text{diag}\{\Sigma_{s_1},\dots,\Sigma_{s_t}\}\) is an (\([nt]\times[nt]\)) block diagonal matrix, corresponding to the regime vector \(\bar{s}_t\) and \(\Sigma_\alpha:=\big[\Sigma_{\alpha_1}:\cdots:\Sigma_{\alpha_{r_\alpha}}\big]'\) is an \(([nr_\alpha]\times n)\) matrix, \(\pi_{0,\alpha}:=\big(\pi'_{0,\alpha_1},\dots,\pi'_{0,\alpha_{r_\alpha}}\big)'\) is an \(([ndr_\alpha]\times 1)\) prior hyperparameter vector, and \(\Sigma_{\pi_\alpha}:=\text{diag}\big\{\Lambda_{0,\alpha_1}\otimes\Sigma_{\alpha_1},\dots,\Lambda_{0,\alpha_{r_\alpha}}\otimes\Sigma_{\alpha_{r_\alpha}}\big\}\) is an \(([ndr_\alpha]\times[ndr_\alpha])\) block diagonal matrix, all of which correspond to the duplication removed regime vector \(\alpha\). A connection between the random matrices \(\Sigma_{\bar{s}_t}\) and \(\Sigma_\alpha\) is
+
+\(\Sigma_{\bar{s}_t}=\text{diag}\big\{\big((D_\alpha\otimes I_n)\Sigma_\alpha\big)_1,\dots,\big((D_\alpha\otimes I_n)\Sigma_\alpha\big)_t\big\},\) (40)
+
+where the matrix \(\big((D_\alpha\otimes I_n)\Sigma_\alpha\big)_j\) equals _j_-th block matrix of the matrix \((D_\alpha\otimes I_n)\Sigma_\alpha\). On the other hand, by following Battulga (2024b), a distribution of \(([nT]\times 1)\) the random vector \(y=(y'_1,\dots,y'_T)'\) is given by
+
+\(y\big|\pi_\hat{s},\Sigma_\hat{s},s,\mathcal{F}_0\sim\mathcal{N}\big(\Psi_s^{-1}\varphi_s,\Psi_s^{-1}\Sigma_s(\Psi_s^{-1})'\big),\) (41)
+
+where the matrix \(\Psi_s\) and the vector \(\delta_s\) are
+
+\(\Psi_s:=\left[\begin{array}{ c c c c c c c }
+I_n & 0 & \dots & 0 & \dots & 0 & 0 \\
+-A_{1,s_2} & I_n & \dots & 0 & \dots & 0 & 0 \\
+\vdots & \vdots & \dots & \vdots & \dots & \vdots & \vdots \\
+0 & 0 & \dots & -A_{p-1,s_{T-1}} & \dots & I_n & 0 \\
+0 & 0 & \dots & -A_{p,s_T} & \dots & -A_{1,s_T} & I_n
+\end{array}\right]\) (42)
+
+7

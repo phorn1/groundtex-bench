@@ -1,0 +1,89 @@
+By the change of variables given by the mapping $(I+\psi)$, and denoted
+$\tilde{u}(\xi):=u(\xi+\psi(\xi))$, we obtain the bilinear form $\mathcal{B}_{s}^{\psi}$
+on $\mathcal{H}_{0}^{s}(\Omega)$ defined in the following formula:
+
+\begin{multline}
+\mathcal{E}_{s}^{\Omega_{\psi}}(u,v)=\frac{1}{2}\int_{\mathbb{R}^{n}}\int_{\mathbb{R}^{n}}\frac{(u(x)-u(y))(v(x)-v(y))}{|x-y|^{n+2s}}dxdy\\
+=\frac{1}{2}\int_{\mathbb{R}^{n}}\int_{\mathbb{R}^{n}}\frac{(\tilde{u}(\xi)-\tilde{u}(\eta))(\tilde{v}(\xi)-\tilde{v}(\eta))}{|\xi-\eta+\psi(\xi)-\psi(\eta)|^{n+2s}}J_{\psi}(\xi)J_{\psi}(\eta)d\xi d\eta\\
+=:\frac{1}{2}\mathcal{B}_{s}^{\psi}(\tilde{u},\tilde{v}).
+\end{multline}
+
+
+Here $\tilde{u},\tilde{v}\in\mathcal{H}_{0}^{s}(\Omega)$ and $u,v\in\mathcal{H}_{0}^{s}(\Omega_{\psi})$.
+Notice that $\mathcal{B}_{s}^{0}(\tilde{u},\tilde{v})=\mathcal{E}_{s}^{\Omega}(\tilde{u},\tilde{v})$.
+
+To simplify notation, we define the map
+
+
+\begin{align*}
+\gamma_{\psi} & :\mathcal{H}_{0}^{s}(\Omega_{\psi})\rightarrow\mathcal{H}_{0}^{s}(\Omega);\\
+\gamma_{\psi}(u) & :=\tilde{u}(\xi)=u(\xi+\psi(\xi)).
+\end{align*}
+
+
+We recall that the map $\gamma_{\psi}$ is invertible since $\|\psi\|_{C^{1}}$
+is small. 
+
+As before, given a bounded domain $D$, we consider the embedding
+$i:\mathcal{H}_{0}^{s}(D)\rightarrow L^{2}(D)$ and its adjoint operator
+$i^{*}$ with respect to the scalar product $\mathcal{E}_{s}^{D}$.
+Again, the composition $E_{D}:=(i^{*}\circ i)_{D}:\mathcal{H}_{0}^{s}(D)\rightarrow\mathcal{H}_{0}^{s}(D)$
+is a selfadjoint compact operator and
+
+
+\begin{equation}
+\mathcal{E}_{s}^{D}\left(E_{D}u,v\right)=\int_{D}uv.\label{eq:ii*-0}
+\end{equation}
+
+
+In addition, if $\varphi_{k}\in\mathcal{H}_{0}^{s}(D)$ is an eigenfunction
+of the fractional Laplacian with eigenvalue $\lambda_{k}$, then it
+is also an eigenfunction of $E_{D}=(i^{*}\circ i)_{D}$ with eigenvalue
+$\mu_{k}:=1/\lambda_{k}$.
+
+Now, on $\Omega_{\psi}$, we consider $E_{\psi}:=E_{\Omega_{\psi}}$
+and we recast (\ref{eq:ii*}) as 
+
+
+\[
+\mathcal{B}_{s}^{\psi}(\gamma_{\psi}E_{\psi}u,\tilde{v})=\mathcal{E}_{s}^{\Omega_{\psi}}\left(E_{\psi}u,v\right)=\int_{\Omega_{\psi}}uv=\int_{\Omega}\tilde{u}\tilde{v}J_{\psi},
+\]
+
+
+and, set 
+
+
+\[
+T_{\psi}=\gamma_{\psi}E_{\psi}\gamma_{\psi}^{-1}\tilde{u},
+\]
+
+
+we have, for $\tilde{u},\tilde{v}\in\mathcal{H}_{0}^{s}(\Omega)$
+
+
+\[
+\mathcal{B}_{s}^{\psi}(T_{\psi}\tilde{u},\tilde{v})=\int_{\Omega}\tilde{u}\tilde{v}J_{\psi}.
+\]
+
+
+We want to apply Theorem \ref{thm:astratto-1} to the selfadjoint
+compact operator $T_{\psi}:\mathcal{H}_{0}^{s}(\Omega)\rightarrow\mathcal{H}_{0}^{s}(\Omega)$.
+
+One has, by direct computation, that
+
+
+\begin{equation}
+\left(\mathcal{B}_{s}^{\psi}\right)'(0)[\psi](T_{0}\tilde{u},\tilde{v})+\mathcal{B}_{s}^{0}(T_{\psi}'(0)[\psi]\tilde{u},\tilde{v})=\int_{\Omega}\tilde{u}\tilde{v}\mathrm{div}\psi.\label{eq:calBprim}
+\end{equation}
+
+
+At this point, we use the results of \cite[Lemma 15 and Corollary 16]{FGMP}
+(see also \cite[Thm 1.3]{DFW}), to obtain that, if $\varphi_{i},\varphi_{j}\in\mathcal{H}_{0}^{s}(\Omega)$
+are two eigenfunctions with the same eigenvalue $\lambda_{0}$ for
+the fractional laplacian (in other words, such that $T_{0}\varphi_{i}=\frac{1}{\lambda_{0}}\varphi_{i}$,
+and $T_{0}\varphi_{j}=\frac{1}{\lambda_{0}}\varphi_{j}$), it holds
+
+
+\[
+\left(\mathcal{B}_{s}^{\psi}\right)'(0)[\psi](T_{0}\varphi_{i},\varphi_{j})=-\frac{\Gamma^{2}(1+s)}{\lambda_{0}}\int_{\partial\Omega}\frac{\varphi_{i}}{\delta^{s}}\frac{\varphi_{j}}{\delta^{s}}\,\psi\cdot N\,d\sigma+\int_{\Omega}\varphi_{i}\varphi_{j}\mathrm{div}(\psi)dx
+\]

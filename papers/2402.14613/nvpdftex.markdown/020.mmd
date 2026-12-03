@@ -1,0 +1,47 @@
+20 LUKAS KÖLSCH, LUCAS KROMPHOLZ, AND GOHAR KYUREGHYAN
+
+**Theorem 4.5.** _Let_ \((\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)\)_, where_ gcd(_m,n_)=1_. Then_ \(\phi(\alpha,\beta)\) _is normal if and only if the staircase-polynomial is relatively prime to X<sup>mn</sup>_-1_._
+
+We now consider the special case of \(\phi(\alpha,\beta)=\alpha^{q^k}\beta\pm\alpha\beta^{q^\ell}\). These \(\phi\)-products satisfy conjugate cancellation for normal elements by Theorem 4.1 as we can express \(\phi\) by \(\phi(X,Y)=u_1(X)v_1(Y)+u_2(X)v_2(Y)\) with _u_<sub>2</sub>(_X_)=_X_ and _v_<sub>1</sub>(_Y_)=_Y_ . Note that for certain choices of _q,k,l_ these \(\phi\)-products are actually the multiplication of a semifield, called the generalized twisted fields [1].
+
+**Theorem 4.6.** _Let_ \((\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)\) _where_ gcd(_m,n_)=1_. Then_ \(\alpha^{q^k}\beta+\alpha\beta^{q^\ell}\) _is normal over_ F_<sub>q</sub> if and only if q is odd and one of the properties holds:_
+
+(i) _m,n are odd_
+
+(ii) _m is even with_ \(\nu_2(m)\unknown\nu_2(k)\)
+
+(iii) _n is even with_ \(\nu_2(n)\unknown\nu_2(\ell)\)
+
+_Proof._ The staircase polynomial of \(X^{q^k}Y+XY^{q^\ell}\) is given by _X<sup>s</sup>_+_X<sup>t</sup>_ for some integers _s,t_. In particular, _s_ and _t_ are uniquely determined by the Chinese remainder theorem as
+
+\(s=kn\overline{n}\)<br>
+\(t=\ell m\overline{m}\)
+
+where <o>_n_</o> is the least positive residue of the inverse of _n_ modulo _m_; and similarly <o>_m_</o> is the least positive residue of the inverse of _m_ modulo _n_.
+
+We immediately see that if _q_ is even then 1 is a root of both _X<sup>mn</sup>_-1 and _X<sup>s</sup>_+_X<sup>t</sup>_, and Theorem 4.5 gives the result.
+
+So assume that _q_ is odd. To calculate gcd(_X<sup>mn</sup>_-1_,X<sup>s</sup>_+_X<sup>t</sup>_) we may assume _s\<t_. The case _s\>t_ can be done in the same way. Because _X<sup>mn</sup>_-1 has no root in 0, we have gcd(_X<sup>mn</sup>_-1_,X<sup>s</sup>_+_X<sup>t</sup>_)=gcd(_X<sup>mn</sup>_-1_,X_<sup>_t_-_s_</sup>+1). We may now use this well known property
+
+\(gcd(X^i-1,X^r+1)=\left\{\begin{array}{ c c }
+X^{gcd(i,r)}+1 & \text{if}\frac{i}{gcd(i,r)}\text{is even} \\
+1 & \text{else.}
+\end{array}\right.\)
+
+We now go over the different possible cases that may arise.
+
+(i) If _m_ and _n_ are odd, it follows that _X<sup>mn</sup>_-1 and _X<sup>s</sup>_+_X<sup>t</sup>_ are coprime.
+
+(ii) If _m_ is even, then so is _t_. Because _m,n_ are coprime it follows that _n_ and <o>_n_</o> are odd. In particular, \(\nu_2(s)=\nu_2(k)\). Therefore, \(\nu_2(t-s)=min\{\nu_2(t),\nu_2(k)\}\) and \(\nu_2(t)\unknown\nu_2(m)\). Observe that
+
+\(\nu_2\left(\frac{mn}{gcd(mn,t-s)}\right)=\nu_2(m)-min\{\nu_2(m),\nu_2(t-s)\}=\nu_2(m)-min\{\nu_2(m),\nu_2(t),\nu_2(k)\}=\nu_2(m)-min\{\nu_2(m),\nu_2(k)\}.\text{(4.2)}\)
+
+From this it follows that (4.2) becomes 0 if and only if \(\nu_2(m)\unknown\nu_2(k)\).
+
+(iii) The case _n_ even is done in the same way as (ii). In particular, \(\nu_2(n)\unknown\nu_2(\ell)\) is equivalent to \(\nu_2\left(\frac{mn}{gcd(mn,t-s)}\right)=0\).
+
+Finally, the application of Theorem 4.5 yields the desired result. □
+
+**Proposition 4.7.** _Let_ \((\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)\) _where_ gcd(_m,n_)=1_. Then_ \(\alpha^{q^k}\beta-\alpha\beta^{q^\ell}\) _is never normal over_ F_<sub>q</sub>._
+
+_Proof._ As in the previous proof we may use that the staircase polynomial of the diamond product is given by _X<sup>s</sup>_-_X<sup>t</sup>_ for some integers _s,t_. Observe that both the staircase polynomial and _X<sup>mn</sup>_-1 have a root at 1. Thus, the staircase polynomial always has a common divisor with _X<sup>mn</sup>_-1. □

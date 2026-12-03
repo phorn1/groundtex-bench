@@ -1,0 +1,39 @@
+\title{Bayesian $D$-Optimal Design of Experiments with Quantitative and Qualitative Responses}
+
+\begin{abstract}
+Systems with both quantitative and qualitative responses are widely encountered in many applications.
+Design of experiment methods are needed when experiments are conducted to study such systems.
+Classic experimental design methods are unsuitable here because they often focus on one type of response.
+In this paper, we develop a Bayesian $D$-optimal design method for experiments with one continuous and one binary response.
+Both noninformative and conjugate informative prior distributions on the unknown parameters are considered. The proposed design criterion has meaningful interpretations regarding the $D$-optimality for the models for both types of responses.
+An efficient point-exchange search algorithm is developed to construct the local $D$-optimal designs for given parameter values.
+Global $D$-optimal designs are obtained by accumulating the frequencies of the design points in local $D$-optimal designs, where the parameters are sampled from the prior distributions.
+The performances of the proposed methods are evaluated through two examples.
+\newline
+KEYWORDS: Bayesian $D$-optimal design, Conjugate prior, Generalized linear model, Multivariate responses, Noninformative prior, Point-exchange.
+\end{abstract}
+
+\section{Introduction}
+
+In many applications, both quantitative and qualitative responses are often collected for evaluating the quality of the system.
+Often, the two types of responses are mutually dependent. 
+We call such a system with both types of quality responses quantitative-qualitative system.
+Such systems are widely encountered in practice \citep{kang2022generative,kang2021auxillary,kang2018bayesian}.
+In \cite{kang2018bayesian}, the authors studied an experiment of the lapping stage of the wafer manufacturing process. 
+The qualitative response is the conformity of the site total indicator reading (STIR) of the wafer, which has two possible outcomes: whether or not the STIR of a wafer is within the tolerance. 
+The quantitative response is the total thickness variation (TTV) of the wafer. 
+\cite{kang2021auxillary} focused on the birth records and examined the mutual dependency of birth weight and preterm birth. 
+The birth weight of an infant is a quantitative outcome and the preterm birth is a binary indicator of whether an infant is born before 36 gestational weeks.
+The two types of outcomes are correlated as an infant is usually underweight if the infant is born preterm. 
+In \cite{kang2022generative}, two case studies of quantitative-qualitative systems from material sciences and gene expressions are illustrated. 
+In the gene expression study, the qualitative response has three possible outcomes: healthy individuals, patients with Crohn's disease, and patients with Ulcerative colitis. 
+
+This work is motivated by a study of an etching process in a wafer manufacturing process.
+In the production of silicon wafers, the silicon ingot is sliced into wafers in fine geometry parameters.
+Inevitably, this step leaves scratches on the wafers' surface.
+An etching process is used to improve the surface finish, during which the wafers are submerged in the container of etchant for chemical reaction.
+The quality of the wafers after etching is measured by two response variables: the total thickness variation of the wafer (TTV) and the binary judgment that whether the wafer has cloudy stains in its appearance.
+The two responses measure the quality from different but connected aspects.
+There is a hidden dependency between the continuous TTV and binary judgment of stains.
+To improve the etching quality, expensive experiments are to be carried out to reveal this hidden dependency and to model the quality-process relationship.
+Therefore, an ideal experimental design for continuous and binary responses should be able to extract such useful information with economic run size.

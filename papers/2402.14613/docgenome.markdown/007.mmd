@@ -1,0 +1,76 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+
+Let $\gcd(m,n) = 1$, $k\geq 1$ be a divisor of $m$ and $\ell \geq 1$ be a divisor of $n$. Further,
+	let $f,g\in\FF_q[X]$ be monic irreducible polynomials with $\deg(f) = m$, $\deg(g) = n$ and
+	 $f = f_0^{(0)}\cdots f_0^{(k-1)} \in \FF_{q^k}[X]$ and $g = g_0^{(0)}\cdots g_0^{(\ell-1)} \in \FF_{q^\ell}[X]$.
+	Then a diamond product $\diamond$ satisfies conjugate cancellation for the zeros of
+	$f$ and $g$ if and only if
+	
+
+\begin{equation}\label{Equ:factorization}
+		f\diamond g = \prod_{\mu=0}^{k-1}\prod_{\nu =0}^{\ell-1} f_0^{(\mu)}\diamond g_0^{(\nu)} \in \FF_{q^{k\ell}}[X],
+	\end{equation}
+
+
+	where the polynomials $f_0^{(\mu)}\diamond g_0^{(\nu)}$ are irreducible in $\FF_{q^{k\ell}}[X]$ and the coefficients of
+	$f_0^{(\mu)}\diamond g_0^{(\nu)}$ generate the field $\FF_{q^{k\ell}}$.
+
+
+ Let $\alpha \in \FF_{q^m}$ with $f_0 = \prod_{i=0}^{(m/k)-1}(X-\alpha^{q^{ki}})$, and
+let $\beta \in \FF_{q^n}$ with $g_0 = \prod_{j=0}^{(n/\ell)-1}(X-\beta^{q^{\ell j}})$.
+Then
+
+
+\[
+f_0 \diamond g_0 = \prod_{i=0}^{(m/k)-1}\prod_{j =0}^{(n/\ell)-1}(X-\alpha^{q^{ki}} \diamond \beta^{q^{\ell j}}).
+\]
+
+
+Since $\gcd(k,\ell)=1$, the polynomials $f_0$ and $g_0$ remain irreducible over the extension field $\FF_{q^{k\ell}}$.
+
+If $\diamond$ satisfies conjugate cancellation, then by \Cref{Thm:General-Brawley-Carlitz}, we have that $f_0 \diamond g_0$ is irreducible over $\FF_{q^{k\ell}}$ and  $f\diamond g$ is irreducible over $\FF_q$. Then \cref{Lma:irred-factor-over-ext-field} implies
+
+
+\[f\diamond g = \prod_{\delta = 0}^{kl-1}(f_0\diamond g_0)^{(\delta)} =
+\prod_{\mu=0}^{k-1}\prod_{\nu =0}^{\ell-1} f_0^{(\mu)}\diamond g_0^{(\nu)},\]
+
+
+since
+
+
+\[(f_0\diamond g_0)^{(\delta)} = f_0^{(\delta)}\diamond g_0^{(\delta)} =
+f_0^{(\mu)}\diamond g_0^{(\nu)},\]
+
+
+with $\mu \equiv \delta{\pmod k}$ and $\nu \equiv \delta{\pmod \ell}$.
+
+To prove the opposite, we use again the Chinese Remainder Theorem
+
+
+\[f\diamond g = \prod_{\mu=0}^{k-1}\prod_{\nu =0}^{\ell-1} f_0^{(\mu)}\diamond g_0^{(\nu)} = \prod_{\delta = 0}^{kl-1}(f_0\diamond g_0)^{(\delta)},\]
+
+
+and then \cref{Lma:irred-factor-over-ext-field} completes the proof.
+
+
+Important special cases of the above result are the case $(k,l)=(1,n)$ or $(k,l)=(m,1)$, which yield the factorization of $f\diamond g$ over
+$\FF_{q^n}$ and $\FF_{q^m}$ respectively. We state here the corresponding statement for $(k,l)=(m,1)$:
+
+
+	Let $f,g\in\FF_q[X]$ be irreducible with $\deg(f) = m$ and $\deg(g) = n$, where $\gcd(m,n) = 1$.
+	Let a diamond product $\diamond$ be defined on the zeroes of $f$ and $g$. Set
+	
+
+\[h = \prod_{j=0}^{n-1}(X-\alpha\diamond\beta^{q^j}).\]
+
+
+	Then $h\in\FF_{q^m}[X]$ and $f\diamond g = \prod_{\mu=0}^{m-1} h^{(\mu)}$. Moreover,
+	$\diamond$ satisfies conjugate cancellation if and only if $h$ is irreducible and
+	its coefficients generate the field $\FF_{q^m}$.
+

@@ -1,0 +1,46 @@
+\subsubsection{Discussion and numerical methods}
+
+Under Stein-Stein dynamics with jumps for the price, computing the optimal markups primarily involves solving the partial integro-differential equation \eqref{eqn:HJBSSJ} to obtain the value function $\theta$. The nature of this equation closely mirrors that of the Heston-Bates case, and the number of state variables remains the same, with the instantaneous volatility $\sigma$ replacing the instantaneous variance $\nu$. Subsequently, one can substitute the current value of $y$ and an estimate of the current value of the instantaneous volatility $\sigma$ (which is not directly observable) into Eqs. \eqref{optquotes01SSJ} and \eqref{optquotes10SSJ} to determine the optimal markups.\\
+
+As with the Heston-Bates model, $\theta$ cannot be found in closed form and must be approximated numerically. The considerations applicable to the Heston-Bates case are also relevant here. In particular, the quadratic Hamiltonian approximation technique introduced in \cite{bergault2018closed} is applicable: we obtain a simpler PDE when approximating the Hamiltonian functions $H^{0,1}$ and $H^{1,0}$ by the quadratic functions
+
+
+$$\check{H}^{0,1}: (z,p) \mapsto  \alpha^{0,1}_0(z) + \alpha^{0,1}_1(z) p + \frac 12 \alpha^{0,1}_2(z) p^2 \quad \textrm{and} \quad \check{H}^{1,0}: (z,p) \mapsto  \alpha^{1,0}_0(z) + \alpha^{1,0}_1(z) p + \frac 12 \alpha^{1,0}_2(z) p^2.$$
+
+Let us introduce $\check \theta$ the approximation of $\theta$ associated with the functions $\check{H}^{0,1}$ and $\check{H}^{1,0}$. $\check \theta$ then solves
+
+
+\begin{equation}
+\begin{cases}
+\!&0 = \partial_t \check \theta(t,y, \sigma) + \mu y \left( 1 + \partial_y \check \theta(t,y, \sigma) \right) - \frac{\gamma}{2} \left(\sigma^2 + 2\bar \lambda \bar \eta^2\right) y^2 + \frac 12 \sigma^2 y^2 \partial^2_{yy} \check \theta(t,y, \sigma)\\
+ \!& \qquad + k(\bar \sigma - \sigma)\partial_\sigma \check \theta(t,y, \sigma) +  \frac 12  \xi^2 \partial^2_{\sigma  \sigma} \check \theta(t,y,  \sigma) + \rho  \sigma y \xi \partial^2_{y \sigma} \check \theta(t,y,  \sigma) \\
+ \!& \qquad +\bar \lambda \int_{\eta \in \mathbb R}(\check\theta(t,y(1+\eta), \nu) - \check\theta(t,y, \nu)) \zeta(d\eta)  \\
+\!& \qquad + \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda^{0,1}\phi^{0,1}(z) \check H^{0,1} \left(z,\frac{\check \theta(t,y, \sigma) -  \check \theta(t,y- z, \sigma) }{z}\right) + z\lambda^{1,0}\phi^{1,0}(z) \check H^{1,0} \left(z,\frac{\check \theta(t,y, \sigma) -  \check \theta(t,y+z, \sigma) }{z}\right) \right)m(dz),\\
+\!&\check \theta(T,y, \sigma) = 0,
+\end{cases}
+\label{eqn:quadHJBSSJ}
+\end{equation}
+
+As in the Heston-Bates case, Eq. \eqref{eqn:quadHJBSSJ} has a solution in the form of a polynomial of degree $2$ in $y$: $\check \theta(t,y, \sigma) = - A(t, \sigma)y^2 -  B(t, \sigma)y - C(t, \sigma)$, where $(t,\sigma) \mapsto A(t,\sigma) \in \mathbb R$, $(t,\sigma) \mapsto B(t,\sigma) \in \mathbb R$ and $(t,\sigma) \mapsto C(t,\sigma) \in \mathbb R$ solve a system of PDEs. As the value of $C$ is irrelevant for what follows, we only report here the equations for $A$ and $B$:
+
+
+\begin{align}\label{PDEsysSSJ}
+\begin{cases}
+\partial_tA(t,\sigma) &= 2A(t,\sigma)^2 \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1}\phi^{0,1}(z)\alpha^{0,1}_2(z) + \lambda^{1,0}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz) - (2\mu + \sigma^2 + \bar \lambda{\bar \eta}^2)A(t,\sigma)\\
+&\qquad - \left( 2\rho \sigma \xi +k(\bar \sigma - \sigma)\right) \partial_\sigma A(t,\sigma) - \frac 12  \xi^2 \partial^2_{\sigma \sigma } A(t,\sigma)  - \frac{\gamma}{2}\left(\sigma^2 + \bar \lambda{\bar \eta}^2\right),\\
+\partial_tB(t,\sigma)  &= \mu \left(1 - B(t,\sigma) \right) -  \left( \rho \sigma \xi +k(\bar \sigma - \sigma)\right) \partial_\sigma B(t,\sigma) - \frac 12 \xi^2 \partial^2_{\sigma \sigma } B(t,\sigma) \\
+&\qquad  + 2A(t,\sigma)\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1}\phi^{0,1}(z)\alpha^{0,1}_1(z) - \lambda^{1,0}\phi^{1,0}(z)\alpha^{1,0}_1(z) \right)m(dz) \\
+&\qquad - 2A(t,\sigma)^2\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z^2 \left(\lambda^{0,1}\phi^{0,1}(z)\alpha^{0,1}_2(z) - \lambda^{1,0}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz)\\
+&\qquad + 2A(t,\sigma)B(t,\sigma)\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1}\phi^{0,1}(z)\alpha^{0,1}_2(z) + \lambda^{1,0}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz)  ,\\
+A(T,\sigma) &= 0,\\
+B(T,\sigma) &= 0.\\
+\end{cases}
+\end{align}
+
+
+The PDE system \eqref{PDEsysSSJ} can be approximated very easily using an implicit scheme. Once $A$ and $B$ are obtained, approximations of the optimal strategies can be computed by replacing $\theta$ by $\check \theta$ in Eqs. \eqref{optquotes01SSJ} and \eqref{optquotes10SSJ}. We thereby obtain 
+
+
+\begin{align}\label{quadoptquotes01SSJ}
+ \check \delta^{0,1*}(t,z) = \bar \delta^{0,1} \Big(z, A(t,\sigma_t) \left(z-2Y_{t-} \right) -B(t,\sigma_t) \Big)
+ \end{align}

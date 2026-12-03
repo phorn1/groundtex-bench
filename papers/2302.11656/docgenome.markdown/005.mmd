@@ -1,0 +1,24 @@
+Let  $i$ be the study unit, with $i\in \{1,\dots,n\}$, and $T_i \in \{0,1\}$ be the binary treatment with observed value $t_i$. According to the Rubin Causal Model \citep{rubin1974estimating}, the potential outcomes for unit $i$ are defined as $\{Y_i(0), Y_i(1)\} \in \R^2$, for $i = 1, \dots, n$. Specifically, $Y_i(0)$ is the outcome when the unit $i$ is assigned to the control group, while $Y_i(1)$ is the outcome when it is assigned to the treatment group. 
+
+In practice, however, for $i=1,\dots,n$, we observe only $y_i \in \R$, that is the realization of the random variable $Y_i$ defined as
+
+
+\begin{equation*}
+    Y_i : = (1-T_i) \cdot Y_i(0) + T_i \cdot Y_i(1).
+\end{equation*}
+
+
+Conversely, we can not observe the realization $y_i^{mis} \in \R$ of the random variable $Y_i^{mis}$ defined as $Y_i^{mis}:= T_i \cdot Y_i(0) + (1-T_i) \cdot Y_i(1)$.
+
+Additionally, we define $\x_i \subseteq \mathcal{X}$ the $p$-dimensional vector of subject-specific background characteristics, covariates, and potential confounders---also called pre-treatment variables. Each vector $\x_i$ can contain both categorical and continuous variables. The tuple $(y_i,t_i,\x_i)$ for $i = 1, \dots, n$ therefore represents the observed quantities. 
+
+Our goal is to estimate the causal effect of the treatment on the outcome on the basis of the potential outcome and the observed covariates $x$. To do so, it is necessary to specify causal effects of interest and the assumptions needed to identify these estimands from real-world data. In particular, the causal effects are defined as functions of the two potential outcomes. While it is possible to define the causal effect in many ways, we are particularly interested in the GATE. Generally, the CATE can be defined as
+
+
+\begin{equation}\label{eq:cate}
+    \tau(x):=\E[Y_i(1)-Y_i(0) \mid X_i = x].
+\end{equation}
+
+
+In this paper, we assume that the heterogeneity of the treatment effect is induced by a latent group structure of the observation.  Conditional to the subject-specific group label indicator  $G_i$, which in practice is never observed and will be estimated, the GATE causal estimand for group $g$ is defined as
+

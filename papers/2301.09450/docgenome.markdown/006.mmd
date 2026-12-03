@@ -1,0 +1,54 @@
+
+Regardless of whether we consider cost-of-capital valuation with or without limited liability, it follows that $\phi_t(aY+\widetilde{Y})=a\phi_t(Y)+\widetilde{Y}$ for $a\in\R_+$ and $\widetilde{Y}\in L^1(\calF_t)$ if the conditional risk measure satisfies $\rho(aY+\widetilde{Y}\mid \calF_t)=a\rho(Y\mid \calF_t)-\widetilde{Y}$. Moreover, $\phi_t$ inherits monotonicity from the conditional risk measure: if $\widetilde{Y}\geq Y$ implies $\rho(Y\mid \calF_t)\geq \rho(\widetilde{Y}\mid \calF_t)$, then $\phi_t(\widetilde{Y})\geq \phi_t(Y)$. 
+
+An alternative to an acceptability criterion based on expected excess return and a cost-of-capital rate is an acceptability criterion saying that a risk averse capital provider provides capital if the payoff resulting from providing capital is preferred, in terms of expected utility, to simply rolling this capital forward by investing it in a riskless bond (or more generally, investing it in the numeraire asset). In this setting, the acceptability criterion \eqref{eq:accr_CoCLL} is replaced by 
+
+
+\begin{align}\label{eq:accr_EULL}
+\E[u_t((R_t-X_{t+1}-V_{t+1})^{+})\mid \calF_t]=u_t(R_t-V_t), 
+\end{align}
+
+    
+where $u_t$ is an increasing and concave (utility) function.  
+Consequently, \eqref{eq:phiCoCLL} is replaced by 
+
+
+\begin{align}\label{eq:phiEULL}
+\phi_t(Y)=\rho(-Y\mid \calF_t)-u_t^{-1}\Big(\E\Big[u_t((\rho(-Y\mid\calF_t)-Y)^{+})\mid\calF_t\Big]\Big).
+\end{align}
+
+
+Also in this case $\phi_t$ inherits monotonicity and the property $\phi_t(Y+\widetilde{Y})=\phi_t(Y)+\widetilde{Y}$, $\widetilde{Y}\in L^1(\calF_t)$, from a monotone and conditionally cash additive conditional risk measure. However, the property $\phi_t(aY+\widetilde{Y})=a\phi_t(Y)+\widetilde{Y}$, $a\in\R_+$, requires that $u_t$ is chosen a power utility function $u_t(x)=\alpha_t x^{\beta_t}$, where $\alpha_t>0$ and $\beta_t\in (0,1]$. In this case, $\phi_t$ in \eqref{eq:phiEULL} takes the form
+
+
+\begin{align}\label{eq:phiPULL}
+\phi_t(Y)=\rho(-Y\mid \calF_t)-\E\Big[\big((\rho(-Y\mid\calF_t)-Y)^{+}\big)^{\beta_t}\mid\calF_t\Big]^{1/\beta_t}.
+\end{align}
+
+ 
+The mappings $\phi_t:L^1(\calF_T)\to L^1(\calF_t)$ given by \eqref{eq:phiCoCnoLL}, \eqref{eq:phiCoCLL} or \eqref{eq:phiPULL} all satisfy $\phi_t(Y+\widetilde{Y})=\phi_t(Y)+\widetilde{Y}$ whenever $\widetilde{Y}\in L^1(\calF_t)$. Therefore, \eqref{eq:VtVal} can be expressed as, with $\circ$ denoting composition, 
+
+
+\begin{align*}
+V_T(X)=0, \quad V_t(X)=\phi_t \circ \dots \circ \phi_{T-1}\bigg(\sum_{s=t+1}^{T}X_s\bigg), \quad t < T.
+\end{align*}
+
+ 
+These properties also hold for the mappings $\phi_t$ in \eqref{eq:phi_esd} with $L^1$ replaced by $L^2$. 
+
+\subsection{Main results}
+
+The main results consist of Theorems \ref{thm:convergentvaluations}, \ref{thm:CondExpVar} and \ref{thm:V0monotonicity}. 
+Theorems \ref{thm:convergentvaluations} and \ref{thm:CondExpVar} presents conditions under which we have convergence for multi-period values (that are typically not computable) to a computable explicit limit. Theorem \ref{thm:V0monotonicity} presents a monotonicity result for the limit expressions in terms of a partial order between filtrations.  
+
+
+Let $X,X^1,X^2,\dots$ be random vectors in $\R^T$ and let $Y,Y^1,Y^2,\dots$ be random vectors in $(\R^d)^T$, $d\in \N$. 
+Suppose that $\calL(X^n,Y^n)\weakly \calL(X,Y)$ as $n\to\infty$, where $\calL(X,Y)$ is Gaussian, and that $(\calL(\Vert X^n\Vert))_{n\in\N}$ is uniformly integrable.  
+Suppose also that, for each $t$ and each convergent sequence $(x^n,y^n)_{\leq t}\to (x,y)_{\leq t}$ with $(x^n,y^n)_{\leq t}\in \supp(\calL((X^n,Y^n)_{\leq t}))$,  
+
+
+\begin{align}
+& \calL\Big((X^n,Y^n) \mid (X^n,Y^n)_{\leq t}=(x^n,y^n)_{\leq t}\Big) \weakly \calL\Big((X,Y) \mid (X,Y)_{\leq t}=(x,y)_{\leq t}\Big) 
+\quad \text{as } n\to\infty \label{eq:contconv}, \\ 
+& \Big(\calL\big(\Vert X^n\Vert \mid (X^n,Y^n)_{\leq t}=(x^n,y^n)_{\leq t}\big)\Big)_{n\in\N} \quad \text{is uniformly integrable}. \label{eq:condxnui} 
+\end{align}

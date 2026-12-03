@@ -1,0 +1,204 @@
+{
+  "markdown": "out/papers/2406.17529/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 2,
+    "wrong_text": 20,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Email addresses (pranab.sarkar@visva-bharati.ac.in, iampratikmajhi@gmail.com, madanpanja2005@yahoo.co.in, binoy123@bsnl.in) appear in the extraction but not on the page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Pratik Majhi and Madan Mohan Panja appear on one line on the page with a single shared affiliation. The extraction splits them into separate blocks and duplicates the Mathematics department affiliation."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author footnote markers (*, †, ‡, §) after the names are missing."
+        }
+      ],
+      "analysis": "The page shows a title, three author groups with affiliations and footnote markers (*, †, ‡, §), and the page number 1. The page shows no email addresses. The extraction adds four email addresses, which are not on the page. It also moves Panja's name out of its shared line with Majhi and puts his affiliation in a separate block. The page lists Majhi and Panja together under one affiliation, and the extraction repeats that affiliation. The extraction omits the author markers, which is minor. The title and affiliations are otherwise correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation reads [11] but the page shows [1]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation reads [5, 15] but the page shows [2, 3]."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A keywords line ('Calculus of variation; Inverse problem; Riccati chain; Lagrangian') is in the extraction but not on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnotes with author email addresses at the bottom of the page are omitted."
+        }
+      ],
+      "analysis": "The abstract, the section heading and equations (1)–(5) match the page. There are four discrepancies. The extraction cites [11] where the page has [1]. It cites [5, 15] where the page has [2, 3]. It adds a keywords line ('Calculus of variation; Inverse problem; Riccati chain; Lagrangian') that does not appear on this page. It omits the four author email footnotes at the bottom of the page. The first two are wrong text, the third is spurious, and the last is missing content, though footnotes are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers are wrong: '[12, 20]' should be '[5, 6]'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers are wrong: '[22, 23]' should be '[7, 8]'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: '[17]' should be '[10]'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: '[6]' should be '[11]'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Misspellings 'Riccatti' and 'Ricatti' appear where the page reads 'Riccati'.",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "The text matches the page except for several citation numbers and two misspellings. Page: 'inverse problem [5, 6]'; extraction: '[12, 20]'. Page: 'fundamental physics [7, 8]'; extraction: '[22, 23]'. Page: 'Friedmann equation [10]'; extraction: '[17]'. Page: 'given by [11]'; extraction: '[6]'. The page spells 'Riccati' in 'second-order Riccati' and 'Riccati chain'; the extraction has 'Riccatti' and 'Ricatti'. Equation (6) and the math are correct. The final word is cut off at 'deter', which matches the page's line-end hyphenation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation 'determinant [21]' should be [12]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation 'Motohashi and Suyama [18]' should be [13]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation 'Cole-Hopf transformation [5, 15]' should be [2, 3]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation 'Helmholtz problem [12]' should be [5]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation 'largely unexplored [10]' should be [14]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation 'symmetry considerations [14]' should be [15]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation 'scientific literature [13]' should be [16]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation 'mathematical physics [1]' should be [17]."
+        }
+      ],
+      "analysis": "The prose matches the page. Wording, structure and order are the same, and the page's typos ('ansantz' vs 'ansatz', 'vatiational') are reproduced faithfully. Every citation number in the extraction differs from the page. The page reads: determinant [12]; Motohashi and Suyama [13]; Cole-Hopf [2, 3]; Helmholtz problem [5]; unexplored [14]; symmetry considerations [15]; old root [16]; textbook [17]. The extraction reads [21], [18], [5, 15], [12], [10], [14], [13], [1] in the same places.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Ince citation reads [16] in the extraction. The page shows [18]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Hojman citation reads [14] in the extraction. The page shows [15]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The s-equivalence citation reads [7] in the extraction. The page shows [19]."
+        }
+      ],
+      "analysis": "The extraction matches the page in the heading, equations (7)–(10) and the paragraph text. The only differences are three citation numbers. The page cites Ince [18], Hojman [15] and s-equivalence [19]. The extraction has Ince [16], Hojman [14] and s-equivalence [7].",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: the page shows [20] after the fourth-order gauge term, but the extraction has [3]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: the page shows [11] after 'multiplying with e^{∫α1 dx}', but the extraction has [6]."
+        }
+      ],
+      "analysis": "The extraction matches the page text and equations (11)–(16). The one difference is in the citations. The page cites [20] after the fourth-order gauge term, but the extraction has [3]. The page cites [11] after the self-adjoint multiplication, but the extraction has [6]. The heading case differs from the page's small caps, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 6,
+    "not_extracted": 6
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

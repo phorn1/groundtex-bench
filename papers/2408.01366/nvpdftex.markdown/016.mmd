@@ -1,0 +1,29 @@
+<graphics>
+
+(a) Color (Pouring)
+
+<graphics>
+
+(b) Color (Insertion)
+
+<graphics>
+
+(c) Mess (Insertion)
+
+Figure 7: **Illustration of tasks with distractors.** For the pouring task, we change the color of the cylinder from white to red (denoted as "Color (Pouring)"). For the peg insertion with keyway task, we respectively change the color of the base from black to green (denoted as "Color (Insertion)"), and scatter some clutter around the base (denoted as "Mess (Insertion)").
+
+_T_=6 timesteps. We train all the models using Adam [65] with a learning rate of 10<sup>-4</sup> for 75 epochs. We perform linear learning rate decay every two epochs, with a decay factor of 0.9.
+
+For action history, we use a buffer of length 200 to store actions. Each action is encoded using one- hot encoding. Action sequences shorter than 200 are padded with zeros. For both tasks, we consider the 15 timesteps near the stage transition point as the soft constraint range (\(\gamma=15\)). We set \(\lambda=5.0\) for both tasks to control the intensity of the penalty. For the learnable stage token [_stage<sub>i</sub>_], we initialize it with the mean of all state tokens on samples within the _i_-th stage after warmup training for 1 epoch. We use \(\beta=0.5\) for the calculation of the stage-injected state token \(z_t^*\). Moreover, to prevent gradients from becoming too large, we also truncated the gradients of the stage score penalty, restricting them to solely influencing the gate network.
+
+## C Random Attention Blur
+
+<graphics>
+
+Figure 8: **Illustration of random attention blur in the stage-guided dynamic fusion module.** We randomly replace the attention scores on all feature tokens with the same average value \(\frac{1}{M\times T}\) with a probability _p_, which is a hyper-parameter.
+
+In order to prevent the model from simply memorizing the actions corresponding to attention score patterns, we introduce a random attention blur mechanism to the stage-guided dynamic fusion module. For each input, we replace the attention scores on all feature tokens with the same average value \(\frac{1}{M\times T}\) with a probability _p_, where _M_ is the number of modalities and _T_ is the timestep number of the brief observation history, as illustrated in Fig. 8. We set _p_=0_._25 in both tasks.
+
+We introduce this mechanism due to the potential overfitting issue in the model, where the policy head (MLP in the dynamic fusion module) learns the correspondence between the distribution of
+
+16

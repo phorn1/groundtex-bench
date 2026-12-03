@@ -1,0 +1,29 @@
+**Remark 2.3.** _Given a fixed value of_ \(\sigma\)_, similar to Theorem 2.2, one uses Eqs._ (23) _and_ (25) _to obtain_
+
+\(\mu=3\sigma\sqrt{\frac{x^6+14x^5+89x^4+320x^3+680x^2+800x+400}{x^6+14x^5+99x^4+480x^3+1680x^2+3600x+3600}}.\) (31)
+
+_Because we have shown that the right-hand side of Eq._ (29) _monotonically decreases in x, we find that_ \(\mu\) _monotonically increases in x when_ \(\sigma\) _is fixed. Moreover, we have_ \(\mathrm{lim}_{x\rightarrow 0}\mu=\sigma\) _and_ \(\mathrm{lim}_{x\rightarrow\infty}\mu=3\sigma\)_._
+
+## 3 Numerical demonstrations
+
+In this section, we demonstrate the spline tie-decay network in three applications: network embedding, opinion dynamics, and susceptible-infectious-recovered (SIR) epidemic dynamics.
+
+### 3.1 Data
+
+We use two empirical data sets of time-stamped event sequences between pairs of human individuals. A node of the network represents an individual. Both data sets are provided by SocioPatterns [39-41].
+
+The first data set, referred to as Primary School, is a temporal contact network recorded from students and teachers in a primary school in Lyon, France over two days (i.e., 10/1/2009 and 10/2/2009) [39, 41]. The data covers the time-stamped contact events from 8:45 AM to 5:20 PM on the first day and from 8:30 AM to 5:05 PM on the second day. On each day, there were three breaks permitting students to interact with peers in other classes, which were the morning break for 20-25 minutes beginning at 10:30 AM, the lunch break between 12 PM and 2 PM, and the afternoon break for 20-25 minutes beginning at 3:30 PM.
+
+For the embedding task, we consider all the contact events between pairs of 242 individuals; there are 8,317 edges and 125,773 time-stamped contact events on these edges. For the opinion and epidemic dynamics simulations, we only use the contact events on the first day. This is because the long intermittent period between the two days does not change the state of any node in the case of the opinion dynamics and would let all the infectious nodes recover before the second day starts in the case of the SIR dynamics. On the first day, 236 individuals appear and generate 5,901 edges and 60,623 time-stamped contact events.
+
+The second data set, referred to as Hospital, is a temporal contact network obtained from a hospital ward in Lyon, France [40]. The network has 75 individuals, which consist of 11 medical doctors, 35 nurses, and 29 patients. The network contains 1_,_139 edges and 32_,_424 time-stamped contact events, which span the weekdays of a week, from 1 PM on Monday, 12/6/2010, to 2 PM on Friday, 12/10/2010. We use the network from 6 AM to 8 PM on Tuesday. The Tuesday network contains 49 nodes with 454 edges and 8_,_790 time-stamped contact events. Note that 95_._6% of the contacts happen between 6 AM and 8 PM on weekdays.
+
+### 3.2 Embedding
+
+In this section, we investigate temporal network embedding, with which we map a tie-decay network into a trajectory in a latent space. The goal of embedding with the use of spline tie-decay networks is to reduce sudden changes in the embedding trajectory in R<sup>2</sup> when a new event arrives. Such sudden changes occur with exponential tie-decay networks because they are discontinuous in time [24, 25].
+
+#### 3.2.1 Landmark multidimensional scaling
+
+To embed the tie-decay network, we use the landmark multidimensional scaling (LMDS) [42-44], which is an out-of-sample extension of the classical multidimensional scaling (MDS). The MDS and LMDS seek to find low-dimensional representations of arbitrary objects in a high-dimensional space such that the pairwise dissimilarity is preserved as much as possible. In mathematical terms, the LMDS is a map \(X\mapsto\mathbb{R}^\omega\), where the dimension of _X_ is much larger than that of the embedding space, \(\omega\).
+
+8

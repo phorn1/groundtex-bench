@@ -1,0 +1,69 @@
+                      Comparing with $\ref{eq:3}$, we get:
+                      \begin{align*}
+                          \frac{\lvert P_2 \rvert + \lvert P_4 \rvert}{4} & = \sum_{P4} (c_2-c_{s2})u_{2i} - \sum_{P4} (c_1-c_{s1})u_{1i}
+                      \end{align*}
+
+                      \begin{align*}
+                          \implies \lvert P_2 \rvert + \lvert P_4 \rvert & = 2\sum_{P4} -2u_{1i}(c_1-c_{s1})
+                          + 2u_{2i}(c_2-c_{s2})                                                                                   \\
+                          \implies \lvert P_2 \rvert + \lvert P_4 \rvert & = 2\sum_{P4} 1-2u_{2i}(c_2-c_{s2})+2u_{2i}(c_2-c_{s2}) \\
+                          \implies \lvert P_2 \rvert + \lvert P_4 \rvert & = 2\sum_{P4} 1
+                      \end{align*}
+                      Thus, we have
+                      \begin{equation}
+                          \begin{aligned}
+                              \lvert P_2 \rvert - \lvert P_4 \rvert & =  0 \label{eq:9}
+                          \end{aligned}
+                      \end{equation}
+
+                      And this concludes the proof of the first part of the lemma. Note that this could have been obtained directly
+                      by taking the $l_2$ norm (column wise) on both sides of the equation $\mathbf{H_1X_1=H_2X_2}$. However, the following results
+                      are not as straightforward to obtain without the analysis of the underlying structure of the problem.
+                  \end{proof}
+
+            \item \begin{proof}
+                      Using $\ref{eq:9} \ $ in $ \ \ref{eq:4}$, we get:
+                      \begin{align*}
+                          0 & = c_2(c_2-c_{s2}) - c_1\left(c_1-c_{s1}\right)
+                      \end{align*}
+                      On rearranging the terms, we get
+                      \begin{equation}
+                          \begin{aligned}
+                              \frac{c_1}{c_2} & = \frac{c_2-c_{s2}}{c_1-c_{s1}} \label{eq:10}
+                          \end{aligned}
+                      \end{equation}
+
+                  \end{proof}
+
+            \item \begin{proof}
+                      Using lemma $\ref{lem:2}$, and substituting the result 2. from lemma $\ref{lem:3}$, we get:
+                      \begin{equation}
+                          \begin{aligned}
+                              \frac{u_{1i}}{u_{2i}} & = \frac{c_1}{c_2} \ \ \ \text{for}  \ \ \ P_1 \cup P_3 \label{eq:13}
+                          \end{aligned}
+                      \end{equation}
+                  \end{proof}
+
+            \item \begin{proof}
+                      Using $\ref{eq:9} \ $ in $ \ \ref{eq:7}$, we get:
+                      \begin{align*}
+                          c_{s2}(c_2-c_{s2}) - c_{s1}\left(c_1-c_{s1}\right) & =  \sum_{P2} (c_1-c_{s1})u_{1i} - \sum_{P4} (c_2-c_{s2})u_{2i}
+                      \end{align*}
+                      Dividing the equation by $c_1-c_{s1}$, we get
+                      \begin{align*}
+                          c_{s2}\frac{c_2-c_{s2}}{c_1-c_{s1}}-c_{s1} & =  \sum_{P2} u_{1i} - \sum_{P4} \frac{c_2-c_{s2}}{c_1-c_{s1}}u_{2i}
+                      \end{align*}
+                      Using result 2. from lemma $\ref{lem:3}$, we get:
+                      \begin{align*}
+                          c_{s2}\frac{c_1}{c_2}-c_{s1} & = \sum_{P2} u_{1i} - \sum_{P4} \frac{c_1}{c_2}u_{2i}
+                      \end{align*}
+                      Thus, we have:
+                      \begin{align*}
+                          \frac{c_1}{c_2}\sum_{P2 \cup P3 \cup P4} u_{2i} & = \sum_{P2 \cup P3 \cup P4} u_{1i}
+                      \end{align*}
+                      Or equivalently,
+                      \begin{equation}
+                          \begin{aligned}
+                              \frac{c_1}{c_2} & = \frac{\sum_{P2 \cup P3 \cup P4} u_{1i}}{\sum_{P2 \cup P3 \cup P4} u_{2i}} \label{eq:11}
+                          \end{aligned}
+                      \end{equation}

@@ -1,0 +1,61 @@
+The well-developed field of statistical process monitoring provides a valuable foundational framework for network monitoring \citep{woodall2017overview, jeske2018statistical, stevens2021foundations}.
+Network monitoring typically involves the classical two-phase process monitoring framework applied to network data \citep{woodall2014some,woodall2017overview, zhao2018performance,zhao2018aggregation,kodali2019value}.
+In Phase I, the user collects a sample of time-varying networks that represent the in-control state, and uses this sample to gain an understanding of the in-control behavior.
+In Phase II, the user observes networks successively over time, and the goal is to determine whether there is a significant deviation from the in-control state.
+To make this determination at a given point of time, the user is only allowed to use the Phase I sample and the Phase II data collected until that specific time point.
+On the other hand, `network change point detection typically involves the scenario where there is no Phase I and Phase II like traditional statistical process monitoring.
+Instead, the entire stream of network data is available to the user, and the goal is to retrospectively estimate time points when the model changed.
+This problem definition that has been used in several recent statistical papers on network change point detection, such as \citep{bhattacharjee2018change,wang2021optimal}. 
+On a related note, it is important to distinguish between \textit{monitoring {of} network data} and \textit{monitoring of data over a network} \citep{sengupta2018discussion}.
+The first case arises when we have time series of networks and the network structure itself, i.e., nodes and edges, is the time series variable of interest, e.g., social networks.
+The second case arises when the network itself is fixed over time, and we observe certain node-level or edge-level variables, and we are interested in monitoring these variables over time, e.g., the transmission of electric power via the power grid network.
+
+In existing work, network snapshots are typically summarized
+into a few measures and statistics which are used for network monitoring, e.g.,  CUSUM and EWMA control charts \citep{mcculloh2011detecting} or
+scan statistics \citep{priebe2005scan,marchette2012scan,neil2013scan,park2013anomaly}.
+which are used for network monitoring.
+In \citep{mcculloh2011detecting}, the authors used cumulative sum
+(CUSUM) and exponentially weighted moving average (EWMA) control charts
+to monitor graph measures (e.g., density, average closeness, etc.)
+calculated from networks. In \citep{priebe2005scan,marchette2012scan,neil2013scan},
+the authors proposed a scan statistics approach, and in \citep{park2013anomaly}, the authors  used a fusion of network
+statistics (including the scan statistic) to detect changes in a stream
+of networks. 
+
+There are several important directions for future research.
+In most of the existing literature, network snapshots are summarized
+into a few measures and statistics, which are used for network monitoring.
+This may cause information loss in networks that affects the detection
+power of the monitoring approach. 
+Moreover, most existing methods are not robust to intrinsic slow
+changes of time-varying networks, which results in a high false alarm
+rate. 
+Finally, very little research can be found on diagnosis in time-varying
+networks. 
+
+\section{Future: emerging research directions}
+
+
+Statistical network analysis is a highly dynamic area of research, and compelling new trends are constantly emerging.
+This section focuses on two emerging research directions that are aimed at addressing two barriers that impede effective statistical analysis of networks:  computational scalability and hypothesis testing for network phenomena.
+The first barrier stems from the computational limitations of existing methods, 
+making it infeasible 
+to carry out statistical inference tasks on large-scale networks.
+The second barrier prevents the rich set of statistical models from being utilized in several network problems where current methods are too simplistic to be used beyond the simplest homogeneous models.
+
+\subsection{Scalable network inference}
+
+
+While existing statistical methods for network data inference are statistically sound, with rigorous theoretical guarantees, they are not computationally feasible for networks larger than a few thousand nodes.
+Furthermore, since most existing methods do not use distributed storage or parallel processing, they cannot utilize these contemporary computing architectures to improve computational performance.
+This makes the statistical toolbox of community detection methods impractical in many scientific fields where massive network data are becoming increasingly common, e.g., epidemic modeling \citep{venkatramanan2021forecasting}, online social networks \citep{guo2020online, leskovec2012learning}, and biomedical text networks \citep{komolafe2022scalable}.
+
+How serious is this problem?  To illustrate this, we report a brief computational experiment involving spectral clustering \citep{rohe2011spectral}, a popular and relatively fast community detection method.
+We generated networks from the SBM with $(n,K)= (100000, 20)$ and $(150000, 30)$.
+In Table \ref{memcomp}, we report three aspects of the computational cost from this study: 
+(i) data storage size, 
+(ii) the memory requirement (given by \textit{peakRAM}) for creating/ accessing the intermediate matrices involved in spectral clustering, and 
+(iii) the runtime of the algorithm.
+We observe that, even for such moderately sized networks, the memory requirement is well over the 8000 Mb RAM of a typical laptop and the runtime is as high as 20-40 minutes.
+Note that spectral clustering is one of the fastest community detection algorithms \citep{mukherjee2021two, wang2021fast}, especially with our implementation in R using fast spectral algorithms from the package \textit{irlba}.
+Other community detection algorithms, e.g., likelihood-based methods, are likely to fare much worse.

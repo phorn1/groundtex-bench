@@ -1,0 +1,29 @@
+design criterion for GLMs. Unfortunately, its exact integration is not tractable. The common approach in experimental design for GLMs is to use a normal approximation for the posterior distribution \(p(\unknown|\mathbf{z},\mathbf{X})\) (Chaloner and Verdinelli, 1995; Khuri et al., 2006). Such an approximation leads to
+
+\(\mathbb{E}_{\mathbf{z},\unknown}\left\{log(p(\unknown|\mathbf{z},\mathbf{X}))\right\}\approx\mathbb{E}_\unknown\{logdet\mathbf{I}(\unknown|\mathbf{X})\}+\text{constant},\) (10)
+
+where \(\mathbf{I}(\unknown|\mathbf{X})\) is the Fisher information matrix. We can easily show that
+
+\(\mathbf{I}(\unknown|\mathbf{X})=-\mathbb{E}_\mathbf{z}\left(\frac{\partial^2l(\mathbf{z},\unknown|\mathbf{X})}{\partial\unknown\partial\unknown^T}\right)=\sum_{i=1}^n\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)'\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))=\mathbf{F}'\mathbf{W}_0\mathbf{F},\)
+
+where **_W_**<sub>0</sub> is a diagonal weight matrix
+
+\(\mathbf{W}_0=\text{diag}\{\pi(\mathbf{x}_1,\unknown)(1-\pi(\mathbf{x}_1,\unknown)),\dots,\pi(\mathbf{x}_n,\unknown)(1-\pi(\mathbf{x}_n,\unknown))\}.\)
+
+Omitting the irrelevant constant, we approximate the exact criterion \(\Psi(\mathbf{X}|\mu_0,\sigma^2)\) in (9) as follows.
+
+\(\Psi(\mathbf{X}|\mu_0,\sigma^2)\approx\mathbb{E}_\unknown\{logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F})\}+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_\unknown\mathbb{E}_{\mathbf{z}|\unknown}\left\{logdet(\mathbf{F}'\mathbf{V}_i\mathbf{F})\right\}.\)(11)
+
+To construct the optimal design, we consider maximizing the approximated \(\Psi(\mathbf{X}|\mu_0,\sigma^2)\) in (11). But this is not trivial, because it involves the expectation on _Z<sub>i</sub>_’s in the second additive term. To overcome this challenge, Hainy et al. (2013) constructed optimal designs by simulating samples from the joint distribution of responses and the unknown parameters. But this method can be computationally expensive for even slightly larger dimensions of experimental factors. Instead of simulating _Z<sub>i</sub>_’s, we derive the following Theorem 1 that gives a tractable upper bound _Q_(**_X_**). Thus we propose using the upper bound _Q_(**_X_**) as the optimal criterion.
+
+**Theorem 1.** _Assume that the matrices_ \(\mathbf{F}'\mathbf{W}_0\mathbf{F}\)_,_ \(\mathbf{F}'\mathbf{V}_1\mathbf{F}\)_, and_ \(\mathbf{F}'\mathbf{V}_2\mathbf{F}\) _are all nonsingular. Omitting the irrelevant constant, an upper bound of the approximated_ \(\Psi(\mathbf{X}|\mu_0,\sigma^2)\) _is_
+
+\(Q(\mathbf{X})=\mathbb{E}_\unknown\left\{logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F})+\frac{1}{2}\sum_{i=1}^2logdet(\mathbf{F}'\mathbf{W}_i\mathbf{F})\right\},\) (12)
+
+_where_ \(\mathbf{W}_1=\text{\textit{diag}}\{\pi(\mathbf{x}_1,\unknown),\dots,\pi(\mathbf{x}_n,\unknown)\}\) _and **W**_<sub>2</sub>=**_I_**_<sub>n</sub>_-**_W_**<sub>1</sub>_._
+
+The proof of Theorem 1 is in Appendix A1. Note that Theorem 1 requires that \(\mathbf{F}'\mathbf{W}_i\mathbf{F}\) for _i_=0_,_1_,_2 are all nonsingular. Obviously **_W_**<sub>0</sub>=**_W_**<sub>1</sub>**_W_**<sub>2</sub>. It is easy to see that \(\mathbf{F}'\mathbf{W}_0\mathbf{F}\) is nonsingular if and only if both \(\mathbf{F}'\mathbf{W}_1\mathbf{F}\) and \(\mathbf{F}'\mathbf{W}_2\mathbf{F}\) are nonsingular.
+
+The matrices \(\mathbf{F}'\mathbf{V}_1\mathbf{F}\) and \(\mathbf{F}'\mathbf{V}_2\mathbf{F}\) involve the responses _Z<sub>i</sub>_’s that are not yet observed at the experimental design stage. We can only choose the experimental run size and the design points to avoid the singularity problem with a larger probability for given values of \(\unknown\). Once the run size is chosen, the design points can be optimally arranged by maximizing _Q_(**_X_**). The weight matrix **_W_**<sub>1</sub> (or **_W_**<sub>2</sub>) gives more weight to the feasible design points that are more likely to lead to _Z_=1 (or _Z_=0) observations so that the parameters \(\unknown^{(1)}\) (or \(\unknown^{(2)}\)) of the linear model _Y_|_Z_=1 (or _Y_|_Z_=0) are more likely to be estimable. Next, we introduce some regularity conditions on the run size and number of replications to alleviate the singularity problem.
+
+6

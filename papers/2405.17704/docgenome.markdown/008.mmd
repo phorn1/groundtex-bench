@@ -1,0 +1,44 @@
+ In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split~\citep{eigen_depth_2014} with previous state-of-the-art methods~\citep{yen_3d-pl_2022,zheng_t2net_2018}. Fig. \ref{fig:kittiresults} shows that  our approach better recovers fine-grained depth details in several examples. In particular, in the upper row our approach produces more accurate results for the lamp post. Similarly, in the second row our approach is capable of detecting the cyclist entirely, compared to 3D-PL.
+
+
+\caption{Ablation study of our approach with ratio hyperparameter $r$. All approaches are capped to 50m.}
+
+\begin{tabular}{ccccccccccccc}
+\hline
+ratio $r$ &    AbsRel$\downarrow$ & SqRel$\downarrow$ &RMSE$\downarrow$& RMSE log $\downarrow$& A1$\uparrow$ &A2$\uparrow$&A3$\uparrow$ & Uncertainty $u$\\
+\hline
+${7}/{4}$ &  0.170 & 1.092 & \textbf{4.406} & 0.241 & 0.783 & 0.918 & 0.967 & 216.83 \\
+${9}/{2}$ & 0.169 & 1.115 & 4.437 & 0.240 & 0.783 & 0.918 & 0.967 & 198.83\\
+${6}/{5}$  &  0.183 & 1.441 & 4.635 & 0.252 & 0.775 & 0.912 & 0.963 & 219.29\\
+${8}/{15}$ & 0.176 & 1.153 & 4.414 & 0.243 & 0.779 & 0.915 & 0.966 & 210.15\\
+$2/1$ & \textbf{0.161} & \textbf{1.028} & 4.449 & \textbf{0.237} & \textbf{0.785} & \textbf{0.918} & \textbf{0.968} & \textbf{170.73}\\
+\hline
+\end{tabular}
+
+The ablation study allowed us to assess the benefits of including geometric augmentations into our approach. Our experimental findings indicate that semi-supervised techniques for depth estimation consistently outperform direct pretraining~(see the "all synthetic" experiment in Tab.~\ref{tab:kitti50m}) without additional adaptation or regularisation. However, incorporating geometric data augmentations into the consistency regulariser provides a substantial boost in performance. Overall, our complete approach shows considerable improvements on the absolute relative error and squared relative error - two key metrics for assessing depth estimation accuracy.
+
+\caption{Ablation study: comparison with FixMatch~\citep{sohn_fixmatch_2020} baselines. All approaches are capped to 50m {and all experiments are subjected to pre-training.}}
+
+\begin{tabular}{ccccccccccccc}
+\hline
+Method &    AbsRel$\downarrow$ & SqRel$\downarrow$ &RMSE$\downarrow$& RMSE log $\downarrow$& A1$\uparrow$ &A2$\uparrow$&A3$\uparrow$ \\
+\hline
+Colorspace perturbations in $D_T$  & 0.183 & 1.393 & 4.697 & 0.250 & 0.775 & 0.912 & 0.964 \\
+RandAugment perturbations in $D_T$  &  0.172 & 1.159 & 4.475 & 0.239 & 0.781 & 0.916 & 0.965 \\\hline
+Ours {with $\mathcal{L}_{\sum}^s$ }& \textbf{0.161} & \textbf{1.028} & \textbf{4.449} & \textbf{0.237} & \textbf{0.785} & \textbf{0.918} & \textbf{0.968}\\
+\hline
+\end{tabular}
+
+\caption{Comparison of our approach when combining and separating both the source loss $\mathcal{L}_{\sum}^s$ and the target loss $\mathcal{L}_{cons}^t$.}
+
+\begin{tabular}{cccccccccccccc}
+\hline
+Losses & AbsRel$\downarrow$ & SqRel$\downarrow$ &RMSE$\downarrow$ & RMSE log$\downarrow$ & A1$\uparrow$&A2$\uparrow$&A3$\uparrow$ \\
+\hline
+with $\mathcal{L}_{\sum}^s$, $\mathcal{L}_{cons}^t$&\textbf{0.161}&\textbf{1.028}&\textbf{4.449}&\textbf{0.237}&\textbf{0.785}&\textbf{0.918}&\textbf{0.968}\\
+with $\mathcal{L}_{cons}^t$&0.171&1.178&4.544&0.248&0.781&0.912&0.965\\
+with $\mathcal{L}_{\sum}^s$& 0.178 & 1.356 &5.040&0.258&0.779&0.912&0.961 \\
+Only pretraining&0.173&1.413&5.062&0.264&0.767&0.906&0.957\\
+
+\hline
+\end{tabular}

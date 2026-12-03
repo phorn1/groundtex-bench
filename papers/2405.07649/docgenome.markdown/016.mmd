@@ -1,0 +1,60 @@
+ We set the expected value of the above sum of products as the actual value
+of the above sum of products, and prove these values are close to each other, by using Hoeffding's inequality \cite{hoeffding1994probability}.
+
+Define new random variables $Z_m$ as $\mathbf{X_{ij}}^2/{np}$ for $m=1,2,...,np$. Note that for Bernoulli random variables,
+$\mathbf{X_{ij}}^2=\mathbf{X_{ij}}$. Since the $\mathbf{X_{ij}}$ are independent, the $Z_m$ are also independent. Thus, we can apply Hoeffding's inequality to the sum of these random variables. 
+Define $S = \sum_{m=1}^{np} Z_m$. Given each $Z_m$ is bounded as follows: $a_m \leq Z_m \leq b_m$: from Hoeffding's inequality, we have:
+
+
+\begin{align*}
+    \mathbb{P} \left[\lvert  S -\mathbb{E}[S] > t \rvert \right ] \leq 2exp\left(-2t^2 / \sum_{m=1}^{np} (a_m-b_m)^2\right)
+\end{align*}
+
+Here, $a_m=0$ and $b_m=1/{np}$. Thus, $\sum_{m=1}^{np} (a_m-b_m)^2 = \sum_{m=1}^{np} 1/{np}^2 = 1/{np}$.
+Finally, according to Hoeffding's inequality, :
+
+$$
+    \mathbb{P}\left[ \left \lvert \frac{\sum_{i=1}^{n}\sum_{j=1}^{p} \mathbf{Y_{ij}}^2}{(n)(p)} - \theta \right \rvert > t \right]
+    \leq 2 \exp \left(-2t^2 \ (n)(p) \right)
+$$
+
+\subsection{Proof of Theorem 3}
+
+
+    Consider the matrices $\mathbf{Y} \in \mathbf{R^{n \times p}}$,
+$\mathbf{H} \in \mathbf{R^{n \times n}}$, \ $\mathbf{X} \in \mathbf{R^{n \times p}}$,
+such that $\mathbf{Y}=\mathbf{H}\mathbf{X}$
+
+\begin{align*}
+    \mathbf{Y_{ij}}                  & =\sum_{k=1}^{n} \mathbf{H_{ik}} \mathbf{X_{kj}}              \\
+    &= \sum_{k=1}^{n}(\delta_{ik}-2u_iu_k)\mathbf{X_{kj}} 
+\end{align*}
+
+    Note that
+
+
+\begin{align*}
+        \sum_{i=1}^{n}\sum_{j=1}^{p}\mathbb{E}(\mathbf{Y_{ij}}) & = \sum_{i=1}^{n}\sum_{j=1}^{p}\sum_{k=1}^{n}\mathbb{E}((\delta_{ik}-2u_iu_k)\mathbf{X_{kj}}) \\
+        &= \sum_{i=1}^{n}\sum_{k=1}^{n} p \theta (\delta_{ik}-2u_iu_k) \\
+        &= p\theta \sum_{i=1}^{n}(1-2u_ic) \\
+        &= p\theta(n-2c^2)
+    \end{align*}
+
+where $c=\sum_{i=1}^{n} u_i$. Now, define
+
+
+\[
+ k_i = \frac{-1}{2}\left( \frac{\sum_{j = 1 }^{p} \mathbf{(Y)_{ij}}}{p\theta} - 1 \right)
+= u_{i}\left( \sum_{z=1}^{n} u_z \right),     
+\]
+
+
+From this, we can take the ratio of terms to get 
+
+
+\[\frac{k_z}{k_i} = \frac{u_z\left( \sum_{z=1}^{n} u_z \right)}{u_i\left( \sum_{z=1}^{n} u_z \right)}= \frac{u_z}{u_i}\]
+
+ 
+Thus, we have 
+
+\[k_i = u_{i}\left( \sum_{z=1}^{n} u_i \frac{k_z}{k_i} \right) \]

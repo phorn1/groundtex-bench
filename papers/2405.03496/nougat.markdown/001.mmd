@@ -1,0 +1,37 @@
+# Price-Aware Automated Market Makers: Models Beyond Brownian Prices and Static Liquidity
+
+Philippe Bergault1
+
+Louis Bertucci2
+
+David Bouba3
+
+Olivier Gueant4
+
+Julien Guilbert5
+
+Footnote 1: Université Paris Dauphine-PSL, Ceremade, Place du Maréchal de Lattre de Tassigny, 75116 Paris, France, bergault@ceremade.dauphine.fr.
+
+Footnote 2: Institut Louis Bachelier, Palais Brongniart, 28 Place de la Bourse, 75002 Paris, France, louis.bertucci@institutlouisbachelier.org.
+
+Footnote 3: Swaap Labs, d@swaap.finance.
+
+Footnote 4: Université Paris 1 Panthéon-Sorbonne, Centre d’Economie de la Sorbonne, 106 Boulevard de l’Hôpital, 75642 Paris Cedex 13, France, olivier.gueant@univ-paris1.fr.
+
+Footnote 5: Swaap Labs, julien@swaap.finance.
+
+###### Abstract
+
+In this paper, we introduce a suite of models for price-aware automated market making platforms willing to optimize their quotes. These models incorporate advanced price dynamics, including stochastic volatility, jumps, and microstructural price models based on Hawkes processes. Additionally, we address the variability in demand from liquidity takers through models that employ either Hawkes or Markov-modulated Poisson processes. Each model is analyzed with particular emphasis placed on the complexity of the numerical methods required to compute optimal quotes.
+
+**Keywords:** AMM, DeFi, stochastic optimal control, Heston-Bates model, Stein-Stein model, Hawkes processes, Markov-modulated Poisson processes.
+
+## 1 Introduction
+
+Market makers, including both human agents and algorithms, are key participants in financial markets standing ready to buy and sell securities or currency pairs. They are crucial in facilitating transactions by bridging the gap between buyers and sellers, whose requests or orders may not coincide due to asynchronous submissions.
+
+The challenges faced by market makers, and the broader microeconomics of market making, have been rigorously examined since the 1980s from two perspectives. The first is information asymmetries, initially explored by Copeland and Galai [16] and subsequently by Glosten and Milgrom [18]. The second perspective focuses on inventory management, as initially investigated by Ho and Stoll [23, 24].
+
+In the literature concerning information asymmetries, the bid-ask spread is primarily viewed as an informational phenomenon. Faced with the risk of adverse selection by informed traders, market makers - even those who are risk-neutral - must maintain a bid-ask spread to sustain their viability. This body of literature often employs metaphorical (toy) models to elucidate the fundamental informational factors that drive bid-ask spreads.
+
+When holding inventory, market makers are confronted with risks arising from uncertainties about future prices and the trading willingness of other market participants. Within this context, the bid-ask spread is utilized as a premium to compensate for the risks incurred while holding inventory. Quantitative models in the inventory management literature are often designed to maximize the expected profit and loss (PnL) of market makers,

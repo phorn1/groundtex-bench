@@ -1,0 +1,378 @@
+{
+  "markdown": "out/papers/2402.14613/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 11,
+    "spurious_content": 35,
+    "wrong_text": 1,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Title and author line (Factorization and Irreducibility of Composed Products; Lukas Kölsch, Lucas Krompholz, Gohar Kyureghyan) are missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The composition footnote is duplicated as a stray second \\footnote block before the displayed formula."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's last sentence continues past the page's last line ('noticed that a'). The text 'weaker hypothesis on the cancellation property already implies the result. Indeed, it is enough when the so-called weak cancellation is satisfied:' is not on this page."
+        }
+      ],
+      "analysis": "The abstract and the introduction text match the page. The extraction has these problems. (1) It leaves out the title 'Factorization and Irreducibility of Composed Products' and the author line, both of which are on the page. (2) It repeats the composition footnote as a second \\footnote block before the formula, though the footnote appears once on the page. (3) It ends with text that is not on this page: 'weaker hypothesis on the cancellation property already implies the result. Indeed, it is enough when the so-called weak cancellation is satisfied:'. The page stops at 'noticed that a'. (4) It also omits the Date and MSC footnote lines, which are optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The abstract is not on this page. It is spurious."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph 'It is shown in [..] that if (G,◇) forms a group...' and the following sentences up to 'Indeed, it is enough when...' are not on this page, which begins with 'weaker hypothesis...'. The extraction swaps in different text for the page's opening fragment."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'In this paper we study diamond products satisfying conjugate cancellation and the associated composed products... (Theorem 4.6).' is missing entirely."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page end with text that is not on the page: the rest of the sentence after 'proper subfield', the sentence 'Therefore, the elements of F_q(m)...', and 'Recall that the minimal polynomial f...'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Definition 1.1 (Conjugate Cancellation on G)' heading is missing. The definition is rendered as unlabeled plain text. The first sentence on the page, 'weaker hypothesis ... weak cancellation is satisfied', is also dropped."
+        }
+      ],
+      "analysis": "The page is page 2 of the paper. It starts mid-sentence with 'weaker hypothesis on the cancellation property...' and ends mid-sentence at 'proper subfield'. The extraction does not match this. It opens with the abstract and an introductory paragraph ('It is shown in ...'), and neither appears on this page. It then omits the page's opening fragment, 'weaker hypothesis on the cancellation property already implies the result. Indeed, it is enough when...'. The whole paragraph 'In this paper we study diamond products satisfying conjugate cancellation...' (ending 'Theorem 4.6') is also missing. The Definition 1.1 heading and label are dropped, and the definition text appears as plain text. The extraction also runs past the page end. It adds 'of the form F_{q^k} with k<m... Therefore, the elements ... Recall that the minimal polynomial ...', which is not on this page. The math in the equations and in the A_m definitions is otherwise fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'Note that Γ_m is finite and Γ_m∩Γ_n=Γ_gcd(m,n). The set F_q(m), defined in ..., consists of all elements of F_{q^m} which do not belong to any proper subfield'. The page begins mid-sentence at 'of the form F_{q^k} with k<m'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The theorem and lemma headings are missing: 'Theorem 2.1 (Generalized Chinese Remainder Theorem).' and 'Lemma 2.2.'. The statements appear as bare text with no heading."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'of the form F_{q^k} with k < m.' The extraction begins with two sentences that are not on this page. These are 'Note that Γ_m is finite and ...' and 'The set F_q(m), defined in ..., consists of all elements ... proper subfield'. They come from the previous page. The rest of the body text and equations match. The page labels the theorem as 'Theorem 2.1 (Generalized Chinese Remainder Theorem).' and the lemma as 'Lemma 2.2.', and the extraction drops both labels and titles. Equation numbers (2.1) to (2.3) appear as labels in the source, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The index range is wrong. The page has 0 ≤ j < gcd(m,n), but the extraction has 0 ≤ j ≤ gcd(m,n).",
+          "mark": "false_positive"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text from the next page: 'the weak cancellation. However, since β and β+1 are not conjugates, this is not a contradiction... to Sec:Construction-Simple'. The page ends at 'does not satisfy'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and the math is mostly correct. There are two discrepancies. First, the page says the minimal polynomials are of α⋄β^{q^j} for 0 ≤ j < gcd(m,n), but the extraction has j ≤ gcd(m,n). Second, the page ends mid-sentence at 'the diamond product ⋄ does not satisfy'. The extraction continues past that point with 'the weak cancellation. However, since β and β+1 are not conjugates... Sec:Construction-Simple', which is not on this page. The remaining differences are cross-reference and environment markup, which are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The abstract is not on this page. The extraction includes it at the start."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The example paragraph's opening sentences ('Let q=2 and m=2 and n=3 ... Since u(β)=u(β+1)... As β≠β+1, the diamond product does not satisfy the') are not on this page. They come from the previous page, and the page begins at 'the weak cancellation.'."
+        }
+      ],
+      "analysis": "The page is page 5 of the paper. It begins mid-sentence with 'the weak cancellation. However, since β and β+1 are not conjugates...', then gives Theorem 2.5, its proof, and a closing paragraph. The extraction starts with the full abstract, which is not on this page. It also includes the first part of the example ('Let q=2 and m=2 and n=3 ... does not satisfy the weak cancellation'), which belongs to the previous page. The page starts at 'the weak cancellation.'. The theorem, proof, and closing paragraph are otherwise faithful. The cross-reference macros stand in for the page's '??', 'Lemma 2.2', and 'Theorem 2.1'. These are minor, and the 'Theorem 2.5' label is likely lost in the macro rendering.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with an abstract (\"Brawley and Carlitz introduced diamond products...\") that is not on page 6. It likely comes from the first page of the paper."
+        }
+      ],
+      "analysis": "The page is page 6 of the paper. It contains the paragraph before Corollary 2.6, Corollary 2.6 and its proof, Theorem 2.7, Lemma 2.8 with equation (2.7), and the closing paragraphs. The extraction reproduces all of these in order, and the math matches. However, it begins with a full abstract block that does not appear anywhere on this page. That block is spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with an abstract (Brawley and Carlitz diamond products, conjugate cancellation, and so on) that does not appear on page 7. It was probably taken from the first page of the paper."
+        }
+      ],
+      "analysis": "The body of the extraction matches the page: Theorem 2.9 with equation (2.8), its proof, the displayed formulas, the closing remark, and Corollary 2.10 with its definition of h. The extraction also begins with an abstract that is not on page 7. The page has only a running header and the theorem text, so the abstract is spurious. The theorem and corollary headings are replaced by environment markup that doesn't show on the page, which is acceptable. Reference labels are rendered as macros such as \\Cref, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract is included that does not appear on this page (page 8 is a mid-paper page). It is spurious content at the start."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text 'Lemma 2.2' is missing from the sentence 'Lemma 2.2 implies that over F_q...'. The extraction leaves a blank and starts with 'implies'."
+        }
+      ],
+      "analysis": "The page (page 8) has no abstract. The extraction begins with a full abstract in an \\begin{abstract} block, which the page doesn't show. The rest of the body text matches the page: equation 2.9, the definition of ν_p, Lemma 2.11, its proof, Theorem 2.12, its proof, and the closing line. One small point is the empty gap where 'Lemma 2.2 implies' is missing. The extraction reads 'For a given diamond product ... \\n\\n implies that', so the reference to Lemma 2.2 is dropped. The macros such as \\FFA_q and \\cref are unrendered, but that is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with the sentence 'For example, we obtain the last one by letting r = n, v_s(Y)=Y^{s-1}, and u_s(X)=\\sum c_{i,s-1}X^i for s=1,...,n.' That sentence is not on this page, which breaks off after 'For'. It is spillover from the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page in the corollary, the section 3 text, equation (3.1) and the three representations. The one problem is at the end. The page stops at 'All three of them are instances of (3.1). For'. The extraction continues with 'For example, we obtain the last one by letting r = n, v_s(Y) = Y^{s-1}, and u_s(X) = ...'. That text is not on this page and comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with an abstract (Brawley and Carlitz ... normal elements) that is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains the text 'for some coefficients c_ij ... defined in the obvious way. All three of them are instances of ...', which is not on this page. The page starts with 'example, we obtain the last one ...', and the extraction's version of that sentence is truncated, so the page's first words are missing."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'example, we obtain the last one by letting r = n...'. The extraction begins with a full abstract that does not appear on this page. It then opens with 'for some coefficients c_ij ... All three of them are instances of ...', which is also absent from the page. That text belongs to the previous page, and the page's own opening words 'example, we obtain' are missing from the extraction. The rest of the page matches: the paragraphs, equations 3.2 and 3.3, Lemma 3.1 with its proof, and Lemma 3.2 with equation 3.4. The LaTeX macros (\\Cref, \\FFA_q etc.) are acceptable notation. Reading order is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with an abstract (Brawley and Carlitz ... normal elements) that does not appear on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph continues past the end of the page text. The page ends at 'Define φ(X,Y)=Σ c_ij X^i Y^j for'. The extraction adds 'which φ(α,β)=γ holds. Note that φ satisfies conjugate cancellation on α and β by Thm...', which is not on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark 3.3.' heading is missing. The enumerated items (i) and (ii) appear without it."
+        }
+      ],
+      "analysis": "The page is page 11 of the paper. It has the end of a proof, Remark 3.3 with items (i) and (ii), and a closing paragraph that stops mid-sentence at 'Define φ(X,Y)=Σ c_ij X^i Y^j for'. The proof, the remark items and the paragraph before the cut-off match the extraction. Three discrepancies: (1) The extraction opens with an abstract that is not on this page. (2) The extraction's last paragraph continues past where the page ends, with text about φ(α,β)=γ and Theorem General-Brawley-Carlitz that the page does not contain. (3) The 'Remark 3.3.' heading is missing, so the two items are not tied to a remark. The missing end-of-proof box is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with an abstract that does not appear on page 12."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph beginning 'This type of $\\phi$-product is of particular importance...' through 'Define \\phi(X,Y)=...' is not on this page. Only its last clause, 'which \\phi(\\alpha,\\beta)=\\gamma holds', is on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction runs past the page's last line ('where') and adds text from the next page: 'a_{si} denotes the i-th entry of a_s ... Then c_{ij} = \\sum ... which implies'."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'which φ(α,β)=γ holds.' and ends mid-sentence at 'where'. The extraction adds an abstract and the first half of the paragraph, neither of which is on this page. It also continues past the page's last line with text from the next page ('a_{si} denotes the i-th entry...', 'Then c_ij = ...'). The middle content (Theorem 3.4, its proof, Remark 3.5, and the equations) matches the page. The theorem, proof and remark headings are not shown, but those may be hidden in the environment markup. Some macros are unresolved (\\Cref, \\FF, \\Gap), which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract appears at the start of the extraction. It is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph 'Let φ(X,Y)=... C = sum a_s b_s^T, where a_1..a_r ... Let u_s(X)=... where a_si denotes' is mostly not on this page. The page only starts at 'a_si denotes the i-th entry'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark 3.7.' heading at the bottom of the page is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Theorem 3.6.' label is missing from the theorem statement."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'a_si denotes the i-th entry of a_s...' and ends with the heading 'Remark 3.7.' The extraction begins with a full abstract that is not on this page. It then includes the preceding paragraph ('Let φ(X,Y) = ... where a_1,...,a_r...'), which also belongs to an earlier page. From 'a_si denotes' onward it follows the page. That part covers the displayed formula, the linear independence paragraph, the Theorem 3.6 statement, the proof, and the algorithm paragraphs. The theorem's 'Theorem 3.6' label is dropped and the closing 'Remark 3.7.' heading is missing. The math and text otherwise match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with an abstract (Brawley and Carlitz, composed products, conjugate cancellation, and so on). It does not appear on this page, which starts with Algorithm 1."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A duplicate standalone \\caption{Verify degree of field extension} appears after the algorithm environment. The page shows the caption only once, in the algorithm header."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Proposition 3.8' heading and the 'Proof.' label are missing. The proposition statement and the proof run on as plain paragraphs with no structural marking."
+        }
+      ],
+      "analysis": "The page is page 14 of a paper. It has Algorithm 1, a list (i)-(iii), Proposition 3.8, its proof, and a closing paragraph. The extraction matches these in order, with the algorithm, lists, proof text and final paragraph essentially faithful. It also starts with an abstract that is not on this page. The caption 'Verify degree of field extension' appears a second time as a stray \\caption after the algorithm. The label 'Proposition 3.8' and the 'Proof.' marker are not shown, though that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract block (Brawley and Carlitz ... composed products) is included at the start of the extraction but does not appear on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The algorithm caption is duplicated as a standalone line after the algorithm environment."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The headings 'Proposition 3.9.' and 'Example 3.10.' are missing, so the proposition and example text appear as unlabeled paragraphs."
+        }
+      ],
+      "analysis": "The page shows Algorithm 2, the explanatory text on the matrix test, Proposition 3.9, and Example 3.10. The algorithm, the formulas, the proposition conditions and the matrices A and B all match the extraction. The extraction also begins with an abstract paragraph that is not on this page. It repeats the algorithm caption as a stray line after the algorithm. It drops the labels 'Proposition 3.9' and 'Example 3.10', and the cross-reference names are rendered as macros. The labels and cross-references are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract block at the start of the extraction does not appear on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'The following lemma shows that coefficient polynomials with small degree satisfy this property. We give an alternative proof to the original one.' The page ends at the word 'The', so these sentences are not on it."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Proposition 3.11.' label is missing, so the proposition statement is not marked as a proposition. The 'Proof.' label is also missing, so the proof is not marked as a proof."
+        }
+      ],
+      "analysis": "The body of the page matches the extraction: the example, the matrices, the polynomials, the Proposition 3.11 statement and its proof, and the final paragraph's opening. There are three problems. The extraction begins with an abstract that is not on page 16. It omits the 'Proposition 3.11.' label and the 'Proof.' label. It also ends with sentences that the page does not contain. The page's last line stops at 'The', and the sentences 'The following lemma shows ... original one.' belong to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract paragraph (Brawley and Carlitz ... composed products ...) is included although it does not appear on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The opening of the first paragraph ('A second strategy for constructing diamond products ... The approach is as follows. To apply ... \\FFA_q(m) ... The') is not on this page. The page starts at 'following lemma shows'."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'following lemma shows that coefficient polynomials with small degree...'. The extraction begins with an abstract that is not on this page. It then adds the start of the paragraph ('A second strategy ... The approach is as follows. To apply Thm ... we can use precisely those polynomials u ... The'), which is also not on this page, only on the previous one. The rest (Lemma 3.12, Proposition 3.13, Example 3.14, Remark 3.15 and their proofs) matches the page. The theorem environment headings are dropped, but the content is the same.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds text that is not on the page. After 'Let c_0,…,c_{n-1} ∈ F_q such' it continues with 'that α = c_0γ+c_1γ^q+…+c_{n-1}γ^{q^{n-1}}. Then' and a trailing empty display. The page ends at 'such'."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and formulas through the proof, apart from the end. The theorem and proof appear to be wrapped in environments, which is acceptable. The page's last line reads 'Let c_0,…,c_{n-1} ∈ F_q such', and the page stops there. The extraction continues with 'that α = c_0γ+c_1γ^q+…+c_{n-1}γ^{q^{n-1}}. Then' plus an empty display. None of that continuation is on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract is included at the start of the extraction. It does not appear on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds the opening of the proof ('The implication (c) ⟹ (b) is obvious... Let γ∈N_q(m) be an arbitrary normal element. Let c_0,...,c_{n-1}∈F_q such that'). This text is not on the page, which starts at 'that α = c_0γ+...'."
+        }
+      ],
+      "analysis": "The page starts mid-proof with 'that α = c_0γ+…'. It then has the displayed equations, the remark about Theorem 4.1, the matrix A, the φ-product, Theorem 4.2 and its proof. The extraction has two problems. First, it prepends an abstract that is not on this page. Second, it adds a proof opening ('The implication ... Let γ ∈ N_q(m) be an arbitrary normal element. Let c_0,...') that the page does not show. The page begins at 'that α = ...'. The rest of the body is represented in order. The extraction's macros (\\Cref, \\ref*) are unresolved references, which is a rendering matter. The page's own '??' placeholders correspond to these macros.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "An abstract (Brawley and Carlitz... composed products ... normal elements) is included at the start, but it is not on this page (page 20 is a body page)."
+        }
+      ],
+      "analysis": "The page does not contain an abstract. The extraction begins with an abstract block that appears nowhere on the page, so it is spurious. The rest of the body text, the proposition, the proof equations, equation (4.1) and Definition 4.4 match the page. The page's \"Theorem 4.2\" and \"Theorem 4.1\" references appear as unresolved ref commands, which is acceptable. The page's own sum lower bound is i=1 in the final proof step, and the extraction reproduces it faithfully.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "The extraction follows the page text, the displayed formulas, both theorems (4.5 and 4.6), the proof and the gcd property in order. Citations and references appear as LaTeX macros (\\cite, \\Cref, \\eqref), which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with an abstract (Brawley and Carlitz, composed products, conjugate cancellation, and so on) that is not on this page. It was probably taken from page 1."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The labels 'Proposition 4.7.' and 'Remark 4.8.' are missing. The proposition statement and the remark text appear as unlabeled paragraphs."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The authors' affiliations and email addresses at the bottom of the page are omitted."
+        }
+      ],
+      "analysis": "The page is page 22 of a paper. It contains the end of a proof with items (i)-(iii), Proposition 4.7 and its proof, Remark 4.8, and the authors' addresses. The extraction opens with an abstract that does not appear on this page, so that is spurious. The enumerate content matches the page, including equation (4.2). The statement of Proposition 4.7 appears without its 'Proposition 4.7' heading. The Remark 4.8 text appears without its 'Remark 4.8.' label. The author affiliation and email block at the bottom is omitted. Those last three are minor.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 22,
+    "extracted": 22,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 21,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

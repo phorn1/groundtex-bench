@@ -1,0 +1,27 @@
+units and we can update the values of the parameters from their posterior distributions:
+
+\(\eta_1^{(t)}\sim\mathcal{N}\left(V_1^{-1}\times\left(\frac{\sum_{\{i:S_i^{(t)}=1\}}y_i(t)}{\sigma_1^{(t)2}}+\frac{\mu_\eta}{\sigma_\eta^2}\right),V_1^{-1}\right);\)<br>
+\(\eta_l^{(t)}\sim\mathcal{N}\left(V_l^{-1}\times\left(\frac{\sum_{\{i:S_i^{(t)}=l\}}y_i(t)}{\sigma_l^{(t)2}}+\frac{\mu_\eta}{\sigma_\eta^2}\right),V_l^{-1}\right)\mathbb{I}_{\{\eta_{tl}>\eta_{t(l-1)}\}},\text{for}l=2,\dots,L;\)<br>
+\(\sigma_l^{(t)2}\sim\text{InvGamma}\left(\gamma_1+\frac{n_l^{(t)}}{2},\gamma_2+\frac{\sum_{\{i:S_i^{(t)}=l\}}(y_i(t)-\eta_l^{(t)})^2}{2}\right),\text{for}l=1,\dots,L;\)
+
+where \(V_l=n_l^{(t)}/\sigma_l^{(t)2}+1/\sigma_\eta^2\), \(\mathbb{I}_{\{\cdot\}}\) is the indicator variable introduced in \(\eta_l^{(t)}\) distribution, to resolve the label switching problem in the MCMC chains, and \(n_l^{(t)}\) is the number of units allocated in the _l_-th cluster.
+
+_Augmentation Scheme._ In order to sample from \(\{\alpha_l^{(t)}(x)\}_{l=1}^L\) and the corresponding weights \(\{\omega_l^{(t)}(x)\}_{l=1}^L\), we need a data augmentation scheme. The idea was developed by Albert and Chib (2001) and borrowed by Rodriguez and Dunson (2011) to obtain exact Bayesian inference for binary regression and computationally easy to include it in the Gibbs sampling (Albert and Chib, 2001). We can impute the augmented variables \(Z_l^{(t)}(x_i)\) by sampling from its full conditional distribution (Rodriguez and Dunson, 2011):
+
+\(Z_l^{(t)}(x_i)|S_i^{(t)},\alpha_l^{(t)}(x_i)\sim\left\{\begin{array}{ c }
+\mathcal{N}(\alpha_l^{(t)}(x_i),1)\mathbb{I}_{\mathbb{R}^+}\text{if}S_i^{(t)}=l, \\
+\mathcal{N}(\alpha_l^{(t)}(x_i),1)\mathbb{I}_{\mathbb{R}^-}\text{if}S_i^{(t)}<l.
+\end{array}\right.\)
+
+The mean, \(\alpha_l^{(t)}(x_i)\), of the previous normal distributions is obtained from:
+
+\(\alpha_l^{(t)}(x_i)=\phi\left(\frac{\omega_{il}^{(t)}(x_i)}{\prod_{r<l}(1-\Phi(x_i^T\beta_l^{(t)})}\right)=\phi\left(\frac{\omega_{ir}^{(t)}(x_i)}{1-\sum_{r<l}\omega_{ir}^{(t)}(x_i)}\right);\)
+
+where \(\phi(\cdot)\) is the continuous density function of Gaussian distribution.
+
+_Confounder-Dependent Weights._ To conclude the for-loop, the \(\{\beta_{ql}^{(t)}\}_{q=0}^p=(\beta_{0l}^{(t)},\beta_l^{(t)})\), for \(l=1,\dots,max(S_i^{(t)},L-1)\), are updated for the posterior distribution:
+
+\(\beta_{0l}^{(t)}\sim\mathcal{N}((1/\sigma_\beta^2+n)^{-1}\times(\mu_\beta/\sigma_\beta^2+1_n^T\tilde{\mathbf{Z}}),(1/\sigma_\beta^2+n)^{-1});\)<br>
+\(\beta_l^{(t)}\sim\mathcal{N}_p(W^{-1}\times(\mu_\beta/\sigma_\beta^2+(\tilde{X})^T\tilde{\mathbf{Z}}),W^{-1});\)
+
+2

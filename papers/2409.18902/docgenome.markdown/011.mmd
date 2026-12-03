@@ -1,0 +1,32 @@
+Let us try to construct a new weighting $\bar{w}$ that will give us the right signature.
+Let $\bar{w}\colon E\to \mathbb{R}$ be defined by $\bar{w}(f)=1- 2^{-\pi(f)-1}=w(f)$ for $f\neq e$, and let $\bar{w}(e)= 2^{-\pi(e)-1}=\frac{1}{4}$. Let $\bar{w}$ induce the acyclic circuit signature $\kappa=\cir^{\bar{w}}$ of $D$.
+
+Consider $\tau=\kappa/e$. This is an acyclic circuit signature of $D/e$ by Proposition \ref{prop:acyclic_sign_contraction}. We next show that $\cT'=\tree(D/e, \tau)$.
+
+As explained in Section \ref{sec:cycle_signa_and_triang}, $D/e$ has two types of cycles: $C$, where $C$ is also a cycle of $D$ (in which case $\kappa/e(C)=\kappa(C)$) or $C$, where $C\cup e$ is a cycle of $D$ (in which case $\kappa/e(C)=\kappa(C\cup e)|_{E-e}$).
+
+Let's check that for $T'\in \cT'$ and $f\notin T'$ we indeed have $f\in \tau(C_{D'}(T',f))^+$. Let again $T=T'\cup e$ where $T\in \cT$.
+
+Case 1: $e\notin C_D(T,f)$. Then, $C_{D'}(T',f)=C_D(T,f)$. Moreover, $\bar{w}(g)=w(g)$ for $g\neq e$, hence in this case also $\tau(C_{D'}(T',f))=\kappa(C_D(T,f))=\sigma(C_D(T,f))$. Since $T\in \cT$, we know that $f\in \sigma(C_D(T,f))^+$. Thus, also $f\in \tau(C_{D'}(T',f))^+$.
+
+Case 2: $e\in C_D(T,f)$. Then $C_D(T,f)=C_{D'}(T',f)\cup e$, and by the definition of $\tau=\kappa/e$, we have $\tau(C_{D'}(T',f))^+=\kappa(C_D(T,f))^+ \cap (E-e)$. Thus,  we need to check that the $\bar{w}$ weight of the arc of $f$ in $C_D(T,f)$ is larger than the $\bar{w}$ weight of the arc opposite to $f$. There are two further sub-cases according to our previous argument:
+
+
+\begin{enumerate}
+	\item The arc of $f$ in $C_{D'}(T',f)$ contains more edges than the arc opposite to $f$. 
+	In this case, the arc of $f$ has more edges with weight between $1-\frac{1}{4}$ and $1$ than the opposite arc, and the weight $\bar{w}(e)= 2^{-\pi(e)-1}=\frac{1}{4}$ cannot compensate for this difference. (Indeed, the sum of $\bar{w}(g)$ for $k$ edges of $E-e$ is between $k-\frac{1}{4}$ and $k$.) Thus, regardless of which arc $e$ is on in $C_D(T,f)$, the arc of $f$ has a larger $\bar{w}$ weight than the opposite arc.
+	\item The two arcs of $C_{D'}(T',f)$ have equal numbers of edges, and $e$ is on the arc of $f$ in $C_D(T,f)$. Let $A$ be the arc of $f$ in $C_D(T,f)$, and $B$ be the arc opposite to $f$ in $C_D(T,f)$. Then, $e\in A$ and $|A|=|B|+1$ by the above assumptions. By the definition of $\bar{w}$, we have 
+	$$|B| -\frac{1}{4} < \sum_{g\in B} \bar{w}(g) < |B|.$$
+    For $A$, we have $\sum_{g\in A} \bar{w}(g)=\sum_{g\in A-e} \bar{w}(g) + \bar{w}(e)$, where $\bar{w}(e)=\frac{1}{4}$ and thus
+	$$|A|-1 -\frac{1}{4} + \frac{1}{4} < \sum_{g\in A} \bar{w}(g) < |A|-1 + \frac{1}{4}.$$
+	Hence $\sum_{g\in A} \bar{w}(g) > \sum_{g\in B} \bar{w}(g)$, which means that the arc of $f$ in $C_D(T,f)$ has a larger $\bar{w}$ weight than the opposite arc.
+\end{enumerate}
+
+This finishes the proof that $\cT'=\tree(D',\tau)$. Therefore $\cT'$ is indeed a dissecting tree set.
+
+Now let us apply Theorem \ref{thm:interior_poly_fixed_order} to $D/e$, the tree set $\cT'$, and the ordering $\pi'$ induced by $\pi$ on $E-e$.
+Theorem \ref{thm:interior_poly_fixed_order} tells us that 
+
+$$h^*_{D/e}(x)=\sum_{T'\in \cT'} x^{e_{\pi'}(T')},$$
+
+ where $e_{\pi'}(T')$ is the external semipassivity of $T'$ with respect to $\pi'$. As for each $T'\in \cT'$, there is a unique $T\in \cT$ with $T=T'\cup e$, it is enough to show that in this case $e_\pi(T)=e_{\pi'}(T')$. 

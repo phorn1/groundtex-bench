@@ -1,0 +1,66 @@
+\section*{Supplementary B}
+
+In this work, the predictor-corrector methods hinge on the ability to reproduce outputs from HHL. Unfortunately, the limitations of current quantum hardware preclude direct quantum simulation of the HHL circuit. Nevertheless, since our methods focus primarily on processing the output of HHL, simulating these outputs directly is a viable and justifiable approach.
+
+This simulation is done here by recognising that the completion of the HHL circuit results in a quantum state characterized by a superposition of probability amplitudes, each encoding components of the solution. By solving the system classically \emph{a priori}, we can construct a probability distribution whose weights are directly proportional to these probability amplitudes squared. We then perform random sampling from this pre-computed distribution to simulate the outcomes of individual measurements on the HHL solution vector. 
+
+For example, consider the simple case of two variables with an output state from HHL being described by,  
+
+\begin{equation}
+    \Psi=a_1\ket{0}+a_2\ket{1}.
+\end{equation}
+
+
+The probability amplitudes are in the same ratios as the solution of the LSP ($x_i$), 
+
+\begin{equation}
+    \frac{a_1}{a_2}=\frac{x_1}{x_2}.
+\end{equation}
+
+
+Thus, we first calculate the solution components, $x_i$, 
+using classical methods. This enables us to establish a probability distribution weighted according to $x_i^2$
+. Sampling from this distribution effectively simulates measuring the quantum state, which probabilistically collapses to a basis state with probabilities  $a_i^2$.
+
+One challenge with this approach is the inability to distinguish between positive and negative probability amplitudes since we are sampling from a distribution corresponding to probability amplitudes \emph{squared}. This is addressed here by decomposing the initial LSP into two separate component LSP systems, each representing different scenarios of amplitude sign combinations. These are given by 
+
+\begin{equation}
+    A\Vec{x}_1=\Vec{b}_1, \quad A\Vec{x}_1=\Vec{b}_2,
+\end{equation}
+
+
+where $\Vec{b}_1$ and $\Vec{b}_2$ contain only the negative and positive components of the original $\Vec{b}$ vector as non-zero values. This ensures that components of $\Vec{x}_1$ and $\Vec{x}_2$ are always positive.
+
+
+\section*{Supplementary C}
+
+Incompressible SPH (ISPH) is a particle based method that evolves the Navier-Stokes in Lagrangian form. To enforce incompressibility, a projection method \cite{cummins1999sph} is commonly employed in order to ensure a divergence free velocity field. The algorithm first advects particles to an intermediate position ($\mathbf{x}^*$) using the velocity at the current time step ($\mathbf{u}^n$),
+
+
+\begin{equation}\label{z:1}
+    \mathbf{x}_i^*=\mathbf{x}_i^n+\mathbf{u}_i^n\Delta t.
+\end{equation}
+
+
+An intermediate velocity is then calculated at this position using the contribution of viscous forces, 
+
+
+\begin{equation}
+\mathbf{u}_i^*=\mathbf{u}_i^n+\nu\nabla^2\mathbf{u}_i^n\Delta t .
+\end{equation}
+
+
+The pressure at the next time step is obtained by solving an implicit pressure-Poisson equation, 
+
+
+\begin{equation}\label{e:3s}
+    \nabla \cdot \left( \frac{1}{\rho}\nabla P^{n+1}\right)_i=\frac{1}{\Delta t}\nabla\cdot\mathbf{u}_i^*.
+\end{equation}
+
+
+The velocity is then computed by projecting the intermediate velocity onto a divergence free space to ensure incomprehensibility,
+
+
+\begin{equation}\label{e:4}
+    \mathbf{u}_i^{n+1}=\mathbf{u}_i^*-\left(  \frac{1}{\rho}\nabla P_i^{n+1} + g \right) \Delta t.
+\end{equation}

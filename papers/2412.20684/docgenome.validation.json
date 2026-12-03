@@ -1,0 +1,183 @@
+{
+  "markdown": "out/papers/2412.20684/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 10,
+    "spurious_content": 4,
+    "wrong_text": 4,
+    "wrong_structure": 2,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The abstract is placed before the title, but the page shows the title first, then the author, then the abstract."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author name 'Pablo Romero*' and the affiliation footnote (Facultad de Ingeniería, Universidad de la República, Montevideo, Uruguay, with email) are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The headings 'Conjecture 1 (Ath-Sobel [1])' and 'Theorem 2 ([8])' are missing. The conjecture and theorem statements appear as plain paragraphs with no environment or label."
+        }
+      ],
+      "analysis": "The abstract and introduction text match the page. The problems are the order of the front matter, the missing author, and the missing labels. The extraction puts the abstract before the title, but on the page the title comes first, then the author, then the abstract. The author line 'Pablo Romero*' and the footnote with the affiliation and email are missing. The Conjecture 1 (Ath-Sobel) and Theorem 2 labels are also missing. Their statements appear as bare paragraphs, so the page's structure is lost.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'edge-cut is nontrivial if it is neither vertex-separating nor edge-separating. If S induces a graph H in G, we say F is H-separating.' The page ends at 'An', so this text comes from the next page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The theorem, definition, remark, lemma and proof headings are missing: 'Theorem 3 (Brown and Cox [3])', 'Definition 4', 'Remark 5', 'Lemma 6' and 'Proof.' The statements appear as unlabeled plain paragraphs, and the theorem's attribution is lost."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Section numbers 2 and 3 are not shown, and cross-references and citations are left as unresolved raw commands (\\ref{...}, \\cite{...}). The page shows rendered numbers such as 'Remark 5', 'Lemma 6', '[8]' and 'Figure 1', and a blank after 'Section' that the extraction does not reproduce."
+        }
+      ],
+      "analysis": "The extraction reads like raw LaTeX source rather than the rendered page. The body text and math match the page in order. Three problems stand out. First, the 'Theorem 3 (Brown and Cox [3])', 'Definition 4', 'Remark 5', 'Lemma 6' and 'Proof.' labels are absent, so the statements appear as plain paragraphs. Second, the page ends mid-sentence with 'An', but the extraction goes on to 'edge-cut is nontrivial if it is neither ... H-separating.' That text is not on this page. Third, cross-references and citations are left as raw commands (\\ref, \\cite), and the section heading is a \\section command with no number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page: the edge-connectivity definition, 'F separates a set S', and the vertex-separating and edge-separating definitions, up to 'If S=\\{u,v\\}... edge-separating'. The page starts at 'edge-cut is nontrivial...'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The headings and attributions 'Theorem 7 (Wang [9])', 'Lemma 8 ([8])', 'Definition 9 ([8])' and 'Lemma 10 ([8])' are missing, as are the equation numbers (1) and (2). Unresolved \\ref and \\eqref commands appear in their place (e.g. 'Theorem~\\ref{theorem:strong}', 'Lemma~\\ref{lemma:fairness}'), so the reference numbers are never shown."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'edge-cut is nontrivial if it is neither vertex-separating nor edge-separating...'. The extraction starts earlier, with the definition of edge-connectivity, the 'separates' definition, and the vertex-separating and edge-separating definitions. None of that text is on this page. The rest of the body text and formulas match the page in order. However, the extraction drops the labels 'Theorem 7 (Wang [9])', 'Lemma 8 ([8])', 'Definition 9 ([8])' and 'Lemma 10 ([8])'. It also drops the equation numbers (1) and (2). It leaves unresolved LaTeX \\ref and \\eqref commands in place of the numbers, and uses \\emph rather than rendered emphasis.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The labels and attributions of the theorem-like blocks are missing: 'Definition 11 ([8]).', 'Proposition 12 ([8]).' and 'Lemma 13.'. The Definition, Proposition and Lemma environments are absent, so these blocks appear as plain paragraphs."
+        }
+      ],
+      "analysis": "The body text, formulas, lists and section heading match the page in content and order. The extraction drops the headers of the theorem-like blocks. These are 'Definition 11 ([8]).', 'Proposition 12 ([8]).' and 'Lemma 13.'. The Definition, Proposition and Lemma environments are also missing, so each block runs into the surrounding text. The text then refers to 'Lemma 14' and 'Lemma 10', which have no visible labels to match. The item (i)/(ii) list at the top is the end of a preceding lemma, and it is rendered correctly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Unresolved LaTeX reference and citation macros appear in the text (\\ref{lemma:min3}, \\ref{prop:mu^I}, \\ref{lemma:strategy}, \\ref{figure:cubicosB}, \\cite{Bussemake1977}). The page shows Lemma 18, Proposition 12, Lemma 6, Figure 1 and [4]."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading is the raw command '\\section{Main Result}' and lacks the number '5'. It is not marked up as a heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The numbered labels for the lemmas, definitions and remark (Lemma 14, Definition 15, Remark 16, Lemma 17, Lemma 18, Lemma 19, Definition 20) are missing from the statements."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Raw LaTeX such as M\\\"obius and \\emph{...} is left in the text instead of rendered text."
+        }
+      ],
+      "analysis": "The prose and formulas on the page are reproduced in the right order, but the extraction looks like raw LaTeX source rather than the rendered page. Cross-references are left as macros: Lemma~\\ref{lemma:min3} should read Lemma 18, Proposition~\\ref{prop:mu^I} should read Proposition 12, Lemma~\\ref{lemma:strategy} should read Lemma 6, Figure~\\ref{figure:cubicosB} should read Figure 1, and Bussemake~\\cite{Bussemake1977} should read Bussemake [4]. The accent in M\\\"obius is also left as a macro. The section heading is the raw command \\section{Main Result}, with no number 5. The labels 'Lemma 14', 'Definition 15', 'Remark 16', 'Lemma 17', 'Lemma 18', 'Lemma 19' and 'Definition 20' are missing from the statements. \\emph markup is left as a literal command.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Definition 21, Definition 22 and Lemma 23 labels/headings are missing, so the text of each runs on without its heading.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Cross-references are left as unresolved \\ref commands, and the captions lack the numbered 'Figure 1' and 'Figure 2' prefixes. The page shows 'Lemma 19', 'Figure 1' and 'Figure 2'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on the page: 'r∈{0,1,…,11} and n+4=12s+r. If G∈C^3_{n,n+4}, then'. The page's Lemma 23 breaks off after 'unique integers such that'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The figures are given as raw TikZ code inside tabular environments, and the captions as \\caption commands, instead of rendered content or a placeholder. This is unrendered LaTeX source rather than a faithful representation.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction is raw LaTeX source rather than the rendered page content. The figures are TikZ code, and the captions are \\caption commands with no figure numbers (the page shows 'Figure 1' and 'Figure 2'). References such as Lemma~\\ref{lemma:QoW} and Figure~\\ref{...} are unresolved (the page shows 'Lemma 19', 'Figure 2', 'Figure 1'). The 'Definition 21.', 'Definition 22.' and 'Lemma 23.' headings are missing. Definition 22's bullets are in an enumerate environment, which is acceptable. The page's last sentence ends at 'such that', but the extraction continues past it with 'r∈{0,1,…,11} and n+4=12s+r. If G∈C^3_{n,n+4}, then', which is not on this page. The text is also missing the page's line 'Lemma 23. Let n be an integer such that n≥8 and let r and s be the unique integers such that'. One further difference is that the extraction writes E_j in the W bullet, which matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the clause 'Let n be an integer such that n≥8 and let r and s be the unique integers such that'. It is not on this page, which starts at 'r ∈ {0,1,…,11}'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The labels 'Proposition 24.', 'Definition 25.' and 'Lemma 26 ([8]).' are missing. The proposition, definition and lemma statements therefore appear as unlabeled plain paragraphs."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'r ∈ {0,1,…,11} and n+4=12s+r. If G ∈ C^3_{n,n+4}, then'. The extraction opens with an extra clause, 'Let n be an integer such that n≥8 and let r and s be the unique integers such that', which belongs to the previous page. The equations (4)–(11) and the body text otherwise match the page, and cross-references are shown as raw \\ref commands. The extraction drops the labels 'Proposition 24.', 'Definition 25.' and 'Lemma 26 ([8]).'. As a result, the proposition, definition and lemma statements run on as plain paragraphs. The equation numbers are also not shown, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The statement headings 'Lemma 27.', 'Lemma 28.', 'Lemma 29.', 'Lemma 30.', 'Lemma 31.' and 'Proposition 32.' are missing. The extracted text has only the unlabeled statement bodies, so the lemma structure is lost. The intro paragraph's references to these lemmas therefore have no visible targets."
+        }
+      ],
+      "analysis": "The intro paragraph and equations (12) to (16) match the page. I checked every term, sign and index in the formulas and found no differences. The final proposition text is also present. The extraction drops the bold headings that introduce each statement: 'Lemma 27.' through 'Lemma 31.' and 'Proposition 32.'. It keeps the 'For each integer n...' sentences and the proposition body, but the labels are lost. The extraction also has no equation numbers, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The References section (heading and entries [1]-[7]: Ath & Sobel, Boesch, Brown & Cox, Bussemake et al., Kelmans, Myrvold et al., Romero) is on the page but absent from the extraction."
+        }
+      ],
+      "analysis": "The body text matches the page: the proof of the preceding proposition, the equations, the 'Replacing each of the expressions' paragraph, Theorem 33 and its proof, and the Acknowledgments. The extraction is written as LaTeX source with raw \\ref commands instead of the rendered numbers, but this is acceptable notation. The page also has a References section with entries [1] to [7], and the extraction leaves all of it out.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 9,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

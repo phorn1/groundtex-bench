@@ -1,0 +1,137 @@
+{
+  "markdown": "out/papers/2407.10242/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 10,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title, the three authors with their affiliations, and the date (Aug 5, 2014) are missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The Introduction continues past 'more accessible,' with text that is not on this page: 'less expensive, safe, simpler to use and produces images in real-time. However, ... transducer acoustic field.' The page's Introduction ends at 'more accessible,'."
+        }
+      ],
+      "analysis": "The page has a title, three authors with affiliations, a date, the Abstract section, and the start of the Introduction. The Introduction on the page ends after 'more accessible,'. The extraction omits the title, authors and date. It also includes Introduction text that is not on the page: 'less expensive, safe, simpler to use ... transducer acoustic field.' The abstract text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('Ultrasound imaging is a technique that has become much more prevalent than other medical imaging techniques since this technique is more accessible,'). The page actually starts at 'less expensive'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The figure caption appears twice: once as a bare \\caption in the middle and again after the includegraphics at the end. The second copy is spurious."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure with its caption is placed at the end of the page. On the page it sits between the third paragraph ('The basic idea...') and the 'This is a contrast...' paragraph."
+        }
+      ],
+      "analysis": "The page begins mid-sentence at 'less expensive, safe, simpler to use...'. The extraction adds an opening that is not on this page: 'Ultrasound imaging is a technique that has become much more prevalent than other medical imaging techniques since this technique is more accessible,'. The rest of the body text matches the page. The citations appear as \\cite commands, which is acceptable. The figure sits between the third paragraph and the 'This is a contrast...' paragraph. The extraction puts a bare caption there, with no image. It then repeats the caption with the image at the very end of the page. This duplicates the caption and puts the figure out of reading order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on page 3: 'channel. Once the transmit beamforming circuit excites the pulses to form a ultrasound signal through a single element, the receiver circuit will be active to receive the echoes from all the channels of the transducer. Thus it provides a full length data construction for imaging.' The page stops at '...to activate the'."
+        }
+      ],
+      "analysis": "The extraction matches the page text through the last paragraph. The heading is given as \\section, which is acceptable, and the \\cite stands in for the page's [?]. The page's last line ends mid-sentence at 'selection lines to select the transducer element to activate the'. The extraction goes on to add 'channel. Once the transmit beamforming circuit excites the pulses ... Thus it provides a full length data construction for imaging.' That text is not on this page. It probably comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page ('The proposed architecture is designed at a frequency of 20 MHz clock ... selection lines to select the transducer element to activate'). It comes from the previous page. The word 'channel.' that actually opens the page is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page ('proposed to increase the system frame rate ... number of transmissions.'). The page ends at 'is pro-'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure caption is duplicated. A raw '\\caption{...}' LaTeX command appears before the main paragraph, and a second caption follows the figure placeholder at the end. The figure is also placed after the main paragraph, but on the page it sits between the first paragraph and the main paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations are written as \\cite{...} commands with invented keys, where the page shows '[?]'. The extraction also has a stray 'STA ¯ :' artifact and a raw includegraphics command."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'channel. Once the transmit beamforming...', then shows the figure and its caption, then one long paragraph that ends mid-word at 'pro-'. The extraction begins with a sentence that is not on this page: 'The proposed architecture is designed at a frequency of 20 MHz... selection lines to select the transducer element to activate'. It then repeats the 'channel. Once the...' text without the word 'channel.'. The caption appears twice, once as a raw \\caption command placed before the paragraph that follows the figure, and again after the paragraph with the figure placeholder at the very end. On the page the figure sits between the first paragraph and the main paragraph. The extraction also continues past the page's last visible words ('is pro-') with 'proposed to increase the system frame rate and the speed of the image acquisition is determined by the number of transmissions.', which is on the next page. The citations appear as \\cite{} commands where the page shows '[?]'. The middle paragraph text otherwise matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a large amount of text that is not on page 5. This includes the A/B/C/M-mode sentence, Single Element STA, Multi element STA, the MSTA paragraphs, and the text up to 'The multi-element STA method is'. It comes from earlier pages."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figures are not placed where they appear on the page. Figure 3 should follow the first paragraph and Figure 4 should follow the optimization paragraph. Instead both are placed at the end of the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Captions are duplicated. Bare \\caption lines appear in the body and again after the \\includegraphics lines. The page shows 'Figure 3:' and 'Figure 4:' captions only once each."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Raw LaTeX such as \\cite{...}, \\caption, \\includegraphics and {\\color{Caption_color}} is left in the text. The page shows citations as [?] and the figures as images with plain captions."
+        }
+      ],
+      "analysis": "The page holds only the following, in order: the tail of a paragraph (\"posed to increase the system frame rate ... number of transmissions.\"), Figure 3 with its caption, the optimization paragraph, Figure 4 with its caption, and the closing paragraph ending \"...image reconstruction.\" The extraction begins with a large amount of text from earlier pages: the A/B/C/M-mode sentence, Single Element STA, Multi element STA, and the MSTA paragraphs. None of that is on this page, so it is spurious. The paragraph that actually starts the page is only a fragment, but the extraction starts it with the full earlier text. The captions are duplicated: \\caption lines appear in the text and again after the \\includegraphics lines at the end. The figures are moved to the end instead of sitting after the first paragraph (Fig. 3) and after the optimization paragraph (Fig. 4). Raw LaTeX such as \\caption, \\includegraphics and \\cite{...} leaks into the output. The page shows unresolved citations as [?], and the extraction replaces them with named cite keys.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a long paragraph ('Depending upon the application ... cardio vascular ...') that is not on this page. Only its last sentence, 'This can be overcome with the MSTA method of invention.', appears there."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The figure caption appears twice. One copy is a stray \\caption before the EXPERIMENTAL RESULTS heading, and the other is after the conclusion."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure and its caption are placed at the end of the extraction. On the page they come right after the first line of text and before the EXPERIMENTAL RESULTS section."
+        }
+      ],
+      "analysis": "The page starts with only one line of text, 'This can be overcome with the MSTA method of invention.', then Figure 5, then sections 4 and 5. The extraction starts with a full paragraph that is not on this page. It begins 'Depending upon the application...' and ends with the real first line. That paragraph is spurious. It also has a stray \\caption placed before the section heading and a second caption with the figure at the end. So the figure and caption are misplaced, and the caption is duplicated. The section headings use \\section with no numbers, which is acceptable. The remaining body text matches, including the typo 'dessign', which the page also has.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 6,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

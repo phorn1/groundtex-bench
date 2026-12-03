@@ -1,0 +1,135 @@
+{
+  "markdown": "out/papers/2406.17529/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 7,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The § footnote marker after 'Benoy Talukdar' is rendered as a stray, malformed LaTeX fragment `\\(^\\mathsection\\)` on a separate line. It should be an inline superscript § attached to the name, like the other markers."
+        }
+      ],
+      "analysis": "The page shows a title, three author blocks with affiliations, and the page number 1. The extraction has the title, all authors and affiliations in the right order, and the page number. The footnote markers are ∗, †, ‡ and §. The first three are given as superscripts. The fourth is written as a broken LaTeX fragment, `\\(^\\mathsection\\)`, on its own line instead of a superscript § attached to 'Talukdar'. That is a markup artifact that splits the marker from the name.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "The extraction matches the page's abstract, introduction heading, equations (1)-(5), footnotes and page number. Equation (5) has no '=0' on the page either, so the extraction is faithful there. The abstract text matches the page, including the 'Ricatti' spelling. The footnote markers use ∗, †, ‡ and §, which the extraction reproduces. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Misspelling 'Riccatti' in the extraction; the page reads 'second-order Riccati'.",
+          "mark": "false_positive"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact 'dissipative- like'; the page has the hyphenated compound 'dissipative-like', broken across a line.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order, including equation (6) and the page number. Two small text errors appear. The page prints 'second-order Riccati', but the extraction has 'Riccatti'. The page's line-break hyphenation 'dissipative-/like' became 'dissipative- like', which leaves a stray space. The 'Ricatti chain' spelling matches the page. Nothing is missing and nothing is added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifact: 'higher- order equations' contains a stray space. The page reads 'higher-order' (split across lines)."
+        }
+      ],
+      "analysis": "The extraction matches the page text, paragraph order and content. Line-break hyphens in 'Ric-cati' and 'deter-minant' are correctly joined. The original typos 'ansantz' and 'vatiational' are kept as printed. The one artifact is 'higher- order equations', where the page has 'higher-' at the end of a line and 'order' at the start of the next. The extraction keeps a stray space there instead of writing 'higher-order'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. The heading, equations (7)–(10), and all paragraphs match the page text and appear in the same order. The extraction joins the line-break hyphens correctly ('corresponding', 'first-order'). It keeps the page's original typos ('Lagragian', 'function'). The page number is also included.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Extraction has 'Euler- Lagrange' with a stray space. The page shows 'Euler-Lagrange', hyphenated across a line break."
+        }
+      ],
+      "analysis": "I compared the extraction with the page text, headings, equations (11)-(16) and the page number. The text matches. The only differences are 'Euler- Lagrange' in the extraction against the page's line-break 'Euler-Lagrange', and the page's 'Lagrange equation' in the same place. That reads as a small whitespace artifact. The section heading and equations are correct, and nothing is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text and equations (17)–(22). The text, equations, heading and page number all match. Equation (18) is written with ω²(x) and the extraction does the same. The 'higher- order' spacing in the extraction is a minor line-break artifact, and the heading's 'RIC-CATI' hyphenation was correctly joined. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page line by line. It covers the conditions in (23), the Lagrangians in (24)–(26), the combined Lagrangian in (27), S1 in (28), S2 in (29), the sentence about (A.8), the section heading V and the start of the concluding paragraph. All equations match the page term by term. The page's 'self-adloint' typo is reproduced as printed. The reading order is correct and nothing is missing or added. The page number is included, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The extraction matches the page text: the paragraph, including the page's own typos ('Lagragion', 'identicaql', 'Ricatti'), and references [1]-[5] with their bold volume numbers and the page number. The inline math (ω'(x), dL/dω'(x), ω^(3)) is correct. Reference [3] renders the equation with italic and subscript markup, which is acceptable. The horizontal rule is omitted, which is optional. I found no missing or spurious content and no reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In reference [19], 'one- dimensional' contains a space after the hyphen, left over from the line break. The word should be 'one-dimensional'."
+        }
+      ],
+      "analysis": "All references [6]–[22] and the page number appear in order. Text, volume and year numbers, bold volumes, and italic titles match the page. The one discrepancy is in [19]. The page breaks 'one-dimensional' across a line after the hyphen, and the extraction renders it as 'one- dimensional' with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "The extraction matches the page. The two references, the appendix heading, the lead-in text, and equations A.1 to A.4 all appear in the right order. The sums, binomial coefficients, derivative orders, and the 'K' in the third binomial of A.4 are all rendered faithfully. Conditions (i) and (ii) are present. The mixed italic and HTML subscript markup in the conditions is messy, but it conveys the same content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In (A.6) the words inside \\mathrm{} have no spaces ('isoddpositiveinteger', 'allareevenpositiveintegers'), so the rendered text is garbled. The page reads 'is odd positive integer' and 'all are even positive integers'."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, equations (A.5) to (A.8), numbering and reading order. One defect: in (A.6) the words inside \\mathrm are run together, giving 'isoddpositiveinteger' and 'allareevenpositiveintegers'. The page shows 'is odd positive integer' and 'all are even positive integers'. The binomials and sums otherwise look correct.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 12,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 6,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

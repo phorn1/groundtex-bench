@@ -1,0 +1,24 @@
+\(Q(h)=\sum_{i=1}^{n_1}\widetilde{R}_h(\mathbf{z}_i)^2-2\sum_{i=1}^{n_1}Y_i\widetilde{R}_h^{(-i)}(\mathbf{z}_\text{train}).\)
+
+v. Define _h<sub>CV</sub>_=argmin_<sub>h</sub>Q_(_h_).
+
+(d) Let **x**<sub>0_,_train</sub>, a particular configuration of states of the components of the system in the train set. Let \(\mathbf{z}_{0,\text{train}}=\left(\mathbf{x}_{0,\text{train}}-(\mu_1,\mu_2,\dots,\mu_p)\right)\Sigma_0^{-1}\Gamma_\text{train}\), and let us build a local-logistic model. Then, for **z**train such that \(\|\mathbf{z}_\text{train}-\mathbf{z}_{0,\text{train}}\|<h_{CV}\), the fitted model is given by
+
+\(\widetilde{R}_{CV}(\mathbf{z}_\text{train})=\frac{e^{(1,(\mathbf{z}_\text{train}-\mathbf{z}_{0,\text{train}})^t)\widehat{\mathbf{b}}_\text{train}}}{1+e^{(1,(\mathbf{z}_\text{train}-\mathbf{z}_{0,\text{train}})^t)\widehat{\mathbf{b}}_\text{train}}},\) with \(\widehat{\mathbf{b}}_\text{train}=(\widehat{b}_0,\widehat{b}_1,\dots,\widehat{b}_{p_0})^t\) vector of coefficients obtained using _h<sub>CV</sub>_.
+
+(e) Let **x**<sub>0_,_train</sub> such that \(\|(\mathbf{x}_\text{train}-\mathbf{x}_{0,\text{train}})\Sigma_0^{-1}\Gamma_\text{train}\|<h_{CV}\), then the local-logistic model in the state space of components is estimated by
+
+\(\widehat{R}_{CV}^*(\mathbf{x}_\text{train})=\frac{e^{(1,(\mathbf{x}_\text{train}-\mathbf{x}_{0,\text{train}})^t)\widehat{\beta}_\text{train}}}{1+e^{(1,(\mathbf{x}_\text{train}-\mathbf{x}_{0,\text{train}})^t)\widehat{\beta}_\text{train}}},\) where the vector of estimated coefficients \(\widehat{\beta}_\text{train}\) is
+
+\(\widehat{\beta}_0=\widehat{b}_0,\)<br>
+\(\widehat{\beta}_j=\sigma_j^{-1}\Gamma_{j\cdot}\widehat{\mathbf{b}}_{-0},j=1,2,\dots,p;\)
+
+where we denote \(\Gamma_{j\cdot}\) the _j_th row of matrix \(\Gamma_\text{train}\), and \(\widehat{\mathbf{b}}_{-0}=(b_1,\dots,b_{p_0})^t\).
+
+(f) Define \(\widehat{R}_{CV}^*(\mathbf{x}_{i,\text{train}})=\frac{e^{b_0}}{1+e^{b_0}}\), for _i_=1_,_2_,...,n_<sub>1</sub>. Use the isotonization algorithm described in (30) to isotonize these estimated values and then obtain the estimated reliability for the _i_th configuration of states of components, that is \(\widehat{R}_{CV}(\mathbf{x}_{i,\text{train}})\), _i_=1_,_2_,...,n_<sub>1</sub>.
+
+(g) Labeled train data analyzed using the ROC curve to compute the (_AUC_) as in (1), and evaluate the model.
+
+3. Working with test dataset:
+
+15

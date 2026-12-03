@@ -1,0 +1,4955 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            109.9,
+            77.3,
+            507.2,
+            121.6
+          ],
+          "content": [
+            "Play to the Score: Stage-Guided Dynamic Multi-Sensory Fusion for Robotic Manipulation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            117.7,
+            138.9,
+            494.3,
+            199.0
+          ],
+          "content": [
+            "Ruoxuan Feng",
+            {
+              "label": "superscript",
+              "bbox": [
+                222.5,
+                138.9,
+                226.4,
+                148.8
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            " Di Hu",
+            {
+              "label": "superscript",
+              "bbox": [
+                282.9,
+                138.9,
+                293.1,
+                148.8
+              ],
+              "content": [
+                "1,*"
+              ]
+            },
+            " Wenke Ma",
+            {
+              "label": "superscript",
+              "bbox": [
+                369.2,
+                138.9,
+                373.1,
+                148.8
+              ],
+              "content": [
+                "2"
+              ]
+            },
+            " Xuelong Li",
+            {
+              "label": "superscript",
+              "bbox": [
+                451.0,
+                138.9,
+                454.9,
+                148.8
+              ],
+              "content": [
+                "3"
+              ]
+            },
+            " ",
+            {
+              "label": "superscript",
+              "bbox": [
+                153.9,
+                150.4,
+                157.8,
+                160.3
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            "Gaoling School of Artificial Intelligence, Renmin University of China ",
+            {
+              "label": "superscript",
+              "bbox": [
+                239.2,
+                162.0,
+                243.2,
+                171.8
+              ],
+              "content": [
+                "2"
+              ]
+            },
+            "Shenzhen Taobotics Co., Ltd. ",
+            {
+              "label": "superscript",
+              "bbox": [
+                176.6,
+                173.5,
+                180.5,
+                183.4
+              ],
+              "content": [
+                "3"
+              ]
+            },
+            "Institute of Artificial Intelligence (TeleAI), China Telecom {fengruoxuan, dihu}@ruc.edu.cn, wenke@taobotics.com, xuelong_li@ieee.org"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            143.9,
+            227.3,
+            471.5,
+            456.6
+          ],
+          "content": [
+            "Abstract: Humans possess a remarkable talent for flexibly alternating to different senses when interacting with the environment. Picture a chef skillfully gauging the timing of ingredient additions and controlling the heat according to the colors, sounds, and aromas, seamlessly navigating through every stage of the complex cooking process. This ability is founded upon a thorough comprehension of task stages, as achieving the sub-goal within each stage can necessitate the utilization of different senses. In order to endow robots with similar ability, we incorporate the task stages divided by sub-goals into the imitation learning process to accordingly guide dynamic multi-sensory fusion. We propose MS-Bot, a stage-guided dynamic multi-sensory fusion method with coarse-to-fine stage understanding, which dynamically adjusts the priority of modalities based on the fine-grained state within the predicted current stage. We train a robot system equipped with visual, auditory, and tactile sensors to accomplish challenging robotic manipulation tasks: pouring and peg insertion with keyway. Experimental results indicate that our approach enables more effective and explainable dynamic fusion, aligning more closely with the human fusion process than existing methods. The code and demos can be found at https://gewu-lab.github.io/MS-Bot/."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            143.9,
+            465.9,
+            413.2,
+            480.0
+          ],
+          "content": [
+            "Keywords: Multi-Sensory, Robotic Manipulation, Multi-Stage"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            493.1,
+            189.9,
+            509.9
+          ],
+          "level": "section",
+          "content": [
+            "1 Introduction"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            520.1,
+            507.3,
+            594.0
+          ],
+          "content": [
+            "Humans are blessed with the ability to flexibly use various sensors to perceive and interact with the world. Over the years, endowing robots with this potent capability has remained a dream for humanity. Fortunately, with the advancement of computing devices and sensors [1, 2], building a multi-sensory robot system to assist humans has gradually become achievable. We have witnessed the emergence of some exciting multi-sensory robots, such as Optimus [3] and Figure 01 [4]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            597.3,
+            507.3,
+            683.2
+          ],
+          "content": [
+            "One challenge in tasks that robots assist humans with is the complex object manipulation task, which requires achieving a series of sub-goals. These sub-goals naturally divide a complex task into multiple stages. Many efforts attempt to make models comprehend these task stages, whether through hierarchical learning [5, 6, 7] or employing LLMs [8, 9, 10]. However, when incorporated into multi-sensory robots, this challenge becomes more profound. We need to not only understand the stages themselves but also rethink multi-sensory fusion from the fresh perspective of task stages."
+          ]
+        },
+        {
+          "label": "footnote",
+          "bbox": [
+            108.0,
+            690.6,
+            507.1,
+            713.3
+          ],
+          "content": [
+            "* Corresponding author. “Play to the score” is slang for adjusting actions to fit current circumstances."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            731.6,
+            383.9,
+            744.3
+          ],
+          "content": [
+            "8th Conference on Robot Learning (CoRL 2024), Munich, Germany."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            128.8,
+            72.0,
+            483.1,
+            193.7
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            200.3,
+            507.3,
+            279.9
+          ],
+          "content": [
+            "Figure 1: An illustration for our multi-sensory robot system and a visualization of Modality Temporality in a multi-stage task: pouring. We show confidence in action prediction (maximum softmax score) when using the inputs of all modalities and selectively masking uni-modal features. Due to the changing importance of modalities, both evident inter-stage (coarse-grained) and minor intra-stage (fine-grained) changes in confidence are observed when masking uni-model features. The low confidence fluctuations near stage boundaries also reflect insufficient task stage understanding."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            309.8,
+            507.3,
+            431.5
+          ],
+          "content": [
+            "Completing sub-goals within a complex task may require different senses, with varying modality importance at each stage. Thus, stage transitions may entail changes in modality importance. To illustrate this, we build a multi-sensory robot system (Fig. 1, left). We then use imitation learning to train a MULSA [11] model with self-attention fusion to complete pouring task and record the testing confidence (Fig. 1, right). We observe correlations between the confidence and task stages after masking one modality. For example, vision is most important in the aligning stage, and masking it causes a notable confidence drop. We also note minor modality confidence changes inside stages. These indicate that modality importance undergoes both inter-stage changes and intra-stage adjustments. We summarize this as a challenge in multi-sensory imitation learning: Modality Temporality."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            434.8,
+            507.3,
+            544.6
+          ],
+          "content": [
+            "The key to addressing this challenge is understanding the current task stage and its concrete internal state, i.e., coarse-to-fine stage comprehension. Multi-sensory features should be dynamically fused to meet the needs of the coarse-grained stage and adjust to the fine-grained internal state. However, most of the existing works that utilize multiple sensors [12, 13, 14, 15] essentially use static fusion like concatenating. They lack the adaptability to dynamic changes of modality importance in complex manipulation tasks. Some recent works [16, 11] attempt to use attention for dynamic fusion, but they still fail to break out the paradigm of fusion based solely on current observations. They neglect the importance of stage understanding in multi-sensory fusion."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            547.9,
+            507.3,
+            657.6
+          ],
+          "content": [
+            "In light of this key insight, we incorporate the stages divided by sub-goals into multi-sensory fusion. To perform coarse-to-fine stage understanding, we first encode current observations and historical actions into a state token and identify the current stage based on it. We then inject the stage information into the state token by weighting learnable stage tokens. For fusion, we propose a dynamic Multi-Sensory fusion method for roBot (MS-Bot) to allocate modality weights based on the state within current stage. Using cross-attention [17] with stage-injected state token as query, we dynamically select multi-sensory features of interest based on the fine-grained internal state. The dynamic allocation of attention score to feature tokens ensures effective fusion aligned with requirements."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            661.0,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "To evaluate our MS-Bot method in the real world, we build a robot system that can perceive the environment with audio, visual and tactile sensors. We test it on two challenging manipulation tasks: pouring, where the robot needs to pour tiny beads of specific quality, and peg insertion with keyway, where robot needs to rotate the peg with a key to align the keyway during the insertion. To summarize, our contributions are as follows:"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            107.2,
+            70.7,
+            507.3,
+            108.8
+          ],
+          "content": [
+            "• We summarize Modality Temporality as a key challenge and identify the coarse-to-fine stage comprehension as a crucial point to handle the changing modality importance in complex tasks."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            107.2,
+            114.9,
+            507.3,
+            141.0
+          ],
+          "content": [
+            "• Based on the above insight, we propose a dynamic multi-sensory fusion method guided by the prediction of fine-grained state within the identified task stage."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            107.2,
+            147.1,
+            507.3,
+            173.2
+          ],
+          "content": [
+            "• We build a multi-sensory robot system and evaluate our method on two challenging robotic manipulation tasks: pouring and peg insertion with keyway."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            182.6,
+            507.3,
+            232.6
+          ],
+          "content": [
+            "Experimental results show that MS-Bot better comprehends the fine-grained state in current task stage and dynamically adjusts modality attention as needed, outperforming prior methods in both tasks. We hope this work opens up a new perspective on multi-sensor fusion, inspiring future works."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            248.9,
+            196.5,
+            265.7
+          ],
+          "level": "section",
+          "content": [
+            "2 Related Work"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            270.9,
+            507.3,
+            392.6
+          ],
+          "content": [
+            "Multi-Sensory Robot Learning. Recent works have extensively integrated visual, auditory, and tactile sensors into robot systems. The two common visual modalities, RGB and depth, are widely combined and applied in grasping [18, 19, 20, 21, 22], navigation [23, 24], and pose estimation [25, 26, 27] tasks. In recent years, the development of tactile sensors has sparked interest in the study of tactile modality. Fine-grained tactile data can assist in tasks such as grasping [28, 29, 12, 13], shape reconstruction [30, 31] and peg insertion [32, 15]. Audio modalities are typically applied in tasks such as pouring [11, 14], object tracking [33, 34], and navigation [35, 36, 37]. Some works even attempt to jointly use visual, audio, and tactile modalities to manipulate objects [38, 39, 11]. Based on these efforts, we further explore effective multi-sensory fusion in complex manipulation tasks."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            395.9,
+            507.3,
+            505.7
+          ],
+          "content": [
+            "Robot Learning for Multi-Stage Tasks. Complex multi-stage tasks have always been a focal point of research in robot manipulation. Previous works hierarchically decompose the multi-stage tasks, where upper-level models predict the next sub-goal, and lower-level networks predict specific actions based on the sub-goal. Following this paradigm, many hierarchical reinforcement learning [7, 40, 41, 42, 43, 44] and imitation learning [5, 6, 45, 46, 47] methods have demonstrated their effectiveness across various tasks.  [8, 9, 10] use LLMs or VLMs to decompose long-horizon tasks. Recently, [48] introduces Chain-of-Thought into robot control. While these works primarily focus on uni-sensory scenarios, we aim to investigate the impact of stage changes on multi-sensory fusion."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            509.0,
+            507.3,
+            630.7
+          ],
+          "content": [
+            "Dynamic Multi-Modal Fusion. Dynamic multi-modal fusion essentially adapts the fusion process based on the input data by assigning different weights to the uni-modal features. A simple and effective way to assign weights is to train a gate network that scores based on the quality of uni-modal features [49, 50, 51, 52]. Another approach to assessing the quality of modalities and dynamically fusing them is uncertainty-based fusion [53, 54, 55]. With the introduction of the transformer [17], self-attention provides a natural mechanism to connect multi-modal signals [56]. Hence, attention-based fusion methods rapidly become a focal point of research [11, 57, 58, 59]. However, these methods primarily perform dynamic fusion based solely on the inputs themselves, while we design dynamic fusion from the perspective of task stages in robotic scenarios."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            639.0,
+            165.5,
+            655.8
+          ],
+          "level": "section",
+          "content": [
+            "3 Method"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            661.0,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "In this section, we discuss the challenges in multi-sensory imitation learning from the perspective of task stages and propose the dynamic multi-sensory fusion framework MS-Bot, based on coarse-to-fine task stage understanding, to overcome these challenges. Specifically, the fine-grained state refers to a concept that describes the current situation of the environment, while the coarse-grained stage, divided by sub-goals of the task, is a collection"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            267.7,
+            84.9
+          ],
+          "content": [
+            "composed of many states, as follows:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            119.5,
+            86.8,
+            504.0,
+            131.1
+          ],
+          "latex": "$$\\begin{gathered} \\mathbf{E}=\\underbrace{(\\underbrace{\\textbf{X}_1}_{State \\ 1},a_1),(\\underbrace{\\textbf{X}_2}_{State \\ 2},a_2),...,(\\underbrace{\\textbf{X}_{t_1}}_{State \\ t_1},a_{t_1})}_{Stage\\ 1},\\underbrace{(\\underbrace{\\textbf{X}_{t_1+1}}_{State \\ t_1+1},a_{t_1+1}),...,(\\underbrace{\\textbf{X}_{t_2}}_{State \\ t_2},a_{t_2})}_{Stage\\ 2},..., \\end{gathered}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            134.2,
+            504.0,
+            148.3
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                136.3,
+                138.5,
+                143.8,
+                147.3
+              ],
+              "text": "E",
+              "latex": "$\\mathbf{E}$"
+            },
+            " is an episode, ",
+            {
+              "label": "formula",
+              "bbox": [
+                206.9,
+                134.2,
+                217.4,
+                148.3
+              ],
+              "text": "Xt",
+              "latex": "$\\textbf{X}_t$"
+            },
+            " is the multi-sensory observation at timestep ",
+            {
+              "label": "formula",
+              "bbox": [
+                411.8,
+                138.5,
+                415.4,
+                147.3
+              ],
+              "text": "t",
+              "latex": "$t$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                437.0,
+                138.5,
+                445.3,
+                148.2
+              ],
+              "text": "at",
+              "latex": "$a_t$"
+            },
+            " is the action."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            154.0,
+            335.4,
+            168.1
+          ],
+          "level": "subsection",
+          "content": [
+            "3.1 Challenges in Multi-Sensory Imitation learning"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            170.9,
+            507.3,
+            232.8
+          ],
+          "content": [
+            "Imitation learning is a data-efficient robot learning algorithm where a robot learns a task by mimicking the behavior demonstrated by an expert. However, directly applying it to complex tasks with multi-sensory data could encounter issues, such as low confidence fluctuations and changing modality importance shown in Fig. 1. We attribute the causes of these issues to two key challenges:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            236.2,
+            507.3,
+            369.8
+          ],
+          "content": [
+            "Non-Markovity. Training data for imitation learning is typically derived from human demonstrations, usually collected through teleoperation devices. However, when humans manipulate robots, their actions are not solely based on data observed by robot sensors, but are also influenced by memory. This becomes particularly significant in more complex multi-stage tasks, as memory can provide cues about the task stages. Identifying the current stage solely based on current multi-sensory observations can be much more challenging. This challenge is not brought by the introduction of multiple sensors. Some works have already relaxed the Markov assumption and utilized action history as an additional input or leveraged sequence models to enhance performance [60, 61]. We identify the action history as a crucial cue for understanding the current stage and the fine-grained state within the stage, and use it to predict stages rather than directly predicting the next action."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            373.1,
+            507.3,
+            506.8
+          ],
+          "content": [
+            "Modality Temporality. In a complex manipulation task, the importance of various uni-modal features could change over stages. At timesteps from different stages, a particular modality may contribute significantly to the prediction, or serve as a supplementary role to the primary modality, or provide little useful information. Moreover, different states within a stage, such as the beginning and end, may also exhibit minor changes in modality importance. We distinguish them as coarse-grained and fine-grained importance change. However, previous works typically treated each modality equally and did not consider the issue of changing modality importance in method design. This could lead to sub-optimal outcomes as uni-modal features with low quality could disrupt the overall prediction. On the contrary, we utilize task stage information to guide multi-sensory fusion, dynamically assigning weights of modalities based on the fine-grained state in the current stage."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            512.6,
+            418.2,
+            526.7
+          ],
+          "level": "subsection",
+          "content": [
+            "3.2 Stage-Guided Dynamic Multi-Sensory Fusion for Robot (MS-Bot)"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            530.4,
+            507.3,
+            604.3
+          ],
+          "content": [
+            "In this section, we introduce how our method MS-Bot addresses the above challenges. Considering Non-Markovity, we use action history as input to assist the model in assessing the current task state. For Modality Temporality, we establish a coarse-to-fine stage comprehension, decomposing the task state into coarse-grained stages and fine-grained states within a stage. Dynamic fusion guided by the fine-grained state within the current stage is employed to handle the changing modality importance."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            607.7,
+            507.3,
+            693.5
+          ],
+          "content": [
+            "To introduce the understanding of stages into the process of imitation learning, we incorporate task stages divided by sub-goals into the training samples. Given a sample ",
+            {
+              "label": "formula",
+              "bbox": [
+                459.8,
+                619.6,
+                491.7,
+                633.7
+              ],
+              "text": "(Xt,at)",
+              "latex": "$(\\textbf{X}_t, a_t)$"
+            },
+            " at timestep ",
+            {
+              "label": "formula",
+              "bbox": [
+                148.4,
+                635.9,
+                152.0,
+                644.7
+              ],
+              "text": "t",
+              "latex": "$t$"
+            },
+            " in a trajectory where ",
+            {
+              "label": "formula",
+              "bbox": [
+                250.1,
+                631.6,
+                350.8,
+                646.6
+              ],
+              "text": "Xt={X1t,X2t,...,XMt}",
+              "latex": "$\\textbf{X}_t = \\{ X_t^1, X_t^2, ..., X_t^M \\}$"
+            },
+            " is the observation of ",
+            {
+              "label": "formula",
+              "bbox": [
+                445.4,
+                635.9,
+                455.0,
+                644.7
+              ],
+              "text": "M",
+              "latex": "$M$"
+            },
+            " modalities and ",
+            {
+              "label": "formula",
+              "bbox": [
+                127.8,
+                647.8,
+                136.0,
+                657.6
+              ],
+              "text": "at",
+              "latex": "$a_t$"
+            },
+            " is the corresponding action, a stage label ",
+            {
+              "label": "formula",
+              "bbox": [
+                324.8,
+                647.3,
+                394.6,
+                657.6
+              ],
+              "text": "st∈{1,2,...,S}",
+              "latex": "$s_t \\in\\{1,2,...,S \\}$"
+            },
+            " is added, where S is the number of stages in the task divided by different sub-goals. The sample at timestep ",
+            {
+              "label": "formula",
+              "bbox": [
+                489.6,
+                659.8,
+                493.2,
+                668.6
+              ],
+              "text": "t",
+              "latex": "$t$"
+            },
+            " is then represented as ",
+            {
+              "label": "formula",
+              "bbox": [
+                195.1,
+                667.4,
+                239.6,
+                681.5
+              ],
+              "text": "(Xt,at,st)",
+              "latex": "$(\\textbf{X}_t, a_t, s_t)$"
+            },
+            ". Based on the sample with stage division, we then introduce the four main components of our method MS-Bot:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            696.8,
+            507.3,
+            723.8
+          ],
+          "content": [
+            "Feature Extractor. This component consists of several uni-modal encoders. Each encoder takes a brief history of observations ",
+            {
+              "label": "formula",
+              "bbox": [
+                271.7,
+                710.4,
+                374.0,
+                723.8
+              ],
+              "text": "Xmt∈RT×Hm×Wm×Cm",
+              "latex": "$X_t^m \\in\\mathbb{R}^{T\\times H_m \\times W_m \\times C_m}$"
+            },
+            " of the modality ",
+            {
+              "label": "formula",
+              "bbox": [
+                452.0,
+                713.1,
+                460.7,
+                721.9
+              ],
+              "text": "m",
+              "latex": "$m$"
+            },
+            " as input,"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            142.8,
+            72.0,
+            465.9,
+            259.2
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            264.9,
+            507.3,
+            289.9
+          ],
+          "content": [
+            "Figure 2: The pipeline of our method MS-Bot. It consists of four parts: feature extractor, state tokenizer, stage comprehension module, and dynamic fusion module."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            290.5,
+            507.3,
+            328.5
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                137.3,
+                294.8,
+                143.1,
+                303.6
+              ],
+              "text": "T",
+              "latex": "$T$"
+            },
+            " is the timestep number of the brief history and ",
+            {
+              "label": "formula",
+              "bbox": [
+                360.9,
+                294.8,
+                416.8,
+                304.5
+              ],
+              "text": "Hm,Wm,Cm",
+              "latex": "$H_m, W_m, C_m$"
+            },
+            " indicates the input shape of modality ",
+            {
+              "label": "formula",
+              "bbox": [
+                187.0,
+                306.7,
+                195.8,
+                315.6
+              ],
+              "text": "m",
+              "latex": "$m$"
+            },
+            ". These observations are then encoded into feature tokens ",
+            {
+              "label": "formula",
+              "bbox": [
+                445.3,
+                304.0,
+                503.5,
+                316.5
+              ],
+              "text": "ft∈RM×T×d",
+              "latex": "$\\mathbf{f}_t \\in\\mathbb{R}^{M\\times T \\times d}$"
+            },
+            " where ",
+            {
+              "label": "formula",
+              "bbox": [
+                136.8,
+                318.7,
+                142.0,
+                327.5
+              ],
+              "text": "d",
+              "latex": "$d$"
+            },
+            " denotes dimension."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            331.8,
+            507.3,
+            405.7
+          ],
+          "content": [
+            "State Tokenizer. This component aims to encode the observations and action history ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.0,
+                348.1,
+                175.8,
+                357.8
+              ],
+              "text": "(a1,a2,...,at−1)",
+              "latex": "$(a_1, a_2,...,a_{t-1})$"
+            },
+            " into a token that can represent the current state. Action history is similar to human memory and can help to indicate the current state within the whole task. We input the action history as a one-hot sequence into an LSTM [62], then concatenate the output with the feature tokens and encode them into a state token ",
+            {
+              "label": "formula",
+              "bbox": [
+                377.6,
+                382.4,
+                400.5,
+                394.7
+              ],
+              "text": "zstatet",
+              "latex": "$z^{state}_t$"
+            },
+            " through a Multi-Layer Perceptron (MLP)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            409.0,
+            507.3,
+            519.7
+          ],
+          "content": [
+            "Stage Comprehension Module. Merely using the state token alone is insufficient for achieving a comprehensive understanding of task stages. This module aims to perform coarse-to-grained stage understanding by injecting stage information into the state token. For a task with ",
+            {
+              "label": "formula",
+              "bbox": [
+                130.6,
+                449.2,
+                136.7,
+                458.1
+              ],
+              "text": "S",
+              "latex": "$S$"
+            },
+            " stages, we use ",
+            {
+              "label": "formula",
+              "bbox": [
+                204.4,
+                449.2,
+                210.6,
+                458.1
+              ],
+              "text": "S",
+              "latex": "$S$"
+            },
+            " learnable stage tokens ",
+            {
+              "label": "formula",
+              "bbox": [
+                313.4,
+                449.2,
+                398.4,
+                459.0
+              ],
+              "text": "[stage1],...,[stageS]",
+              "latex": "$[stage_1],...,[stage_S]$"
+            },
+            " to represent each stage. After warmup training, each stage token is initialized with the mean of all state tokens on samples within the stage. Next, we use a gate network (MLP) to predict the current stage, i.e., coarse-grained stage comprehension. The ",
+            {
+              "label": "formula",
+              "bbox": [
+                314.3,
+                485.1,
+                320.4,
+                493.9
+              ],
+              "text": "S",
+              "latex": "$S$"
+            },
+            "-dimensional output scores ",
+            {
+              "label": "formula",
+              "bbox": [
+                442.6,
+                485.1,
+                451.5,
+                495.8
+              ],
+              "text": "gt",
+              "latex": "$\\mathbf{g}_t$"
+            },
+            " of the gate are softmax-normalized and multiplied by each of the ",
+            {
+              "label": "formula",
+              "bbox": [
+                343.7,
+                497.0,
+                349.8,
+                505.9
+              ],
+              "text": "S",
+              "latex": "$S$"
+            },
+            " stage tokens, followed by summing up the results to obtain the stage token ",
+            {
+              "label": "formula",
+              "bbox": [
+                284.2,
+                506.3,
+                308.3,
+                519.7
+              ],
+              "text": "zstaget",
+              "latex": "$z^{stage}_t$"
+            },
+            " at timestep ",
+            {
+              "label": "formula",
+              "bbox": [
+                364.7,
+                509.0,
+                368.3,
+                517.8
+              ],
+              "text": "t",
+              "latex": "$t$"
+            },
+            " via:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            212.4,
+            524.6,
+            504.0,
+            572.1
+          ],
+          "latex": "$$\\begin{gathered} \\mathbf{g}_t = (g^{1}_t,...,g^{S}_t) = softmax (MLP (z^{state}_t)),\\\\ z^{stage}_t = \\frac{1}{S} \\sum_{j=1}^S(g^{j}_t \\cdot[stage_j]). \\end{gathered}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            575.3,
+            507.3,
+            626.2
+          ],
+          "content": [
+            "We use a softmax score instead of one-hot encoding because the transition of stages is a continuous and gradual process. Finally, we compute the weighted sum of the state token ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.0,
+                601.9,
+                131.0,
+                614.2
+              ],
+              "text": "zstatet",
+              "latex": "$z^{state}_t$"
+            },
+            " and the current stage token ",
+            {
+              "label": "formula",
+              "bbox": [
+                257.7,
+                600.8,
+                281.8,
+                614.2
+              ],
+              "text": "zstaget",
+              "latex": "$z^{stage}_t$"
+            },
+            " using a weight ",
+            {
+              "label": "formula",
+              "bbox": [
+                351.0,
+                603.5,
+                356.6,
+                612.3
+              ],
+              "text": "β",
+              "latex": "$\\beta$"
+            },
+            " to obtain the stage-injected state token ",
+            {
+              "label": "formula",
+              "bbox": [
+                135.1,
+                613.5,
+                144.3,
+                626.2
+              ],
+              "text": "z∗t",
+              "latex": "$z^{*}_t$"
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            237.2,
+            623.1,
+            504.0,
+            638.1
+          ],
+          "latex": "$$z^{*}_t = \\beta\\cdot z^{state}_t + (1-\\beta) \\cdot z_t^{stage}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            643.5,
+            507.3,
+            681.5
+          ],
+          "content": [
+            "Different from the old state token ",
+            {
+              "label": "formula",
+              "bbox": [
+                257.8,
+                646.3,
+                280.8,
+                658.6
+              ],
+              "text": "zstatet",
+              "latex": "$z^{state}_t$"
+            },
+            ", the new state token ",
+            {
+              "label": "formula",
+              "bbox": [
+                376.2,
+                645.9,
+                385.3,
+                658.6
+              ],
+              "text": "z∗t",
+              "latex": "$z^{*}_t$"
+            },
+            " represents the fine-grained state within a stage. In this case, ",
+            {
+              "label": "formula",
+              "bbox": [
+                263.7,
+                657.1,
+                287.8,
+                670.5
+              ],
+              "text": "zstaget",
+              "latex": "$z^{stage}_t$"
+            },
+            " is regarded as an anchor stage, while ",
+            {
+              "label": "formula",
+              "bbox": [
+                461.5,
+                658.2,
+                484.5,
+                670.5
+              ],
+              "text": "zstatet",
+              "latex": "$z^{state}_t$"
+            },
+            " can indicate the shift inside the stage, thereby achieving coarse-to-fine stage comprehension."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            684.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "During the training process, we utilize stage labels to supervise the stage scores output by the gate net. Specifically, we penalize scores that do not correspond to the current stage. Additionally, for samples within a range near the stage boundaries, we do not penalize its"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            503.5,
+            96.8
+          ],
+          "content": [
+            "score on the nearest stage, achieving a soft constraint effect. The loss for the gate net ",
+            {
+              "label": "formula",
+              "bbox": [
+                481.4,
+                74.5,
+                503.5,
+                84.8
+              ],
+              "text": "Lgate",
+              "latex": "$\\mathcal{L}_{gate}$"
+            },
+            " on the ",
+            {
+              "label": "formula",
+              "bbox": [
+                139.0,
+                87.0,
+                142.4,
+                95.9
+              ],
+              "text": "i",
+              "latex": "$i$"
+            },
+            "-th sample is as follows:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            193.7,
+            106.0,
+            504.0,
+            162.9
+          ],
+          "latex": "$$\\begin{gathered} \\mathcal{L}_{gate,i} = \\sum_{j=1}^S (w_i^j\\cdot g_i^j), \\ j \\in\\{ 1,2,...,S \\}, \\\\ w_i^j = \\left\\{ \\begin{array}{ll} 0, & (s_i = j) \\ or \\ (\\exists k,\\ |k-i| \\leq\\gamma,\\ s_i \\ne s_k) , \\\\ 1, & otherwise, \\end{array} \\right. \\\\ \\end{gathered}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            185.1,
+            507.3,
+            223.1
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                137.1,
+                189.4,
+                142.2,
+                198.3
+              ],
+              "text": "k",
+              "latex": "$k$"
+            },
+            " indicates a nearby sample in the same trajectory, ",
+            {
+              "label": "formula",
+              "bbox": [
+                366.0,
+                189.4,
+                373.5,
+                199.2
+              ],
+              "text": "si",
+              "latex": "$s_i$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                397.2,
+                189.4,
+                406.1,
+                199.2
+              ],
+              "text": "sk",
+              "latex": "$s_k$"
+            },
+            " represent stage labels and ",
+            {
+              "label": "formula",
+              "bbox": [
+                127.9,
+                201.4,
+                133.1,
+                210.2
+              ],
+              "text": "γ",
+              "latex": "$\\gamma$"
+            },
+            " is a hyper-parameter used to determine the range near the stage boundaries. This soft constraint allows for smoother variations in the predicted stage scores."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            226.5,
+            507.3,
+            348.2
+          ],
+          "content": [
+            "Dynamic Fusion Module. Due to variations in modality importance across different stages and the minor importance changes within a stage, we aim for the model to dynamically select the modalities of interest based on the fine-grained state within the current stage. We use the state token with stage information ",
+            {
+              "label": "formula",
+              "bbox": [
+                311.6,
+                264.7,
+                320.7,
+                277.4
+              ],
+              "text": "z∗t",
+              "latex": "$z^{*}_t$"
+            },
+            " as query, and the feature tokens ",
+            {
+              "label": "formula",
+              "bbox": [
+                466.1,
+                266.6,
+                473.7,
+                276.4
+              ],
+              "text": "ft",
+              "latex": "$\\mathbf{f}_t$"
+            },
+            " as key and value for cross-attention [17]. This mechanism dynamically allocates attention scores to feature tokens based on the state token ",
+            {
+              "label": "formula",
+              "bbox": [
+                281.7,
+                288.6,
+                290.9,
+                301.3
+              ],
+              "text": "z∗t",
+              "latex": "$z^{*}_t$"
+            },
+            ", thereby achieving dynamic multi-sensory fusion over time. It also contributes to a more stable multi-sensory fusion, as the anchor ",
+            {
+              "label": "formula",
+              "bbox": [
+                479.4,
+                299.8,
+                503.5,
+                313.2
+              ],
+              "text": "zstaget",
+              "latex": "$z^{stage}_t$"
+            },
+            " changes minimally within a stage. The features from all modalities are integrated into a fusion token ",
+            {
+              "label": "formula",
+              "bbox": [
+                164.4,
+                323.7,
+                182.6,
+                337.1
+              ],
+              "text": "zfust",
+              "latex": "$z^{fus}_t$"
+            },
+            " based on the current stage’s requirements. Finally, the fusion token ",
+            {
+              "label": "formula",
+              "bbox": [
+                485.3,
+                323.7,
+                503.5,
+                337.1
+              ],
+              "text": "zfust",
+              "latex": "$z^{fus}_t$"
+            },
+            " is fed into an MLP to predict the next action ",
+            {
+              "label": "formula",
+              "bbox": [
+                309.3,
+                338.4,
+                317.6,
+                348.1
+              ],
+              "text": "at",
+              "latex": "$a_t$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            351.5,
+            507.3,
+            413.4
+          ],
+          "content": [
+            "In order to prevent the model from simply memorizing the actions corresponding to attention score patterns, we also introduce random attention blur mechanism. For each input, we replace the attention scores on feature tokens with the same average value ",
+            {
+              "label": "formula",
+              "bbox": [
+                449.3,
+                377.9,
+                468.6,
+                391.4
+              ],
+              "text": "1M×T",
+              "latex": "$\\frac{1}{M\\times T}$"
+            },
+            " with a probability ",
+            {
+              "label": "formula",
+              "bbox": [
+                158.8,
+                391.7,
+                163.9,
+                400.5
+              ],
+              "text": "p",
+              "latex": "$p$"
+            },
+            ". We encourage the model to simultaneously learn both stage information and feature information in the fusion token."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            416.7,
+            507.3,
+            454.8
+          ],
+          "content": [
+            "The loss during training consists of two components: the classification loss for action prediction ",
+            {
+              "label": "formula",
+              "bbox": [
+                140.9,
+                432.5,
+                157.6,
+                442.8
+              ],
+              "text": "Lcls",
+              "latex": "$\\mathcal{L}_{cls}$"
+            },
+            " and the penalty on the scores of the gate network ",
+            {
+              "label": "formula",
+              "bbox": [
+                377.8,
+                432.5,
+                399.9,
+                442.8
+              ],
+              "text": "Lgate",
+              "latex": "$\\mathcal{L}_{gate}$"
+            },
+            ". The total training loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.0,
+                444.4,
+                114.9,
+                453.8
+              ],
+              "text": "L",
+              "latex": "$\\mathcal{L}$"
+            },
+            " is as follows:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            265.6,
+            454.5,
+            504.0,
+            468.6
+          ],
+          "latex": "$$\\begin{gathered} \\mathcal{L} = \\mathcal{L}_{cls} + \\lambda\\mathcal{L}_{gate}, \\end{gathered}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            472.3,
+            431.3,
+            486.4
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                136.8,
+                476.6,
+                142.6,
+                485.5
+              ],
+              "text": "λ",
+              "latex": "$\\lambda$"
+            },
+            " is a hyper-parameter to control the intensity of the score penalty."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            493.5,
+            190.1,
+            510.3
+          ],
+          "level": "section",
+          "content": [
+            "4 Experiments"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            514.4,
+            507.3,
+            588.3
+          ],
+          "content": [
+            "In this section, we explore the answers to the following questions through experiments: (Q1) Compared to previous methods, how much performance improvement does stage-guided dynamic multi-sensory fusion provide? (Q2) Why is stage-based dynamic fusion superior to fusion based solely on the input itself? How does stage comprehension help? (Q3) Can stage-guided dynamic fusion maintain its advantage over static fusion in out-of-distribution settings?"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            594.7,
+            179.5,
+            608.8
+          ],
+          "level": "subsection",
+          "content": [
+            "4.1 Task Setup"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            613.1,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "Pouring. For the pouring task, the robot needs to pour tiny steel beads of specific quality from the cylinder in the hand into another cylinder. This task consists of four stages [44]: 1) Aligning, where the robot needs to move a graduated cylinder containing beads and align it with the target cylinder, 2) Start Pouring, where the robot rotates the end effector to pour out the beads at an appropriate speed, 3) Holding Still, where the robot maintains its posture to continue pouring out beads steadily, and 4) End Pouring, where the robot rotates the end effector at the appropriate time to stop the flow of beads. The initial mass of the beads is 90g/120g, while the target mass for pouring out is 40g/60g, both indicated by prompts. We use audio, vision (RGB) and touch modalities in this task."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            150.1,
+            72.0,
+            461.9,
+            199.9
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            206.5,
+            504.0,
+            220.6
+          ],
+          "content": [
+            "Figure 3: An illustration of the task setup for peg insertion with keyway and pouring task."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            114.0,
+            232.0,
+            508.8,
+            324.5
+          ],
+          "latex": "\\begin{tabular}{c|cc|cc|c}\n\\toprule\n\\multirow{2}{*}{Method} &\\multicolumn{2}{c|}{Pouring-Initial Mass (g)}&\\multicolumn{2}{c|}{Pouring-Target Mass (g)}&Insertion\\\\\n& 90 & 120 & 40 & 60 &Success Rate\\\\\n\\midrule\nConcat & 4.80 $\\pm$ 1.14& 8.72 $\\pm$ 2.39& 8.40 $\\pm$ 2.21& 6.54 $\\pm$ 2.14&5/10\\\\\nDu et al.~\\cite{du2022play}& 4.32 $\\pm$ 1.22& 7.79 $\\pm$ 2.11& 8.54 $\\pm$ 2.04& 6.26 $\\pm$ 2.01 &5/10\\\\\nMULSA~\\cite{li2022see}& 3.05 $\\pm$ 1.01& 6.42 $\\pm$ 1.98& 7.12 $\\pm$ 1.66& 4.19 $\\pm$ 1.24&6/10\\\\\n\\midrule\nMS-Bot (w/o A/D)& 10.55 $\\pm$ 2.25& 15.76 $\\pm$ 3.18& 15.64 $\\pm$ 3.25& 13.02 $\\pm$ 3.13&5/10\\\\\nMS-Bot (w/o T/R)& 8.32 $\\pm$ 1.74& 12.99 $\\pm$ 3.04& 13.02 $\\pm$ 3.13& 9.77 $\\pm$ 1.65&5/10\\\\\nMS-Bot& \\textbf{1.60 $\\pm$ 1.10}& \\textbf{5.58 $\\pm$ 1.79}& \\textbf{6.48 $\\pm$ 1.55}& \\textbf{1.80 $\\pm$ 0.95}&\\textbf{8/10} \\\\\n\\bottomrule\n \n\\end{tabular}",
+          "html": "<table><tr><th rowspan=\"2\">Method</th><th colspan=\"2\">Pouring-Initial Mass (g)</th><th colspan=\"2\">Pouring-Target Mass (g)</th><th>Insertion</th></tr><tr><th>90</th><th>120</th><th>40</th><th>60</th><th>Success Rate</th></tr><tr><td>Concat</td><td>4.80 $\\pm$ 1.14</td><td>8.72 $\\pm$ 2.39</td><td>8.40 $\\pm$ 2.21</td><td>6.54 $\\pm$ 2.14</td><td>5/10</td></tr><tr><td>Du et al. [63]</td><td>4.32 $\\pm$ 1.22</td><td>7.79 $\\pm$ 2.11</td><td>8.54 $\\pm$ 2.04</td><td>6.26 $\\pm$ 2.01</td><td>5/10</td></tr><tr><td>MULSA [11]</td><td>3.05 $\\pm$ 1.01</td><td>6.42 $\\pm$ 1.98</td><td>7.12 $\\pm$ 1.66</td><td>4.19 $\\pm$ 1.24</td><td>6/10</td></tr><tr><td>MS-Bot (w/o A/D)</td><td>10.55 $\\pm$ 2.25</td><td>15.76 $\\pm$ 3.18</td><td>15.64 $\\pm$ 3.25</td><td>13.02 $\\pm$ 3.13</td><td>5/10</td></tr><tr><td>MS-Bot (w/o T/R)</td><td>8.32 $\\pm$ 1.74</td><td>12.99 $\\pm$ 3.04</td><td>13.02 $\\pm$ 3.13</td><td>9.77 $\\pm$ 1.65</td><td>5/10</td></tr><tr><td>MS-Bot</td><td>1.60 $\\pm$ 1.10</td><td>5.58 $\\pm$ 1.79</td><td>6.48 $\\pm$ 1.55</td><td>1.80 $\\pm$ 0.95</td><td>8/10</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            331.6,
+            507.3,
+            356.6
+          ],
+          "content": [
+            "Table 1: Comparison of performance on pouring (mean ± standard deviation) and peg insertion with keyway (Q1). A: Audio, D: Depth, T: Touch, R: RGB."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            380.6,
+            507.3,
+            478.4
+          ],
+          "content": [
+            "Peg Insertion with Keyway. This task is an upgraded version of peg insertion, where the robot needs to align a peg with a key to the keyway on the base by rotating and then insert the peg fully. The alignment primarily relies on tactile feedback, as the camera cannot observe inside the hole. This task consists of three stages: 1) First Insertion, where the robot aligns the peg with the hole and inserts it until the key collides with the base, 2) Rotating, where the robot aligns the key with the keyway on the base by rotating the peg based on tactile feedback, and 3) Second Insertion, where the robot further inserts the peg to the bottom. We use RGB, depth and touch modalities in this task."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            481.7,
+            507.3,
+            507.8
+          ],
+          "content": [
+            "Fig. 3 briefly shows the two tasks. See Appendix A for a more detailed task setup for both tasks."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            525.4,
+            310.0,
+            539.6
+          ],
+          "level": "subsection",
+          "content": [
+            "4.2 Physical Setup and Experimental Details"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            548.4,
+            507.3,
+            634.2
+          ],
+          "content": [
+            "Robot Setup and Data Collection. We use a 6-DoF UFACTORY xArm 6 robotic arm equipped with a Robotiq 2F-140 gripper in all experiments. For both tasks, we generate Cartesian space displacement commands at a policy frequency of 5 Hz. We use an Intel RealSense D435i camera to record visual data (RGB and depth) with a resolution of ",
+            {
+              "label": "formula",
+              "bbox": [
+                466.1,
+                588.0,
+                504.0,
+                597.4
+              ],
+              "text": "640×480",
+              "latex": "$640 \\times480$"
+            },
+            " at a frequency of 30Hz. We use a desktop microphone to record audio at a sampling rate of 44.1kHz. Tactile data are recorded by a GelSight [1] mini sensor with a resolution of ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.0,
+                623.9,
+                150.1,
+                633.3
+              ],
+              "text": "400×300",
+              "latex": "$400 \\times300$"
+            },
+            " and a frequency of 15Hz."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            637.5,
+            507.3,
+            723.4
+          ],
+          "content": [
+            "Baselines. We compare our method with three baselines in both tasks: 1) the concat model which directly concatenates all the uni-modal features [12, 13, 14, 15], 2) Du et al. [63] that uses LSTM to fuse the uni-modal features and the additional proprioceptive information, and 3) MULSA [11] which fuses the uni-modal features via self-attention. We also compare our method with two variants in each task: MS-Bot (w/o A/D) and MS-Bot (w/o T/R) where one modality in the task is removed (audio and touch for pouring while depth and RGB for peg insertion)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            135.9,
+            72.0,
+            476.1,
+            201.0
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            207.7,
+            507.3,
+            254.5
+          ],
+          "content": [
+            "Figure 4: Visualization of the aggregated attention scores for each modality and stage scores in the pouring task (Q2). At each timestep, we average the attention scores on all feature tokens of each modality separately. The stage score is the output of the gate network after softmax normalization."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            258.4,
+            487.5,
+            272.5
+          ],
+          "level": "subsection",
+          "content": [
+            "4.3 How much improvement does stage-guided dynamic multi-sensory fusion provide?"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            276.3,
+            507.3,
+            338.2
+          ],
+          "content": [
+            "To evaluate how much improvement MS-Bot brings compared to previous methods, we conduct comparative experiments on the two tasks. For each task (considering changing initial weight and target weight as two tasks), we collect 30 human demonstrations and use 20 of them as the training set, leaving the remaining 10 as the validation set. For both tasks, we conduct 10 real-world tests."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            341.5,
+            507.3,
+            475.2
+          ],
+          "content": [
+            "Tab. 1 shows the performance of baselines and our method on two tasks. Our MS-Bot outperforms all baselines in both the pouring task and peg insertion task, demonstrating the superiority of stage-guided dynamic multi-sensory fusion. Despite using proprioceptive information, the improvement of Du et al. [63] over the concat model is minimal, indicating that the inadequate understanding of the coarse-grained and fine-grained modality importance change is the critical barrier. Moreover, these two baselines exhibit delayed responses to stage changes, causing excessive pouring in the pouring task and misalignment in the insertion task. MULSA employs self-attention for dynamic fusion, but its lack of a thorough stage understanding prevents it from fully leveraging the advantages of dynamic fusion. Our MS-Bot achieves the best performance by better allocating modality weights during fusion based on the understanding of the fine-grained state within the current stage (Q1)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            478.5,
+            507.3,
+            588.3
+          ],
+          "content": [
+            "The notable performance drop when one modality is removed indicates that each modality contributes significantly. In the pouring task, removing audio and tactile modalities degrades the model’s ability to assess the quality of poured beads. The impact is more significant when the audio modality is removed, corresponding to the notable decrease in confidence observed after masking the audio features in Stage 3 as shown in Fig. 1. In the peg insertion task, removing either the RGB or depth modality will degrade the alignment performance. It is worth noting that even without the assistance of the depth or RGB modality, our MS-Bot achieves an equal success rate compared to concat model and Du et al. [63], demonstrating the superiority of stage comprehension and dynamic fusion (Q1)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            595.3,
+            504.0,
+            609.4
+          ],
+          "level": "subsection",
+          "content": [
+            "4.4 Why is stage-based dynamic fusion superior to fusion based solely on the input itself?"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            613.1,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "To better understand the working principles of MS-Bot and the reasons for performance improvement, we visualize the attention scores of each modality and the scores of the stage tokens. As shown in Fig. 4, MS-Bot accurately predicts the rapid stage changes. Due to the model’s coarse-to-fine task stage comprehension, the aggregated attention scores of the three modalities remain relatively stable, exhibiting clear inter-stage changes and minor intra-stage adjustment (Q2). Vision initially dominates during the first stage. Upon entering the second stage, the model begins to use the sound of beads to find the appropriate angle and distinguishes this stage from the last stage through touch. During the holding still stage, the model primarily relies on audio and tactile deformation to assess the mass of"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "table",
+          "bbox": [
+            133.0,
+            78.0,
+            273.9,
+            140.5
+          ],
+          "latex": "\\begin{tabular}{c|c}\n\\toprule\n\\multirow{2}{*}{Method} & \\multirow{2}{*}{Overall}\\\\\n\\\\\n\\midrule\nMS-Bot&\\textbf{3.88 $\\pm$ 2.55}  \\\\\n- Attention Blur& 4.01 $\\pm$ 2.54  \\\\\n- Stage Comprehend& 4.62 $\\pm$ 2.34\\\\\n- State Tokenizer& 5.19 $\\pm$ 2.21\\\\\n\\bottomrule\n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Overall</th></tr><tr><td>MS-Bot</td><td>3.88 $\\pm$ 2.55</td></tr><tr><td>- Attention Blur</td><td>4.01 $\\pm$ 2.54</td></tr><tr><td>- Stage Comprehend</td><td>4.62 $\\pm$ 2.34</td></tr><tr><td>- State Tokenizer</td><td>5.19 $\\pm$ 2.21</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            150.2,
+            305.4,
+            207.9
+          ],
+          "content": [
+            "Table 2: Impact of each component of our method in pouring task (Q2). ‘-’ indicates further removing the module from the model in the previous line. Overall error on all settings is shown."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            316.6,
+            72.4,
+            494.3,
+            145.0
+          ],
+          "latex": "\\begin{tabular}{c|c|cc}\n\\toprule\n\\multirow{2}{*}{Method} &Pouring&\\multicolumn{2}{c}{Insertion}\\\\\n& Color  &Color & Mess\\\\\n\\midrule\nConcat & 8.75 $\\pm$ 2.02&2/10&3/10\\\\\nDu et al.~\\cite{du2022play}& 8.04 $\\pm$ 1.85&3/10&3/10\\\\\nMULSA~\\cite{li2022see}&  5.56 $\\pm$ 1.13&4/10&5/10\\\\\n\\midrule\nMS-Bot& \\textbf{2.41 $\\pm$ 1.47}&\\textbf{6/10} &\\textbf{6/10} \\\\\n\\bottomrule\n\\end{tabular}",
+          "html": "<table><tr><th rowspan=\"2\">Method</th><th>Pouring</th><th colspan=\"2\">Insertion</th></tr><tr><th>Color</th><th>Color</th><th>Mess</th></tr><tr><td>Concat</td><td>8.75 $\\pm$ 2.02</td><td>2/10</td><td>3/10</td></tr><tr><td>Du et al. [63]</td><td>8.04 $\\pm$ 1.85</td><td>3/10</td><td>3/10</td></tr><tr><td>MULSA [11]</td><td>5.56 $\\pm$ 1.13</td><td>4/10</td><td>5/10</td></tr><tr><td>MS-Bot</td><td>2.41 $\\pm$ 1.47</td><td>6/10</td><td>6/10</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            310.0,
+            152.7,
+            507.3,
+            210.4
+          ],
+          "content": [
+            "Table 3: Comparison of models in scenes with visual distractors (Q3). “Color” indicates the color of the cylinder or the base is changed and “Mess” indicates there are some clutter near the base."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            216.2,
+            507.3,
+            278.1
+          ],
+          "content": [
+            "beads. In the final stage, the model discerns the completion of the pouring based on tactile deformation and the rise of tactile attention scores is observed. The changes in attention scores for the peg insertion task (see Fig. 12b) also follow a similar pattern, demonstrating the validity and explainability of the proposed stage-guided dynamic multi-sensory fusion (Q2)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            281.4,
+            507.3,
+            355.3
+          ],
+          "content": [
+            "We also conduct ablation experiments on the pouring task to examine the contributions of each module, as shown in Tab. 2. We observe significant contributions to performance from both the state tokenizer and the stage comprehension module (Q2). These two modules provide critical task state understanding and coarse-to-fine stage comprehension. In addition, removing random attention blur results in a minor performance decline. The complete ablation results are located in Tab. 8."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            365.4,
+            476.3,
+            390.4
+          ],
+          "level": "subsection",
+          "content": [
+            "4.5 Can stage-guided dynamic fusion maintain its advantage in out-of-distribution settings?"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            395.4,
+            507.3,
+            576.9
+          ],
+          "content": [
+            "To verify the generalization of our method to distractors, we conduct experiments with visual distractors in both tasks. In the pouring task, we changed the cylinder’s color from white to red. For the peg insertion task, we altered the base color from black to green (“Color”), and placed clutter around the base (“Mess”). As shown in Tab. 3, our method exhibits minimal impact across various scenarios with distractors and consistently maintains performance superiority, demonstrating the generalizability of stage comprehension (Q1, Q3). Two baseline methods, the concat model and Du et al. [63], suffer from performance degradation when the visual modality is disturbed. Due to their lack of ability to understand the stages and dynamically adjust modality weights, even when information from visual modality is not needed in a particular stage, the model is still affected by distractors. This leads to unsatisfying performance. Our method dynamically allocates modality weights based on the understanding of the current stage, thereby reducing the impact of visual distractors on the fused features (Q2, Q3). Consequently, it outperforms the two baseline methods using static fusion and the MULSA that solely relies on the current observation for dynamic fusion."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            585.7,
+            267.2,
+            602.5
+          ],
+          "level": "section",
+          "content": [
+            "5 Conclusion and Limitations"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            607.7,
+            507.3,
+            693.5
+          ],
+          "content": [
+            "We present MS-Bot, a stage-guided dynamic multi-sensory fusion method with coarse-to-fine stage comprehension, which dynamically focuses on relevant modalities based on the state within the current stage. Evaluated on the challenging pouring and peg insertion with keyway tasks, our method outperforms previous static and dynamic fusion methods. We find that stage comprehension can be generalized to scenes with various distractors, reducing the impact of interference from one modality on multi-sensory fusion. We hope our work can inspire future work on multi-sensory robots."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            696.8,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "Limitations: Our stage division involves human factors. An improvement could be leveraging LLMs for automatic stage labeling. Additionally, proposing more challenging multi-sensory"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 10,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            96.8
+          ],
+          "content": [
+            "manipulation tasks would be interesting for future works. More limitations are discussed in Appendix L."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 11,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            70.7,
+            185.5,
+            84.9
+          ],
+          "level": "subsubsection",
+          "content": [
+            "Acknowledgments"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            90.3,
+            507.3,
+            116.4
+          ],
+          "content": [
+            "The project was supported by National Natural Science Foundation of China (NO.62106272)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            127.7,
+            161.9,
+            144.6
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            148.1,
+            507.3,
+            174.1
+          ],
+          "content": [
+            "[1] W. Yuan, S. Dong, and E. H. Adelson.  Gelsight: High-resolution robot tactile sensors for estimating geometry and force.  Sensors, 17(12):2762, 2017."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            179.3,
+            507.3,
+            217.3
+          ],
+          "content": [
+            "[2] P. Schmidt, J. Scaife, M. Harville, S. Liman, and A. Ahmed.  Intel® realsense™ tracking camera t265 and intel® realsense™ depth camera d435-tracking and depth.  Real Sense, 2019."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            222.4,
+            401.6,
+            236.8
+          ],
+          "content": [
+            "[3] Tesla.  Tesla bot.  Website, 2024. https://www.tesla.com/AI."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            241.6,
+            507.3,
+            267.9
+          ],
+          "content": [
+            "[4] Figure.  Figure 01 + openai: Speech-to-speech reasoning and end-to-end neural network. Website, 2024. https://www.figure.ai/."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            272.8,
+            507.3,
+            310.8
+          ],
+          "content": [
+            "[5] J. Luo, C. Xu, X. Geng, G. Feng, K. Fang, L. Tan, S. Schaal, and S. Levine.  Multi-stage cable routing through hierarchical imitation learning.  IEEE Transactions on Robotics, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            315.9,
+            507.3,
+            353.9
+          ],
+          "content": [
+            "[6] P. Sharma, D. Pathak, and A. Gupta.  Third-person visual imitation learning via decoupled hierarchical controller.  Advances in Neural Information Processing Systems, 32, 2019."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            359.0,
+            507.3,
+            385.1
+          ],
+          "content": [
+            "[7] O. Nachum, S. S. Gu, H. Lee, and S. Levine.  Data-efficient hierarchical reinforcement learning.  Advances in neural information processing systems, 31, 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            390.2,
+            507.3,
+            428.2
+          ],
+          "content": [
+            "[8] S. Belkhale, T. Ding, T. Xiao, P. Sermanet, Q. Vuong, J. Tompson, Y. Chebotar, D. Dwibedi, and D. Sadigh.  Rt-h: Action hierarchies using language.  arXiv preprint arXiv:2403.01823, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            433.3,
+            507.3,
+            483.3
+          ],
+          "content": [
+            "[9] W. Huang, F. Xia, T. Xiao, H. Chan, J. Liang, P. Florence, A. Zeng, J. Tompson, I. Mordatch, Y. Chebotar, et al.  Inner monologue: Embodied reasoning through planning with language models.  In Conference on Robot Learning, pages 1769–1782. PMLR, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            488.4,
+            507.3,
+            538.4
+          ],
+          "content": [
+            "[10] P. Sermanet, T. Ding, J. Zhao, F. Xia, D. Dwibedi, K. Gopalakrishnan, C. Chan, G. Dulac-Arnold, N. J. Joshi, P. Florence, et al.  Robovqa: Multimodal long-horizon reasoning for robotics.  In 2nd Workshop on Language and Robot Learning: Language as Grounding, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            543.5,
+            507.3,
+            581.5
+          ],
+          "content": [
+            "[11] H. Li, Y. Zhang, J. Zhu, S. Wang, M. A. Lee, H. Xu, E. Adelson, L. Fei-Fei, R. Gao, and J. Wu.  See, hear, and feel: Smart sensory fusion for robotic manipulation.  In Conference on Robot Learning, pages 1368–1378. PMLR, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            586.6,
+            507.3,
+            624.7
+          ],
+          "content": [
+            "[12] Y. Han, K. Yu, R. Batra, N. Boyd, C. Mehta, T. Zhao, Y. She, S. Hutchinson, and Y. Zhao.  Learning generalizable vision-tactile robotic grasping strategy for deformable objects via transformer.  arXiv preprint arXiv:2112.06374, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            629.8,
+            507.3,
+            667.8
+          ],
+          "content": [
+            "[13] I. Guzey, B. Evans, S. Chintala, and L. Pinto.  Dexterity from touch: Self-supervised pre-training of tactile representations with robotic play.  In Conference on Robot Learning, pages 3142–3166. PMLR, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            672.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "[14] H. Liang, C. Zhou, S. Li, X. Ma, N. Hendrich, T. Gerkmann, F. Sun, M. Stoffel, and J. Zhang.  Robust robotic pouring using audition and haptics.  In 2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 10880–10887. IEEE, 2020."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 12,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            120.7
+          ],
+          "content": [
+            "[15] L. Fu, H. Huang, L. Berscheid, H. Li, K. Goldberg, and S. Chitta.  Safe self-supervised learning in real of visuo-tactile feedback policies for industrial insertion.  In 2023 IEEE International Conference on Robotics and Automation (ICRA), pages 10380–10386. IEEE, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            128.3,
+            507.3,
+            166.3
+          ],
+          "content": [
+            "[16] C. Sferrazza, Y. Seo, H. Liu, Y. Lee, and P. Abbeel.  The power of the senses: Generalizable manipulation from vision and touch through masked multimodal learning. 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            173.8,
+            507.3,
+            211.9
+          ],
+          "content": [
+            "[17] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin.  Attention is all you need.  Advances in neural information processing systems, 30, 2017."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            219.4,
+            507.3,
+            257.4
+          ],
+          "content": [
+            "[18] H.-S. Fang, C. Wang, M. Gou, and C. Lu.  Graspnet-1billion: A large-scale benchmark for general object grasping.  In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 11444–11453, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            265.0,
+            507.3,
+            291.1
+          ],
+          "content": [
+            "[19] S. Yu, D.-H. Zhai, Y. Xia, H. Wu, and J. Liao.  Se-resunet: A novel robotic grasp detection method.  IEEE Robotics and Automation Letters, 7(2):5238–5245, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            298.6,
+            507.3,
+            336.6
+          ],
+          "content": [
+            "[20] Y. Song, J. Wen, D. Liu, and C. Yu.  Deep robotic grasping prediction with hierarchical rgb-d fusion.  International Journal of Control, Automation and Systems, 20(1):243–254, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            344.2,
+            507.3,
+            382.2
+          ],
+          "content": [
+            "[21] R. Qin, H. Ma, B. Gao, and D. Huang.  Rgb-d grasp detection via depth guided learning with cross-modal attention.  In 2023 IEEE International Conference on Robotics and Automation (ICRA), pages 8003–8009. IEEE, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            389.8,
+            507.3,
+            427.8
+          ],
+          "content": [
+            "[22] X. Pang, W. Xia, Z. Wang, B. Zhao, D. Hu, D. Wang, and X. Li.  Depth helps: Improving pre-trained rgb-based policy with depth information injection.  arXiv preprint arXiv:2408.05107, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            435.3,
+            507.3,
+            461.4
+          ],
+          "content": [
+            "[23] L. Wellhausen, R. Ranftl, and M. Hutter.  Safe robot navigation via multi-modal anomaly detection.  IEEE Robotics and Automation Letters, 5(2):1326–1333, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            468.9,
+            507.3,
+            507.0
+          ],
+          "content": [
+            "[24] C. Huang, O. Mees, A. Zeng, and W. Burgard.  Visual language maps for robot navigation.  In 2023 IEEE International Conference on Robotics and Automation (ICRA), pages 10608–10615. IEEE, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            514.5,
+            507.3,
+            540.6
+          ],
+          "content": [
+            "[25] C. Xu, J. Chen, M. Yao, J. Zhou, L. Zhang, and Y. Liu.  6dof pose estimation of transparent object from a single rgb-d image.  Sensors, 20(23):6790, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            548.1,
+            507.3,
+            586.2
+          ],
+          "content": [
+            "[26] M. Tian, L. Pan, M. H. Ang, and G. H. Lee.  Robust 6d object pose estimation by learning rgb-d features.  In 2020 IEEE International Conference on Robotics and Automation (ICRA), pages 6218–6224. IEEE, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            593.7,
+            507.3,
+            631.7
+          ],
+          "content": [
+            "[27] Y. He, H. Huang, H. Fan, Q. Chen, and J. Sun.  Ffb6d: A full flow bidirectional fusion network for 6d pose estimation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 3003–3013, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            639.3,
+            507.3,
+            677.3
+          ],
+          "content": [
+            "[28] S. Cui, R. Wang, J. Wei, J. Hu, and S. Wang.  Self-attention based visual-tactile fusion learning for predicting grasp outcomes.  IEEE Robotics and Automation Letters, 5(4):5827–5834, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            684.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "[29] S. Cui, R. Wang, J. Wei, F. Li, and S. Wang.  Grasp state assessment of deformable objects using visual-tactile fusion perception.  In 2020 IEEE International Conference on Robotics and Automation (ICRA), pages 538–544. IEEE, 2020."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 13,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            108.8
+          ],
+          "content": [
+            "[30] E. Smith, R. Calandra, A. Romero, G. Gkioxari, D. Meger, J. Malik, and M. Drozdzal. 3d shape reconstruction from vision and touch.  Advances in Neural Information Processing Systems, 33:14193–14206, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            116.1,
+            507.3,
+            154.2
+          ],
+          "content": [
+            "[31] Y. Wang, W. Huang, B. Fang, F. Sun, and C. Li.  Elastic tactile simulation towards tactile-visual perception.  In Proceedings of the 29th ACM International Conference on Multimedia, pages 2690–2698, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            161.5,
+            507.3,
+            211.5
+          ],
+          "content": [
+            "[32] M. A. Lee, Y. Zhu, K. Srinivasan, P. Shah, S. Savarese, L. Fei-Fei, A. Garg, and J. Bohg.  Making sense of vision and touch: Self-supervised learning of multimodal representations for contact-rich tasks.  In 2019 International Conference on Robotics and Automation (ICRA), pages 8943–8950. IEEE, 2019."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            218.9,
+            507.3,
+            256.9
+          ],
+          "content": [
+            "[33] J. Wilson and M. C. Lin.  Avot: Audio-visual object tracking of multiple objects for robotics.  In 2020 IEEE International Conference on Robotics and Automation (ICRA), pages 10045–10051. IEEE, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            264.3,
+            507.3,
+            302.3
+          ],
+          "content": [
+            "[34] X. Qian, Z. Wang, J. Wang, G. Guan, and H. Li.  Audio-visual cross-attention network for robotic speaker tracking.  IEEE/ACM Transactions on Audio, Speech, and Language Processing, 31:550–562, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            309.7,
+            507.3,
+            347.7
+          ],
+          "content": [
+            "[35] C. Gan, Y. Zhang, J. Wu, B. Gong, and J. B. Tenenbaum.  Look, listen, and act: Towards audio-visual embodied navigation.  In 2020 IEEE International Conference on Robotics and Automation (ICRA), pages 9701–9707. IEEE, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            355.1,
+            507.3,
+            405.1
+          ],
+          "content": [
+            "[36] C. Chen, U. Jain, C. Schissler, S. V. A. Gari, Z. Al-Halah, V. K. Ithapu, P. Robinson, and K. Grauman.  Soundspaces: Audio-visual navigation in 3d environments.  In Computer Vision–ECCV 2020: 16th European Conference, Glasgow, UK, August 23–28, 2020, Proceedings, Part VI 16, pages 17–36. Springer, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            412.5,
+            507.3,
+            450.5
+          ],
+          "content": [
+            "[37] A. Younes, D. Honerkamp, T. Welschehold, and A. Valada.  Catch me if you hear me: Audio-visual navigation in complex unmapped environments with moving sounds. IEEE Robotics and Automation Letters, 8(2):928–935, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            457.9,
+            507.3,
+            495.9
+          ],
+          "content": [
+            "[38] R. Gao, Y.-Y. Chang, S. Mall, L. Fei-Fei, and J. Wu.  Objectfolder: A dataset of objects with implicit visual, auditory, and tactile representations.  In Conference on Robot Learning, pages 466–476. PMLR, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            503.3,
+            507.3,
+            553.2
+          ],
+          "content": [
+            "[39] R. Gao, Z. Si, Y.-Y. Chang, S. Clarke, J. Bohg, L. Fei-Fei, W. Yuan, and J. Wu.  Objectfolder 2.0: A multisensory object dataset for sim2real transfer.  In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 10598–10608, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            560.6,
+            507.3,
+            598.6
+          ],
+          "content": [
+            "[40] X. Yang, Z. Ji, J. Wu, Y.-K. Lai, C. Wei, G. Liu, and R. Setchi.  Hierarchical reinforcement learning with universal policies for multistep robotic manipulation.  IEEE Transactions on Neural Networks and Learning Systems, 33(9):4727–4741, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            606.0,
+            507.3,
+            644.0
+          ],
+          "content": [
+            "[41] B. Beyret, A. Shafti, and A. A. Faisal.  Dot-to-dot: Explainable hierarchical reinforcement learning for robotic manipulation.  In 2019 IEEE/RSJ International Conference on intelligent robots and systems (IROS), pages 5014–5019. IEEE, 2019."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            651.4,
+            507.3,
+            677.5
+          ],
+          "content": [
+            "[42] M. M. Botvinick.  Hierarchical reinforcement learning and decision making.  Current opinion in neurobiology, 22(6):956–962, 2012."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            684.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "[43] Z. Yang, K. Merrick, L. Jin, and H. A. Abbass.  Hierarchical deep reinforcement learning for continuous action control.  IEEE transactions on neural networks and learning systems, 29(11):5174–5184, 2018."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 14,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            108.8
+          ],
+          "content": [
+            "[44] D. Zhang, Q. Li, Y. Zheng, L. Wei, D. Zhang, and Z. Zhang.  Explainable hierarchical imitation learning for robotic drink pouring.  IEEE Transactions on Automation Science and Engineering, 19(4):3871–3887, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            115.5,
+            507.3,
+            153.5
+          ],
+          "content": [
+            "[45] F. Xie, A. Chowdhury, M. De Paolis Kaluza, L. Zhao, L. Wong, and R. Yu.  Deep imitation learning for bimanual robotic manipulation.  Advances in neural information processing systems, 33:2327–2337, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            160.2,
+            507.3,
+            198.2
+          ],
+          "content": [
+            "[46] B. Li, J. Li, T. Lu, Y. Cai, and S. Wang.  Hierarchical learning from demonstrations for long-horizon tasks.  In 2021 IEEE International Conference on Robotics and Automation (ICRA), pages 4545–4551. IEEE, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            204.9,
+            507.3,
+            242.9
+          ],
+          "content": [
+            "[47] K. Hakhamaneshi, R. Zhao, A. Zhan, P. Abbeel, and M. Laskin.  Hierarchical few-shot imitation with skill transition models.  In International Conference on Learning Representations, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            249.6,
+            507.3,
+            275.7
+          ],
+          "content": [
+            "[48] Z. Jia, F. Liu, V. Thumuluri, L. Chen, Z. Huang, and H. Su.  Chain-of-thought predictive control.  arXiv preprint arXiv:2304.00776, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            282.4,
+            507.3,
+            308.5
+          ],
+          "content": [
+            "[49] J. Arevalo, T. Solorio, M. Montes-y Gómez, and F. A. González.  Gated multimodal units for information fusion.  arXiv preprint arXiv:1702.01992, 2017."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            315.1,
+            507.3,
+            353.2
+          ],
+          "content": [
+            "[50] J. Kim, J. Koh, Y. Kim, J. Choi, Y. Hwang, and J. W. Choi.  Robust deep multi-modal learning based on gated information fusion network.  In Asian Conference on Computer Vision, pages 90–106. Springer, 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            359.9,
+            507.3,
+            397.9
+          ],
+          "content": [
+            "[51] S. Wang, J. Zhang, and C. Zong.  Learning multimodal word representation via dynamic fusion methods.  In Proceedings of the AAAI conference on artificial intelligence, volume 32, 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            404.6,
+            507.3,
+            430.7
+          ],
+          "content": [
+            "[52] J. Arevalo, T. Solorio, M. Montes-y Gomez, and F. A. González.  Gated multimodal networks.  Neural Computing and Applications, 32:10209–10228, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            437.4,
+            507.3,
+            475.4
+          ],
+          "content": [
+            "[53] Z. Han, F. Yang, J. Huang, C. Zhang, and J. Yao.  Multimodal dynamics: Dynamical fusion for trustworthy multimodal classification.  In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 20707–20717, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            482.1,
+            507.3,
+            520.1
+          ],
+          "content": [
+            "[54] Q. Zhang, H. Wu, C. Zhang, Q. Hu, H. Fu, J. T. Zhou, and X. Peng.  Provable dynamic fusion for low-quality multimodal data.  In International conference on machine learning, pages 41753–41769. PMLR, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            526.8,
+            507.3,
+            576.8
+          ],
+          "content": [
+            "[55] M. K. Tellamekala, S. Amiriparian, B. W. Schuller, E. André, T. Giesbrecht, and M. Valstar.  Cold fusion: Calibrated and ordinal latent distribution fusion for uncertainty-aware multimodal emotion recognition.  IEEE Transactions on Pattern Analysis and Machine Intelligence, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            583.5,
+            504.0,
+            621.5
+          ],
+          "content": [
+            "[56] A. Nagrani, S. Yang, A. Arnab, A. Jansen, C. Schmid, and C. Sun.  Attention bottlenecks for multimodal fusion.  Advances in neural information processing systems, 34:14200–14213, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            628.2,
+            507.3,
+            666.2
+          ],
+          "content": [
+            "[57] S. Li, C. Zou, Y. Li, X. Zhao, and Y. Gao.  Attention-based multi-modal fusion network for semantic scene completion.  In Proceedings of the AAAI Conference on Artificial Intelligence, volume 34, pages 11402–11409, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            672.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "[58] V. Chudasama, P. Kar, A. Gudmalwar, N. Shah, P. Wasnik, and N. Onoe.  M2fnet: Multi-modal fusion network for emotion recognition in conversation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 4652–4661, 2022."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 15,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            108.8
+          ],
+          "content": [
+            "[59] G. Li, Y. Wei, Y. Tian, C. Xu, J.-R. Wen, and D. Hu.  Learning to answer questions in dynamic audio-visual scenarios.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 19108–19118, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            114.6,
+            504.0,
+            152.6
+          ],
+          "content": [
+            "[60] P.-L. Guhur, S. Chen, R. G. Pinel, M. Tapaswi, I. Laptev, and C. Schmid.  Instruction-driven history-aware policies for robotic manipulations.  In Conference on Robot Learning, pages 175–187. PMLR, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            158.4,
+            507.3,
+            196.4
+          ],
+          "content": [
+            "[61] X. Li, M. Liu, H. Zhang, C. Yu, J. Xu, H. Wu, C. Cheang, Y. Jing, W. Zhang, H. Liu, et al.  Vision-language foundation models as effective robot imitators.  In The Twelfth International Conference on Learning Representations, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            202.2,
+            504.0,
+            228.3
+          ],
+          "content": [
+            "[62] S. Hochreiter and J. Schmidhuber.  Long short-term memory.  Neural computation, 9(8):1735–1780, 1997."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            234.1,
+            507.3,
+            260.2
+          ],
+          "content": [
+            "[63] M. Du, O. Y. Lee, S. Nair, and C. Finn.  Play it by ear: Learning skills amidst occlusion through audio-visual imitation learning.  arXiv preprint arXiv:2205.14850, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            266.0,
+            507.3,
+            304.0
+          ],
+          "content": [
+            "[64] K. He, X. Zhang, S. Ren, and J. Sun.  Deep residual learning for image recognition.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 770–778, 2016."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            309.8,
+            507.3,
+            335.9
+          ],
+          "content": [
+            "[65] D. P. Kingma and J. Ba.  Adam: A method for stochastic optimization.  arXiv preprint arXiv:1412.6980, 2014."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            341.7,
+            507.3,
+            391.7
+          ],
+          "content": [
+            "[66] W. Xia, D. Wang, X. Pang, Z. Wang, B. Zhao, D. Hu, and X. Li.  Kinematic-aware prompting for generalizable articulated object manipulation with llms.  In 2024 IEEE International Conference on Robotics and Automation (ICRA), pages 2073–2080. IEEE, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            397.5,
+            504.0,
+            423.8
+          ],
+          "content": [
+            "[67] Anthropic.  Claude 3.5 sonnet.  Website, 2024. https://www.anthropic.com/news/claude-3-5-sonnet."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            429.4,
+            507.3,
+            467.4
+          ],
+          "content": [
+            "[68] C. Chi, S. Feng, Y. Du, Z. Xu, E. Cousineau, B. Burchfiel, and S. Song.  Diffusion policy: Visuomotor policy learning via action diffusion.  In Proceedings of Robotics: Science and Systems (RSS), 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            473.2,
+            507.3,
+            511.3
+          ],
+          "content": [
+            "[69] Y. Wei, R. Feng, Z. Wang, and D. Hu.  Enhancing multimodal cooperation via sample-level modality valuation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 27338–27347, 2024."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 16,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            68.5,
+            157.7,
+            85.3
+          ],
+          "level": "section",
+          "content": [
+            "Appendix"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            96.8,
+            259.1,
+            113.6
+          ],
+          "level": "section",
+          "content": [
+            "A Details of the Task Setup"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            125.4,
+            507.3,
+            187.3
+          ],
+          "content": [
+            "In Sec. 4.1 of the main paper, we briefly introduced the basic information of the pouring task and the peg insertion with keyway task, including the task objectives and stage divisions. In this section, we provide a more detailed introduction to the setup of these two tasks. We control the robot arm through a keyboard to complete the tasks and collect human demonstrations."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            201.4,
+            167.4,
+            215.5
+          ],
+          "level": "subsection",
+          "content": [
+            "A.1 Pouring"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            221.0,
+            235.5,
+            391.0,
+            390.1
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            396.8,
+            507.3,
+            432.7
+          ],
+          "content": [
+            "Figure 5: Illustration of the pouring task. We randomly shift the fixed target cylinder sideways by ",
+            {
+              "label": "formula",
+              "bbox": [
+                162.0,
+                411.5,
+                185.3,
+                420.9
+              ],
+              "text": "0∼3",
+              "latex": "$0\\sim3$"
+            },
+            "cm (indicated by the blue arrow) in training demonstrations, and shift by ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.0,
+                422.4,
+                131.2,
+                431.8
+              ],
+              "text": "0∼6",
+              "latex": "$0\\sim6$"
+            },
+            "cm (indicated by the orange arrow) during testing."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            446.8,
+            507.3,
+            556.5
+          ],
+          "content": [
+            "Setup Details. For the pouring task, the robot needs to pour tiny steel beads of specific quality from the cylinder in the hand into another cylinder. In the demonstrations, we randomly shift the fixed target cylinder sideways by ",
+            {
+              "label": "formula",
+              "bbox": [
+                345.6,
+                474.4,
+                371.9,
+                483.8
+              ],
+              "text": "0∼3",
+              "latex": "$0\\sim3$"
+            },
+            "cm, while during testing, this range expands to ",
+            {
+              "label": "formula",
+              "bbox": [
+                187.8,
+                486.4,
+                213.3,
+                495.8
+              ],
+              "text": "0∼6",
+              "latex": "$0\\sim6$"
+            },
+            "cm, as illustrated in Fig. 5. Following the previous work [11], we use small beads with a diameter of 1mm to simulate liquids. The initial mass of the beads is 90g/120g, while the target mass for pouring out is 40g/60g, both indicated by prompts. Since the camera cannot capture the interior of the target cylinder, other modalities are needed to assess whether the poured-out quantity meets the target. Hence, we use vision (RGB), audio and touch modalities in this task."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            559.8,
+            507.3,
+            621.8
+          ],
+          "content": [
+            "Robot Action Space. In this task, the robot can act in a 2-dimensional action space along the axis ",
+            {
+              "label": "formula",
+              "bbox": [
+                144.6,
+                576.1,
+                150.3,
+                584.9
+              ],
+              "text": "x",
+              "latex": "$x$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                172.3,
+                576.1,
+                178.2,
+                584.9
+              ],
+              "text": "ϕ",
+              "latex": "$\\phi$"
+            },
+            ", where ",
+            {
+              "label": "formula",
+              "bbox": [
+                212.4,
+                576.1,
+                218.1,
+                584.9
+              ],
+              "text": "x",
+              "latex": "$x$"
+            },
+            " represents the horizontal movement and ",
+            {
+              "label": "formula",
+              "bbox": [
+                396.9,
+                576.1,
+                402.9,
+                584.9
+              ],
+              "text": "ϕ",
+              "latex": "$\\phi$"
+            },
+            " represents the rotation of the gripper. The action step size is ",
+            {
+              "label": "formula",
+              "bbox": [
+                282.3,
+                588.1,
+                342.2,
+                596.9
+              ],
+              "text": "∆x=0.5mm",
+              "latex": "$\\Delta x = 0.5mm$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                366.3,
+                586.1,
+                417.9,
+                596.9
+              ],
+              "text": "∆ϕ=0.12◦",
+              "latex": "$\\Delta\\phi= 0.12^{\\circ}$"
+            },
+            ". There are a total of ",
+            {
+              "label": "formula",
+              "bbox": [
+                120.1,
+                600.0,
+                125.1,
+                608.9
+              ],
+              "text": "5",
+              "latex": "$5$"
+            },
+            " possible actions (",
+            {
+              "label": "formula",
+              "bbox": [
+                205.9,
+                599.5,
+                227.7,
+                608.9
+              ],
+              "text": "±∆x",
+              "latex": "$\\pm\\Delta x$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                234.7,
+                599.5,
+                256.7,
+                608.9
+              ],
+              "text": "±∆ϕ",
+              "latex": "$\\pm\\Delta\\phi$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                281.0,
+                600.0,
+                286.0,
+                608.9
+              ],
+              "text": "0",
+              "latex": "$0$"
+            },
+            "), corresponding to the two directions of the two dimensions of ",
+            {
+              "label": "formula",
+              "bbox": [
+                170.4,
+                612.0,
+                194.2,
+                620.8
+              ],
+              "text": "(x,ϕ)",
+              "latex": "$(x,\\phi)$"
+            },
+            " and holding still."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            625.1,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "Stage Division. This task consists of four stages [44]: 1) Aligning, where the robot needs to move a graduated cylinder containing beads and align it with the target cylinder, 2) Start Pouring, where the robot rotates the end effector to pour out the beads at an appropriate speed, 3) Holding Still, where the robot maintains its posture to continue pouring out beads steadily, and 4) End Pouring, where the robot rotates the end effector at the appropriate time to stop the flow of beads. In trajectories, we consider the timesteps of the first downward rotation of the gripper (",
+            {
+              "label": "formula",
+              "bbox": [
+                216.7,
+                700.6,
+                238.7,
+                710.0
+              ],
+              "text": "−∆ϕ",
+              "latex": "$-\\Delta\\phi$"
+            },
+            "), the first holding still after rotation, and the first upward rotation of the gripper (",
+            {
+              "label": "formula",
+              "bbox": [
+                213.3,
+                713.1,
+                235.3,
+                721.9
+              ],
+              "text": "+∆ϕ",
+              "latex": "$+\\Delta\\phi$"
+            },
+            ") as stage transition points."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 17,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            70.7,
+            253.2,
+            84.9
+          ],
+          "level": "subsection",
+          "content": [
+            "A.2 Peg Insertion with Keyway."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            192.6,
+            104.4,
+            419.4,
+            258.7
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            265.3,
+            507.3,
+            323.1
+          ],
+          "content": [
+            "Figure 6: Illustration of the peg insertion with keyway task. We randomly shift the fixed base along a ",
+            {
+              "label": "formula",
+              "bbox": [
+                143.6,
+                280.5,
+                153.5,
+                289.4
+              ],
+              "text": "12",
+              "latex": "$12$"
+            },
+            "cm-long parallel line on the desktop (the yellow arrow), and randomly initialize the position of the robot arm inside a 40cm ",
+            {
+              "label": "formula",
+              "bbox": [
+                301.8,
+                290.9,
+                309.5,
+                300.3
+              ],
+              "text": "×",
+              "latex": "$\\times$"
+            },
+            " 20cm rectangular area (the green rectangle) in training demonstrations. During testing, we fix the position of the base (the red points) and the robot arm (the green points) to several pre-defined points."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            336.8,
+            507.3,
+            446.5
+          ],
+          "content": [
+            "Setup Details. This task is an upgraded version of peg insertion, where the robot needs to first align a peg with a key to the keyway on the base by rotating, and then insert the peg fully. The alignment between the key and the keyway in this task primarily relies on tactile feedback, as the camera cannot observe inside the hole. Hence, we use RGB, depth and touch modalities in this task. Considering generalization, we randomly fix the base at any position along a ",
+            {
+              "label": "formula",
+              "bbox": [
+                197.7,
+                400.9,
+                207.7,
+                409.7
+              ],
+              "text": "12",
+              "latex": "$12$"
+            },
+            "cm-long parallel line on the desktop in demonstrations, as illustrated in Fig. 6. The robot arm holding the peg can also be initialized inside a 40cm ",
+            {
+              "label": "formula",
+              "bbox": [
+                469.3,
+                412.3,
+                477.0,
+                421.7
+              ],
+              "text": "×",
+              "latex": "$\\times$"
+            },
+            " 20cm rectangular area around the base. During testing, to ensure fairness, the positions of the base and the robot arm are several pre-defined points."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            449.8,
+            507.3,
+            523.7
+          ],
+          "content": [
+            "Robot Action Space. In this task, the robot arm can move on the three axes ",
+            {
+              "label": "formula",
+              "bbox": [
+                466.6,
+                454.2,
+                491.0,
+                463.0
+              ],
+              "text": "x,y,z",
+              "latex": "$x,y,z$"
+            },
+            " of Cartesian coordinate, where ",
+            {
+              "label": "formula",
+              "bbox": [
+                234.9,
+                466.1,
+                249.9,
+                475.0
+              ],
+              "text": "x,y",
+              "latex": "$x,y$"
+            },
+            " represents the horizontal movement and ",
+            {
+              "label": "formula",
+              "bbox": [
+                434.0,
+                466.1,
+                438.6,
+                475.0
+              ],
+              "text": "z",
+              "latex": "$z$"
+            },
+            " represents the vertical movement. The gripper can also rotate along axis ",
+            {
+              "label": "formula",
+              "bbox": [
+                356.5,
+                478.1,
+                362.4,
+                486.9
+              ],
+              "text": "ϕ",
+              "latex": "$\\phi$"
+            },
+            " to align the key with the keyway. Since the vertical movement of the robot arm (",
+            {
+              "label": "formula",
+              "bbox": [
+                310.8,
+                489.5,
+                331.5,
+                498.9
+              ],
+              "text": "−∆z",
+              "latex": "$-\\Delta z$"
+            },
+            ") and the rotation of the gripper (",
+            {
+              "label": "formula",
+              "bbox": [
+                478.1,
+                490.0,
+                500.1,
+                498.9
+              ],
+              "text": "+∆ϕ",
+              "latex": "$+\\Delta\\phi$"
+            },
+            ") are both unidirectional, there are a total of ",
+            {
+              "label": "formula",
+              "bbox": [
+                298.1,
+                502.0,
+                303.0,
+                510.8
+              ],
+              "text": "7",
+              "latex": "$7$"
+            },
+            " possible actions (",
+            {
+              "label": "formula",
+              "bbox": [
+                380.9,
+                501.4,
+                402.6,
+                510.8
+              ],
+              "text": "±∆x",
+              "latex": "$\\pm\\Delta x$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                408.6,
+                501.4,
+                429.5,
+                510.8
+              ],
+              "text": "±∆y",
+              "latex": "$\\pm\\Delta y$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                435.8,
+                501.4,
+                456.5,
+                510.8
+              ],
+              "text": "−∆z",
+              "latex": "$- \\Delta z$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                462.8,
+                502.0,
+                484.8,
+                510.8
+              ],
+              "text": "+∆ϕ",
+              "latex": "$+\\Delta\\phi$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.0,
+                513.9,
+                113.0,
+                522.8
+              ],
+              "text": "0",
+              "latex": "$0$"
+            },
+            ")."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            527.1,
+            507.3,
+            600.9
+          ],
+          "content": [
+            "Stage Division. This task consists of three stages: 1) First Insertion, where the robot aligns the peg with the hole and inserts it until the key collides with the base, 2) Rotating, where the robot aligns the key with the keyway on the base by rotating the peg based on tactile feedback, and 3) Second Insertion, where the robot further inserts the peg to the bottom. Similar to the pouring task, we consider the timesteps of the first gripper rotation (",
+            {
+              "label": "formula",
+              "bbox": [
+                478.1,
+                579.2,
+                500.1,
+                588.0
+              ],
+              "text": "+∆ϕ",
+              "latex": "$+\\Delta\\phi$"
+            },
+            ") and the first downward movement (",
+            {
+              "label": "formula",
+              "bbox": [
+                263.9,
+                590.6,
+                284.6,
+                600.0
+              ],
+              "text": "−∆z",
+              "latex": "$-\\Delta z$"
+            },
+            ") after rotation as stage transition points."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            614.7,
+            328.6,
+            628.8
+          ],
+          "level": "subsection",
+          "content": [
+            "A.3 Generalization Experiments with Distractors"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            637.0,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "To verify the generalization of our framework to distractors in the environment, we conduct experiments with visual distractors on both tasks. For the pouring task, we change the color of the cylinder from white to red. As for the peg insertion task, we respectively change the color of the base from black to green, and scatter some clutter around the base. These task settings are illustrated in Fig. 7. The distractors only exist during testing. Besides introducing distractors, the settings for these tasks remain consistent with the main experiments."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 18,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            109.6,
+            72.0,
+            238.3,
+            200.5
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            134.6,
+            203.3,
+            213.4,
+            216.1
+          ],
+          "content": [
+            "(a) Color (Pouring)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            241.7,
+            72.0,
+            370.4,
+            200.5
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            264.3,
+            203.3,
+            347.7,
+            216.1
+          ],
+          "content": [
+            "(b) Color (Insertion)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            373.7,
+            72.0,
+            502.4,
+            200.5
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            398.0,
+            203.3,
+            478.0,
+            216.1
+          ],
+          "content": [
+            "(c) Mess (Insertion)"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            223.1,
+            507.3,
+            280.9
+          ],
+          "content": [
+            "Figure 7:  Illustration of tasks with distractors. For the pouring task, we change the color of the cylinder from white to red (denoted as “Color (Pouring)”). For the peg insertion with keyway task, we respectively change the color of the base from black to green (denoted as “Color (Insertion)”), and scatter some clutter around the base (denoted as “Mess (Insertion)”)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            296.9,
+            248.5,
+            313.7
+          ],
+          "level": "section",
+          "content": [
+            "B Implementation Details"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            323.1,
+            507.3,
+            420.9
+          ],
+          "content": [
+            "Following [11], we resize visual and tactile frames to ",
+            {
+              "label": "formula",
+              "bbox": [
+                346.0,
+                326.8,
+                389.2,
+                336.2
+              ],
+              "text": "140×105",
+              "latex": "$140 \\times105$"
+            },
+            " and randomly crop them to ",
+            {
+              "label": "formula",
+              "bbox": [
+                120.9,
+                338.8,
+                159.0,
+                348.2
+              ],
+              "text": "128×96",
+              "latex": "$128 \\times96$"
+            },
+            " during training. We also use color jitter for image augmentation. For audio modality, we resample the wave signal at 16kHZ and generate a ",
+            {
+              "label": "formula",
+              "bbox": [
+                395.1,
+                350.7,
+                427.9,
+                360.1
+              ],
+              "text": "64×50",
+              "latex": "$64\\times50$"
+            },
+            " mel-spectrogram through short-time Fourier transform, with 400 FFT windows, hop length of 160, and mel bin of 64. We employ ResNet-18 [64] network as the uni-modal encoder. Each encoder takes a brief history of observations spanning ",
+            {
+              "label": "formula",
+              "bbox": [
+                288.1,
+                387.1,
+                316.3,
+                396.0
+              ],
+              "text": "T=6",
+              "latex": "$T=6$"
+            },
+            " timesteps. We train all the models using Adam [65] with a learning rate of ",
+            {
+              "label": "formula",
+              "bbox": [
+                253.7,
+                397.2,
+                273.9,
+                408.0
+              ],
+              "text": "10−4",
+              "latex": "$10^{-4}$"
+            },
+            " for 75 epochs. We perform linear learning rate decay every two epochs, with a decay factor of 0.9."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            424.2,
+            507.3,
+            533.9
+          ],
+          "content": [
+            "For action history, we use a buffer of length 200 to store actions. Each action is encoded using one-hot encoding. Action sequences shorter than 200 are padded with zeros. For both tasks, we consider the 15 timesteps near the stage transition point as the soft constraint range (",
+            {
+              "label": "formula",
+              "bbox": [
+                138.4,
+                464.4,
+                167.3,
+                473.2
+              ],
+              "text": "γ=15",
+              "latex": "$\\gamma= 15$"
+            },
+            "). We set ",
+            {
+              "label": "formula",
+              "bbox": [
+                209.6,
+                464.4,
+                241.4,
+                473.2
+              ],
+              "text": "λ=5.0",
+              "latex": "$\\lambda=5.0$"
+            },
+            " for both tasks to control the intensity of the penalty. For the learnable stage token ",
+            {
+              "label": "formula",
+              "bbox": [
+                203.8,
+                476.3,
+                235.9,
+                486.1
+              ],
+              "text": "[stagei]",
+              "latex": "$[stage_i]$"
+            },
+            ", we initialize it with the mean of all state tokens on samples within the ",
+            {
+              "label": "formula",
+              "bbox": [
+                155.9,
+                488.3,
+                159.3,
+                497.1
+              ],
+              "text": "i",
+              "latex": "$i$"
+            },
+            "-th stage after warmup training for 1 epoch. We use ",
+            {
+              "label": "formula",
+              "bbox": [
+                389.4,
+                488.3,
+                421.6,
+                497.1
+              ],
+              "text": "β=0.5",
+              "latex": "$\\beta= 0.5$"
+            },
+            " for the calculation of the stage-injected state token ",
+            {
+              "label": "formula",
+              "bbox": [
+                256.7,
+                498.3,
+                265.9,
+                511.0
+              ],
+              "text": "z∗t",
+              "latex": "$z^{*}_t$"
+            },
+            ". Moreover, to prevent gradients from becoming too large, we also truncated the gradients of the stage score penalty, restricting them to solely influencing the gate network."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            545.6,
+            251.0,
+            562.5
+          ],
+          "level": "section",
+          "content": [
+            "C Random Attention Blur"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            571.8,
+            507.3,
+            645.7
+          ],
+          "content": [
+            "In order to prevent the model from simply memorizing the actions corresponding to attention score patterns, we introduce a random attention blur mechanism to the stage-guided dynamic fusion module. For each input, we replace the attention scores on all feature tokens with the same average value ",
+            {
+              "label": "formula",
+              "bbox": [
+                231.8,
+                610.1,
+                251.0,
+                623.7
+              ],
+              "text": "1M×T",
+              "latex": "$\\frac{1}{M\\times T}$"
+            },
+            " with a probability ",
+            {
+              "label": "formula",
+              "bbox": [
+                335.6,
+                612.0,
+                340.6,
+                620.8
+              ],
+              "text": "p",
+              "latex": "$p$"
+            },
+            ", where ",
+            {
+              "label": "formula",
+              "bbox": [
+                374.2,
+                612.0,
+                383.9,
+                620.8
+              ],
+              "text": "M",
+              "latex": "$M$"
+            },
+            " is the number of modalities and ",
+            {
+              "label": "formula",
+              "bbox": [
+                127.6,
+                623.9,
+                133.4,
+                632.8
+              ],
+              "text": "T",
+              "latex": "$T$"
+            },
+            " is the timestep number of the brief observation history, as illustrated in Fig. 8. We set ",
+            {
+              "label": "formula",
+              "bbox": [
+                123.5,
+                635.9,
+                159.5,
+                644.7
+              ],
+              "text": "p=0.25",
+              "latex": "$p=0.25$"
+            },
+            " in both tasks."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            649.0,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "We introduce this mechanism due to the potential overfitting issue in the model, where the policy head (MLP in the dynamic fusion module) learns the correspondence between the distribution of attention scores and actions. For instance, when using the trained MS-Bot model (without random attention blur) to complete pouring tasks, manually increasing the attention scores on tactile feature tokens invariably leads the model to predict the next action as upward rotation (",
+            {
+              "label": "formula",
+              "bbox": [
+                199.4,
+                713.1,
+                221.4,
+                721.9
+              ],
+              "text": "+∆ϕ",
+              "latex": "$+\\Delta\\phi$"
+            },
+            "), regardless of the current stage of the task. This phenomenon"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 19,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            221.0,
+            72.0,
+            391.1,
+            197.7
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            204.4,
+            507.3,
+            242.2
+          ],
+          "content": [
+            "Figure 8: Illustration of random attention blur in the stage-guided dynamic fusion module. We randomly replace the attention scores on all feature tokens with the same average value ",
+            {
+              "label": "formula",
+              "bbox": [
+                109.2,
+                228.7,
+                128.5,
+                242.2
+              ],
+              "text": "1M×T",
+              "latex": "$\\frac{1}{M\\times T}$"
+            },
+            " with a probability ",
+            {
+              "label": "formula",
+              "bbox": [
+                216.0,
+                230.5,
+                221.0,
+                239.3
+              ],
+              "text": "p",
+              "latex": "$p$"
+            },
+            ", which is a hyper-parameter."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            263.8,
+            507.3,
+            325.8
+          ],
+          "content": [
+            "suggests that the stage comprehension module in the model partially assumes the role of action prediction rather than focusing solely on stage understanding. Therefore, randomly blurring attention scores can compel the policy head to focus on the information from the feature tokens and better decouple the stage comprehension module from the dynamic fusion module."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            341.2,
+            326.3,
+            358.0
+          ],
+          "level": "section",
+          "content": [
+            "D LLM-Based Automatic Stage Labeling"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            369.5,
+            507.3,
+            491.3
+          ],
+          "content": [
+            "Our strategy for stage labeling is to segment the action sequence of the trajectory based on pre-set rules (such as considering the timestep of the first gripper rotation as a stage transition point). This does indeed require some time to pre-define the stages and design specific rules for division. However, extracting stage information without human annotation is also feasible. One possible approach is to use LLMs, which have demonstrated strong comprehension ability in robotic manipulation [66], for automatic stage annotation of action sequences. We use Claude 3.5 Sonnet [67] as our LLM, and construct prompts to describe the task setup and include an example action sequence to better help the LLM understand the process of this task. We then ask the LLM to provide the specific stage division, as shown in Fig. 9."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            494.6,
+            507.3,
+            604.3
+          ],
+          "content": [
+            "After obtaining the stage divisions provided by the LLM, we then construct another prompt and ask the LLM to label the action sequence according to the stage divisions, as shown in Fig. 10. This strategy allows for obtaining stage labels for all samples without requiring human annotation. We find that the stage divisions provided by the LLM are usually more detailed. For example, it divides the peg insertion with keyway task into four stages (splitting our First Insertion stage into two stages: Initial Positioning and Vertical Approach), which is also reasonable. Since our model does not explicitly require that the modality importance must be different between stages, a more detailed stage division is acceptable to some extent."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            607.7,
+            507.3,
+            669.6
+          ],
+          "content": [
+            "Through this method, we perform automatic stage annotation on our imitation learning dataset. To evaluate the accuracy of the LLM’s annotations, we merge the first two stages divided by the LLM into a single First Insertion stage, and use the human-annotated stage labels as ground truth. The evaluation results show that the accuracy of the stage labels annotated by the LLM is ",
+            {
+              "label": "formula",
+              "bbox": [
+                221.0,
+                659.8,
+                252.0,
+                668.6
+              ],
+              "text": "95.68%",
+              "latex": "$95.68\\%$"
+            },
+            " (10,096 / 10,552, about 15 errors per trajectory)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            672.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "For tasks like peg insertion with keyway, where many actions are continuous, we can merge consecutive actions to obtain a compressed action sequence like “[action*num,...,action*num]”, as shown in Fig. 11. This approach helps reduce annotation errors caused by LLM counting mistakes and increases the accuracy to ",
+            {
+              "label": "formula",
+              "bbox": [
+                353.9,
+                713.1,
+                384.9,
+                721.9
+              ],
+              "text": "99.65%",
+              "latex": "$99.65\\%$"
+            },
+            " (10,521 / 10,552, about 3"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 20,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            135.9,
+            72.0,
+            476.0,
+            397.7
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            404.3,
+            507.3,
+            440.3
+          ],
+          "content": [
+            "Figure 9: An example of automatic stage division by LLM. We provide the task setup, robot action space and an example action sequence to the LLM to obtain the main stage division. For ease of presentation, the action sequence in the figure has been abbreviated."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            463.2,
+            507.3,
+            513.2
+          ],
+          "content": [
+            "errors per trajectory). These results demonstrate that automatic stage annotation using LLMs without pre-defined stages is feasible. The experiment is only a relatively simple attempt. We believe that with more detailed prompt engineering and the use of more powerful LLMs, the accuracy can be further improved."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            530.4,
+            449.0,
+            547.2
+          ],
+          "level": "section",
+          "content": [
+            "E Comparison of Attention Scores between MULSA and MS-Bot"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            559.8,
+            507.3,
+            645.7
+          ],
+          "content": [
+            "In Sec. 4.4 of the main paper, we illustrate the aggregated attention scores for each modality and the stage scores of MS-Bot in the pouring task, as shown in Fig. 12a. We also record the changes in attention scores and stage scores in the peg insertion with keyway task, as shown in Fig. 12b. The results in the figure demonstrate that our model accurately predicts the rapid changes in stages for both tasks. As a result, the attention scores across modalities guided by stage comprehension are also relatively stable, exhibiting clear inter-stage changes and minor intra-stage adjustment."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            649.0,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "As a comparison, we also visualize the attention scores of another baseline MULSA [11] with self-attention fusion, as shown in Fig. 13. The range of the attention score axis in the figure is consistent with Fig. 12 (",
+            {
+              "label": "formula",
+              "bbox": [
+                273.0,
+                676.7,
+                313.5,
+                686.1
+              ],
+              "text": "0.0∼1.0",
+              "latex": "$0.0 \\sim1.0$"
+            },
+            "). It is evident that the attention scores of the modalities in the MULSA model are close and exhibit a small variation along the time axis, lacking clear stage characteristics. This indicates that the MULSA model fails to fully leverage the advantages of dynamic fusion compared to the concat model."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 21,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            135.9,
+            72.0,
+            476.0,
+            579.9
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            586.6,
+            507.3,
+            622.5
+          ],
+          "content": [
+            "Figure 10: An example of automatic stage labeling by LLM. We provide the task setup, robot action space and an target action sequence to the LLM to obtain the stage labels. For ease of presentation, the action sequence in the figure has been abbreviated."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            643.4,
+            305.2,
+            660.2
+          ],
+          "level": "section",
+          "content": [
+            "F Combination with Diffusion Policy"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            672.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "To verify the applicability of our proposed stage-guided dynamic multi-sensory fusion to different policy networks, we replace the policy network with the Diffusion Policy [68] and conduct experiments on the peg insertion with keyway task. Specifically, we replace the MLP policy network with an UNet-based Diffusion Policy in the Concat baseline and our"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 22,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            135.9,
+            72.0,
+            476.0,
+            473.9
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            480.6,
+            507.3,
+            516.5
+          ],
+          "content": [
+            "Figure 11: An example of automatic stage labeling by LLM. We provide the task setup, robot action space and an compressed target action sequence to the LLM to obtain the stage labels."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            547.9,
+            507.3,
+            573.9
+          ],
+          "content": [
+            "MS-Bot model, and evaluate the performance of stage-guided dynamic fusion on models using different policy networks."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            577.3,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "The results in Tab. 4 show that replacing the policy network in the Concat baseline with the Diffusion Policy leads to a significant performance improvement, but there is still a gap compared to MS-Bot. This is because the Diffusion Policy still lacks an explicit feature fusion module (apart from simple concatenation). The fusion of multi-sensory features in this baseline still occurs within the policy network, similar to the concat baseline, albeit with a more capable policy network. After further replacing its fusion module with our proposed stage-guided dynamic fusion, it achieves performance comparable to MS-Bot. This demonstrates that our proposed explicit stage understanding and stage-guided dynamic fusion are still effective for models with more powerful policy networks. Our proposed fusion module can help the policy network focus more on generating actions using the already fused multi-sensor features. However, under the same conditions of using stage-guided dynamic fusion, the model with diffusion policy as the policy network does not outperform the model"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 23,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            110.3,
+            72.2,
+            304.3,
+            179.8
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            184.1,
+            182.6,
+            230.6,
+            195.4
+          ],
+          "content": [
+            "(a) Pouring"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            307.7,
+            72.0,
+            501.7,
+            179.8
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            344.0,
+            182.6,
+            465.3,
+            195.4
+          ],
+          "content": [
+            "(b) Peg insertion with keyway"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            202.4,
+            507.3,
+            249.2
+          ],
+          "content": [
+            "Figure 12: Visualization of the aggregated attention scores for each modality and stage scores of MS-Bot in both tasks. At each timestep, we average the attention scores on all feature tokens of each modality separately. The stage score is the softmax normalized output of the gate network."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            110.3,
+            260.4,
+            304.3,
+            318.8
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            184.1,
+            321.6,
+            230.6,
+            334.4
+          ],
+          "content": [
+            "(a) Pouring"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            307.7,
+            260.3,
+            501.7,
+            318.8
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            344.0,
+            321.6,
+            465.3,
+            334.4
+          ],
+          "content": [
+            "(b) Peg insertion with keyway"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            341.4,
+            507.3,
+            388.2
+          ],
+          "content": [
+            "Figure 13: Visualization of the aggregated attention scores of MULSA for each modality in both tasks. At each timestep, we average the attention scores on all feature tokens of each modality separately. The range of the attention score axis in the figure is consistent with Fig. 12."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            405.9,
+            507.3,
+            432.0
+          ],
+          "content": [
+            "with MLP. We think this may be due to the relatively small scale of data in this task, which does not allow the Diffusion Policy to fully leverage its advantages."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            443.6,
+            438.1,
+            460.4
+          ],
+          "level": "section",
+          "content": [
+            "G Comparison with Stage-Aware and Context-Aware Baselines"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            469.7,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "Due to not fully considering the importance of explicit stage understanding in guiding multi-sensory fusion, the original Concat and MULSA baselines does not utilize contextual inputs and additional stage information. To make a fairer comparison with our MS-Bot, we respectively construct Concat and MULSA baselines that incorporate a stage prediction auxiliary task and multi-sensory observation context. Specifically, we add an extra head (an MLP identical to the gate network in MS-Bot) to both the Concat and MULSA models to predict the stage, trained with the same form of loss used to penalize the scores of the gate network in MS-Bot. We also attempt to modify the structure of the MULSA model to accept observation context as input. We input the observations from 5s, 7.5s, 10s, 12.5s, 15s, 17.5s, and 20s before the current timestep into the model, and encode these observation contexts by each modality’s encoder into 7 tokens (per modality). These tokens are then concatenated with the original 6 tokens of the current timestep observation of each modality, resulting in a total of 13 tokens for each modality. We evaluate these baselines on the peg insertion with keyway task. The results in Tab. 5 shows that introducing an explicit stage prediction task could improve the performance of the Concat baseline, but it provides minimal benefit for the MULSA method. These baselines still have a performance gap compared to our MS-Bot. This indicates that explicit stage understanding is meaningful, but introducing context to aid stage understanding and specially designed stage-guided dynamic fusion modules are also necessary. In addition, the results show that inputting observation contexts into MULSA results in virtually no improvement in the model’s performance. This indicates that mixing the contexts and current observations in self-attention calculations is highly inefficient for"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 24,
+      "blocks": [
+        {
+          "label": "table",
+          "bbox": [
+            157.2,
+            72.0,
+            454.8,
+            134.8
+          ],
+          "latex": "\\begin{tabular}{ccc}\n\\toprule\nFusion Module & Policy Network\t&Success Rate \\\\\n\\midrule\nConcat &MLP & 7/15\\\\\nConcat & Diffusion Policy~\\cite{chi2023diffusionpolicy} & 11/15 \\\\\nStage-guided Dynamic Fusion & MLP & \\textbf{13/15} \\\\\nStage-guided Dynamic Fusion & Diffusion Policy~\\cite{chi2023diffusionpolicy} & \\textbf{13/15} \\\\\n\\bottomrule\n \n\\end{tabular}",
+          "html": "<table><tr><th>Fusion Module</th><th>Policy Network</th><th>Success Rate</th></tr><tr><td>Concat</td><td>MLP</td><td>7/15</td></tr><tr><td>Concat</td><td>Diffusion Policy [68]</td><td>11/15</td></tr><tr><td>Stage-guided Dynamic Fusion</td><td>MLP</td><td>13/15</td></tr><tr><td>Stage-guided Dynamic Fusion</td><td>Diffusion Policy [68]</td><td>13/15</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            141.4,
+            507.3,
+            166.4
+          ],
+          "content": [
+            "Table 4: Comparison of performance with Concat and Diffusion Policy baselines on the peg insertion with keyway task."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            201.1,
+            182.8,
+            410.9,
+            277.4
+          ],
+          "latex": "\\begin{tabular}{cc}\n\\toprule\nMethod \t&Success Rate \\\\\n\\midrule\nConcat & 7/15\\\\\nMULSA & 11/15 \\\\\n\\midrule\nConcat + Stage Auxiliary Task & 9/15\t \\\\\nMULSA + Stage Auxiliary Task & 11/15\t \\\\\nMULSA + Observation Context\t& 11/15\t \\\\\n\\midrule\nMS-Bot & \\textbf{13/15}\\\\\n\\bottomrule\n \n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Success Rate</th></tr><tr><td>Concat</td><td>7/15</td></tr><tr><td>MULSA</td><td>11/15</td></tr><tr><td>Concat + Stage Auxiliary Task</td><td>9/15</td></tr><tr><td>MULSA + Stage Auxiliary Task</td><td>11/15</td></tr><tr><td>MULSA + Observation Context</td><td>11/15</td></tr><tr><td>MS-Bot</td><td>13/15</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            284.0,
+            507.3,
+            330.9
+          ],
+          "content": [
+            "Table 5: Comparison of performance with stage-aware and context-aware baselines on the peg insertion with keyway task. We introduced stage prediction auxiliary tasks and multi-sensory observation context into the Concat and MULSA baselines for a more comprehensive comparison."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            353.8,
+            507.3,
+            415.8
+          ],
+          "content": [
+            "helping the model understand stages and allocate modality weights, as it reduces focus on the more important current observations and significantly increases GPU memory usage. In contrast, our MS-Bot leverages a long action history as context to enhance its understanding of task stages. This approach simplifies processing for the model and offers finer granularity, effectively guiding dynamic multi-sensor fusion."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            433.1,
+            359.3,
+            449.9
+          ],
+          "level": "section",
+          "content": [
+            "H Comparison under the Multi-Camera Setting"
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            254.0,
+            476.0,
+            358.0,
+            532.9
+          ],
+          "latex": "\\begin{tabular}{cc}\n\\toprule\nMethod \t&Success Rate \\\\\n\\midrule\nConcat & 9/15\\\\\nMULSA & 12/15 \\\\\n\\midrule\nMS-Bot & \\textbf{14/15}\\\\\n\\bottomrule\n \n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Success Rate</th></tr><tr><td>Concat</td><td>9/15</td></tr><tr><td>MULSA</td><td>12/15</td></tr><tr><td>MS-Bot</td><td>14/15</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            539.5,
+            507.3,
+            564.6
+          ],
+          "content": [
+            "Table 6: Comparison under the setting of multiple cameras on the peg insertion with keyway task."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            577.3,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "In robotic manipulation, a common setup involves using multiple cameras to capture visual information from different views. By treating visual images from different views as distinct modalities, our MS-Bot is also able to handle multi-camera observations. To verify this capability, we conduct a comparison with baseline methods on the peg insert with keyway task under the setting with multiple cameras. Specifically, we place another camera on the side of the base, so that the lines connecting these two cameras to the base roughly form a right angle. We replace the depth observation from the first camera with the RGB observation from the second camera, as the RGB observations from these two cameras already provide sufficient spatial information for this task. The results in Tab. 6 show that in the multi-camera setup, our MS-Bot method still outperforms the baselines. This demonstrates that our proposed stage-guided dynamic fusion can also be applied to fuse features from multiple cameras."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 25,
+      "blocks": [
+        {
+          "label": "table",
+          "bbox": [
+            254.0,
+            72.0,
+            358.0,
+            128.9
+          ],
+          "latex": "\\begin{tabular}{cc}\n\\toprule\nMethod \t&Success Rate \\\\\n\\midrule\nConcat & 8/15\\\\\nMULSA & 11/15 \\\\\n\\midrule\nMS-Bot & \\textbf{13/15}\\\\\n\\bottomrule\n \n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Success Rate</th></tr><tr><td>Concat</td><td>8/15</td></tr><tr><td>MULSA</td><td>11/15</td></tr><tr><td>MS-Bot</td><td>13/15</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            135.5,
+            507.3,
+            160.5
+          ],
+          "content": [
+            "Table 7: Comparison on the peg insertion with keyway task using RGB, depth, tactile and audio."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            176.2,
+            301.4,
+            193.0
+          ],
+          "level": "section",
+          "content": [
+            "I Combination with Audio Modality"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            203.6,
+            507.3,
+            325.3
+          ],
+          "content": [
+            "For tasks involving using lock-picking tools to unlock in real life, audio can indeed serve as the basis for completing the task, as these locks typically have specific mechanical structures that produce distinct sounds. Similarly, audio can indicate whether the key and keyway are aligned, thereby assisting with the peg insertion with keyway task. To verify the effectiveness of our model after further incorporating audio, we conduct experiments on the peg insertion with keyway task using RGB, depth, tactile and audio modality. The results in Tab. 7 show that the addition of the audio modality only brings improvement to the weakest Concat baseline. For MULSA and our MS-Bot method, the benefits are minimal. This is because the audio in this task is short and minimal due to the 3D-printed materials and is vulnerable to noise disturbance."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            339.0,
+            340.1,
+            355.9
+          ],
+          "level": "section",
+          "content": [
+            "J Detailed Experimental Results of Pouring"
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            131.7,
+            376.6,
+            480.3,
+            450.3
+          ],
+          "latex": "\\begin{tabular}{c|cc|cc}\n\\toprule\n\\multirow{2}{*}{Method} &\\multicolumn{2}{c|}{Pouring Initial (g)}&\\multicolumn{2}{c}{Pouring Target (g)}\\\\\n& 90 & 120 & 40 & 60\\\\\n\\midrule\nMS-Bot& \\textbf{1.60 $\\pm$ 1.10}& \\textbf{5.58 $\\pm$ 1.79}& \\textbf{6.48 $\\pm$ 1.55}& \\textbf{1.80 $\\pm$ 0.95} \\\\\n- Attention Blur& 1.72 $\\pm$ 1.09& 5.70 $\\pm$ 1.74& 6.55 $\\pm$ 1.38& 1.95 $\\pm$ 1.32 \\\\\n- Stage Comprehension& 2.52  $\\pm$ 1.12 & 6.15  $\\pm$ 1.64 & 6.80  $\\pm$ 1.59& 2.92  $\\pm$ 1.40\\\\\n- State Tokenizer& 3.05 $\\pm$ 1.01& 6.42 $\\pm$ 1.98& 7.12 $\\pm$ 1.66& 4.19 $\\pm$ 1.24\\\\\n\\bottomrule\n \n\\end{tabular}",
+          "html": "<table><tr><th rowspan=\"2\">Method</th><th colspan=\"2\">Pouring Initial (g)</th><th colspan=\"2\">Pouring Target (g)</th></tr><tr><th>90</th><th>120</th><th>40</th><th>60</th></tr><tr><td>MS-Bot</td><td>1.60 $\\pm$ 1.10</td><td>5.58 $\\pm$ 1.79</td><td>6.48 $\\pm$ 1.55</td><td>1.80 $\\pm$ 0.95</td></tr><tr><td>- Attention Blur</td><td>1.72 $\\pm$ 1.09</td><td>5.70 $\\pm$ 1.74</td><td>6.55 $\\pm$ 1.38</td><td>1.95 $\\pm$ 1.32</td></tr><tr><td>- Stage Comprehension</td><td>2.52 $\\pm$ 1.12</td><td>6.15 $\\pm$ 1.64</td><td>6.80 $\\pm$ 1.59</td><td>2.92 $\\pm$ 1.40</td></tr><tr><td>- State Tokenizer</td><td>3.05 $\\pm$ 1.01</td><td>6.42 $\\pm$ 1.98</td><td>7.12 $\\pm$ 1.66</td><td>4.19 $\\pm$ 1.24</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            457.4,
+            507.3,
+            482.4
+          ],
+          "content": [
+            "Table 8: Impact of each component of our framework in the pouring task (mean ± standard deviation). ‘-’ indicates further removing the module from the model in the previous line."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            148.4,
+            504.4,
+            463.6,
+            583.1
+          ],
+          "latex": "\\begin{tabular}{c|cc|cc}\n\\toprule\n\\multirow{2}{*}{Method} &\\multicolumn{2}{c|}{Pouring Initial (g)}&\\multicolumn{2}{c}{Pouring Target (g)}\\\\\n& 90 & 120 & 40 & 60\\\\\n\\midrule\nConcat & 8.75 $\\pm$ 2.02& 10.69 $\\pm$ 2.45& 10.72 $\\pm$ 2.35& 8.46 $\\pm$ 2.03\\\\\nDu et al.~\\cite{du2022play}&8.51 $\\pm$ 1.79& 9.54 $\\pm$ 2.10& 9.98 $\\pm$ 2.20& 8.04 $\\pm$ 1.85\\\\\nMULSA~\\cite{li2022see}& 4.72 $\\pm$ 1.30& 7.83 $\\pm$ 1.71& 8.45 $\\pm$ 1.50& 5.56 $\\pm$ 1.13\\\\\n\\midrule\nMS-Bot& \\textbf{2.04 $\\pm$ 1.40}& \\textbf{6.10 $\\pm$ 1.49}& \\textbf{7.62 $\\pm$ 1.94}& \\textbf{2.41 $\\pm$ 1.47} \\\\\n\\bottomrule\n \n\\end{tabular}",
+          "html": "<table><tr><th rowspan=\"2\">Method</th><th colspan=\"2\">Pouring Initial (g)</th><th colspan=\"2\">Pouring Target (g)</th></tr><tr><th>90</th><th>120</th><th>40</th><th>60</th></tr><tr><td>Concat</td><td>8.75 $\\pm$ 2.02</td><td>10.69 $\\pm$ 2.45</td><td>10.72 $\\pm$ 2.35</td><td>8.46 $\\pm$ 2.03</td></tr><tr><td>Du et al. [63]</td><td>8.51 $\\pm$ 1.79</td><td>9.54 $\\pm$ 2.10</td><td>9.98 $\\pm$ 2.20</td><td>8.04 $\\pm$ 1.85</td></tr><tr><td>MULSA [11]</td><td>4.72 $\\pm$ 1.30</td><td>7.83 $\\pm$ 1.71</td><td>8.45 $\\pm$ 1.50</td><td>5.56 $\\pm$ 1.13</td></tr><tr><td>MS-Bot</td><td>2.04 $\\pm$ 1.40</td><td>6.10 $\\pm$ 1.49</td><td>7.62 $\\pm$ 1.94</td><td>2.41 $\\pm$ 1.47</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            589.7,
+            507.3,
+            625.7
+          ],
+          "content": [
+            "Table 9: Comparison of performance in scenes with visual distractors in the pouring task(mean ± standard deviation). We change the color of the cylinder from white to red during testing."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            637.0,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "In Sec. 4.4 and 4.5 of the main paper, we show the overall error on all settings of the pouring task. In this section, we comprehensively present the detailed result of the component ablation and the distractor experiment on all the settings of the pouring task in Tab. 8 and 9. As shown in Tab. 8, the contributions from both the state tokenizer and the stage comprehension module on all settings demonstrate the importance of the coarse-to-fine stage comprehension. The consistent lead of MS-BOT across all settings of the pouring task in Tab. 3 also demonstrates the generalizability of stage comprehension."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 26,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            68.5,
+            333.8,
+            85.3
+          ],
+          "level": "section",
+          "content": [
+            "K Evaluation of Hyper-parameter Settings"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            109.6,
+            105.6,
+            238.3,
+            202.1
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            109.6,
+            205.0,
+            235.3,
+            227.7
+          ],
+          "content": [
+            "(a) Stage Score Penalty Intensity ",
+            {
+              "label": "formula",
+              "bbox": [
+                127.1,
+                218.8,
+                132.5,
+                226.8
+              ],
+              "text": "λ",
+              "latex": "$\\lambda$"
+            }
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            241.7,
+            115.6,
+            370.4,
+            212.1
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            249.0,
+            214.9,
+            362.5,
+            227.7
+          ],
+          "content": [
+            "(b) Soft Constraint Range ",
+            {
+              "label": "formula",
+              "bbox": [
+                357.7,
+                218.8,
+                362.5,
+                226.8
+              ],
+              "text": "γ",
+              "latex": "$\\gamma$"
+            }
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            373.7,
+            115.6,
+            502.4,
+            212.1
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            373.7,
+            214.9,
+            502.4,
+            227.7
+          ],
+          "content": [
+            "(c) Attention Blur Probability ",
+            {
+              "label": "formula",
+              "bbox": [
+                497.7,
+                218.8,
+                502.4,
+                226.8
+              ],
+              "text": "p",
+              "latex": "$p$"
+            }
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            234.7,
+            507.3,
+            281.5
+          ],
+          "content": [
+            "Figure 14:  Performance of MS-Bot on one setting of the pouring task when changing the hyper-parameters ",
+            {
+              "label": "formula",
+              "bbox": [
+                187.9,
+                249.9,
+                193.7,
+                258.8
+              ],
+              "text": "λ",
+              "latex": "$\\lambda$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                200.3,
+                249.9,
+                205.4,
+                258.8
+              ],
+              "text": "γ",
+              "latex": "$\\gamma$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                229.4,
+                249.9,
+                234.4,
+                258.8
+              ],
+              "text": "p",
+              "latex": "$p$"
+            },
+            ". We fix the others when changing one hyper-parameter. We report the mean error of the concat model, MULSA and MS-Bot. The error bars represent the standard deviation of errors for MS-Bot."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            290.8,
+            507.3,
+            364.7
+          ],
+          "content": [
+            "In this section, we test the sensitivity of MS-Bot to different hyper-parameter settings. Specifically, we test the performance of MS-Bot under different penalty intensity ",
+            {
+              "label": "formula",
+              "bbox": [
+                474.9,
+                307.1,
+                480.7,
+                315.9
+              ],
+              "text": "λ",
+              "latex": "$\\lambda$"
+            },
+            ", soft constraint range ",
+            {
+              "label": "formula",
+              "bbox": [
+                181.7,
+                319.0,
+                186.9,
+                327.9
+              ],
+              "text": "γ",
+              "latex": "$\\gamma$"
+            },
+            " and probability of random attention blur ",
+            {
+              "label": "formula",
+              "bbox": [
+                371.9,
+                319.0,
+                376.9,
+                327.9
+              ],
+              "text": "p",
+              "latex": "$p$"
+            },
+            " in one setting of the pouring task. We train all the models to pour out 40g of small beads with different initial masses (90g/120g). We set ",
+            {
+              "label": "formula",
+              "bbox": [
+                194.3,
+                342.9,
+                226.2,
+                351.8
+              ],
+              "text": "λ=5.0",
+              "latex": "$\\lambda=5.0$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                231.8,
+                342.9,
+                260.8,
+                351.8
+              ],
+              "text": "γ=15",
+              "latex": "$\\gamma=15$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                282.5,
+                342.9,
+                318.5,
+                351.8
+              ],
+              "text": "p=0.25",
+              "latex": "$p = 0.25$"
+            },
+            " by default, and keep the others fixed when we modify one of the hyper-parameters."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            368.0,
+            507.3,
+            525.6
+          ],
+          "content": [
+            "We present the evaluation results in Fig. 14. Our MS-Bot consistently outperforms both the concat model and MULSA across various hyper-parameter settings, indicating that the performance of our MS-Bot is relatively stable to hyper-parameter variations. However, we also observe that when setting ",
+            {
+              "label": "formula",
+              "bbox": [
+                246.0,
+                408.2,
+                251.8,
+                417.0
+              ],
+              "text": "λ",
+              "latex": "$\\lambda$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                275.4,
+                408.2,
+                280.6,
+                417.0
+              ],
+              "text": "γ",
+              "latex": "$\\gamma$"
+            },
+            " to small values (",
+            {
+              "label": "formula",
+              "bbox": [
+                358.0,
+                408.2,
+                391.3,
+                417.0
+              ],
+              "text": "λ=1.0",
+              "latex": "$\\lambda=1.0$"
+            },
+            " in Fig. 14a and ",
+            {
+              "label": "formula",
+              "bbox": [
+                466.5,
+                408.2,
+                491.9,
+                417.0
+              ],
+              "text": "γ=0",
+              "latex": "$\\gamma=0$"
+            },
+            " in Fig. 14b), the performance of MS-Bot drops and becomes closer to MULSA with simple self-attention fusion. This is because when ",
+            {
+              "label": "formula",
+              "bbox": [
+                305.6,
+                432.1,
+                311.4,
+                441.0
+              ],
+              "text": "λ",
+              "latex": "$\\lambda$"
+            },
+            " is too small, the prediction of the current stage becomes inaccurate due to the insufficient training. When ",
+            {
+              "label": "formula",
+              "bbox": [
+                393.6,
+                444.1,
+                398.8,
+                452.9
+              ],
+              "text": "γ",
+              "latex": "$\\gamma$"
+            },
+            " is too small, the model is forced to make drastic changes in the stage score prediction within very few timesteps, leading to unstable stage predictions. Both of these factors weaken the efficacy of stage comprehension within MS-Bot. We also find that setting too large ",
+            {
+              "label": "formula",
+              "bbox": [
+                404.8,
+                479.9,
+                409.8,
+                488.8
+              ],
+              "text": "p",
+              "latex": "$p$"
+            },
+            " (",
+            {
+              "label": "formula",
+              "bbox": [
+                417.3,
+                479.9,
+                449.5,
+                488.8
+              ],
+              "text": "p>0.3",
+              "latex": "$p>0.3$"
+            },
+            " in Fig. 14c) can bring negative impacts as the attention blur truncates the gradients backpropagated to the stage comprehension module and the state tokenizer. Excessive attention blur can impair the training of these two modules."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            539.1,
+            322.5,
+            555.9
+          ],
+          "level": "section",
+          "content": [
+            "L Limitations and Future Improvements"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            566.3,
+            507.3,
+            592.4
+          ],
+          "content": [
+            "In this section, we discuss the potential limitations of our work and the corresponding solutions:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            595.7,
+            507.3,
+            669.6
+          ],
+          "content": [
+            "In many robotic tasks this kind of dynamic weighting is not necessary. Indeed, there are many tasks that can be completed with just the visual modality, where readings from other sensors may not provide useful information. We believe that one solution is to let the model first select the necessary subset of sensors based on the task (possibly using an LLM), and then perform dynamic multi-sensor fusion based on stage understanding. For tasks with only one stage, this can be considered as a special case where ",
+            {
+              "label": "formula",
+              "bbox": [
+                379.3,
+                659.2,
+                409.7,
+                668.6
+              ],
+              "text": "|S|=1",
+              "latex": "$|S|=1$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            672.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "The stage labeling may be costly. Currently, our strategy for stage labeling is to segment the action sequence of the trajectory based on pre-set rules. This requires time to set up detailed rules and becomes more challenging when there are more stages and more complex stage transitions. A possible solution is the LLM-based automatic labeling method mentioned"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 27,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            96.8
+          ],
+          "content": [
+            "earlier, although a small amount of human effort is still necessary, such as constructing prompts to accurately describe the task setup and providing example for in-context learning."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            100.1,
+            507.3,
+            197.9
+          ],
+          "content": [
+            "The lack of comparison to larger models. Currently, there is no well-trained open-source multi-sensory large foundation model for robot manipulation (including vision, hearing, touch, etc.). Therefore, we are temporarily unable to verify the role of explicit stage understanding in large models, nor can we directly compare our model with multi-sensory large models. However, we believe that even for larger models, explicit stage understanding remains meaningful when introducing new modalities and training is required using a small amount of paired multi-sensory data, or when fine-tuning in new scenarios with limited data scale."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            201.2,
+            507.3,
+            299.0
+          ],
+          "content": [
+            "Robustness issue in the case of missing modalities. Since in both of our tasks there are stages that depend on a single modality, masking uni-modal features during testing may directly lead to failure. This is a problem common to all multi-sensory models, and we did not make improvements specifically for this issue. In cases where multiple sensors complement each other, the absence of uni-modal features may have a compounding effect on stage understanding and dynamic fusion. We believe that one possible solution is to randomly dropout uni-modal features during the training process [69]. Some other methods for robust multi-modal learning could also be referenced."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            302.4,
+            507.3,
+            388.2
+          ],
+          "content": [
+            "Transferability of the current dynamic multi-sensory fusion architecture. Since the multi-sensory fusion architecture we use in the dynamic fusion module is based on cross-attention rather than self-attention, there are difficulties in directly transferring the original form of this fusion method to transformers with multiple self-attention blocks. One potential strategy is to use the stage token as a special token to replace the class token. It could be used to predict the stage under the supervision of stage labels and thereby achieving the effect of stage-guided multi-modal fusion."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            391.5,
+            507.3,
+            477.4
+          ],
+          "content": [
+            "Low integration level of current multi-sensory robot system. Our current multi-sensory robot system has not well integrated the various sensors: the camera is positioned at a third-person perspective, the microphone is placed on the desktop, and the tactile sensor is at the end of the robotic arm. They are located in different positions. This low level of integration means that the system can only complete relatively simple tasks, while more complex multi-sensory tasks that require mobility cannot be accomplished. This multi-sensory system still needs further refinement and upgrading."
+          ]
+        }
+      ]
+    }
+  ]
+}

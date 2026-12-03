@@ -1,0 +1,49 @@
+\caption{An overview of the \dataaugmentation{} process}
+
+\caption{An example of a special case: the relationship between \textit{Teacher} and \textit{Student} has a cardinality of many-to-many, so the relationship corresponds to a table (\textit{teach}) in the database.}
+
+For our work, the goal of schema linking is to recognize the entities, attributes, and relationships in an NL utterance.
+There are some differences between the previous work and ours.
+In text-to-SQL, the target SQL query is invisible to the model, so the schema linking algorithm needs to match the tokens with all the tables/columns in the database.
+Our \dataaugmentation{} algorithm takes advantage of the corresponding SQL query, which contains all potential tables/columns that may appear in the NL utterance.
+In this way, the \dataaugmentation{} algorithm needs to match the tokens with only the tables/columns that appear in the corresponding SQL query, and the range of matches has been greatly narrowed.
+
+Our schema linking consists of three steps.
+First, we extract the tables/columns from the SQL query. 
+To further narrow the range, we remove \textit{relation tables} and their columns  because these tables/columns do not correspond to any entities/attributes in the raw ER model.
+Second, we enumerate all n-grams of lengths 1 to 5 in the NL utterance in the descending order of length, and we match each of them  with the candidate tables/columns names.
+If an n-gram exactly matches the name of a table/column, or it is a sub-sequence of the name of a table/column, we label the tokens in this n-gram as \textit{Table}/\textit{Column}.
+Once an n-gram is recognized, we remove other n-grams that overlap with it from the candidates, and doing so ensures that each token has at most one type of label.
+After string-matching, we label all the unlabeled tokens as \textit{Other}.
+Third, we map all of the matched tables/columns  into the raw ER model to get the corresponding entities/attributes. 
+For all relationships between the matched tables/columns, if the relationship appears in the SQL query, such as table joining, or belonging relationship between tables and columns, we also map the relationship into the raw ER model to get the corresponding relationship.
+
+After schema linking, we get a token-level annotation for each NL utterance, we can also get the set of entities, attributes, and relationships that appear in each NL utterance.
+
+
+\subsection{Generating Final ER Model}
+
+
+For a database in text-to-SQL, some tables/columns never appear in any corresponding NL utterances.
+So the transformed raw ER model cannot be directly used as the ground truth ER model for NL2ERM.
+We prune the raw ER model by deleting the unused tables/columns to produce the final ER model.
+The final ER model is composed of three sets: the entity set, attribute set, and relationship set; each of the sets is a union set of the corresponding set of each NL utterance.
+
+
+\section{Dataset}
+
+\subsection{\DataAugmentation{} on Spider}
+
+
+To prepare the training data for NL2ERM models, we apply the \dataaugmentation{} algorithm on the training dataset of Spider \cite{yu-etal-2018-spider}, which is a widely used cross-domain benchmark for the text-to-SQL task. 
+The \dataaugmentation{} algorithm generates 140 ER models and 7000 NL utterances with token-level annotations, and each ER model corresponds to 50 NL utterances on average.
+
+To evaluate the generalization ability of NL2ERM models, we conduct experiments on different types of NLs.
+The test dataset consists of three parts, each of which contains ER models and a different type of NL: the question, software requirement, and scenario description:
+
+
+\includegraphics[width=0.5\textwidth]{special_case.png}
+
+
+\includegraphics[width=0.5\textwidth]{special_case.png}
+

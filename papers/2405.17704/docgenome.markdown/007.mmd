@@ -1,0 +1,35 @@
+\caption{Results of our approach on the NYU Eigen split capped at 8m. 'N' refers to NYU data, 'S' refers to SceneNet data and 'DA' corresponds to domain adaptation.}
+
+\begin{tabular}{ccccccccccccc}\hline
+Method &  Dataset &  AbsRel$\downarrow$ & SqRel$\downarrow$ &RMSE$\downarrow$& RMSE log $\downarrow$& A1$\uparrow$ &A2$\uparrow$&A3$\uparrow$ \\\hline
+all-real & N & 0.201 & 0.252 & 0.789 & 0.288 & 0.609 & 0.862 & 0.956\\
+all-synthetic & S & 0.432 & 0.720 & 1.183 & 0.439 & 0.395 & 0.686 & 0.859 \\\hline
+\cite{zheng_t2net_2018} & N+S(DA)  & \textbf{0.394} & 0.613 & 1.156 & 0.417 & 0.407 & 0.707 & 0.878 \\
+
+Ours & N+S  & 0.417 & \textbf{0.601} & \textbf{1.055} & \textbf{0.385} & \textbf{0.426} & \textbf{0.725} & \textbf{0.890} \\\hline
+\end{tabular}
+
+\caption{Qualitative results on KITTI~\citep{geiger_vision_2013_kitti} with models trained on vKITTI-KITTI. Ground truth depth is linearly interpolated for visualization.}
+
+ In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split~\citep{eigen_depth_2014} with previous state-of-the-art methods~\citep{yen_3d-pl_2022,zheng_t2net_2018}. Fig. \ref{fig:kittiresults} shows that  our approach better recovers fine-grained depth details in several examples. In particular, in the upper row our approach produces more accurate results for the lamp post. Similarly, in the second row our approach is capable of detecting the cyclist entirely, compared to 3D-PL.
+
+
+\subsection{Ablation studies}
+
+
+Next, we analyse several key hyper-parameters involved in our proposed methodology. First, we explore the effect of varying the ratio parameter $r$.
+
+Next, we evaluate different data augmentation techniques to understand their impact on our model's ability when no source domain samples are provided.
+
+
+ The balance between unlabelled target consistency training samples and labelled source supervision samples is determined by the ratio $r$. To evaluate the importance of this hyperparameter, we conduct an ablation study examining different constant sampling ratios. 
+The quantitative results presented in Table~\ref{tab:valuesr} indicate the sensitivity of our approach to the ratio hyperparameter $r$. Peak performance was observed for a ratio of $r = 2/1$, where twice as many supervised source images as unsupervised target images were sampled within each batch. Hyperparameters were chosen based on the obtained uncertainty $u$ (For a more detailed explanation please refer to \ref{ap:hypersel}).
+Additionally, the effect of the ratio $r$ on the level of regularisation can be observed. A ratio $r \approx 1$ leads to weaker regularisation, as evidenced by the higher absolute and squared relative errors achieved with lower $r$ values. This is understandable, as a lower $r$ places less importance on the paired source loss term during training, therefore providing less regularisation pressure.
+
+
+ 
+Next, we conducted an additional experimental comparison using the virtual KITTI (vKITTI)~\citep{gaidon_vkitti_2016} and real KITTI~\citep{geiger_vision_2013_kitti} datasets~(see Tab.~\ref{tab:ablation_fm}). 
+We compare our method to a standard baseline inspired by FixMatch~\citep{sohn_fixmatch_2020} that only leverages data augmentations within the target KITTI domain, i.e., without considering our multi-stream perturbation consistency losses. {Note: all experiments in Tab.~\ref{tab:ablation_fm} are conducted without using the pairwise source loss $\mathcal{L}_{\sum}^s$ except from the experiment 'Ours' in the last row}. In particular, we evaluate a setup using strong color-space augmentations only, and compare to RandAugment's geometric transformations. No weak augmentations were applied in all these setups.
+
+   \includegraphics[width=0.98\linewidth]{qual_kitti.png}
+

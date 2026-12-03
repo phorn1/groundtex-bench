@@ -1,0 +1,49 @@
+{
+  "markdown": "out/papers/2306.00995/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Accented characters are stripped in the references: 'Resume de la theorie metrique' should be 'Résumé de la théorie métrique'; 'Konig' should be 'König'; 'Birkhauser' should be 'Birkhäuser'; 'spheres' should be 'sphères'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body paragraph and the reference list match the page in content and order. The extraction drops the diacritics that the page shows in the references. The page has 'Résumé de la théorie métrique' and the extraction has 'Resume de la theorie metrique'. The page has 'König' and 'Birkhäuser', and the extraction has 'Konig' and 'Birkhauser'. The page has 'sphères' and the extraction has 'spheres'. Page ranges like 8:1–79 and 185–192 use en-dashes on the page, and the extraction uses hyphens. This is minor. Nothing is missing or added.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 3,
+    "extracted": 1,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 1,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

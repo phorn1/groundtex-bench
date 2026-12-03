@@ -1,0 +1,19 @@
+**Appendix: Proofs, Derivations, and Extra Table**
+
+## A1 Proofs and Derivations
+
+**Proof of** (9)
+
+*Proof*.
+
+$$\begin{aligned}\Psi(\bm X|\mu_0,\sigma^2)=\int p(\bm y, \bm z|\mu_0,\sigma^2)&\int\log\left(p(\bm\beta^{(1)}, \bm\beta^{(2)}, \bm\eta|\bm y, \bm z,\mu_0, \sigma^2)\right)\\ &p(\bm\beta^{(1)}, \bm\beta^{(2)}, \bm\eta|\bm y, \bm z,\mu_0, \sigma^2)d\bm\beta^{(1)}d\bm\beta^{(2)}d\bm\eta d\bm yd\bm z\\ =\int p(\bm y, \bm z|\mu_0,\sigma^2)&\left\{\int\log\left(p(\bm\eta|\bm z) \right)p(\bm\eta|\bm z)d\bm\eta\right.\\ &+\left.\sum_{i=1}^2\int\log\left(p(\bm\beta^{(i)}|\bm y, \bm z, \mu_0,\sigma^2)\right)p(\bm\beta^{(i)}|\bm y, \bm z, \mu_0,\sigma^2) d\bm\beta^{(i)}\right\}d\bm y d\bm z\\ =\int p(\bm y, \bm z|\mu_0,\sigma^2)&\left\{\int\log\left(p(\bm\eta|\bm z) \right)p(\bm\eta|\bm z)d\bm\eta\right.\\ &-\left.\frac{1}{2}\sum_{i=1}^2\log\det\{\sigma^{-2}(\bm F'\bm V_i\bm F)^{-1}\}-n\log(2\pi)-n\right\}d\bm y d\bm z\\ =\int\log(p(\bm\eta|\bm z))p(\bm\eta|\bm z)&p(\bm z)d\bm\eta d\bm z\\ &-\frac{1}{2}\sum_{i=1}^2\int\log\det\{\sigma^{-2}(\bm F'\bm V_i\bm F)^{-1}\}p(\bm z)d\bm z+\textrm{constants} \\ =\int\log(p(\bm\eta|\bm z))p(\bm z, \bm\eta)&d\bm\eta d\bm z\\ &+\frac{1}{2}\sum_{i=1}^2\int\log\det\{(\bm F'\bm V_i\bm F)\}p(\bm z|\bm\eta)p(\bm\eta)d\bm z d\bm\eta+\textrm{constants}.\end{aligned}$$
+
+Write the integration into the form of expectation,
+
+$$\begin{aligned}\Psi(\bm X|\mu_0,\sigma^2)&=\mathbb{E}_{\bm z, \bm\eta}\left\{ \log(p(\bm\eta|\bm z))\right\}\\ &+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_{\bm\eta}\mathbb{E}_{\bm z|\bm\eta}\left\{\log\det(\bm F'\bm V_i\bm F)\right\}+\textrm{constants}.\end{aligned}$$
+
+**Proof of Theorem 1**
+
+*Proof*. To show (12), we just need to show that $\mathbb{E}_{\bm z|\bm\eta}\left(\log\det(\bm F'\bm V_i\bm F)\right)\leq\log\det(\bm F'\bm W_i\bm F')$ for $i=1, 2$.
+
+First we need to show that $\log\det(\bm F'\bm A\bm F)=\log\det(\sum_{i=1}^n a_i\bm f(\bm x_i)\bm f(\bm x_i)')$ with $\bm A=\mbox{diag} \{a_1, \ldots, a_n\}$ is a concave function of $\bm a=(a_1, \ldots, a_n)'$ for $\bm a\in[0, 1]^n$. Denote $\bm B=\mbox{diag} \{b_1, \ldots, b_n\}$ for $\bm b=(b_1, \ldots, b_n)'\in[0, 1]^n$. We assume that $\bm F'\bm A\bm F$ is nonsingular, thus $\bm F'\bm A\bm F$ is positive defi

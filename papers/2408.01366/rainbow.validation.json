@@ -1,0 +1,263 @@
+{
+  "markdown": "out/papers/2408.01366/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 4,
+    "wrong_text": 9,
+    "wrong_structure": 3,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The footnote text '* Corresponding author. “Play to the score” is slang...' is inserted in the middle of the abstract sentence, between 'gauging' and 'the timing'. This breaks the abstract's reading order."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "'Abstract:' appears twice, once as a heading and once as a bold label. 'Keywords:' is duplicated the same way. On the page each appears once, as an inline bold label, not a separate heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading is 'Introduction' without its number. The page shows '1 Introduction'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The title, authors and affiliations are merged into a single H1 heading line. Author names and affiliations are not part of the title."
+        }
+      ],
+      "analysis": "The extraction covers the title, authors, affiliations, abstract, keywords and the introduction text. Three problems stand out. The footnote ('* Corresponding author. “Play to the score” is slang...') appears in the middle of the abstract. On the page it sits at the bottom, so this splits the abstract sentence 'Picture a chef skillfully gauging the timing...'. The abstract heading and the keywords heading are each duplicated: a '##### Abstract:' heading is followed by a bold 'Abstract:' label, and the same happens for 'Keywords:'. The section heading reads 'Introduction' where the page shows '1 Introduction', so the number is missing. The conference footer is omitted, which is acceptable. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Text from the 'To evaluate...' paragraph ('where robot needs to rotate the peg with a key to align the keyway during the insertion. To') is merged into the Figure 1 caption, and 'summarize, our contributions are as follows:' is split off. The paragraph is broken and the caption is garbled."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption is placed mid-page, after the paragraphs, when it should come before 'masking one modality...'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The first bullet is missing its opening words 'We summarize'. The second bullet is missing 'Based on the above insight, we propose a dynamic multi-sensory fusion method guided by the'. The third bullet is missing 'We build a multi-sensory robot system and evaluate our method on two challenging robotic ma-'. All three are truncated."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifacts and wrong bold markup in 'dynamic **M** ulti**S** ensory fusion method for ro **Bot**'. The page shows 'Multi-Sensory fusion method for roBot', with a hyphen after 'Multi' and bold only on the capital letters."
+        }
+      ],
+      "analysis": "The extraction has the body text, but the figure caption and the paragraph that follows it are scrambled. The caption is interleaved with text from the next paragraph. The extraction places 'where robot needs to rotate the peg with a key to align the keyway during the insertion. To' inside the caption, and puts 'summarize, our contributions are as follows:' after it. On the page this text belongs to the paragraph 'To evaluate our MS-Bot method...', which ends '...peg insertion with keyway, where robot needs to rotate the peg... To summarize, our contributions are as follows:'. The extraction cuts that paragraph off after 'peg insertion with keyway'. The first bullet is truncated: it starts at '_Modality Temporality_ as a key challenge' and omits 'We summarize'. The second bullet, 'Based on the above insight, we propose a dynamic multi-sensory fusion method guided by the', is missing its first part. The third bullet is truncated to 'nipulation tasks: ...', losing 'We build a multi-sensory robot system and evaluate our method on two challenging robotic ma-'. The caption is also reordered and placed before the final paragraphs rather than at the top of the page. Minor: 'ro **Bot**' and 'dynamic **M** ulti**S** ensory' contain whitespace artifacts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (1) appears twice in the extraction, with the same content and the same tag (1). The page shows it once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The line-break hyphens were dropped, so the words are wrongly merged: 'attentionbased' should be 'attention-based' and 'coarseto-fine' should be 'coarse-to-fine'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The prose matches the page: the Related Work paragraphs, the Method intro, section 3.1, and the Non-Markovity paragraph. The section headings are rendered acceptably. The one real problem is equation (1). The extraction gives it twice, with the same LaTeX and the same tag (1). The page shows it once. The duplicate is spurious. Two small details are not issues. The extraction renders the 'attentionbased' line-break hyphen as 'attentionbased' and 'coarseto-fine' similarly. The page shows 'attention-' / 'based' and 'coarse-' / 'to-fine'. Both are line-break hyphens, so the correct forms are 'attention-based' and 'coarse-to-fine', and the extraction has dropped the hyphens. That is a minor wrong_text issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading '3.2 Stage-Guided Dynamic Multi-Sensory Fusion for Robot (MS-Bot)' is missing its number '3.2'. It is merged into the Figure 2 caption, which splits the caption and leaves stray bold markers, so the heading is not a standalone heading."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption belongs at the top of the page, before 'multiple sensors...'. The extraction places it after the Modality Temporality paragraph, before the section text, which breaks the reading order."
+        }
+      ],
+      "analysis": "The body text matches the page. Two problems come from the section heading and the Figure 2 caption. The caption sits at the top of the page, above 'multiple sensors...', but the extraction moves it to after the Modality Temporality paragraph, which is a different position from the page. The 3.2 section heading is also garbled. The extraction drops the number '3.2' and splices the heading text into the caption ('Figure 2:' followed by '### Stage-Guided ... (MS-Bot) ** The pipeline...'). As a result the caption is split and the heading is not a clean heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Equation (4) is not wrapped in LaTeX math delimiters. It appears as garbled inline unicode (ℒg⁢a⁢t⁢e,i=∑j=1S(wij⋅gij)... o⁢t⁢h⁢e⁢r⁢w⁢i⁢s⁢e) with invisible characters, instead of a proper formula.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "I compared the extraction with the page, going paragraph by paragraph and through equations 2–5. The text, equations and reading order match the page. Equation 4 is given as bare unicode and LaTeX-like text without math delimiters. Its content is correct, but it is rendered as plain text rather than a formula. Minor spacing artifacts such as 'through a' and 'S stage' are harmless. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Heading numbers are missing. The page shows '4 Experiments', '4.1 Task Setup' and '4.2 Physical Setup and Experimental Details', but the extraction gives 'Experiments', 'Task Setup' and 'Physical Setup and Experimental Details' without the numbers."
+        }
+      ],
+      "analysis": "The body text matches the page: the lambda sentence, the Q1–Q3 paragraph, the Pouring and Peg Insertion descriptions, the Robot Setup paragraph and the Baselines paragraph. The figure caption is included, and its placement is acceptable for a float. The extraction drops the section numbers from the headings: the page shows '4 Experiments', '4.1 Task Setup' and '4.2 Physical Setup and Experimental Details', but the extraction has no numbers. The remaining differences are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The table is duplicated three times in the extraction; the page shows it once."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The paragraph fragment 'in each task: MS-Bot (w/o A/D) ...' appears before the table and figure. On the page it follows the Figure 4 caption."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation numbers in the table rows are missing: 'Du et al. \\[\\]' should be [63] and 'MULSA \\[\\]' should be [11]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The bold markup in the MS-Bot row is escaped (\\*\\*...\\*\\*), so literal asterisks appear instead of bold text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading lacks its number '4.3'."
+        }
+      ],
+      "analysis": "The table values match the page. Problems: (1) the table appears three times in the extraction but only once on the page; (2) the fragment 'in each task: MS-Bot (w/o A/D)...' is placed at the very start, but on the page it comes after the Figure 4 caption, just before the section heading; (3) the citation numbers in the table are missing ('Du et al. \\[\\]' should be [63], 'MULSA \\[\\]' should be [11]); (4) the bold markers in the MS-Bot row are escaped asterisks, so they show as literal '**' text; (5) the section number '4.3' is missing from the heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Table 3 is duplicated three times in the extraction, but it appears once on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Bold is rendered as literal escaped asterisks (\\*\\*3.88 ...\\*\\*) in the table cells, so the text carries stray asterisks and is not bold."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation numbers in the table are missing: 'Du et al. \\[\\]' should be [63] and 'MULSA \\[\\]' should be [11]."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers 4.4, 4.5 and 5 are missing from the headings."
+        }
+      ],
+      "analysis": "The page has two small tables side by side (Table 2 and Table 3), followed by captions, sections 4.4 and 4.5, and section 5. The extraction's prose matches the page, apart from missing section numbers and empty citation brackets. Table 3 is output three times, which is spurious. Bold is written as literal escaped asterisks (\\*\\*...\\*\\*) instead of real bold. The citations for Du et al. and MULSA are empty (\\[\\]), so the numbers 63 and 11 are missing. The headings lose their numbers (4.4, 4.5, 5), and the 4.4 and 4.5 headings are shown as ###, while section 5 is ##.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 25,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 25,
+    "extracted": 8,
+    "not_extracted": 17
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

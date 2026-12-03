@@ -1,0 +1,88 @@
+
+We proof the inequality for $t\geq 1$. The argument for $t=0$ is identical. 
+Since 
+
+
+\begin{align*} 
+|\cvfun^n_t(z)| 
+\leq \Big |\int F^{-1}_{\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z}(p) \mu_t^1(dp) \Big | 
++ \Big | \int F^{-1}_{-\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z}(p) \mu_t^2(dp) \Big |, 
+\end{align*}
+
+
+we can apply Lemma \ref{lem:quant_int_bound}, bounding the right-hand side by $c\E[|\cvfun^n_{t+1}(Z^n_{\leq t})| \mid Z^n_{\leq t} = z]$ for some $c$. 
+
+
+The following result is similar to Proposition 6 in \cite{engsner2017}.
+
+
+Let $(Z_t)_{t=1}^T=(X_t,Y_t)_{t=1}^T$ be a Gaussian process, let $\calF_0=\{\Omega,\emptyset\}$, and let $\calF_t=\sigma(Z_{\leq t})$ for $t\geq 1$.   
+Let $V_T=0$ and, for $t\in\{0,1,\dots,T-1\}$, let $V_t=\phi_t(X_{t+1}+V_{t+1})$, where $\phi_t$ is positive homogeneous and conditionally cash additive. 
+Suppose that for each $t$,  
+
+
+\begin{align*}
+\text{if}\quad \P(W \in \cdot \mid \calF_t)=\P(\widetilde{W}\in \cdot \mid \calF_t), \quad\text{then}\quad 
+\phi_t(W)=\phi_t(\widetilde{W}),
+\end{align*}
+
+
+and if $W$ is independent of $\calF_t$, then $\phi_t(W)$ is nonrandom. 
+Then 
+
+
+\begin{align*}
+V_t=\E\bigg[\sum_{u=t+1}^T X_{u}\mid \calF_t\bigg]+\sum_{u=t+1}^T \phi_{u-1}(\varepsilon_u)\Var\bigg(\E\bigg[\sum_{v=u}^T X_v\mid \calF_u\bigg]\mid\calF_{u-1}\bigg)^{1/2},
+\end{align*}
+
+
+where $\varepsilon_u$ is standard normal and independent of $\calF_{u-1}$. 
+
+
+
+The lemma is proved by backward induction. We prove the induction step. Suppose that $X_{t+1}+V_{t+1}$ and $Z_{\leq t}$ are jointly Gaussian. Then there exists a standard normal $\varepsilon_{t+1}$ independent of $\calF_t$ such that 
+
+
+\begin{align*}
+\P(X_{t+1}+V_{t+1}\in \cdot \mid \calF_t)=\P\Big(\E[X_{t+1}+V_{t+1}\mid \calF_t]+\varepsilon_{t+1}\Var(X_{t+1}+V_{t+1}\mid \calF_t)^{1/2}\in \cdot \mid\calF_t\Big)
+\end{align*}
+
+
+and it follows from properties of the multivariate normal distribution that the conditional variance $\Var(X_{t+1}+V_{t+1}\mid \calF_t)$ is nonrandom. Hence, by positive homogeneity and conditional cash additivity, 
+
+
+\begin{align*}
+\phi_t(X_{t+1}+V_{t+1})=\E[X_{t+1}+V_{t+1}\mid \calF_t]+\phi_t(\varepsilon_{t+1})\Var(X_{t+1}+V_{t+1}\mid \calF_t)^{1/2}.
+\end{align*}
+
+
+By the induction assumption (in the nontrivial case $t+1<T$),   
+
+
+\begin{align*}
+V_{t+1}=\E\bigg[\sum_{u=t+2}^T X_{u}\mid \calF_{t+1}\bigg]+\sum_{u=t+2}^T \phi_{u-1}(\varepsilon_u)\Var\bigg(\E\bigg[\sum_{v=u}^T X_v\mid \calF_u\bigg]\mid\calF_{u-1}\bigg)^{1/2}. 
+\end{align*}
+
+
+Summing up the terms and using the tower property of conditional expectations complete the proof. 
+
+
+
+Let $s \in \{1, \dots, t-1\}$ and let $(W^n)_{n\in\N}$ be a sequence of non-negative random variables such that 
+
+
+\begin{align}\label{eq:wczTUI}
+\calL(W^n \mid Z^n_{\leq s} = z^n_{\leq s}) \weakly \calL(W \mid Z_{\leq s} = z_{\leq s}) \quad\text{as } n\to\infty
+\end{align}
+
+
+and 
+
+
+\begin{align}\label{eq:uizTUI}
+\Big(\calL(W^n \mid Z^n_{\leq s} = z^n_{\leq s})\Big)_{n\in\N} \quad\text{is uniformly integrable.}
+\end{align}
+
+
+If $\widetilde{W}^n = \E[W^n \mid Z^n_{\leq t}]$, then $\big(\calL(\widetilde{W}^n \mid Z^n_{\leq s} = z^n_{\leq s}) \big)_{n\in\N}$ is uniformly integrable.
+

@@ -1,0 +1,56 @@
+In the Bayesian approach, the random effects $\bb$ are treated as parameters, allowing the residual sum of squares~\eqref{eq:ssreslm} and the explained sum of squares~\eqref{eq:ssreg} to be expressed in terms of the conditional mean $\mu(\bx_i, \bbeta, \bb, \bgamma)$ and the residual $e_i(\bx_i, \bbeta, \bb, \bgamma)$ instead of $\mu(\bx_i, \widehat{\bbeta})$ and $e_i(\bx_i, \widehat{\bbeta})$. In this approach, $\mathrm{RSS}(\bbeta, \bb, \bgamma)$ and $\mathrm{ESS}(\bbeta, \bb, \bgamma)$ are considered random quantities, while the total sum of squares $\mathrm{TSS}$ remains a constant. Within this framework, the coefficient of determination \eqref{eq:classicalr2} can be replaced by the Bayesian version~\citep{gelman2006bayesian}
+
+
+\[
+  R_{\mathrm{Bayes}}^{2} = \EE\left[ R_{\mathrm{classic}}^{2}  \big| \by, \bX \right]
+  = \frac{\EE\left[ \mathrm{ESS}(\bbeta, \bb, \bgamma) \big| \by, \bX \right]}{\mathrm{TSS}},
+\]
+
+
+where the numerator is the posterior mean of
+
+
+\[
+  \mathrm{ESS}(\bbeta, \bb, \bgamma) =  \sum_{i=1}^{n} \left( \mu(\bx_i, {\bbeta}, \bb, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, {\bbeta}, \bb, \bgamma) \right)^2;
+\]
+
+
+i.e., expectation of $\mathrm{ESS}(\bbeta, \bb, \bgamma)$ with respect to the posterior density~\eqref{eq:posteiordens}.
+
+However, as demonstrated in a toy example by \cite{gelman2019r}, the posterior mean $\EE\left[ \mathrm{ESS}(\bbeta, \bb, \bgamma) \big| \by, \bX \right]$ can be larger than the total sum of squares $\mathrm{TSS}$. This means that $R_{\mathrm{Bayes}}^2$ can exceed one, making it impossible to interpret as the proportion of variations in the data explained by the model. In~\autoref{sec:bayesianR2} we use the posterior predictive density to provide a similar decomposition of the total sum of squares and a definition of $R^{2}_{\mathrm{Bayes}}$ without the above limitation.
+
+\section{Bayesian coefficient of determination}
+
+The  posterior predictive density
+
+
+\begin{align}
+  p^{\pred}(\tilde{\by}|\by, \bX) &= \int \left( \prod_{i=1}^{n} f(\tilde{y}_i|\bx_i, \bbeta, \bphi, \tilde{\bb}) \right) \pi(\tilde{\bb}, \btheta|\by,\bX) \dd \tilde{\bb} \dd \btheta \label{eq:predpostdens}
+\end{align}
+
+
+represents the uncertainty about future observation $\tilde{\by}$ for the response vector given the observed data $\by$ and $\bX$, after accounting for the uncertainty in random effects $\tilde{\bb}$ and model parameters $\btheta$ \citep[see][Section~6.3]{gelman2013bayesian}.  Note that the predictive posteior~\eqref{eq:predpostdens} assumes that given $\bX$ and $\btheta$, the potential future response vector $\tilde{\by}$ is conditionally independent of the observed response vector $\by$; i.e.,
+
+
+\begin{equation*}\label{eq:condindep}
+p(\tilde{\by}, \by| \bX, \btheta) = p(\tilde{\by}|\bX,\btheta) p(\by|\bX,\btheta).
+\end{equation*}
+
+\subsection{Decomposition of posterior predictive variations}
+
+If $\tilde{\by}$ is generated from the posterior predictive distribution $p^{\pred}(\tilde{\by}|\by, \bX)$, it represents a potential new response vector with its associated random effects and parameter vector $(\tilde{\bb}, \btheta) \, \sim\, \pi(\tilde{\bb}, \btheta|\by,\bX)$. In other words, $\tilde{\by}$ imitates what new data might look like based on the considered model and the observed data $\by$ and $\bX$. Thus, variation of $\tilde{\by}$ reflects the plausible variability in future observations, stemming not only from the randomness in the observed data but also from the uncertainty in the model's structure.
+
+We consider the total sum of squares of posterior predictive deviations defined as
+
+
+\begin{align*}
+  \widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta|\by,\bX) &= \EE\left[ \sum_{i=1}^{n} \left( \tilde{y}_i - \bar{\tilde{y}} \right)^2 \big| \by, \bX, \tilde{\bb}, \btheta \right],
+\end{align*}
+
+
+where $\bar{\tilde{y}} = \sum_{i=1}^{n} \tilde{y}_i / n$ is the mean of the future response values. We define the posterior predictive residual
+
+
+\[
+  \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb}, \bgamma) = \tilde{y}_i - \mu(\bx_i, \bbeta, \tilde{\bb}, \bgamma)
+\]

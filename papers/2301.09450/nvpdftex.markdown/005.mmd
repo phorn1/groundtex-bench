@@ -1,0 +1,25 @@
+Multiperiod cost-of-capital valuation is studied in Salzmann and Wüthrich [12], Möhr [9], Pelsser and Salahnejhad Ghalehjooghi [10] and Engsner et al. [5]. A common theme is that multiperiod valuations is constructed through backward induction of one-period valuations. Pelsser and Salahnejhad Ghalehjooghi [10] study continuous-time limits of multiperiod valuations defined in terms of one-step valuations, similar to those considered below and including cost-of-capital valuation. In [10] the convergence takes place as the length of the time periods tends to zero and the number of time periods tends to infinity. Clearly, this is a different kind of convergence than that studied here. Multiperiod valuations are so-called time-consistent by their construction through the backward induction of one-period valuations. For mathematical properties of general multiperiod valuations, we refer to Cheridito et al [4], Artzner et al. [3] and Jobert and Rogers [7].
+
+We now explain the basic ingredients of multi-period cost-of-capital valuation. Let _V_<sub>0</sub> be the value at time 0 of the liability cashflow _X_. This amount should be interpreted as the capital that needs to be transferred along with the liability to another external agent in order for the external agent (or capital provider) to accept managing the liability runoff and the associated capital costs. Let _V<sub>t</sub>_ denote the value at time _t_ of the liability cashflows _X<sub>\>t</sub>_. The capital _V<sub>t</sub>_ is reserved at time _t_ for managing the liability. However, regulation requires the capital \(R_t=\rho(-X_{t+1}-V_{t+1}|\mathcal{F}_t)>V_t\) to be set aside at time _t_. The difference _R<sub>t</sub>_-_V<sub>t</sub>_ is made available by a capital provider requiring an excess expected return \(1+\eta_t\) on the provided capital between time _t_ and _t_+1. The acceptability criterion under which the capital provider accepts to provide capital gives the equation
+
+\(\mathrm{E}[R_t-X_{t+1}-V_{t+1}|\mathcal{F}_t]=(1+\eta_t)(R_t-V_t).\)(7)
+
+Solving for _V<sub>t</sub>_ yields \(V_t=\phi_t(X_{t+1}+V_{t+1})\), where
+
+\(\phi_t(Y)=\frac{1}{1+\eta_t}\mathrm{E}[Y|\mathcal{F}_t]+\frac{\eta_t}{1+\eta_t}\rho(-Y|\mathcal{F}_t).\)(8)
+
+A commonly used conditional risk measure for variables with finite variance is \(\rho^\text{SD}(Y|\mathcal{F}_t)=\mathrm{E}[-Y|\mathcal{F}_t]+c^\text{SD}\mathrm{var}(Y|\mathcal{F}_t)^{1/2}\). Note that it can be argued that \(\rho^\text{SD}(Y|\mathcal{F}_t)\) is an inappropriate choice because it violates the monotonicity property: \(\widetilde{Y}\ge Y\) does not imply \(\rho^\text{SD}(Y|\mathcal{F}_t)\ge\rho^\text{SD}(\widetilde{Y}|\mathcal{F}_t)\). For this choice of conditional risk measure, (8) takes the form
+
+\(\phi_t(Y)=\mathrm{E}[Y|\mathcal{F}_t]+c_t\mathrm{var}(Y|\mathcal{F}_t)^{1/2},\)(9)
+
+where \(c_t=c^\text{SD}\eta_t/(1-\eta_t)\), and \(\phi_t(Y)\in L^2(\mathcal{F}_t)\) if \(Y\in L^2(\mathcal{F}_T)\).
+
+It can be argued that the capital provider, seen as the share holder of the company, has limited liability and is not required to continue injecting capital if the the value _R<sub>t</sub>_ of available asset turns out insufficient to match the value _X_<sub>_t_+1</sub>+_V_<sub>_t_+1</sub> of the liability towards the policy holders. For discussions on limited liability in the context of cost-of-capital valuation we refer to Albrecher et al. [1] and Möhr [9]. In the setting with limited liability, (7) is replaced by
+
+\(\mathrm{E}[(R_t-X_{t+1}-V_{t+1})^+|\mathcal{F}_t]=(1+\eta_t)(R_t-V_t)\) (10)
+
+and (8) is replaced by
+
+\(\phi_t(Y)=\rho(-Y|\mathcal{F}_t)-\frac{1}{1+\eta_t}\mathrm{E}[(\rho(-Y|\mathcal{F}_t)-Y)^+|\mathcal{F}_t].\)(11)
+
+5

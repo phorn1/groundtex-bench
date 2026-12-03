@@ -1,0 +1,25 @@
+
+
+## 7 Discussion
+
+In this paper, we propose the Bayesian \(D\)-optimal design criterion for QQ responses. The adoption of the Bayesian approach allows us to consider both the non-informative priors as the frequentist approach and informative priors when domain knowledge or historical data are available. A new point-exchange algorithm is developed for efficiently constructing the proposed designs. This algorithm can also be used to construct non-factorial designs when the candidate set is not a full factorial design. Moreover, the proposed method can be directly generalized for the sequential design with the QQ response. In the following, we discuss some other scenarios for the proposed method that are not considered in detail previously.
+
+**Non-conjugate Prior for \(\bm{\eta}\)**
+
+Other than the conjugate prior \(p(\bm{\eta})\), we can also use a non-conjugate prior distribution \(\bm{\eta}\sim N(\bm{0},\tau_{0}^{2}\bm{R}_{0})\). In this situation, one can consider the normal approximation in the posterior distribution \(p(\bm{\eta}|\bm{z})\). Then the design criterion for the binary response becomes (Chaloner and Verdinelli, 1995)\(\mathbb{E}_{\bm{z},\bm{\eta}}\{\log(p(\bm{\eta}|\bm{z})\}\approx\mathbb{E}_{ \bm{\eta}}\left\{\log\det(\bm{F}^{\prime}\bm{W}_{0}\bm{F}+\rho_{0}\bm{R}_{0}^{ -1})\right\}\). The overall design criterion \(Q(\bm{X})\) can be updated as
+
+\[Q(\bm{X})=\sum_{i=0}^{2}\mathbb{E}_{\bm{\eta}}\left\{\log\det\left(\bm{F}^{ \prime}\bm{W}_{i}\bm{F}+\tau_{i}\bm{R}_{i}^{-1}\right)\right\},\]
+
+where \(\rho_{i}=\sigma^{2}/\tau_{i}\), \(\tau_{i}\) and \(\bm{R}_{i}\) are the prior variance and correlation of \(\bm{\eta}\), \(\bm{\beta}^{(1)}\), and \(\bm{\beta}^{(2)}\) respectively. The proposed design construction algorithm can still be applied with minor modifications.
+
+**Multiple QQ Responses**
+
+In this paper, we focus on optimal designs for one quantitative response and one qualitative response. The proposed method can also be generalized to accommodate the QQ models with multiple quantitative responses \(Y_{1},\ldots,Y_{l}\) and binary responses \(Z_{1},\ldots,Z_{k}\). For example, a multi-level qualitative response can be transformed into a set of dummy binary responses. One idea is to generalize the QQ models in (1) and (2) for both \(l\geq 1\) and \(k\geq 1\). For \(l\geq 1\) and \(k=1\), we generalize the QQ model by introducing the correlation matrix between \(Y_{1},\ldots,Y_{l}\) as in the standard multi-response regression (Breiman and Friedman, 1997). Then the corresponding optimal design can be established by studying its likelihood function. For \(l\geq 1\) and \(k>1\) with multiple binary responses, considering all \(2^{k}\) conditional models for \((Y_{1},\ldots,Y_{l}|Z_{1}=1,\ldots,Z_{k}=1)\),..., \((Y_{1},\ldots,Y_{l}|Z_{1}=0,\ldots,Z_{k}=0)\) only works for a small \(k\). Moreover, the construction algorithm can be more complicated as it needs to involve the multi-logit model (McCullagh, 1980) for modeling the multiple binary responses. When \(k\) is relatively large, we are going to pursue an alternative QQ model and develop its corresponding optimal design method as a future research topic.
+
+**Continuous Design**
+
+The point-exchange algorithm is to construct the exact discrete optimal designs, which are different from the theoretical continuous optimal designs. As described in Sections 5 and 6, the way of generating the frequency as the local optimal design is heuristic. The rigorous definition of the local continuous \(D\)-optimal design criterion is the probability measure \(\xi\) on the design space \(\Omega\) that maximizes
+
+\[Q(\bm{X}|\bm{\eta})=\log\det\left(\int\pi(\bm{x})(1-\pi(\bm{x})) f(\bm{x})f(\bm{x})^{\prime}d\xi(\bm{x})\right)+\] \[\log\det\left(\int(\pi\left(\bm{x})f(\bm{x})f(\bm{x})^{\prime}+ \rho\bm{R}_{1}^{-1}\right)d\xi(\bm{x})\right)+\log\det\left(\int\left((1-\pi( \bm{x}))f(\bm{x})f(\bm{x})^{\prime}+\rho\bm{R}_{2}^{-1}\right)d\xi(\bm{x}) \right).\]
+
+Yang et al. (2013) developed a method to obtain the optimal \(\xi\) for the nonlinear models. It will

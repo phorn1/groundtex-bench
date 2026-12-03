@@ -1,0 +1,37 @@
+$\phi(X,Y) = \sum_{s=1}^ru_s(X)v_s(Y)$. In particular, the number of products in this representation is $r = \operatorname{rank} (C)$. Let $\alpha\in\mathcal{F} _q(m)$ and $k\mid m$ such that
+
+$$\mathbb{F} _q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)) = \mathbb{F} _{q^k}.$$
+
+As pointed out in the proof of Theorem 3.4, the $r$ evaluations $u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)$ are linearly independent over $\mathbb{F} _q$. Hence, $k = [\mathbb{F} _{q^k}:\mathbb{F} _q] \geqslant r > m/m_1$. Since $m/m_1$ is the largest nontrivial divisor of $m$, and $k\mid m$, it follows that $k = m$. An identical argument holds for the $v_i$ under the condition $r>n/n_1$. Conjugate cancellation on $\mathcal{F} _q(m)\times\mathcal{F} _q(n)$ then follows by Theorem 3.4.
+
+A second strategy for constructing diamond products satisfying conjugate cancellation can be found in [15, Theorem 9]. We provide a similar criterion, which has fewer restrictions on the coefficient polynomials. The approach is as follows. To apply Theorem 3.4 or Theorem 3.6 we can use precisely those polynomials $u$ as coefficient polynomials satisfying $\mathbb{F} _q(u(\alpha)) = \mathbb{F} _{q^m}$ for all $\alpha\in\mathcal A^{\textnormal{p}} _m\subseteq\mathcal{F} _q(m)$. The following lemma shows that coefficient polynomials with small degree satisfy this property. We give an alternative proof to the original one.
+
+**Lemma 3.12**. [15, Lemma 5] *Let $\psi\in\mathbb{F} _q[X]$ and $\alpha\in\mathcal{F} _q(m)$. Then*
+
+$$m \leqslant[\mathbb{F} _q(\psi(\alpha)) : \mathbb{F} _q]\deg(\psi).$$
+
+*Proof*. Let $f$ and $h$ be the minimal polynomials of $\alpha$ and $\psi(\alpha)$ over $\mathbb{F} _q$ respectively. Because $h(\psi(\alpha)) = 0$ we get $f\mid h\circ\psi$. Therefore, $\deg(f) \leqslant\deg(h)\deg(\psi)$ which yields the desired result.
+
+This yields the following simple criterion which was also observed in [8, 9].
+
+**Proposition 3.13**. *Let $m,n$ be coprime integers and let $m_1,n_1$ be the respective smallest prime divisors. Let*
+
+$$\phi(X,Y) = \sum_{i=0}^{m-1} \chi_i(Y)X^i = \sum_{j=0}^{n-1} \psi_j(X)Y^j\in\mathbb{F} _q[X,Y].$$
+
+*If there exists an index $i$, such that $\deg(\chi_i) < n_1$, and an index $j$, such that $\deg(\psi_j) < m_1$, then $\phi$ satisfies conjugate cancellation on* $\mathcal{F} _q(m)\times\mathcal{F} _q(n)$.
+
+*Proof*. From the lemma above it is clear that $\frac{m}{m_1} < [\mathbb{F} _q(\psi_j(\alpha)):\mathbb{F} _q]$ for all $\alpha\in\mathcal{F} _q(m)$. Since $[\mathbb{F} _q(\psi_j(\alpha)):\mathbb{F} _q]$ is a divisor of $m$, it follows that $[\mathbb{F} _q(\psi_j(\alpha)):\mathbb{F} _q]=m$, and thus $\mathbb{F} _q(\psi_j(\alpha))=\mathbb{F} _{q^m}$. The claim follows from Theorem 3.6.
+
+The criterion above yields a simple argument that the diamond product presented in Example 2.4 satisfies conjugate cancellation.
+
+**Example 3.14**. We return to Example 2.4 where we constructed a $\phi$-product with $\mathcal A =\mathcal B = \mathbb{F} _{2^6}$ given by
+
+$$\phi(X,Y) = XY(Y+1).$$
+
+We have already seen that it does not satisfy weak cancellation. It does, however, satisfy conjugate cancellation on $\mathcal A^{\textnormal{p}} _2\times\mathcal B^{\textnormal{p}} _3 = \mathcal{F} _2(2)\times\mathcal{F} _2(3)$. Letting $u_1(X) = X$ and $v_1(Y) = Y(Y+1)$, it follows easily that $v_1(\beta)\in\mathcal{F} _2(3)$ for all $\beta\in\mathcal{F} _2(3)$. Applying Proposition 3.13 shows that the $\phi$-product satisfies conjugate cancellation.
+
+**Remark 3.15**. It is of interest when an element $\phi(\alpha,\beta)$ is primitive in the extension field, i.e., is a generator of its multiplicative group. Observe that this cannot be the case if the coefficient matrix of $\phi$ has rank 1, in which case we can write $\phi(X,Y) = u_1(X)v_1(Y)$. Indeed, since $u_1(\alpha)\in\mathbb{F} _{q^m}$ and $v_1(\beta)\in\mathbb{F} _{q^n}$ it follows $k = \operatorname{ord} (u_1(\alpha)) \leqslant q^m-1$ and $\ell= \operatorname{ord} (v_1(\beta)) \leqslant q^n-1$. This implies
+
+$$\operatorname{ord} (u_1(\alpha)v_1(\beta)) = \operatorname{lcm} (k, \ell) \leqslant k\ell= q^{m+n}-q^m-q^n+1 < q^{mn}-1,$$
+
+where the last inequality holds in the relevant cases $m,n > 1$.

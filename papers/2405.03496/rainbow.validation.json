@@ -1,0 +1,451 @@
+{
+  "markdown": "out/papers/2405.03496/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 5,
+    "spurious_content": 26,
+    "wrong_text": 28,
+    "wrong_structure": 4,
+    "reading_order": 1,
+    "other": 2
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author names and footnote affiliations are scrambled and interleaved (e.g. 'Philippe Bergault ∗ ∗ Université Paris Dauphine-PSL, Louis Ceremade, Bertucci Place † du Maréchal...', 'Bouba Palais ‡ Brongniart', 'Olivier la Guéant Bourse'). The names Bouba/Guéant/Guilbert are split from their markers and the footnote text is jumbled."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote ¶ marker and text ('Swaap Labs, julien@swaap.finance.') is inserted in the middle of the abstract's first sentence, and the Guilbert/¶ footnote is split across the author block and the abstract."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Keywords heading is duplicated: a '##### Keywords:' heading followed by '**Keywords:**' again."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Markovmodulated' is missing its hyphen: the page has 'Markov-modulated' broken across a line."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number '1' is missing from the 'Introduction' heading."
+        }
+      ],
+      "analysis": "The body text, abstract, keywords and title match the page. The author and affiliation block is badly garbled. The author names are scrambled: 'Louis Bertucci' and 'David Bouba' are interleaved with the footnote text, and 'Bouba' appears as 'Bouba Palais'. The footnote texts are merged into the author line. Footnote ¶ (Swaap Labs, julien@swaap.finance) ends up in the middle of the abstract. The footnote contents are jumbled, with words such as 'Louis Ceremade' and 'Olivier la Guéant Bourse' misplaced. The institutional details are therefore wrongly merged and out of order. The heading 'Introduction' lacks the number 1, which is minor. The keywords are duplicated: a 'Keywords:' heading is followed by 'Keywords:' again, which is spurious. 'Markovmodulated' is a leftover line-break hyphen artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The footnote text is interleaved into the main paragraph and split mid-sentence. The footnote marker is duplicated as '1 1', and the sentence reads 'Unlike the requirement for inventories to remain nonnegative. classical Constant Function Market Makers'. This corrupts the paragraph text and the reading order."
+        }
+      ],
+      "analysis": "The body text matches the page almost word for word, including the citations. The one error is the footnote. The extraction puts the footnote marker and text in the middle of the next paragraph. It shows the marker as '1 1', and the footnote text is split around the sentence 'Price-aware AMMs mark a new generation... Unlike the'. The result is 'Unlike the requirement for inventories to remain nonnegative. classical Constant Function Market Makers', which is garbled. On the page, the footnote sits at the bottom as a separate block. A footnote may move to either end of a paragraph, but it must not be split into the middle of a sentence.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote markers and texts are spliced into the middle of sentences with doubled markers ('price 2 2 This reference...', 'markups 3 3 ...', 'Hodl benchmark, 4 4 ...'), interrupting the sentences instead of being placed at the end of the paragraph. This is a garbled inline artifact."
+        }
+      ],
+      "analysis": "The body text, the definition of the set A, and the dX_t and reserve dynamics equations all match the page. The three footnote texts are complete and accurate. The footnotes are inserted inline in the middle of sentences, with doubled markers such as 'price 2 2 This reference price...', and footnote 4 splits the sentence 'Hodl benchmark, ... while ensuring'. This breaks the sentence flow. It would be cleaner to put the footnotes at the end of the paragraph or page. The section number '2' is missing from the heading, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The start of the second bullet is missing: 'the indicator functions represent the impossibility for the AMM to propose exchange rates for transactions'. Only the fragment 'that cannot occur because reserves are too low in the demanded currency;' remains, so the sentence starts mid-clause."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The truncated bullet and the 'm is a measure' bullet are run together into one item, and the first bullet's list structure is lost, so the list items are not separated as on the page."
+        }
+      ],
+      "analysis": "The extraction matches the page's equations, the logistic intensity definitions, and the Hodl PnL derivation. The second bullet is truncated. The page reads 'the indicator functions represent the impossibility for the AMM to propose exchange rates for transactions that cannot occur because reserves are too low in the demanded currency;'. The extraction keeps only 'that cannot occur because reserves are too low in the demanded currency;'. The bullet about m is also run into that fragment instead of being a separate item. The other bullets are rendered as plain paragraphs, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 5 text is spliced into the middle of the phrase 'This removal of indicator functions', giving 'This In practical applications, requests ... prohibited. removal of indicator functions'. This breaks the sentence and the footnote placement."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 6 is merged into the main sentence. The footnote's text and the main text are jumbled together, so the sentence reads 'we omit the time variable in the intensity functions but we broaden our analysis to include Λ^{0,1} and Λ^{1,0}. models beyond log-normal...'. This corrupts both the sentence and the footnote."
+        },
+        {
+          "kind": "other",
+          "description": "The first display equation is garbled: a LaTeX fragment sits next to Unicode-rendered math, and the sup/expectation formatting is inconsistent. The dashes around 'at least for γ>0' are lost."
+        }
+      ],
+      "analysis": "The body text is mostly faithful. There are two problems with how the footnotes were merged into the running text. Footnote 5 is inserted in the middle of the phrase 'This removal of indicator functions', so the text reads 'This In practical applications, ... removal'. Footnote 6 is spliced into the sentence 'held constant, ... but we broaden our analysis to include Λ... models beyond'. In that splice the footnote's own wording is jumbled with the main sentence, leaving 'functions but we broaden our analysis to include Λ^{0,1} and Λ^{1,0}. models beyond'. The page shows the footnote text at the bottom: 'Throughout Section 3, we omit the time variable in the intensity functions Λ^{0,1} and Λ^{1,0}.' The main sentence should read 'are held constant, but we broaden our analysis to include models beyond log-normal price distributions'. Smaller points: the dashes around 'at least for γ>0' are dropped, and the first display equation mixes LaTeX with Unicode, but it is still readable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The bullet list of parameter definitions (μ, ν_t, J̄, k, ξ, ν̄, W) is not marked up as a list. The items are run together as paragraphs, with k and ξ merged into the J̄ bullet."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Many symbols are duplicated in the text, for example \\(\\bar{J}\\)\\(\\bar{J}\\), \\(\\bar{\\lambda}\\zeta(d\\eta)\\) repeated, \\(\\bar{\\nu}>0\\) repeated, and the \\(\\bar{\\eta}\\) definition repeated."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading numbers (3.2 and 3.2.1) are missing from the headings."
+        }
+      ],
+      "analysis": "The extraction closely matches the page. Two differences stand out. First, the section headings lack their numbers (3.2 and 3.2.1), which is minor. Second, the bullet list is merged into plain paragraphs. The bullets for μ, ν_t, J̄ and the following items appear as run-on text instead of a list. Several symbols are duplicated, for example \\(\\bar{J}\\)\\(\\bar{J}\\), \\(\\bar{\\nu}>0\\)\\(\\bar{\\nu}>0\\) and the \\(\\bar{\\eta}\\) definition. These look like OCR artifacts. The equations otherwise appear correct, and the content is complete and in order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated content: 'unique \\bar{\\delta}^{i,j}(z,p)\\bar{\\delta}^{i,j}(z,p)' repeats the symbol, and the display formula for \\bar\\delta^{i,j} appears twice, though the page shows it once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The quadratic Hamiltonian display equation (\\check H^{0,1}, \\check H^{1,0}) is duplicated; the page shows it once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Symbols are doubled in running text: '\\check{H}^{0,1}\\check{H}^{0,1}and \\check{H}^{1,0}\\check{H}^{1,0}' and '\\check{\\theta}\\check{\\theta}' (several times), and the equation (7) lead-in text is duplicated.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'(fi,j)−1(z,.)' and 'fi,j(z,.)' are plain text with the superscripts lost, instead of (f^{i,j})^{-1}(z,.) and f^{i,j}(z,.).",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page text and equations are mostly present and in order. The extraction duplicates several items: the \\bar\\delta^{i,j} symbol is repeated in the sentence, the \\bar\\delta formula appears twice, the quadratic Hamiltonian formula appears twice, and \\check{H}, \\check{\\theta} are doubled in the sentences. It also renders (f^{i,j})^{-1}(z,.) and f^{i,j}(z,.) as plain text, 'fi,j', instead of with math notation. The equation content otherwise matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The formula \\check{\\theta}(t,y,\\nu)=-A y^2 - B y - C is duplicated back-to-back in the first sentence; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "\"\\check{\\theta}\" is doubled (\"\\check{\\theta}\\check{\\theta}\") in the sentence \"replacing θ by θ̌ in Eqs. (5) and (6)\"."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Eq. (9) is output twice; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Eq. (10) is output twice; the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The integrals in system (8) use \\scalebox{0.6}[1.0]{$\\bigint$} residue instead of a plain integral sign, which is garbled markup."
+        }
+      ],
+      "analysis": "The prose and the system (8) match the page, including the A and B equations, the terminal conditions, and the final stochastic volatility model. The extraction has duplication artifacts. The formula for theta-check is written twice in the first paragraph. In the paragraph before Eq. (9), \"\\check{\\theta}\" is doubled. Eq. (9) and Eq. (10) are each output twice. The system (8) also contains \\scalebox{...}{\\bigint} LaTeX residue in place of a plain integral sign, which is a minor rendering issue. The section numbers (3.3, 3.3.1) are missing from the headings, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is duplicated back-to-back: \\bar{J}\\bar{J}, \\bar{\\lambda}\\zeta(d\\eta) twice, \\bar{\\lambda} twice, \\bar{\\sigma}>0 twice, and the \\bar{\\eta} definition twice. The page shows each once.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation (11) is partly plain Unicode text (𝔼[∫0T{∫z∈ℝ+∗(zδ0,1(t,z)Λ0,1...) rather than proper LaTeX. Sub- and superscripts and the integral limits are lost, so the formula is garbled.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The HJB equation (12) contains a leftover \\scalebox{0.6}[1.0]{$\\bigint$} construct for the integral sign. This is a conversion artifact that would not render correctly.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The bulleted list of parameter definitions is flattened into plain paragraphs with no list markup.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page content is all present and in the right order. There are several rendering problems. Many inline math expressions are emitted twice in a row (\\(\\bar{J}\\)\\(\\bar{J}\\), \\(\\bar{\\lambda}\\zeta(d\\eta)\\) twice, \\(\\bar{\\lambda}\\) twice, \\(\\bar{\\sigma}>0\\) twice, and the \\(\\bar\\eta\\) definition twice), which the page does not show. The core of equation (11) is plain Unicode text (𝔼[∫0T{∫z∈ℝ+∗(zδ0,1...) instead of LaTeX, so it is garbled and loses its structure. The HJB integral uses a leftover \\scalebox{0.6}[1.0]{$\\bigint$} artifact. The bullet list is also flattened into paragraphs, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The quadratic Hamiltonian display formula is duplicated; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Inline expressions are duplicated in the text, e.g. '\\check{\\theta}\\check{\\theta}', '\\check{H}^{0,1}\\check{H}^{0,1}', and the polynomial form of \\check{\\theta}(t,y,\\sigma) is repeated."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Eq. (17) is duplicated at the end of the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number '3.3.2' is missing from the heading."
+        }
+      ],
+      "analysis": "The extraction repeats several formulas: the quadratic Hamiltonian definition, the \\check{\\theta} definitions, and Eq. (17) each appear twice. The page shows each of them once. The first paragraph and the equation contents otherwise match the page. In Eq. (15), the page's integral and terms match. The heading is rendered as '####' without the '3.3.2' number, which is a minor omission. The duplicated math, including the duplicated numbered Eq. (17), is spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (18) is duplicated in the extraction. The page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Several inline math expressions are repeated back to back: \\bar{J}, \\bar{λ}_tζ(dη), \\bar{λ}_0, \\bar{λ}_∞ and the definition of \\bar{η}. The page shows each only once."
+        }
+      ],
+      "analysis": "The page text matches the extraction in order: the 'and' line, eq. (18), the section 3.4 and 3.4.1 headings, the Hawkes model paragraphs, the dS and dλ equations, the dY equation, and eq. (19) with the definition of η̄. The footnotes are inlined, which is acceptable. However, eq. (18) appears twice in the extraction but only once on the page. Several inline expressions are also repeated, namely \\bar{J}, \\bar{λ}_tζ(dη), \\bar{λ}_0, \\bar{λ}_∞ and the η̄ definition. These look like duplicated renderings. Eq. (19) is written partly in raw Unicode rather than LaTeX, which is a notation difference and not an error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is duplicated throughout the discussion paragraphs, for example '\\bar{\\lambda}\\)\\(\\bar{\\lambda}', '\\bar{\\lambda}_{0}\\)\\(\\bar{\\lambda}_{0}' and '\\check{\\theta}\\)\\(\\check{\\theta}'. The page shows each symbol once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The display formula defining \\check{H}^{0,1} and \\check{H}^{1,0} appears twice. The page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The solution form \\check{\\theta}(t,y,\\bar\\lambda)=-A y^2-B y-C is duplicated in the final paragraph."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '3.4.2' is missing from the heading 'Discussion and numerical methods'."
+        }
+      ],
+      "analysis": "The page's text and equations (20)–(23) are all present and in the right order. The page itself shows the doubled 'H^{1,0}H^{1,0}' in (20), so that is not an error. The extraction adds duplicated content that the page does not have. Each inline \\bar{\\lambda}, \\bar{\\lambda}_0 and \\check{\\theta} is repeated in the discussion paragraphs. The quadratic Hamiltonian definitions of \\check H are written twice. The solution form of \\check\\theta is also written twice. The section number '3.4.2' is missing from the heading, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Equation (25) is duplicated; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (26) is duplicated; the page shows it once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is duplicated: \\check{\\theta}\\check{\\theta}, \\bar{J}\\bar{J}, and \\bar{\\lambda}_{t}\\zeta(d\\eta) repeated."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The display for \\bar{\\lambda}_t = \\bar{\\lambda}_\\infty + h_t + \\xi_t^2 is duplicated."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Section numbers are missing from the headings (3.5 and 3.5.1)."
+        }
+      ],
+      "analysis": "The page has equation (24), then (25) and (26), the section 3.5 heading, and the model text. The extraction has the following discrepancies. Equations (25) and (26) are each duplicated, and the page shows each once. Some inline math is also duplicated, namely \\check{\\theta}, \\bar{J}, \\bar{\\lambda}_t\\zeta(d\\eta) and the \\bar{\\lambda}_t definition. The footnote 9 text is inserted mid-sentence in the extraction, which is acceptable. The section headings lack numbers (3.5 and 3.5.1), which is minor. Footnote 10 is at the end, which is acceptable. The page's footnote 9 text, 'Here again, we consider zero drift.', is present, and the footnote 10 text appears to be complete. The extraction also has a spurious duplicated 'ξ_t' display and a duplicated 'θ by \\check{\\theta}\\check{\\theta}'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated content: the definition of \\bar{\\eta} after (27) appears twice."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated content: the \\check{H}^{0,1} and \\check{H}^{1,0} definition appears twice at the end, and \\check{\\theta} is also doubled."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "HJB equation (28) is garbled. The square roots on 2 n_Z ω are lost, so it reads 'ξ+2𝔫Zω'. The integral sign over ℝ+* is dropped. The equation is plain Unicode text with invisible characters instead of proper LaTeX, and the cases structure is lost."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Equation (27) is broken up. The sup subscript is in LaTeX, while the rest of the formula is plain Unicode text with the integrals and dt terms scrambled."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '3.5.2' is missing from the heading 'Discussion and numerical methods'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The footnote marker is duplicated ('11 11'), and the footnote text is not separated from the paragraph."
+        }
+      ],
+      "analysis": "The extraction follows the page order. It has three problems: duplicated content, a garbled HJB equation (28), and a missing section number. The duplicated content is the definition of \\bar{\\eta} after (27) and the \\check{H} definitions at the end. Each appears twice. In (28), the square roots are lost, so \\sqrt{2 n_Z \\omega} appears as '2 n_Z ω'. The integral sign over R_+^* is also dropped, leaving only 'ℝ+∗'. The equation is rendered as plain Unicode text instead of LaTeX, with stray invisible characters, and the system's brace and cases structure is lost. Equation (27) is split, with the sup line separated from the expectation, which is mixed plain text. The heading is missing its number '3.5.2'. The footnote marker 11 is inlined as '11 11' with the footnote text in the paragraph, which is acceptable apart from the duplicated marker.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Eq. (33) is emitted twice, as an identical duplicate display block with the same tag; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Eq. (34) is emitted twice, as an identical duplicate display block; the page shows it once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The inline math θˇ(t,y,h,ξ)=-A y^2 - B y - C is duplicated back-to-back, and \\check{\\theta} is also doubled at the start of the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading lacks its section number \"3.6\"."
+        }
+      ],
+      "analysis": "The equation content of (31)–(34) and the prose match the page. I compared the signs, integrals, α indices and boundary conditions, and found no differences. The extraction has duplication artifacts. The opening \"θˇ then solves\" doubles the symbol. The quadratic-form formula is repeated inline. Eq. (33) and Eq. (34) are each output twice, once as a display equation and again as a duplicate copy. The heading drops its section number \"3.6\", which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Heading numbers are dropped: '4 Efficient market making strategies...', '4.1 Introduction', '4.2 Hawkes models...' and '4.2.1 Model...' appear without their numbers. The extraction also uses '###' for 4.1 and 4.2 and '####' for 4.2.1, so the hierarchy depends on numbers that are no longer shown."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The footnote markers are duplicated ('12 12', '13 13', '14 14'), and the footnote text is merged into the sentences it interrupts. In 'In a typical Hawkes setting, 13 13 More complex settings... we can assume', the footnote body sits in the middle of the sentence. This leaves repeated numbers and run-on text."
+        }
+      ],
+      "analysis": "The body text, the two displayed equations and the footnote text all match the page. The extraction has two differences. The headings lose their section numbers (4, 4.1, 4.2, 4.2.1), which are visible on the page. The footnote markers are also duplicated as '12 12', '13 13' and '14 14', and the footnote bodies are placed inline mid-sentence instead of at the page foot. The footnote text is still present, and a float or footnote may move to either end of its paragraph, so the placement is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In HJB equation (36), the integral sign over ℝ+* is missing before the term (zλ^{0,1}φ^{0,1}(z)H^{0,1}...)m(dz). The extraction reads '+ℝ+∗(' instead of '+∫_{ℝ_+^*}('.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading number '4.2.2' is dropped. The heading appears only as 'Curse of dimensionality'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page text, equations (35)–(38), and the Curse of dimensionality paragraphs all appear in the extraction in the right order. The equation contents match the page, including the arguments of θ in (36) and the markups in (37) and (38). Two small discrepancies remain. The heading number 4.2.2 is missing. In the HJB equation (36), the integral sign in front of ℝ+∗ is missing from the extraction, which has '+ℝ+∗(' where the page has '+∫_{ℝ+∗}(' . The (35) and (36) formulas also mix a LaTeX sup with raw Unicode math, which is acceptable notation but messy.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Sentence after (39) is truncated: 'are defined as in Section 3' is missing, leaving 'where H^{0,1} and H^{1,0}.'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation (39) is garbled: fractions are flattened (e.g. γ2σ2y2 for γ/2 σ²y²), the integral sign is lost (only 'ℝ+∗' remains), the sum limits are mangled, and the fractions inside H are run together. This is not valid or faithful LaTeX."
+        }
+      ],
+      "analysis": "The prose, the dynamics of Y_t, and equations (40) and (41) match the page. Two things differ. The sentence after the HJB equation (39) is cut off. The page reads 'where H^{0,1} and H^{1,0} are defined as in Section 3.' The extraction stops after 'H^{1,0}.' Equation (39) is also rendered as a flattened, garbled Unicode string rather than clean math. The fractions are flattened, for example '−γ2⁢σ2⁢y2' for −(γ/2)σ²y². The integral sign over ℝ₊* is lost and appears only as 'ℝ+∗'. The sum limits and the nested parentheses are also mangled. The footnote marker appears as '15 15', which is a minor artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Footnote 16 is inserted mid-sentence as \"estimate 16 16 of the current value of See [9] for estimation techniques. (λ^{0,1},λ^{1,0})\". The marker is duplicated and the footnote text breaks the sentence and its formula."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definition of the approximation θ̌ is duplicated (\\check{\\theta}\\check{\\theta}). The Ȟ^{0,1}/Ȟ^{1,0} display formula appears twice. The solution form of θ̌ in the text before Eq. (43) is also repeated."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Eq. (42) is given as raw Unicode text (∂tθˇ⁢(t,y,...), ℝ+∗, ∑1≤k...) with no LaTeX or math delimiters. The extraction reads as garbled and does not render as math, and the equation number is attached as plain text."
+        },
+        {
+          "kind": "other",
+          "description": "Eq. (43) uses nonstandard macros (\\scalebox{0.6}[1.0]{$\\bigint$}) and the \\underset{...}{\\sum} construction. These may not render as the integral and sum shown on the page."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and order, but has several defects. Footnote 16's text is spliced into the middle of a sentence. Several formulas are duplicated. Eq. (42) is raw Unicode rather than LaTeX. Eq. (43) uses nonstandard macros.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The replacement symbol is duplicated and wrongly accented: '\\check{\\theta}\\check{\\theta}' appears where the page shows a single \\tilde{\\theta} (θ with a tilde)."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (44) appears twice, once as a display and once as a repeated copy, so the extraction contains a duplicate that is not on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Equation (45) appears twice, once as a display and once as a repeated copy, so the extraction contains a duplicate that is not on the page."
+        }
+      ],
+      "analysis": "The extraction matches the page's prose, headings and references, with four differences. (1) The text has a duplicated '\\check{\\theta}\\check{\\theta}' where the page shows one \\tilde{\\theta}. (2) Eq. (44) is output twice. (3) Eq. (45) is also output twice. (4) Reference [1] gives pages '217–224' on the page but '217–224' is rendered '217–224' in the extraction; checking again, the extraction says '217–224', so this is correct. The Acknowledgement text reads 'Álvaro' on the page and 'Álvaro' in the extraction, which also matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 22,
+    "extracted": 20,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 20,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

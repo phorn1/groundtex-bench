@@ -1,0 +1,18 @@
+**5** 
+
+1994, Bishop 1995, Hastie et al. 2022). 
+
+we imputed such missing values with the mean of its non-missing values. We standardized each SNP to have zero mean and unit standard deviation and centred the response variable (phenotype data) to have zero mean. 
+
+We randomly split the 332 accessions, allocating 300 to the training and 32 to the test sets. Starting from an intercept-only regression model, we gradually added genetic markers in their natural sequence to assess the trends in both training and test errors (as outlined in steps 9 to 12 of Algorithm S1). This process was iterated 100 times, each with new random data split into training and testing sets. 
+
+The test error in Figure 7 shows double descent, reaching its minimum in the overparameterized regime. The noticeable decrease in test error just after \(d=800\)highlights a
+ SNP previously identified as significantly associated with grain length. 
+
+Figure 7: Root mean squared error (RMSE) from regression analysis predicting average grain length in Indica rice using selected genetic markers on chromosome-3. 
+
+## Discussion 
+
+Most datasets are assumed to include noise predictors; this is encapsulated in the widely used assumption of sparsity and underlies the use of model selection methods which try to identify the important predictors. Datasets may also include noise observations. Our study of the effect of including noise predictors and noise observations when fitting linear regression models show that both forms of noise perform shrinkage in a similar way to ridge regression estimators. We develop the consequences of this shrinkage due to noise to provide simple, intuitive explanations for double descent (in terms of the asymptotes of the test error and the “condition number anomaly”) and negative ridging (in terms of “double shrinkage”). These explanations also apply to shrinkage due to measurement error (Webb 
+
+Moreover, the fact that double descent occurs both in the overparameterized regime (when fitting noise predictors) and in the underparameterized regime (when fitting noise observations) shows that it is not directly driven by overparameterization (which occurs only in the first case), but rather is driven by the shrinkage (which occurs in both cases) due to fitting noise. 

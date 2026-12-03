@@ -1,0 +1,78 @@
+Recall that we are analysing the optimization problem of finding $\al\ge 0, \be_1\in [0,1]$,
+$\be_2\in [0,2], y_1\ge 0$ that maximise the total expected utility
+\[
+U=\int_0^{\infty} u_{\max}(n) f(n) dn
+\]
+under the constraint
+\[
+\int_0^{\infty} t(nl_{\max}(n)) f(n) dn =0.
+\]
+
+If $\be_1\le \be_2$, the constraint takes the form
+\[
+\al=\int_0^{n_3} (1-\be_1)\be_1 n^2 f(n) dn
+\]
+\begin{equation}
+\label{eqaltwo1}
++\int_{n_3}^{\infty} [(1-\be_2)\be_2 n^2+(\be_2-\be_1)y_1] f(n) dn
+\end{equation}
+If
+ $\be_1\ge \be_2$, the constraint takes the form
+\[
+\al=\int_0^{n_1} (1-\be_1)\be_1 n^2 f(n) dn
++(1-\be_1)y_1 \int_{\be_1}^{\be_2} f(n) dn
+\]
+\begin{equation}
+\label{eqaltwo2}
++\int_{n_2}^{\infty} [(1-\be_2)\be_2 n^2+(\be_2-\be_1)y_1] f(n) dn.
+\end{equation}
+
+Substituting we get, in the first case $\be_1\le \be_2$, that
+\[
+U=\int u_{\max}(n) f(n) dn =\int_0^{n_3} (\be_1-\frac12 \be_1^2)n^2 f(n) dn
++\int_{n_3}^{\infty}(\be_2-\frac12 \be_2^2) n^2 f(n) dn.
+\]
+
+And then
+\[
+\frac{\pa U}{\pa \be_2}
+=\frac{\pa n_3}{\pa \be_2}(\be_1-\be_2)(1-\frac12 (\be_1+\be_2)) n_3^2 f(n_3)
+\]
+\[
+ +\int_{n_3}^{\infty} (1-\be_2) n^2 f(n) dn,
+\]
+\[
+\frac{\pa U}{\pa \be_1}
+=\frac{\pa n_3}{\pa \be_1}(\be_1-\be_2)(1-\frac12 (\be_1+\be_2)) n_3^2 f(n_3)
+\]
+\[
+ +\int_0^{n_3} (1-\be_1) n^2 f(n) dn,
+\]
+which both are positive.
+
+In case $\be_1\ge \be_2$,
+\[
+U =\int_0^{n_1} (\be_1-\frac12 \be_1^2)n^2 f(n) dn
+\]
+\[
++\int_{n_2}^{\infty}(\be_2-\frac12 \be_2^2) n^2 f(n) dn
++\int_{n_1}^{n_2} (y_1-\frac{y_1^2}{2n^2}) f(n) dn.
+\]
+
+And then
+\[
+\frac{\pa U}{\pa \be_2}
+=\frac{\pa n_2}{\pa \be_2}[(y_1-\frac{y_1^2}{2n_2^2})-(\be_2-\frac12 \be_2^2)n_2^2] f(n_2)
+\]
+\[
+ +\int_{n_2}^{\infty} (1-\be_2) n^2 f(n) dn,
+\]
+\[
+\frac{\pa U}{\pa \be_1}
+=-\frac{\pa n_1}{\pa \be_1}[(y_1-\frac{y_1^2}{2n_1^2})-(\be_1-\frac12 \be_1^2)n_1^2] f(n_1)
+\]
+\[
+ +\int_0^{n_1} (1-\be_1) n^2 f(n) dn,
+\]
+which again both are positive, because the first terms vanish.
+Therefore, the maximum is realised on $\be_2=\be_1=1$.

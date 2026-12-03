@@ -1,0 +1,15 @@
+\caption{\textbf{An illustration for our multi-sensory robot system and a visualization of Modality Temporality in a multi-stage task: pouring.} We show confidence in action prediction (maximum softmax score) when using the inputs of all modalities and selectively masking uni-modal features. 
+Due to the changing importance of modalities, both evident inter-stage (coarse-grained) and minor intra-stage (fine-grained) changes in confidence are observed when masking uni-model features.
+  The low confidence fluctuations near stage boundaries also reflect insufficient task stage understanding. }
+
+\textbf{Robot Learning for Multi-Stage Tasks.} Complex multi-stage tasks have always been a focal point of research in robot manipulation. Previous works hierarchically decompose the multi-stage tasks, where upper-level models predict the next sub-goal, and lower-level networks predict specific actions based on the sub-goal. Following this paradigm, many hierarchical reinforcement learning~\cite{nachum2018data,yang2021hierarchical,beyret2019dot,botvinick2012hierarchical,yang2018hierarchical,zhang2021explainable} and imitation learning~\cite{luo2024multi,sharma2019third,xie2020deep,li2021hierarchical,hakhamaneshi2021hierarchical} methods have demonstrated their effectiveness across various tasks. ~\cite{belkhale2024rt,huang2023inner, sermanet2023robovqa} use LLMs or VLMs to decompose long-horizon tasks. Recently, \cite{jia2023chain} introduces Chain-of-Thought into robot control. While these works primarily focus on uni-sensory scenarios, we aim to investigate the impact of stage changes on multi-sensory fusion.
+
+\textbf{Dynamic Multi-Modal Fusion.}
+Dynamic multi-modal fusion essentially adapts the fusion process based on the input data by assigning different weights to the uni-modal features. 
+A simple and effective way to assign weights is to train a gate network that scores based on the quality of uni-modal features~\cite{arevalo2017gated,kim2018robust,wang2018learning,arevalo2020gated}. 
+Another approach to assessing the quality of modalities and dynamically fusing them is uncertainty-based fusion~\cite{han2022multimodal,zhang2023provable,tellamekala2023cold}. 
+With the introduction of the transformer~\cite{vaswani2017attention}, self-attention provides a natural mechanism to connect multi-modal signals~\cite{nagrani2021attention}.
+Hence, attention-based fusion methods rapidly become a focal point of research~\cite{li2022see,li2020attention,chudasama2022m2fnet,li2022learning}.
+However, these methods primarily perform dynamic fusion based solely on the inputs themselves, while we design dynamic fusion from the perspective of task stages in robotic scenarios.
+
+\section{Method}

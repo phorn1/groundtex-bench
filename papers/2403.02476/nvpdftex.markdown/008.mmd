@@ -1,0 +1,27 @@
+We will now argue that \(\mathbb{E}[T_i]\le O(\alpha\tau B),\forall i\in\{1,2,3,4\}.\) For _T_<sub>1</sub>, observe that:
+
+\(T_1\le\|\theta_t-\theta_{t-\tau}\|\|g_t(\theta_t)-\bar{g}(\theta_t)\|\le\frac{1}{2\alpha\tau}\|\theta_t-\theta_{t-\tau}\|^2+\frac{\alpha\tau}{2}\|g_t(\theta_t)-\bar{g}(\theta_t)\|^2\le\frac{1}{2\alpha\tau}\|\theta_t-\theta_{t-\tau}\|^2+\alpha\tau\left(\|g_t(\theta_t)\|^2+\|\bar{g}(\theta_t)\|^2\right)\le^{\text{(7)},\text{(8)}}\frac{1}{2\alpha\tau}\|\theta_t-\theta_{t-\tau}\|^2+O(\alpha\tau)\left(\|\theta_t-\theta^*\|^2+\sigma^2\right).\)
+
+Now taking expectations on both sides of the above inequality, invoking Lemma 3, and using \(d_t\le B\), we conclude that \(\mathbb{E}[T_1]\le O(\alpha\tau B).\)
+
+Next, for _T_<sub>3</sub>, we have
+
+\(T_3\le\|\theta_{t-\tau}-\theta^*\|\|g_t(\theta_t)-g_t(\theta_{t-\tau})\|\le^\text{(5)}2\|\theta_{t-\tau}-\theta^*\|\|\theta_t-\theta_{t-\tau}\|\le\frac{1}{\alpha\tau}\|\theta_t-\theta_{t-\tau}\|^2+\alpha\tau\|\theta_{t-\tau}-\theta^*\|^2.\)
+
+Taking expectations on both sides of the above inequality and using Lemma 3 yields:
+
+\(\mathbb{E}[T_3]\le O(\alpha\tau B)+\alpha\tau d_{t-\tau}\le O(\alpha\tau B),\)
+
+where in the last step, we used \(d_k\le B,\forall k\in[t].\) The fact that \(\mathbb{E}[T_4]\le O(\alpha\tau B)\) follows exactly the same analysis as above. We are left to bound _T_<sub>2</sub>; _this is the only place in the entire proof where we will exploit the geometric mixing property of the underlying Markov chain._ We proceed as follows.
+
+\(\mathbb{E}\left[T_2\right]=\mathbb{E}\left[\langle\theta_{t-\tau}-\theta^*,g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle\right]=\mathbb{E}\left[\mathbb{E}\left[\langle\theta_{t-\tau}-\theta^*,g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle|\theta_{t-\tau},X_{t-\tau}\right]\right]=\mathbb{E}\left[\langle\theta_{t-\tau}-\theta^*,\mathbb{E}\left[g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})|\theta_{t-\tau},X_{t-\tau}\right]\rangle\right]\le\mathbb{E}\left[\|\theta_{t-\tau}-\theta^*\|\|\mathbb{E}\left[g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})|\theta_{t-\tau},X_{t-\tau}\right]\|\right]\le^{(a)}\alpha\mathbb{E}\left[\|\theta_{t-\tau}-\theta^*\|\left(1+\|\theta_{t-\tau}\|\right)\right]\le\alpha\mathbb{E}\left[\|\theta_{t-\tau}-\theta^*\|\left(1+\|\theta^*\|+\|\theta_{t-\tau}-\theta^*\|\right)\right]\le^{(b)}\alpha\mathbb{E}\left[\|\theta_{t-\tau}-\theta^*\|\left(2\sigma+\|\theta_{t-\tau}-\theta^*\|\right)\right]\le O(\alpha)\mathbb{E}\left[\|\theta_{t-\tau}-\theta^*\|^2+\sigma^2\right]\le^{(c)}O(\alpha)\left(d_{t-\tau}+\sigma^2\right)=O(\alpha B),\)
+
+where (a) follows from the definition of the mixing time \(\tau\) in Definition 1; (b) follows from recalling that \(\sigma=max\{1,\bar{r},\|\theta^*\|\}\); and (c) follows from us again using \(d_k\le B,\forall k\in[t]\).
+
+We are now ready to state and prove the key technical result that guarantees uniform boundedness of the iterates under a suitable choice of the step-size \(\alpha\).
+
+**Theorem 1.** _(**Boundedness of Iterates**) There exists a universal constant_ \(C\ge 8\) _such that for_
+
+\(\alpha\le\frac{\omega(1-\gamma)}{C\tau},\) (15)
+
+_the following is true:_ \(d_t\le B,\forall t\ge 0.\)

@@ -1,0 +1,21 @@
+![](image)
+
+(a) Selection Regions
+
+![](image)
+
+(b) Luminosity firmware
+
+Figure 2: Luminosity firmware implemented on the VELO FPGA readout boards. The averaged counters are computed using a running mean, which allows to cut poissonian fluctuations and to reach a better sensitivity on the luminosity estimate. The type of collision and the collision identifier are encoded in the TFC (Timing and Fast Control) word. The counters data are readout out through the Experiment Control System (ECS) and stored in an archive.
+
+to each luminosity counter, and its value and meaning depends on the method that is used to define the luminosity counter, refer to [10] for details. An example of calibration performed for one counter using the average method is shown in Figure 3.
+
+The calibrated luminosity counters are then averaged via a trimmed mean in order to cut out outliers and to achieve a stable and robust estimator for the instantaneous luminosity. At the nominal LHCb Run-3 luminosity ($2\cdot10^{33}\,\text{cm}^{-2}\text{s}^{.1}$), the statistical uncertainty for the trimmed luminosity estimator is <0.1% every 3 s for the time-averaged measurement, and O(%) for the per-bunch-crossing luminosity measurement.
+
+![](image)
+
+Figure 3: Example of calibration of a RetinaCluster-based luminosity counter during the May24 vdM scan [10]. On the vertical axis the average number of hits per event, normalized by the average bunches populations product, is shown; on the horizontal axis, the beams separations on the horizontal and vertical planes are displayed. The $\sigma_{\text{vis}}$ is computed as the area beneath the fitted curve.
+
+## 5 Track-less luminous region position monitoring
+
+The hit distribution on the VELO is - at the first order - linear with small displacements of the luminous region position. It is possible to use the real-time hit counters to define a linear estimator for the $xyz$ mean position of the luminous region. The estimator is found by diagonalizing the covariance matrix of the hit counters. This is done by training a *Principal Component Analysis* (PCA) on Monte Carlo samples with different beam positions. The components of the first eigenvector of the PCA are used as coefficients of the linear estimators. The resulting estimator is then calibrated during special LHC runs when the luminous region is displaced. An example of the luminous region position estimate computed via the PCA method is shown in Figure 4.

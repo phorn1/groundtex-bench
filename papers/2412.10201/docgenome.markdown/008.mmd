@@ -1,0 +1,54 @@
+Let $\Sigma = \{0, 1, 2\}$, $\sigma : \Sigma^{\mathbb{Z}} \rightarrow \Sigma^{\mathbb{Z}}$ be the shift, and $X = \overline{\bigcup_{x \in I} \iti(x)}$. Then, $\sigma\colon X \rightarrow X$ is expansive and has no doubly-asymptotic points. The details can be found in \cite{Yo}.
+
+
+\section{Expansivity on countable spaces}
+
+
+In this section we consider expansivity on a compact and countable (infinite) metric space $X$. 
+For this kind of space we have some particular tools to use.
+For every ordinal $\alpha$, we define $X^{(\alpha)}$ as the \textit{Cantor-Bendixson derivative} of $X$ by transfinite induction:
+
+
+\begin{itemize}
+\item $X^{(0)} = X$,
+\item if $\alpha = \beta + 1$, then $X^{(\beta + 1)} = (X^{(\beta)})'$, the subset of accumulation points of $X^{(\beta)}$,
+\item if $\alpha$ is an infinite limit ordinal, then $X^{(\alpha)} = \bigcap_{\beta < \alpha} X^{(\beta)}$.
+\end{itemize}
+
+If there exists an ordinal $\alpha$ such that $X^{(\alpha)}$ is finite
+we say that $\alpha$ is the derived degree of $X$, $\deg(X)=\alpha$. 
+In \cite{Kato} it is shown that a countable and compact metric space admits an expansive homeomorphism if and only if $\deg(X)$ is not an infinite limit ordinal.
+
+
+Let $(X,f)$ be an expansive dynamic. If $X$ is countable then $(X,f)$ has doubly-asymptotic points.
+
+
+
+By \cite{Kato}*{Theorem 2.2} we know that $\deg(X) = \beta + 1$, so $X^{(\beta + 1)} = \{x_1, \ldots, x_n\}$. By transfinite induction, it is easy to prove that for every ordinal $\alpha$, $f(X^{(\alpha)}) = X^{(\alpha)}$.
+This implies that the points $\{x_1, \ldots, x_n\}$ are periodic.
+Notice that each of these points is fixed by $f^n$.
+Therefore, we can restrict $f$ to $X^{(\beta)}$, and $f\vert_{X^{(\beta)}}: X^{(\beta)} \rightarrow X^{(\beta)}$ is an expansive homeomorphism. 
+As $X^{(\beta)}$ has infinitely many points and is compact, 
+we know from Theorem \ref{thmExistAsymptUtz}
+that there are asymptotic points in $X^{(\beta)}$.
+Thus, not all points in $X^{(\beta + 1)}$ are periodic. Therefore, there exists $x \in X^{(\beta)} \setminus X^{(\beta + 1)}$ such that $\alpha(x), \omega(x) \subset X^{(\beta + 1)}$. Then, for every positive infinite integer $N$ and for every negative infinite integer $M$, there exist $x_i$ and $x_j$ in $X^{(\beta + 1)}$ such that $\aster f^N(x) \sim x_i$ and $\aster f^M(x) \sim x_j$.
+
+Let $y = f^n(x)$. We will prove that $x$ and $y$ are  asymptotic pairs.
+Due to the continuity of $f$, if $\aster f^N(x) \sim x_i$, then $f^n(\aster f^N(x)) \sim f^n(x_i)$. Therefore, $\aster f^N(f^n(x)) \sim x_i$, which implies $\aster f^N(y) \sim x_i$. Hence, $\aster f^N(x) \sim \aster f^N(y)$. Thus, by Proposition \ref{proasint}, $x$ and $y$ are asymptotic. Similarly, $\aster f^M(x) \sim \aster f^M(y)$, and $x,y$ are asymptotic for $f^{-1}$.
+
+
+\section{Hyperbolic metrics}
+
+
+In this section we will prove Theorem \ref{MT} stated in the Introduction of the article. 
+The proof is given in two theorems.
+Suppose that $f$ is expansive and recall
+
+
+\[
+\gamma(f)=\sup\{c \geq 0: c \text{ is an expansivity constant of } f\}.
+\]
+
+
+    If $(X, f)$ is an expansive dynamic with expansivity constant $c$, we know that $(\aster X, \aster f)$ is an expansive dynamic with the same expansivity constant $c$ in the sense of Remark \ref{rmkExpInfinitesimos}. It is an easy consequence of the Transfer Principle that $\gamma(\aster f)$ is the supremum of the expansivity constants of $\aster f$.
+

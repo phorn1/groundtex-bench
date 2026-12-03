@@ -1,0 +1,134 @@
+{
+  "markdown": "out/papers/2312.10711/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 7,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 3,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 1 text is duplicated: it appears inline in the paragraph and again as a separate footnote."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author names, affiliations and date (October 29, 2026) are missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Unrendered custom macro \\jpsi is used throughout, e.g. \"di-$\\jpsi$\", \"$\\jpsi\\psi(3770)$\", instead of J/\\psi."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"$J\\psi\\psi(3686)$\" lacks the slash, and \"$\\jpsi$$\\psi_3(3842)$\" has split math. The text should read J/ψψ₃(3842)."
+        },
+        {
+          "kind": "other",
+          "description": "The footnote 2 text appears as a separate trailing paragraph, with the sentence \"Assuming an interaction lagrangian\" cut off and its footnote marker rendered awkwardly. The footnote text itself is not visible on the page."
+        }
+      ],
+      "analysis": "The extraction covers the abstract, the title, and the body text. It leaves out the date and the author and affiliation block, and it has several defects. Footnote 1 appears twice, once inline and once separately. Footnote 2 (\"We neglect all the complexities...\") is placed as a standalone paragraph, while the page shows its marker after \"Assuming an interaction lagrangian\". The page text of footnote 2 is not visible, but the extraction includes it. The text contains the unrendered macro \\jpsi, and in \"J\\psi\\psi(3686)\" the J/ is dropped. A stray period appears after \"[3]\", but the page has the same one. The footnote-1 marker sits in the body as a footnote, and the duplicate of it is spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Text that is not on this page is included at the end: 'Mandelstam who use it to explain the looseness of deuteron wave function... The anomalous threshold locates at'. The page ends at 'discovered by'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 2 ('We neglect all the complexities...') appears twice, once inline after 'Assuming an interaction lagrangian' and once as a stray separate block.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 3 ('In Ref. ..., g is estimated to be larger (~30)') appears twice, once inline and once as a stray block at the end.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The equations (1)-(5), the surrounding text and the caption match the page. Three problems remain. The extraction continues past the last visible line, which ends 'which in history was discovered by'. It adds text from the next page: 'Mandelstam who use it to explain the looseness of deuteron wave function~\\cite{Mandelstam}. The anomalous threshold locates at'. Footnote 2 appears twice, once inline and once as a separate block before Eq. (1). Footnote 3 also appears twice, once inline and once at the end. The figure placeholder at the end is acceptable as a float.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'where q(DD) is the norm of three-dimensional momentum...', the PDG value giving g~12, the footnote on g~30, 'Parameter g' is unknown...' and 'The amplitude Eq. contains rather complicated singularity structure...'. It appears to be carried over from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The Figure 2 caption is duplicated. A standalone \\caption{...} appears after the figure environment, but the page shows the caption only once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Stray '\\end{figure}}}' fragments appear at the end of the extraction. They are not on the page and are malformed markup."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'Mandelstam who use it to explain...'. The extraction begins with a paragraph that is not on this page: 'where q(DD) is the norm...', the PDG value and g~12, the footnote about g~30, 'Parameter g' is unknown', and 'The amplitude Eq. contains...'. That text most likely belongs to the previous page. The rest of the body text and equations 6, 7 and 8 match the page. The figure caption appears twice, once inside the figure environment and once as a stray standalone \\caption. The extraction also ends with two stray '\\end{figure}}}' fragments that have no counterpart on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder (triangle.png) comes at the very end, after Eq. (13). On the page the figure is at the top, directly above its caption, so the caption is detached from its figure and the order is wrong."
+        }
+      ],
+      "analysis": "The text and equations (9)–(13) match the page: the sums, coefficients, subscripts and Lagrangian terms are all faithful. The only problem is the figure. On the page, the figure (the plot) sits at the top, above its caption. The extraction puts the caption first and the graphic placeholder last, after Eq. (13). That separates the caption from its figure and puts the graphic after the equations when it appears before them on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The second part of the table (c5–c9 header and values 11.34±0.05, 50.79±0.05, −35.01±0.19, −64.71±0.07, 1.529±0.002) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The References section (heading and entries [1]–[8]) is missing."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 4 caption 'The fit results from table 1.' is output as a bare \\caption at the wrong place, after the table caption. It should sit under the figure at the top of the page, before the paragraph."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure appears at the end of the extraction, after the acknowledgements. On the page it is at the top, before the paragraph."
+        }
+      ],
+      "analysis": "The extraction has the paragraph, the first table row, the caption, and the acknowledgements. It omits the second table row (c5–c9 values) and the entire References section ([1]–[8]). It adds a spurious second caption, 'The fit results from table~1.', which is really the Figure 4 caption and sits in the wrong place. The figure appears at the end of the extraction when it should be at the top of the page. The table is output as raw LaTeX tabular, which is acceptable as notation, though it drops the c5–c9 part.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 5,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

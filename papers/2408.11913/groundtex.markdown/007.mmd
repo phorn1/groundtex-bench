@@ -1,0 +1,45 @@
+we calculate $k$, $\mu\equiv\langle\tau\rangle$, and $\langle\tau^2\rangle$ in terms of $\alpha$ and $h$, where $\tau$ denotes the response delay time and $\langle\cdot\rangle$ represents the expectation with respect to $\phi$. First, Eq. (21) combined with $\mathcal{A} = 1$ leads to
+
+$$k = \frac{12\alpha}{\alpha^2 h^2 + 6\alpha h + 12}.$$
+
+Second, we obtain
+
+$$\begin{aligned}\mu= \int_{0}^{\infty} \tau\phi(\tau) \text{d}\tau&= \int_{0}^{h} \tau(r\tau^3 + s\tau^2) \text{d}\tau+ \int_{h}^{\infty} \tau ke^{-\alpha(\tau-h)} \text{d}\tau\\ &= \frac{3\left(\alpha^3 h^3 + 7\alpha^2 h^2 + 20\alpha h + 20\right)}{5\alpha\left(\alpha^2 h^2 + 6\alpha h + 12\right)}\end{aligned}$$
+
+and
+
+$$\begin{aligned}\langle\tau^2\rangle= \int_{0}^{\infty} \tau^2\phi(\tau) \text{d}\tau&= \int_{0}^{h} \tau^2(r\tau^3 + s\tau^2) \text{d}\tau+ \int_{h}^{\infty} \tau^2ke^{-\alpha(\tau-h)} \text{d}\tau\\ &= \frac{2(\alpha^4 h^4 + 8\alpha^3 h^3 + 30\alpha^2 h^2 + 60\alpha h + 60)}{5\alpha^2\left(\alpha^2 h^2 + 6\alpha h + 12\right)},\end{aligned}$$
+
+where we used Eqs (9), (10), and (22). Using Eqs. (23) and (24), we obtain
+
+$$\begin{aligned}\sigma^2 &= \langle\tau^2\rangle- \mu^2\\ &= \frac{\alpha^6 h^6 + 14\alpha^5 h^5 + 99\alpha^4 h^4 + 480\alpha^3 h^3 + 1680\alpha^2 h^2 + 3600\alpha h + 3600}{25\alpha^2\left(\alpha^4 h^4 + 12\alpha^3 h^3 + 60\alpha^2 h^2 + 144\alpha h + 144\right)}.\end{aligned}$$
+
+Because we have imposed $\mathcal{A} = 1$, by setting the values of $\mu$ and $\sigma^2$, one obtains the values of $\alpha, h$, and $k$.
+
+Next, we derive some mathematical properties of $\mu$ and $\sigma$.
+
+**Theorem 2.2**. *For a fixed value $\mu$, it holds true that $\sigma$ monotonically decreases as a function of $x \equiv\alpha h \in(0,\infty)$. In particular, we have $\displaystyle\lim_{x\to0}\sigma= \mu$ and* $\displaystyle\lim_{x\to\infty}\sigma=\frac{\mu}{3}$.
+
+*Proof*. Substitution of $x=\alpha h$ in Eq. (23) yields
+
+$$\mu= \frac{3\left(x^3 + 7x^2 + 20x + 20\right)}{5\alpha\left(x^2 + 6x + 12\right)}.$$
+
+Therefore,
+
+$$\alpha^2 = \frac{9\left(x^3 + 7x^2 + 20x + 20\right)^2}{25\mu^2\left(x^2 + 6x + 12\right)^2}.$$
+
+Similarly, Eq. (25) implies
+
+$$\sigma^2 = \frac{x^6 + 14x^5 + 99x^4 + 480x^3 + 1680x^2 + 3600x + 3600}{25\alpha^2\left(x^4 + 12x^3 + 60x^2 + 144x + 144\right)},$$
+
+Substitution of Eq. (27) in Eq. (28) yields
+
+$$\sigma^2 = \frac{\mu^2(x^6 + 14x^5 + 99x^4 + 480x^3 + 1680x^2 + 3600x + 3600)}{9(x^6 + 14x^5 + 89x^4 + 320x^3 + 680x^2 + 800x + 400)}.$$
+
+Therefore, we obtain $\displaystyle\lim_{x\to0}\sigma= \mu$ and $\displaystyle\lim_{x\to\infty}\sigma= \frac{ \mu}{3}$.
+
+Furthermore, Eq. (29) yields
+
+$$\frac{\text{d}\sigma^2}{\text{d}x} = \frac{-20\mu^2(x^6 + 24x^5 + 236x^4 + 1200x^3 + 3420x^2 + 5280x + 3600)}{9(x^9 + 21x^8 + 207x^7 + 1243x^6 + 4980x^5 + 13740x^4 + 26000x^3 + 32400x^2 + 24000x + 8000)}.$$
+
+Because $\frac{\text{d}\sigma^2}{\text{d}x} < 0$ for all $x>0$, we conclude that $\sigma^2$ monotonically decreases as $x$ increases, and so does $\sigma$.

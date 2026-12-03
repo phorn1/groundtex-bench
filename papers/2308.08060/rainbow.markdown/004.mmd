@@ -1,0 +1,44 @@
+to express \(\mathcal{X}\) given \(n\) as \(Multinomial(n,\pi)\)where
+ \((\pi)_{I}=\frac{\lambda_{I}}{\Lambda}\), and update variational parameters using this auxiliary distribution [5, 37, 8, 26]: 
+
+(51.1) \[\gamma^{(k)}_{jr} = \alpha+\sum_{\begin{subarray}{c}i_{1}i_{2}\ldots i_{N}\in \overline{I}\\ i_{k}=j\end{subarray}}\mathcal{X}_{i_{1}i_{2}\ldots i_{n}}\frac{\mathbb{G}_{Q_ {V}}\big{[}\prod_{s=1}^{N}a^{(s)}_{i_{s}r}\big{]}}{\sum_{t=1}^{R}\mathbb{G}_{Q _{V}}\big{[}\prod_{s=1}^{N}a^{(s)}_{i_{s}t}\big{]}},\ \[\delta^{(k)}_{jr} = \alpha\beta^{(k)}+\sum_{i_{1}i_{2}\ldots i_{N}\in\overline{I}}E_{ Q_{V}}\big{[}\prod_{1\leq s\neq k\leq N}a^{(s)}_{i_{s}r}~{}\big{]},\]  
+
+(51.1) \[\gamma^{(k)}_{jr} = \alpha+\sum_{\begin{subarray}{c}i_{1}i_{2}\ldots i_{N}\in \overline{I}\\ i_{k}=j\end{subarray}}\mathcal{X}_{i_{1}i_{2}\ldots i_{n}}\frac{\mathbb{G}_{Q_ {V}}\big{[}\prod_{s=1}^{N}a^{(s)}_{i_{s}r}\big{]}}{\sum_{t=1}^{R}\mathbb{G}_{Q _{V}}\big{[}\prod_{s=1}^{N}a^{(s)}_{i_{s}t}\big{]}},\ \[\delta^{(k)}_{jr} = \alpha\beta^{(k)}+\sum_{i_{1}i_{2}\ldots i_{N}\in\overline{I}}E_{ Q_{V}}\big{[}\prod_{1\leq s\neq k\leq N}a^{(s)}_{i_{s}r}~{}\big{]},\]  
+
+where EQV[.]and
+ 𝔾QV=exp(EQV[log(.)])denote arithmetic and geometric expectations. Since
+ \(Q_{V}\) is fully factorized, the expectations in Equations (3.4) and (3.5) can be expressed as a product of individual expectations [5]. Specifically, for \(a^{(s)}_{i_{s}r},\)
+
+(56.1) \[E_{Q_{V}}[a^{(s)}_{i_{s}r}]=\frac{\gamma^{(s)}_{i_{s}r}}{\delta^{(s)}_{i_{s}r} }~{}~{}\text{and}~{}~{}\mathbb{G}_{Q_{V}}[a^{(s)}_{i_{s}r}]=\frac{exp(\Psi( \gamma^{(s)}_{i_{s}r}))}{\delta^{(s)}_{i_{s}r}},\]  
+
+\(\Psi\)is the digamma function (logarithmic derivative of the gamma function). An empirical
+ Bayes approach can be used to update the hyperparameters \(\beta^{(k)},1\leq k\leq N\), in conjunction with the variational parameters [8, 5]: 
+
+(59.1) \[\beta^{(k)}=\big{(}\sum_{j=1}^{I_{j}}\sum_{r=1}^{R}\mathbb{E}_{Q_{V}}[a^{(k)}_ {jr}]\big{)}^{-1}.\]  
+
+The variational inference algorithm for BPTF is fully specified by the set of update equations Equations (3.4), (3.5), and (3.7). 
+
+### Zero-inflated Poisson tensor factorization (ZIPTF)
+ 3.2. 
+
+.
+  Poisson models may not always be sufficient to model count data with excess zeros, and zero-inflated models can often provide a better fit [27, 39]. The Zero-Inflated Poisson (ZIP) model assumes that the counts in the tensor \(\mathcal{X}\) can be modeled as a mixture of a point mass at zero and a Poisson distribution with parameter \(\lambda\). Let \(\mathcal{X}\)be a count data in \(\mathbb{R}^{I_{1}\times I_{2}\ldots\times I_{N}}.\) We define the index set \(\overline{I}\) as the collection of all possible indices, i.e., \(\overline{I}=\{i_{1}i_{2}\ldots i_{N}~{}:~{}1\leq i_{j}\leq I_{j},~{}1\leq j \leq N\}.\) We say \(\mathcal{X}\) has Zero-inflated Poisson (ZIP) distribution if for every \(I\in\overline{I}:\)
+
+(68.1) \[P(\mathcal{X}_{I}=x_{I})=p_{I}{\mathbb{1}_{x_{I}=0}}+(1-p_{I})\frac{e^{- \lambda}\lambda^{x_{I}}}{x_{I}!},\]  
+
+where the outcome variable \(x_{I}\) has non-negative integer values, \(\lambda_{I}\) is the expected Poisson count, and \(p_{I}\) is the _ probability of extra zeros_  [27]. As an abbreviation, we write it as \(\mathcal{X}_{I}\sim ZIP(\lambda_{I},p_{I}).\)The ZIP can be considered as the _ product_  of a Poisson random variable \(\mathcal{Y}_{I}\sim Poisson(\lambda_{I})\)and an
+ independent Bernoulli variable
+ \(\Phi_{I}\sim Bernoulli(p_{I})\)[11]. The Bernoulli variable
+ \(\Phi_{I}\) takes the value \(1\)when
+ \(\mathcal{X}_{I}\)\(0\), due to the Bernoulli component, and takes the value of
+ \(0\)otherwise.
+ 
+
+We consider the low rank \(R\geq 1\)decomposition of the zero-inflated count tensor
+ \(\mathcal{X}:\)
+
+(82.1) \[\mathcal{X}\approx\sum_{r=1}^{R}a^{(1)}_{r}\otimes a^{(2)}_{r}\otimes\dots \otimes a^{(N)}_{r}.\]  
+
+Hence, for \(I=i_{1}i_{2}\ldots i_{N}\), the reconstruction \(\sum_{r=1}^{R}a^{(1)}_{i_{1}r}a^{(2)}_{i_{2}r}\ldots a^{(N)}_{i{N}r}\)can be interpreted as the mean of the distribution from which the observed count \(\mathcal{X}_{I}\) is assumed to be sampled. Then we have: 
+
+(86.1) \[\mathcal{X}_{I}\sim ZIP(\lambda_{I}=\sum_{r=1}^{R}a^{(1)}_{i_{1}r}a^{(2)}_{i_{ 2}r}\ldots a^{(N)}_{i{N}r},p_{I}).\]  

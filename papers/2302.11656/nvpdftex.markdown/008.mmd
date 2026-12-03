@@ -1,0 +1,22 @@
+Here we propose a Bayesian nonparametric (BNP) approach for the expectation of the conditional outcomes. In particular, we exploit a dependent nonparametric mixture prior--inspired by the Dependent Dirichlet process (DDP) (MacEachern, 2000; Quintana et al., 2022). Formally, we assume for each _i_=1_,...,n_:
+
+\(\{Y_i|x_i,t\}\sim f^{(t)}(\cdot|x_i),\)<br>
+\(f^{(t)}(\cdot|x_i)=\int_\Psi\mathcal{K}(\cdot;\psi)dG_{x_i}^{(t)}(\psi),\)(5)
+
+\(G_{x_i}^{(t)}\sim\Pi_{x_i}^{(t)},\)
+
+where \(\mathcal{K}(\cdot;\psi)\) is a continuous density function, for every \(\psi\in\Psi\), and \(G_{x_i}^{(t)}\) is a random probability measure depending on the confounders _x<sub>i</sub>_ associated to an observation assigned to treatment level _t_. A priori we assume \(G_{x_i}^{(t)}\sim\Pi_{x_i}^{(t)}\) where \(\Pi_{x_i}^{(t)}\) is a treatment- and confounder-dependent nonparametric process. Following a single-atom DDP (Quintana et al., 2022) characterization of the random measure \(G_{x_i}^{(t)}\), we can write:
+
+\(G_{x_i}^{(t)}=\sum_{l\ge 1}\omega_l^{(t)}(x_i)\delta_{\psi_l^{(t)}},\) (6)
+
+where \(\{\omega_l^{(t)}(x_i)\}_{l\ge 1}\) and \(\{\psi_l^{(t)}\}_{l\ge 1}\) represent infinite sequences of random weights and random kernel’s parameters, respectively. Notably, both random sequences depend on treatment level _t_ while the weights also depend on the confounders values _x<sub>i</sub>_.
+
+Furthermore, the sequence of dependent weights is defined through a stick-breaking representation (Sethuraman, 1994),
+
+\(\omega_l^{(t)}(x_i)=V_l^{(t)}(x_i)\prod_{r<l}\{1-V_r^{(t)}(x_i)\},\) (7)
+
+where \(\{V_l^{(t)}(x)\}_{l\ge 1}\) are [0_,_1]-valued independent stochastic processes. The sequence of random parameters \(\{\psi_l^{(t)}\}_{l\ge 1}\) are independent and identically distributed from a base measure \(G_0^{(t)}\).
+
+The discrete nature of the random probability measure \(G_{x_i}^{(t)}\) allows us to introduce the latent categorical variables \(S_i^{(t)}\), that identifies the cluster allocation for each unit \(i\in\{1,\dots,n\}\), whose clusters are defined by heterogeneous responses to the treatment level _t_. Assuming \(\mathbb{P}\{S_i^{(t)}=l\}=\)
+
+8

@@ -1,0 +1,49 @@
+### Generating Final ER Model
+
+For a database in text-to-SQL, some tables/columns never appear in any corresponding NL utterances. So the transformed raw ER model cannot be directly used as the ground truth ER model for NL2ERM. We prune the raw ER model by deleting the unused tables/columns to produce the final ER model. The final ER model is composed of three sets: the entity set, attribute set, and relationship set; each of the sets is a union set of the corresponding set of each NL utterance.
+
+## Dataset
+
+### Data Transformation on Spider
+
+To prepare the training data for NL2ERM models, we apply the data transformation algorithm on the training dataset of Spider (Yu et al. 2018), which is a widely used cross- domain benchmark for the text-to-SQL task. The data transformation algorithm generates 140 ER models and 7000 NL utterances with token-level annotations, and each ER model corresponds to 50 NL utterances on average.
+
+To evaluate the generalization ability of NL2ERM models, we conduct experiments on different types of NLs. The test dataset consists of three parts, each of which contains ER models and a different type of NL: the question, software requirement, and scenario description:
+
+• **Question**. We generate the part of the question test dataset by applying the data transformation algorithm to the validation dataset of Spider. The NL utterances in Spider are usually the type of question. This part contains 20 ER models with 1034 NL utterances.
+
+• **Software Requirement**. The part of the software requirement test dataset contains two requirements (18 NL utterances in total): the requirement for the Banking Transaction System (BTS) and the requirement for the Library Management System (LMS), both of which are widely used in NL2ERM research (Ahmed et al. 2021; Btoush and Hammad 2015).
+
+• **Scenario Description**. The part of the scenario description test dataset contains 6 scenario descriptions (37 NL utterances in total) and their corresponding ER models. We follow the work of Hettiarachchi et al. (2019) to select these scenario descriptions and ER models from two well-known database books (Elmasri and Navathe 2006; Ramakrishnan and Gehrke 2000).
+
+The statistical results of our dataset are shown in Table 1.
+
+### Example Case
+
+In this section, we discuss an example case to illustrate the result of our data transformation algorithm.
+
+As shown in Figure 4(a), the NL utterances are annotated by schema linking with their corresponding SQL queries. The tables/columns that appear in SQL queries are matched with n-grams in utterances to get the labels for each token. If a column belongs to a table, or there is a table joining between two tables in SQL queries, we treat them as an entity-attribute relationship and an entity-entity relationship, respectively. Finally, we can get a token-level annotation that can be used to train deep-learning-based models. In the third utterance, there is an attribute with two entities. In the fourth utterance, there is no conjunction such as "of" between the attribute "nominee" and the entity "musical". In such cases, it is difficult for rule-based approaches to correctly distinguish the entity-attribute relationships.
+
+<graphics>
+
+(a) Some _\<_NL utterance, SQL query_\>_ pairs. The tokens with the label _Table_ or _Column_ are underlined in yellow and blue. The relationships are labeled as arrows.
+
+<graphics>
+
+(b) The database queried by the SQLs in (a); our algorithm transform it into an ER model.
+
+Figure 4: A database and the corresponding _\<_NL utterance, SQL query_\>_ pairs in Spider, where we simplify the database and show the final ER model.
+
+As shown in Figure 4(b), some of the columns do not appear in any preceding utterances, so the final ER model prunes these columns (attributes).
+
+## Experimental Setup
+
+In this section, we show the models that we use for NL2ERM, the evaluation metric, and the baselines.
+
+### Model Training
+
+To attain NL2ERM models, we train two state-of-the- art IE models named UIE (Lu et al. 2022) and REBEL (Huguet Cabot and Navigli 2021) on our generated NL2ERM dataset. We treat both entities and attributes in the NL2ERM dataset as entities with entity types _Entity_ and _Attribute_ in IE. We also treat relationships in the NL2ERM dataset as relationships with two relation types "entity- entity" and "entity-attribute". In this way, our NL2ERM dataset can be seen as a special IE dataset, and the IE models UIE and REBEL can be trained on it.
+
+### Evaluation
+
+The metrics to evaluate the performance of NL2ERM approaches are precision, recall, and _F_<sub>1</sub>-score. Considering that for each data entry, both the ground truth ER model and the inference ER model consist of three sets: the entity set, attribute set, and relationship set, we evaluate the three sets of the ER models separately. Given the ground truth entity set _E<sub>g</sub>_ and the inference entity set _E<sub>i</sub>_, we compute the met

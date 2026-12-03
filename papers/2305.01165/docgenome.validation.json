@@ -1,0 +1,190 @@
+{
+  "markdown": "out/papers/2305.01165/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 14,
+    "wrong_text": 2,
+    "wrong_structure": 0,
+    "reading_order": 6,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Author names (Yuanzheng Ma, Wangting Zhou, Rui Ma, Sihua Yang, Yansong Tang, Xun Guan), affiliations and emails are missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds text that is not on the page, from \"71.1 days, and even the fastest MEMS-based sampling system...\" to \"...database collection.\" The page ends at \"would take\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The copyright line \"© 2026 Optica Publishing Group\" is missing."
+        }
+      ],
+      "analysis": "The title, abstract and the introduction up to \"would take\" match the page. Three problems. (1) The author list, the four affiliations and the two email addresses are on the page but missing from the extraction. (2) The extraction continues past the end of the page. The page stops at \"...resolution of 10μm would take\". The extraction adds \"71.1 days, and even the fastest MEMS-based sampling system... database collection.\" This text is not visible on the page. (3) The \"© 2026 Optica Publishing Group\" line is missing, but it is minor. The \\cite commands stand in for the page's \"[?]\" markers, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: the start of the paragraph from 'A new strategy speeds up...' through 'would take'. The page starts at '71.1 days, and even the fastest...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "After 'To link doodles to realistic blood vessel images ỹ0,' (the last visible line), the extraction adds a long continuation that is not on this page. It runs from 'we first train the image generation model...' to '...fed to the generation model for image generation.'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction has a stray double space in 'a  minimum dataset'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence at '71.1 days, and even the fastest MEMS-based sampling system...'. It ends at 'To link doodles to realistic blood vessel images ỹ0,'. The extraction includes text from outside this page at both ends. At the start, it includes the first part of the paragraph ('A new strategy speeds up... would take'), which is not on this page. At the end, it continues past 'ỹ0,' with text that is not on this page ('we first train the image generation model... fed to the generation model for image generation.'). The middle paragraphs match the page. The citation placeholders '[?]' are rendered as \\cite commands, which is acceptable. There is also a minor double-space artifact in 'a  minimum'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a long passage that is not on this page. It covers the model description, the dataset sizes of 321, 202, 59 and 60 images, and the start of the 'To link doodles...' sentence. The page starts at 'we first train the image generation model...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph has extra text after the citation: 'Since the input doodles contain overlapped rain-like noise... The image reconstruction process can be described as follows:'. None of it appears on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder (\\includegraphics Optica1.png) is placed at the end, after the last paragraph. On the page the figure sits before the caption and the last paragraph."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'we first train the image generation model...'. The extraction starts with a long passage that is not on this page. It runs from 'The image generation model used to transform...' to 'To link doodles to realistic blood vessel images $\\tilde{y_0}$,'. The middle of the extraction matches the page: the rest of the first paragraph, the 'As shown in Fig. 1' paragraph and the caption. The last paragraph on the page ends at the citation '[?, ?, ?].' after 'realistic PAA image'. The extraction continues past that with 'Since the input doodles contain overlapped rain-like noise... The image reconstruction process can be described as follows:'. That text is not on the page. The extraction also uses raw LaTeX such as \\cite, \\ref, \\caption and \\includegraphics, where the page shows rendered text. It also puts the figure placeholder at the very end, although the figure sits between the paragraphs and the caption.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a sentence block ('The diffusion process associated with DeNN×n is carried out using a UNet-based denoising neural network ... realistic PAA image ỹ0 [cites]') that is not on this page. It is spurious content, likely from the previous page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image placeholder is placed at the end of the extraction, after the text that follows the figure. On the page it sits above the Fig. 2 caption, between the paragraph and the caption."
+        }
+      ],
+      "analysis": "The page opens with 'Since the input doodles contain overlapped rain-like noise...'. The extraction has extra text before that sentence: 'The diffusion process associated with DeNN×n ... realistic PAA image y0 [citations].' None of this appears on page 4, so it was probably carried over from the previous page. The rest of the text, equations (1) and (2), the section heading, the caption and the citations (which render as [?]) match the page. The figure image is placed at the very end of the extraction, but on the page it sits between the paragraph and its caption, directly above the caption. The caption is extracted without the figure next to it, which is a minor ordering problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on the page: 'are much similar to the real images than mouse brain and COCO, as indicated by smaller FIR values. These forged PAA images are screened by the k-means-based method and collected for super-resolution training.' The page stops at 'Clearly, the forged images'."
+        }
+      ],
+      "analysis": "The extraction matches the page through the sentence 'Clearly, the forged images', which is the last line on the page. It keeps the same order and the same equations, and the citations appear as LaTeX cite commands, which is acceptable. The page text ends there. The extraction then adds 'are much similar to the real images than mouse brain and COCO, as indicated by smaller FIR values. These forged PAA images are screened by the k-means-based method and collected for super-resolution training.' None of that text is visible on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a block from the previous page: 'where I, G stand for the input image... Clearly, the forged images'. It is not on this page, which starts at 'are much similar to the real images'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's final paragraph continues past the page's last line ('PAA images with') into 'good quality for training, which results in improved reconstruction results.', which is text from the next page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure graphic is placed at the end of the extraction, but on the page it sits at the top above its caption."
+        }
+      ],
+      "analysis": "The page shows Figure 3 at the top, then its caption, then body text. The body text begins mid-sentence with 'are much similar to the real images than mouse brain and COCO...'. The extraction adds a block before that point, from 'where I, G stand for...' through 'Clearly, the forged images', which is not on this page. The page text also ends mid-sentence at 'PAA images with', but the extraction continues with 'good quality for training, which results in improved reconstruction results.', which is also not on the page. The extraction puts the figure image at the very end, although it sits at the top of the page, so its position contradicts the page. The caption, the 3.2 heading and the middle paragraphs otherwise match the page. The page shows '[?]' where the extraction has \\cite commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the text \"Then we fix the authentic image number ... increase the number of PAA images with good quality for training\". This is from the previous page. Only the final line, \"good quality for training, which results in improved reconstruction results.\", appears on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: \"larger than the authentic PAA dataset with only 202 images.\" and the whole \"It is worth noting that the PSNR and SSIM metrics in the table in Fig. 5 ...\" sentence. The page's last line is \"...is much\". The extra text comes from the next page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure (Optica4.png placeholder) is placed at the end, but on the page the figure sits at the top, above its caption. The caption also comes after the paragraph text in the extraction, although it precedes it on the page."
+        }
+      ],
+      "analysis": "The page opens with Fig. 4 (images and plots) and its caption. Below that, one line of the previous paragraph appears (\"good quality for training, which results in improved reconstruction results.\"), then section 3.3 and two paragraphs. The second paragraph ends mid-sentence at \"is much\". The extraction starts with a full paragraph (\"Then we fix the authentic image number ... PAA images with good quality\") whose text is not on this page apart from its last line. It also continues past the page's last line, adding \"larger than the authentic PAA dataset with only 202 images.\" and the whole \"It is worth noting that the PSNR and SSIM metrics ...\" sentence. Neither is visible on this page. The caption and the 3.3 section text otherwise match. The figure is placed at the end, though on the page it comes first, before the caption. That is acceptable as a graphic placeholder.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the previous page's text, from 'The scatter plot and table in Fig. 5(g) quantifies...' to '...is much larger than'. The page starts at 'larger than the authentic PAA dataset...'. This text is not on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's final visible words, 'Besides, the results of'. It adds text from the next page: 'the super-resolution model trained with forged images of human lips have a cleaner background... eliminates the imaging speed bottleneck of PAA.'"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder comes after all the text, while the caption comes first. On the page the figure is above the caption and the text."
+        }
+      ],
+      "analysis": "The page opens with the figure and its caption. The text then begins mid-sentence at 'larger than the authentic PAA dataset with only 202 images.' It runs through the 'Our experiment confirms...' paragraph, the 3.4 heading, and two paragraphs, and ends mid-sentence at 'Besides, the results of'. The extraction has the caption and the 3.4 section correctly. But it also contains a large block of text from the previous page: 'The scatter plot and table in Fig. 5(g) quantifies...' up to 'Additionally, the forged PAA dataset, comprising over 10,000 images after screening, is much larger than'. That block is not visible on this page. The extraction also continues past the page's last visible words, 'Besides, the results of', with text from the next page: 'the super-resolution model trained with forged images... PAA.' Both additions are spurious. The figure placeholder is placed after the text, while the page shows the figure before the caption. This is a minor float placement difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page ('To obtain low-resolution PAA images... Besides, the results of'). It appears to come from the previous page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Funding, Disclosures, Data Availability Statement and Code availability paragraphs at the bottom of the page are missing."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder comes after the Conclusion text, but on the page the figure sits above its caption and before the Conclusion heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text contains an unrendered '\\ref{fig6}' where the page shows 'Fig. 6', and a double space in 'This  verifies'."
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with 'the super-resolution model trained with forged images of human lips have a cleaner background...'. The extraction begins with a longer passage ('To obtain low-resolution PAA images... Besides, the results of') that is not on this page. The remainder of that paragraph, the caption and the Conclusion match the page. The figure placeholder is placed after all the text, although the figure sits above its caption. The extraction also omits the Funding, Disclosures, Data Availability Statement and Code availability paragraphs at the bottom of the page. It contains a raw '\\ref{fig6}' LaTeX artifact and a double space ('This  verifies').",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

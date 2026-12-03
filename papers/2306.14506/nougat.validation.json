@@ -1,0 +1,109 @@
+{
+  "markdown": "out/papers/2306.14506/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 3,
+    "wrong_text": 6,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with \"cted Shortfall dominates\", a text fragment that is not on this page. The page starts at \"from above each expectation in (1.2)\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation \"[28]\" on the page is rendered as \"[29]\" in the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The survey citation \"[15]\" on the page is rendered as \"[16]\" in the extraction."
+        }
+      ],
+      "analysis": "I compared the extraction with the page text. Most of it matches. There are three discrepancies. The extraction opens with \"cted Shortfall dominates\", which is not on the page. The page's first line begins \"from above each expectation in (1.2).\" The page cites \"[28]\" but the extraction has \"[29]\". The page cites the survey as \"[15]\" but the extraction has \"[16]\". The proposition items (a)–(e), the section heading and the final paragraph are faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "All reference numbers are shifted by one. The page shows [6]–[24], but the extraction labels them [7]–[25]."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray '.' appears at the very start of the extraction and is not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Umlauts are dropped in author names: Föllmer, Schönbucher, Krätschmer and Zähle appear as Follmer, Schonbucher, Kratschmer and Zahle."
+        }
+      ],
+      "analysis": "The page lists references [6] to [24]. The extraction has the same 19 entries, in the same order, but numbers them [7] to [25], so every label is off by one. The entry texts otherwise match, apart from the dropped diacritics. The extraction also begins with a stray '.' that is not on the page. Entry [6], Basel 1996, is labelled [7] in the extraction. The diacritics are lost in 'Föllmer' (written 'Follmer'), 'Schönbucher' (written 'Schonbucher'), 'Krätschmer' (written 'Kratschmer') and 'Zähle' (written 'Zahle'). The en-dashes in page ranges became hyphens, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference numbering is shifted by one: the page's [25]-[38] appear as [26]-[39] in the extraction. The extraction's labels do not match the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with an empty entry '[40]' that isn't on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Diacritics are lost in author names: Römisch appears as Romisch, Ruszczyński as Ruszczynski (twice), and Zălinescu as Zalinescu."
+        }
+      ],
+      "analysis": "The page lists references [25]-[38]. The extraction numbers them [26]-[40], so every label is off by one, and it adds an empty [40] entry that isn't on the page. Pflug & Ruszczynski's pages are 161-178 on the page but 161-178 vs extraction \"161-178\"? The extraction gives 161-178 as 161-178... Checking carefully, the extraction says 161-178 for [30]. The page says 161–178. These match. Wang & Zitikis's pages are 1413–1429 on the page and 1413-1429 in the extraction, which also match. The diacritics are dropped: Römisch is written \"Romisch\", Ruszczyński is written \"Ruszczynski\", and Zălinescu is written \"Zalinescu\". The extraction also has no entry [25] for Mao and Wang. It labels that entry [26].",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 3,
+    "not_extracted": 5
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

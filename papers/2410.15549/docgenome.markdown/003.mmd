@@ -1,0 +1,22 @@
+Leveraging the concept of dual process theory, we designed our approach to divide the overall function into two sub-functions: simple tasks, such as action generation, and complex tasks, like reasoning. Specifically, we utilize a VLM to serve as System 2, which is processed at a low frequency to handle reasoning and complex decision-making. In parallel, we employ a small robot policy to function as the short-term planning and motor control module, adapting the determined intention to the diverse sensory inputs.
+This modular design not only reduces redundant computations but also enables smoother and more natural robotic actions, thereby addressing the limitations of previous VLA approaches, which often suffer from slow processing times and discontinuous actions. By scheduling the intention module (System 2) to run less frequently over multiple time steps, we achieve improved computational efficiency without sacrificing performance. This hierarchical separation ensures that the simple, frequent tasks are managed efficiently, while the more complex and infrequent operations receive the necessary computational focus. 
+
+\section{Method: Dual Process VLA}
+
+\caption{\small Our Dual Process framework integrates the concepts of System 2 and System 1. The Large System 2 Model (L-Sys2) extracts latent features that encode both reasoning information related to user instructions and environmental context. These high-level representations guide the Small System 1 Model (S-Sys1) in generating fine-grained actions in real-time, leveraging various observations and the robot's states. }
+
+From the perspective of robotic actions, we have structured the models into System 1 and System 2 to improve the prediction of both logical and immediate actions as illustrated in Figure \ref{fig:overall_flow}. 
+The L-Sys2 is responsible for more complex, logical decision-making processes, while the S-Sys1 is designed to handle immediate responses. 
+We designed separate L-Sys2 and S-Sys1 models for accurate action inference for several key reasons.
+
+
+\begin{itemize}
+   \item[(1)] \textbf{Model size and real-time inference}: Modern VLA models, including VLMs ranging from 7B to over 50B parameters, are too large for real-time inference. These models require substantial computational resources, making on-device inference impractical.
+   \item[(2)] \textbf{Data requirements}: Large VLA models require vast amounts of data—such as trajectories from diverse environments and robots—to achieve precise action predictions. Training these models on extensive data is challenging and often demands expensive hardware, particularly GPUs, which increases complexity and resource consumption.
+   \item[(3)] \textbf{Fine control}: The separation of L-Sys2 and S-Sys1 allows for flexible, precise control. The S-Sys1 can process diverse observations and robot states, incorporating detailed inputs such as gripper images and multiple camera views, enabling accurate control. This approach reduces the computational burden, as VLMs are sensitive to the number of input tokens, which can grow significantly with an increasing number of images or larger image sizes, making it resource-intensive to process.
+   \item[(4)] \textbf{Model adaptability}: A major advantage of this separation is the rapid progress in VLMs. By isolating the L-Sys2, we can easily upgrade to newer models, immediately leveraging their advanced capabilities without altering the rest of the system.
+
+\end{itemize}
+
+	    \centering{\includegraphics[width=1.\textwidth]{./Figures/overall_flow_2.png}}  
+

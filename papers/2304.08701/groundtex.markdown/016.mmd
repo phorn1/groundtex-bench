@@ -1,0 +1,13 @@
+![](image)
+
+Figure 2: Artificial example: the efficiency between each local $D_{QQ}$ and $D_C$ under different $\bm\eta$ values: (a) $\rho=0$ (b) $\rho=0.3$.
+
+Table 2 reports the efficiency of $D_{QQ}$ compared with $D_L$, $D_G$, and $D_C$, respectively. The proposed QQ optimal design $D_{QQ}$ gains the best efficiency over the three alternative designs. It appears that the combined design $D_C$ has the second-best design efficiency.
+
+Table 2: Design efficiency between the proposed local design $D_{QQ}$ and three alternative designs.
+
+<table><tr><th>$\rho$</th><th>$\textrm{eff}(D_{QQ},D_{L}|\bm\eta)$</th><th>$\textrm{eff}(D_{QQ},D_{G}|\bm\eta)$</th><th>$\textrm{eff}(D_{QQ},D_{C}|\bm\eta)$</th></tr><tr><td>0</td><td>1.08</td><td>1.11</td><td>1.05</td></tr><tr><td>0.3</td><td>1.10</td><td>1.14</td><td>1.07</td></tr></table>
+
+Next, we focus on the comparison of $D_{QQ}$ with $D_C$ under different $\bm\eta$ values. We generate a maximin Latin hypercube design of $B=500$ runs (R package *lhs* by Carnell (2012)) for $\bm\eta$ with the lower and upper bounds specified earlier. For each of the $\bm\eta$ values, we construct a local QQ optimal design $D_{QQ}$ and the combined design $D_C$. Figure 2 shows the histogram of the $\textrm{eff}(D_{QQ}, D_C|\bm\eta)$ for different $\bm\eta$ value. All $\textrm{eff}(D_{QQ}, D_C|\bm\eta)$ values are larger than 1, indicating that the local QQ optimal design outperforms the combined design.
+
+Based on Algorithm 2, we accumulate frequencies of locally optimal designs and obtain the global $D$-optimal designs shown in Figure 3. Denote $d_{QQ}$ and $d_{C}$ are the proposed global optimal design for the QQ model and the global optimal combined design, respectively. The bar plots show the normalized frequencies for all the candidate points with the largest 22 frequencies colored blue. From Figure 3, for $d_{QQ}$, the points in the middle have much smaller frequencies than the other points. It is known that these points in the middle correspond to the points with $x_5=0$ in Table A1. Note that these points are only necessary for estimating the coefficient for $x_{5,q}$, whose variances are the smallest in the prior for $\bm\beta^{(i)}$’s based on the effects hierarchy principle. In contrast, such a pattern is not observed for points with $x_4=0$. The reason is that $x_4$ is a categorical variable and $x_4=-1, 0, 1$ are equally necessary to estimate the effects $x_{4,1}$ and $x_{4,2}$. For $d_C$, the points with the

@@ -1,0 +1,5371 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            74.7,
+            552.4,
+            118.9
+          ],
+          "content": [
+            "Consistency Regularisation for Unsupervised Domain Adaptation in Monocular Depth Estimation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            85.2,
+            137.0,
+            310.2,
+            173.0
+          ],
+          "content": [
+            "Amir El-Ghoussani Friedrich-Alexander-Universität Erlangen-Nürnberg amir.el-ghoussani@fau.de"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            426.3,
+            137.0,
+            541.2,
+            173.0
+          ],
+          "content": [
+            "Julia Hornauer Ulm University julia.hornauer@uni-ulm.de"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            85.2,
+            187.1,
+            187.5,
+            223.1
+          ],
+          "content": [
+            "Gustavo Carneiro University of Surrey g.carneiro@surrey.ac.uk"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            257.8,
+            187.1,
+            482.8,
+            223.1
+          ],
+          "content": [
+            "Vasileios Belagiannis Friedrich-Alexander-Universität Erlangen-Nürnberg vasileios.belagiannis@fau.de"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            115.1,
+            273.5,
+            514.7,
+            419.2
+          ],
+          "content": [
+            "In monocular depth estimation, unsupervised domain adaptation has recently been explored to relax the dependence on large annotated image-based depth datasets. However, this comes at the cost of training multiple models or requiring complex training protocols. We formulate unsupervised domain adaptation for monocular depth estimation as a consistency-based semi-supervised learning problem by assuming access only to the source domain ground truth labels. To this end, we introduce a pairwise loss function that regularises predictions on the source domain while enforcing perturbation consistency across multiple augmented views of the unlabelled target samples. Importantly, our approach is simple and effective, requiring only training of a single model in contrast to the prior work. In our experiments, we rely on the standard depth estimation benchmarks KITTI and NYUv2 to demonstrate state-of-the-art results compared to related approaches. Furthermore, we analyse the simplicity and effectiveness of our approach in a series of ablation studies. The code is available at https://github.com/AmirMaEl/SemiSupMDE."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            435.2,
+            161.1,
+            452.1
+          ],
+          "level": "section",
+          "content": [
+            "1 Introduction"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            460.6,
+            550.5,
+            540.5
+          ],
+          "content": [
+            "Monocular depth estimation plays an active role in computer vision with many applications such as 3D pose estimation, semantic segmentation, and 3D reconstruction. Obtaining accurate depth predictions from a single image, though, is an ill-posed problem, especially in complex indoor and outdoor scenes, due to the ambiguous nature of the inverse depth problem. While the standard supervised learning paradigm, using large annotated depth datasets, have achieved promising performance (Eigen et al., 2014; Laina et al., 2016; Agarwal & Arora, 2023), collecting such data requires extensive resources (Saxena et al., 2009; Gaidon et al., 2016; Handa et al., 2015)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            543.3,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "To relax the data annotation requirement, unsupervised learning approaches exploit geometric constraints between multiple views of a scene. For example, stereo-based methods leverage left-right consistency between rectified stereo image pairs to train without explicit depth supervision (Godard et al., 2017; Park & Park, 2022). Such methods require calibrated stereo cameras during both training and inference. Another line of work utilises temporal consistency in video sequences to derive implicit depth cues from camera motion (Zhou et al., 2017; Mahjourian et al., 2018; Zou et al., 2018). While these approaches do not require labelled training data, they are limited to scenarios where stereo imagery or video sequences are available. Furthermore, unsupervised learning methods struggle in situations involving occlusion and object motion (Wang et al., 2018; Sun et al., 2023). In contrast, semi-supervised learning methods utilise a subset of labelled images to directly supervise the model on the depth prediction task (Kuznietsov et al., 2017; Amiri et al., 2019). This guidance is stronger than the indirect cues from multi-view constraints alone in unsupervised learning. More importantly, semi-supervised approaches can leverage unlabelled data along with a limited amount of labelled data, even if stereo or video data is scarce or unavailable in the target domain. However, semi-supervised monocular depth estimation techniques often rely on labelled and unlabelled samples being drawn from the same underlying distribution (Kuznietsov et al., 2017). In practical domain adaptation scenarios, this assumption may not always hold since the labelled source and unlabelled target domains exhibit distribution shifts (Akada et al., 2022; Lopez-Rodriguez & Mikolajczyk, 2020)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            83.9,
+            81.9,
+            542.5,
+            212.5
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            119.1,
+            203.2,
+            543.5,
+            227.3
+          ],
+          "content": [
+            "Input KITTI images. Predictions after pretraining in ",
+            {
+              "label": "formula",
+              "bbox": [
+                358.2,
+                217.5,
+                371.4,
+                227.3
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            ".Predictions after proposed consistency-based training."
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            233.7,
+            550.5,
+            291.6
+          ],
+          "content": [
+            "Figure 1: Following pretraining on the source domain using CutMix (Yun et al., 2019) data augmentation, we observe that the resulting depth predictions show some fidelity but could benefit from further refinement in certain areas. Specifically, they appear overly fragmented or ”edgy” in localised regions (highlighted in the figure). Based on this observation we carefully design our consistency-based approach for domain adaptation in monocular depth estimation, to particularly smooth localised and fragmented regions."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            317.1,
+            550.5,
+            353.2
+          ],
+          "content": [
+            "To address this issue, recent approaches in monocular depth estimation have explored unsupervised domain adaptation which leverages available labelled source data together with unlabelled target domain images (Yen et al., 2022; Kundu et al., 2018; Zheng et al., 2018; Zhao et al., 2019; Lopez-Rodriguez & Mikolajczyk, 2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            356.0,
+            550.5,
+            512.6
+          ],
+          "content": [
+            "In particular, unsupervised domain adaptation techniques leverage labelled source data to guide prediction in unlabelled target domains by aligning representations across domains (Qiu & Yuille, 2016; Shrivastava et al., 2017). These are the key capabilities that we also aim to explore in this work. Existing domain adaptation approaches for monocular depth estimation mainly rely on self-supervised or unsupervised techniques using consistency-based (Zheng et al., 2018; Xie et al., 2016; Zhou et al., 2017) or geometry-based (Yen et al., 2022; Yin et al., 2018) losses. While consistency methods provide a general constraint using simple transformations, geometry models require additional metadata, e.g., camera intrinsics, that may be unavailable for new unlabelled target domains. Similarly, our approach also falls into the first category of consistency-based approaches. In contrast to prior consistency-based works that focused only on target-domain consistency regularisation, we incorporate supervised information by matching predictions on the target and source images simultaneously. Additionally, we employ consistency regularisation for the purpose of unsupervised domain adaptation by requiring target predictions to remain coherent when propagated through multiple augmentation streams. To our knowledge this represents the first application of a technique using both multi-stream target consistency and source-based regularisation for domain adaptive monocular depth estimation."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            515.4,
+            550.5,
+            628.1
+          ],
+          "content": [
+            "Furthermore, the existing domain adaptation approaches often involve complex multi-stage optimising various geometric and photometric losses modelling camera motion or stereo correspondences (Zou et al., 2018; Mahjourian et al., 2018), leading to optimisation challenges. For example, external models such as semantic segmentation models are used to enforce semantic consistency (Lopez-Rodriguez & Mikolajczyk, 2020) or 3D point cloud models (Yen et al., 2022) are employed for pseudo label generation, ultimately increasing dependencies. In contrast, we present an approach to train only the depth estimation model and require no additional trainable models, keeping the training procedure simple. Additionally, target and source data are typically optimised separately for the above methods without an explicit linking of predictions across domains. In comparison, we propose to simultaneously optimise the supervised source objective and the unsupervised target objective in a single training stage."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            631.0,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "In this work, we formulate the problem of unsupervised domain adaptation for monocular depth estimation as a consistency-based semi-supervised learning problem. We present a semi-supervised approach for training a single model by assuming access only to the labels of the source domain data. Initially, we conduct supervised pre-training using heavily augmented labelled source data to obtain preliminary depth predictions. Afterwards, depth maps predicted on unlabelled target domain data are used as pseudo-labels. Our approach is motivated by the fact that after the initial pre-training in the source domain, the depth predictions appear somewhat faithful but are still edgy and fragmented in certain areas (see Fig. 1). This suggests that additional refinement of object boundaries and detection of previously missing objects could improve the overall depth map quality. To that end, we introduce a pairwise loss term that regularises the predictions"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            80.6,
+            550.5,
+            149.5
+          ],
+          "content": [
+            "on the source domain to be consistent with the ground truth depth distribution in the source domain, while simultaneously enforcing multiple perturbation consistency during pseudo-labelling on the target domain. We assess the performance of our method in two standard domain adaptation benchmarks with indoor and outdoor datasets, where Virtual KITTI (Gaidon et al., 2016) / SceneNet (Handa et al., 2015) are the source domains and KITTI (Geiger et al., 2013) / NYU (Nathan Silberman & Fergus, 2012) are the corresponding target domains."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            152.3,
+            319.8,
+            166.4
+          ],
+          "content": [
+            "Our main contributions can be summarised as follows:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            102.3,
+            166.2,
+            550.5,
+            202.3
+          ],
+          "content": [
+            "• We present a semi-supervised approach for unsupervised domain adaptation by introducing a pairwise loss that regularises the predictions on the source domain, while simultaneously enforcing perturbation consistency across multiple augmented views of unlabelled target data."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            102.3,
+            199.1,
+            550.5,
+            235.1
+          ],
+          "content": [
+            "• Importantly, we do not require any additional trainable models, making the proposed method simple and effective. To the best of our knowledge, we are the first to develop domain adaptation by simultaneous optimisation using source and target data in one training stage."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            102.3,
+            232.0,
+            550.5,
+            268.0
+          ],
+          "content": [
+            "• In the extensive evaluation based on the standard depth estimation benchmarks KITTI (Geiger et al., 2013) and NYU (Nathan Silberman & Fergus, 2012), our proposed method demonstrates state-of-the-art performance in the domain adaptation task."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            282.4,
+            167.7,
+            299.2
+          ],
+          "level": "section",
+          "content": [
+            "2 Related Work"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            309.4,
+            229.9,
+            323.5
+          ],
+          "level": "subsection",
+          "content": [
+            "2.1 Monocular Depth Estimation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            330.7,
+            550.5,
+            596.9
+          ],
+          "content": [
+            "Monocular depth estimation consists of predicting the depth information of a scene from a single image. With the rapid development of deep neural networks, monocular depth estimation with the help of deep learning has been widely studied. Various supervised learning approaches have been proposed in recent years for monocular depth estimation. Eigen et al. (Eigen et al., 2014) propose a CNN-based approach to directly regress the depth. Liu et al. (Liu et al., 2016) propose utilising a fully-connected CRF as a post-processing step to refine monocular depth predictions. Other methods have extended the CNN-based network by changing the regression loss to a classification loss (Cao et al., 2016; Fu et al., 2018; Peng Wang et al., 2015; Yin et al., 2019; Bhat et al., 2021) or change the architecture of the depth estimation network entirely (Liu et al., 2023; Rudolph et al., 2022). In addition, a number of self-supervised techniques have been proposed to train monocular depth estimation models without relying on ground truth labels. GeoNet (Yin et al., 2018) enforces epipolar geometry consistency, and DF-Net (Zou et al., 2018) models rigid scene flow. SfMLearner (Zhou et al., 2017) explores photometric alignment. Godard et al. (2017) use stereo consistency between synchronised camera views for unsupervised monocular depth estimation. More recently, attention-based architectures have achieved new performance milestones in monocular depth estimation. DepthFormer adopted Vision Transformers for strong multi-scale representations (Lin et al., 2020). Similarly, DPT fused CNNs and self-attention in a hybrid network (Ranftl et al., 2021). Neural Window Fully Connected CRFs (Yuan et al., 2022) introduced CRF modelling in a neural window, leveraging pixel-level affinity and semantic connections to refine initial depth maps. Agarwal & Arora (2023) propose a novel architecture that utilises skip attention to refine pixel-level queries and improve depth predictions. While supervised learning approaches have achieved considerable success in monocular depth estimation tasks, acquiring large annotated depth datasets at scale remains challenging. Self-supervised methods provide an alternative, but traditional techniques depend on camera parameters and frame geometries, which often do not hold strictly in real-world settings. Furthermore, the lack of direct supervision signals hinders the ability of self-supervised models to fully leverage available visual cues."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            609.7,
+            278.7,
+            623.8
+          ],
+          "level": "subsection",
+          "content": [
+            "2.2 Domain adaptation for depth estimation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            631.0,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "Domain adaptation techniques leverage synthetic data as a labelled source domain and unlabelled real data as the target domain for monocular depth estimation (Chen et al., 2019; Kundu et al., 2018; Lopez-Rodriguez & Mikolajczyk, 2020; PNVR et al., 2020; Zhao et al., 2019; Zheng et al., 2018; Yen et al., 2022). Most prior approaches treat depth estimation as a regression task while relying on style- or image translation for pixel-level adaptation (Atapour Abarghouei & Breckon, 2018), adversarial learning for feature-level adaptation (Kundu et al., 2018; Hornauer et al., 2021), or a combination of both (Zheng et al., 2018; Zhao et al., 2019). For instance, AdaDepth (Kundu et al., 2018) aligns source and target distributions in features and predictions. ",
+            {
+              "label": "formula",
+              "bbox": [
+                184.9,
+                710.4,
+                213.9,
+                720.8
+              ],
+              "text": "T2Net",
+              "latex": "$T^2Net$"
+            },
+            " (Zheng et al., 2018) extends this idea by adopting both synthetic-to-real translation network and feature alignment in the task network. However, aligning features were found to"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            80.6,
+            550.5,
+            248.1
+          ],
+          "content": [
+            "be ineffective in outdoor datasets despite promising improvements observed when training on real stylised images (Zheng et al., 2018). 3D-PL (Yen et al., 2022) combines domain adaptation, pseudo-labelling and 3D-awareness to improve the depth estimation performance in a target domain. These methods leverage the geometric information present in depth maps to generate more accurate pseudo-labels. Other follow-up methods have explored bidirectional translation (real-to-synthetic and synthetic-to-real) and utilise depth consistency loss on the predictions between real and real-to-synthetic images (Zhao et al., 2019; Chen et al., 2021). GASDA (Zhao et al., 2019) incorporates additional information: it utilises stereo pairs to encourage geometry consistency and align stereo images for depth estimation. Similarly, SharinGAN (PNVR et al., 2020) maps domains to a shared space with geometry constraints. Moreover, DESC (Lopez-Rodriguez & Mikolajczyk, 2020) adopts segmentation for pseudo-labeling based on instance properties. Our approach to domain adaptation for depth estimation offers several advantages compared to existing methods. Specifically, our method provides direct pseudo-labels on real data in a simple and straightforward manner, without the need for any external information, such as semantic information (Lopez-Rodriguez & Mikolajczyk, 2020). Additionally we leverage labeled source data by simultaneously optimizing on target and source domain images."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            258.5,
+            210.0,
+            272.6
+          ],
+          "level": "subsection",
+          "content": [
+            "2.3 Semi-supervised learning"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            278.8,
+            550.5,
+            446.4
+          ],
+          "content": [
+            "There are two main methodologies used in semi-supervised learning, namely entropy minimisation and consistency regularisation. Entropy minimisation involves self-training on pseudo labels for unlabelled data. Conversely, consistency regularisation assumes predictions should remain stable under perturbations. Among the consistency regularisation methods, FixMatch (Sohn et al., 2020) proposes using strong perturbations for unlabelled images and supervising the training process with predictions from weakly perturbed images, combining the benefits of both approaches. Recent advancements like FlexMatch (Zhang et al., 2021) and FreeMatch (Wang et al., 2022) consider class-wise confidence thresholds. In Yang et al. (2023), UniMatch is proposed, which aims to improve the performance of semi-supervised semantic segmentation by incorporating extra information and imposing constraints on real images. Our work takes inspiration from these semi-supervised learning techniques that leverage consistency regularisation principles. However, these approaches have primarily focused on classification and segmentation tasks with discrete label spaces. As monocular depth estimation produces continuous-valued depth maps, it poses a regression problem rather than classification or segmentation. Inspired by FixMatch (Sohn et al., 2020), we propose a framework for semi-supervised monocular depth estimation. Specifically, we formulate depth prediction as regression and design augmentations and consistency losses suitable for continuous outputs."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            458.3,
+            136.7,
+            475.1
+          ],
+          "level": "section",
+          "content": [
+            "3 Method"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            483.7,
+            550.5,
+            554.4
+          ],
+          "content": [
+            "Let ",
+            {
+              "label": "formula",
+              "bbox": [
+                96.6,
+                488.0,
+                125.7,
+                496.9
+              ],
+              "text": "f(x;θ)",
+              "latex": "$f(\\mathbf{x};\\theta)$"
+            },
+            " denote a neural network parameterised by ",
+            {
+              "label": "formula",
+              "bbox": [
+                312.6,
+                488.0,
+                317.3,
+                496.9
+              ],
+              "text": "θ",
+              "latex": "$\\theta$"
+            },
+            " that maps the input image ",
+            {
+              "label": "formula",
+              "bbox": [
+                438.1,
+                485.3,
+                490.6,
+                496.9
+              ],
+              "text": "x∈Rh×w×3",
+              "latex": "$\\mathbf{x}\\in\\mathbb{R}^{h \\times w \\times3}$"
+            },
+            " to the depth prediction ",
+            {
+              "label": "formula",
+              "bbox": [
+                126.8,
+                498.0,
+                181.1,
+                509.6
+              ],
+              "text": "ˆy∈Rh×w×1",
+              "latex": "$\\hat{\\mathbf{y}} \\in\\mathbb{R}^{ h \\times w\\times1}$"
+            },
+            ". The depth estimation model ",
+            {
+              "label": "formula",
+              "bbox": [
+                319.5,
+                500.2,
+                336.0,
+                509.6
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " is trained on the source domain ",
+            {
+              "label": "formula",
+              "bbox": [
+                484.2,
+                500.7,
+                497.4,
+                510.5
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            " containing images ",
+            {
+              "label": "formula",
+              "bbox": [
+                111.5,
+                511.7,
+                121.3,
+                521.5
+              ],
+              "text": "xs",
+              "latex": "$\\mathbf{x}_s$"
+            },
+            " with corresponding ground truth depth maps ",
+            {
+              "label": "formula",
+              "bbox": [
+                322.9,
+                511.7,
+                332.9,
+                522.4
+              ],
+              "text": "ys",
+              "latex": "$\\mathbf{y}_s$"
+            },
+            ", and the target domain ",
+            {
+              "label": "formula",
+              "bbox": [
+                438.7,
+                511.7,
+                451.7,
+                521.5
+              ],
+              "text": "DT",
+              "latex": "$D_T$"
+            },
+            " of images ",
+            {
+              "label": "formula",
+              "bbox": [
+                499.3,
+                511.7,
+                510.0,
+                521.5
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            " without accompanying depth labels. Directly optimising ",
+            {
+              "label": "formula",
+              "bbox": [
+                291.1,
+                522.1,
+                307.6,
+                531.5
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " based solely on supervised losses in the source domain ",
+            {
+              "label": "formula",
+              "bbox": [
+                79.2,
+                533.6,
+                92.3,
+                543.4
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            " would lead to degraded performance when applied to the unlabelled target domain ",
+            {
+              "label": "formula",
+              "bbox": [
+                469.9,
+                533.6,
+                482.9,
+                543.4
+              ],
+              "text": "DT",
+              "latex": "$D_T$"
+            },
+            ", owing to the domain gap between the source and the target data distributions."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            557.2,
+            550.5,
+            637.1
+          ],
+          "content": [
+            "To address this issue, we propose a semi-supervised learning approach that facilitates direct supervision on the target image ",
+            {
+              "label": "formula",
+              "bbox": [
+                156.1,
+                572.5,
+                166.9,
+                582.2
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            ", thereby effectively reducing the domain gap. Initially, we train the depth prediction model ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.7,
+                582.9,
+                125.2,
+                592.3
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " using source domain data. After this pre-training, we train our model by enforcing perturbation consistency across augmented views in ",
+            {
+              "label": "formula",
+              "bbox": [
+                255.9,
+                594.4,
+                268.8,
+                604.1
+              ],
+              "text": "DT",
+              "latex": "$D_T$"
+            },
+            " while also optimising on supervised source data using a new pairwise loss. Critically, we simultaneously apply both loss terms during training, allowing source supervision to guide pseudo-label refinement while the proposed consistency across target perturbations induces adaptation."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            646.1,
+            550.5,
+            704.1
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                646.1,
+                136.5,
+                660.2
+              ],
+              "level": "paragraph",
+              "content": [
+                "Preliminaries"
+              ]
+            },
+            " We derive inspiration by FixMatch (Sohn et al., 2020) in which each unlabelled sample undergoes simultaneous perturbations by two operators: a weak perturbation such as cropping and a strong perturbation like colour jittering. Weak perturbations are generally augmentations, that minimally alter the scene content, while strong perturbations introduce more distortion and artefacts. The overall objective function is a combination of supervised loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                272.4,
+                692.0,
+                283.0,
+                703.1
+              ],
+              "text": "Ls",
+              "latex": "$\\mathcal{L}^s$"
+            },
+            " and unsupervised loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                385.1,
+                692.0,
+                396.6,
+                703.1
+              ],
+              "text": "Lu",
+              "latex": "$\\mathcal{L}^u$"
+            },
+            ", given by:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            277.9,
+            709.4,
+            547.2,
+            731.8
+          ],
+          "latex": "$$\\mathcal{L} = \\frac{1}{2}(\\mathcal{L}^s + \\mathcal{L}^u)$$"
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            81.5,
+            81.9,
+            544.9,
+            257.5
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            267.2,
+            550.5,
+            358.0
+          ],
+          "content": [
+            "Figure 2: Overview of the approach. Initially, we sample two independent source domain images ",
+            {
+              "label": "formula",
+              "bbox": [
+                492.9,
+                271.5,
+                509.1,
+                281.2
+              ],
+              "text": "xs,1",
+              "latex": "$\\mathbf{x}_{s,1}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                530.6,
+                271.5,
+                546.7,
+                281.2
+              ],
+              "text": "xs,2",
+              "latex": "$\\mathbf{x}_{s,2}$"
+            },
+            " along with one target domain image ",
+            {
+              "label": "formula",
+              "bbox": [
+                236.4,
+                282.4,
+                247.2,
+                292.2
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            ". This target domain image is then fed into two perturbation streams, in which independent augmentations are applied to the target image, denoted as ",
+            {
+              "label": "formula",
+              "bbox": [
+                444.2,
+                293.3,
+                461.3,
+                303.2
+              ],
+              "text": "˜xu,1",
+              "latex": "$\\Tilde{\\mathbf{x}}_{u,1}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                486.2,
+                293.3,
+                503.3,
+                303.2
+              ],
+              "text": "˜xu,2",
+              "latex": "$\\Tilde{\\mathbf{x}}_{u,2}$"
+            },
+            ". In total five samples are concatenated and fed into the depth estimation model ",
+            {
+              "label": "formula",
+              "bbox": [
+                400.3,
+                303.8,
+                416.8,
+                313.2
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            ". Afterwards, the predictions are chunked back into their initial shapes. The loss on the supervised domain is computed by enforcing consistency between the sum of predictions and the sum of the two ground truth samples. Finally, the unsupervised loss is calculated by enforcing consistency between generated perturbations. Yellow and blue colors correspond to the supervised source and the unsupervised target domain, respectively."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            373.2,
+            550.5,
+            409.2
+          ],
+          "content": [
+            "Typically the supervised term ",
+            {
+              "label": "formula",
+              "bbox": [
+                213.0,
+                377.0,
+                223.6,
+                387.3
+              ],
+              "text": "Ls",
+              "latex": "$\\mathcal{L}_s$"
+            },
+            " is a cross-entropy loss between the model predictions and the labels. The unsupervised loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                158.2,
+                387.9,
+                169.7,
+                398.2
+              ],
+              "text": "Lu",
+              "latex": "$\\mathcal{L}_u$"
+            },
+            " serves to regularise the prediction of the sample under strong perturbations to be the same as that under weak perturbations."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            412.1,
+            453.4,
+            426.2
+          ],
+          "content": [
+            "Based on Eq. 1, we present a formulation for the monocular depth estimation setting."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            429.0,
+            550.5,
+            465.0
+          ],
+          "content": [
+            "We propose to replace the supervised loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                269.8,
+                431.0,
+                280.4,
+                442.2
+              ],
+              "text": "Ls",
+              "latex": "$\\mathcal{L}^s$"
+            },
+            " with a pairwise loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                377.0,
+                431.0,
+                389.5,
+                444.0
+              ],
+              "text": "LsΣ",
+              "latex": "$\\mathcal{L}_{\\Sigma}^s$"
+            },
+            ", applied to source domain samples in ",
+            {
+              "label": "formula",
+              "bbox": [
+                91.4,
+                444.3,
+                104.5,
+                454.0
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            ", while also extending ",
+            {
+              "label": "formula",
+              "bbox": [
+                205.5,
+                442.0,
+                217.0,
+                453.1
+              ],
+              "text": "Lu",
+              "latex": "$\\mathcal{L}^u$"
+            },
+            " with perturbation consistency across three augmented views in the target domain ",
+            {
+              "label": "formula",
+              "bbox": [
+                114.6,
+                455.2,
+                127.6,
+                465.0
+              ],
+              "text": "DT",
+              "latex": "$D_T$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            475.0,
+            210.1,
+            489.1
+          ],
+          "level": "subsection",
+          "content": [
+            "3.1 Perturbation consistency"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            495.4,
+            550.5,
+            575.3
+          ],
+          "content": [
+            "We seek to minimise the differences between predictions on augmented versions of the same input image. Due to the unsupervised domain adaptation setting where no depth annotation for the target domain is available, we rely on enforcing consistency between multi-stream perturbed image predictions in the target domain. For each input sample, we apply the RandAugment (Cubuk et al., 2019) algorithm to generate multiple perturbed views, or ”streams”, of the data. Each augmentation chain is applied independently to a target sample ",
+            {
+              "label": "formula",
+              "bbox": [
+                140.2,
+                554.5,
+                151.0,
+                564.3
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            " to produce uniquely transformed versions of the input. In total, we generate two augmented versions of the image, in addition to the initial unlabelled target domain image ",
+            {
+              "label": "formula",
+              "bbox": [
+                427.5,
+                565.5,
+                438.3,
+                575.2
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            264.8,
+            575.8,
+            547.2,
+            589.9
+          ],
+          "latex": "$$\\tilde{\\mathbf{x}}_{u,1} = RA_{Depth,1}(\\mathbf{x}_u),$$"
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            264.8,
+            590.5,
+            547.2,
+            604.6
+          ],
+          "latex": "$$\\tilde{\\mathbf{x}}_{u,2} = RA_{Depth,2}(\\mathbf{x}_u),$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            603.4,
+            550.5,
+            650.4
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.8,
+                607.8,
+                152.5,
+                617.5
+              ],
+              "text": "RADepth,1",
+              "latex": "$RA_{Depth,1}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                177.3,
+                607.8,
+                221.1,
+                617.5
+              ],
+              "text": "RADepth,2",
+              "latex": "$RA_{Depth,2}$"
+            },
+            " represent independent RandAugment operations. The multi-stream perturbed images ",
+            {
+              "label": "formula",
+              "bbox": [
+                143.0,
+                618.6,
+                160.1,
+                628.5
+              ],
+              "text": "˜xu,1",
+              "latex": "$\\tilde{\\mathbf{x}}_{u,1}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                182.0,
+                618.6,
+                199.1,
+                628.5
+              ],
+              "text": "˜xu,2",
+              "latex": "$\\tilde{\\mathbf{x}}_{u,2}$"
+            },
+            " along with an initial sample ",
+            {
+              "label": "formula",
+              "bbox": [
+                324.1,
+                618.7,
+                334.9,
+                628.5
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            " are then fed through the depth estimation model ",
+            {
+              "label": "formula",
+              "bbox": [
+                79.2,
+                629.1,
+                95.7,
+                638.5
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " to obtain three predicted depth maps. All three depth predictions should be consistent; therefore, we compute the ",
+            {
+              "label": "formula",
+              "bbox": [
+                136.8,
+                640.1,
+                147.6,
+                650.4
+              ],
+              "text": "L1",
+              "latex": "$\\mathcal{L}_1$"
+            },
+            " loss between the predicted depth maps to enforce consistency:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            186.9,
+            655.2,
+            439.5,
+            685.6
+          ],
+          "latex": "$$\\begin{aligned}\\mathcal{L}_{cons}^u = \\sum_{i=1}^N \\lVert f(\\mathbf{x}_{u,i}) - f(\\tilde{\\mathbf{x}}_{u,1,i})\\rVert_1 + \\lVert f(\\mathbf{x}_{u,i})- f(\\tilde{\\mathbf{x}}_{u,2,i})\\rVert_1,\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            685.8,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.0,
+                690.1,
+                116.0,
+                698.9
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            " is the batch size. We empirically observed that two augmented versions of each unlabelled sample provided the best trade-off between boosting performance via view redundancy and managing memory costs. Moreover, prior work on semi-supervised learning has shown that generating multiple perturbed views of unlabelled data strengthens consistency regularisation (Berthelot et al., 2019; Caron et al., 2020)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            80.6,
+            157.3,
+            94.7
+          ],
+          "level": "subsection",
+          "content": [
+            "3.2 Pairwise loss"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            101.0,
+            550.5,
+            180.8
+          ],
+          "content": [
+            "While the unsupervised perturbation consistency adapts the model to the target domain without source supervision, there is no way to directly assess the quality and accuracy of pseudo-labels ",
+            {
+              "label": "formula",
+              "bbox": [
+                467.0,
+                116.1,
+                527.6,
+                126.0
+              ],
+              "text": "f(xu),f(˜xu,1)",
+              "latex": "$f(\\mathbf{x}_u), f(\\Tilde{\\mathbf{x}}_{u,1})$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                79.2,
+                127.1,
+                110.5,
+                137.0
+              ],
+              "text": "f(˜xu,2)",
+              "latex": "$f(\\Tilde{\\mathbf{x}}_{u,2})$"
+            },
+            ". Errors can accumulate during training as the network learns potentially incorrect target predictions. For that reason, we regularise the training process, leveraging a pairwise loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                418.8,
+                135.9,
+                431.4,
+                148.9
+              ],
+              "text": "LsΣ",
+              "latex": "$\\mathcal{L}^s_{\\Sigma}$"
+            },
+            " in the source domain ",
+            {
+              "label": "formula",
+              "bbox": [
+                530.4,
+                138.2,
+                543.6,
+                147.9
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            ". Specifically, for each source domain batch we sample image pairs ",
+            {
+              "label": "formula",
+              "bbox": [
+                364.8,
+                149.1,
+                410.3,
+                158.9
+              ],
+              "text": "(xs,1,xs,2)",
+              "latex": "$(\\mathbf{x}_{s,1},\\mathbf{x}_{s,2})$"
+            },
+            " along with their corresponding depth annotations ",
+            {
+              "label": "formula",
+              "bbox": [
+                161.4,
+                160.1,
+                207.2,
+                170.8
+              ],
+              "text": "(ys,1,ys,2)",
+              "latex": "$(\\mathbf{y}_{s,1},\\mathbf{y}_{s,2})$"
+            },
+            ", and then compute the ",
+            {
+              "label": "formula",
+              "bbox": [
+                312.0,
+                159.5,
+                322.9,
+                169.8
+              ],
+              "text": "L1",
+              "latex": "$\\mathcal{L}_1$"
+            },
+            " distance between the sum of predictions and labels over a batch of size ",
+            {
+              "label": "formula",
+              "bbox": [
+                166.4,
+                171.0,
+                174.4,
+                179.9
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            245.6,
+            177.7,
+            547.2,
+            192.7
+          ],
+          "latex": "$$\\hat{\\mathbf{y}}_{s,1} = f(\\mathbf{x}_{s,1}),\\quad\\hat{\\mathbf{y}}_{s,2} = f(\\mathbf{x}_{s,2})$$"
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            274.4,
+            193.2,
+            547.2,
+            208.3
+          ],
+          "latex": "$$\\hat{\\mathbf{y}}_{\\Sigma,s} = \\hat{\\mathbf{y}}_{s,1} + \\hat{\\mathbf{y}}_{s,2}$$"
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            274.4,
+            208.8,
+            547.2,
+            223.8
+          ],
+          "latex": "$$\\mathbf{y}_{\\Sigma,s} = \\mathbf{y}_{s,1}+\\mathbf{y}_{s,2}$$"
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            253.1,
+            229.1,
+            547.2,
+            259.5
+          ],
+          "latex": "$$\\mathcal{L}_{\\Sigma}^s = \\sum_{i=1}^N||\\mathbf{y}_{\\Sigma,s,i} - \\hat{\\mathbf{y}}_{\\Sigma,s,i}||_1.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            265.3,
+            550.5,
+            312.3
+          ],
+          "content": [
+            "A key observation from our experiments is that the proposed pairwise source regularisation approach from the source domain labels requires using an extremely low learning rate for stable optimisation. Since already seen images are combined in new configurations during each summation, essentially, this approach ends up augmenting the training data online."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            322.6,
+            201.4,
+            336.7
+          ],
+          "level": "subsection",
+          "content": [
+            "3.3 Complete loss function"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            343.0,
+            550.5,
+            379.0
+          ],
+          "content": [
+            "In total, we propose a loss formulation that combines the multiple perturbation consistency constraints imposed on unlabelled target samples with the proposed summation-based pairwise loss computed on the labelled source samples. It is given by:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            239.0,
+            386.0,
+            547.2,
+            416.4
+          ],
+          "latex": "$$\\mathcal{L}_{total} = \\frac{1}{2}\\sum_i^{N}({\\mathcal{L}^s_{\\Sigma,i} + \\mathcal{L}^u_{cons,i})\\Big|_{r=2}}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            419.7,
+            550.5,
+            491.3
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                107.6,
+                424.0,
+                115.6,
+                432.9
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            " denotes the batch size. Additionally, we introduce the batch ratio hyperparameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                477.8,
+                421.0,
+                545.5,
+                436.4
+              ],
+              "text": "r=nsupervisednunsupervised",
+              "latex": "$r=\\frac{n_{supervised}}{n_{unsupervised}}$"
+            },
+            " to balance the amount of supervised vs. unsupervised training data. A ratio parameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                455.5,
+                437.6,
+                460.5,
+                446.5
+              ],
+              "text": "2",
+              "latex": "$2$"
+            },
+            " indicates that twice as many supervised as unsupervised samples were used during one forward pass (an exact calculation of the total amount of samples in one forward pass with ",
+            {
+              "label": "formula",
+              "bbox": [
+                300.7,
+                459.6,
+                333.8,
+                468.4
+              ],
+              "text": "N=12",
+              "latex": "$N=12$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                356.9,
+                459.6,
+                380.7,
+                468.4
+              ],
+              "text": "r=2",
+              "latex": "$r=2$"
+            },
+            " is shown in the appendix, in Eq. 15). An ablation (see Table 4, in Sec. 4.3) examines various ",
+            {
+              "label": "formula",
+              "bbox": [
+                327.8,
+                470.5,
+                332.3,
+                479.4
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            " values, revealing a static value of 2 outperforms other schemes."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            501.6,
+            181.8,
+            515.7
+          ],
+          "level": "subsection",
+          "content": [
+            "3.4 Model Pretraining"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            522.0,
+            550.5,
+            634.7
+          ],
+          "content": [
+            "During model pre-training, images from one single batch are mixed with one another using CutMix (Yun et al., 2019) augmentations. This prevents the depth estimation model from relying too heavily on local image details, as it forces the model to consider information from different regions. We apply CutMix to all source samples ",
+            {
+              "label": "formula",
+              "bbox": [
+                147.3,
+                559.2,
+                157.1,
+                568.9
+              ],
+              "text": "xs",
+              "latex": "$\\mathbf{x}_s$"
+            },
+            " and their corresponding annotations ",
+            {
+              "label": "formula",
+              "bbox": [
+                323.6,
+                559.2,
+                333.6,
+                569.9
+              ],
+              "text": "ys",
+              "latex": "$\\mathbf{y}_s$"
+            },
+            " during pretraining. CutMix randomly combines two different images by cutting out a random patch from one image and replacing it with the same-sized patch from another image. The corresponding ground truth labels are also mixed in proportion to the area of the patches, defined by a hyperparameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                283.2,
+                592.1,
+                289.6,
+                600.9
+              ],
+              "text": "α",
+              "latex": "$\\alpha$"
+            },
+            ". Fig. 3 illustrates this procedure for the virtual KITTI source dataset (Gaidon et al., 2016). We then compute the ",
+            {
+              "label": "formula",
+              "bbox": [
+                341.8,
+                602.5,
+                352.6,
+                612.8
+              ],
+              "text": "L1",
+              "latex": "$\\mathcal{L}_1$"
+            },
+            "-distance between depth predictions of these augmented samples ",
+            {
+              "label": "formula",
+              "bbox": [
+                168.0,
+                613.8,
+                190.8,
+                623.7
+              ],
+              "text": "˜xcm,s",
+              "latex": "$\\tilde{\\mathbf{x}}_{cm,s}$"
+            },
+            " and their corresponding ground truth depth annotation ",
+            {
+              "label": "formula",
+              "bbox": [
+                444.5,
+                613.8,
+                467.4,
+                624.7
+              ],
+              "text": "˜ycm,s",
+              "latex": "$\\tilde{\\mathbf{y}}_{cm,s}$"
+            },
+            " over the batch of size ",
+            {
+              "label": "formula",
+              "bbox": [
+                98.1,
+                624.9,
+                106.1,
+                633.8
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            242.3,
+            633.9,
+            547.2,
+            664.3
+          ],
+          "latex": "$$\\mathcal{L}^s = \\sum_{i=1}^N ||f(\\tilde{\\mathbf{x}}_{cm,s,i}) - \\tilde{\\mathbf{y}}_{cm,s,i}||_1.$$"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            671.3,
+            161.3,
+            688.1
+          ],
+          "level": "section",
+          "content": [
+            "4 Experiments"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            696.7,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "We assess our method on two challenging benchmarks, one indoors and one outdoors. Afterwards, we conduct detailed ablation studies on each benchmark to analyse the importance of the different components in our approach."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            83.9,
+            81.9,
+            542.5,
+            147.9
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            183.9,
+            156.0,
+            455.9,
+            166.7
+          ],
+          "content": [
+            {
+              "label": "formula",
+              "bbox": [
+                183.9,
+                156.0,
+                206.7,
+                165.7
+              ],
+              "text": "xcm,s",
+              "latex": "$\\mathbf{x}_{cm,s}$"
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                432.9,
+                156.0,
+                455.9,
+                166.7
+              ],
+              "text": "ycm,s",
+              "latex": "$\\mathbf{y}_{cm,s}$"
+            }
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            173.4,
+            550.5,
+            209.5
+          ],
+          "content": [
+            "Figure 3: CutMix augmented input images ",
+            {
+              "label": "formula",
+              "bbox": [
+                280.2,
+                177.7,
+                303.0,
+                187.5
+              ],
+              "text": "xcm,s",
+              "latex": "$\\mathbf{x}_{cm,s}$"
+            },
+            " in the source domain along with their corresponding augmented ground truth depth annotation ",
+            {
+              "label": "formula",
+              "bbox": [
+                274.1,
+                188.7,
+                297.1,
+                199.4
+              ],
+              "text": "ycm,s",
+              "latex": "$\\mathbf{y}_{cm,s}$"
+            },
+            ". We choose ",
+            {
+              "label": "formula",
+              "bbox": [
+                359.4,
+                188.7,
+                395.7,
+                197.5
+              ],
+              "text": "α=0.5",
+              "latex": "$\\alpha= 0.5$"
+            },
+            ", controlling the patch size of the CutMix augmentation."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            226.7,
+            139.5,
+            240.8
+          ],
+          "level": "subsection",
+          "content": [
+            "4.1 Datasets"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            247.1,
+            550.5,
+            337.9
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                247.1,
+                116.1,
+                261.2
+              ],
+              "level": "paragraph",
+              "content": [
+                "Outdoor"
+              ]
+            },
+            " We utilise the virtual KITTI (vKITTI) (Gaidon et al., 2016) dataset, with 21,260 synthetic image-depth pairs as our labeled source domain, and the real KITTI dataset (Geiger et al., 2013), containing 22,600 images as the unlabeled target domain. As vKITTI and KITTI contain outdoor street scenes, we preprocessed both and clip maximum depth values to 80 m to ensure consistency when applying our approach during training, similar to (Zheng et al., 2018). Following prior works (Zheng et al., 2018; Yen et al., 2022; Zhao et al., 2019), we evaluate the performance on the Eigen test split (Eigen et al., 2014). For the final test evaluation, we use the Garg crop (Garg et al., 2016) and clamp the ground truth depth to 50 m and 80 m following prior work (Yen et al., 2022)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            347.0,
+            550.5,
+            437.9
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                347.0,
+                108.0,
+                361.1
+              ],
+              "level": "paragraph",
+              "content": [
+                "Indoor"
+              ]
+            },
+            " For our second experiment, we employ the large-scale SceneNet synthetic dataset (Handa et al., 2015) as the source and evaluated the real-world NYUv2 (Nathan Silberman & Fergus, 2012) indoor dataset as the target domain. Additionally, we apply a filtering procedure to the SceneNet dataset to better match the characteristics of NYUv2. Specifically, we aim to resemble the depth distribution of NYUv2, as SceneNet is considerably larger. After filtering, our source SceneNet set contains 4,737 samples. We combine this filtered SceneNet set with a randomly selected subset of 5,000 samples from the raw NYUv2 data as our target domain samples. By selecting a target domain subset of similar size to our source domain set, we aim to keep the ratio of unsupervised to supervised samples close to ",
+            {
+              "label": "formula",
+              "bbox": [
+                360.5,
+                428.0,
+                378.8,
+                436.9
+              ],
+              "text": "1:1",
+              "latex": "$1:1$"
+            },
+            " during training."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            440.7,
+            550.5,
+            487.7
+          ],
+          "content": [
+            "Given these datasets capture indoor room layouts and objects, significantly shorter maximum depths are present. Therefore, we clip the maximum depth to 8 m for this indoor adaptation problem, following prior work (Zheng et al., 2018). Our final evaluation is then performed on the Eigen split (Eigen et al., 2014) of the NYU depth data, clipped to 8 m."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            496.8,
+            550.5,
+            565.7
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                496.8,
+                180.3,
+                510.9
+              ],
+              "level": "paragraph",
+              "content": [
+                "Implementation details"
+              ]
+            },
+            " We adopt a U-Net like (Ronneberger et al., 2015) architecture similar to Zheng et al. (2018) as our depth prediction model ",
+            {
+              "label": "formula",
+              "bbox": [
+                267.6,
+                511.5,
+                284.0,
+                520.9
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            ". The model is trained on an NVIDIA GTX 6000 GPU using the Adam optimizer (Kingma & Ba, 2014), pretraining is done with a learning rate of ",
+            {
+              "label": "formula",
+              "bbox": [
+                449.7,
+                521.1,
+                482.2,
+                531.9
+              ],
+              "text": "4∗10−3",
+              "latex": "$4 * 10^{-3}$"
+            },
+            " for ",
+            {
+              "label": "formula",
+              "bbox": [
+                500.3,
+                523.0,
+                515.3,
+                531.9
+              ],
+              "text": "250",
+              "latex": "$250$"
+            },
+            " epochs while our domain adaptation is applied at learning rate of ",
+            {
+              "label": "formula",
+              "bbox": [
+                336.4,
+                532.1,
+                371.0,
+                542.8
+              ],
+              "text": "4∗10−8",
+              "latex": "$4*10^{-8}$"
+            },
+            " for ",
+            {
+              "label": "formula",
+              "bbox": [
+                390.2,
+                534.0,
+                400.1,
+                542.8
+              ],
+              "text": "10",
+              "latex": "$10$"
+            },
+            " epoch with a linear decay after 4 epochs. In total pretraining takes about six hours for the outdoor benchmarks and about one hour for the indoor benchmarks."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            574.8,
+            550.5,
+            643.7
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                574.8,
+                161.5,
+                589.0
+              ],
+              "level": "paragraph",
+              "content": [
+                "Evaluation metrics"
+              ]
+            },
+            " Consistent with previous research (Yen et al., 2022; Zheng et al., 2018; Kundu et al., 2018; Zhao et al., 2019), we assess unsupervised domain adaptation for monocular depth prediction. To evaluate the adapted depth estimation model, we utilize common metrics, including absolute relative error (AbsRel), root mean squared error (RMSE), squared relative error (SqRel), logarithm of root mean squared error (RMSE Log), and accuracy under different threshold values (",
+            {
+              "label": "formula",
+              "bbox": [
+                367.7,
+                623.0,
+                380.2,
+                631.8
+              ],
+              "text": "A1",
+              "latex": "$A1$"
+            },
+            " at threshold ",
+            {
+              "label": "formula",
+              "bbox": [
+                438.3,
+                623.0,
+                474.1,
+                631.8
+              ],
+              "text": "δ<1.25",
+              "latex": "$\\delta< 1.25$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                479.8,
+                623.0,
+                492.3,
+                631.8
+              ],
+              "text": "A2",
+              "latex": "$A2$"
+            },
+            " at ",
+            {
+              "label": "formula",
+              "bbox": [
+                506.9,
+                621.4,
+                546.7,
+                631.8
+              ],
+              "text": "δ<1.252",
+              "latex": "$\\delta< 1.25^2$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                98.6,
+                633.9,
+                111.0,
+                642.8
+              ],
+              "text": "A3",
+              "latex": "$A3$"
+            },
+            " at ",
+            {
+              "label": "formula",
+              "bbox": [
+                126.5,
+                632.4,
+                166.3,
+                642.8
+              ],
+              "text": "δ<1.253",
+              "latex": "$\\delta<1.25^3$"
+            },
+            ")."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            652.9,
+            550.5,
+            732.8
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                652.9,
+                205.2,
+                667.0
+              ],
+              "level": "paragraph",
+              "content": [
+                "Comparison to Related Work"
+              ]
+            },
+            " For a fair evaluation, we compare to prior work using analogous experimental protocols. Specifically, we benchmark against fully-supervised methods training on single domains (Eigen et al., 2014; Liu et al., 2016). We also compare to baselines trained on separate source/target distributions without adaptation. Critically, we evaluate against prominent unsupervised domain adaptation methods (Kundu et al., 2018; Zheng et al., 2018; Yen et al., 2022) which similarly utilise unlabelled target data through depth completion or translation. These prior works employ architectures and datasets matching our setup, allowing an effective and fair assessment of our approach. The works of SharingGAN (PNVR et al.,"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            80.6,
+            550.5,
+            116.6
+          ],
+          "content": [
+            "2020) and GASDA (Zhao et al., 2019) report results when leveraging stereo imagery under the assumption that epipolar geometry constraints can be imposed. Consequently we do not compare our approaches to theirs."
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            130.4,
+            550.5,
+            166.5
+          ],
+          "content": [
+            "Table 1: Results on the KITTI Eigen split (80m cap) for single image depth estimation methods. The column ’supervised’ determines whether an approach has been trained with target image ground truth samples. ’K’ refers to KITTI, ’S’ to the vKITTI and ’CS’ to Cityscapes data. ’DA’ refers to domain adaptation approaches."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            85.2,
+            163.9,
+            558.6,
+            277.4
+          ],
+          "latex": "\\begin{tabular}{cccccccccccccc}\n\\hline\nMethod & Supervised & Dataset & AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$\n & RMSE log$\\downarrow$ & A1$\\uparrow$&A2$\\uparrow$&A3$\\uparrow$ \\\\\n \\hline\n \\cite{eigen_depth_2014} & Yes & K & 0.203 & 1.548 & 6.307 & 0.282 & 0.702 & 0.890 & 0.958 \\\\\n\\cite{liuLearningDepthSingle2016} & Yes & K  & 0.202 & 1.614 & 6.523 & 0.275 & 0.678 & 0.895 & 0.965 \\\\\n\\cite{zhou2017unsupervised} & No & K  & 0.208 & 1.768 & 6.856 & 0.283 & 0.678 & 0.885 & 0.957 \\\\\n\\cite{zhou2017unsupervised} & No & K+CS & 0.198 & 1.836 & 6.565 & 0.275 & 0.718 & 0.901 & 0.960 \\\\\n\\hline\nAll synthetic & No & S  & 0.253 & 2.303 & 6.953 & 0.328 & 0.635 & 0.856 & 0.937 \\\\\nAll real & No & K  & 0.158 & 1.151 & 5.285 & 0.238 & 0.811 & 0.934 & 0.970 \\\\\n\\hline\n\\cite{kundu_adadepth_2018} & No & K+S(DA)  & 0.214 & 1.932 & 7.157 & 0.295 & 0.665 & 0.882 & 0.950 \\\\\n\\cite{zheng_t2net_2018} & No & K+S(DA)  & 0.182 & 1.611 & 6.216 & 0.265 & 0.749 & 0.898 & 0.959 \\\\\n\\cite{yen_3d-pl_2022} & No & K+S(DA) & 0.169 & 1.371 & 6.037 & 0.256 & 0.759 & 0.904 & \\textbf{0.961} \\\\\nOurs & No & K+S(DA) & \\textbf{0.168} & \\textbf{1.347} & \\textbf{6.002} & \\textbf{0.254} & \\textbf{0.769} & \\textbf{0.907} & \\textbf{0.961}\\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Supervised</th><th>Dataset</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log$\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th></tr><tr><td>Eigen et al. (2014)</td><td>Yes</td><td>K</td><td>0.203</td><td>1.548</td><td>6.307</td><td>0.282</td><td>0.702</td><td>0.890</td><td>0.958</td></tr><tr><td>Liu et al. (2016)</td><td>Yes</td><td>K</td><td>0.202</td><td>1.614</td><td>6.523</td><td>0.275</td><td>0.678</td><td>0.895</td><td>0.965</td></tr><tr><td>Zhou et al. (2017)</td><td>No</td><td>K</td><td>0.208</td><td>1.768</td><td>6.856</td><td>0.283</td><td>0.678</td><td>0.885</td><td>0.957</td></tr><tr><td>Zhou et al. (2017)</td><td>No</td><td>K+CS</td><td>0.198</td><td>1.836</td><td>6.565</td><td>0.275</td><td>0.718</td><td>0.901</td><td>0.960</td></tr><tr><td>All synthetic</td><td>No</td><td>S</td><td>0.253</td><td>2.303</td><td>6.953</td><td>0.328</td><td>0.635</td><td>0.856</td><td>0.937</td></tr><tr><td>All real</td><td>No</td><td>K</td><td>0.158</td><td>1.151</td><td>5.285</td><td>0.238</td><td>0.811</td><td>0.934</td><td>0.970</td></tr><tr><td>Kundu et al. (2018)</td><td>No</td><td>K+S(DA)</td><td>0.214</td><td>1.932</td><td>7.157</td><td>0.295</td><td>0.665</td><td>0.882</td><td>0.950</td></tr><tr><td>Zheng et al. (2018)</td><td>No</td><td>K+S(DA)</td><td>0.182</td><td>1.611</td><td>6.216</td><td>0.265</td><td>0.749</td><td>0.898</td><td>0.959</td></tr><tr><td>Yen et al. (2022)</td><td>No</td><td>K+S(DA)</td><td>0.169</td><td>1.371</td><td>6.037</td><td>0.256</td><td>0.759</td><td>0.904</td><td>0.961</td></tr><tr><td>Ours</td><td>No</td><td>K+S(DA)</td><td>0.168</td><td>1.347</td><td>6.002</td><td>0.254</td><td>0.769</td><td>0.907</td><td>0.961</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            298.8,
+            550.5,
+            323.8
+          ],
+          "content": [
+            "Table 2: Results on the KITTI Eigen split capped to 50m. ’K’ refers to KITTI, ’S’ to the vKITTI and ’CS’ to Cityscapes data. ’DA’ refers to domain adaptation approaches."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            102.7,
+            321.2,
+            523.7,
+            404.9
+          ],
+          "latex": "\\begin{tabular}{cccccccccccccc}\n\\hline\nMethod & Dataset & AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$& RMSE log $\\downarrow$& A1$\\uparrow$ &A2$\\uparrow$&A3$\\uparrow$ \\\\\n\\hline\n\\cite{garg2016unsupervised}  & K  & 0.169 & 1.080 & 5.104 & 0.273 & 0.740 & 0.904 & 0.962 \\\\\n\\hline\nAll synthetic &  S  & 0.244 & 1.771 & 5.354 & 0.313 & 0.647 & 0.866 & 0.943 \\\\\nAll real &  K & 0.151 & 0.856 & 4.043 & 0.227 & 0.824 & 0.940 & 0.973 \\\\\n\\hline\n\\cite{kundu_adadepth_2018} &  K+S(DA)  & 0.203 & 1.734 & 6.251 & 0.284 & 0.687 & 0.899 & 0.958 \\\\\n\\cite{zheng_t2net_2018} & K+S(DA)  & 0.168 & 1.199 & 4.674 & 0.243 & 0.772 & 0.912 & 0.966 \\\\\n\\cite{yen_3d-pl_2022} & K+S(DA)  & 0.162 & 1.049 & 4.463 & 0.239 & 0.776 & 0.916 & \\textbf{0.968} \\\\\nOurs & K+S(DA) & \\textbf{0.161} & \\textbf{1.028} & \\textbf{4.449} & \\textbf{0.237} & \\textbf{0.785} & \\textbf{0.918} & \\textbf{0.968}\\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Dataset</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log $\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th></tr><tr><td>Garg et al. (2016)</td><td>K</td><td>0.169</td><td>1.080</td><td>5.104</td><td>0.273</td><td>0.740</td><td>0.904</td><td>0.962</td></tr><tr><td>All synthetic</td><td>S</td><td>0.244</td><td>1.771</td><td>5.354</td><td>0.313</td><td>0.647</td><td>0.866</td><td>0.943</td></tr><tr><td>All real</td><td>K</td><td>0.151</td><td>0.856</td><td>4.043</td><td>0.227</td><td>0.824</td><td>0.940</td><td>0.973</td></tr><tr><td>Kundu et al. (2018)</td><td>K+S(DA)</td><td>0.203</td><td>1.734</td><td>6.251</td><td>0.284</td><td>0.687</td><td>0.899</td><td>0.958</td></tr><tr><td>Zheng et al. (2018)</td><td>K+S(DA)</td><td>0.168</td><td>1.199</td><td>4.674</td><td>0.243</td><td>0.772</td><td>0.912</td><td>0.966</td></tr><tr><td>Yen et al. (2022)</td><td>K+S(DA)</td><td>0.162</td><td>1.049</td><td>4.463</td><td>0.239</td><td>0.776</td><td>0.916</td><td>0.968</td></tr><tr><td>Ours</td><td>K+S(DA)</td><td>0.161</td><td>1.028</td><td>4.449</td><td>0.237</td><td>0.785</td><td>0.918</td><td>0.968</td></tr></table>"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            422.7,
+            133.7,
+            436.8
+          ],
+          "level": "subsection",
+          "content": [
+            "4.2 Results"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            443.1,
+            550.5,
+            555.8
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                443.1,
+                171.8,
+                457.2
+              ],
+              "level": "paragraph",
+              "content": [
+                "Outdoor experiments"
+              ]
+            },
+            " Table 1 shows quantitative results where we compare our approach to various baselines and state-of-the-art approaches with ground truth depth labels clipped to 80 m. In addition, we compare to ’all-synthetic’ and ’all-real’ baselines, referring to the approaches where the model is trained on synthetic or real data only. These can be seen as the upper and lower bound, respectively. We also provide quantitative results capped to 50 m in Table 2. In this setup, we compare to the supervised approach proposed by Garg et al. (Garg et al., 2016). In comparison to the standard supervised training baseline ’all-synthetic’, our method outperforms this baseline by a significant margin. We further compare to three previous state-of-the-art semi-supervised depth estimation techniques. Notably, our approach achieves a significant improvement in ",
+            {
+              "label": "formula",
+              "bbox": [
+                198.5,
+                535.1,
+                211.0,
+                543.9
+              ],
+              "text": "A1",
+              "latex": "$A1$"
+            },
+            "-accuracy compared to prior work and outperforms 3D-PL (Yen et al., 2022) in all metrics."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            564.4,
+            550.5,
+            655.3
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                564.4,
+                164.5,
+                578.5
+              ],
+              "level": "paragraph",
+              "content": [
+                "Indoor experiments"
+              ]
+            },
+            " To further assess model generalisation, we conduct additional experiments in an indoor domain transfer setting. Specifically, we benchmark our approach against a baseline experiment ’all-synthetic’, trained only on supervised source data, and T2Net (Zheng et al., 2018). However, as our experimental protocol evaluates a novel SceneNet-to-NYUv2 domain shift scenario not explored in the original work, it was necessary to retrain T2Net’s framework for direct comparison. As shown in Table 3, our approach significantly outperforms training the ’all-synthetic’ baseline, trained without leveraging unlabelled NYUv2 data. Remarkably, we achieve gains over the prior work (Zheng et al., 2018) across most metrics. We outperform Zheng et al. (2018)’s approach in every metric except the Absolute Relative Error."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            663.8,
+            550.5,
+            732.8
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                663.8,
+                158.9,
+                678.0
+              ],
+              "level": "paragraph",
+              "content": [
+                "Qualitative results"
+              ]
+            },
+            " In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split (Eigen et al., 2014) with previous state-of-the-art methods (Yen et al., 2022; Zheng et al., 2018). Fig. 4 shows that our approach better recovers fine-grained depth details in several examples. In particular, in the upper row our approach produces more accurate results for the lamp post. Similarly, in the second row our approach is capable of detecting the cyclist entirely, compared to 3D-PL."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            87.6,
+            550.5,
+            112.7
+          ],
+          "content": [
+            "Table 3: Results of our approach on the NYU Eigen split capped at 8m. ’N’ refers to NYU data, ’S’ refers to SceneNet data and ’DA’ corresponds to domain adaptation."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            104.4,
+            110.0,
+            522.0,
+            163.4
+          ],
+          "latex": "\\begin{tabular}{ccccccccccccc}\\hline\nMethod &  Dataset &  AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$& RMSE log $\\downarrow$& A1$\\uparrow$ &A2$\\uparrow$&A3$\\uparrow$ \\\\\\hline\nall-real & N & 0.201 & 0.252 & 0.789 & 0.288 & 0.609 & 0.862 & 0.956\\\\\nall-synthetic & S & 0.432 & 0.720 & 1.183 & 0.439 & 0.395 & 0.686 & 0.859 \\\\\\hline\n\\cite{zheng_t2net_2018} & N+S(DA)  & \\textbf{0.394} & 0.613 & 1.156 & 0.417 & 0.407 & 0.707 & 0.878 \\\\\n\nOurs & N+S  & 0.417 & \\textbf{0.601} & \\textbf{1.055} & \\textbf{0.385} & \\textbf{0.426} & \\textbf{0.725} & \\textbf{0.890} \\\\\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Dataset</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log $\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th></tr><tr><td>all-real</td><td>N</td><td>0.201</td><td>0.252</td><td>0.789</td><td>0.288</td><td>0.609</td><td>0.862</td><td>0.956</td></tr><tr><td>all-synthetic</td><td>S</td><td>0.432</td><td>0.720</td><td>1.183</td><td>0.439</td><td>0.395</td><td>0.686</td><td>0.859</td></tr><tr><td>Zheng et al. (2018)</td><td>N+S(DA)</td><td>0.394</td><td>0.613</td><td>1.156</td><td>0.417</td><td>0.407</td><td>0.707</td><td>0.878</td></tr><tr><td>Ours</td><td>N+S</td><td>0.417</td><td>0.601</td><td>1.055</td><td>0.385</td><td>0.426</td><td>0.725</td><td>0.890</td></tr></table>"
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            83.9,
+            183.0,
+            542.5,
+            281.0
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            99.2,
+            281.8,
+            498.9,
+            295.9
+          ],
+          "content": [
+            "Input image ",
+            {
+              "label": "formula",
+              "bbox": [
+                155.4,
+                286.1,
+                166.1,
+                295.8
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            " Ground truth Zheng et al. (2018) Yen et al. (2022) Ours"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            302.7,
+            550.5,
+            327.8
+          ],
+          "content": [
+            "Figure 4: Qualitative results on KITTI (Geiger et al., 2013) with models trained on vKITTI-KITTI. Ground truth depth is linearly interpolated for visualization."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            352.5,
+            550.5,
+            498.1
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                352.5,
+                129.2,
+                366.6
+              ],
+              "level": "paragraph",
+              "content": [
+                "Limitations"
+              ]
+            },
+            " A key limitation of our approach is its reliance on synthetic depth maps possessing well-defined edges in the source domain. Due to the discontinuities at object boundaries present in these rendered depth maps, they differ from real-world captured depth maps which typically exhibit smoother transitions at edges. The edge characteristics between our synthetic source depth maps and target domain data, which lacks such discontinuities, introduces a domain shift that our method seeks to overcome via target-domain consistency regularisation and source-based regularisation. A key assumption of our approach is therefore that the edge characteristics of depth maps in the target and source domains differ sufficiently. Another key limitation of the proposed approach stems from its computational demands (see also Tab. 9). The framework enforces consistency across multiple augmented views of target images as well as a supervised pairwise loss in the source domain. This joint optimisation comes at the cost of increased computational complexity. Scaling the framework to high-resolution imagery or large datasets would require more expensive GPU hardware."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            516.1,
+            173.1,
+            530.2
+          ],
+          "level": "subsection",
+          "content": [
+            "4.3 Ablation studies"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            539.4,
+            550.5,
+            564.5
+          ],
+          "content": [
+            "Next, we analyse several key hyper-parameters involved in our proposed methodology. First, we explore the effect of varying the ratio parameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                240.9,
+                554.7,
+                245.4,
+                563.5
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            567.3,
+            550.5,
+            592.4
+          ],
+          "content": [
+            "Next, we evaluate different data augmentation techniques to understand their impact on our model’s ability when no source domain samples are provided."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            609.0,
+            550.5,
+            732.8
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                609.0,
+                187.8,
+                623.2
+              ],
+              "level": "paragraph",
+              "content": [
+                "Importance of the ratio ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    183.3,
+                    613.4,
+                    187.8,
+                    622.2
+                  ],
+                  "text": "r",
+                  "latex": "$r$"
+                }
+              ]
+            },
+            " The balance between unlabelled target consistency training samples and labelled source supervision samples is determined by the ratio ",
+            {
+              "label": "formula",
+              "bbox": [
+                312.4,
+                624.3,
+                316.9,
+                633.2
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            ". To evaluate the importance of this hyperparameter, we conduct an ablation study examining different constant sampling ratios. The quantitative results presented in Table 4 indicate the sensitivity of our approach to the ratio hyperparameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                457.0,
+                646.2,
+                461.5,
+                655.1
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            ". Peak performance was observed for a ratio of ",
+            {
+              "label": "formula",
+              "bbox": [
+                199.9,
+                657.2,
+                233.9,
+                666.0
+              ],
+              "text": "r=2/1",
+              "latex": "$r = 2/1$"
+            },
+            ", where twice as many supervised source images as unsupervised target images were sampled within each batch. Hyperparameters were chosen based on the obtained uncertainty ",
+            {
+              "label": "formula",
+              "bbox": [
+                79.2,
+                679.1,
+                84.9,
+                688.0
+              ],
+              "text": "u",
+              "latex": "$u$"
+            },
+            " (For a more detailed explanation please refer to 4.3). Additionally, the effect of the ratio ",
+            {
+              "label": "formula",
+              "bbox": [
+                487.3,
+                679.1,
+                491.8,
+                688.0
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            " on the level of regularisation can be observed. A ratio ",
+            {
+              "label": "formula",
+              "bbox": [
+                266.5,
+                689.5,
+                290.3,
+                698.9
+              ],
+              "text": "r≈1",
+              "latex": "$r \\approx1$"
+            },
+            " leads to weaker regularisation, as evidenced by the higher absolute and squared relative errors achieved with lower ",
+            {
+              "label": "formula",
+              "bbox": [
+                336.9,
+                701.0,
+                341.4,
+                709.9
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            " values. This is understandable, as a lower ",
+            {
+              "label": "formula",
+              "bbox": [
+                542.4,
+                701.0,
+                546.9,
+                709.9
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            " places less importance on the paired source loss term during training, therefore providing less regularisation pressure."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 10,
+      "blocks": [
+        {
+          "label": "caption",
+          "bbox": [
+            81.9,
+            87.7,
+            544.5,
+            101.8
+          ],
+          "content": [
+            "Table 4: Ablation study of our approach with ratio hyperparameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                381.0,
+                92.0,
+                385.5,
+                100.9
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            ". All approaches are capped to 50m."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            121.6,
+            99.3,
+            504.8,
+            162.2
+          ],
+          "latex": "\\begin{tabular}{ccccccccccccc}\n\\hline\nratio $r$ &    AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$& RMSE log $\\downarrow$& A1$\\uparrow$ &A2$\\uparrow$&A3$\\uparrow$ & Uncertainty $u$\\\\\n% \\midrule\n% All synthetic &  0.244 & 1.771 & 5.354 & 0.313 & 0.647 & 0.866 & 0.943 \\\\\n\\hline\n${7}/{4}$ &  0.170 & 1.092 & \\textbf{4.406} & 0.241 & 0.783 & 0.918 & 0.967 & 216.83 \\\\\n${9}/{2}$ & 0.169 & 1.115 & 4.437 & 0.240 & 0.783 & 0.918 & 0.967 & 198.83\\\\\n${6}/{5}$  &  0.183 & 1.441 & 4.635 & 0.252 & 0.775 & 0.912 & 0.963 & 219.29\\\\\n${8}/{15}$ & 0.176 & 1.153 & 4.414 & 0.243 & 0.779 & 0.915 & 0.966 & 210.15\\\\\n$2/1$ & \\textbf{0.161} & \\textbf{1.028} & 4.449 & \\textbf{0.237} & \\textbf{0.785} & \\textbf{0.918} & \\textbf{0.968} & \\textbf{170.73}\\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>ratio $r$</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log $\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th><th>Uncertainty $u$</th></tr><tr><td>${7}/{4}$</td><td>0.170</td><td>1.092</td><td>4.406</td><td>0.241</td><td>0.783</td><td>0.918</td><td>0.967</td><td>216.83</td></tr><tr><td>${9}/{2}$</td><td>0.169</td><td>1.115</td><td>4.437</td><td>0.240</td><td>0.783</td><td>0.918</td><td>0.967</td><td>198.83</td></tr><tr><td>${6}/{5}$</td><td>0.183</td><td>1.441</td><td>4.635</td><td>0.252</td><td>0.775</td><td>0.912</td><td>0.963</td><td>219.29</td></tr><tr><td>${8}/{15}$</td><td>0.176</td><td>1.153</td><td>4.414</td><td>0.243</td><td>0.779</td><td>0.915</td><td>0.966</td><td>210.15</td></tr><tr><td>$2/1$</td><td>0.161</td><td>1.028</td><td>4.449</td><td>0.237</td><td>0.785</td><td>0.918</td><td>0.968</td><td>170.73</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            179.9,
+            550.5,
+            272.0
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                179.9,
+                254.0,
+                194.0
+              ],
+              "level": "paragraph",
+              "content": [
+                "Comparison with different loss functions"
+              ]
+            },
+            " Next, we conducted an additional experimental comparison using the virtual KITTI (vKITTI) (Gaidon et al., 2016) and real KITTI (Geiger et al., 2013) datasets (see Tab. 5). We compare our method to a standard baseline inspired by FixMatch (Sohn et al., 2020) that only leverages data augmentations within the target KITTI domain, i.e., without considering our multi-stream perturbation consistency losses. Note: all experiments in Tab. 5 are conducted without using the pairwise source loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                531.5,
+                225.8,
+                546.7,
+                236.9
+              ],
+              "text": "Ls∑︁",
+              "latex": "$\\mathcal{L}_{\\sum}^s$"
+            },
+            " except from the experiment ’Ours’ in the last row. In particular, we evaluate a setup using strong color-space augmentations only, and compare to RandAugment’s geometric transformations. No weak augmentations were applied in all these setups."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            274.8,
+            550.5,
+            354.7
+          ],
+          "content": [
+            "The ablation study allowed us to assess the benefits of including geometric augmentations into our approach. Our experimental findings indicate that semi-supervised techniques for depth estimation consistently outperform direct pretraining (see the ”all synthetic” experiment in Tab. 2) without additional adaptation or regularisation. However, incorporating geometric data augmentations into the consistency regulariser provides a substantial boost in performance. Overall, our complete approach shows considerable improvements on the absolute relative error and squared relative error - two key metrics for assessing depth estimation accuracy."
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            371.1,
+            550.5,
+            396.2
+          ],
+          "content": [
+            "Table 5: Ablation study: comparison with FixMatch (Sohn et al., 2020) baselines. All approaches are capped to 50m and all experiments are subjected to pre-training."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            97.2,
+            393.6,
+            529.2,
+            437.0
+          ],
+          "latex": "\\begin{tabular}{ccccccccccccc}\n\\hline\nMethod &    AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$& RMSE log $\\downarrow$& A1$\\uparrow$ &A2$\\uparrow$&A3$\\uparrow$ \\\\\n\\hline\nColorspace perturbations in $D_T$  & 0.183 & 1.393 & 4.697 & 0.250 & 0.775 & 0.912 & 0.964 \\\\\nRandAugment perturbations in $D_T$  &  0.172 & 1.159 & 4.475 & 0.239 & 0.781 & 0.916 & 0.965 \\\\\\hline\nOurs {with $\\mathcal{L}_{\\sum}^s$ }& \\textbf{0.161} & \\textbf{1.028} & \\textbf{4.449} & \\textbf{0.237} & \\textbf{0.785} & \\textbf{0.918} & \\textbf{0.968}\\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log $\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th></tr><tr><td>Colorspace perturbations in $D_T$</td><td>0.183</td><td>1.393</td><td>4.697</td><td>0.250</td><td>0.775</td><td>0.912</td><td>0.964</td></tr><tr><td>RandAugment perturbations in $D_T$</td><td>0.172</td><td>1.159</td><td>4.475</td><td>0.239</td><td>0.781</td><td>0.916</td><td>0.965</td></tr><tr><td>Ours with $\\mathcal{L}_{\\sum}^s$</td><td>0.161</td><td>1.028</td><td>4.449</td><td>0.237</td><td>0.785</td><td>0.918</td><td>0.968</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            453.3,
+            550.5,
+            482.2
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                453.3,
+                249.9,
+                468.4
+              ],
+              "level": "paragraph",
+              "content": [
+                "Significance of combining ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    190.1,
+                    455.4,
+                    205.4,
+                    466.5
+                  ],
+                  "text": "Ls∑︁",
+                  "latex": "$\\mathcal{L}_{\\sum}^s$"
+                },
+                " and ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    226.9,
+                    455.4,
+                    249.9,
+                    468.4
+                  ],
+                  "text": "Ltcons",
+                  "latex": "$\\mathcal{L}_{cons}^t$"
+                }
+              ]
+            },
+            " To determine the effectiveness of our proposed approach combining source loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                128.2,
+                469.2,
+                143.4,
+                480.3
+              ],
+              "text": "Ls∑︁",
+              "latex": "$\\mathcal{L}_{\\sum}^s$"
+            },
+            " and target loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                214.0,
+                469.2,
+                237.0,
+                482.2
+              ],
+              "text": "Ltcons",
+              "latex": "$\\mathcal{L}_{cons}^t$"
+            },
+            " we conduct an ablation study using the losses separately (see Tab. 6)."
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            499.8,
+            550.5,
+            528.7
+          ],
+          "content": [
+            "Table 6: Comparison of our approach when combining and separating both the source loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                492.9,
+                501.8,
+                508.2,
+                512.9
+              ],
+              "text": "Ls∑︁",
+              "latex": "$\\mathcal{L}_{\\sum}^s$"
+            },
+            " and the target loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                127.5,
+                515.7,
+                150.5,
+                528.7
+              ],
+              "text": "Ltcons",
+              "latex": "$\\mathcal{L}_{cons}^t$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            136.6,
+            525.6,
+            489.8,
+            581.0
+          ],
+          "latex": "\\begin{tabular}{cccccccccccccc}\n\\hline\nLosses & AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$ & RMSE log$\\downarrow$ & A1$\\uparrow$&A2$\\uparrow$&A3$\\uparrow$ \\\\\n\\hline\nwith $\\mathcal{L}_{\\sum}^s$, $\\mathcal{L}_{cons}^t$&\\textbf{0.161}&\\textbf{1.028}&\\textbf{4.449}&\\textbf{0.237}&\\textbf{0.785}&\\textbf{0.918}&\\textbf{0.968}\\\\\nwith $\\mathcal{L}_{cons}^t$&0.171&1.178&4.544&0.248&0.781&0.912&0.965\\\\\nwith $\\mathcal{L}_{\\sum}^s$& 0.178 & 1.356 &5.040&0.258&0.779&0.912&0.961 \\\\\nOnly pretraining&0.173&1.413&5.062&0.264&0.767&0.906&0.957\\\\\n\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>Losses</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log$\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th></tr><tr><td>with $\\mathcal{L}_{\\sum}^s$, $\\mathcal{L}_{cons}^t$</td><td>0.161</td><td>1.028</td><td>4.449</td><td>0.237</td><td>0.785</td><td>0.918</td><td>0.968</td></tr><tr><td>with $\\mathcal{L}_{cons}^t$</td><td>0.171</td><td>1.178</td><td>4.544</td><td>0.248</td><td>0.781</td><td>0.912</td><td>0.965</td></tr><tr><td>with $\\mathcal{L}_{\\sum}^s$</td><td>0.178</td><td>1.356</td><td>5.040</td><td>0.258</td><td>0.779</td><td>0.912</td><td>0.961</td></tr><tr><td>Only pretraining</td><td>0.173</td><td>1.413</td><td>5.062</td><td>0.264</td><td>0.767</td><td>0.906</td><td>0.957</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            589.6,
+            550.5,
+            670.7
+          ],
+          "content": [
+            "These results reveal that the primary driver of the model’s enhanced performance is the unsupervised consistency loss enforced on target perturbations (i.e. ",
+            {
+              "label": "formula",
+              "bbox": [
+                313.5,
+                602.6,
+                336.5,
+                615.6
+              ],
+              "text": "Ltcons",
+              "latex": "$\\mathcal{L}_{cons}^t$"
+            },
+            "). Specifically, the pairwise loss on the source domain (i.e. ",
+            {
+              "label": "formula",
+              "bbox": [
+                137.3,
+                613.6,
+                152.6,
+                624.7
+              ],
+              "text": "Ls∑︁",
+              "latex": "$\\mathcal{L}_{\\sum}^s$"
+            },
+            ") alone provides only minimal regularisation benefits compared to the baseline. However, when combining both proposed objectives, we observe more noticeable gains according to certain error metrics such as absolute relative error (Abs Rel) and root mean squared error of the logarithm (RMSE log). This suggests that jointly leveraging source supervision together with unsupervised consistency across target transformations produces a regularisation effect superior to utilising either loss separately."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            682.4,
+            153.0,
+            699.3
+          ],
+          "level": "section",
+          "content": [
+            "5 Conclusion"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            707.7,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "We formalised the problem of unsupervised domain adaptation for monocular depth estimation as consistency-based semi-supervised learning. Our key contributions are the simplicity and effectiveness of"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 11,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            80.6,
+            550.5,
+            160.5
+          ],
+          "content": [
+            "our method for training a single model to produce high quality depth estimates in the unlabelled target domain, based on the consistency of the predictions under different input augmentations. The proposed joint optimisation of the source and target domains with the proposed perturbation consistency loss and the pairwise source loss functions simplifies the training process compared to previous work that relies on complex training protocols and uses more than a single model. In our experiments, we showed promising results on the KITTI and NYUv2 datasets, which are considered standard for the domain adaptation task in monocular depth estimation."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            172.9,
+            193.3,
+            189.7
+          ],
+          "level": "section",
+          "content": [
+            "6 Acknowledgements"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            198.6,
+            550.5,
+            223.7
+          ],
+          "content": [
+            "Part of the research leading to these results is funded by the German Research Foundation (DFG) within the project 458972748. The authors would like to thank the foundation for the successful cooperation."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            226.5,
+            550.5,
+            262.6
+          ],
+          "content": [
+            "Additionally the authors gratefully acknowledge the scientific support and HPC resources provided by the Erlangen National High Performance Computing Center (NHR@FAU) of the Friedrich-Alexander-Universität Erlangen-Nürnberg (FAU). The hardware is funded by the German Research Foundation (DFG)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            274.9,
+            133.1,
+            291.8
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            294.7,
+            550.5,
+            330.8
+          ],
+          "content": [
+            "Ashutosh Agarwal and Chetan Arora.  Attention attention everywhere: Monocular depth prediction with skip attention.  In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, pp. 5861–5870, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            336.0,
+            550.5,
+            372.1
+          ],
+          "content": [
+            "Hiroyasu Akada, Shariq Farooq Bhat, Ibraheem Alhashim, and Peter Wonka.  Self-supervised learning of domain invariant features for depth estimation.  In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, pp. 3377–3387, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            377.3,
+            550.5,
+            413.4
+          ],
+          "content": [
+            "Ali Jahani Amiri, Shing Yan Loo, and Hong Zhang.  Semi-supervised monocular depth estimation with left-right consistency using deep neural network.  In 2019 IEEE International Conference on Robotics and Biomimetics (ROBIO), pp. 602–607, 2019.  doi: 10.1109/ROBIO49542.2019.8961504."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            418.6,
+            550.5,
+            443.7
+          ],
+          "content": [
+            "Amir Atapour Abarghouei and Toby Breckon.  Real-time monocular depth estimation using synthetic data with domain adaptation via image style transfer.  pp. 2800–2810, 06 2018.  doi: 10.1109/CVPR.2018.00296."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            449.0,
+            550.5,
+            485.0
+          ],
+          "content": [
+            "David Berthelot, Nicholas Carlini, Ekin D Cubuk, Alex Kurakin, Kihyuk Sohn, Han Zhang, and Colin Raffel.  Remixmatch: Semi-supervised learning with distribution matching and augmentation anchoring. In International Conference on Learning Representations, 2019."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            490.2,
+            550.5,
+            526.3
+          ],
+          "content": [
+            "Shariq Farooq Bhat, Ibraheem Alhashim, and Peter Wonka.  Adabins: Depth estimation using adaptive bins.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 4009–4018, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            531.5,
+            547.2,
+            567.6
+          ],
+          "content": [
+            "Yuanzhouhan Cao, Zifeng Wu, and Chunhua Shen.  Estimating Depth from Monocular Images as Classification Using Deep Fully Convolutional Residual Networks, May 2016.  URL https://arxiv.org/abs/1605.02305v3."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            572.8,
+            550.5,
+            608.9
+          ],
+          "content": [
+            "Mathilde Caron, Ishan Misra, Julien Mairal, Priya Goyal, Piotr Bojanowski, and Armand Joulin.  Unsupervised learning of visual features by contrasting cluster assignments.  Advances in neural information processing systems, 33:9912–9924, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            614.1,
+            550.5,
+            650.2
+          ],
+          "content": [
+            "Xiaotian Chen, Yuwang Wang, Xuejin Chen, and Wenjun Zeng.  S2r-depthnet: Learning a generalizable depth-specific structural representation.  In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 3034–3043, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            655.4,
+            550.5,
+            691.5
+          ],
+          "content": [
+            "Yun-Chun Chen, Yen-Yu Lin, Ming-Hsuan Yang, and Jia-Bin Huang.  Crdoco: Pixel-level domain transfer with cross-domain consistency.  In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 1791–1800, 2019."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            696.7,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "Ekin D. Cubuk, Barret Zoph, Jonathon Shlens, and Quoc V. Le.  RandAugment: Practical automated data augmentation with a reduced search space, November 2019.  URL http://arxiv.org/abs/1909.13719. arXiv:1909.13719 [cs]."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 12,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            80.6,
+            550.5,
+            105.7
+          ],
+          "content": [
+            "David Eigen, Christian Puhrsch, and Rob Fergus.  Depth Map Prediction from a Single Image using a Multi-Scale Deep Network, June 2014.  URL http://arxiv.org/abs/1406.2283.  arXiv:1406.2283 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            110.4,
+            547.2,
+            135.5
+          ],
+          "content": [
+            "Huan Fu, Mingming Gong, Chaohui Wang, Kayhan Batmanghelich, and Dacheng Tao.  Deep Ordinal Regression Network for Monocular Depth Estimation, June 2018.  URL https://arxiv.org/abs/1806.02446v1."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            140.2,
+            550.5,
+            165.3
+          ],
+          "content": [
+            "Adrien Gaidon, Qiao Wang, Yohann Cabon, and Eleonora Vig.  Virtual Worlds as Proxy for Multi-Object Tracking Analysis, May 2016.  URL http://arxiv.org/abs/1605.06457.  arXiv:1605.06457 [cs, stat]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            170.0,
+            550.5,
+            206.0
+          ],
+          "content": [
+            "Ravi Garg, Vijay Kumar Bg, Gustavo Carneiro, and Ian Reid.  Unsupervised cnn for single view depth estimation: Geometry to the rescue.  In Computer Vision–ECCV 2016: 14th European Conference, Amsterdam, The Netherlands, October 11-14, 2016, Proceedings, Part VIII 14, pp. 740–756. Springer, 2016."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            210.7,
+            550.5,
+            246.8
+          ],
+          "content": [
+            "Andreas Geiger, P Lenz, Christoph Stiller, and Raquel Urtasun.  Vision meets robotics: the KITTI dataset.  The International Journal of Robotics Research, 32:1231–1237, September 2013.  doi: 10.1177/0278364913491297."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            251.5,
+            550.5,
+            287.5
+          ],
+          "content": [
+            "Clément Godard, Oisin Mac Aodha, and Gabriel J Brostow.  Unsupervised monocular depth estimation with left-right consistency.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pp. 270–279, 2017."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            292.2,
+            550.5,
+            328.3
+          ],
+          "content": [
+            "Ankur Handa, Viorica Patraucean, Vijay Badrinarayanan, Simon Stent, and Roberto Cipolla.  SceneNet: Understanding Real World Indoor Scenes With Synthetic Data, November 2015.  URL http://arxiv.org/abs/1511.07041.  arXiv:1511.07041 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            333.0,
+            550.5,
+            358.1
+          ],
+          "content": [
+            "Julia Hornauer and Vasileios Belagiannis.  Gradient-based Uncertainty for Monocular Depth Estimation, August 2022.  URL http://arxiv.org/abs/2208.02005.  arXiv:2208.02005 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            362.8,
+            550.5,
+            398.8
+          ],
+          "content": [
+            "Julia Hornauer, Lazaros Nalpantidis, and Vasileios Belagiannis.  Visual domain adaptation for monocular depth estimation on resource-constrained hardware.  CoRR, abs/2108.02671, 2021.  URL https://arxiv.org/abs/2108.02671."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            403.6,
+            550.5,
+            428.6
+          ],
+          "content": [
+            "Diederik P. Kingma and Jimmy Ba.  Adam: A method for stochastic optimization.  CoRR, abs/1412.6980, 2014.  URL https://api.semanticscholar.org/CorpusID:6628106."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            433.4,
+            550.5,
+            458.4
+          ],
+          "content": [
+            "Jogendra Kundu, Phani Krishna Uppala, Anuj Pahuja, and R. Babu.  Adadepth: Unsupervised content congruent adaptation for depth estimation.  03 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            463.1,
+            550.5,
+            499.2
+          ],
+          "content": [
+            "Yevhen Kuznietsov, Jorg Stuckler, and Bastian Leibe.  Semi-supervised deep learning for monocular depth map prediction.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pp. 6647–6655, 2017."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            503.9,
+            550.5,
+            539.9
+          ],
+          "content": [
+            "Iro Laina, Christian Rupprecht, Vasileios Belagiannis, Federico Tombari, and Nassir Navab.  Deeper depth prediction with fully convolutional residual networks.  In 2016 Fourth international conference on 3D vision (3DV), pp. 239–248. IEEE, 2016."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            544.7,
+            550.5,
+            580.7
+          ],
+          "content": [
+            "Zhixuan Lin, Yi-Fu Wu, Skand Vishwanath Peri, Weihao Sun, Gautam Singh, Fei Deng, Jindong Jiang, and Sungjin Ahn.  Space: Unsupervised object-oriented scene representation via spatial attention and decomposition.  arXiv preprint arXiv:2001.02407, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            585.4,
+            550.5,
+            610.5
+          ],
+          "content": [
+            "Ce Liu, Suryansh Kumar, Shuhang Gu, Radu Timofte, and Luc Van Gool.  Va-depthnet: A variational approach to single image depth prediction, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            615.2,
+            550.5,
+            662.2
+          ],
+          "content": [
+            "Fayao Liu, Chunhua Shen, Guosheng Lin, and Ian Reid.  Learning Depth from Single Monocular Images Using Deep Convolutional Neural Fields.  IEEE Transactions on Pattern Analysis and Machine Intelligence, 38(10):2024–2039, October 2016.  ISSN 0162-8828, 2160-9292.  doi: 10.1109/TPAMI.2015.2505283.  URL http://arxiv.org/abs/1502.07411.  arXiv:1502.07411 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            666.9,
+            550.5,
+            692.0
+          ],
+          "content": [
+            "Adrian Lopez-Rodriguez and Krystian Mikolajczyk.  DESC: Domain Adaptation for Depth Estimation via Semantic Consistency, September 2020.  URL http://arxiv.org/abs/2009.01579.  arXiv:2009.01579 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            696.7,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "Reza Mahjourian, Martin Wicke, and Anelia Angelova.  Unsupervised learning of depth and ego-motion from monocular video using 3d geometric constraints.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pp. 5667–5675, 2018."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 13,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            80.6,
+            550.5,
+            105.7
+          ],
+          "content": [
+            "Pushmeet Kohli Nathan Silberman, Derek Hoiem and Rob Fergus.  Indoor segmentation and support inference from rgbd images.  In ECCV, 2012."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            110.9,
+            550.5,
+            146.9
+          ],
+          "content": [
+            "Hyeseung Park and Seungchul Park.  An unsupervised depth-estimation model for monocular images based on perceptual image error assessment.  Applied Sciences, 12(17), 2022.  ISSN 2076-3417.  doi: 10.3390/app12178829.  URL https://www.mdpi.com/2076-3417/12/17/8829."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            152.1,
+            550.5,
+            199.1
+          ],
+          "content": [
+            "Peng Wang, Xiaohui Shen, Zhe Lin, Scott Cohen, Brian Price, and Alan Yuille.  Towards unified depth and semantic prediction from a single image.  In 2015 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 2800–2809, Boston, MA, USA, June 2015. IEEE.  ISBN 978-1-4673-6964-0.  doi: 10.1109/CVPR.2015.7298897.  URL http://ieeexplore.ieee.org/document/7298897/."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            204.3,
+            550.5,
+            240.4
+          ],
+          "content": [
+            "Koutilya PNVR, Hao Zhou, and David Jacobs.  SharinGAN: Combining Synthetic and Real Data for Unsupervised Geometry Estimation, June 2020.  URL http://arxiv.org/abs/2006.04026.  arXiv:2006.04026 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            245.6,
+            550.5,
+            281.6
+          ],
+          "content": [
+            "Weichao Qiu and Alan Yuille.  Unrealcv: Connecting computer vision to unreal engine.  In Computer Vision–ECCV 2016 Workshops: Amsterdam, The Netherlands, October 8-10 and 15-16, 2016, Proceedings, Part III 14, pp. 909–916. Springer, 2016."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            286.8,
+            543.9,
+            311.9
+          ],
+          "content": [
+            "René Ranftl, Alexey Bochkovskiy, and Vladlen Koltun.  Vision transformers for dense prediction.  In Proceedings of the IEEE/CVF international conference on computer vision, pp. 12179–12188, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            317.1,
+            550.5,
+            353.2
+          ],
+          "content": [
+            "Olaf Ronneberger, Philipp Fischer, and Thomas Brox.  U-Net: Convolutional Networks for Biomedical Image Segmentation.  Lecture Notes in Computer Science, pp. 234–241, Cham, 2015. Springer International Publishing.  ISBN 978-3-319-24574-4.  doi: 10.1007/978-3-319-24574-4_28."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            358.4,
+            550.5,
+            383.4
+          ],
+          "content": [
+            "Michael Rudolph, Youssef Dawoud, Ronja Güldenring, Lazaros Nalpantidis, and Vasileios Belagiannis. Lightweight monocular depth estimation through guided decoding, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            388.7,
+            550.5,
+            424.7
+          ],
+          "content": [
+            "Ashutosh Saxena, Min Sun, and Andrew Ng.  Make3d: Learning 3d scene structure from a single still image. IEEE transactions on pattern analysis and machine intelligence, 31:824–40, 06 2009.  doi: 10.1109/TPAMI.2008.132."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            429.9,
+            550.5,
+            465.9
+          ],
+          "content": [
+            "Ashish Shrivastava, Tomas Pfister, Oncel Tuzel, Joshua Susskind, Wenda Wang, and Russell Webb.  Learning from simulated and unsupervised images through adversarial training.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pp. 2107–2116, 2017."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            471.2,
+            550.5,
+            507.2
+          ],
+          "content": [
+            "Kihyuk Sohn, David Berthelot, Nicholas Carlini, Zizhao Zhang, Han Zhang, Colin A Raffel, Ekin Dogus Cubuk, Alexey Kurakin, and Chun-Liang Li.  Fixmatch: Simplifying semi-supervised learning with consistency and confidence.  Advances in neural information processing systems, 33:596–608, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            512.4,
+            550.5,
+            537.5
+          ],
+          "content": [
+            "Zitang Sun, Shin’ya Nishida, and Zhengbo Luo.  Unsupervised learning optical flow in multi-frame dynamic environment using temporal dynamic modeling.  arXiv preprint arXiv:2304.07159, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            542.7,
+            550.5,
+            578.7
+          ],
+          "content": [
+            "Yang Wang, Yi Yang, Zhenheng Yang, Liang Zhao, Peng Wang, and Wei Xu.  Occlusion aware unsupervised learning of optical flow.  In Proceedings of the IEEE conference on computer vision and pattern recognition, pp. 4884–4893, 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            583.9,
+            550.5,
+            620.0
+          ],
+          "content": [
+            "Yidong Wang, Hao Chen, Qiang Heng, Wenxin Hou, Yue Fan, Zhen Wu, Jindong Wang, Marios Savvides, Takahiro Shinozaki, Bhiksha Raj, et al.  Freematch: Self-adaptive thresholding for semi-supervised learning.  arXiv preprint arXiv:2205.07246, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            625.2,
+            550.5,
+            650.3
+          ],
+          "content": [
+            "Junyan Xie, Linli Xu, and Enhong Chen.  Deep3d: Fully automatic 2d-to-3d video conversion with deep convolutional neural networks.  In AAAI, pp. 542–548, 2016."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            655.5,
+            550.5,
+            691.5
+          ],
+          "content": [
+            "Lihe Yang, Lei Qi, Litong Feng, Wayne Zhang, and Yinghuan Shi.  Revisiting weak-to-strong consistency in semi-supervised semantic segmentation.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 7236–7246, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            696.7,
+            550.5,
+            732.8
+          ],
+          "content": [
+            "Yu-Ting Yen, Chia-Ni Lu, Wei-Chen Chiu, and Yi-Hsuan Tsai.  3D-PL: Domain Adaptive Depth Estimation with 3D-aware Pseudo-Labeling, September 2022.  URL http://arxiv.org/abs/2209.09231. arXiv:2209.09231 [cs]."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 14,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            80.6,
+            550.5,
+            105.7
+          ],
+          "content": [
+            "Wei Yin, Yifan Liu, Chunhua Shen, and Youliang Yan.  Enforcing geometric constraints of virtual normal for depth prediction, July 2019.  URL https://arxiv.org/abs/1907.12209v2."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            149.4,
+            550.5,
+            185.4
+          ],
+          "content": [
+            "Zhichao Yin, Jianping Shi, Hui Li, Xiaogang Dai, and Xinchao Lin.  Geonet: Unsupervised learning of dense depth, optical flow and camera pose.  In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pp. 1983–1992, 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            229.1,
+            550.5,
+            254.2
+          ],
+          "content": [
+            "Weihao Yuan, Xiaodong Gu, Zuozhuo Dai, Siyu Zhu, and Ping Tan.  New crfs: Neural window fully-connected crfs for monocular depth estimation.  arXiv preprint arXiv:2203.01502, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            297.9,
+            550.5,
+            333.9
+          ],
+          "content": [
+            "Sangdoo Yun, Dongyoon Han, Seong Joon Oh, Sanghyuk Chun, Junsuk Choe, and Youngjoon Yoo.  CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features, August 2019.  URL http://arxiv.org/abs/1905.04899.  arXiv:1905.04899 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            377.6,
+            550.5,
+            413.6
+          ],
+          "content": [
+            "Bowen Zhang, Yidong Wang, Wenxin Hou, Hao Wu, Jindong Wang, Manabu Okumura, and Takahiro Shinozaki.  Flexmatch: Boosting semi-supervised learning with curriculum pseudo labeling.  Advances in Neural Information Processing Systems, 34:18408–18419, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            457.3,
+            550.5,
+            493.4
+          ],
+          "content": [
+            "Shanshan Zhao, Huan Fu, Mingming Gong, and Dacheng Tao.  Geometry-Aware Symmetric Domain Adaptation for Monocular Depth Estimation, April 2019.  URL http://arxiv.org/abs/1904.01870. arXiv:1904.01870 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            537.0,
+            550.5,
+            573.1
+          ],
+          "content": [
+            "Chuanxia Zheng, Tat-Jen Cham, and Jianfei Cai.  T2Net: Synthetic-to-Realistic Translation for Solving Single-Image Depth Estimation Tasks, August 2018.  URL http://arxiv.org/abs/1808.01454. arXiv:1808.01454 [cs]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            616.8,
+            550.5,
+            652.8
+          ],
+          "content": [
+            "Tinghui Zhou, Matthew Brown, Noah Snavely, and David G Lowe.  Unsupervised learning of depth and ego-motion from video.  In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pp. 6619–6627, 2017."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            696.5,
+            550.5,
+            732.5
+          ],
+          "content": [
+            "Yuliang Zou, Zelun Luo, and Jia-Bin Huang.  Df-net: Unsupervised joint learning of depth and flow using cross-task consistency.  In Proceedings of the European conference on computer vision (ECCV), pp. 36–53, 2018."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 15,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            78.4,
+            149.7,
+            95.2
+          ],
+          "level": "section",
+          "content": [
+            "A Appendix"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            103.3,
+            136.8,
+            117.4
+          ],
+          "level": "subsection",
+          "content": [
+            "A.1 Metrics"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            123.6,
+            550.5,
+            148.7
+          ],
+          "content": [
+            "We use the common evaluation metrics used for several depth estimation benchmarks and established by Eigen et al. (2014). These include:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            102.3,
+            153.9,
+            271.8,
+            168.0
+          ],
+          "content": [
+            "• Root Mean Squared Error (RMSE):"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            265.8,
+            176.1,
+            547.2,
+            206.5
+          ],
+          "latex": "$$RMSE = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}||d_i - \\hat{d}_i||^2}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            102.3,
+            208.9,
+            162.7,
+            223.0
+          ],
+          "content": [
+            "• RMSE log:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            245.1,
+            227.9,
+            547.2,
+            258.3
+          ],
+          "latex": "$$RMSE_{log} = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}||\\log{d_i} - \\log{\\hat{d}_i}||^2}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            102.3,
+            259.8,
+            258.4,
+            273.9
+          ],
+          "content": [
+            "• Squared Relative Error (Sq Rel):"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            272.9,
+            278.3,
+            547.2,
+            308.7
+          ],
+          "latex": "$$Sq Rel = \\frac{1}{N}\\sum_{i=1}^{N}\\frac{||d_i - \\hat{d}_i||^2}{d_i^2}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            102.3,
+            310.0,
+            267.9,
+            324.1
+          ],
+          "content": [
+            "• Absolute Relative Error (Abs Rel):"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            275.4,
+            328.5,
+            547.2,
+            358.9
+          ],
+          "latex": "$$AbsRel = \\frac{1}{N}\\sum_{i=1}^{N}\\frac{|d_i - \\hat{d}_i|}{d_i}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            102.3,
+            359.9,
+            238.2,
+            374.0
+          ],
+          "content": [
+            "• Accuracy under threshold ",
+            {
+              "label": "formula",
+              "bbox": [
+                230.6,
+                364.2,
+                235.0,
+                373.0
+              ],
+              "text": "δ",
+              "latex": "$\\delta$"
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            241.5,
+            377.9,
+            547.2,
+            408.3
+          ],
+          "latex": "$$Accuracy_{\\delta} = \\frac{1}{N}\\sum_{i=1}^{N}I(|\\hat{d}_i - d_i| < (d_i*\\delta))$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            420.0,
+            547.2,
+            456.0
+          ],
+          "content": [
+            "Where ",
+            {
+              "label": "formula",
+              "bbox": [
+                111.3,
+                424.3,
+                119.3,
+                434.1
+              ],
+              "text": "di",
+              "latex": "$d_i$"
+            },
+            " is the ground truth depth, ",
+            {
+              "label": "formula",
+              "bbox": [
+                242.6,
+                421.7,
+                250.6,
+                434.1
+              ],
+              "text": "ˆdi",
+              "latex": "$\\hat{d}_i$"
+            },
+            " is the estimated depth, ",
+            {
+              "label": "formula",
+              "bbox": [
+                359.3,
+                424.3,
+                367.3,
+                433.2
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            " is the total number of samples, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                531.5,
+                423.8,
+                547.2,
+                433.2
+              ],
+              "text": "I(·)",
+              "latex": "$I(\\cdot)$"
+            },
+            " is an indicator function that returns 1 if the condition holds, 0 otherwise. In the experimental results ",
+            {
+              "label": "formula",
+              "bbox": [
+                534.7,
+                435.3,
+                547.2,
+                444.1
+              ],
+              "text": "A1",
+              "latex": "$A1$"
+            },
+            " refers to ",
+            {
+              "label": "formula",
+              "bbox": [
+                118.3,
+                446.2,
+                154.1,
+                455.1
+              ],
+              "text": "δ<1.25",
+              "latex": "$\\delta< 1.25$"
+            },
+            ",",
+            {
+              "label": "formula",
+              "bbox": [
+                156.9,
+                446.2,
+                169.3,
+                455.1
+              ],
+              "text": "A2",
+              "latex": "$A2$"
+            },
+            " to ",
+            {
+              "label": "formula",
+              "bbox": [
+                184.8,
+                444.7,
+                224.6,
+                455.1
+              ],
+              "text": "δ<1.252",
+              "latex": "$\\delta< 1.25^2$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                247.8,
+                446.2,
+                260.3,
+                455.1
+              ],
+              "text": "A3",
+              "latex": "$A3$"
+            },
+            " to ",
+            {
+              "label": "formula",
+              "bbox": [
+                275.7,
+                444.7,
+                315.5,
+                455.1
+              ],
+              "text": "δ<1.253",
+              "latex": "$\\delta<1.25^3$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            465.9,
+            153.9,
+            480.0
+          ],
+          "level": "subsection",
+          "content": [
+            "A.2 Pretraining"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            486.2,
+            550.5,
+            522.3
+          ],
+          "content": [
+            "During pretraining, we solely use source domain data ",
+            {
+              "label": "formula",
+              "bbox": [
+                321.3,
+                490.6,
+                334.4,
+                500.3
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            " to train the depth estimation model ",
+            {
+              "label": "formula",
+              "bbox": [
+                504.1,
+                490.0,
+                520.6,
+                499.4
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            ". The following sections explain hyperparameter adjustment for the proposed pretraining approach and provide more information on the used augmentations during pretraining."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            530.8,
+            550.5,
+            599.7
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                530.8,
+                200.3,
+                545.0
+              ],
+              "level": "paragraph",
+              "content": [
+                "CutMix Hyperparameter ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    193.9,
+                    535.1,
+                    200.3,
+                    544.0
+                  ],
+                  "text": "α",
+                  "latex": "$\\alpha$"
+                }
+              ]
+            },
+            " We use a hyperparameter of ",
+            {
+              "label": "formula",
+              "bbox": [
+                344.2,
+                535.1,
+                381.8,
+                544.0
+              ],
+              "text": "α=0.5",
+              "latex": "$\\alpha= 0.5$"
+            },
+            " to balance the information between the original and augmented images during CutMix (Yun et al., 2019). This ratio was chosen so that the model would not be overwhelmed by drastic augmentations, as monocular depth estimation requires an understanding of the surrounding scene context. With ",
+            {
+              "label": "formula",
+              "bbox": [
+                329.4,
+                568.0,
+                365.4,
+                576.9
+              ],
+              "text": "α=0.5",
+              "latex": "$\\alpha=0.5$"
+            },
+            ", patches from the two input images are mixed approximately equally, providing additional cues about depth relationships while still retaining most of the original scene structure."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            608.3,
+            550.5,
+            655.3
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                608.3,
+                171.5,
+                622.4
+              ],
+              "level": "paragraph",
+              "content": [
+                "Other augmentations"
+              ]
+            },
+            " In addition to CutMix augmentations during the pre-training, we also employ standard color and geometric data augmentation techniques. Color augmentations, including random jitter, are applied to expose the model to variations in colorspace. Furthermore, geometric transformations such as random rotations are utilised. This can be seen in Fig. 5."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            663.8,
+            550.5,
+            732.8
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                663.8,
+                166.9,
+                678.0
+              ],
+              "level": "paragraph",
+              "content": [
+                "Quantitative results"
+              ]
+            },
+            " Our findings demonstrate that models pre-trained using the augmentation pipeline incorporating CutMix, randomised colorspace jittering, and geometric rotations produce improved depth predictions compared to networks exclusively optimised on the labeled vKITTI source data without augmentations (see Tab. 7). However, quantitative evaluation reveals the proposed approach does not achieve a performance similar to state-of-the-art methods for monocular depth estimation in unsupervised domain adaptation."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 16,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            102.6,
+            81.9,
+            523.8,
+            208.5
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            218.2,
+            550.5,
+            243.3
+          ],
+          "content": [
+            "Figure 5: CutMix augmented images with random jitter and rotation augmentations in ",
+            {
+              "label": "formula",
+              "bbox": [
+                471.7,
+                222.5,
+                484.9,
+                232.3
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            " for images in vKITTI."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            102.6,
+            252.9,
+            523.8,
+            457.5
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            115.3,
+            458.2,
+            520.2,
+            472.3
+          ],
+          "content": [
+            "Input image ",
+            {
+              "label": "formula",
+              "bbox": [
+                171.5,
+                462.5,
+                182.3,
+                472.3
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            " Zheng et al. (2018) Yen et al. (2022) ",
+            {
+              "label": "formula",
+              "bbox": [
+                431.1,
+                461.9,
+                447.6,
+                471.4
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " after refinement"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            478.8,
+            550.5,
+            503.8
+          ],
+          "content": [
+            "Figure 6: Additional qualitative results on KITTI eigen test samples ",
+            {
+              "label": "formula",
+              "bbox": [
+                398.3,
+                483.1,
+                408.7,
+                492.8
+              ],
+              "text": "xu",
+              "latex": "$x_u$"
+            },
+            " between other state-of-the-art models."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            520.2,
+            550.5,
+            589.1
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                520.2,
+                159.1,
+                534.3
+              ],
+              "level": "paragraph",
+              "content": [
+                "Qualitative results"
+              ]
+            },
+            " Further qualitative results in the pretraining stage, where the model ",
+            {
+              "label": "formula",
+              "bbox": [
+                465.9,
+                524.0,
+                482.4,
+                533.4
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " is only trained on heavily augmented source data in ",
+            {
+              "label": "formula",
+              "bbox": [
+                243.5,
+                535.5,
+                256.6,
+                545.2
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            ", can be seen in Fig. 7. A comparison between the pretrained ",
+            {
+              "label": "formula",
+              "bbox": [
+                530.7,
+                534.9,
+                547.2,
+                544.3
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                98.6,
+                545.9,
+                115.1,
+                555.3
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " after the proposed approach shows a clear smoothing effect of our approach. Sharp discontinuities present in the boundary regions of the pretrained ",
+            {
+              "label": "formula",
+              "bbox": [
+                294.1,
+                556.8,
+                310.5,
+                566.3
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " maps are noticeably attenuated after refinement. This indicates the model ",
+            {
+              "label": "formula",
+              "bbox": [
+                167.8,
+                567.8,
+                184.3,
+                577.2
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " learns to produce depth outputs that align more smoothly across pixel neighbours after leveraging both labelled source data and unlabelled target images during refinement."
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            606.9,
+            550.5,
+            632.0
+          ],
+          "content": [
+            "Table 7: Depth estimation performance of our model ",
+            {
+              "label": "formula",
+              "bbox": [
+                319.9,
+                610.7,
+                336.4,
+                620.1
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " after the pretraining in ",
+            {
+              "label": "formula",
+              "bbox": [
+                447.1,
+                611.2,
+                460.2,
+                621.0
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            ". ",
+            {
+              "label": "formula",
+              "bbox": [
+                470.4,
+                610.7,
+                486.9,
+                620.1
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " is trained on vKITTI only and tested on KITTI (50m cap). Different augmentation pipelines are compared."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            121.0,
+            629.9,
+            505.4,
+            672.9
+          ],
+          "latex": "\\begin{tabular}{cccccccccccccc}\n\\hline\nAugmentations & AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$ & RMSE log$\\downarrow$ & A1$\\uparrow$&A2$\\uparrow$&A3$\\uparrow$ \\\\\n\\hline\nNone& 0.244 & 1.771 & 5.354 & 0.313 & 0.647 & 0.866 & 0.943 \\\\\nCutMix, rotations, jitter&0.173&1.413&5.062&0.264&0.767&0.906&0.957\\\\\nRotations, jitter&0.187&1.538&5.104&0.266&0.756&0.901&0.958\\\\\n\n\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>Augmentations</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log$\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th></tr><tr><td>None</td><td>0.244</td><td>1.771</td><td>5.354</td><td>0.313</td><td>0.647</td><td>0.866</td><td>0.943</td></tr><tr><td>CutMix, rotations, jitter</td><td>0.173</td><td>1.413</td><td>5.062</td><td>0.264</td><td>0.767</td><td>0.906</td><td>0.957</td></tr><tr><td>Rotations, jitter</td><td>0.187</td><td>1.538</td><td>5.104</td><td>0.266</td><td>0.756</td><td>0.901</td><td>0.958</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            696.7,
+            550.5,
+            732.8
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                696.7,
+                151.6,
+                710.8
+              ],
+              "level": "paragraph",
+              "content": [
+                "Training process"
+              ]
+            },
+            " During refinement, both the source (",
+            {
+              "label": "formula",
+              "bbox": [
+                326.5,
+                701.0,
+                339.7,
+                710.8
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            ") and target (",
+            {
+              "label": "formula",
+              "bbox": [
+                402.9,
+                701.0,
+                415.9,
+                710.8
+              ],
+              "text": "DT",
+              "latex": "$D_T$"
+            },
+            ") datasets are jointly used to update the monocular depth estimation model ",
+            {
+              "label": "formula",
+              "bbox": [
+                284.9,
+                711.4,
+                301.4,
+                720.8
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            ". To augment the training data, we apply a combination of various techniques, which will be discussed in the following section. Subsequently, we provide more"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 17,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            102.6,
+            203.2,
+            523.8,
+            562.2
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            145.2,
+            562.9,
+            503.2,
+            577.0
+          ],
+          "content": [
+            "Input image ",
+            {
+              "label": "formula",
+              "bbox": [
+                201.4,
+                567.2,
+                212.2,
+                577.0
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            " pretrained ",
+            {
+              "label": "formula",
+              "bbox": [
+                332.9,
+                566.7,
+                345.5,
+                576.1
+              ],
+              "text": "f(·",
+              "latex": "$f(\\cdot$"
+            },
+            ") ",
+            {
+              "label": "formula",
+              "bbox": [
+                414.2,
+                566.7,
+                430.7,
+                576.1
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " after refinement"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            583.8,
+            550.5,
+            608.9
+          ],
+          "content": [
+            "Figure 7: Comparison of depth predictions on KITTI eigen test samples ",
+            {
+              "label": "formula",
+              "bbox": [
+                386.9,
+                588.2,
+                397.3,
+                597.9
+              ],
+              "text": "xu",
+              "latex": "$x_u$"
+            },
+            ", after pretraining (middle column) and after refinement (right column)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 18,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            80.6,
+            550.5,
+            105.7
+          ],
+          "content": [
+            "qualitative results. Finally, we present details on the computational resources required for the refinement process."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            116.0,
+            209.3,
+            130.1
+          ],
+          "level": "subsection",
+          "content": [
+            "A.3 Further ablation studies"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            136.3,
+            550.5,
+            194.3
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                136.3,
+                225.3,
+                151.4
+              ],
+              "level": "paragraph",
+              "content": [
+                "Number of perturbations in ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    202.2,
+                    138.4,
+                    225.3,
+                    151.4
+                  ],
+                  "text": "Ltcons",
+                  "latex": "$\\mathcal{L}_{cons}^t$"
+                }
+              ]
+            },
+            " To explore the effect of increasing target domain perturbations, we conduct an experiment varying the number of augmentation streams applied to target samples (see Tab. 8). Specifically, we evaluate model performance when employing two, three and four independent RandAugment (Cubuk et al., 2019) augmentations of target samples simultaneously as multi-stream perturbations during training, in addition to the pairwise supervised source loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                368.6,
+                182.2,
+                383.9,
+                193.3
+              ],
+              "text": "Ls∑︁",
+              "latex": "$\\mathcal{L}_{\\sum}^s$"
+            },
+            "."
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            212.7,
+            550.5,
+            238.7
+          ],
+          "content": [
+            "Table 8: Comparison of required GPU memory and performance metrics for two,three and four perturbations of target images for the target loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                233.3,
+                225.7,
+                256.3,
+                238.7
+              ],
+              "text": "Ltcons",
+              "latex": "$\\mathcal{L}_{cons}^t$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            182.4,
+            235.6,
+            444.0,
+            278.7
+          ],
+          "latex": "\\begin{tabular}{cccccccccccccc}\n\\hline\n\\# of perturbations & required GPU memory  & Abs Rel$\\downarrow$ & A1$\\uparrow$\\\\\\hline\n2&30GB&0.165&0.779\\\\\n3&35GB&\\textbf{0.161}&0.785\\\\\n4&40GB&\\textbf{0.161}&\\textbf{0.786}\\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th># of perturbations</th><th>required GPU memory</th><th>Abs Rel$\\downarrow$</th><th>A1$\\uparrow$</th></tr><tr><td>2</td><td>30GB</td><td>0.165</td><td>0.779</td></tr><tr><td>3</td><td>35GB</td><td>0.161</td><td>0.785</td></tr><tr><td>4</td><td>40GB</td><td>0.161</td><td>0.786</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            287.6,
+            550.5,
+            389.4
+          ],
+          "content": [
+            "It should be noted that we calculate the number of perturbations by counting each augmented sample alongside its corresponding original, non-augmented counterpart. For example, to obtain a total of three perturbations, we employ one baseline image paired with two transformed views. Our experiments revealed that the quantity of perturbations applied to target domain data has a substantial impact on the efficacy of the proposed approach. While gains were observed for all perturbation counts investigated, performance improvements became more pronounced with more than two augmented samples. Peak results were attained with three perturbations, as evidenced by our key evaluation metrics. As incorporating additional perturbations linearly increases computational overhead and memory requirements, we opted to use the three-perturbation setting due to its trade-off between achieved accuracy and demanded resources."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            398.4,
+            550.5,
+            456.3
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                398.4,
+                296.0,
+                412.5
+              ],
+              "level": "paragraph",
+              "content": [
+                "Training time in comparison to other approaches"
+              ]
+            },
+            " To facilitate quantitative comparison of computational requirements, we conducted an ablation analysis reporting training time and number of models for our method and relevant baselines. Since training duration scales with the number of models optimized as well as their architectures, we record both the total time spent training and the additional models employed beyond our approach. Across all experiments, we log two performance metrics(see Tab. 9)."
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            473.0,
+            550.5,
+            498.1
+          ],
+          "content": [
+            "Table 9: Comparison of the proposed approach with other methods in terms of the total training time, the number of additionally trained models and two performance metrics."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            97.1,
+            495.5,
+            529.3,
+            548.5
+          ],
+          "latex": "\\begin{tabular}{cccccccccccccc}\n\\hline\nMethod & Total training time & \\# of trainable models &Abs Rel$\\downarrow$ & A2$\\uparrow$\\\\\n\\hline\nOurs & $\\approx$6h &1&0.161&0.918\\\\\n~\\cite{zheng_t2net_2018}&$\\approx$8h&3&0.168&0.912\\\\\n~\\cite{yen_3d-pl_2022}&-&2&0.162&0.916\\\\\n~\\cite{lopez-rodriguez_desc_2020}&$\\approx$18h&3&0.161&0.915\\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>Method</th><th>Total training time</th><th># of trainable models</th><th>Abs Rel$\\downarrow$</th><th>A2$\\uparrow$</th></tr><tr><td>Ours</td><td>$\\approx$6h</td><td>1</td><td>0.161</td><td>0.918</td></tr><tr><td>Zheng et al. (2018)</td><td>$\\approx$8h</td><td>3</td><td>0.168</td><td>0.912</td></tr><tr><td>Yen et al. (2022)</td><td>-</td><td>2</td><td>0.162</td><td>0.916</td></tr><tr><td>Lopez-Rodriguez &amp; Mikolajczyk (2020)</td><td>$\\approx$18h</td><td>3</td><td>0.161</td><td>0.915</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            557.9,
+            550.5,
+            626.8
+          ],
+          "content": [
+            "Due to the unavailability of training code from 3D-PL (Yen et al., 2022), we could not directly replicate their model optimization procedure and thus cannot report their total training time. While DESC (Lopez-Rodriguez & Mikolajczyk, 2020) attains markedly better results than other referenced techniques, it employs a multi-stage pipeline incorporating additional models for object detection, sim-to-real translation, and depth estimation. Remarkably, our proposed method outperforms all prior work across standard evaluation metrics for this task while retaining a highly efficient single-model formulation."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            635.8,
+            550.5,
+            732.8
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                635.8,
+                166.2,
+                649.9
+              ],
+              "level": "paragraph",
+              "content": [
+                "Significance of ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    151.0,
+                    637.8,
+                    166.2,
+                    648.9
+                  ],
+                  "text": "Ls∑︁",
+                  "latex": "$\\mathcal{L}_{\\sum}^s$"
+                }
+              ]
+            },
+            " We conduct additional ablation experiments to further evaluate the impact of our proposed pairwise source loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                237.5,
+                650.5,
+                252.8,
+                661.6
+              ],
+              "text": "Ls∑︁",
+              "latex": "$\\mathcal{L}_{\\sum}^s$"
+            },
+            " (see Tab. 10). First, we compare the standard per-sample ",
+            {
+              "label": "formula",
+              "bbox": [
+                535.9,
+                652.2,
+                546.7,
+                662.5
+              ],
+              "text": "L1",
+              "latex": "$\\mathcal{L}_1$"
+            },
+            " loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                100.5,
+                663.2,
+                163.1,
+                676.2
+              ],
+              "text": "(Ls1(ˆys,1,ys,1))",
+              "latex": "$(\\mathcal{L}_1^s(\\hat{y}_{s,1},y_{s,1}))$"
+            },
+            " against our pairwise formulation. Secondly, we independently apply the pairwise loss (",
+            {
+              "label": "formula",
+              "bbox": [
+                102.0,
+                675.4,
+                270.8,
+                688.5
+              ],
+              "text": "Ls∑︁,sep=L1(ˆys,1,ys,1)+L1(ˆys,2,ys,2))",
+              "latex": "$\\mathcal{L}_{\\sum,sep}^s = \\mathcal{L}_1(\\hat{y}_{s,1},y_{s,1}) + \\mathcal{L}_1(\\hat{y}_{s,2},y_{s,2}))$"
+            },
+            " without jointly optimising the samples. All experiments utilise three target domain perturbations for consistency regularisation, to isolate the effects of varying only the source supervision approach. Across all experiments utilising the source loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                292.6,
+                709.7,
+                303.2,
+                720.8
+              ],
+              "text": "Ls",
+              "latex": "$\\mathcal{L}^s$"
+            },
+            ", we observed a regularising effect relative to omitting source supervision entirely. However, upon closer inspection, the Abs Rel and Sq Rel error metrics revealed"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 19,
+      "blocks": [
+        {
+          "label": "caption",
+          "bbox": [
+            159.7,
+            87.6,
+            466.7,
+            101.7
+          ],
+          "content": [
+            "Table 10: Comparison of different implementations for the source loss."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            142.6,
+            99.0,
+            483.8,
+            153.4
+          ],
+          "latex": "\\begin{tabular}{cccccccccccccc}\n\\hline\nsource loss & AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$ & RMSE log$\\downarrow$ & A1$\\uparrow$&A2$\\uparrow$&A3$\\uparrow$ \\\\\\hline\nno source loss&0.171&1.178&4.544&0.248&0.781&0.912&0.965\\\\\n$\\mathcal{L}_{\\sum}^s$   & 0.161   & 1.028  & 4.449 & 0.237    & 0.785 & 0.918 & 0.968 \\\\\n$\\mathcal{L}_1^s$        & 0.167   & 1.143  & 4.468 & 0.241    & 0.783 & 0.913 & 0.965 \\\\\n$\\mathcal{L}_{\\sum,sep}^s$ & 0.164   & 1.109  & 4.491 & 0.241    & 0.781 & 0.912 & 0.966 \\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>source loss</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log$\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th></tr><tr><td>no source loss</td><td>0.171</td><td>1.178</td><td>4.544</td><td>0.248</td><td>0.781</td><td>0.912</td><td>0.965</td></tr><tr><td>$\\mathcal{L}_{\\sum}^s$</td><td>0.161</td><td>1.028</td><td>4.449</td><td>0.237</td><td>0.785</td><td>0.918</td><td>0.968</td></tr><tr><td>$\\mathcal{L}_1^s$</td><td>0.167</td><td>1.143</td><td>4.468</td><td>0.241</td><td>0.783</td><td>0.913</td><td>0.965</td></tr><tr><td>$\\mathcal{L}_{\\sum,sep}^s$</td><td>0.164</td><td>1.109</td><td>4.491</td><td>0.241</td><td>0.781</td><td>0.912</td><td>0.966</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            172.2,
+            550.5,
+            197.6
+          ],
+          "content": [
+            "a notable performance gap. Specifically, the pairwise loss ",
+            {
+              "label": "formula",
+              "bbox": [
+                343.1,
+                174.3,
+                362.6,
+                185.4
+              ],
+              "text": "L∑︁s",
+              "latex": "${\\mathcal{L}_{\\sum}}^s$"
+            },
+            " substantially outperformed the standard per-sample ",
+            {
+              "label": "formula",
+              "bbox": [
+                129.9,
+                185.2,
+                145.5,
+                196.3
+              ],
+              "text": "L1s",
+              "latex": "${\\mathcal{L}1}^s$"
+            },
+            " and independently applied pairwise ",
+            {
+              "label": "formula",
+              "bbox": [
+                306.9,
+                185.2,
+                340.4,
+                197.6
+              ],
+              "text": "L∑︁,seps",
+              "latex": "${\\mathcal{L}_{\\sum,sep}}^s$"
+            },
+            " variants."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            206.4,
+            550.5,
+            384.9
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                206.4,
+                190.7,
+                220.5
+              ],
+              "level": "paragraph",
+              "content": [
+                "Hyperparameter selection"
+              ]
+            },
+            " Given the lack of depth annotations in the target domain, we required an unsupervised method to assess prediction performance without ground truth labels. Gradient-based uncertainty estimation (Hornauer & Belagiannis, 2022) allows for such an evaluation under this unlabelled setting. By approximating a model’s uncertainty through perturbations and gradients, this technique enables quantification of a prediction’s ambiguity even without a labelled target. As our goal was to validate the quality and reliability of our estimated depth maps for the unlabelled target domain, we opted to apply this approach. The hyperparameters (",
+            {
+              "label": "formula",
+              "bbox": [
+                181.2,
+                287.4,
+                185.7,
+                296.3
+              ],
+              "text": "r",
+              "latex": "$r$"
+            },
+            ", learning rate, number of epochs) were optimised via predictive uncertainty estimation of the trained models. Models trained with various hyperparameter values were evaluated, model selection was then based on minimizing average estimated uncertainty. Specifically, we generated reference depth predictions by augmenting inputs through horizontal flipping (Hornauer & Belagiannis, 2022). To approximate uncertainty, gradients of the convolutional blocks within the UNet-based depth estimation network, particularly in the expansion phase, were extracted. We performed gradient-based uncertainty analysis on the KITTI Eigen validation split comprising 888 to evaluate outdoor performance. For indoors, we applied the uncertainty estimation to a held-out 1000 image NYUv2 subset, both unseen during training."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            79.2,
+            395.3,
+            203.9,
+            409.4
+          ],
+          "level": "subsection",
+          "content": [
+            "A.4 Training process in ",
+            {
+              "label": "formula",
+              "bbox": [
+                190.9,
+                399.6,
+                203.9,
+                409.4
+              ],
+              "text": "DT",
+              "latex": "$D_T$"
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            415.7,
+            550.5,
+            528.5
+          ],
+          "content": [
+            "To gain deeper insights, ablation experiments are also conducted investigating the impact of perturbations applied via RandAugment (Cubuk et al., 2019) mutli-stream consistency regularisation. RandAugment utilises randomly composed augmentations parameterised by the augmentation set ",
+            {
+              "label": "formula",
+              "bbox": [
+                434.2,
+                441.9,
+                440.3,
+                450.8
+              ],
+              "text": "S",
+              "latex": "$S$"
+            },
+            ", depth ",
+            {
+              "label": "formula",
+              "bbox": [
+                473.4,
+                441.9,
+                479.4,
+                450.8
+              ],
+              "text": "n",
+              "latex": "$n$"
+            },
+            " and severity ",
+            {
+              "label": "formula",
+              "bbox": [
+                535.7,
+                441.9,
+                544.4,
+                450.8
+              ],
+              "text": "m",
+              "latex": "$m$"
+            },
+            ". Specifically, we analyse variations in these hyperparameters which control the RandAugment transformations enforcing predictive consistency between augmented unlabelled target samples. The parameters studied include the augmentation set ",
+            {
+              "label": "formula",
+              "bbox": [
+                214.3,
+                474.8,
+                220.4,
+                483.7
+              ],
+              "text": "S",
+              "latex": "$S$"
+            },
+            " from which augmentations are selected, as well as the ranges ",
+            {
+              "label": "formula",
+              "bbox": [
+                507.2,
+                474.8,
+                513.1,
+                483.7
+              ],
+              "text": "n",
+              "latex": "$n$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                538.5,
+                474.8,
+                547.2,
+                483.7
+              ],
+              "text": "m",
+              "latex": "$m$"
+            },
+            " defining the permissible number and strength of augmentations in a random augmentation chain. Our default augmentation set is similar to the configuration presented in the FixMatch (Sohn et al., 2020) literature, though we additionally evaluate removing geometric transforms to analyse their contribution. The official augmentation set ",
+            {
+              "label": "formula",
+              "bbox": [
+                157.6,
+                518.6,
+                174.0,
+                528.4
+              ],
+              "text": "sfm",
+              "latex": "$s_{fm}$"
+            },
+            " used in FixMatch are:"
+          ]
+        },
+        {
+          "label": "code",
+          "bbox": [
+            79.2,
+            534.9,
+            189.2,
+            691.5
+          ],
+          "text": "s_fm = [AutoContrast(),\n    Brightness(),\n    Color(),\n    Contrast(),\n    Equalize(),\n    Identity(),\n    Posterize(),\n    Rotate(),\n    Sharpness(),\n    ShearX(),\n    ShearY(),\n    Solarize(),\n    TranslateX(),\n    TranslateY()]"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            698.0,
+            424.4,
+            712.1
+          ],
+          "content": [
+            "In our ablation studies we removed all geometric augmentation, such that ",
+            {
+              "label": "formula",
+              "bbox": [
+                404.6,
+                702.3,
+                421.1,
+                712.1
+              ],
+              "text": "sgeo",
+              "latex": "$s_{geo}$"
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "code",
+          "bbox": [
+            79.2,
+            718.6,
+            192.2,
+            732.8
+          ],
+          "text": "s_geo = [AutoContrast(),"
+        }
+      ]
+    },
+    {
+      "page_no": 20,
+      "blocks": [
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            87.6,
+            550.5,
+            123.7
+          ],
+          "content": [
+            "Table 11: Comparison of the refinement process trained on vKITTI-KITTI and tested on the KITTI eigen split (capped to 50m), depending on the augmentation set ",
+            {
+              "label": "formula",
+              "bbox": [
+                340.1,
+                102.9,
+                344.7,
+                111.7
+              ],
+              "text": "s",
+              "latex": "$s$"
+            },
+            ", depth ",
+            {
+              "label": "formula",
+              "bbox": [
+                379.8,
+                102.9,
+                385.8,
+                111.7
+              ],
+              "text": "n",
+              "latex": "$n$"
+            },
+            " and severity ",
+            {
+              "label": "formula",
+              "bbox": [
+                446.1,
+                102.9,
+                454.9,
+                111.7
+              ],
+              "text": "m",
+              "latex": "$m$"
+            },
+            " of the augmentation in ",
+            {
+              "label": "formula",
+              "bbox": [
+                90.8,
+                113.9,
+                103.8,
+                123.6
+              ],
+              "text": "DT",
+              "latex": "$D_T$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            143.6,
+            120.5,
+            482.8,
+            173.5
+          ],
+          "latex": "\\begin{tabular}{cccccccccccccc}\n\\hline\n$s$ & $n$ & $m$ & AbsRel$\\downarrow$ & SqRel$\\downarrow$ &RMSE$\\downarrow$ & RMSE log$\\downarrow$ & A1$\\uparrow$&A2$\\uparrow$&A3$\\uparrow$ \\\\\n\\hline\n$s_{geo}$ & 1 & 5&0.172&1.164&4.490&0.244&0.781&0.916&0.966\\\\\n$s_{fm}$& 1& 5& 0.169&1.087&\\textbf{4.428}&0.239&0.783&0.917&0.967\\\\\n$s_{fm}$& 5&7&0.173&1.123&4.41&0.242&0.781&0.916&0.966\\\\\n$s_{fm}$& 1&7&\\textbf{0.161}&\\textbf{1.028}&4.449&\\textbf{0.237}&\\textbf{0.785}&\\textbf{0.918}&\\textbf{0.968}\\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>$s$</th><th>$n$</th><th>$m$</th><th>AbsRel$\\downarrow$</th><th>SqRel$\\downarrow$</th><th>RMSE$\\downarrow$</th><th>RMSE log$\\downarrow$</th><th>A1$\\uparrow$</th><th>A2$\\uparrow$</th><th>A3$\\uparrow$</th></tr><tr><td>$s_{geo}$</td><td>1</td><td>5</td><td>0.172</td><td>1.164</td><td>4.490</td><td>0.244</td><td>0.781</td><td>0.916</td><td>0.966</td></tr><tr><td>$s_{fm}$</td><td>1</td><td>5</td><td>0.169</td><td>1.087</td><td>4.428</td><td>0.239</td><td>0.783</td><td>0.917</td><td>0.967</td></tr><tr><td>$s_{fm}$</td><td>5</td><td>7</td><td>0.173</td><td>1.123</td><td>4.41</td><td>0.242</td><td>0.781</td><td>0.916</td><td>0.966</td></tr><tr><td>$s_{fm}$</td><td>1</td><td>7</td><td>0.161</td><td>1.028</td><td>4.449</td><td>0.237</td><td>0.785</td><td>0.918</td><td>0.968</td></tr></table>"
+        },
+        {
+          "label": "code",
+          "bbox": [
+            79.2,
+            192.9,
+            148.6,
+            283.8
+          ],
+          "text": "    Brightness(),\n    Color(),\n    Contrast(),\n    Equalize(),\n    Identity(),\n    Posterize(),\n    Sharpness(),\n    Solarize()]"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            290.6,
+            550.5,
+            370.4
+          ],
+          "content": [
+            "In Tab. 11 the performance of the depth estimation model ",
+            {
+              "label": "formula",
+              "bbox": [
+                345.0,
+                294.3,
+                361.5,
+                303.7
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " is compared in mulitple variations of the hyperparameters ",
+            {
+              "label": "formula",
+              "bbox": [
+                154.4,
+                305.8,
+                159.1,
+                314.7
+              ],
+              "text": "s",
+              "latex": "$s$"
+            },
+            ",",
+            {
+              "label": "formula",
+              "bbox": [
+                161.9,
+                305.8,
+                167.9,
+                314.7
+              ],
+              "text": "n",
+              "latex": "$n$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                188.6,
+                305.8,
+                197.3,
+                314.7
+              ],
+              "text": "m",
+              "latex": "$m$"
+            },
+            ". The results indicate that the augmentation set ",
+            {
+              "label": "formula",
+              "bbox": [
+                404.0,
+                305.8,
+                420.6,
+                315.6
+              ],
+              "text": "sgeo",
+              "latex": "$s_{geo}$"
+            },
+            " is outperformed by ",
+            {
+              "label": "formula",
+              "bbox": [
+                506.3,
+                305.8,
+                522.7,
+                315.6
+              ],
+              "text": "sfm",
+              "latex": "$s_{fm}$"
+            },
+            ". The best performance is given for the parameter combination ",
+            {
+              "label": "formula",
+              "bbox": [
+                332.8,
+                316.8,
+                368.2,
+                326.6
+              ],
+              "text": "s=sfm",
+              "latex": "$s=s_{fm}$"
+            },
+            ",",
+            {
+              "label": "formula",
+              "bbox": [
+                371.5,
+                316.8,
+                396.7,
+                325.6
+              ],
+              "text": "n=1",
+              "latex": "$n=1$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                420.0,
+                316.8,
+                448.0,
+                325.6
+              ],
+              "text": "m=7",
+              "latex": "$m=7$"
+            },
+            " although performance gaps in general are minor for parameters within ",
+            {
+              "label": "formula",
+              "bbox": [
+                303.1,
+                327.7,
+                319.5,
+                337.5
+              ],
+              "text": "sfm",
+              "latex": "$s_{fm}$"
+            },
+            ". During our analysis of the augmented data, we observed that for the parameter setting of the depth parameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                362.8,
+                338.7,
+                388.4,
+                347.6
+              ],
+              "text": "n=1",
+              "latex": "$n=1$"
+            },
+            ", the transformations sometimes did not perturb the input at all, limiting their regularisation effect. To address this, we introduce a static CutOut augmentation applied to the input images prior to the other transformations."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            379.7,
+            550.5,
+            426.7
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                379.7,
+                159.6,
+                393.8
+              ],
+              "level": "paragraph",
+              "content": [
+                "Qualitative results"
+              ]
+            },
+            " To further evaluate our approach on more complex KITTI scenes, Fig. 6 compares our refined model ",
+            {
+              "label": "formula",
+              "bbox": [
+                142.1,
+                394.4,
+                158.5,
+                403.8
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " to other state-of-the-art methods using denser samples from the KITTI eigen test split. Qualitatively, our method produces depth maps that better preserve fine structural details throughout the scenes."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            429.5,
+            550.5,
+            476.5
+          ],
+          "content": [
+            "Prior work tends to oversmooth object boundaries and thin structures such as street signs. In contrast, ",
+            {
+              "label": "formula",
+              "bbox": [
+                79.2,
+                444.2,
+                95.7,
+                453.6
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " trained with our domain adaptation framework more sharply smoothes objects at boundaries while still maintaining consistent predictions. This indicates its capability to balance high-frequency content with regularizing across image domains ",
+            {
+              "label": "formula",
+              "bbox": [
+                231.1,
+                466.7,
+                244.2,
+                476.5
+              ],
+              "text": "DS",
+              "latex": "$D_S$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                267.8,
+                466.7,
+                280.8,
+                476.5
+              ],
+              "text": "DT",
+              "latex": "$D_T$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            479.3,
+            550.5,
+            515.4
+          ],
+          "content": [
+            "To further demonstrate the effectiveness of our approach in indoor scenes, we present qualitative evaluations on the NYUv2 (Nathan Silberman & Fergus, 2012) eigen test set (Eigen et al., 2014) in Fig. 8. Similar to the outdoor KITTI results, our method preserves fine-scale structural details that prior methods often overlook."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            518.2,
+            550.5,
+            554.2
+          ],
+          "content": [
+            "For example, as shown in the first row of Fig. 8, our predicted depth maps are able to sharply identify objects like toilet seats with thin structures. Additionally, Fig. 8 shows that our approach accurately infers the scene layout while also capturing small objects such as a desk lamp against complex indoor backgrounds."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            563.5,
+            550.5,
+            588.5
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                79.2,
+                563.5,
+                181.1,
+                577.6
+              ],
+              "level": "paragraph",
+              "content": [
+                "Hardware requirements"
+              ]
+            },
+            " Empirically, we found a ratio parameter ",
+            {
+              "label": "formula",
+              "bbox": [
+                371.5,
+                567.8,
+                396.0,
+                576.6
+              ],
+              "text": "r=2",
+              "latex": "$r=2$"
+            },
+            " performed best across indoor and outdoor scenes. With a batch size ",
+            {
+              "label": "formula",
+              "bbox": [
+                230.8,
+                578.7,
+                238.8,
+                587.6
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            " of 12, the concatenated inputs contain ",
+            {
+              "label": "formula",
+              "bbox": [
+                413.7,
+                578.7,
+                468.7,
+                588.5
+              ],
+              "text": "Nconcat=42",
+              "latex": "$N_{concat}=42$"
+            },
+            " images as:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            206.7,
+            595.3,
+            547.2,
+            633.0
+          ],
+          "latex": "$$N_{concat}=\\underbrace{3\\times N\\times\\frac{1}{r}}_{[x_u,\\tilde{x}_{u,1},\\tilde{x}_{u,2}] \\in D_T}+\\underbrace{2\\times N\\times r}_{[x_{s,1},x_{s,2}] \\in D_S}\\bigg|_{r=2,b=12}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            643.7,
+            550.5,
+            668.8
+          ],
+          "content": [
+            "For KITTI resized to 640x192, this requires 35GB of GPU memory. With NYUv2 at 256x192, memory usage is 20GB."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            79.2,
+            671.6,
+            550.5,
+            718.6
+          ],
+          "content": [
+            "Higher resolutions increase memory cost due to redundant feature representations. We also tested varying ",
+            {
+              "label": "formula",
+              "bbox": [
+                79.2,
+                686.9,
+                87.2,
+                695.7
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            ", but larger batches exceed GPU limits whereas smaller ",
+            {
+              "label": "formula",
+              "bbox": [
+                327.0,
+                686.9,
+                335.0,
+                695.7
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            " weakened the overall regularisation effect. Given hardware constraints, the above configuration provides the optimal trade-off between batch size, memory requirements, and regularisation effect during our refinement approach."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 21,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            102.6,
+            197.6,
+            523.8,
+            557.8
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            135.3,
+            558.5,
+            493.3,
+            572.6
+          ],
+          "content": [
+            "Input image ",
+            {
+              "label": "formula",
+              "bbox": [
+                191.4,
+                562.8,
+                202.2,
+                572.6
+              ],
+              "text": "xu",
+              "latex": "$\\mathbf{x}_u$"
+            },
+            " Zheng et al. (2018) ",
+            {
+              "label": "formula",
+              "bbox": [
+                404.2,
+                562.3,
+                420.7,
+                571.7
+              ],
+              "text": "f(·)",
+              "latex": "$f(\\cdot)$"
+            },
+            " after refinement"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            79.2,
+            579.0,
+            550.5,
+            615.0
+          ],
+          "content": [
+            "Figure 8: Qualitative results on NYUv2 eigen test samples ",
+            {
+              "label": "formula",
+              "bbox": [
+                331.3,
+                583.3,
+                341.7,
+                593.1
+              ],
+              "text": "xu",
+              "latex": "$x_u$"
+            },
+            " to another state-of-the-art model. Both models were trained in the indoor domain adaptation setting (SceneNet-NYUv2) and are evaluated on NYUv2 eigen test samples."
+          ]
+        }
+      ]
+    }
+  ]
+}

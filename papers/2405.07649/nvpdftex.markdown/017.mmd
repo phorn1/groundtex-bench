@@ -1,0 +1,32 @@
+Again, similar to lemma 1, we have: _a<sub>m</sub>_=1_/_2_np_ and _b<sub>m</sub>_=(-1_/_2)(1-2_u<sub>i</sub>c_)+1_/_2_np_. Thus, _a<sub>m</sub>_-_b<sub>m</sub>_=(-1_/_2)(1-2_u<sub>i</sub>c_). Finally \(\sum_{m=1}^{np}(a_m-b_m)^2=\sum_{m=1}^{np}(1/4)(1-4u_ic+4u_i^2c^2)=np/4\). Hence, according to Hoeffding’s inequality:
+
+\(\mathbb{P}\left[\left|\left(\left(\frac{\sum_{i=1}^n\sum_{j=1}^p\mathbf{Y}_\mathbf{ij}}{np\theta}\right)-1\right)\frac{-1}{2}-\left(\frac{c}{\sqrt{n}}\right)^2\right|>t\right]\le 2exp\left(-8t^2\theta^2np\right)\)
+
+Finally, we analyze the calculation of the _u<sub>i</sub>_’s. We can either set the _u<sub>i</sub>_’s based on Algorithm 3 or we can directly set the _u<sub>i</sub>_’s based on the following:
+
+Note that both the method explained in Algorithm 3 and what we have described here are equivalent. They represent two different ways of expressing the same quantity.<br>
+Set
+
+\(u_i=\left(\frac{\sum_{j=1}^p\mathbf{Y}_\mathbf{ij}}{p\theta}-1\right)\left(\frac{-1}{2c}\right)\)
+
+Set \(c'=c/\sqrt{n}\). Then we have:
+
+\(u_i=\left(\frac{\sum_{j=1}^p\mathbf{Y}_\mathbf{ij}}{p\theta}-1\right)\left(\frac{-1}{2c'\sqrt{n}}\right)=y\left(\frac{-1}{2c'\sqrt{n}}\right)\)
+
+As a consequence, the error in any given _u<sub>i</sub>_ has two components - due to the error in \(c'\) and the deviation in the empirical correlation above. We bound this by taking the union bound over the probability of error in each case. For \(p=\Omega(1)\), the error in \(c'\) is low. Thus, the governing term is the error in the first term. Just like the previous proofs, we once again define a random variable \(Z_m=(-1/2c)(\mathbf{Y}_\mathbf{ij}-\theta)/p\theta\). Effectively,
+
+\(Z_m=\frac{-1}{2c}\left(\frac{\left(\sum_{k=1}^n(\delta_{ik}-2u_iu_k)\mathbf{X}_\mathbf{kj}\right)-\theta}{p\theta}\right)\)
+
+Define \(S=\sum_{m=1}^pZ_m\).
+
+\(\mathbb{E}[S]=\mathbb{E}\left[\sum_{m=1}^pZ_m\right]=u_i\)
+
+Similar to above, we have _a<sub>m</sub>_=1_/_2_cp_ and \(b_m=(-1/2c)(\delta_{im}-2u_iu_m)+1/2cp\). Thus, \(a_m-b_m=(-1/2)(\delta_{im}-2u_iu_m)\). \(\sum_{m=1}^p(a_m-b_m)^2=\sum_{m=1}^p(1/4c^2)(\delta_{im}^2-4u_iu_m\delta_{im}+4u_i^2u_m^2)=p/(4c^2)\) Finally According to Hoeffding’s inequality:
+
+\(\mathbb{P}\left[\left|\left(\frac{\sum_{j=1}^p\mathbf{Y}_\mathbf{ij}}{p\theta}-1\right)\left(\frac{-1}{2c}\right)-u_i\ge t\right|\right]\le 2exp(-8t^2c^2\theta^2p)\)
+
+This is for any given _u<sub>i</sub>_. We take the union bound over all _u<sub>i</sub>_’s since we want to find the error in the \(l_\infty\) sense. We want this error to be (over the union bound), at most, say, \(O(\frac{1}{n})\). Hence, \(2nexp(-8t^2c^2\theta^2p)\le\frac{1}{n}\). On solving, we get
+
+\(p=\Omega\left(\frac{log(2n^2)}{8t^2c^2\theta^2}\right)\)
+
+17

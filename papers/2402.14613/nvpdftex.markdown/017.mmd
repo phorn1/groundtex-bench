@@ -1,0 +1,42 @@
+FACTORIZATION AND IRREDUCIBILITY OF COMPOSED PRODUCTS 17
+
+i.e., \(\phi\) is bilinear over F_<sub>q</sub>_. We can apply the same methods, i.e., Lemmas 3.1 and 3.2 for this case as well. The difference in the approach here is that instead of polynomial bases of the form \(\{1,\alpha,\dots,\alpha^{m-1}\}\), we need to use _normal bases_. An element \(\alpha\in\mathbb{F}_{q^m}\) is called normal over F_<sub>q</sub>_, if the conjugates \(\alpha,\alpha^q,\dots,\alpha^{q^{m-1}}\) are linearly independent over F_<sub>q</sub>_. Define
+
+\(\mathcal{N}_q(m):=\{\alpha\in\mathbb{F}_{q^m}:\alpha\text{is normal over}\mathbb{F}_q\}.\)
+
+It is well known that \(\mathcal{N}_q(m)\neq\emptyset\) for any choice of _q,m_. Obviously, N_<sub>q</sub>_(_m_) is a Frobenius invariant set, and the inclusion \(\mathcal{N}_q(m)\subseteq\mathcal{F}_q(m)\) holds. Additionally, recall that we call \(u\in\mathbb{F}_q[X]\) a _q_-polynomial if it has the form \(u(X)=\sum_ic_iX^{q^i}\).
+
+## 4.1. Equivalent and sufficient criteria for conjugate cancellation.
+
+We give an analog of Theorem 3.4 for the case of bilinear \(\phi\)-products. Note that compared to Theorem 3.4, we can choose much larger degrees. The proof of the theorem is essentially identical to Theorem 3.4, with polynomial bases exchanged for normal bases.
+
+**Theorem 4.1.** _Let m,n\>_1 _be coprime and let_ \(\phi\in\mathbb{F}_q[X,Y]\) _be bilinear over_ F_<sub>q</sub> with a representation_
+
+\(\phi(X,Y)=\sum_{s=1}^ru_s(X)v_s(Y),\)
+
+_where the q-polynomials_ \(u_s\in\mathbb{F}_q[X],v_s\in\mathbb{F}_q[Y]\) _are linearly independent over_ F_<sub>q</sub> with_ deg(_u<sub>s</sub>_)_\<q<sup>m</sup> and_ deg(_v<sub>s</sub>_)_\<q<sup>n</sup> for all s. The following are equivalent_
+
+(i) _The_ \(\phi\)_-product satisfies conjugate cancellation on_ \(\mathcal{N}_q(m)\times\mathcal{N}_q(n)\)_._
+
+(ii) _There exist_ \((\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)\) _with_ \(\mathbb{F}_q(u_1(\alpha),\dots,u_r(\alpha))=\mathbb{F}_{q^m}\) _and_ \(\mathbb{F}_q(v_1(\beta),\dots,v_r(\beta))=\mathbb{F}_{q^n}\)_._
+
+(iii) _For all_ \((\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)\) _we have_ \(\mathbb{F}_q(u_1(\alpha),\dots,u_r(\alpha))=\mathbb{F}_{q^m}\) _and_ \(\mathbb{F}_q(v_1(\beta),\dots,v_r(\beta))=\mathbb{F}_{q^n}\)_._
+
+_Proof._ Let \(\beta\in\mathcal{N}_q(n)\). Since gcd(_m,n_)=1, it follows from [7, Theorem 2.3.2] that the elements \(\{\beta,\beta^q,\beta^{q^2},\dots,\beta^{q^{n-1}}\}\) also form a normal basis of F<sub>(_q<sup>m</sup>_)<sup>_n_</sup></sub> over F_<sub>q<sup>m</sup></sub>_. Hence, \(\beta\in\mathcal{N}_{q^m}(n)\) and the inclusion \(\mathcal{N}_q(n)\subseteq\mathcal{N}_{q^m}(n)\) holds.
+
+Let \(c_s\in\mathbb{F}_{q^m}\) such that
+
+\(0=\sum_{s=1}^rc_sv_s(\beta)=\left(\sum_{s=1}^rc_sv_s\right)(\beta).\)
+
+This equation describes a linear combination of \(\beta,\beta^q,\dots,\beta^{q^{n-1}}\). It follows from \(\beta\in\mathcal{N}_{q^m}(n)\) that \(\sum_{s=1}^rc_sv_s=0\). Using the same argument as in the proof of Theorem 3.4, the linear independence of _v_<sub>1</sub>_,...,v<sub>r</sub>_ over F_<sub>q</sub>_ yields _c_<sub>1</sub>_,...,c<sub>r</sub>_=0. The equivalence of (i) and (ii) now follows by an identical argument on _u_<sub>1</sub>_,...,u<sub>r</sub>_ and the application of Lemma 3.2.
+
+The implication (iii) \(\Longrightarrow\) (ii) is obvious. Thus, it remains to show (ii) \(\Longrightarrow\) (iii). Let \(\gamma\in\mathcal{N}_q(m)\) be an arbitrary normal element. Let \(c_0,\dots,c_{n-1}\in\mathbb{F}_q\) such that \(\alpha=c_0\gamma+c_1\gamma^q+\cdots+c_{n-1}\gamma^{q^{n-1}}\). Then
+
+\(u_1(\alpha)=u_1(c_0\gamma+c_1\gamma^q+\cdots+c_{n-1}\gamma^{q^{n-1}})\)<br>
+\(=c_0u_1(\gamma)+c_1u_1(\gamma)^q+\cdots+c_{n-1}u_1(\gamma)^{q^{n-1}}\in\mathbb{F}_q(u_1(\gamma)).\)
+
+This shows \(\mathbb{F}_q(u_1(\alpha))\subseteq\mathbb{F}_q(u_1(\gamma))\). Repeating this argument for the remaining _u_<sub>2</sub>_,...,u<sub>r</sub>_ shows
+
+\(\mathbb{F}_{q^m}=\mathbb{F}_q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha))\subseteq\mathbb{F}_q(u_1(\gamma),u_2(\gamma),\dots,u_r(\gamma)),\)
+
+and thus \(\mathbb{F}_q(u_1(\gamma),u_2(\gamma),\dots,u_r(\gamma))=\mathbb{F}_{q^m}\). Since \(\gamma\) was arbitrary, this implies (3). □

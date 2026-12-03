@@ -1,0 +1,57 @@
+{
+  "markdown": "out/papers/2305.06210/groundtex.markdown",
+  "source_pdf": "groundtex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "The extraction matches the page text: title, author, affiliation, photo placeholder, abstract, section 1, section 2 and subsection 2.1. The reading order is correct. Superscript citations are present. The LaTeX macros \\ensuremath and \\relax are odd but render correctly. The subsection heading 2.1 is italic on the page and appears as a ### heading, which is acceptable. No missing or spurious content found.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text paragraph by paragraph. The opening paragraph, the section 2.2 heading and body, the Figure 1 caption, the section 3 heading, the section 3.1 heading and the section 3.1 paragraph all match the page. The three figure panels are represented by image placeholders, and they come before the caption, as on the page. The \\ensuremath macros are valid LaTeX notation. I found no missing, spurious or garbled content and no reading-order problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The observable in Section 4.1 is written as m_{\\ell\\ell\\nu j}, with two ℓ. The page appears to show m_{ℓνj}, with one ℓ, which fits the single-lepton final state.",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "The extraction follows the page's text, headings, order and numbers: the 2.2±0.7 background events, the 2.6σ/2.0σ excess at 3.8 TeV, the 250–900 GeV range, 20 fb to 7 pb, and the citations. The one discrepancy I found is the observable in Section 4.1. The page appears to show m_{ℓνj}, with a single ℓ. That is consistent with a single-lepton final state, t→ℓνb. The extraction writes m_{\\ell\\ell\\nu j}, with a doubled ℓ. I could not read this glyph with full certainty.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has three image placeholders for the three plots. The Figure 2 caption is complete and correct, including the superscript citations and math. The continuation paragraph, the Acknowledgments and all 17 references match the page in text and order. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "extracted": 4,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 1,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

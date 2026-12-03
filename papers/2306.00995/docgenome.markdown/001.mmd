@@ -1,0 +1,55 @@
+
+\emph{Grothendieck's constant}, denoted $K_G$, is defined as the smallest real $K>0$ such that we can
+write $\lbr\vec{x},\vec{y}\rbr=K\,\EE(\mbox{sign}(U_{\vec{x}})\mbox{sign}(V_{\vec{y}}))$ with
+$\vec{x},\vec{y}\in\mathbb{S}$ (the unit sphere of $l^2$) and $U_{\vec{x}},V_{\vec{y}}$ are random variables,
+which are measurable functions of $\vec{x},\vec{y}$ respectively.\\
+Its existence was proved by A. Grothendieck in \cite{groth} where it is shown that~:\\
+$\pi/2\le K_G\le\mbox{sh}(\pi/2)=2.301\ldots$\\
+This constant is important in various areas such as functional analysis, algorithmic complexity and
+quantum mechanics~: see \cite{pisier}. Its exact value is unknown.\\
+In \cite{kri}, it is shown that $K_G\le\pi/2\ln(1+\sqrt{2})=1.782\ldots$ This result is improved in the prominent article \cite{nao} which proves~:
+
+
+\begin{equation}\label{strict}
+K_G<\frac{\pi}{2\ln(1+\sqrt{2})}
+\end{equation}
+
+
+Of course, the method gives a better upper bound but the authors did not considered it useful
+to give it explicitly for the moment. The important fact in~(\ref{strict}) is the symbol $<$.\\[3pt]
+As explained below, the proof given in \cite{nao} is divided into two parts and the aim of the present note
+is to give another proof of the first part.\\[3pt]
+Let $(X_i,Y_i)(0\le i\le n-1)$ be independent pairs of centered gaussian normal random variables,
+such that $\EE(X_iY_i)=t$.\\
+Let $\vec{X}=(X_0,\ldots,X_{n-1})$, $\vec{Y}=(Y_0,\ldots,Y_{n-1}),
+\vec{x}=(x_0,\ldots,x_{n-1})$, $\vec{y}=(y_0,\ldots,y_{n-1})$.\\
+Let $F,G:\RR^n\to\RR$ be two odd (i.e. $F(-\vec{x})=-F(\vec{x})$) measurable functions. We set~:\\
+
+
+$$\dsp\Phi_{F,G}(t)=\EE\left[\mbox{sign}(F(\vec{X}))\mbox{sign}(G(\vec{Y}))\right]$$
+
+
+or else~:
+
+
+\begin{equation}\label{efxgyt}
+\Phi_{F,G}(t)=(2\pi\sqrt{1-t^2})^{-n}\int_{\mathbb{R}^{2n}}
+\mbox{sign}(F(\vec{x}))\mbox{sign}(G(\vec{y}))
+e^{-\frac{\|\vec{x}\|^2+\|\vec{y}\|^2-2t\lbr\vec{x},\vec{y}\rbr}{2(1-t^2)}}d\vec{x}d\vec{y}
+\end{equation}
+
+
+$\Phi_{F,G}(t)$ is an odd function of $t$, which is analytic around $0$, in fact for $|\mbox{Re}(t)|<1$.\\
+Therefore $\Phi_{F,G}(i)/i$ is real. We have~:
+
+
+\begin{equation}\label{iphi}
+\Phi_{F,G}(i)/i=(2\pi\sqrt{2})^{-n}\int_{\mathbb{R}^{2n}}
+\mbox{sign}(F(\vec{x}))\mbox{sign}(G(\vec{y}))e^{-\frac{\|\vec{x}\|^2+\|\vec{y}\|^2}{4}}
+\sin\frac{\lbr\vec{x},\vec{y}\rbr}{2}d\vec{x}d\vec{y}
+\end{equation}
+
+
+The first part of the proof of (\ref{strict}), which is section~4 of~\cite{nao},
+consists in showing the~:
+

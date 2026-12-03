@@ -1,0 +1,33 @@
+We proceed by showing **CC**($t$), i.e. the convergence of
+
+$$\begin{aligned}\psi^n_t(z^n_{\leq t}) &= \lambda_t\int F^{-1}_{\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z_{\leq t}^n }(p) \mu_t^1(dp) \\ & \quad+ (1-\lambda_t)\int F^{-1}_{-\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t} }(p) \mu_t^2(dp).\end{aligned}$$
+
+We will prove the convergence assuming that $\mu^1_t$ has a bounded density and that $\operatorname{supp} (\mu^2_t)\subset[a,b]\subset(0,1)$. Other possibilities for $\mu^1_t,\mu^2_t\in\mathcal{P} ([0,1])'$ are handled by the same arguments as those shown below.
+
+We start by the integral in (33) and will show convergence by an application of Pratt’s Lemma [11]. Let $w : (0, 1) \to\mathbb{R} $, bounded by some $c' > 0$, be the density of $\mu_t^1$, i.e. $\mu_t^1(dp) = w(p)dp$. Let
+
+$$f_n(p) = F^{-1}_{\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t}= z^n_{\leq t}}(p) w(p).$$
+
+From (31) follows convergence
+
+$$\begin{aligned}f_n(p) \to F^{-1}_{\psi_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t}= z_{\leq t}}(p)w(p)\end{aligned}$$
+
+for almost every $p \in(0,1)$. By combining (31) and the continuous mapping theorem applied to the absolute value function follows convergence of upper and lower bounds $l_n(p) \leq f_n(p) \leq u_n(p)$ for almost every $p\in(0,1)$:
+
+$$\begin{aligned}l_n(p) &= c'F^{-1}_{-|\psi^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z^n_{\leq t} }(p) \to c'F^{-1}_{-|\psi_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t} }(p) = l(p) \\ u_n(p) &= c'F^{-1}_{|\psi^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z^n_{\leq t} }(p) \to c'F^{-1}_{|\psi_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t} }(p) = u(p).\end{aligned}$$
+
+The induction assumption **UI**($t+1$) together with
+
+$$\begin{aligned}\mathcal{L} (|\psi^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z^n_{\leq t}) \stackrel{w}{\to} \mathcal{L} (|\psi_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t}),\end{aligned}$$
+
+allow us to conclude from [8, Theorem 4.11] that
+
+$$\begin{aligned}\int l_n(p) dp = &-c'\operatorname{E} [|\psi^n_{t+1}(Z_{\leq t+1}^n)| \mid Z_{\leq t}^n = z_{\leq t}^n] \\ \to&-c'\operatorname{E} [|\psi_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t}] = \int l(p) dp\end{aligned}$$
+
+and
+
+$$\begin{aligned}\int u_n(p) dp = \; &c'\operatorname{E} [|\psi^n_{t+1}(Z_{\leq t+1}^n)| \mid Z_{\leq t}^n = z_{\leq t}^n] \\ \to\; &c'\operatorname{E} [|\psi_{t+1}(Z_{\leq t+1})| \mid Z_{\leq t} = z_{\leq t}] = \int u(p) dp.\end{aligned}$$
+
+Hence, by Pratt’s Lemma [11, Theorem 1] we have convergence of the integral in (33), i.e.
+
+$$\begin{aligned}\int F^{-1}_{\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z_{\leq t}^n }(p) \mu_1(dp) &= \int f_n(p)dp \to\int f(p) dp \\ &= \int F^{-1}_{\psi_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t} }(p) \mu_1(dp).\end{aligned}$$

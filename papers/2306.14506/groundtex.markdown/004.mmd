@@ -1,0 +1,31 @@
+**Proposition 2**. *Let $\alpha\in(0,1)$. For every $X \in L^1$ the following statements hold*:
+
+(a) *If $\mathop{\rm ES}\nolimits_\alpha(X)\le0$, then $E _Q \left(X\right)\ge0$ for every* $Q \in\mathcal{P} _\alpha$.
+
+(b) *If $\mathop{\rm ES}\nolimits_\alpha(X) > 0$, then $E _Q \left(X\right)<0$ for some* $Q \in\mathcal{P} _\alpha$.
+
+*Proof*. **Step 1: Discrete random variables**. Let $X$ be a discrete random variable taking the values $x_1 < \cdots< x_N$ with probabilities $p_1, \ldots, p_N > 0$. For $Q \in\mathcal{P} _\alpha$ set $q_k := Q (X = x_k)$ and note that $\sum_{k=1}^Nq_k=1$. Let $K=\min\{h\in\{1,\dots,N\} \,; \ \sum_{k =1}^h p_k \geq\alpha\}$. Then
+
+$$\begin{aligned}\mathop{\rm ES}\nolimits_\alpha(X) = \frac{1}{\alpha} \left(\sum_{k =1}^{K-1} -x_k p_k - x_K \bigg(\alpha- \sum_{k=1}^{K-1} p_k \bigg)\right)= \sum_{k =1}^{K-1} (x_K - x_k) \frac{p_k}{\alpha} - x_K,\end{aligned}$$
+
+$$\begin{aligned}E _Q (X) = \sum_{k=1}^Nx_kq_k = \sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K + \sum_{k =K+1}^N (x_k - x_K) q_k.\end{aligned}$$
+
+(a) Suppose that $\mathop{\rm ES}\nolimits_\alpha(X)\le0$ and take $Q \in\mathcal{P} _\alpha$. As $x_K-x_k>0$ and $q_k \leq\frac{p_k}{\alpha}$ for every $k\in\{1,\dots,K-1\}$ and $x_k-x_K>0$ for every $k\in\{K+1,\dots,N\}$, (2.1) and (2.2) give
+
+$$E _Q (X) \ge E _Q (X)+\sum_{k =K+1}^N -(x_k - x_K) q_k = \sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K \ge-\mathop{\rm ES}\nolimits_\alpha(X) \ge0.$$
+
+(b) Suppose that $\mathop{\rm ES}\nolimits_\alpha(X)>0$. We always find $Q \in\mathcal{P} _\alpha$ such that $q_k = \frac{1}{\alpha} p_k$ for $k \in\{1, \ldots, K-1\}$ and $q_k = 0$ for $k \in\{K+1, \ldots, N\}$. Then, (2.2) together with (2.1) give
+
+$$E _Q (X) = \sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K = \sum_{k =1}^{K-1} -(x_K - x_k) \frac{p_k}{\alpha} + x_K = - \mathop{\rm ES}\nolimits_\alpha(X) < 0.$$
+
+**Step 2: Bounded random variables**. Let $X\in L^\infty$. Below we use the elementary fact that $X$ can be approximated uniformly from above by discrete random variables.
+
+(a) Suppose that $\mathop{\rm ES}\nolimits_\alpha(X)\le0$ but assume there is $Q \in\mathcal{P} _\alpha$ with $E _Q (X) < 0$. Then, we find a discrete random variable $X'$ satisfying $X-\frac{E _Q (X)}{2} \geq X' \geq X$. This yields $E _Q (X') \leq\frac{E _Q (X)}{2} < 0$ and $\mathop{\rm ES}\nolimits_\alpha(X') \leq\mathop{\rm ES}\nolimits_\alpha(X) \leq0$ by monotonicity of $\mathop{\rm ES}\nolimits_\alpha$, which contradicts point (a) in Step 1.
+
+(b) If $\mathop{\rm ES}\nolimits_\alpha(X)>0$, then there exists a discrete random variable $X'$ with $X+\frac{\mathop{\rm ES}\nolimits_\alpha(X)}{2} \geq X' \geq X$. As a result, $\mathop{\rm ES}\nolimits_\alpha(X') \geq\frac{\mathop{\rm ES}\nolimits_\alpha(X)}{2} > 0$ by monotonicity and cash invariance of $\mathop{\rm ES}\nolimits_\alpha$. It follows from point (b) in Step 1 that $E _Q (X) \leq E _Q (X')< 0$ for some $Q \in\mathcal{P} _\alpha$.
+
+**Step 3: Integrable random variables**. Let $X\in L^1$ and for all $m,n\in\mathbb{N} $ define $X_{m,n}:=\max\{\min\{X,m\},-n\}\in L^\infty$. It follows from dominated convergence that $E _P (|X-X_{m,n}|)\to0$. As for every $Q \in\mathcal{P} _\alpha$, we have $\frac{\mathrm{d} Q }{\mathrm{d} P}\le\frac{1}{\alpha}$ $P $-a.s., this gives $E _Q (|X-X_{m,n}|)\to0$. Below we additionally use that, by Proposition 1(e), there exists $k\in\mathbb{N} $ such that $\mathop{\rm ES}\nolimits_\alpha(\min\{X,m\})=\mathop{\rm ES}\nolimits_\alpha(X)$ for every $m\in\mathbb{N} $ with $m\ge k$.
+
+(a) Assume that $\mathop{\rm ES}\nolimits_\alpha(X)\le0$ and take any $Q \in\mathcal{P} _\alpha$. For all $m,n\in\mathbb{N} $ with $m\ge k$ we have $\mathop{\rm ES}\nolimits_\alpha(X_{m,n})\le\mathop{\rm ES}\nolimits_\alpha(\min\{X,m\})=\mathop{\rm ES}\nolimits_\alpha(X)\le0$ by monotonicity of $\mathop{\rm ES}\nolimits_\alpha$, whence $E _Q (X_{m,n})\ge0$ by (a) in Step 2. This yields $E _Q (X)\ge0$ as well.
+
+(b) Suppose that $\mathop{\rm ES}\nolimits_\alpha(X)>0$ and take any $\varepsilon\in(0,\mathop{\rm ES}\nolimits_\alpha(X))$. Note that, for every $m\in\mathbb{N} $, we have $X_{m,n}+\varepsilon\downarrow\min\{X,m\}+\varepsilon$, which implies $\mathop{\rm ES}\nolimits_\alpha(X_{m,n}+\varepsilon)\to\mathop{\rm ES}\nolimits_\alpha(\min\{X,m\}+\varepsilon)$ by

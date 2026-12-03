@@ -1,0 +1,33 @@
+**Theorem 4.5**.: _Let \((\alpha,\beta)\in\mathcal{N}_{q}(m)\times\mathcal{N}_{q}(n)\), where \(\gcd(m,n)=1\). Then \(\phi(\alpha,\beta)\) is normal if and only if the staircase-polynomial is relatively prime to \(X^{mn}-1\)._
+
+We now consider the special case of \(\phi(\alpha,\beta)=\alpha^{q^{k}}\beta\pm\alpha\beta^{q^{\ell}}\). These \(\phi\)-products satisfy conjugate cancellation for normal elements by Theorem4.1 as we can express \(\phi\) by \(\phi(X,Y)=u_{1}(X)v_{1}(Y)+u_{2}(X)v_{2}(Y)\) with \(u_{2}(X)=X\) and \(v_{1}(Y)=Y\). Note that for certain choices of \(q,k,l\) these \(\phi\)-products are actually the multiplication of a semifield, called the generalized twisted fields [1].
+
+**Theorem 4.6**.: _Let \((\alpha,\beta)\in\mathcal{N}_{q}(m)\times\mathcal{N}_{q}(n)\) where \(\gcd(m,n)=1\). Then \(\alpha^{q^{k}}\beta+\alpha\beta^{q^{\ell}}\) is normal over \(\mathbb{F}_{q}\) if and only if \(q\) is odd and one of the properties holds:_
+
+1. \(m,n\) _are odd_
+2. \(m\) _is even with_ \(\nu_{2}(m)\leqslant\nu_{2}(k)\)__
+3. \(n\) _is even with_ \(\nu_{2}(n)\leqslant\nu_{2}(\ell)\)__
+
+Proof.: The staircase polynomial of \(X^{q^{k}}Y+XY^{q^{\ell}}\) is given by \(X^{s}+X^{t}\) for some integers \(s,t\). In particular, \(s\) and \(t\) are uniquely determined by the Chinese remainder theorem as
+
+\[s =kn\overline{n}\] \[t =\ell m\overline{m}\]
+
+where \(\overline{n}\) is the least positive residue of the inverse of \(n\) modulo \(m\); and similarly \(\overline{m}\) is the least positive residue of the inverse of \(m\) modulo \(n\).
+
+We immediately see that if \(q\) is even then 1 is a root of both \(X^{mn}-1\) and \(X^{s}+X^{t}\), and Theorem 4.5 gives the result.
+
+So assume that \(q\) is odd. To calculate \(\gcd(X^{mn}-1,X^{s}+X^{t})\) we may assume \(s<t\). The case \(s>t\) can be done in the same way. Because \(X^{mn}-1\) has no root in \(0\), we have \(\gcd(X^{mn}-1,X^{s}+X^{t})=\gcd(X^{mn}-1,X^{t-s}+1)\). We may now use this well known property
+
+\[\gcd(X^{i}-1,X^{r}+1)=\left\{\begin{array}[]{cl}X^{\gcd(i,r)}+1&\text{if } \frac{i}{\gcd(i,r)}\text{ is even}\\ 1&\text{else.}\end{array}\right.\]
+
+We now go over the different possible cases that may arise.
+
+1. If \(m\) and \(n\) are odd, it follows that \(X^{mn}-1\) and \(X^{s}+X^{t}\) are coprime.
+2. If \(m\) is even, then so is \(t\). Because \(m,n\) are coprime it follows that \(n\) and \(\overline{n}\) are odd. In particular, \(\nu_{2}(s)=\nu_{2}(k)\). Therefore, \(\nu_{2}(t-s)=\min\{\nu_{2}(t),\nu_{2}(k)\}\) and \(\nu_{2}(t)\geqslant\nu_{2}(m)\). Observe that (4.2) \[\begin{split}\nu_{2}\left(\frac{mn}{\gcd(mn,t-s)}\right)& =\nu_{2}(m)-\min\{\nu_{2}(m),\nu_{2}(t-s)\}\\ &=\nu_{2}(m)-\min\{\nu_{2}(m),\nu_{2}(t),\nu_{2}(k)\}\\ &=\nu_{2}(m)-\min\{\nu_{2}(m),\nu_{2}(k)\}.\end{split}\] From this it follows that (4.2) becomes \(0\) if and only if \(\nu_{2}(m)\leqslant\nu_{2}(k)\).
+3. The case \(n\) even is done in the same way as (ii). In particular, \(\nu_{2}(n)\leqslant\nu_{2}(\ell)\) is equivalent to \(\nu_{2}\left(\frac{mn}{\gcd(mn,t-s)}\right)=0\).
+
+Finally, the application of Theorem4.5 yields the desired result. 
+
+**Proposition 4.7**.: _Let \((\alpha,\beta)\in\mathcal{N}_{q}(m)\times\mathcal{N}_{q}(n)\) where \(\gcd(m,n)=1\). Then \(\alpha^{q^{k}}\beta-\alpha\beta^{q^{\ell}}\) is never normal over \(\mathbb{F}_{q}\)._
+
+Proof.: As in the previous proof we may use that the staircase polynomial of the diamond product is given by \(X^{s}-X^{t}\) for some integers \(s,t\). Observe that both the staircase polynomial and \(X^{mn}-1\) have a root at \(1\). Thus, the staircase polynomial always has a common divisor with \(X^{mn}-1\)

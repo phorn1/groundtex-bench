@@ -1,0 +1,45 @@
+\begin{abstract}
+We study the extended root polytope associated to a directed graph. We show that under the operations of deletion and contraction of an edge of the digraph, none of the coefficients of the $h^*$-polynomial of its associated lattice polytope will increase.
+\end{abstract}
+
+
+\textbf{Acknowledgements}
+TK was supported by the Japan Society for the Promotion of Science (JSPS) Grant-in-Aid for Scientific Research C no.\ 23K03108.
+LT was supported by the National Research, Development and Innovation Office of Hungary -- NKFIH, grant no.\ 132488, by the János Bolyai Research Scholarship of the Hungarian Academy of Sciences, and by the ÚNKP-23-5 New National Excellence Program of the Ministry for Innovation and Technology, Hungary. This work was also partially supported by the Counting in Sparse Graphs Lendület Research Group of the Alfr\'ed Rényi Institute of Mathematics.
+
+\section{Preliminaries}
+
+A directed graph (digraph for short) is \emph{weakly connected} if the undirected graph obtained by forgetting the orientations is connected.
+
+A digraph is \emph{strongly connected} if there is a directed path from $u$ to $v$, as well as from $v$ to $u$, for any pair of vertices $u$ and $v$.
+
+A \emph{cut} of a digraph is a set of edges $C^*$ so that there is a partition $V_0\sqcup V_1$ of the vertices such that $C^*$ contains exactly the edges going between $V_0$ and $V_1$. In this case, we call $V_0$ and $V_1$ the \emph{shores} of the cut. A cut is \emph{elementary} if it is minimal for inclusion among cuts, that is, if its shores induce weakly connected subgraphs.
+The cut is called \emph{directed} if either each edge points from $V_0$ to $V_1$ or each edge points from $V_1$ to $V_0$.
+
+An edge that forms a one-element cut is called a \emph{bridge}.
+A set of edges is called a \emph{directed join}, or \emph{dijoin} for short, if it contains at least one edge from each directed cut.
+
+A \emph{spanning tree} $T$ of a digraph $D$ is a subgraph whose underlying undirected graph is a tree that spans all vertices. (In particular, the orientation does not play a role in the definition.) We will identify spanning trees with their edge sets, e.g., write $e\in T$ if the edge $e$ is in the spanning tree $T$. We denote the set of spanning trees of the digraph $D$ by $\spt(D)$.
+
+Let $Q\subset\mathbb{R}^n$ be a $d$-dimensional lattice polytope (that is, its vertices are in $\mathbb{Z}^n$).
+The \emph{$h^*$-polynomial} (also commonly called the \emph{$h^*$-vector}) of $Q$ is the polynomial $\sum_{i=0}^d h^*_i t^i$ defined by Ehr\-hart's identity 
+
+
+\begin{equation}
+\label{eq:h-csillag}
+\sum_{i=0}^d h^*_i t^i = (1-t)^{d+1} \ehr_Q(t),
+\quad\text{where}\quad 
+\ehr_Q(t)=\sum_{k=0}^\infty|(k\cdot Q)\cap\Z^n|\,t^k
+\end{equation}
+
+
+is the so called \emph{Ehrhart series} of $Q$. We note that $h^*_0=1$ whenever $d\ge0$, i.e., whenever $Q$ is non-empty.
+
+Intuitively, the $h^*$-polynomial can be thought of as a refinement of volume. Indeed, $h^*(1)$ (that is, the sum of the coefficients) is equal to the normalized volume of the polytope, where by normalized we mean that the volume of a  $d$-dimensional unimodular simplex is $1$.
+
+Here, we gather results on the dimension and facets of extended root polytopes. Before citing these, let us remark that we can make some simplifying assumptions on our digraph.
+
+
+If $e$ is a loop then $\mathbf{x}_e=\mathbf{0}$.
+Hence both if $e$ is a loop and if $e$ has parallel copies, $\tcQ_{D-e}$ has the same generators as $\tcQ_{D}$.
+

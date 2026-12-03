@@ -1,0 +1,13 @@
+rvised domain adaptation.
+
+Qualitative resultsFurther qualitative results in the pretraining stage, where the model \(f(\cdot)\) is only trained on heavily augmented source data in \(D_{S}\), can be seen in Fig. 7. A comparison between the pretrained \(f(\cdot)\) and \(f(\cdot)\) after the proposed approach shows a clear smoothing effect of our approach. Sharp discontinuities present in the boundary regions of the pretrained \(f(\cdot)\) maps are noticeably attenuated after refinement. This indicates the model \(f(\cdot)\) learns to produce depth outputs that align more smoothly across pixel neighbours after leveraging both labelled source data and unlabelled target images during refinement.
+
+
+
+Training processDuring refinement, both the source (\(D_{S}\)) and target (\(D_{T}\)) datasets are jointly used to update the monocular depth estimation model \(f(\cdot)\). To augment the training data, we apply a combination of various techniques, which will be discussed in the following section. Subsequently, we provide more qualitative results. Finally, we present details on the computational resources required for the refinement process.
+
+Figure 5: CutMix augmented images with random jitter and rotation augmentations in \(D_{S}\) for images in vKITTI.
+
+\begin{table} \begin{tabular}{c c c c c c c c} \hline Augmentations & AbsRel\(\downarrow\) & SqRel\(\downarrow\) & RMSE\(\downarrow\) & RMSE log\(\downarrow\) & A1\(\uparrow\) & A2\(\uparrow\) & A3\(\uparrow\) \\ \hline None & 0.244 & 1.771 & 5.354 & 0.313 & 0.647 & 0.866 & 0.943 \\ CutMix, rotations, jitter & 0.173 & 1.413 & 5.062 & 0.264 & 0.767 & 0.906 & 0.957 \\ Rotations, jitter & 0.187 & 1.538 & 5.104 & 0.266 & 0.756 & 0.901 & 0.958 \\ \hline  & & & & & & & \\ \end{tabular} \end{table} Table 7: Depth estimation performance of our model \(f(\cdot)\) after the pretraining in \(D_{S}\). \(f(\cdot)\) is trained on vKITTI only and tested on KITTI (50m cap). Different augmentation pipelines are compared.
+
+Figure 6: Additional qualitative results on KITTI eigen test samples \(x_{u}\) between other state-of-the-art models.

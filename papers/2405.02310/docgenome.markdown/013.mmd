@@ -1,0 +1,46 @@
+\begin{tabular}{c|c|c}
+\hline
+Figure & time step & simulated time \\
+\hline
+18 & 1 & 41 minutes \\
+19 & 2 & 1 hours 23 minutes \\
+20 & 3 & 2 hours 5 minutes \\
+21 & 4 & 2 hours 46 minutes \\
+22 & 5 & 3 hours 28 minutes \\
+23 & 10 & 6 hours 56 minutes \\
+24 & 15 & 10 hours 25 minutes \\
+25 & 20 & 13  hours 3 minutes \\
+26 & 40 & 1 day 3 hours 46 minutes \\
+27 & 60 & 1 day 17 hours 40 minutes \\
+28 & 100 & 2 days 21 hours 26 minutes \\
+29 & 150 & 4 days 8  hours 10 minutes \\
+30 & 200 & 5 days 18 hours 53 minutes \\
+31 & 250 & 7 days 5 hours  36 minutes \\
+32 & 300 &  8 days 16 hours 20 minutes \\
+\hline
+    \end{tabular}
+
+\caption{Snapshots of the simulation}
+
+\caption{41 minutes after breaking of the NEED.}
+
+\begin{itemize}
+\item "mesh loading" - mesh file loading time,
+\item "setup" - time to allocate memory, pre-process the mesh, initial state, etc.
+\item "assembly" - time spent generating matrices and right sides for the system of equations,
+\item "solver" - time of linear solver,
+\item "step update" - the updates of the velocity and wave shape fields, estimated from the accelerations solved,
+\item "file output" - saving the results to a file.
+\end{itemize}
+
+
+The execution times of different parts of the algorithm, 
+measured as we increase the number of cores, from 1 to 48 cores, are presented in Figure \ref{fig:time}.
+The fractional decompositions of the total simulation time into different parts for increasing number of cores are outlined in Figure \ref{fig:fraction}.
+
+The summary of the speedup of the particular parts, measured for 1-48 cores, is presented in Figure \ref{fig:speedup}.
+The efficiency for 1-48 cores is presented in Figure \ref{fig:efficiency}.
+To summarize the execution times, we can perform 20 iterations of the simulator using 48 cores in less than 4 seconds; see Figure \ref{fig:time}.
+
+\includegraphics[width=0.7\textwidth]{water-new-1.png}
+

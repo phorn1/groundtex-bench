@@ -1,0 +1,139 @@
+{
+  "markdown": "out/papers/2310.04019/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 1,
+    "wrong_text": 4,
+    "wrong_structure": 0,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The date line 'October 21, 2026' below the affiliations and above the abstract is not in the extraction."
+        }
+      ],
+      "analysis": "The title, authors and affiliations, abstract, and the Introduction text all match the page. Reading order is correct. Two small differences: the affiliation superscripts are dropped and the authors are restructured with their affiliations, which is acceptable. The date line 'October 21, 2026' under the affiliations is missing from the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption comes after the two body paragraphs in the extraction. On the page the figure and caption sit between the first paragraph and the 'The XLO-II components...' paragraph. The figure does not interrupt a paragraph, so the move is not justified."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The final sentence of the last paragraph is missing its closing period ('discussing its characteristics')."
+        }
+      ],
+      "analysis": "The body text matches the page closely: the opening paragraph, the paragraph on the three developments, and the paragraph on the simulation code. Citations and numbers are correct. Two differences remain. First, the Figure 1 caption sits between the opening paragraph and the 'The XLO-II components...' paragraph on the page. The extraction moves it to the end, after both body paragraphs. The figure does not interrupt a paragraph, so this contradicts the page order. Second, the last paragraph ends without its final period, which is a trivial difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "A stray '.' appears at the start of the extraction. It is not on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption comes after the section 2 heading and paragraph. On the page the figure and caption are above the heading, and they do not interrupt any paragraph."
+        }
+      ],
+      "analysis": "The text of the section heading, the body paragraph and the Figure 2 caption matches the page. Two problems remain. The extraction begins with a stray '.' that is not on the page. On the page, the figure and its caption come first at the top, followed by the section 2 heading and paragraph. The extraction puts the caption after the section text. The figure does not interrupt a paragraph here, so this move is not covered by the float allowance.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paragraph after the Figure 3 caption is missing. It begins 'The results of damage can be summarized in two empirical formulas...' and includes r_a = 8.4 ln E_p + 36.6 and r_h = 28.6E_p − 2.2."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'The third important result has been the measurement of the losses of a 9.831 keV photon pulse circulating in a diamond crystal Bragg optical cavity...' is missing. It ends mid-sentence at the bottom of the page."
+        }
+      ],
+      "analysis": "The extraction matches the page through the figure caption. The text after the caption is missing. That text is the paragraph beginning 'The results of damage can be summarized in two empirical formulas...' and the paragraph beginning 'The third important result...'. Both are on the page below the figure. The remaining text I compared is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [4] title: the page shows '1.5-ångström' but the extraction has 'angstrom', which drops the diacritics."
+        }
+      ],
+      "analysis": "The extraction follows the page in reading order. It includes the Conclusions, Acknowledgements and References 1-7 with matching content. The one discrepancy is in reference [4]. The page reads '1.5-ångström' and the extraction reads '1.5-angstrom', so the diacritics are lost. Everything else matches: the math \\(\\Delta E/E \\approx 10^{-5}\\) is fine, and the italics and numbers are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [14]: the author name 'Špela Krušič' lost its diacritics and appears as 'Spela Krusic'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [13]: the title has '1.2 a x-ray pulses', but the page shows 'å' (angstrom) in '1.2 å'."
+        }
+      ],
+      "analysis": "The extraction has all ten references, [8] to [18], in the correct order. The reference numbering, titles, journals and years match the page, and italics are mostly preserved. Line-break hyphens, such as 'Ma-jernik' in [9], are correctly rejoined. Two text errors are visible. In [13] the page shows 'å' in '1.2 å x-ray pulses', but the extraction has 'a'. In [14] the page shows the diacritics in 'Špela Krušič', but the extraction has 'Spela Krusic'.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 6,
+    "not_extracted": 6
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

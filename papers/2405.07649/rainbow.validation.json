@@ -1,0 +1,166 @@
+{
+  "markdown": "out/papers/2405.07649/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 1,
+    "wrong_text": 4,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The abstract sentence is missing the words 'is guaranteed with'. The extraction reads 'from Y Ω(1) columns in Y', which breaks the sentence."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The 'Keywords:' label is duplicated. It appears once as a heading and again as a bold inline label, but the page shows it only once."
+        }
+      ],
+      "analysis": "The extraction follows the page closely: title, author table, introduction paragraphs and reading order all match. There are two defects. In the abstract, the page reads 'exact recovery of the factors H and X from Y is guaranteed with Ω(1) columns in Y'. The extraction drops 'is guaranteed with', so the sentence is broken. The Keywords line also appears twice, once as an h5 heading 'Keywords:' and again as bold 'Keywords:'. The page shows it only once.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphen in 'orthog-onal dictionary' in list item 1; the word should be 'orthogonal'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The hat symbols in Section 2.1 are duplicated: '\\hat{H}\\hat{H}', '\\hat{u}\\hat{u}' and '\\hat{X}\\hat{X}'. The page shows each only once."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all the content: the three list items, two paragraphs, section headings, equation (1) and the 3.1 heading. There are two defects. First, the line-break hyphen is left in 'orthog-onal' in list item 1. Second, the estimate symbols are duplicated in Section 2.1 ('\\hat{H}\\hat{H}', '\\hat{u}\\hat{u}', '\\hat{X}\\hat{X}'), while the page shows each symbol once. The missing spaces before 'columns' after inline math are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentence after Lemma 1 is truncated. 'Thus, recovery with high accuracy is possible in' is missing, so the text starts at 'Ω(1) columns.'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The symbols are duplicated: '\\hat{\\theta}\\hat{\\theta}' in the complexity sentence after Lemma 1, and '\\mathbf{\\hat{u}}\\mathbf{\\hat{u}}' in Theorem 3."
+        }
+      ],
+      "analysis": "The theorems, Lemma 1, the algorithm text and the Algorithm 1 box all match the page. The extraction has two defects. In the sentence after Lemma 1, the opening 'Thus, recovery with high accuracy is possible in' is missing, so it starts at 'Ω(1) columns.' Also, \\hat{\\theta} and \\hat{\\mathbf{u}} are each written twice in a row, which looks like a rendering artifact. The section numbers 3.2 and 4 are dropped from the headings, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Algorithm 2 and Algorithm 3 bodies are garbled raw-text dumps. Fractions and sums are scrambled, for example \"P _n_ _i_ =1 ... ( _n_ )( _p_ )\" and \"_pθ_ _−_ _n_\". Math is not properly formatted, so the formulas are unreadable and wrong."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The captions for Algorithm 2 and Algorithm 3 appear after or detached from their bodies, so the order contradicts the page. The Algorithm 2 caption also lacks its \"Algorithm 2\" label and is merged into the text. A stray \"Algorithm\" heading appears at the start."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Simulations paragraph is missing the text \"the number of columns is varied from\". The extraction reads \"n=1000and ... 2onwards\", with whitespace artifacts around the inline math."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading \"5 Simulations\" lost its number. The algorithm pseudo-code structure, with its numbered lines, is not preserved."
+        }
+      ],
+      "analysis": "The references and the Remark match the page. The algorithm blocks and the Simulations paragraph have problems. The Algorithm 2 and Algorithm 3 bodies are flattened, garbled PDF-text dumps. The fractions are linearised, for example \"P _n_ _i_ =1 P _p_ _j_ =1 **Y** 2 _ij_ ( _n_ )( _p_ )\", and the symbols are scrambled. The caption \"Algorithm 2 Finding θ for Y=VX\" appears after its body, in a different format and without the \"Algorithm 2\" label. The caption \"Algorithm 3\" also comes after its body, so the order is wrong. The algorithm area opens with a stray \"Algorithm\" heading. In the Simulations paragraph, the text \"the number of columns is varied from\" is missing, so the sentence reads \"n=1000and 2onwards\". Whitespace is also broken around the inline math. The section number \"5\" is dropped from the \"Simulations\" heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The page has a two-panel figure with the caption 'Figure 1: Infinity norm error for varying number of columns (θ=0.1, θ=0.4)', followed by references [5] to [19]. The extraction has the caption, then all 15 references in order. Authors, years, titles, venues and page numbers match the page. Line-break hyphens in 'restoration' and 'dictionaries' are correctly joined. The page number and the figure's internal content are optional, so leaving them out is fine. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 18,
+    "extracted": 5,
+    "not_extracted": 13
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

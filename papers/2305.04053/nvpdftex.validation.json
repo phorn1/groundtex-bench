@@ -1,0 +1,172 @@
+{
+  "markdown": "out/papers/2305.04053/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 6,
+    "spurious_content": 0,
+    "wrong_text": 7,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The displayed Gause-Kolmogorov equations (u̇ = u f(u) − v g(u,v); v̇ = b v g(u,v) − d v) at the bottom of the page are missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The author 'O.B. Blyuss' is on its own line on the page. The extraction merges it into the previous affiliation line ('United Kingdom O.B. Blyuss')."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, date, abstract and the first introduction sentence match the page. Two problems. First, the page ends with a displayed system of two equations (u̇ = u f(u) − v g(u,v), v̇ = b v g(u,v) − d v), and the extraction leaves it out. Second, the page sets the author 'O.B. Blyuss' as its own centred line, separate from the Sussex affiliation. The extraction runs it onto the end of the 'United Kingdom' line, which wrongly merges the two.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The displayed model equations are missing: u̇ = u f(u) − v g(u/v), and v̇ = b v g(u/v) − d v. They should appear after 'which would then yield the following model'."
+        }
+      ],
+      "analysis": "The extracted text matches the page prose in order and wording. The one omission is the displayed system of equations, which sits between 'which would then yield the following model' and 'A number of theoretical studies'. The page shows u̇ = u f(u) − v g(u/v) and v̇ = b v g(u/v) − d v. The extraction has no trace of them. The rest is faithful, apart from small markup quirks that do not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Spurious spaces after hyphens in compound words that were split across lines: 'plant- parasite', 'vector- plant' and 'well- defined'. The page shows 'plant-parasite', 'vector-plant' and 'well-defined'."
+        }
+      ],
+      "analysis": "The extraction matches the page in content and reading order. Equations (1) and (2), the citations and all the paragraphs are present. The only discrepancy is whitespace after hyphens in compound words that broke across lines on the page: 'plant- parasite', 'vector- plant' and 'well- defined'. The page shows these as 'plant-parasite', 'vector-plant' and 'well-defined'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (3), the predator-prey model, is missing. Only the label '(3)' remains."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The rescaling relations (u=Kû, v=Kv̂, rt=t̂, d/r=d̂, a/r=â, b/r=b̂) are missing after 'as follows,'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Equation (4), the rescaled system, is missing. Only the label '(4)' remains."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Equation (5), the transformed system in u and z, is missing. Only the label '(5)' remains."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The limit inequality is garbled. The arrow is written as '-\\rightarrow' and the '(u,v)→(0,0)' label under it is lost."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'well- defined' keeps a stray space from the line-break hyphenation. The page shows 'well-defined'."
+        }
+      ],
+      "analysis": "The prose follows the page in the right order. However, the display equations (3), (4) and (5) appear only as bare equation numbers, with no equation bodies. The rescaling relations (u=Kû, v=Kv̂, rt=t̂, d/r=d̂, a/r=â, b/r=b̂) are missing too. The limit expression is garbled: the arrow is written as '-\\rightarrow' and the '(u,v)→(0,0)' label under it is lost. 'well- defined' keeps a stray space from the line-break hyphenation. The prey-only steady state is rendered in a garbled way as 'E_=(1_,_0)'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image. The figure placeholder and caption match. The text paragraphs match the page. Equation (6), the z1 and z2 formulas, the Jacobian (7) and the final Routh-Hurwitz inequality all match, including the odd unhatted z in the Jacobian entries. The statements about E0, W0(-1/e) = -1, and z1 ≤ z2 are the same as on the page. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction has a figure placeholder, the Figure 2 caption, the heading '3 Results', and the paragraph. I compared the caption and paragraph word for word against the page. Parameter values, the Jacobian reference (7), the claims about E1 and E2, and the page number all match. I found no missing, extra, or garbled text, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "The extraction matches the caption and body text on the page. The only difference is the figure, which is shown as a placeholder and is optional. The caption text, the two body paragraphs and the page number are all present and in order. I found no omissions or additions. The extraction writes \\(\\alpha=d=1\\) in LaTeX while the rest is Markdown, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "The page has a figure with six panels, a caption and one paragraph of text. The extraction uses a graphics placeholder for the figure, reproduces the caption and keeps the paragraph in order. I found no differences in the text. Odd markup such as '_a_=6' and '0_._5' is only how the italic and decimal-point formatting was encoded, and it renders the same text. The page number is included.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The page shows a six-panel figure with its caption and the page number 9. The extraction has a graphics placeholder, the caption and the page number. The caption text matches the page. The markup is odd (underscores and `<sup>`/`<sub>` tags for math) but it renders the same content. I found no missing, spurious or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inline math '(0, 0)' is garbled as '(0_,_0)', with stray emphasis underscores around the comma that the page does not show. 'n = −1' is similarly rendered as '_n_=-1' instead of proper math.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text in content and reading order. The heading, all four paragraphs and the page number are present, and I found no omitted or added sentences. The only flaws are in the markup of two inline math expressions. 'n = −1' is rendered as '_n_=-1', and '(0, 0)' is rendered as '(0_,_0)'. The second one has stray emphasis underscores around the comma and no space after it, which the page does not show.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "The extraction matches the page. The closing paragraph of the previous section, the Conflict of Interest, Author Contributions, Funding and References headings, and reference entries [1]–[9] all appear in order with the same text. Italics are applied to book and journal titles as on the page. The page number is included. The remaining differences are cosmetic: page ranges use hyphens where the page has en dashes, and the Funding grant ID is written with a doubled backslash, which Markdown renders as a single backslash. The line-break hyphens on the page ('ap-proved', 'nonau-tonomous', 'harvest-ing') are correctly joined in the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "I compared each reference [10]–[25] with the page. The text, authors, titles, journals, volumes, pages and years all match. Italics are preserved for journal and book titles. Hyphenation at line breaks was correctly joined, as in 'nonautonomous', 'hypothesis', 'systems', 'Mathematical' and 'predator–prey'. The order is correct and the page number 12 is included. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Page range in [33] is rendered 'pp. 366- 379' with a stray space after the hyphen. This is a line-break artifact; it should be '366–379'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Page range in [37] is rendered 'pp. 1723- 1732' with a stray space after the hyphen. This is a line-break artifact; it should be '1723–1732'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "All 15 references (26–40) and the page number are present, in order, with correct authors, titles, journals, volumes and years. Journal names and 'daphnia' are italicised, as on the page. Two page ranges, in [33] and [37], were split across a line break on the page after an en dash. The extraction keeps a stray space there ('366- 379', '1723- 1732'). The other page ranges use a hyphen where the page shows an en dash, which is minor. The line-break hyphen in 'sys-tem' was correctly rejoined.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "I compared each of the eight references, [41] to [48], with the page. Authors, titles, journals, volumes, pages and years all match. Italics are correct, and the page number 14 is present. The extraction writes the page range in [42] as 559-623 with a hyphen, where the page has an en dash. That is a trivial difference. The extraction also correctly joins the words that the page hyphenates at line breaks, such as 'Providence' and 'autoimmune'. I found no discrepancies.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 14,
+    "extracted": 14,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 8,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

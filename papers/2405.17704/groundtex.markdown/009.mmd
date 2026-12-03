@@ -1,0 +1,19 @@
+Table 3: Results of our approach on the NYU Eigen split capped at 8m. ’N’ refers to NYU data, ’S’ refers to SceneNet data and ’DA’ corresponds to domain adaptation.
+
+<table><tr><th>Method</th><th>Dataset</th><th>AbsRel$\downarrow$</th><th>SqRel$\downarrow$</th><th>RMSE$\downarrow$</th><th>RMSE log $\downarrow$</th><th>A1$\uparrow$</th><th>A2$\uparrow$</th><th>A3$\uparrow$</th></tr><tr><td>all-real</td><td>N</td><td>0.201</td><td>0.252</td><td>0.789</td><td>0.288</td><td>0.609</td><td>0.862</td><td>0.956</td></tr><tr><td>all-synthetic</td><td>S</td><td>0.432</td><td>0.720</td><td>1.183</td><td>0.439</td><td>0.395</td><td>0.686</td><td>0.859</td></tr><tr><td>Zheng et al. (2018)</td><td>N+S(DA)</td><td>0.394</td><td>0.613</td><td>1.156</td><td>0.417</td><td>0.407</td><td>0.707</td><td>0.878</td></tr><tr><td>Ours</td><td>N+S</td><td>0.417</td><td>0.601</td><td>1.055</td><td>0.385</td><td>0.426</td><td>0.725</td><td>0.890</td></tr></table>
+
+![](image)
+
+Input image $\mathbf{x}_u$ Ground truth Zheng et al. (2018) Yen et al. (2022) Ours
+
+Figure 4: Qualitative results on KITTI (Geiger et al., 2013) with models trained on vKITTI-KITTI. Ground truth depth is linearly interpolated for visualization.
+
+Limitations A key limitation of our approach is its reliance on synthetic depth maps possessing well-defined edges in the source domain. Due to the discontinuities at object boundaries present in these rendered depth maps, they differ from real-world captured depth maps which typically exhibit smoother transitions at edges. The edge characteristics between our synthetic source depth maps and target domain data, which lacks such discontinuities, introduces a domain shift that our method seeks to overcome via target-domain consistency regularisation and source-based regularisation. A key assumption of our approach is therefore that the edge characteristics of depth maps in the target and source domains differ sufficiently. Another key limitation of the proposed approach stems from its computational demands (see also Tab. 9). The framework enforces consistency across multiple augmented views of target images as well as a supervised pairwise loss in the source domain. This joint optimisation comes at the cost of increased computational complexity. Scaling the framework to high-resolution imagery or large datasets would require more expensive GPU hardware.
+
+### 4.3 Ablation studies
+
+Next, we analyse several key hyper-parameters involved in our proposed methodology. First, we explore the effect of varying the ratio parameter $r$.
+
+Next, we evaluate different data augmentation techniques to understand their impact on our model’s ability when no source domain samples are provided.
+
+Importance of the ratio $r$ The balance between unlabelled target consistency training samples and labelled source supervision samples is determined by the ratio $r$. To evaluate the importance of this hyperparameter, we conduct an ablation study examining different constant sampling ratios. The quantitative results presented in Table 4 indicate the sensitivity of our approach to the ratio hyperparameter $r$. Peak performance was observed for a ratio of $r = 2/1$, where twice as many supervised source images as unsupervised target images were sampled within each batch. Hyperparameters were chosen based on the obtained uncertainty $u$ (For a more detailed explanation please refer to 4.3). Additionally, the effect of the ratio $r$ on the level of regularisation can be observed. A ratio $r \approx1$ leads to weaker regularisation, as evidenced by the higher absolute and squared relative errors achieved with lower $r$ values. This is understandable, as a lower $r$ places less importance on the paired source loss term during training, therefore providing less regularisation pressure.

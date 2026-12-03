@@ -1,0 +1,133 @@
+{
+  "markdown": "out/papers/2310.16526/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 5,
+    "wrong_text": 6,
+    "wrong_structure": 1,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Hundreds of repeated copies of the title text are inserted after every author name. None of this is on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "All 25 affiliation lines (CSMES, Université Côte d'Azur, Cardiff, and so on) are missing."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The author list is split into one paragraph per author, and the affiliation superscripts are lost. On the page it is a single comma-separated paragraph with superscripts."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Accented characters in author names are stripped: Andre for André, Desert for Désert, Keruzore for Kéruzoré, Macias-Perez for Macías-Pérez, Munoz-Echeverria for Muñoz-Echeverría, Reveret for Revéret, Benoit for Benoît."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'and' before the last author is missing, and the 'Abstract.' label is turned into a heading."
+        }
+      ],
+      "analysis": "The page has a title, an author list with superscript affiliation numbers, 25 affiliation lines, and the start of the abstract. The extraction gets the title right once. It then splits the authors into separate paragraphs, and after each name it repeats the full title text many times. That repeated text is not on the page. The extraction also drops all 25 affiliations. It strips the accents from author names: André, Désert, Kéruzoré, Macías-Pérez, Muñoz-Echeverría, Revéret and Benoît. It drops the affiliation superscripts. The abstract is present, but it is written as a heading plus text without the 'Abstract.' label inline, which is minor and acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "25 affiliation 'Footnote' entries (CSMES American University of Paris, Université Côte d'Azur, etc.) are inserted between the abstract and the Introduction. They are not visible anywhere on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with a truncated '[FIGURE' placeholder. The page shows no figure."
+        }
+      ],
+      "analysis": "The abstract tail and the Introduction text match the page. The citations are rendered as author-year instead of the numeric brackets on the page. That is a stylistic difference and I don't count it as an error. The extraction adds 25 numbered 'Footnote N: institutetext' affiliation entries between the abstract and the Introduction. None of these appear on the page. It also ends with a dangling '[FIGURE', and the page shows no figure.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with 'tent with the results of', which is not on this page. The page starts at 'both the CALYPSO IRAM PdB survey'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page shows numeric citations ([10], [11], [5–7], [3, 8], [20], [8]). The extraction replaces them with author-year citations such as 'Galametz et al., 2019' and 'Howard et al., 2019'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading omits its number '3.3'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Investissements davenir' is missing the apostrophe in d'avenir.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'both the CALYPSO IRAM PdB survey...'. The extraction instead begins with 'tent with the results of', which is text from the previous page. The section heading on the page is '3.3 Dust Emissivity Index Profile...', but the extraction omits the number '3.3'. The page cites references numerically ([10], [11], [5–7], [3, 8], [20], [8]). The extraction replaces all of them with author-year citations (Galametz et al., 2019 and so on), which the page does not show. The extraction also has 'Investissements davenir', where the page reads 'Investissements d'avenir'. The rest of the body and the acknowledgements match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 4 caption comes after the references in the extraction. On the page it is above the References heading."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The reference entries contain text that is not on the page: article titles, 'External Links: Document' and 'Cited by: SS1...' lists."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Journal names (A&A, MNRAS, ApJ) and volume labels are missing from the references. Only bare numbers remain, for example '518, pp. L102'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The references are in a different order from the page's numbered list: alphabetical, not [1]–[20]. The [n] numbering is also lost, and the list is formatted as a bullet list."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Some entries have missing spaces after the year, for example '(2014)From Filamentary' and '(2010)From filamentary'."
+        }
+      ],
+      "analysis": "The page shows Figure 4 with its caption at the top, followed by a numbered reference list [1]–[20]. Each entry gives authors, journal abbreviation, volume, page and year. There are no titles, no 'External Links' text and no 'Cited by' text. The extraction has three problems. It puts the figure caption after the references, but on the page the caption comes before them. It gives each reference article titles, 'External Links: Document' and 'Cited by: SS..' text that do not appear on the page. It also reorders the references alphabetically, drops the [n] numbering, and leaves out the journal names and volume numbers. For example, 'A&A 518' becomes '518', and 'MNRAS 459' becomes just the page and year.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 4,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

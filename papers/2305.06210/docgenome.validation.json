@@ -1,0 +1,94 @@
+{
+  "markdown": "out/papers/2305.06210/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 4,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 2
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the text 'not grow with luminosity, as seen in Figure (middle). Inclusive limits are set ... 70–110 GeV.' The page ends at 'did', so this text is not on it."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author line 'Joseph Reichert, on behalf of the CMS Collaboration' and the affiliation 'Laboratory for Elementary-Particle Physics, Cornell University, Ithaca, NY 14853, USA' are missing."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The abstract appears at the end of the extraction. On the page it sits directly below the title and author block, before Section 1."
+        }
+      ],
+      "analysis": "The page has the title, an author and affiliation block, a photo, the abstract, Section 1, Section 2 and the start of Section 2.1. The page text stops mid-sentence at 'did'. The extraction has the title, Section 1 and the Section 2.1 text. It then continues past the page with 'not grow with luminosity... 70–110 GeV', which is not visible here. It omits the author and affiliation lines. It places the abstract at the end, although on the page it follows the title and author block, before Section 1. The citations and macros (\\mgg, \\Zee) are acceptable as markup.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the start of the diphoton paragraph ('This search ... Figure~\\ref{fig:diphoton} (left). The excess at m_gg=95 GeV ... did') from the previous page. The page begins at 'not grow with luminosity'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the text after '(0-, 1-, or 2-matches),' ('where fewer matches is indicative of larger displacements ... first search for inelastic dark matter at a hadron collider'). This text is on the next page, not this one.",
+          "mark": "legit"
+        },
+        {
+          "kind": "other",
+          "description": "The same image file (Figure_007) is used for both the middle and right plots, and the placeholders are placed after the section 3.1 text rather than before the caption. The graphic content is optional, so this is a minor issue.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'not grow with luminosity, as seen in Figure 1 (middle)...'. The extraction starts earlier, with the first part of that paragraph ('This search is designed to follow-up on an excess...'), which is on the previous page. The page ends mid-sentence at 'a standard muon (0-, 1-, or 2-matches),'. The extraction continues past that point with 'where fewer matches is indicative of larger displacements... This is the first search for inelastic dark matter at a hadron collider', which belongs to the next page. The middle sections (2.2 text, caption, section 3, 3.1 start) match the page. The figure placeholders stand in for the three plots, but the same image file appears twice and the last two are probably wrong. They are graphics, so this is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the first part of the inelastic dark matter paragraph, from 'This search targets a model...' up to 'compared with ... displacement. Event kinematics... The search categorizes by the number of displaced muons that match in ΔR to a standard muon (0-, 1-, or 2-matches),'. None of this is on page 3. The page starts at 'where fewer matches is indicative...'."
+        },
+        {
+          "kind": "other",
+          "description": "The figure placeholders list the middle graphic twice (EXO-21-013_Figure_006-b) and do not include the right W' panel. The page has three different panels."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'where fewer matches is indicative of larger displacements.' The extraction begins earlier, with the first part of the paragraph (the intro sentences about the inelastic dark matter model), which is not on this page. That is spurious content for this page. The rest of the text matches: the HNL section, the W' section, and the caption. The figure is three panels (left, middle, right), but the extraction includes the middle figure twice and omits the right one. The right panel is a graphic, so this is a minor placeholder error. The extraction's figure-reference commands such as \\ref{fig:iDM} are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference list (items 1-17) printed under the 'References' heading is missing. The extraction stops after the heading."
+        }
+      ],
+      "analysis": "The body text matches the page: the 4.2 subsection, the Summary, and the Acknowledgments. The citations are rendered as LaTeX \\cite commands, which is acceptable. The extraction ends at the 'References' heading. The page's numbered list of 17 references (CMS Collaboration entries, 'these proceedings' entries, URLs) is not in the extraction.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "extracted": 4,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

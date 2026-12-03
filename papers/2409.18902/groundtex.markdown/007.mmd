@@ -1,0 +1,25 @@
+### 4.2 Dissections via acyclic circuit signatures
+
+As we have mentioned earlier, acyclic circuit signatures can be used to construct dissections of extended root polytopes. This is explained in [12, Corollary 2.6] for the case where the generating vectors of the root polytope lie in an affine subspace. Let us give here a construction for the general case. We choose to give the proofs, but we note that one could also reduce the general case to the affine case.
+
+Let us define the following subset of spanning trees based on a circuit signature.
+
+**Definition 4.4**. ${\rm tree} (D,\sigma)=\{T\in\mathrm{SpT} (D) \mid\forall f\notin T, f\in\sigma(C(,T,f))^+\}$
+
+It follows from [12, Corollary 2.6] that if $D$ is a digraph where the two arcs of each cyclce have equal cardinality, and $\sigma$ is an acyclic circuit signature, then ${\rm tree} (D,\sigma)$ is a dissecting tree set of $D$. For general graphs, one needs to be more careful, as the following example shows.
+
+**Example 4.5**. Take the digraph $D$ on Figure 1, and take $\sigma={\rm cir} ^w$ with $w(e_1)=w(e_3)=1$ and $w(e_2)=3$. Then, for the unique cycle in the graph, the positive arc is $\{e_2\}$ and the negative arc is $\{e_1,e_3\}$. Hence ${\rm tree} (D,\sigma)$ consists of the unique tree with edges $e_1$ and $e_3$. However, as we can see on the fourth panel of Figure 1, ${\tilde{\mathcal{Q}}} _T$ for $T=\{e_1,e_3\}$ is only a proper subset of ${\tilde{\mathcal{Q}}} _D$.
+
+However, one can define dissecting tree sets based on acyclic circuit signatures, if one adds one more condition. Let us call a circuit signature $\sigma$ *long arc positive*, if for each cycle, $|\sigma(C)^+| \geq|\sigma(C)^-|$. (Note that long arc positivity is automatically satisfied if each cycle has two equal arcs.)
+
+**Proposition 4.6**. *Let $D$ be a directed graph. If $\sigma$ is an acyclic, long arc positive circuit signature, then ${\rm tree} (D,\sigma)$ is a dissecting tree set of* $D$.
+
+*Proof*. We first show that for $T_1, T_2 \in{\rm tree} (D,\sigma)$, the simplices ${\tilde{\mathcal{Q}}} _{T_1}$ and ${\tilde{\mathcal{Q}}} _{T_2}$ are interior disjoint. We note that this property holds even if $\sigma$ is only acyclic and not necessarily long arc positive.
+
+Suppose for a contradiction that there is a point $\mathbf{p}\in\rm{int}({\tilde{\mathcal{Q}}} _{T_1})\cap\rm{int}({\tilde{\mathcal{Q}}} _{T_2})$. Then, $\mathbf{p}=\sum_{e\in T_1} \lambda_e \mathbf{x}_e =\sum_{e\in T_2} \mu_e \mathbf{x}_e$, with $\sum_{e\in T_1}\lambda_e < 1$, $\sum_{e\in T_2}\mu_e < 1$ (the sum is smaller than 1 because $\mathbf{0}$ is a vertex in both simplices, and it has to have a positive coefficient), and $\lambda_e > 0$ for each $e\in T_1$, moreover, $\mu_e > 0$ for each $e\in T_2$. Define $\lambda_e=0$ for $e\notin T_1$ and $\mu_e = 0$ for $e\notin T_2$. As $T_1\neq T_2$, there exist $e\in E$ with $\lambda_e \neq\mu_e$, hence we have a nontrivial linear combination $\mathbf{0}=\sum_{e\in E}(\lambda_e - \mu_e)\mathbf{x}_e$.
+
+In this case, there exists a signed circuit $\overrightarrow{C}$ such that $C^+ \subseteq\{e\in E\mid\lambda_e-\mu_e > 0\}$ and $C^- \subseteq\{e\in E\mid\lambda_e-\mu_e < 0\}$. (This is proved for example in [17, Claim 2.9].) In particular, $C\subseteq T_1\cup T_2$. Also, for $e\in T_1-T_2$, we have $\lambda_e-\mu_e < 0$, hence $(T_1-T_2)\cap C \subseteq C^-$, and for $e\in T_2-T_1$, we have $\lambda_e-\mu_e > 0$, hence $(T_2-T_1)\cap C \subseteq C^+$.
+
+However, we can write $\chi_{\overrightarrow{C}}$ as a sum vectors of signed fundamental circuits of $T_i$: Indeed, $\chi_{\overrightarrow{C}}=\sum_{e\in C-T_1} \chi_{\overrightarrow{C}(T_1,e)}$, which is true since each $e\in C-T_1 \subset(T_2-T_1)\cap C$ is in $C^+$. Similarly, $\chi_{\overrightarrow{C}}=- \sum_{e\in C-T_2} \chi_{\overrightarrow{C}(T_2,e)}$, which is true since each $e\in C-T_2 \subset(T_1-T_2)\cap C$ is in $C^-$. As $T_1, T_2\in{\rm tree} (D,\sigma)$, the signed fundamental circuits $\overrightarrow{C}(T_i, e)$ for $i=1,2$, $e\notin T_i$ are in $\sigma$. Hence $0=\sum_{e\in C-T_1} \chi_{\overrightarrow{C}(T_1,e)} + \sum_{e\in C-T_2} \chi_{\overrightarrow{C}(T_2,e)}$, which is a positive linear combination of signed circuits in $\sigma$, contradicting the assumption that $\sigma$ is acyclic.
+
+Now it is enough to show that ${\tilde{\mathcal{Q}}} _D\subseteq\bigcup\{{\tilde{\mathcal{Q}}} _T \mid T\in{\rm tree} (D,\sigma)\}$.

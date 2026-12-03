@@ -1,0 +1,27 @@
+After obtaining the stage divisions provided by the LLM, we then construct another prompt and ask the LLM to label the action sequence according to the stage divisions, as shown in Fig. 10. This strategy allows for obtaining stage labels for all samples without requiring human annotation. We find that the stage divisions provided by the LLM are usually more detailed. For example, it divides the peg insertion with keyway task into four stages (splitting our First Insertion stage into two stages: Initial Positioning and Vertical Approach), which is also reasonable. Since our model does not explicitly require that the modality importance must be different between stages, a more detailed stage division is acceptable to some extent.
+
+Through this method, we perform automatic stage annotation on our imitation learning dataset. To evaluate the accuracy of the LLM’s annotations, we merge the first two stages divided by the LLM into a single First Insertion stage, and use the human-annotated stage labels as ground truth. The evaluation results show that the accuracy of the stage labels annotated by the LLM is 95_._68% (10,096 / 10,552, about 15 errors per trajectory).
+
+For tasks like peg insertion with keyway, where many actions are continuous, we can merge consecutive actions to obtain a compressed action sequence like "[action\*num,...,action\*num]", as shown in Fig. 11. This approach helps reduce annotation errors caused by LLM counting mistakes and increases the accuracy to 99_._65% (10,521 / 10,552, about 3 errors per trajectory). These results demonstrate that automatic stage annotation using LLMs without pre-defined stages is feasible. The experiment is only a relatively simple attempt. We believe that with more detailed prompt engineering and the use of more powerful LLMs, the accuracy can be further improved.
+
+## E Comparison of Attention Scores between MULSA and MS-Bot
+
+In Sec. 4.4 of the main paper, we illustrate the aggregated attention scores for each modality and the stage scores of MS-Bot in the pouring task, as shown in Fig. 12a. We also record the changes in attention scores and stage scores in the peg insertion with keyway task, as shown in Fig. 12b. The results in the figure demonstrate that our model accurately predicts the rapid changes in stages for both tasks. As a result, the attention scores across modalities guided by stage comprehension are also relatively stable, exhibiting clear inter-stage changes and minor intra-stage adjustment.
+
+As a comparison, we also visualize the attention scores of another baseline MULSA [11] with self- attention fusion, as shown in Fig. 13. The range of the attention score axis in the figure is consistent with Fig. 12 (0_._0∼1_._0). It is evident that the attention scores of the modalities in the MULSA model are close and exhibit a small variation along the time axis, lacking clear stage characteristics. This indicates that the MULSA model fails to fully leverage the advantages of dynamic fusion compared to the concat model.
+
+## F Combination with Diffusion Policy
+
+\begin{tabular}{c c c}
+Fusion Module & Policy Network & Success Rate \\
+Concat & MLP & 7/15 \\
+Concat & Diffusion Policy [68] & 11/15 \\
+Stage-guided Dynamic Fusion & MLP & **13/15** \\
+Stage-guided Dynamic Fusion & Diffusion Policy [68] & **13/15** \\
+\end{tabular}
+
+Table 4: Comparison of performance with Concat and Diffusion Policy baselines on the peg insertion with keyway task.
+
+To verify the applicability of our proposed stage-guided dynamic multi-sensory fusion to different policy networks, we replace the policy network with the Diffusion Policy [68] and conduct experiments on the peg insertion with keyway task. Specifically, we replace the MLP policy network with an UNet-based Diffusion Policy in the Concat baseline and our MS-Bot model, and evaluate the performance of stage-guided dynamic fusion on models using different policy networks.
+
+18

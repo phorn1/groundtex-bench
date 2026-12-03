@@ -1,0 +1,119 @@
+{
+  "markdown": "out/papers/2310.04019/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 4,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: title, authors, affiliations, date, abstract, the Introduction heading and both Introduction paragraphs. The text matches the page. Line-break hyphenation was correctly rejoined, for example 'cavi-ties' became 'cavities' and 'gen-erate' became 'generate'. The math and superscripts, such as 10^8 and 10^-5, are rendered acceptably. The page number is included, which is optional. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "The extraction matches the page text. It includes the opening paragraph, the figure placeholder and caption, and the two body paragraphs. The wording, citations, and the superscripts and units (10^18-10^19 W/cm^2) are correct. The reading order is correct and the page number is present. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The caption's '> 10 mrad' is rendered as '_\\>_10 mrad'. This adds stray underscores, which wrongly mark the symbol as italic, and a backslash escape."
+        }
+      ],
+      "analysis": "The caption, heading, body paragraph and page number all match the page text. The only difference is the caption's '> 10 mrad', which the extraction renders as '_\\>_10 mrad'. That is a minor artifact. The extraction leaves out the graphic's content, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image. The text matches the page: the heading, both paragraphs, the Figure 3 caption, the empirical formulas, and the final paragraph. The figure is represented by a placeholder, which is acceptable. The figure sits between paragraphs and the extraction keeps that order. The formulas are rendered correctly in LaTeX. I found no missing, spurious or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The caption has the invalid LaTeX macro '\\unknown_C' in '\\(\\unknown_C/2\\)' and in 'f=\\unknown_C/4'. The page shows only a subscript C with no visible base symbol, so the macro text is spurious and garbled."
+        }
+      ],
+      "analysis": "The body text, the section heading and the Figure 4 caption all match the page, and the reading order is correct. The graphic is replaced by a placeholder, which is allowed. The one discrepancy is in the caption. The page shows a subscript C with no visible base symbol, as in '_C/2' and 'f = _C/4'. The extraction writes '\\unknown_C', which is invalid LaTeX and does not match what the page shows.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The cavity-length symbol is garbled as the invalid LaTeX command '\\unknown_C' in both '\\unknown_C/2' and 'f=\\unknown_C/4'. The page shows a cavity-length symbol with subscript C, and there is no 'unknown' symbol.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text and reading order closely. The numbers, citations, section heading and paragraph breaks all agree. The one discrepancy is in the last paragraph. The page shows a cavity-length symbol with only a subscript C, rendered as '_C/2' and 'f = _C/4'. The extraction writes this as '\\unknown_C/2', which is an invalid LaTeX command and does not appear on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The extraction matches the page. It includes both figure captions, the body paragraphs and the page number, in the right order. The text is accurate, including the numbers (0.15 eV, 0.065 eV, 8.048 keV, 27 fs, 1.25×10^-5). I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text paragraph by paragraph. The heading, the main paragraph, the Figure 8 caption and the closing paragraph all match the page. The typos on the page, 'pules' and 'and the choice and design', are reproduced as they appear. The figure is represented by a placeholder, which is acceptable. The page number is included, which is optional. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the page text with the extraction section by section: the conclusions paragraph, the acknowledgements, and references [1] through [7]. The wording, names, numbers, and order all match the page. The headings are correctly marked up. The extraction renders the \"E\" in ΔE/E inconsistently, with italic E in the numerator and plain E in the denominator. This matches the page, which shows the same difference. The extraction writes page ranges with hyphens where the page has en dashes (6–11, 15511–15516, 446–449), which is a trivial typographic difference. I found no missing, spurious, or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In reference [9], the title 'Optica High-brightness Sources...' appears as 'High- brightness', with a spurious space after the hyphen. This is a line-break artifact.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction contains all references [8]–[18] in order, with the page number. The text matches the page, including authors, titles, venues and italics. The one discrepancy is in [9]. The page breaks 'High-' and 'brightness' across a line, and the extraction renders this as 'High- brightness' with a stray space. The en dashes in page ranges are rendered as hyphens, which is trivial.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 10,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 6,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

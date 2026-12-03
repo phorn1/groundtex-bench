@@ -1,0 +1,29 @@
+circuits of $T$ in (5.1). If $e\notin C_D(T,f)$, then $C_{D'}(T',f)=C_D(T,f)$. That is, in this case (5.1) describes $C(T,f)$.
+
+If $e\in C_D(T,f)$, then $C_{D'}(T',f)=C_D(T,f)-e$. If the arc of $f$ in $C_D(T,f)$ had more edges than the opposite arc, then this either remains true after contracting $e$, or the two arcs have the same length after contraction, but in the latter case, in $C_D(T,f)$, edge $e$ was on the longer arc, that is, $e$ was on the same arc of $C_D(T,f)$ as $f$.
+
+If the two arcs of $C_D(T,f)$ had an equal number of edges, then by (5.1), $e$ was on the arc opposite to $f$, hence after contraction, the arc of $f$ has more edges than the arc opposite to $f$.
+
+Let us try to construct a new weighting $\bar{w}$ that will give us the right signature. Let $\bar{w}\colon E\to\mathbb{R}$ be defined by $\bar{w}(f)=1- 2^{-\pi(f)-1}=w(f)$ for $f\neq e$, and let $\bar{w}(e)= 2^{-\pi(e)-1}=\frac{1}{4}$. Let $\bar{w}$ induce the acyclic circuit signature $\kappa={\rm cir} ^{\bar{w}}$ of $D$.
+
+Consider $\tau=\kappa/e$. This is an acyclic circuit signature of $D/e$ by Proposition 4.3. We next show that ${\mathcal{T}} '={\rm tree} (D/e, \tau)$.
+
+As explained in Section 4, $D/e$ has two types of cycles: $C$, where $C$ is also a cycle of $D$ (in which case $\kappa/e(C)=\kappa(C)$) or $C$, where $C\cup e$ is a cycle of $D$ (in which case $\kappa/e(C)=\kappa(C\cup e)|_{E-e}$).
+
+Let’s check that for $T'\in{\mathcal{T}} '$ and $f\notin T'$ we indeed have $f\in\tau(C_{D'}(T',f))^+$. Let again $T=T'\cup e$ where $T\in{\mathcal{T}} $.
+
+Case 1: $e\notin C_D(T,f)$. Then, $C_{D'}(T',f)=C_D(T,f)$. Moreover, $\bar{w}(g)=w(g)$ for $g\neq e$, hence in this case also $\tau(C_{D'}(T',f))=\kappa(C_D(T,f))=\sigma(C_D(T,f))$. Since $T\in{\mathcal{T}} $, we know that $f\in\sigma(C_D(T,f))^+$. Thus, also $f\in\tau(C_{D'}(T',f))^+$.
+
+Case 2: $e\in C_D(T,f)$. Then $C_D(T,f)=C_{D'}(T',f)\cup e$, and by the definition of $\tau=\kappa/e$, we have $\tau(C_{D'}(T',f))^+=\kappa(C_D(T,f))^+ \cap(E-e)$. Thus, we need to check that the $\bar{w}$ weight of the arc of $f$ in $C_D(T,f)$ is larger than the $\bar{w}$ weight of the arc opposite to $f$. There are two further sub-cases according to our previous argument:
+
+(1) The arc of $f$ in $C_{D'}(T',f)$ contains more edges than the arc opposite to $f$. In this case, the arc of $f$ has more edges with weight between $1-\frac{1}{4}$ and $1$ than the opposite arc, and the weight $\bar{w}(e)= 2^{-\pi(e)-1}=\frac{1}{4}$ cannot compensate for this difference. (Indeed, the sum of $\bar{w}(g)$ for $k$ edges of $E-e$ is between $k-\frac{1}{4}$ and $k$.) Thus, regardless of which arc $e$ is on in $C_D(T,f)$, the arc of $f$ has a larger $\bar{w}$ weight than the opposite arc.
+
+(2) The two arcs of $C_{D'}(T',f)$ have equal numbers of edges, and $e$ is on the arc of $f$ in $C_D(T,f)$. Let $A$ be the arc of $f$ in $C_D(T,f)$, and $B$ be the arc opposite to $f$ in $C_D(T,f)$. Then, $e\in A$ and $|A|=|B|+1$ by the above assumptions. By the definition of $\bar{w}$, we have
+
+$$|B| -\frac{1}{4} < \sum_{g\in B} \bar{w}(g) < |B|.$$
+
+For $A$, we have $\sum_{g\in A} \bar{w}(g)=\sum_{g\in A-e} \bar{w}(g) + \bar{w}(e)$, where $\bar{w}(e)=\frac{1}{4}$ and thus
+
+$$|A|-1 -\frac{1}{4} + \frac{1}{4} < \sum_{g\in A} \bar{w}(g) < |A|-1 + \frac{1}{4}.$$
+
+Hence $\sum_{g\in A} \bar{w}(g) > \sum_{g\in B} \bar{w}(g)$, which means that the arc of $f$ in $C_D(T,f)$ has a larger $\bar{w}$ weight than the opposite arc.

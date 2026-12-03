@@ -1,0 +1,468 @@
+{
+  "markdown": "out/papers/2402.14613/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 30,
+    "spurious_content": 0,
+    "wrong_text": 26,
+    "wrong_structure": 13,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The footnote text and a duplicated marker ('1 1') are embedded mid-sentence, splitting 'the composed product ... of two monic polynomials f,g'. This garbles the sentence."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The footnote's placement in the middle of the sentence contradicts the page, where it sits at the bottom of the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The front-matter footnote lines 'Date: October 29, 2026.' and '2020 Mathematics Subject Classification. 11T06, 12E20.' are missing."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The author line is merged into the title heading instead of being a separate element."
+        }
+      ],
+      "analysis": "The title, abstract, and introduction text match the page. Three problems: (1) The footnote is inserted mid-sentence between 'composed product' and 'of two monic polynomials', and the marker is duplicated as '1 1'. This breaks the sentence instead of placing the footnote at the end of the paragraph. (2) The 'Date: October 29, 2026.' line is missing. (3) The '2020 Mathematics Subject Classification. 11T06, 12E20.' line is missing. Also, the author names are merged into the title heading, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The equation number is wrong. The page shows (1.1) for the definition of F_q(n), but the extraction has (30.1)."
+        }
+      ],
+      "analysis": "The extraction follows the page closely in reading order and content. The one discrepancy is the equation label: the page shows (1.1), but the extraction gives (30.1). The definition, the implications, the intro paragraphs and the Section 2 heading and definitions all match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation labels are wrong: (2.1), (2.2) and (2.3) on the page appear as (74.1), (84.1) and (95.1)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference '(2.3)' is missing from 'If (2.3) holds, we say that...'; the extraction reads 'If holds'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact in the emphasis markup: 'a _ diamond product_' should be 'a diamond product' in italics."
+        }
+      ],
+      "analysis": "The body text and formulas match the page. The discrepancies are in the equation numbers and in one dropped reference. The page numbers the three displayed equations (2.1), (2.2) and (2.3), but the extraction labels them (74.1), (84.1) and (95.1). The sentence 'If (2.3) holds, we say...' appears in the extraction as 'If holds, we say...', so the reference is lost. The phrase 'a _ diamond product_' has a stray space and underscore, where the page shows 'a diamond product' in italics.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equations (2.4) and (2.5) are merged into one garbled display with a spurious label \"(179.1)\" and broken \\[ delimiters. The labels (2.4) and (2.5) are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text \"By Lemma 2.2\" is missing before \"(ii), the pairs ...\". The sentence \"holds on A=... and B=... .\" is garbled and the \"(ii)\" is dangling."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Lemma heading lacks its number (\"Lemma 2.2\" appears as \"Lemma\")."
+        }
+      ],
+      "analysis": "Most of the text matches the page. Problems: the Lemma heading loses its number (\"Lemma 2.2\" becomes \"Lemma\"). The equations (2.4) and (2.5) are merged into one malformed display, with a spurious label \"(179.1)\" and unbalanced \\[ delimiters, and the labels (2.4) and (2.5) are lost. In the last paragraph, \"By Lemma 2.2\" is dropped, leaving a dangling \"(ii),\". The cross-references \"(2.4)\" and \"(2.5)\" in that paragraph are kept as plain text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The equation tag is wrong: the page shows (2.6), but the extraction has '(225.1)'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The example number is missing: the page shows 'Example 2.4.', but the extraction has only 'Example'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference 'Lemma 2.2' is truncated to 'By (ii)', so the citation no longer says which lemma is meant."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and most of its content. It has three discrepancies. The heading label 'Example 2.4.' is cut to 'Example'. The equation tag (2.6) is rendered as '(225.1)'. The reference 'By Lemma 2.2 (ii)' is cut to 'By (ii)'. The later text 'fulfilling (2.6)' still refers to the tag that was garbled.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Theorem 2.7 lacks its number and its title '(Generalized Brawley–Carlitz–Theorem)'; the extraction has only 'Theorem'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Lemma 2.8 lacks its number and the citation [10]; the extraction has only 'Lemma'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation label is '(290.1)', but the page shows '(2.7)'. The text later refers to '(2.7)', so the label is inconsistent."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in bold heading is split into a ### heading, with '2.1.' separated from it and a stray '.' line. The heading's paragraph text is detached from it."
+        }
+      ],
+      "analysis": "The body text matches the page except for the items below. (1) Theorem 2.7 is missing its number and its title '(Generalized Brawley–Carlitz–Theorem)'. (2) Lemma 2.8 is missing its number and the citation [10]. (3) The equation label reads '(290.1)' where the page shows '(2.7)'. (4) The run-in heading 'Irreducible diamond products of polynomials' is rendered as a separate ### heading, with '2.1.' split from it and a stray '.' line. The paragraph text that follows the heading on the page is placed after that break.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation label is wrong: the extraction has \"(327.1)\" but the page shows \"(2.8)\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The corollary heading omits its number: the extraction has \"Corollary\" but the page shows \"Corollary 2.10.\""
+        }
+      ],
+      "analysis": "The theorem, proof, special-cases paragraph and corollary all match the page, including the formulas. There are two small discrepancies. The displayed equation is labelled (327.1), but the page shows (2.8). The corollary heading omits its number, 2.10, which the page shows as \"Corollary 2.10.\"",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading is garbled and out of order: '2.2.' and 'f ⋄ g' are separated from 'Decomposition of ... over F_q', which the page shows as one heading line."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation label is '(378.1)' but the page shows '(2.9)'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference 'Lemma 2.2' is missing from 'For a given diamond product and two elements ..., Lemma 2.2 implies that over F_q'. The extraction only has 'implies that'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Theorem 2.12 and Corollary 2.13 lose their numbers; the extraction shows just 'Theorem' and 'Corollary'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Item (iii) of Theorem 2.12, '⋄ satisfies conjugate cancellation', is merged into the end of item (ii), and the '(iii)' marker is missing."
+        }
+      ],
+      "analysis": "Comparing the extraction with the page, I found several errors. The section heading is scrambled: '2.2.' and 'f ⋄ g' appear out of order, and 'Decomposition of over' is split from its text. The extraction drops the reference 'Lemma 2.2' from 'Lemma 2.2 implies that'. The equation label is '(378.1)' where the page has '(2.9)'. The Theorem 2.12 and Corollary 2.13 numbers are missing from their headings. Item (iii) of Theorem 2.12 is merged into item (ii), and its '(iii)' label is lost. The rest of the text matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The equation number is rendered as (468.1) but the page shows (3.1). The extraction's own later references use (3.1)."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, formulas and reading order except for one equation label. The page labels the displayed formula for φ as (3.1). The extraction labels it (468.1), although a later reference in the extraction does say (3.1). Everything else is faithful: the theorem conclusion, the section heading, the φ-product definition, and the three representations.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation tags (3.2) and (3.4) are replaced by wrong numbers \"(486.1)\" and \"(516.1)\"; the 3.3 tag is missing, because the two equations are merged into one malformed display with a nested \\["
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading \"3.1. Two key lemmas\" is garbled: it is split from its number, has a stray \".\", and the paragraph text is wrongly split from the heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Lemma numbers \"Lemma 3.1\" and \"Lemma 3.2\" are missing from the lemma headings."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Proof of Lemma 3.2 begins with a stray \"holds.\" and lacks \"Assume that Eq. (3.4)\", so the text is truncated or garbled."
+        }
+      ],
+      "analysis": "The extraction mostly matches the page text and math. Several problems appear. The equation tags are wrong: the page shows (3.2) and (3.3), but the extraction has \"(486.1)\" and \"(516.1)\" in place of (3.2) and (3.4). The (3.2)/(3.3) display is malformed, with a stray nested \\[ and a broken array structure. The section heading \"3.1. Two key lemmas\" is split and garbled, with a stray \".\" and the number separated from the title. The lemma headings are rendered as \"Lemma\" with no numbers (3.1 and 3.2). The Lemma 3.2 proof opens with a stray \"holds.\" where the page reads \"Assume that Eq. (3.4) holds.\", so the \"Assume that Eq. (3.4)\" text is missing. The rest of the content is present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference 'From Eq. (3.4)' is missing from 'it follows that α=α^{q^k}'; the sentence is truncated."
+        },
+        {
+          "kind": "missing_content",
+          "description": "In Remark 3.3(ii), 'applying Lemma 3.2 to α^q,...' lost the words 'Lemma 3.2', and the remark's implication reference '(3.4)' sits in a garbled sentence ('The implication (3.4) shows...' is fine, but the lemma reference is lost)."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading '3.2. An important class of φ-products.' is garbled. It is split into a heading 'An important class of', an empty '###' heading and a fragment '_ϕ_', and it is placed before the '3.2.' number. The run-in heading is not reproduced as one unit."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The label 'Remark 3.3.' is missing, and 'Theorem 3.4.' is truncated to 'Theorem' with no number."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end-of-proof square (QED symbol) is missing."
+        }
+      ],
+      "analysis": "The body text and formulas largely match the page. There are several defects. The sentence 'From Eq. (3.4) it follows that' is cut to 'it follows that'. In Remark 3.3(ii), 'applying Lemma 3.2 to' is cut to 'applying to'. The 'Remark 3.3.' label is missing. The section heading '3.2. An important class of φ-products.' is split into a separate heading, a stray empty heading and a fragment, and it is placed before the '3.2.' number. The theorem label 'Theorem 3.4.' is truncated to 'Theorem'. The end-of-proof square is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation number (3.5) is rendered as the garbled '(626.1)'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Items (i) and (ii) are merged into one line with the labels removed. The page shows them as a separate two-item list."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'The equivalence of (3.3) and (ii) can be shown in the same way...' is garbled. It reads 'and (ii) can be shown in the same way' and lacks 'The equivalence of (3.3)'. The extraction also joins it to the previous clause."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Remark number '3.5' is missing from the heading 'Remark 3.5.'"
+        }
+      ],
+      "analysis": "Compared with the page, the extraction has several differences. (1) The list items (i) and (ii) are merged into one line. The '(i)' and '(ii)' labels are dropped and 'and' is placed in the middle, so the list structure is lost. (2) The equation tag '(3.5)' is rendered as '(626.1)', which is garbled. (3) The last sentence of the proof is wrong: the page says 'The equivalence of (3.3) and (ii) can be shown in the same way'. The extraction instead says 'and (ii) can be shown in the same way', and 'The equivalence of (3.3)' is missing. (4) The Remark number '3.5' is missing from 'Remark'. (5) The extraction's phrase 'Applying Lemma 3.2 shows that φ satisfies (3.2)' matches the page, so no issue there. (6) The page has no '\\(\\mathbb{F}_{q}(...)\\)' difference, so the remaining text is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Algorithm step 5 states '= u_s(ξ)' where the page has '≠ u_s(ξ)', which changes the meaning"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference 'Theorem 3.6' is missing after 'Theorem 3.4 or', leaving 'or .'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark 3.7.' label is missing before the remark text"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The list labels (i), (ii) in the theorem statement are missing, and the separate-line items are run together"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading '3.3.' is split from its title, with a stray '.' line"
+        }
+      ],
+      "analysis": "The extraction mostly matches the page. Differences: (1) In Algorithm 1 step 5 the page reads 'If u_s(ξ^{q^{m/p}}) ≠ u_s(ξ), remove p from M', but the extraction has '=', which reverses the logic. (2) 'Theorem 3.4 or Theorem 3.6' became 'Theorem 3.4 or .', so the second reference is dropped. (3) The theorem's list labels (i) and (ii) and the word 'and' are missing from the statement. (4) The 'Remark 3.7.' heading is missing before '(i) If Algorithm 1...'. (5) There are stray '3.3.' and '.' artifacts around the section heading, which appears as a separate heading with the number detached.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'iteration of the following Algorithm 2' is dropped from the sentence 'it is clear that each iteration of the following Algorithm 2 requires O(E log(E)M(E)) operations'. The extraction reads 'it is clear that each requires ...', which changes the meaning."
+        }
+      ],
+      "analysis": "The extraction matches the page almost everywhere. That covers the list items (ii) and (iii), Proposition 3.8, the proof, the Algorithm 2 body and the closing paragraph. The one discrepancy is in the sentence before Algorithm 2. The page reads 'it is clear that each iteration of the following Algorithm 2 requires O(E log(E)M(E)) operations in F_q.' The extraction reads 'it is clear that each requires ...', so 'iteration of the following Algorithm 2' is missing. That leaves 'each' with no referent. The other markup differences are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Text truncated: \"The so-called Petr\" is missing before \"–Berlekamp matrix\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The proposition number \"3.9\" is missing. The heading appears only as \"Proposition _\"."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The list labels (i) and (ii) are missing, and the two conditions are run together as plain text instead of a list."
+        }
+      ],
+      "analysis": "The extraction matches the page's math and most of its text. It differs in four places. (1) The sentence \"The so-called Petr–Berlekamp matrix\" is truncated to \"–Berlekamp matrix\". (2) The Proposition heading loses its number, 3.9. (3) The list markers (i) and (ii) are dropped. (4) The two conditions are not formatted as a list.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '3.4.' is detached from its heading. The heading appears as '### Sufficient criteria...' and a stray '3.4.' and '.' follow it. The page shows '3.4. Sufficient criteria for conjugate cancellation.' as one run-in heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "In the proof of Prop 3.11, the phrase 'As pointed out in the proof of Theorem 3.4' is missing. The extraction begins with ', the r evaluations...'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end of the proof of Prop 3.11 is truncated. 'then follows by' should be followed by 'Theorem 3.4.'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Lemma header is missing its number and citation. The page reads 'Lemma 3.12. [15, Lemma 5]'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The end of the proof of Prop 3.13 is missing. The page has 'The claim follows from Theorem 3.6.'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and most of the math is correct. Several cross-reference phrases and labels are dropped, and the section heading is split.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The subsection heading '4.1. Equivalent and sufficient criteria for conjugate cancellation.' is split. The title is marked as a ### heading with no number, and '4.1.' and a stray '.' follow on separate lines. The paragraph is also treated separately from the heading, which is a run-in heading on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The theorem label is shown as 'Theorem' with no number. The '4.1.' that belongs to 'Theorem 4.1.' was displaced into the heading area. A stray '.' line was also added."
+        }
+      ],
+      "analysis": "The body text, formulas, Example 3.14, Remark 3.15, the Section 4 introduction and the contents of Theorem 4.1 all match the page. The one problem is the 4.1 subsection heading and the Theorem 4.1 label. The page has a bold run-in heading '4.1. Equivalent and sufficient criteria for conjugate cancellation.' followed by its paragraph, then 'Theorem 4.1.' in bold italic. In the extraction, the heading title appears as '###' without its number. The '4.1.' and a stray '.' then appear on separate lines, and 'Theorem' appears without its number. This misplaces the numbering and adds a stray period.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference 'Theorem 3.4' is missing from 'Using the same argument as in the proof of Theorem 3.4', leaving 'proof of , the linear independence'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'same approach as in Section 3.3' is missing from 'We can now apply the same approach as in Section 3.3 by letting', leaving 'apply the by letting'."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and formulas in reading order, with two exceptions. Hyperlinked reference text was dropped in two places. In the proof, the page says 'Using the same argument as in the proof of Theorem 3.4, the linear independence...'. The extraction reads 'as in the proof of , the linear independence'. Later, the page says 'We can now apply the same approach as in Section 3.3 by letting C=...'. The extraction reads 'We can now apply the by letting'. Everything else, including the matrix, the double sum and the final condition, is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading '4.2. When is ϕ(α,β) a normal element?' is garbled and split into separate fragments, with the number placed after the title text and the formula separated."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Missing text 'is always normal [7, Theorem 2.3.3]' in the sentence about multiplication of two normal elements; the sentence is left truncated ('elements . The diamond product')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation number is '(1030.1)' but the page shows '(4.1)'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Proposition label lacks its number 4.3 ('Proposition' only)."
+        }
+      ],
+      "analysis": "Compared with the page, the extraction has these problems. (1) The section heading '4.2. When is ϕ(α,β) a normal element?' is split and scrambled. It appears as '###  When is', then '###  a normal element?', then '4.2.' and '_ ϕ_ ( _α, β_ )'. (2) The sentence 'while the multiplication of two normal elements . The diamond product' omits 'is always normal [7, Theorem 2.3.3]'. (3) The equation tag is '(1030.1)' where the page shows '(4.1)'. (4) The Proposition label is missing its number; the page has 'Proposition 4.3.' and the extraction has only 'Proposition'. (5) The end-of-proof square symbol is absent after the proofs, though this is minor. (6) The page shows the sum in the last display as 'i=1' to 'm-1', and the extraction matches it. The remaining text matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The citation '[7, Theorem 2.2.6]' is missing from 'By [7, Theorem 2.2.6] a linear combination...', so the sentence is broken."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'where c_ij is defined by (4.1).' is truncated to 'where c_{ij}.', which leaves a broken sentence."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Theorem 4.5 heading lacks its number and bold formatting. It reads 'Theorem _ Let' with a stray underscore."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The items (i), (ii) and (iii) of Theorem 4.6 are merged into one run of text with no markers or list structure."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order. It has four defects. (1) The sentence 'By [7, Theorem 2.2.6] a linear combination...' lost its citation, so it reads 'By a linear combination'. (2) The phrase 'where c_ij is defined by (4.1).' is truncated to 'where c_{ij}. Therefore'. (3) Theorem 4.5 has no number and shows only 'Theorem' followed by a stray underscore. (4) The list (i)–(iii) in Theorem 4.6 is run together into one line with no markers or list structure.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation number rendered as (1116.1) instead of (4.2)"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Missing the words 'From this it follows that (4.2)' before 'becomes 0 if and only if'; the sentence starts abruptly"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The proposition heading 'Proposition 4.7.' is rendered as 'Proposition _ Let', so the number 4.7 is missing"
+        }
+      ],
+      "analysis": "Compared the extraction with the page. The body text matches, apart from a few differences. (1) The equation number is shown as (1116.1), but the page shows (4.2). (2) The sentence 'From this it follows that (4.2) becomes 0 if and only if ν2(m) ≤ ν2(k).' is truncated to 'becomes 0 if and only if ...', so 'From this it follows that (4.2)' is missing. (3) The proposition is labelled 'Proposition' with no number, where the page shows 'Proposition 4.7.' The statement text is otherwise present. (4) The proposition is rendered with odd spacing, but that is minor. (5) Page-number and header are omitted, which is allowed. The references are present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The author affiliation blocks (Kölsch, Krompholz, Kyureghyan) appear before the reference list. On the page they come after reference [18].",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The three 'Email address:' lines (lukas.koelsch.math@gmail.com, lucas.krompholz@uni-rostock.de, gohar.kyureghyan@uni-rostock.de) are missing.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Reference [8] is merged into the list item for [7]. Reference [15] is merged into the item for [14]. Each should be its own list item.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has a running header, references [4]–[18], then the author affiliation blocks, each with an email address. The extraction puts the three affiliation lines right after the header and before the references. On the page they come after the references. It leaves out all three 'Email address' lines. It also merges reference [8] into the bullet for [7], and [15] into the bullet for [14], so those entries are not separate list items. The reference text itself matches the page.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 22,
+    "extracted": 22,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 22,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

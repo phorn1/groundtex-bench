@@ -1,0 +1,27 @@
+![](image)
+
+Figure 4: Exemplary WSI initial alignment result using images from the ANHIR dataset. The images are initially aligned to the same geometrical space, to be further improved by the nonrigid registration.
+
+### 3.4 Computational details
+
+The computational time required to run the registration depends on the configuration and the WSIs resolution. For example, the full registration of a 40k x 40k ACROBAT slides takes about: (i) 40 seconds for the registration, (ii) 20 seconds for the final warping. On the other hand, the registration of restained HyReCo slide (100k x 100k) requires about: (i) 2 minutes for the registration, (ii) 6 minutes for the final warping (at the highest resolution level), using NVIDIA A6000 and Intel Xeon Gold 5518 with 16 cores. The registration and warping times are among the most effective ones and are widely acceptable in the field of digital pathology.
+
+## 4 Impact and conclusions
+
+The DeeperHistReg may have a significant impact on the field of digital pathology. Automatic, robust, and efficient registration of WSIs and other microscopy images is beneficial for several applications: (i) content-based image retrieval, (ii) annotation transfer, (iii) 3-D reconstruction of consecutive slides, (iv) improving multimodal classification/segmentation algorithms. All these applications are important for AI-based digital pathology and may lead to breakthroughs in cancer diagnosis.
+
+The algorithms available in the DeeperHistReg library are among best-performing ones worldwide, both from qualitative and quantitative points of view. The methods were on the podium of the IEEE ISBI ANHIR challenge and won the ACROBAT challenge organized during the MICCAI 2023 conference. Considering the huge interest from the scientific community in the WSI registration - the ANHIR challenge article has already almost 100 citations and we got more than 80 requests for releasing the DeepHistReg pretrained weights - releasing the library will have a significant impact on the field.
+
+The future updates of DeeperHistReg will include direct support for the BioFormats library to make it useful for various other microscopy images. Moreover, additional nonrigid registration methods, based on the most recent advances in deep learning, will be introduced to the library to make the results as accurate as possible. Finally, we plan to release another library dedicated to WSI 3-D reconstruction, built on top of the DeeperHistReg source code.
+
+## Acknowledgements
+
+This project has received funding from the Innovative Medicines Initiative 2 Joint Undertaking under grant agreement No 945358. This Joint Undertaking receives support from the European Union’s Horizon 2020 research and innovation program and EFPIA, Belgium (www.imi.europe.eu). The research reflects only the author’s view and the Joint Undertaking is not responsible for any use that may be made of the information it contains. Additionally, the research was supported in part by PLGrid Infrastructure. We gratefully acknowledge Poland’s high-performance computing infrastructure PLGrid (HPC Centers: ACK Cyfronet AGH) for providing computer facilities and support within computational grant no. PLG/2023/016239.
+
+## Declaration of competing interest
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+## Data availability
+
+All data used in the article is openly available.

@@ -1,0 +1,73 @@
+Thus, one can deduce that conditional on
+ \(\bar{s}_{t}(\ell)\)\(\bar{s}_{t}(\ell)\)and
+ \(\mathcal{F}_{t}\), for \(i=0,\dots,N\), each row of the transition probability matrix \(\mathsf{P}\) are independent and has Dirichlet distribution with parameter \(\alpha_{i}(\bar{s}_{t}(\ell)):=(\alpha_{i1}+n_{i1}(\bar{s}_{t}(\ell)),\dots, \alpha_{iN}+n_{iN}(\bar{s}_{t}(\ell)))^{\prime}\). Consequently, the simulation method that generate \(\mathsf{P}(\ell)\)for
+ given
+ \(\bar{s}_{t}(\ell)\)\(\bar{s}_{t}(\ell)\)and
+ \(\mathcal{F}_{t}\) as follows: 
+
+
+*  generate \(\mathsf{P}_{i}(\ell)\)from
+ \(\text{Dir}(\alpha_{i}(\bar{s}_{t}(\ell)))\)for
+ \(i=0,\dots,N.\)
+
+Collect \(\mathsf{P}_{i}(\ell)\)for
+ \(i=0,\dots,N\)into an
+ \(([N+1]\times N)\)matrix
+ \(\mathsf{P}(\ell)\), that is,
+ 𝖯(ℓ):=[𝖯0(ℓ)′:…:𝖯N(ℓ)′]′.Let  𝖯^(ℓ):=[𝖯1(ℓ)′:…:𝖯N(ℓ)′]′𝖯^(ℓ):=[𝖯1(ℓ)′:…:𝖯N(ℓ)′]′be an
+ \((N\times N)\)transition probability matrix, which omits first row
+ of the matrix \(\mathsf{P}(\ell)\).
+ Now we consider a sampling method that generate
+ \(\bar{s}_{t}(\ell)\)\(\bar{s}_{t}(\ell)\)from
+ \(f\big{(}\bar{s}_{t}\big{|}\mathsf{P}(\ell),\mathcal{F}_{t}\big{)}\)
+
+. Here we follow the book of Hamilton (1994), see also Battulga (2022) and Battulga (2023a). If we assume that the regime–switching process in regime \(j\) at time \(u\), then according to equation (81), the conditional density function of the random vector \(y_{u}\) is given by the following equation 
+
+\[\eta_{u,j} := f(y_{u}|s_{u}=j,\mathcal{F}_{u-1})\] (121) \[= \frac{1}{\pi^{n/2}}\frac{|\Lambda_{0,j}|^{-n/2}\Gamma_{n}\big{(}( \nu_{0,j}+1)/2\big{)}|V_{0,j}|^{\nu_{0,j}/2}}{\big{(}1+\mathsf{Y}_{u}^{\prime} \Lambda_{0,j}\mathsf{Y}_{u}\big{)}^{n/2}\Gamma_{n}(\nu_{0,j}/2)\big{|}B_{u,j}+ V_{0,j}\big{|}^{(\nu_{0,j}+1)/2}},\]  
+
+for \(u=1,\dots,t\) and \(j=1,\dots,N\), where \(B_{u,j}\). For all
+ \(u=1,\dots,t\), we collect the conditional density functions of \(y_{u}\)into an
+ \((n\times 1)\)vector
+ \(\eta_{t}\), that is, \(\eta_{u}:=(\eta_{u,1},\dots,\eta_{u,N})^{\prime}\). Let us denote a probabilistic inference about the value of the regime–switching process \(s_{u}\) equals to \(j\), based on the information \(\mathcal{F}_{u}\) and transition probability matrix \(\mathsf{P}(\ell)\)by
+ \(\mathbb{P}(s_{u}=j|\mathsf{P}(\ell),\mathcal{F}_{u})\). Collect
+ these conditional probabilities \(\mathbb{P}(s_{u}=j|\mathsf{P}(\ell),\mathcal{F}_{u})\)for
+ \(j=1,\dots,N\)into an
+ \((N\times 1)\)vector
+ \(z_{u|u}(\ell)\), that
+ is, \(z_{u|u}(\ell):=\big{(}\mathbb{P}(s_{u}=1|\mathsf{P}(\ell),\mathcal{F}_{u}), \dots,\mathbb{P}(s_{u}=N|\mathsf{P}(\ell),\mathcal{F}_{u})\big{)}^{\prime}\). Also, we need a probabilistic forecast about the value of the regime–switching process at time \(u+1\)equals
+ \(j\) conditional on data up to and including time \(u\) and transition probability matrix \(\mathsf{P}(\ell)\). Collect these forecasts into an
+ \((N\times 1)\)vector
+ \(z_{u+1|u}(\ell)\), that is,
+ \(z_{u+1|u}(\ell):=\big{(}\mathbb{P}(s_{u+1}=1|\mathsf{P}(\ell),\mathcal{F}_{u}) ,\dots,\mathbb{P}(s_{u+1}=N|\mathsf{P}(\ell),\mathcal{F}_{u})\big{)}^{\prime}\). 
+
+The probabilistic inference and forecast for each time \(u=1,\dots,t\) can be found by iterating on the following pair of equations: 
+
+\[z_{u|u}(\ell)=\frac{(z_{u|u-1}(\ell)\odot\eta_{u})}{i_{N}^{\prime}(z_{u|u-1}( \ell)\odot\eta_{u})}~{}~{}~{}\text{and}~{}~{}~{}z_{u+1|u}(\ell)=\hat{\mathsf{P }}(\ell)^{\prime}z_{u|u}(\ell),~{}~{}~{}u=1,\dots,t,\] (122)  
+
+where \(\odot\)is the Hadamard product of two vectors, \(\eta_{u}\)is the
+ \((N\times 1)\)vector, whose
+ \(j\)-th element is given by equation (121),  \(\hat{\mathsf{P}}(\ell)\)\(\hat{\mathsf{P}}(\ell)\)is the
+ \((N\times N)\)transition probability matrix, and
+ \(i_{N}\)is an
+ \((N\times 1)\)vector, whose elements equal 1. Given a starting value \(z_{1|0}(\ell):=\mathsf{P}_{0}(\ell)^{\prime}\)one can iterate on (122) for \(u=1,\dots,t\) to calculate the values of \(z_{u|u}(\ell)\)and
+ \(z_{u+1|u}(\ell)\). To obtain marginal distributions of
+ the regime vector
+ \(\bar{s}_{t}\)\(\bar{s}_{t}\) conditional on the transition probability matrix \(\mathsf{P}(\ell)\)and information
+ \(\mathcal{F}_{t}\), let us introduce
+ \((N\times 1)\)smoothed inference vector
+ \(z_{u|t}(\ell):=\big{(}\mathbb{P}(s_{u}=1|\mathsf{P}(\ell),\mathcal{F}_{t}), \dots,\mathbb{P}(s_{u}=N|\mathsf{P}(\ell),\mathcal{F}_{t})\big{)}^{\prime}\)for \(u=1,\dots,t\). The smoothed inference vectors can be obtained by using the Kim (1994)’s smoothing algorithm: 
+
+\[z_{u|t}(\ell)=z_{u|u}(\ell)\odot\big{\{}\hat{\mathsf{P}}(\ell)^{\prime}(z_{u+1 |t}(\ell)\oslash z_{u+1|u}(\ell))\big{\}},~{}~{}~{}u=t-1,\dots,1,\] (123)  
+
+where \(\oslash\)is an element–wise division of two vectors. The smoothed probabilities \(z_{u|t}(\ell)\)are found
+ by iterating on (123) backward for \(u=t-1,\dots,1\). This iteration is started with
+ \(z_{t|t}(\ell)\), which is
+ obtained from (122) for \(u=t\). Thus, the simulation method that generate
+ \(\bar{s}_{t}(\ell)\)\(\bar{s}_{t}(\ell)\)for given
+ \(\mathsf{P}(\ell)\)and
+ \(\mathcal{F}_{t}\)as follows: 
+
+
+*  generate \(s_{u}(\ell)\)from
+ \(z_{u|t}(\ell)\)for
+ \(u=1,\dots,t.\)

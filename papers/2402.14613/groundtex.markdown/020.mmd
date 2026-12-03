@@ -1,0 +1,41 @@
+Observe that $\phi(\alpha,\beta)$ can be represented in the ordered basis induced by $\alpha\beta$. Thus, choosing $r_k$ such that $\gamma= \phi(\alpha,\beta)$ we have
+
+$$\sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}\alpha^{q^i}\beta^{q^j} = \sum_{k=0}^{mn-1} r_k (\alpha\beta)^{q^k} = \sum_{k=0}^{mn-1} r_k \alpha^{q^{k\text{ mod } m}}\beta^{q^{k\text{ mod } n}},$$
+
+where $c_{ij}$ is defined by (4.1). Therefore, $r_k = c_{k\text{ mod } m, k\text{ mod } n}$. This means that $\gamma(X)$ is exactly the staircase-polynomial of $\phi$. Hence, $\phi(\alpha,\beta)$ is normal if and only if the staircase-polynomial is coprime to $X^{mn}-1$.
+
+Hence, Theorem 2.2.6 from [7] reduces in our notation to:
+
+**Theorem 4.5**. *Let $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$, where $\gcd(m,n) = 1$. Then $\phi(\alpha,\beta)$ is normal if and only if the staircase-polynomial is relatively prime to* $X^{mn}-1$.
+
+We now consider the special case of $\phi(\alpha,\beta)=\alpha^{q^k}\beta\pm\alpha\beta^{q^\ell}$. These $\phi$-products satisfy conjugate cancellation for normal elements by Theorem 4.1 as we can express $\phi$ by $\phi(X,Y) = u_1(X)v_1(Y) + u_2(X)v_2(Y)$ with $u_2(X) = X$ and $v_1(Y) = Y$. Note that for certain choices of $q,k,l$ these $\phi$-products are actually the multiplication of a semifield, called the generalized twisted fields [1].
+
+**Theorem 4.6**. *Let $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$ where $\gcd(m,n)=1$. Then $\alpha^{q^k}\beta+\alpha\beta^{q^\ell}$ is normal over $\mathbb{F} _q$ if and only if $q$ is odd and one of the properties holds*:
+
+(*i) $m,n$ are odd*
+
+(*ii) $m$ is even with* $\nu_2(m) \leqslant\nu_2(k)$
+
+(*iii) $n$ is even with* $\nu_2(n) \leqslant\nu_2(\ell)$
+
+*Proof*. The staircase polynomial of $X^{q^k}Y+XY^{q^\ell}$ is given by $X^s+X^t$ for some integers $s,t$. In particular, $s$ and $t$ are uniquely determined by the Chinese remainder theorem as
+
+$$\begin{aligned}s &= kn\overline{n} \\ t &= \ell m \overline{m}\end{aligned}$$
+
+where $\overline{n}$ is the least positive residue of the inverse of $n$ modulo $m$; and similarly $\overline{m}$ is the least positive residue of the inverse of $m$ modulo $n$.
+
+We immediately see that if $q$ is even then 1 is a root of both $X^{mn}-1$ and $X^s+X^t$, and Theorem 4.5 gives the result.
+
+So assume that $q$ is odd. To calculate $\gcd(X^{mn}-1, X^s+X^t)$ we may assume $s < t$. The case $s>t$ can be done in the same way. Because $X^{mn}-1$ has no root in $0$, we have $\gcd(X^{mn}-1, X^s+X^t) = \gcd(X^{mn}-1, X^{t-s}+1)$. We may now use this well known property
+
+$$\gcd(X^i-1, X^r+1) = \left\{\begin{array}{cl} X^{\gcd(i,r)}+1 & \text{if } \frac{i}{\gcd(i,r)} \text{ is even} \\ 1 & \text{else.} \end{array}\right.$$
+
+We now go over the different possible cases that may arise.
+
+(i) If $m$ and $n$ are odd, it follows that $X^{mn}-1$ and $X^s+X^t$ are coprime.
+
+(ii) If $m$ is even, then so is $t$. Because $m,n$ are coprime it follows that $n$ and $\overline{n}$ are odd. In particular, $\nu_2(s) = \nu_2(k)$. Therefore, $\nu_2(t-s) = \min\{\nu_2(t), \nu_2(k)\}$ and $\nu_2(t) \geqslant\nu_2(m)$. Observe that
+
+$$\begin{split} \nu_2\left(\frac{mn}{\gcd(mn,t-s)}\right) &= \nu_2(m) - \min\{\nu_2(m),\nu_2(t-s)\} \\ &= \nu_2(m) - \min\{\nu_2(m),\nu_2(t),\nu_2(k)\} \\ &= \nu_2(m) - \min\{\nu_2(m),\nu_2(k)\}. \end{split}$$
+
+From this it follows that (4.2) becomes $0$ if and only if $\nu_2(m) \leqslant\nu_2(k)$.

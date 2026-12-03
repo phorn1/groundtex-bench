@@ -1,0 +1,34 @@
+\(\mathbf{X}_\mathbf{1p}=\left[\begin{array}{ c }
+\frac{2\sqrt{2}}{3} \\
+\frac{1}{3}
+\end{array}\right]\)<br>
+\(\mathbf{X}_\mathbf{2p}=\left[\begin{array}{ c }
+1 \\
+0
+\end{array}\right]\)
+
+Thus, the solution is not unique upto sign and permutation. Note that even for Theorem 1, multiple **H**_,_**X** pairs could give the same **Y** for a given column. However, we rely on the fact that entries of the column vectors of **X** are constrained to be 0 or 1 only. This would ensure that upto permutation, only _O_(_n_) such possibilities existed. However, without such a restriction here, infinite solutions are possible and thus recovery is not possible.
+
+## A.3 Proof of Lemma 1
+
+_Proof._ Consider the matrices \(\mathbf{Y}\in\mathbf{R}^{\mathbf{n}\times\mathbf{p}}\), \(\mathbf{V}\in\mathbf{R}^{\mathbf{n}\times\mathbf{n}}\), \(\mathbf{X}\in\mathbf{R}^{\mathbf{n}\times\mathbf{p}}\), such that **Y**=**VX**
+
+\(\mathbf{Y}_\mathbf{ij}=\sum_{k=1}^n\mathbf{V}_\mathbf{ik}\mathbf{X}_\mathbf{kj}\)<br>
+\(\mathbb{E}[\mathbf{X}_\mathbf{ij}]=\theta\)<br>
+\(\mathbf{Y}^\mathbf{T}\mathbf{Y}=(\mathbf{VX})^\mathbf{T}(\mathbf{VX})=\mathbf{X}^\mathbf{T}\mathbf{V}^\mathbf{T}\mathbf{VX}=\mathbf{X}^\mathbf{T}\mathbf{X}\)<br>
+\(trace(\mathbf{Y}^\mathbf{T}\mathbf{Y})=\sum_{i=1}^n\sum_{j=1}^p\mathbf{Y}_\mathbf{ij}^2=\sum_{i=1}^n\sum_{j=1}^p\mathbf{X}_\mathbf{ij}^2\)<br>
+\(\mathbb{E}(trace(\mathbf{Y}^\mathbf{T}\mathbf{Y}))=\sum_{i=1}^n\sum_{j=1}^p\mathbb{E}[\mathbf{X}_\mathbf{ij}^2]\)<br>
+\(=\sum_{i=1}^n\sum_{j=1}^p\theta\)<br>
+\(=np\theta\)
+
+We set the expected value of the above sum of products as the actual value of the above sum of products, and prove these values are close to each other, by using Hoeffding’s inequality [24].
+
+Define new random variables _Z<sub>m</sub>_ as **X<sub>ij</sub>**<sup>2</sup>_/np_ for _m_=1_,_2_,...,np_. Note that for Bernoulli random variables, **X<sub>ij</sub>**<sup>2</sup>=**X<sub>ij</sub>**. Since the **X<sub>ij</sub>** are independent, the _Z<sub>m</sub>_ are also independent. Thus, we can apply Hoeffding’s inequality to the sum of these random variables. Define \(S=\sum_{m=1}^{np}Z_m\). Given each _Z<sub>m</sub>_ is bounded as follows: \(a_m\le Z_m\le b_m\): from Hoeffding’s inequality, we have:
+
+\(\mathbb{P}\left[|S-\mathbb{E}[S]>t|\right]\le 2exp\left(-2t^2/\sum_{m=1}^{np}(a_m-b_m)^2\right)\)
+
+Here, _a<sub>m</sub>_=0 and _b<sub>m</sub>_=1_/np_. Thus, \(\sum_{m=1}^{np}(a_m-b_m)^2=\sum_{m=1}^{np}1/np^2=1/np\). Finally, according to Hoeffding’s inequality, :
+
+\(\mathbb{P}\left[\left|\frac{\sum_{i=1}^n\sum_{j=1}^p\mathbf{Y}_\mathbf{ij}^2}{(n)(p)}-\theta\right|>t\right]\le 2exp\left(-2t^2(n)(p)\right)\)
+
+15

@@ -1,0 +1,34 @@
+\begin{enumerate}
+    \item $q^+_\alpha(X)\in\R$ and $\int_0^1 |q^+_\beta(X)| \dd \beta < \infty$.
+    \item $q^+_\alpha(X)\ge q^+_\alpha(Y)$ for all $X,Y\in L^1$ with $X\ge Y$ $\probp$-a.s.
+    \item $q^+_\alpha(X+c)=q^+_\alpha(X)+c$ for all $X\in L^1$ and $c\in\R$.
+    \item $q^+_\alpha(X_n)\downarrow q^+_\alpha(X)$ for every $(X_n)\subset L^1$ with $X_n\downarrow X$.
+    \item There is $k\in\N$ such that $q^+_\beta(X)=q^+_\beta(\min\{X,m\})$ for all $\beta\in(0,\alpha)$ and $m\in\N$ with $m\ge k$.
+\end{enumerate}
+
+
+We only prove integrability in (a) and the assertions in (d) and (e) as the other statements are straightforward to verify by definition.
+
+To establish integrability in (a), assume first that $X\ge0$ $\probp$-a.s., in which case $q^+_\beta(X)\ge0$ for every $\beta\in(0,1)$. For all $x\in\R$ and $\beta\in(0,1)$ we have
+
+
+\[
+q^+_\beta(X)>x \ \implies \ F_X(x)\le \beta \ \implies \ q^+_\beta(X)\ge x.
+\]
+
+
+By Fubini's theorem, we therefore obtain
+
+
+\begin{align*}
+\E(X) &= \int_0^\infty(1-F_X(x))\dd x = \int_0^\infty\int_0^1\ind_{[F_X(x),1]}(\beta)\dd \beta \dd x \\
+&= \int_0^1\int_0^\infty\ind_{[0,q^+_\beta(X)]}(x) \dd x \dd \beta = \int_0^1q^+_\beta(X) \dd \beta,
+\end{align*}
+
+
+proving the desired assertion. For a generic $X\in L^1$ it suffices to observe that, for every $\beta\in(0,1)$, we have $q^+_\beta(X)=q^+_\beta(X^+)$ if $q^+_\beta(X)\ge0$ and $q^+_\beta(X)=q^+_\beta(-X^-)$ if $q^+_\beta(X)<0$, whence we derive that $|q^+_\beta(X)|=q^+_\beta(X^+)-q^+_\beta(-X^-)\le 2q^+_\beta(|X|)$ by (b).
+
+To prove (d), take a sequence $(X_n)\subset L^1$ such that $X_n\downarrow X$ but assume that $q^+_\alpha(X)<\inf_{n\in\N}q^+_\alpha(X_n)$. Being increasing, $F_X$ has at most countably many discontinuity points. Hence, we find a continuity point $x\in\R$ for $F_X$ such that $q^+_\alpha(X)<x<\inf_{n\in\N}q^+_\alpha(X_n)$. As a result, $F_{X_n}(x)\le \alpha<F_X(x)$ for every $n\in\N$ but $F_{X_n}(x)\to F_X(x)$ by convergence in distribution, which is implied by almost-sure convergence. This is impossible and yields $q^+_\alpha(X_n)\downarrow q^+_\alpha(X)$ by (b).
+
+Finally, to prove (e), take $\gamma\in(\alpha,1)$ and $k\in\N$ such that $k>q^+_\gamma(X)>q^+_\alpha(X)$. By (b), to conclude the proof, it suffices to show that, for all $\beta\in(0,\alpha)$ and $m\in\N$ with $m\ge k$, we have $q^+_\beta(X)\le q^+_\beta(\min\{X,m\})$. To this effect, take an arbitrary $x\in\R$ such that $F_{\min\{X,m\}}(x)>\beta$. As $q^+_\beta(\min\{X,m\})\le q^+_\beta(X)<q^+_\gamma(X)$ again by (b), we may assume without loss of generality that $x<q^+_\gamma(X)$. It is then easy to see that $F_X(x)=F_{\min\{X,m\}}(x)>\beta$, implying that $q^+_\beta(X)\le x$. This yields $q^+_\beta(X)\le q^+_\beta(\min\{X,m\})$ as desired.
+

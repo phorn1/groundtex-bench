@@ -1,0 +1,16 @@
+We examine the performance of the working models fitted along the two training sequences through the test error.  In our empirical work, we compute empirical test errors by computing the mean squared error over a large test sample.  In theoretical work, we calculate the model-expectation of the squared error at a single observation $(y', \xx^{'(d)}) \in \mathbb{R}^{d+1}$ that is generated independently from the same data generating model as the training data, namely $\xx' \sim N_{d_0}(\zer_{d_0},\II_{d_0})$, $y' = \xx^{'T}\boldsymbol{\beta}_0 + e'$ with $e' \sim N(0, \sigma^2)$, and $\xx^{'(d)}$ contains the first $d$ elements of $\xx'$ if $d \le d_0$, and $\xx^{'(d)}=[\xx^{'T}, \zz^{'T}]$, where $\zz' \sim N_{d-d_0}(\zer_{d-d_0},\II_{d-d_0})$ independent of $\xx'$, if $d >d_0$.  We obtain different test errors, depending on what we condition on.  For example, corresponding to the light red curves in our figures, we have the conditional (on the training data) test errors
+
+
+\[
+R^{(d)}(\mathcal{D}^{(d)}) = \left\{ \begin{array}{ll}\mbox{E}_{y',\mathbf{x}'}(y' - \mathbf{x}^{'(d)T} \hat{\boldsymbol{\beta}}^{(d)})^2 & d\le d_0\\ \mbox{E}_{y',\mathbf{x}'}(y' - [\mathbf{x}^{'T},\zz^{'T}] \hat{\boldsymbol{\beta}}^{(d)})^2& d>d_0 \end{array} \right ., \qquad R_{(n)}(\mathcal{D}_{(n)}) = \mbox{E}_{y',\mathbf{x}'}(y' - \mathbf{x}^{'T} \hat{\boldsymbol{\beta}}_{(n)})^2.
+\]
+
+
+Note that for sequence II, we compute the test error under the model for the real data $(y', \mathbf{x}')$ rather than for noise observations $(0, \mathbf{w}')$ because this is the prediction we are actually interested in;  alternatives such as the test error under the noise observations or a linear combination of these two possibilities (e.g. with weights $n_0/n$ and $(n-n_0)/n$) could also be considered.
+The dark red curves in our figures are (unconditional) test errors $R^{(d)}$  and $R_{(n)}$ obtained by taking the expectations (over $\mathcal{D}^{(d)}$ or $\mathcal{D}_{(n)}$) of $R^{(d)}(\mathcal{D}^{(d)})$ and $R_{(n)}(\mathcal{D}_{(n)})$.  
+
+The test error under sequence I has been obtained by \cite{breiman1983how} and \cite{belkin2019reconciling}.  We state the theorem for completeness.
+
+
+\begin{align*}
+    R^{(d)}&= (\|\tilde\be_{0}^{(d)}\|^2 + \sigma^2)\Big(1 + \frac{d}{n_0-1-d}\Big), \end{align*}

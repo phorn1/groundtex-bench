@@ -1,0 +1,47 @@
+Published at 3rd Conference on Lifelong Learning Agents (CoLLAs), 2024
+
+## A APPENDIX
+
+### A.1 METRICS
+
+We use the common evaluation metrics used for several depth estimation benchmarks and established by Eigen et al. (2014). These include:
+
+• Root Mean Squared Error (RMSE):
+
+\(RMSE=\sqrt{\frac{1}{N}\sum_{i=1}^N||d_i-\hat{d}_i||^2}\) \(\text{(10)}\)
+
+• RMSE log:
+
+\(RMSE_{log}=\sqrt{\frac{1}{N}\sum_{i=1}^N||logd_i-log\hat{d}_i||^2}\) \(\text{(11)}\)
+
+• Squared Relative Error (Sq Rel):
+
+\(SqRel=\frac{1}{N}\sum_{i=1}^N\frac{||d_i-\hat{d}_i||^2}{d_i^2}\) \(\text{(12)}\)
+
+• Absolute Relative Error (Abs Rel):
+
+\(AbsRel=\frac{1}{N}\sum_{i=1}^N\frac{|d_i-\hat{d}_i|}{d_i}\) \(\text{(13)}\)
+
+• Accuracy under threshold \(\delta\):
+
+\(Accuracy_\delta=\frac{1}{N}\sum_{i=1}^NI(|\hat{d}_i-d_i|<(d_i*\delta))\) \(\text{(14)}\)
+
+Where _d<sub>i</sub>_ is the ground truth depth, \(\hat{d}_i\) is the estimated depth, _N_ is the total number of samples, and \(I(\cdot)\) is an indicator function that returns 1 if the condition holds, 0 otherwise. In the experimental results _A_1 refers to \(\delta<1.25\),_A_2 to \(\delta<1.25^2\) and _A_3 to \(\delta<1.25^3\).
+
+### A.2 PRETRAINING
+
+During pretraining, we solely use source domain data _D<sub>S</sub>_ to train the depth estimation model \(f(\cdot)\). The following sections explain hyperparameter adjustment for the proposed pretraining approach and provide more information on the used augmentations during pretraining.
+
+#### CutMix Hyperparameter \(\alpha\)
+
+We use a hyperparameter of \(\alpha=0.5\) to balance the information between the original and augmented images during CutMix (Yun et al., 2019). This ratio was chosen so that the model would not be overwhelmed by drastic augmentations, as monocular depth estimation requires an understanding of the surrounding scene context. With \(\alpha=0.5\), patches from the two input images are mixed approximately equally, providing additional cues about depth relationships while still retaining most of the original scene structure.
+
+#### Other augmentations
+
+In addition to CutMix augmentations during the pre-training, we also employ standard color and geometric data augmentation techniques. Color augmentations, including random jitter, are applied to expose the model to variations in colorspace. Furthermore, geometric transformations such as random rotations are utilised. This can be seen in Fig. 5.
+
+#### Quantitative results
+
+Our findings demonstrate that models pre-trained using the augmentation pipeline incorporating CutMix, randomised colorspace jittering, and geometric rotations produce improved depth predictions compared to networks exclusively optimised on the labeled vKITTI source data without augmentations (see Tab. 7). However, quantitative evaluation reveals the proposed approach does not achieve a performance similar to state-of-the-art methods for monocular depth estimation in unsupervised domain adaptation.
+
+14

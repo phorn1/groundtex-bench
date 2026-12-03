@@ -1,0 +1,19 @@
+is outside of $[0.15, 0.85]$. This range is used because the approximate variance of $\log\left(\frac{\pi_i}{1-\pi_i}\right)$ is nearly constant for $\pi_i \in(0.2, 0.8)$ but increases rapidly if $\pi_i$ is outside that range (Wu, 1985). Denote the reduced candidate set as $\bm X_{c}$ with size $N'$.
+
+Next we construct the initial design of size $n$, such that $\bm F'\bm W_0\bm F$ is nonsingular, and so should be $\bm F'\bm W_i\bm F$ if $\rho=0$ for $i =1, 2$. If $N'\geq q$, we construct the initial design by reduction. Starting the initial design as $\bm X_{c}$, we remove the design points one by one until there are $q$ points left. The remaining $n-q$ design points are then sampled from these $q$ initial design points with probabilities proportional to the lower bounds in the sufficient condition in Proposition 1. For removing one design point, we select the one having the smallest deletion function $d(\bm x)$ defined in (31). Shortcut formulas are developed in Appendix for updating the inverse of the matrices $\bm F'\bm W_0\bm F$ and $\bm F'\bm W_i\bm F+\rho\bm R$ for $i=1, 2$ after one design point is removed. If $N'\leq q$, we have to restore the candidate set back to the full factorial design and construct the initial design in the same reduction fashion.
+
+To simplify the notation for $d(\bm x)$, we define $v_i(\bm x_1, \bm x_2)=\bm f(\bm x_1)'\bm M_i\bm f(\bm x_2)$ and $v_i(\bm x)=\bm f(\bm x)'\bm M_i\bm f(\bm x)$ for $i=0, 1, 2$, where $\bm M_0=\left(\bm F'\bm W_0\bm F\right)^{-1}$ and $\bm M_i=\left(\bm F'\bm W_i\bm F+\rho\bm R_i^{-1}\right)^{-1}$ for $i=1,2$. Denote $\bm X$ as the current design and $\bm X_{-i}$ the design of $\bm X$ with the $i$th row removed. Then the deletion function can be derived as
+
+$$\begin{aligned}d(\bm x_i)&=Q(\bm X|\bm\eta)-Q(\bm X_{-i}|\bm\eta)\\&=-\left\{\log\left[1-\pi(\bm x_i, \bm\eta)(1-\pi(\bm x_i, \bm\eta))v_0(\bm x_i) \right]+\frac{1}{2}\log\left[1-\pi(\bm x_i, \bm\eta)v_1(\bm x_i)\right]\right.\\&\left.+\frac{1}{2}\log\left[1-(1-\pi(\bm x_i, \bm\eta))v_2(\bm x_i)\right]\right\}.\end{aligned}$$
+
+The smaller $d(\bm x_i)$ is, the less contribution the corresponding point makes for the overall objective $Q(\bm X|\bm\eta)$.
+
+One key of the point-wise exchange algorithm is to compute $\Delta(\bm x, \bm x_i)=Q(\bm X^*|\bm\eta)-Q(\bm X|\bm\eta)$, the change in the criterion after the candidate design point $\bm x$ replaces $\bm x_i$ in the current design $\bm X$. Here $\bm X^*$ is the new design matrix after the exchange. To compute $\Delta(\bm x, \bm x_i)$ efficiently, we can obtain the following formula.
+
+$$\begin{aligned}\Delta(\bm x, \bm x_i)&=Q(\bm X^{*}|\bm\eta)-Q(\bm X|\bm\eta)\\&=\log\Delta_0(\bm x, \bm x_i)+\frac{1}{2}\sum_{i=1}^2\log\Delta_i(\bm x, \bm x_i),\end{aligned}$$
+
+where $\Delta_i(\bm x, \bm x_i)$ for $i=0, 1, 2$ are derived in Appendix. The matrices $\bm M_i$ for $i=0, 1, 2$ need to be updated after the exchange of design points. Denote the updated matrices as $\bm M_i^*$ for the updated design $\bm X^*$. We derive the shortcut formulas to easily compute $\bm M_i^*$ for $i=0, 1, 2$ as shown in Appendix.
+
+Given the initial design, we can iteratively exchange the current design points with candidate design points to improve the objective $Q(\bm X|\bm\eta)$. The details are listed in the following Algorithm 1.
+
+The Algorithm 1 can return different optimal designs due to different initial designs and the random sampling in Step 2. Thus, we run Algorithm 1 a few times and return the design with the best optimal value. We have several remarks regarding the algorithm. (1) The initial design generated via reduction does not have singularity issues. (2) The updated design from point-exchange does not have the singularity problem either, based on the way $\bm x^*$ is selected and $\bm M_i^*$ for $i=0, 1, 2$ are computed. (3) To avoid being trapped in a local maximum, in Step 2 we randomly

@@ -1,0 +1,25 @@
+Of particular importance to this work is Equation 22, as when discretised it results in the LSP used as a target for our predictor-corrector. Central to discretisation in SPH is the integral approximation to a function over domain $\Omega$ at location $x$, as given by
+
+$$f(x) \approx\int_\Omega f(x')W(x-x',h)dx',$$
+
+where $W$ is the weighting (i.e. kernel) function within a zone of influence around the point $x$, that is determined by the smoothing length $h$. The value of a function at a point is thus given by an interpolation over neighbouring particles, weighted by the kernel function. Kernels are designed to have compact support as controlled by the smoothing length.
+
+The discrete approximation of Equation 25 is the standard SPH summation of the form
+
+$$\langle f(x)\rangle= \sum^N_j f(x_j)W(x-x_j,h)V_j,$$
+
+where $\langle\rangle$ indicates an interpolated value. This can be further simplified to
+
+$$f(x_i)=\sum_j^N \frac{m_j}{\rho_j}f_jW_{ij},$$
+
+where the volume $V_j$ is expressed in terms of mass and density, $W_{ij}=W(x_i-x_j,h)$, $f_j=f(x_j)$ and the $\langle\rangle$ has been dropped for convenience. Using this summation it is possible to arrive at the following expressions for gradient and Laplacian operators [39, ?],
+
+$$\nabla\phi_i=-\sum_j^N V_j(\phi_i-\phi_j)\nabla_iW_{ij},$$
+
+$$(\nabla\cdot a \nabla\mathbf{b})_i=\sum_j^N\frac{m_j(a_i+a_j)x_{ij}\cdot\nabla_iW_{ij}}{\rho_j(r_{ij}^2+\eta^2)}\mathbf{b}_{ij},$$
+
+where $\eta$ is a small parameter used to avoid singularities. Substituting this expression for the laplacian into Equation 22 results in a LSP of the form $\mathbf{A}\Vec{P}=\Vec{b}$, where the known vector $\Vec{b}$ contains the divergence of the velocity field and the matrix $\mathbf{A}$ represents particle-particle interactions. Each row of this matrix correponds to a particular particle and each column for that row represents an interaction with a neighbour. As the particles keep on moving and their zone of influence changes, this matrix needs to be updated and solved again to ensure the correct pressure is being used for the projection in Equation 23.
+
+## Supplementary D
+
+An advantage of our proposed predictor-corrector approach lies in its ability to operate asynchronously across heterogeneous hardware configurations. This effectiveness stems from utilizing the quantum processing unit (QPU) as a specialized tool designated solely for specific tasks, while the main body of the algorithm continues to execute on classical processing units (CPUs). In practice, this could involve resolving Equations 20-24 on the CPUs, without concurrently updating the pressure per Equation 22. Consequently, the classical portion of the algorithm operates under the assumption that a pressure update is not immediately necessary. However, at each time step, the necessary inputs are dispatched to the QPU, which then determines whether a pressure update is required. This decision is made in coordination with the CPUs, and the results are fed back at a subsequent time step. This division of labor between QPUs and CPUs, as illustrated in Figure 8, could potentially enhance the system’s efficiency by leveraging the unique capabilities of each type of processor.

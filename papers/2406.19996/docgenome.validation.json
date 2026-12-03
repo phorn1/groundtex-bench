@@ -1,0 +1,302 @@
+{
+  "markdown": "out/papers/2406.19996/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 15,
+    "spurious_content": 13,
+    "wrong_text": 5,
+    "wrong_structure": 0,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author list, affiliations and email addresses between the title and abstract are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page. It completes the cut-off sentence ('...relevant for other quantum algorithms.') and adds the paragraph beginning 'By critically examining the inherent limitations...'. The page ends at 'to be rel-', so this text is not on it."
+        }
+      ],
+      "analysis": "The title, abstract and Introduction match the page text. Two things differ. The author names, affiliations and emails under the title are missing. The page also ends mid-sentence at 'retains sufficient generality to be rel-', but the extraction continues past that point. It adds 'relevant for other quantum algorithms.' and the whole next paragraph ('By critically examining... predictor-corrector mechanism'), none of which is on this page. The LaTeX \\rev and \\cite macros are leftover source markup, but the content they wrap is present, so I don't count them.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page: 'Numerous studies have sought to improve the HHL algorithm ... retains sufficient generality to be relevant'. The page starts at 'evant for other quantum algorithms.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page. After 'Several classical methods for achieving', it adds 'this exist ... Krylov methods such as the conjugate gradient approach. In contrast to this, HHL addresses the quantum counterpart ... valid quantum states,'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'This results in not just a methodological choice...' is truncated. The words 'This results in' are missing, so the extraction begins with ' not just a methodological choice'."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'evant for other quantum algorithms. By critically examining...' and ends mid-sentence at 'Several classical methods for achieving'. The extraction does not match these boundaries. It begins with page-1 material ('Numerous studies have sought to improve the HHL algorithm...' through 'retains sufficient generality to be relevant'). It also continues past the page's last line into text from page 3 ('this exist ... Krylov methods ... valid quantum states,'). In the paragraph on the data-transfer bottleneck, the page reads 'This results in not just a methodological choice...', but the extraction begins that sentence with ' not just a methodological choice', so 'This results in' is missing. The rest of the text, the Methods headings and Equation 1 are faithful. The '?' citations are rendered as cite commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'While using HHL to generate replicas of the state |x> has been proven useful as a subroutine for other quantum algorithms..., applicability to classical problems remains challenging. Although it is feasible to obtain the expectation value of some operator M, <x|M|x> efficiently, the practical utility of this remains unclear...' is missing. It should sit between the readout-problem paragraph and 'This study introduces a novel approach'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page ('with the N×N matrix of coefficients A, the known vector b and vector of unknown solutions x. If the matrix is invertible... Several classical methods for achieving this exist'). The page begins at 'this exist'."
+        }
+      ],
+      "analysis": "The extraction follows the page's text closely, including Eq. 2, the HHL component description, the scaling statement, the caveat bullets, the readout-problem paragraph and the closing paragraph. Two discrepancies: (1) The paragraph beginning 'While using HHL to generate replicas of the state |x> has been proven useful as a subroutine for other quantum algorithms [?, ?], applicability to classical problems remains challenging...' is on the page, in the right column between the readout paragraph and 'This study introduces...', and the extraction omits it. (2) The extraction opens with 'with the N×N matrix of coefficients A, the known vector b ... Several classical methods for achieving this exist', but this page starts at 'this exist [?] and include direct methods...'. The extra opening text comes from the previous page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. After 'presuming the' (where the page's text ends) it continues with 'null hypothesis is valid. Typically, a high P-value aligns... ' and the full paragraph 'Given the null hypothesis postulates... acceptable inner product threshold.' This is content from the next page."
+        }
+      ],
+      "analysis": "The page is a two-column page with a figure (a, b, c) on top, then the caption, the heading, and the body text. The extraction has the caption, heading and paragraphs in the right order, and the equation is correct. The figures are placeholders at the end, which is acceptable. The page's text stops mid-sentence at the bottom of the right column, at 'presuming the'. The extraction goes on past that point. It continues with 'null hypothesis is valid. Typically, a high P-value...' and then the whole next paragraph on the Q-PC threshold, ending '...once the user sets an acceptable inner product threshold.' None of that text is on this page, so it is spurious. The \\rev{} macros and \\cite commands show as '[?, ?]' on the page, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction starts with text from the previous page ('Each predictor-corrector scheme...' and the first part of the P-value paragraph, up to 'presuming the null hypothesis is valid'). The page begins at 'null hypothesis is valid.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'Of particular importance is that in order to enforce incompressibility the following Poisson equation for pressure is solved,' is missing before the equation."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text after the pressure Poisson equation is missing: 'with P, rho and u* referring to pressure, density and intermediate particle velocity respectively. When discretised by the ISPH operator, Equation 4 becomes a linear system of equations.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Other Methods' heading at the bottom of the left column is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The Taylor-Green Vortex paragraph runs past where the page ends ('...complex fluid dynamics'). The extra text 'such as vortex stretching and the eventual transition to turbulence' and the sentence 'The following ISPH simulations consist of 32^2 particles...' are not on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction contains the leftover LaTeX macro '\\rev{LSP}'. It also has unresolved markup such as '\\emph' and '\\ref' where the page shows plain text and numbers."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'null hypothesis is valid.' The extraction begins earlier, with the paragraph 'Each predictor-corrector scheme...' and the first part of the P-value paragraph. None of that is on this page. The extraction also drops the sentence 'Of particular importance is that in order to enforce incompressibility the following Poisson equation for pressure is solved,' which comes before the equation. It drops the sentence after the equation, 'with P, rho and u* referring to pressure, density and intermediate particle velocity respectively. When discretised by the ISPH operator, Equation 4 becomes a linear system of equations.' It also omits the 'Other Methods' heading at the bottom of the left column. At the end, the extraction continues the TGV paragraph past where the page cuts off, after 'complex fluid dynamics'. That adds 'such as vortex stretching...' and the whole 'The following ISPH simulations...' sentence, none of which is on the page. The extraction also contains a leftover LaTeX macro, '\\rev{LSP}', and unresolved references such as '\\ref{e:3}'. The remaining text, including equations 5 and 6 and the Results paragraph, matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction begins with text from the previous page ('The TGV exemplifies ... Figure 1 ... Despite its apparent simplicity ... complex fluid dynamics such as vortex stretching'). The page itself begins at 'such as vortex stretching and the eventual transition to turbulence'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Missing the paragraph following Eq. (7): 'where n is the required number of samples, Z refers to the Z-score for a particular confidence interval, p is the probability of measuring 0 for the ancilla and E is the acceptable error margin. The worst case scenario of p = 0.5 was then used in conjunction with a 95% confidence interval and 5% error margin.'",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Unrendered LaTeX macros (\\rev{...}) remain in the text, and figure references are left as raw \\ref{...} commands (e.g. 'Figure \\ref{p:2}') instead of the page's 'Figure 2b', 'Figure 3' and 'Figure 4a'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction mostly matches the page text and reading order. Three discrepancies. (1) It opens with 'The TGV exemplifies ... Despite its apparent simplicity, this fundamental flow can offer an idealised environment to study complex fluid dynamics', which is not on this page. The page starts mid-sentence at 'such as vortex stretching...', so this text comes from the previous page. (2) It omits the paragraph after Eq. (7): 'where n is the required number of samples, Z refers to the Z-score ... The worst case scenario of p = 0.5 was then used in conjunction with a 95% confidence interval and 5% error margin.' (3) It leaves \\rev{...} macros in the text, and the figure references stay as unresolved \\ref commands (e.g. 'Figure \\ref{p:2}') instead of numbers. The page shows 'Figure 2b', 'Figure 3' and 'Figure 4a'. The extraction also writes 'Figure \\ref{p:sclaing}', which is a typo in the source label.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "The page has two figures. Figure 2 has panels (a) and (b), which are a heatmap and a placeholder image, plus a caption. Figure 3 has a graphic (placeholder text 'scaling2.png') plus a caption. The extraction reproduces both caption texts word for word, including the abbreviations and punctuation. It also includes one image placeholder. Graphics content is optional, so the missing panels and the 'Figure N:' labels are acceptable. The image path differs from the filename shown on the page, but that is a placeholder and does not matter. The captions and graphic are all in plausible order, since floats may be moved. I found no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the paragraph 'Figure \\ref{p:3} demonstrates how variations in user-defined parameters... unless using a very large sample size.' and the start of the next sentence ('Similarly, as indicated by the collection of lower skips at the top of Figure 3, increasing sample size generally de'). These come from the previous page. This page begins at 'creases skips, likely due to...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's Dam Break paragraph continues past 'propagation through the domain.' with 'This is a commonly used benchmark in the SPH community... physically accurate solution.' This text is not on page 8 and appears to come from the next page."
+        }
+      ],
+      "analysis": "The page shows Figure 4 with its caption, then two columns of text. The left column starts mid-sentence with 'creases skips, likely due to a more representative sample...'. The right column ends with the Dam Break paragraph, which stops at 'propagation through the domain.' The extraction includes the caption and the main text in the right order. However, it adds text that is not on this page. At the start, it includes the paragraph 'Figure 3 demonstrates ...' and the first part of the 'Similarly, ...' sentence, which come from the previous page. At the end, it includes the sentences after 'domain.' ('This is a commonly used benchmark... physically accurate solution.'), which belong to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a block of text from the previous page ('Furthermore, the proposed PC is about more than just the quantity of skips ... prior to wave formation and propagation through the domain.'). It is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the last line on the page ('...canonical'). It adds 'two stream instability configuration, simulated using the ESVM... Figure s:3 ... (plasma distribution functions).' The page does not contain this text; it appears on the next page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Figure references appear as unresolved LaTeX \\ref keys (p:5, p:6, p:7, s:1-s:2, s:3). The page shows 'Figure 5', 'Figure 5i', 'Figure 5j' and 'Figures 6a-6b', so the extraction misrepresents the references."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'This is a commonly used benchmark in the SPH community...'. The extraction opens with earlier text that is not on this page: 'Furthermore, the proposed PC is about more than just the quantity of skips ... as illustrated in Figure 5 ... subsequent collapse, prior to wave formation...'. That text belongs to the previous page. The page ends at 'Figures 6a-6b illustrate the temporal evolution of the canonical'. The extraction continues past that point with 'two stream instability configuration, simulated using the ESVM ... Figure 3 consolidates ... (plasma distribution functions).' None of this continuation is on the page. The middle content matches the page. Figure references are rendered as \\ref placeholders instead of '5i', '5j' and '6a-6b', which is a minor point. The text 'a a vertically' also comes from the spurious leading part.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text from the previous page: the 'Potential application configurations include quasi-neutral plasma...' paragraph and the start of 'As an initial proof of concept, Figures ... illustrate the temporal evolution of the canonical'. None of this is on page 10."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'As a second example, consider the linearisation of the reactive source term of Equation 6... warrant the computation of R_k between time steps.' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The last paragraph, 'To the best of our knowledge, there is currently no existing classical paradigm that offers a similarly intelligent', is missing from the end."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction contains unresolved LaTeX macros: \\ref{s:1} to \\ref{s:6}, \\cite{...} and \\rev{...}. The page shows 'Figure 6c', 'Figure 6d' and so on, plus '[?]' for citations. The figure numbers are wrong or absent, and the \\rev wrappers appear in the text."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'two stream instability configuration, simulated using the ESVM [?] example suite.' The extraction begins earlier, with a paragraph on quasi-neutral plasma and Debye length and the start of the 'As an initial proof of concept' sentence. That text is not on this page. The extraction then skips the whole paragraph 'As a second example, consider the linearisation of the reactive source term...' and goes straight to the CompReal paragraph. The final paragraph, 'To the best of our knowledge, there is currently no existing classical paradigm that offers a similarly intelligent', is also missing. Figure references are raw \\ref{s:N} commands and citations are raw \\cite commands, where the page shows 'Figure 6c' and '[?]'. The \\rev{} wrappers are leftover macros. The rest of the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The first paragraph at the top of the left column is missing (\"and effective predictor-corrector strategy. However, having demonstrated the viability of bypassing key steps... machine learning based classical alternatives could be a potentially rich direction for future work.\").",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The extraction omits the sentences after \"in addition to designing them.\": \"In particular, it is envisaged that this work will highlight how important it is to carefully budget for data transfer costs when applying quantum algorithms to classical problems. In order to truly leverage a quantum advantage in practice there remains much work to be done regarding state preparation. Although for some cases this can be done efficiently [?, ?], in general this remains a key bottleneck.\"",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction contains a leftover LaTeX macro \\rev{...} around \"as outlined in Supplementary D\". The page shows this as plain text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction omits the page's opening paragraph (\"and effective predictor-corrector strategy...future work.\"). It also drops two sentences from the second paragraph: \"In particular, it is envisaged ... data transfer costs...\" and \"In order to truly leverage ... key bottleneck.\" It also contains a stray \"\\rev{as outlined in Supplementary D}\" macro, which the page shows as plain text. The \"\\rev{}\" wrapper is a LaTeX artifact but is minor. The rest of the text, including the Acknowledgements section, matches the page and is in the right order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The row labels 'FCS' and 'Q-PC' that sit between the panel rows are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Panels (i) and (j), the large plots with their '(i)' and '(j)' labels and the visible dam2.png and skips.png placeholder text, are not represented. The extraction has only eight graphics."
+        }
+      ],
+      "analysis": "The page is Figure 5 with eight simulation panels (a-h) in two rows, labelled FCS and Q-PC. Below them are two large panels, (i) and (j), which show broken-image placeholder text (dam2.png, skips.png). The figure caption follows. The extraction has the T1-T4 sub-captions twice, the main caption, and eight image placeholders. The caption text matches the page, and the citation renders as [?] on the page, which is fine. The extraction leaves out the row labels 'FCS' and 'Q-PC'. It also has no placeholders or captions for panels (i) and (j), so those are missing. Its ordering, with all captions first and images after, is awkward but only affects graphics.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The caption is placed before the figure images, but on the page the figure panels come first and the caption follows below them.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The caption lacks the 'Figure 6:' label that appears on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows a figure with panels (a)-(f) above a caption, 'Figure 6: ...'. The extraction has the caption text, which matches the page, and three includegraphics placeholders. The caption is placed before the images, but the page shows the images above the caption. That is a reading-order discrepancy. The 'Figure 6:' label is missing from the caption, which is minor. The wording otherwise matches, apart from a double space. The three images stand in for six panels, which is acceptable for a graphic placeholder.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder is placed at the end, after the QLSP sentence and equation. On the page it sits above its caption, before that text. The caption is also separated from its figure."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, bullet list, Supplementary A heading, caption text, intro sentence and equation all match the page. On the page, the circuit figure comes first, then its caption, then the 'goal of HHL' sentence, then the equation. The extraction puts the caption first, then the sentence and equation, and puts the figure image last. That separates the figure from its caption and moves it past the text and equation. The 'Figure 7:' label and the equation number (8) are not shown explicitly, but the markup can generate them, so this is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "The extraction matches the page text and all equations (9)–(16) in order. The page shows resolved references (Equation 8, Figure 7, Equation 9, [1, 2]). The extraction keeps them as LaTeX \\ref and \\cite commands, which is acceptable notation. The page text is reproduced without omissions or additions, including the 'refereed' typo, which is on the page. I found no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The text of Supplementary B and C matches the page. Equations 17–23 are present and in order. The page's typos are preserved faithfully (A x_1 = b_2 in Eq. 19, and 'incomprehensibility'). The \\cite becomes [3] when rendered, which is acceptable. I found no missing, spurious, or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "The extraction matches the page text and equations (24-29) in reading order. The cross-references are LaTeX \\ref commands, which resolve to the numbers shown on the page. The Supplementary D heading is present. The gradient equation, the Laplacian equation, and the surrounding text all match. The page number is omitted, which is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'References' section heading and reference entry [1] (Zaman, A., Morrell, H. J. & Wong, H. Y., 'A Step-by-Step HHL Algorithm Walkthrough to Enhance Understanding of Critical Quantum Computing Concepts', IEEE Access (2023)) are on the page but absent from the extraction."
+        }
+      ],
+      "analysis": "The page has the Figure 8 diagram and caption, a paragraph, the Figure 9 plot and caption, then a References heading with entry [1] (Zaman et al.) and page number 18. The extraction's caption and paragraph text match the page. The Figure 8 and Figure 9 captions are rendered without their 'Figure 8:' and 'Figure 9:' labels, and the \\ref{fig:3} stands in for 'Figure 9', which is acceptable. The two image placeholders both sit at the end, after the captions. This is a float-placement difference and is tolerable. The 'References' heading and reference [1] are missing from the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 19,
+    "extracted": 18,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 4,
+    "flagged": 14,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

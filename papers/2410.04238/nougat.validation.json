@@ -1,0 +1,392 @@
+{
+  "markdown": "out/papers/2410.04238/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 7,
+    "spurious_content": 5,
+    "wrong_text": 21,
+    "wrong_structure": 5,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author names lack diacritics: 'Maria Luz Gamiz' should be 'María Luz Gámiz', 'Navas-Gomez' should be 'Navas-Gómez', 'Nozal-Canadas' should be 'Nozal-Cañadas', and 'Rocio' should be 'Rocío'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The date 'October 20, 2026' below the authors is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The asterisk footnote marker after 'Rocío Raya-Miranda' is missing, so the 'Corresponding author' note is no longer linked to her name."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The trailing '## 1' is the page number, wrongly marked up as a section heading."
+        }
+      ],
+      "analysis": "The title, affiliations, abstract and keywords match the page. Differences: the author names lose their diacritics (María Gámiz, Navas-Gómez, Nozal-Cañadas, Rocío). The date 'October 20, 2026' is missing. The corresponding-author asterisk after Raya-Miranda is missing. The extraction ends with a '## 1' heading, which is really the page number 1 at the bottom of the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation \"(13)\" on the page is rendered as \"Nielsen (2015)\" in the first sentence about training neural networks, which is text not on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation \"(13)\" at the end of the paragraph is rendered as \"Nielsen (2015)\", which is text not on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text in order and completeness. The one difference is the citations. The page shows the numeric citation \"(13)\" twice, where the extraction has \"Nielsen (2015)\". The page also shows \"(14)\" where the extraction has \"[14]\", which is a trivial bracket difference. The \"Nielsen (2015)\" text does not appear on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation after 'biological organisms' is '(15)' on the page. The extraction has 'Aggar (2018)' instead."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '2.1' is missing from the heading 'Artificial Neural Networks'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation '(16)' on the page appears as '[16]' in the extraction, with different brackets."
+        }
+      ],
+      "analysis": "The page shows the heading '2.1 Artificial Neural Networks'. The extraction renders it as '### Artificial Neural Networks' and drops the section number '2.1'. The page cites '(15)' after 'biological organisms', but the extraction has 'Aggar (2018)', which is a different citation text. The extraction also cites '[16]' where the page has '(16)'. The remaining text matches the page, including the math and the paragraph order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation '(15; 17)' is rendered as 'Aggar (2018); Anthony (2010)', which is not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation '(18)' is rendered as '[18]', with brackets instead of parentheses."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation '(15; 19; 20)' is rendered as 'Aggar (2018); Duchi (2011); Kingma (2917)'. These author-year names are not on the page, and '2917' is a typo."
+        }
+      ],
+      "analysis": "The page shows numeric citations: (15; 17), (18), and (15; 19; 20). The extraction replaces them with author-year citations: 'Aggar (2018); Anthony (2010)', '[18]', and 'Aggar (2018); Duchi (2011); Kingma (2917)'. These citations are not on the page. The extraction also has the typo '2917'. The rest matches the page: the formula, the bullet lists, the ReLU and sigmoid definitions, and the paragraph order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section number '2.2' is missing from the heading; the page reads '2.2 K-Nearest Neighbors'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations are shown with square brackets ([21], [22; 23; 24], [25]), but the page uses parentheses ((21), (22; 23; 24), (25)).",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text matches the page and the reading order is correct. There are two differences. The section heading on the page is numbered '2.2 K-Nearest Neighbors', but the extraction gives only '### K-Nearest Neighbors'. The page also shows citations in parentheses, such as (21) and (22; 23; 24), while the extraction writes them as [21] and [22; 23; 24]. The math notation is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the ANN learning paragraph, the loss functions paragraph, the full K-Nearest Neighbors section (with the Minkowski formula), and the Random Forest heading and intro paragraph. None of this appears on page 9; it comes from other pages. The page starts at 'In the reliability domain, RF is based on...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation is rendered as 'Breiman (2001)', but the page shows the numeric citation '(28)'."
+        }
+      ],
+      "analysis": "The page shows only the Random Forest paragraph that begins 'In the reliability domain...', the RF predictor formula, the three-item list with the Gini formula, and the closing paragraph. The extraction opens with a lot of content that is not on this page: the ANN paragraph, the loss functions paragraph, the entire K-Nearest Neighbors section, and the start of the Random Forest section. It also reproduces the citation as 'Breiman (2001)', where the page shows '(28)'. The page content itself is otherwise present and accurate.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 11,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation is rendered as \"[30]\" but the page shows \"(30)\" with parentheses.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page's heading and four paragraphs in order, with no missing or added content. The one difference is the citation, which the page prints as \"(30)\" and the extraction gives as \"[30]\". The page number is omitted, which is acceptable. The final sentence is cut off at the same place as on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The lettered list (a)-(f) is collapsed into a single paragraph. Item (a) has only a stray leading '. ' and the others are labelled '2.'–'6.' instead of (b)–(f), so the list structure and labels are lost."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation is written '[30]' but the page shows '(30)'."
+        }
+      ],
+      "analysis": "The text and formulas match the page: the center/scale step, the Z transform, the local-logistic models, the beta coefficients, the isotonization step and the AUC step. The differences are in structure and labelling. The page shows a lettered list (a)–(f) with each item as its own block. The extraction merges all items into one run-on paragraph, with a stray leading '. ' for item (a) and numbers '2.' to '6.' in place of the letters. The citation '(30)' on the page appears as '[30]' in the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Subsection heading number \"4.1\" is missing; the page shows \"4.1 Simulations\" but the extraction has only \"Simulations\"."
+        }
+      ],
+      "analysis": "The extraction matches the page text in order and wording. The only difference is the subsection heading: the page shows \"4.1 Simulations\", while the extraction has \"### Simulations\" with no number. This is a minor omission, and the heading level is acceptable. The body text, math, and bullet are otherwise accurate, including the odd 'for example' phrasing from the source.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text, the Table 1 values, equation (2) and the list items 3 and 4. All of them match. The Table 1 numbers are identical, including the bold FA-LR-IS row and the System 4 SD of 0.0992. The caption sits after the table in the extraction but above it on the page. A float caption like this is acceptable. No content is missing, spurious or out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Tables are out of page order. Table 3 appears before Table 2, and both come after the Steps list, whereas on the page Table 2 follows the first paragraph and Table 3 follows the 'In figure 7' paragraph, both before 'Finally...'."
+        }
+      ],
+      "analysis": "The text paragraphs and the values in both tables match the page. The table values, bolding and captions are correct. The ordering is wrong. On the page, Table 2 comes right after the first paragraph, then the 'In figure 7' paragraph, then Table 3, then the 'Finally' paragraph and the Steps list. In the extraction, both tables are placed after the Steps list, and Table 3 comes before Table 2. This swaps the order of the two tables and moves them well away from their position in the text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In the text, '(p-value ! 0.0001)' uses '!' where the page shows '¡' (the table cells keep '¡'), so the character is wrong."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation is rendered as 'Alarg (2021)', but the page shows the numeric citation '(32)'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading 'Real dataset: Water pump sensor data' is missing its section number '4.2'."
+        }
+      ],
+      "analysis": "The list items 2-4 and the Table 4 discussion match the page. The table content matches, including the '¡' glyphs. There are three discrepancies. First, the text reads '(p-value ! 0.0001)' where the page shows '¡'. Second, the citation reads 'Alarg (2021)' where the page shows '(32)'. Third, the section heading '4.2' has lost its number. The table is placed after the paragraph, which is acceptable for a float.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The text is truncated at 'Factor loadings'. The page continues 'and interfactor correlations were also obtained.'"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation is 'Revelle (2024)' in the extraction, but the page shows '(33)'. The italic markup also merges into '_psych_Revelle' with no space."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The nested ordered list (2., (a)/(b), i./ii./iii.) is collapsed into a single paragraph with inline numbers instead of a nested list."
+        }
+      ],
+      "analysis": "The extraction matches the page up to the last sentence. It stops at 'Factor loadings', so the end of item iii is missing. The citation after 'psych' reads 'Revelle (2024)' in the extraction, but the page shows '(33)'. The extraction also runs 'psych' and 'Revelle' together as '_psych_Revelle'. The nested list (2 → (a),(b) → i, ii, iii) is flattened into one paragraph with inline numbering, so the list structure is lost.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with 'and interfactor correlations were also obtained.', which does not appear on this page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The nested lists are collapsed into inline paragraphs. Sub-items (c), (d) and (a)–(d) are relabelled as '3.', '4.', '1.'–'4.', which breaks the labels that the Step 2(c), 3(f) cross-references rely on. Items 3 and 4 are run together without breaks."
+        }
+      ],
+      "analysis": "The page starts at item (c) Local-logistic estimation. The extraction begins with 'and interfactor correlations were also obtained.', which is not on the page. The nested lists are flattened into run-on paragraphs. Page items (c) and (d) become '3.' and '4.', and the test-dataset sub-items (a)–(d) become '1.'–'4.'. As a result the Step 2(c), 3(c) and 3(f) cross-references no longer match the labels. The remaining text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation rendered as \"Bansal (2022)\" but the page shows the numeric citation \"(34)\"."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Table 5 and its caption appear at the top of the page, before the \"5 Discussion\" heading, but the extraction places them after the last paragraph."
+        }
+      ],
+      "analysis": "Body text matches the page except for the citation. The page shows the numeric citation \"(34)\", while the extraction has \"Bansal (2022)\". The table values and bolding match the page. On the page, Table 5 and its caption sit at the top, above the \"5 Discussion\" heading. The extraction moves the table to the end of the page. The table does not interrupt a paragraph, so this contradicts the page order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Reference entries start with invented citation keys (e.g. 'Gamiz (2023)', 'LiWang (2020)', 'Goodfellow (2016)', 'Murphy (2012)', 'XuSaleh (2021)'). The page shows numeric labels [1]–[5], and these keys do not appear on it."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Accents are lost in the first reference: 'Gamiz', 'Navas-Gomez' and 'Nozal-Canadas' appear where the page has 'Gámiz', 'Navas-Gómez' and 'Nozal-Cañadas'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The numeric reference labels [1]–[5] shown on the page are missing from the extraction."
+        }
+      ],
+      "analysis": "The conclusions text matches the page. In the references, the page shows numeric labels [1] to [5]. The extraction instead prefixes each entry with a citation key such as 'Gamiz (2023)', 'LiWang (2020)', 'Goodfellow (2016)', 'Murphy (2012)' and 'XuSaleh (2021)', and the page does not show these. The extraction also drops the diacritics in the first entry: the page has Gámiz, Navas-Gómez and Nozal-Cañadas, while the extraction has Gamiz, Navas-Gomez and Nozal-Canadas. The rest of the reference text matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Entries 16-34 (Li, Anthony, Singh, Duchi, Kingma, Qiu, Zhan, Ghosh, Li, Guo, Cheng, Tiwari, Breiman, Zhao, Gamiz, Sahoo, Alagarsamy, Revelle, Bansal) are not on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page labels [9], [10], [13] and [15] appear as 'Wolpert (1997)', 'Adam (2019)', 'Nielsen (2015)' and 'Aggar (2018)'. The numeric labels are replaced by author-year labels not shown on the page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The extraction writes the reference numbers as '(6)' in parentheses where the page shows '[6]' in square brackets, and uses bullets for the list."
+        }
+      ],
+      "analysis": "The page shows references [6] through [15] and the page number 27. The extraction covers these ten entries, but it has three problems. First, it also contains entries 16 to 34 (Li, Anthony, Singh, Duchi, Kingma, Qiu, Zhan, Ghosh, and so on), which are not on this page. Second, the labels for [9], [10], [13] and [15] appear as 'Wolpert (1997)', 'Adam (2019)', 'Nielsen (2015)' and 'Aggar (2018)' instead of the numbers shown on the page. Third, the entries are formatted as bullet lists with the numbers in parentheses, where the page shows bracketed numbers. The text of entries 6 to 15 otherwise matches, apart from line-break hyphenation, which the extraction handles correctly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 29,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference labels are wrong. Entries 28, 29, 31, 32, 33 and 34 use invented author-year labels (e.g. 'Breiman (2001)', 'Alarg (2021)') instead of the numbers [28], [29], [31], [32], [33], [34]. Entries 27 and 30 use '(27)' and '(30)' instead of square brackets."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A spurious '.' appears at the very start of the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Accents are lost in entry 30: 'Gamiz' and 'Navas-Gomez' should be 'Gámiz' and 'Navas-Gómez'."
+        }
+      ],
+      "analysis": "The page is a reference list with entries [27] to [34]. The extraction has all eight entries in the right order, but several details differ from the page. (1) A stray '.' sits at the start. (2) Entries 28, 29, 31, 32, 33 and 34 use labels such as 'Breiman (2001)', 'Zhao (2019)', 'Sahoo (2014)', 'Alarg (2021)', 'Revelle (2024)' and 'Bansal (2022)' in place of the page's [28], [29], [31], [32], [33] and [34]. These author-year labels do not appear on the page. Entries 27 and 30 are labelled '(27)' and '(30)' rather than '[27]' and '[30]'. (3) Accents are dropped in entry 30: 'Gamiz' and 'Navas-Gomez' should be 'Gámiz' and 'Navas-Gómez'. (4) 'Alarg' is a truncated form of the entry 32 label, and the author name 'Alagarsamy' itself is correct. (5) The extraction omits the page number 29, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 31,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 32,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 33,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 33,
+    "extracted": 18,
+    "not_extracted": 15
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 17,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

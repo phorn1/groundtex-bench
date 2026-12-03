@@ -1,0 +1,43 @@
+\caption{Vocabulary used}
+
+\begin{tabular}{p{3cm}|p{3cm}} \toprule
+\textbf{Notation}							&\textbf{Word}	\\ \toprule
+hello								& Hello			\\ 
+welcome								&Welcome		\\ 
+hru									&How are you?	\\ 
+canIHelpU							&Can I help you?\\
+whatsup								&What's up 		\\
+busy								&Busy			\\
+nothing								&Nothing		\\
+yes									&Yes			\\
+no									&No				\\
+deaf								&Deaf			\\
+hardHearing							&Hard of hearing\\
+learn								&Learn			\\
+ASL									&ASL			\\
+want								&Want			\\
+sorry								&Sorry			\\
+please								&Please			\\
+CULater								&See you later	\\
+ok									&OK				\\
+notALot								&Not a lot		\\
+signLanguage						&Sign language	\\
+have								&Have			\\ \bottomrule
+\end{tabular}
+
+		\subsection{Hardware Setup}
+Since the focus of the paper is to present research work on new ways of data processing and interpretation, the hardware setup is not production-ready and is prepared as a stationary laboratory setup based on Arduino architecture. The system consists of three Arduino Flex sensors (2 of 112*6.3mm and 1 of 73*6.3mm) and three constant resistors, one for each sensor, used as voltage dividers connected to the Arduino microcontroller using a breadboard and jumper wires.
+The elbow, thumb, and middle finger joints are chosen for the proof of concept. The elbow is included in the system because, in the performing of dynamic signs, the hand's shape can be similar in multiple words, but the extension or motion of the elbow differentiates between those signs. The vocabulary selected for this work focuses on words that would include at least one of those joints' distinct motions.\\
+
+Figure \ref{fig:circuitFig} shows the hardware's schematic and practical implementation.
+
+		\subsection{Software setup}	
+The block diagram in figure \ref{fig:blockDia} demonstrates the sequence of the software system of the interpreter from the beginning of the connection to the models' results.
+
+The data acquisition method doesn't focus on snapshots taken during a specific sign moment. Instead, it captures the entire gesture into an array of inputs. A decision model would then learn the whole time-domain pattern combination of the three sensors for each word and classify it accordingly. Similar to vision-based approaches that are trajectory-based \cite{Azar2020}, the wearable device allows arrays of similar inputs that build unique, distinct, independent pattern combinations for each expression. Figure \ref{fig:thumb} shows the recording of thumb-related flex sensor over time for different gestures. Although some similarities are visible, like in the case of \textit{hru} (how are you) and \textit{nice2meetu} (nice to meet you) gestures, it is, however, not a problem as this is only true for two-dimensional representation. Representations that include all three sensors in the time-domain or even just three-dimensional trajectories without time factor present clear differences (Compare with Figure \ref{fig:graphsFig} (a) and \ref{fig:graphsFig} (d) \\
+
+The next step after data acquisition is data cleaning. Its purpose is to delete momentary discontinuities and spikes. The procedure requires threshold-based check of registered signals. The spikes that breach the predetermined thresholds are automatically replaced with mean values of their neighbors. Signals that include longer periods of discontinuity are marked for manual investigation and deletion.\\
+
+Figure \ref{fig:graphsFig} shows 4 dynamic signs. Graphs \ref{fig:graphsFig} (a) and \ref{fig:graphsFig} (c) demonstrate data acquired by sensors on the elbow and middle finger across time before and after cleaning. In Figure \ref{fig:graphsFig} (b) and \ref{fig:graphsFig} (d) the trajectories built from signals obtained from three sensors is presented. Again, it is clearly seen that the cleaning procedure eliminates most of the spikes and that the gestures significantly differ from each other.
+
+Next, the data are combined to form the dataset fed for training the machine learning models for sign classification. Multiple models are designed to be tested and compared against each other, namely: LR, SVM, RF, DT and two KNN models. 

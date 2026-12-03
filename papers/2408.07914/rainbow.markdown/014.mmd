@@ -1,0 +1,34 @@
+**3.3** 
+
+**Theorem 3.3.** 
+
+**3.4** 
+
+Theorem (Horn and Johnson 2012, Theorem 4.3.4), for a fixed 
+
+### The effect of including noise on the test error 
+
+We saw empirically in Figures 3 and 5 and theoretically in Section 3.1 that adding noise to the training data shrinks the estimators to zero as \(d\) or \(n\rightarrow\infty\). This means that, as shown in Figure 1, the test errors should converge as \(d\) or \(n\rightarrow\infty\)to the test error of the null model with \(d=n=0\). That is, both ends of the test error should equal the same
+ value
+ E⁡(y2′)=‖𝜷0‖2+σ2. This has also been observed by Muthukumar et al. (2020) and, in a different setup, by Hastie et al. (2022) but it has not been proved to occur. That these asymptotes hold under sequence I follows immediately from Theorem 3.1. It is much more challenging to prove that they hold under sequence II (because there is no analytic form for the test error under sequence II). We now prove that this occurs in Theorem 3.3; the proof is given in the Supplementary Material. 
+
+_ Under sequence I, as_ \(d\rightarrow\infty\)_with_ \(d_{0}\)_ fixed,_ \[R^{(d)}=\sigma^{2}+\|{\mbox{\boldmath$\beta$}}_{0}\|^{2}+O(d^{-1}).\]  _Under sequence II, as_ \(n\rightarrow\infty\)_with_ \(n_{0}\)_ fixed,_ \[R_{(n)}=\sigma^{2}+\|{\mbox{\boldmath$\beta$}}_{0}\|^{2}+O(n^{-1}).\]  
+
+We can extend the proof under sequence II to obtain further terms in the approximation. As these do not give any additional insight, we have kept the result to the simplest one we need and use. 
+
+### Why double descent occurs 
+
+The fact that both ends of the test error equal the same value means double descent occurs whenever the test error increases above the initial test error. The test error can increase (e.g. Figure 1c) or decrease (e.g. Figure 1a) from its value at the origin. If the test error increases immediately, it has a local minimum at the origin (which we still call the first descent), while if it decreases and then increases above its initial value, it has a local minimum before the interpolation point ( \(d=n\)). In either case, it will have to descend again (the second descent) to achieve its asymptote. If it decreases below the null model test error, the test error has to increase again to achieve its asymptote. The second descent does not necessarily achieve a global minimum; whether this occurs or not is related to the amount of shrinkage induced by the noise variables or observations. 
+
+What makes the test error increase above the null model test error? The estimators and their test errors involve
+ \(({\mathbf{D}}^{T}{\mathbf{D}})^{-1}\)or
+ \(({\mathbf{D}}{\mathbf{D}}^{T})^{-1}\)with \({\mathbf{D}}\) equal to \({\mathbf{X}}^{(d)}\),
+ \([{\mathbf{X}},{\mathbf{Z}}]\),
+ \({\mathbf{X}}_{(n)}\)or
+ \([{\mathbf{X}}^{T},{\mathbf{W}}^{T}]^{T}\). The underlying driver behind the test error behavior is the generalized condition number \(\kappa(\mathbf{D})\)of these matrices. In our examples, the elements of the matrix
+ \(\mathbf{D}\in\mathbb{R}^{n\times d}\)are independently sampled from the same probability distribution. The generalized condition number \(\kappa(\mathbf{D})\)of a
+ \(n\times d\) rectangular matrix \(\mathbf{D}\) of rank \(r\leq\mbox{min}(n,d)\)is \(\kappa(\mathbf{D})=\gamma_{1}(\mathbf{D})/\gamma_{r}(\mathbf{D})\), where
+ \(\gamma_{1}(\mathbf{D})\geq\ldots\geq\gamma_{r}(\mathbf{D})\)are the non-zero singular values of
+ \(\mathbf{D}\) in descending order (Zielke 1988). As a direct consequence of the Cauchy Interlacing 
+
+\(n\) and \(d<n\), the condition 

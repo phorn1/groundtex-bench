@@ -1,0 +1,30 @@
+\subsection{The self-similarity-based super-resolution model for PAA reconstruction}
+
+Using the high-PSNR PAA images generated, we effectively train the super-resolution model to enhance the quality and resolution of boold vessel images. The fractal structure of blood vessels has been well-documented in previous studies\cite{uahabi2015applications,gabrys2006blood}, and by combining shallow and deep feature extraction with SWinIR, we can exploit this self-similarity to improve the reconstruction quality of blood vessel images\cite{Liang2021,Zhang2022SwinFIR}. By incorporating residual skip connections in the super-resolution model, we can further improve the reconstruction quality\cite{Liang2021}. This approach is particularly significant in PAA since PAA is capable of imaging fine vascular structures of an organism.
+We first train the SWinIR with generated PAA images from the previous phase, where we default use data augmentation techniques such as random flipping and rotation. We evaluate the model's perform by using the L1 distance between reconstructed image and the corresponding ground-truth. The loss function specified in the super-resolution PAA reconstruction is experimentally selected as follows
+
+
+\begin{equation}
+    \label{eq3}
+    \mathcal{L} = ||I_{SR} - I_{HR} ||_1 + \alpha || w||_1,
+\end{equation}
+
+
+where $I_{SR}$ is the reconstructed super-resolution PAA image, $I_{HR}$ is the ground-truth, $\alpha$ is the hyper-parameter that adjusts the ratio between L1 loss and the regularization term, and $w$ is the weight vector of the super-resolution model. We choose $\alpha=10^{-4}$ in the 4x super-resolution task, and $\alpha=10^{-3}$ in the 8x super-resolution task.
+
+\section{Results and Discussion}
+
+\subsection{Differentiation of forged and authentic PAA images}
+
+
+As shown in Fig. \ref{fig3}, the image of Fig. \ref{fig3}(a) and the images below are the real PAA images of human lips, and the image of Fig. \ref{fig3}(b) and the images below are the forged ones. We invite 14 photoacoustic imaging experts to distinguish between real or forged images using the flowchart presented in the dashed square. We employ a random cropping and shuffling method to create a dataset consisting of 40 PAA images, both authetic and forged. We then sent this dataset to 14 experts and asked them to differentiate between real and forged images. As shown in Fig. \ref{fig3}(c), the labels \textbf{Y} and \textbf{N} indicate whether an image is classified as a real and forged PAA image, respectively. Each red point or black cross represents a result from an expert, and the y-axis refers to the number of samples classified as either \textbf{Y} or \textbf{N}. Our results showed that the probability of authentic PAA images of human lips being classified as real is 48.04\%, while the probability of placing the forged images into the real pool is 46.79\%. The fool rate of the iterative refinement-based PAA image generation is 49.375\%, which is much higher than the fool rate of ESRGAN, which is only 20\%\cite{Hauptmann2018}.
+
+To quantitatively compare the forged PAA images and other images with high-resolution PAA images as the standard, we utilized the \textit{Fr\'echet Inception Distance}\cite{Borji2022}, which measures the distance between two images based on the mean and covariance matrices from the \textit{Inception V3} model. Despite not being trained on authentic PAA images, the \textit{Inception V3} model can still differentiate between blood vessel image sets using the \textit{Fr\'echet Inception Distance}. The \textit{Fr\'echet Inception Distance} between forged and authentic PAA images is
+
+\begin{equation}
+    \label{eq4}
+    \mathcal{FID}(I,G) = ||\mu_I - \mu_G||_2^2 + Tr(\Sigma_I + \Sigma_G - 2(\Sigma_I\Sigma_G)^{\frac{1}{2}}),
+\end{equation}
+
+
+where $I, G$ stand for the input image and the ground-truth, $\mu_I, \mu_G$ are mean matrices of the input and the ground-truth, $Tr()$ is the trace of a matrix, and $\Sigma_I, \Sigma_G$ are covariance matrices of the input and ground-truth, respectively. The results of \textit{Fr\'echet Inception Distance} between different datasets are listed in Fig. \ref{fig3}(d), showing the distance from authentic to forged PAA images is much shorter than the distance to others. A distance of 34.11 exists between the authentic PAA image set and the 10 manually selected PAA images. This is because 10 manually selected PAA images could not be more significant to represent the whole dataset. Clearly, the forged images are much similar to the real images than mouse brain and COCO, as indicated by smaller FIR values. These forged PAA images are screened by the k-means-based method and collected for super-resolution training. 

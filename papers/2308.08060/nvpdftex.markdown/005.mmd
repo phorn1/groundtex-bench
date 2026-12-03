@@ -1,0 +1,33 @@
+ROBUST BAYESIAN TENSOR FACTORIZATION WITH ZERO-INFLATED POISSON MODEL AND CONSENSUS AGGREGATION 5
+
+## 3.3. Variational Inference for ZIPTF.
+
+For given position _I_=_i_<sub>1</sub>_i_<sub>2</sub>_...i<sub>N</sub>,_ we consider the rank _R_ decomposition in Eqn. (3.10). In Bayesian Poisson factorizations, the Gamma distribution is utilized as a prior to induce sparsity, and it is assumed that each latent factor matrix \(A^{(k)}=[a_1^{(k)}\dots a_R^{(k)}]\in\mathbb{R}_+^{I_k\times R},1\le k\le N\), follows a Gamma distribution [8, 37]. Therefore, for each \(a_{jr}^{(k)}\) in Eqn. (3.10), we have:
+
+(3.11) \(a_{jr}^{(k)}\sim Gamma(\alpha^{(k)},\beta^{(k)}),1\le k\le N,\)
+
+where \(\alpha^{(k)}>0\) and \(\beta^{(k)}>0\) represent the shape and rate parameters of the distribution, with the expectation \(E[a_{jr}^{(k)}]=\frac{\alpha^{(k)}}{\beta^{(k)}}\) and \(Var[a_{jr}^{(k)}]=\frac{\alpha^{(k)}}{\beta^{(k)}^2}\). Additionally, for ZIP models a latent variable \(\xi\) is introduced to capture the hidden state of the probability of extra zeros which specify \(\Phi\sim Bernoulli(p_I)\) [39, 5]. Let _S_(_._) denote the _logistic sigmoid_ function, given by \(S(x)=\frac{1}{1+e^{-x}}\), then:
+
+(3.12) \(\xi=S(\zeta)\text{where}\zeta\sim Normal(\mu,\sigma).\)
+
+Let \(Z=\{A^{(1)},A^{(2)},\dots,A^{(N)},\Phi\},\) consider the posterior distribution _P_(_Z_|X_,_H)_,_ given a model hyperparameter set \(\mathcal{H}=\{\alpha^{(1)},\beta^{(1)},\alpha^{(2)},\dots,\beta^{(2)},\dots,\alpha^{(N)},\beta^{(N)},\mu,\sigma\}.\)
+
+Variational inference approximates the true posterior distribution using a family of probability distributions Q over hidden variables [5]. This family of distributions is characterized by free parameters, and the key assumption is that each latent variable is independently distributed given these parameters. We assume a variational family of distributions Q indexed by a set of variational parameters \(V=\{\gamma^{(1)},\delta^{(1)},\gamma^{(2)},\delta^{(2)},\dots,\gamma^{(N)},\delta^{(N)},\overline{\mu},\overline{\sigma}\}\) where \((\gamma^{(k)},\delta^{(k)})\) are variational shape and rate parameters of the Gamma distribution for the latent factor along the _k_-th mode, and \((\overline{\mu},\overline{\sigma})\) are the variational parameters for \(\zeta\). We use a fully factorized mean-field approximation [5] and the variational distribution factors as the following:
+
+(3.13) \(\mathcal{Q}(A^{(1)},A^{(2)},\dots,A^{(N)},\Phi)=\mathcal{Q}(\Phi;\overline{\mu},\overline{\sigma})\prod_{k=1}^N\mathcal{Q}(A^{(k)};\gamma^{(k)},\delta^{(k)}).\)
+
+where \(a_{jr}^{(k)}\sim Gamma(\gamma_{jr}^{(k)},\delta_{jr}^{(k)})\) and \(\Phi_I\sim Bernoulli(S(\zeta))\text{for}\zeta\sim Normal(\overline{\mu},\overline{\sigma})\). The goal is to choose a member _q_<sup>∗</sup> of the variational family variational distributions which minimizes the Kullback-Leibler (KL) divergence of the exact posterior from Q:
+
+(3.14) \(q^*(Z)=argmin_{q(Z)\in\mathcal{Q}}D_{KL}\left(q(Z)\middle\|P(Z|\mathcal{X},\mathcal{H})\right).\)
+
+Upon examining the KL divergence, we encounter a significant challenge: it involves the true posterior distribution _P_(_Z_|X_,_H), which is not known. Nevertheless, we can rewrite the KL divergence as follows:
+
+\(D_{KL}\left(q(Z)\middle\|P(Z|\mathcal{X},\mathcal{H})\right)=\int q(Z)log\left(\frac{q(Z)}{P(Z|\mathcal{X},\mathcal{H})}\right)dZ\unknown\) (3.15)
+
+\(=\int q(Z)log\left(\frac{q(Z)P(\mathcal{X},\mathcal{H})}{P(Z,\mathcal{X},\mathcal{H})}\right)dZ\)(3.16)
+
+\(=log\left(P(\mathcal{X},\mathcal{H})\right)\int q(Z)dZ-\int q(Z)log\left(\frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ\)(3.17)
+
+\(=log\left(P(\mathcal{X},\mathcal{H})\right)-\int q(Z)log\left(\frac{P(Z,\mathcal{X},\mathcal{H})}{q(Z)}\right)dZ.\)(3.18)
+
+The second term in Eqn. (3.18) is called Evidence Lower Bound (ELBO). We know that the KL divergence is non-negative, therefore, \(log\left(P(\mathcal{X},\mathcal{H})\right)\ge\text{ELBO}(q(Z))=\int q(Z)log\left(\frac{P(Z,\mathcal{X},\mathcal{H}}{q(Z)}\right)dZ.\)

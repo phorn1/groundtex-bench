@@ -1,0 +1,13 @@
+<graphics>
+
+Figure 1: An example of a Deep Learning system: An environment connected with a neural network consisting of three layers.
+
+at its inference stage, Figure 2 represents a system at its training stage. The goals in both cases are different, hence, the state and the dynamics are defined differently in the two cases. However, all these aspects show that the systems perspective is helpful because we can work with these two examples of composite systems in various manners. For instance, we can design new systems by either replacing some blocks or adding some blocks. Further, we can analyze specific blocks by visualizing the states of subsystems or/and dynamics. In other words, we can check specific properties of the whole system by verifying them for subsystems.
+
+<graphics>
+
+Figure 2: An example of a learning system with a DL model: A neural network (three layers) is connected with a data source, a loss function and an optimizer.
+
+An important aspect of compositionality is _refinment_. The property of refinement is defined as follows: A system \(A'\) refines a system _A_ if: (i) all functionality of _A_ is maintained, and (ii) for all legal values handled by _A_, the outputs of \(A'\) and _A_ are the same (e.g., at least semantically or syntactically). If we think about it, this property is not necessarily fulfilled by many DL systems, however, it can be met for the whole system. For instance, two classifiers can output exactly the same classes even though they can have totally different architectures. Another example is replacing activation functions, e.g., sigmoid with relu that results in relu covering outputs of sigmoid and more. The question here is whether this property is necessary for GenAISys. It seems that yes since refinement could play an important role for LLMs and their reliability (e.g., replacing some subsystems of an LLM should not result in unpredictable values, or in building safe LLMs). In Dalrymple et al. (2024), the systems-based perspective was used to introduce additional blocks in an AI system: (i) a world model providing a mathematical description of how the system affects the environment it is in, (ii) a safety specification which is a mathematical description of what effects are acceptable, and (iii) a verifier outputting an auditable certificate whether the system satisfies the safety specification relative to the world. Following an example in Dalrymple et al. (2024), for a problem of programming language translation, a model is an LLM, a specification can define functional correctness, a
+
+3

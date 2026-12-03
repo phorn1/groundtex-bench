@@ -1,0 +1,19 @@
+**LHC beam monitoring via real-time hit reconstruction in the LHCb VELO pixel detector**
+
+**Daniele Passaro$^{1,2}$, Giulio Cordova$^{2,3}$, Federico Lazzari$^{2,3}$, Elena Graverini$^{2,3,4}$, Micheal Morello$^{1,2}$ and Giovanni Punzi**$^{2,3}$
+
+$^1$Scuola Normale Superiore, Pisa, Italy
+
+$^2$INFN Sezione di Pisa, Pisa, Italy
+
+$^3$Dipartimento di Fisica “Enrico Fermi”, Università degli Studi di Pisa, Pisa, Italy
+
+$^4$Institute of Physics, Ecole Polytechnique Fédérale de Lausanne, Lausanne, Switzerland
+
+E-mail: daniele.passaro@sns.it
+
+**Abstract**. The increasing computing power and bandwidth of programmable digital devices opens new possibilities in the field of real-time processing of HEP data. The LHCb collaboration is exploiting these technology advancements in various ways to enhance its capability for complex data reconstruction in real time. Amongst them is the real-time reconstruction of hits in the VELO pixel detector, by means of real-time cluster-finding embedded in the readout board firmware. This reconstruction, in addition to saving data-acquisition bandwidth and high-level trigger computing resources, also enables further useful applications in precision monitoring and diagnostics of LHC beam conditions. In fact, clusters of pixels, being more reliable and robust indications of physical particle hits than raw pixel counts, are also exempt from the complications associated to the reconstruction of tracks, that involves alignment issues and is sensitive to multi-layer efficiency products. In this paper, we describe the design and implementation of a flexible system embedded in the readout firmware of the VELO detector, allowing real-time measurement of cluster density in several parts of the detector simultaneously, and separately for every bunch ID, for every single LHC collision, without any slowdown of data acquisition. Quantitative applications of this system to luminosity measurement and beam monitoring are demonstrated.
+
+## 1 Leveraging the FPGA power
+
+The usefulness to reconstruct relevant physical proxies, such as particle hits and tracks, at the earliest stages of the DAQ in order to speed up the reconstruction stages, is now becoming widely recognised [1]. The LHCb-Upgrade I experiment [2] has adopted for the first time a trigger system based on the complete reconstruction of all collision events. The real-time reconstruction of complex events at an average rate of 30 MHz is a very significant computational challenge, which the LHCb experiment has decided to tackle with a heterogeneous computing system, in which CPU, GPU and Field Programmable Gate Arrays (FPGA) cards are employed at the same time. The FPGAs are unique in this sense, as they can process a huge amount of data at the readout level and in a fully parallel way, relieving the High-Levels Triggers of logically simple but time-consuming tasks. Many R&D projects have been established in LHCb to explore the usage of heterogeneous computing systems to enhance the computing power of the experiment. Amongst them, we discuss the Retina project [3, 4] here. Its main goal is to implement on FPGAs, at the readout level of the DAQ, a parallel, high throughput, low latency tracking algorithm, named *Artificial Retina*. The first stage of the Retina algorithm is the reconstruction of hits on the detector sensors. The availability of high-quality primitives at the readout level and at high rates also creates an opportunity to perform valuable measurements in real time that were not previously possible.

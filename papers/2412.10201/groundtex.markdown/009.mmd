@@ -1,0 +1,39 @@
+$\operatorname{dist} (f^n(x), f^n(y)) \leq c$ *for all $n \geq0$ (or for all $n \leq0$), then*
+
+$$\operatorname{dist} (f^n(x), f^n(y)) \leq\frac{\operatorname{dist} (x,y)}{\lambda^{\lvert n\rvert}}.$$
+
+*for all $n \geq0$ (or for all* $n \leq0$).
+
+*Proof*. We will prove the case $n \geq0$; for $n \leq0$ it is analogous. We see that for all $n \geq0$,
+
+$$\operatorname{dist} (f^{n+1}(x), f^{n+1}(y)) \leq\dfrac{\operatorname{dist} (f^n(x),f^n(y))}{\lambda}.$$
+
+Suppose not, that is, there exists $n$ such that $\lambda\operatorname{dist} (f^{n+1}(x), f^{n+1}(y)) > \operatorname{dist} (f^n(x),f^n(y))$. Since
+
+$$\max\{ \operatorname{dist} (f^n(x), f^n(y)), \operatorname{dist} (f^{n+2}(x), f^{n+2}(y)) \} \geq\lambda\operatorname{dist} (f^{n+1}(x), f^{n+1}(y)),$$
+
+then $\operatorname{dist} (f^{n+2}(x), f^{n+2}(y)) \geq\lambda\operatorname{dist} (f^{n+1}(x), f^{n+1}(y)).$ By induction, we deduce that for all $j \geq0$,
+
+$$\operatorname{dist} (f^{n+j}(x), f^{n+j}(y)) \geq\lambda^j \operatorname{dist} (f^n(x), f^n(y)).$$
+
+This contradicts the fact that $\operatorname{dist} (f^n(x), f^n(y)) \leq c$ for all $n \geq0$.
+
+**Theorem 6.3**. *Let $(X,\operatorname{dist} )$ be an expansive dynamical system with $x\neq y$ doubly-asymptotic. If $\operatorname{dist} $ is a hyperbolic metric with expanding factor $\lambda$, then there exists $C > 0$ (standard real) such that for every infinite* $N$,
+
+$$\gamma(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^N) < \frac{C}{\lambda^{N/2}}.$$
+
+*Proof*. As $x,y$ are doubly-asymptotic we have that $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(x) \sim\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(y)$ for all infinite integer $m$. Take infinite $k$ and $m$ such that $\lvert k\rvert> m$. Consider $k > m$, $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^k(x), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^k(y)) = \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{k-m}(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(x)), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{k-m}(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(y))),$ but by Lemma 6.2, $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{k-m}(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(x)), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{k-m}(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(y))) \leq\frac{c}{\lambda^{k-m}}$. Similarly, if we consider $k < -m$, we have $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^k(x), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^k(y)) = \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{k+m}(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(x)), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{k+m}(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(y))) \leq\frac{c}{\lambda^{-k-m}}$. In conclusion, if $\lvert k\rvert> m$, we have
+
+$$\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^k(x), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^k(y)) \leq\frac{c \lambda^m}{\lambda^{\lvert k\rvert}}.$$
+
+Therefore, if we take $N = 2m$, then for all $i \in\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \mathbb Z $, we have $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (f^{Ni}(x), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{Ni}(y)) \leq\frac{c\lambda^m}{\lambda^{\lvert Ni\rvert}} \leq\frac{c\lambda^m}{\lambda^{2m}} = \frac{c}{\lambda^{N/2}}$. Taking $C = c+1$, we have $\gamma(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^N) < \frac{C}{\lambda^{N/2}}$.
+
+**Theorem 6.4**. *Let $(X,f)$ be an expansive dynamical system and $\operatorname{dist} $ a bi-Lipschitz metric for $f$, with Lipschitz constant $\lambda$. If there exists $C > 0$ (standard real) and infinite $N$ such that*
+
+$$\gamma(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^N) < \frac{C}{\lambda^{N/2}},$$
+
+*then $f$ has doubly-asymptotic points*.
+
+*Proof*. If $\gamma(\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^N) \leq\frac{C}{\lambda^{N/2}}$, then there exist $x \neq y$ in $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} X$ such that for all $k \in\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \mathbb Z $, $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{Nk}(x), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^{Nk}(y)) < \frac{C}{\lambda^{N/2}}$. Since $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f$ is expansive with expansivity constant $c$, there exists $m$ (taking the smallest) such that $\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \operatorname{dist} (\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(x), \operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} f^m(y)) > \frac{c}{2}$. As we saw in the proof of Utz’s theorem, this situation gives us two asymptotic points, either for $f$ or $f^{-1}$. We know that the following formula holds:
+
+$$(\forall m \in\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \mathbb Z )(\forall N \in\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \mathbb Z ^{+})( \exists k \in\operatorname{\mathbin{\raisebox{-0.2ex}{${}^*\!$}}} \mathbb Z ^{+}) (N(k-1) < \lvert m\rvert\leq Nk).$$

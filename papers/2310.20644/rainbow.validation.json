@@ -1,0 +1,342 @@
+{
+  "markdown": "out/papers/2310.20644/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 17,
+    "spurious_content": 0,
+    "wrong_text": 18,
+    "wrong_structure": 4,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "The extraction matches the page. The title, authors, affiliations, corresponding-author email, Abstract and Author summary text are all present and in reading order. The Abstract and Author summary headings are marked as headings. The text ends mid-sentence at 'reflects the', as the page does. I found no missing, spurious or garbled content. The only differences are minor formatting: the title and authors run together on one line, and the affiliation superscripts are rendered as bold numbers. Both are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The words 'fibroblasts (roughly' are missing. The page reads 'bone marrow fibroblasts (roughly 5%) [4,5]'. The extraction reads 'bone marrow \\(5\\%\\)) [4,5]', which leaves an unbalanced parenthesis and a garbled sentence."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading 'Introduction' lacks its section number '1'."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and order except for one passage. In the third paragraph of the Introduction, the page reads 'sub-populations of bone marrow fibroblasts (roughly 5%) [4,5]'. The extraction has 'sub-populations of bone marrow \\(5\\%\\)) [4,5]'. It drops 'fibroblasts (roughly' and leaves a stray closing parenthesis. The section number '1' is missing from the heading, which is a minor omission. The rest of the text, the math and the emphasized 'digital image' are faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Fig 1 caption is inserted mid-sentence, and the text 'to the other [11,12].' is interleaved with the caption label, giving '**Fig 1.** to the other [11,12]. (A) ...'. This garbles both the paragraph and the caption."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure and caption appear at the top of the page, before the body text. The extraction instead puts the caption partway through the second paragraph, which contradicts the page order."
+        }
+      ],
+      "analysis": "The body text matches the page word for word. The problem is the Fig 1 caption. On the page the figure and caption sit at the top, before the text. In the extraction the caption is inserted in the middle of a sentence. It reads '...deform one boundary contour **Fig 1.** to the other [11,12]. (A) Fluorescence...'. The sentence fragment 'to the other [11,12].' is therefore spliced into the caption, right after the 'Fig 1.' label. This breaks both the sentence and the caption. A float may move to either end of a paragraph, but it should not land mid-sentence. The caption wording is otherwise correct. Minor spacing oddities such as 'shape as planar** **contour' are harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Garbled and truncated text in the paragraph beginning \"As the contour of each cell...\". Missing: \"of a single connected component and a single\". Missing: \"cycles) in dimensions\". Missing: \"the birth of the essential connected component with the birth of the essential\". Stray fragments and line breaks remain, such as \"essential \\(0\\)and \\(1\\),\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence in Section 2.1 \"we use a graph G to 2dimensions\" is missing \"represent the boundary in\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence \"Note that G is connected 2, so G 1-cycle\" is missing \"and that every vertex has degree\" and \"consists of precisely one\". The result is garbled math fragments."
+        }
+      ],
+      "analysis": "The extraction has several garbled passages compared with the page. In the second paragraph, the text \"we know that it consists \\(1\\)-cycle. These two cycles correspond to a persistent cycle with infinite life (called essential \\(0\\)and \\(1\\), respectively. We combine ... by pairing \\(1\\)-cycle. A\" is mangled. The page reads \"it consists of a single connected component and a single 1-cycle... (called essential cycles) in dimensions 0 and 1, respectively... by pairing the birth of the essential connected component with the birth of the essential 1-cycle.\" The same happens in section 2.1: \"we use a graph \\(G\\) to \\(2\\)dimensions\" drops \"represent the boundary in\", and \"Note that G is connected \\(2\\), so G \\(1\\)-cycle\" drops \"and that every vertex has degree 2, so G consists of precisely one\". The rest of the text, including the headings, matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Remark 2 is truncated. The opening 'Here, we have only defined the persistence diagram in dimension' is missing, so the text starts at '0. It can defined...'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "In Definition 2 the word 'dimension' before ')persistence diagram' is missing, and the fragment is garbled into '\\()\\)persistence diagram'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "Most of the page is reproduced faithfully: Definition 1, the 2.2 text, Remark 1, Definition 2, the closing sentence about persistence modules, and section 2.3. Remark 2 is truncated. The page reads 'Here, we have only defined the persistence diagram in dimension 0. It can defined analogously...', but the extraction has only '0. It can defined analogously...'. The words 'Here, we have only defined the persistence diagram in dimension' are missing. In Definition 2 the page shows 'The dimension )persistence diagram', and the extraction drops the word 'dimension' and renders it as '\\()\\)persistence diagram'. Section numbers are omitted from the headings, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "In the Fig 2 caption, the words \"marked as\" and the opening quote mark before #2 are dropped. The page reads \"The points marked as '#2' and '#3'\", but the extraction reads \"The points #2' and '#3'\"."
+        }
+      ],
+      "analysis": "The extraction matches the page's body text, the Fig 2 caption and Remark 3, and the paragraph is cut off at the same place as on the page. One difference is in the caption of D). The page reads \"The points marked as '#2' and '#3' indicate...\". The extraction reads \"The points \\(\\#2\\)' and '\\(\\#3\\)' indicate...\". The words \"marked as\" and the opening quote before #2 are missing. Reading order is fine, and the figure is represented only by its caption, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'We also see the birth of 3 components.' is truncated to 'We also 3components.', so the words 'see the birth of' are missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page reads 'formed by the remaining 2 components born at t3', but the extraction reads 'formed by 2 components born at t3', so 'the remaining' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The page reads 'pair the birth of the essential class in dimension 0 with the birth of the essential class in dimension 1'. The extraction reads 'pair the birth of the 0 with the birth of the essential class in dimension 1', so 'essential class in dimension' is missing before the first 0."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '2.4' is missing from the heading 'Comparing two persistence diagrams using the Wasserstein distance'."
+        }
+      ],
+      "analysis": "The extraction mostly matches the page, but it has several text omissions and changes. The section heading number is also missing. The formulas match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifacts around inline math: missing spaces after \\(C(i,j)\\), \\(f\\), \\(S_{2}\\) and \\(S_{1}\\) ('\\(C(i,j)\\)the cost', '\\(f\\)between', '\\(S_{2}\\)considered', '\\(S_{1}\\)contains'), plus a stray line break in 'cost of transport\\n between'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers are missing from the headings. The page shows '3 Materials and Methods' and '3.1 Human Mesenchymal Stem Cells', but the extraction has no numbers."
+        }
+      ],
+      "analysis": "The body text, equation (1), the S1/S2 set definitions, the cost matrix, the Wasserstein formula and the closing sentence all match the page in content and order. The extraction has two problems. First, several spaces are missing between inline math and the following word: '\\(C(i,j)\\)the cost', '\\(f\\)between', and '\\(S_{2}\\)considered'. '\\(S_{1}\\)contains' has the same problem, and a stray line break sits inside 'cost of transport\\n between'. Second, the headings on the page are numbered '3 Materials and Methods' and '3.1 Human Mesenchymal Stem Cells'. The extraction drops the numbers 3 and 3.1.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The first paragraph is missing phrases: 'time of' before '3 min', 'Dishes' after 'ibidi µ-', 'for observation and grown for', and 'were then washed once with PBS and chemically fixed for'. The extraction reads 'The cells 5min in a'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The HeLa culture paragraph is missing 'supplemented with' before '10%', the catalog number 'S8636' and the word 'and' in the sodium pyruvate/penicillin list, 'Cells were split at', and 'up to a maximum of'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The seeding paragraph is missing 'hours, the cells were fixed in paraformaldehyde (PFA)' before '4% (m/V)'. It is also missing 'minutes with' before '1% bovine serum albumin'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The unit 'cm^-1' is rendered as 'cm _-1_' with italic markup, not a superscript. 'µ g/ml' has a stray space. The extraction also has fragmented line breaks and inline math for plain numbers."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section headings lose their numbers (3.2, 3.3, 3.4). The extraction shows 'HeLa cells', 'Fluoresecence Staining of Cells' and 'Unbiased Microscopy' without them."
+        }
+      ],
+      "analysis": "The extraction drops several phrases from the page. Some are in the first paragraph, some in the HeLa paragraphs, and one is a catalog number. It also has formatting artifacts. The section numbers are missing from the headings (3.2, 3.3, 3.4), and the 3.1 heading, if the page has one, isn't visible here. The missing text is listed below.\n\nFirst paragraph:\n- 'time of' is missing after 'incubation'.\n- 'Dishes' is missing after 'ibidi µ-'.\n- 'for observation and grown for' is missing.\n- 'were then washed once with PBS and chemically fixed for' is missing.\n\nHeLa paragraphs:\n- 'supplemented with' is missing before '10% fetal bovine serum'.\n- The sodium pyruvate catalog number 'S8636' and 'and' before '5% penicillin' are missing.\n- 'Cells were split at' is missing before '80% confluence'.\n- 'up to a maximum of' is missing before '20 passages'.\n- 'hours, the cells were fixed in paraformaldehyde (PFA)' is missing before '4% (m/V)'.\n- '30 minutes with' is missing before '1% bovine serum albumin'.\n\nOther problems:\n- 'cm^-1' is rendered with broken italic markup, '_-1_'.\n- The 'µ g/ml' spacing is off.\n- The text has odd line breaks.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Words missing: \"is of degree\" is dropped, leaving \"every vertex in G 2,\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Remark 5 is missing \"as the maximum of the values at the\"; it reads \"are defined 2vertices\", which garbles the sentence."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The camera model \"4.2P USB3.0\" is wrongly split into math fragments, \\(4.2\\)P USB \\(3.0\\), with stray whitespace and line breaks."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and headings. It has a few garbled spots and two places where text is dropped. Section numbers 3.5 and 3.6 are omitted from the headings, which is minor. The camera model \"4.2P USB3.0\" is split into two math fragments, \"\\(4.2\\)P USB \\(3.0\\)\", which breaks the text. \"every vertex in G is of degree 2\" is reduced to \"every vertex in G \\(2\\),\", so \"is of degree\" is missing. In Remark 5, \"are defined as the maximum of the values at the 2 vertices\" is reduced to \"are defined \\(2\\)vertices\", so \"as the maximum of the values at the\" is missing. The remaining text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section number \"3.7\" is missing from the heading."
+        }
+      ],
+      "analysis": "The extraction matches the page text and formulas. The only difference is the heading: the page shows it as numbered \"3.7 Clustering cells based on their contour\", and the extraction drops the \"3.7\" section number. That is minor. The page's \"The is a bottom-up approach\" typo is reproduced faithfully. The formulas are correct. The footer is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Subsection heading \"4.1 X1: sub-populations of hMSCs\" is output as plain text with no heading markup, and the number 4.1 is dropped."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number \"4\" is missing from the heading \"Results and discussion\"."
+        }
+      ],
+      "analysis": "The body text, the four-step algorithm, and equation (2) match the page. There are two differences in the section headings. The main heading \"4 Results and discussion\" appears as \"# Results and discussion\" without the number 4. The subsection heading \"4.1 X1: sub-populations of hMSCs\" appears as a plain paragraph, with no heading markup and no \"4.1\" number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "The extraction matches the page text. The opening paragraph, both figure captions and the three body paragraphs all appear in the correct order. The wording matches, including the typo 'filipods' and the phrase 'persistence diagram'. The figures are omitted, which is acceptable. Only the footer (date and page number) is left out, and that is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The phrase \"grouped together across all 4 linkage schemes\" is truncated to \"grouped \\(4\\)linkage schemes\". The words \"together across all\" are missing, and the spacing around the number is broken.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The cluster sizes are wrapped in math, which leaves missing spaces: \"\\(86\\)elements\", \"\\(7\\)elements\", \"\\(22\\)elements\", \"\\(24\\)elements\".",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The caption matches the page. The body text has one error: the page says \"cluster D (in purple) is grouped together across all 4 linkage schemes\", but the extraction reads \"is grouped \\(4\\)linkage schemes\". That drops \"together across all\" and garbles the number into a math fragment with no space. The extraction also wraps \"86\", \"7\", \"22\" and \"24\" in math, with spacing artifacts such as \"\\(86\\)elements\". The rest of the text is faithful. The subfigure labels (A) to (D) are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Missing space between the math \\(X1\\) and \"without\" in both captions (\"\\(X1\\)without\"). There are also stray line breaks and spaces before the comma in \"X1-015 ,\"."
+        }
+      ],
+      "analysis": "The table values, captions and paragraph text all match the page. The extraction has small whitespace artifacts in the captions: \"\\(X1\\)without\" is missing a space, and there are stray line breaks around \"X1-015 ,\". The figure panels are images, so omitting them is acceptable. The text is in reading order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading '4.2 Y1: heterogeneity of HeLa cell shapes' is missing its number '4.2' and is not marked up as a heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence listing the clusters is garbled: 'B (green with 65 15 elements) and D' omits 'elements, C (cyan,'. Cluster C and its colour are lost."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace and line-break artifacts such as '\\(Y1\\)consists of\\n 100\\)cells' and 'X1\\)above'."
+        }
+      ],
+      "analysis": "The extraction matches the page except in three places. (1) The section heading '4.2 Y1: heterogeneity of HeLa cell shapes' is flattened to plain text '\\(Y1\\): heterogeneity of HeLa cell shapes', so the '4.2' number is lost and it is no longer marked as a heading. (2) The cluster sentence is garbled. The page reads 'B (green with 65 elements, C (cyan, 15 elements) and D (purple, 13 elements)'. The extraction reads 'B (green with 65 15 elements) and D (purple, 13 elements)', which drops 'elements, C (cyan,' and so loses cluster C. (3) The extraction has odd whitespace artifacts such as '\\(Y1\\)consists' and 'of\\n 100'. These are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Text garbled and truncated: the page says 'present in each of the four clusters. Visually, the cells in cluster A are elongated, but there were only 7 cells.' The extraction says 'present in each of the \\(7\\)cells.' This drops the sentence about cluster A and merges the fragments incorrectly."
+        }
+      ],
+      "analysis": "The extraction's first paragraph differs from the page. The page reads: 'These three structures are present in each of the four clusters. Visually, the cells in cluster A are elongated, but there were only 7 cells. In cluster C ...'. The extraction instead reads 'present in each of the \\(7\\)cells.' So 'four clusters. Visually, the cells in cluster A are elongated, but there were only 7 cells.' is garbled or lost, and a spurious '7cells' appears. The rest of the paragraph matches. The caption and table match the page, including the 'pruple' typo. The dendrogram panels are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading \"4.3 X1 vs Y1: two different types of variability\" is output as a plain paragraph with no heading markup, and the section number \"4.3\" is missing."
+        }
+      ],
+      "analysis": "The caption and body paragraphs match the page text. The section heading \"4.3 X1 vs Y1: two different types of variability\" is wrong in the extraction. It has no section number \"4.3\" and no heading markup, so it appears as a plain paragraph. The figure panel labels (A red, B blue, C green, D purple) are graphic content and may be omitted. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section heading number '5' is missing: the page shows '5 Conclusion' but the extraction has only '# Conclusion'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Italic markup for 'in vitro' has stray spaces inside the underscores ('_ in vitro_'), so the italics may not render correctly."
+        }
+      ],
+      "analysis": "The extraction matches the page text in order and content. Its only differences are small markup choices. The heading is written as '# Conclusion' with the number '5' dropped. The page shows 'Conclusion' numbered 5, so the section number is missing. Otherwise the text, bullets and bold-italic lead-ins are correct. The duplicated 'images from images' is on the page too. The italic 'in vitro' has stray spaces inside the underscores ('_ in vitro_'), which is a minor markup artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference 4 has 'Sa´ a J' where the page shows 'Saá J'. The accent is split from its letter and separated by a space.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference 8 has 'N¨ aher' where the page shows 'Näher'. The umlaut is split from its letter and separated by a space.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' heading is rendered as a bullet list item ('* References') instead of a heading like the other section titles. The numbered references are also rendered as bullets with the numbers inline.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The Data Availability and Acknowledgments text matches the page. In the references, two accented characters are garbled. The 'References' heading is also formatted wrongly. The reference order and content are otherwise complete.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 22,
+    "extracted": 20,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 18,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

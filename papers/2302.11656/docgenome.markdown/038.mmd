@@ -1,0 +1,25 @@
+We employ a 1-to-1 nearest neighbor propensity score matching, obtaining 1,402 selected units. The reduction of units is due to the different sample sizes of the treated and control groups in the original data, and 1-to-1 matching creates a sample with the same size for the treated and control groups. Using matching greatly improves the covariates balance. In Figure 3, we depict the covariate balance before and after the matching. Before the matching, there was a significant difference between the difference in standardized means of the observed values of some covariates, like poverty, education, or median household income, for the treated and control groups. These imbalances in the data might have led to spurious discoveries of effect heterogeneity. After the matching, the mean standardized differences of the covariates and the propensity score are included in the interval $[-0.1,0.1]$, which is usually used as a rule-of-thumb for good quality matches \citep{ho2007matching, austin2011introduction}. 
+
+\section{Additional results for the Application: group average treatment effect}
+
+As introduced in Section 2.3, our proposed method allows us to define and estimate any functions of the potential outcomes conditional to the group allocation. In particular, in the application, reported in Section 4, we also are interested in the Group Average Risk Ratio (GARR). This causal estimand is defined for the group $g$ as:
+
+
+\begin{equation}
+    GARR_g = \frac{\E \left[Y_i (1) \mid G_i= g \right]}{\E \left[Y_i(0) \mid G_i = g \right]},
+    \label{eq_GARR}
+\end{equation}
+
+
+where $G_i$ is the Cartesian product of the point estimate of the cluster partition of $S_i^{(0)}$ and $S_i^{(1)}$, following the definition of the GATE in Section 2.3. Assuming the SUTVA and strong ignorability, GARR can be expressed as
+
+
+\begin{equation}
+    GARR_g = \frac{\E \left[Y_i \mid G_i= g, T_i=1 \right]}{\E \left[Y_i \mid G_i = g, T_i=0 \right]}.
+\end{equation}
+
+Basically, in our application, GARR defines the ratio between the mean of the posterior distribution of the outcomes under exposure to high levels of air pollution and the mean of the posterior distribution of the outcomes under lower levels of air pollution, for the units allocated in each identified group. This estimator helps us to describe the results in terms of percentage increment/decrement of the mortality rate when the units of the group are exposed to high level of \PM instead of low level of \PMns.
+
+Figure \ref{fig:GARR} reports the distribution of the GARRs for the six identified groups, where the value 1 indicates the null causal effect of the exposure to \PM in the mortality rate.
+
+The four groups, where exposure to higher levels of \PM increases the mortality rate, have values of GARR bigger than 1. Specifically, in the bigger group (c) the mortality rate of the population increases by $2\%$ under a high level of \PMns, followed by the group (d) with an increment of $15\%$, and the smaller groups (e) and (f) have an increment of $60\%$ and $89\%$ of the mortality rate, respectively, when exposed to a higher level of pollution. The two groups with an opposite trend show that the mortality rate of the population in these groups decreases by $2\%$ and $13\%$, respectively, under a high level of \PM instead of a lower level.

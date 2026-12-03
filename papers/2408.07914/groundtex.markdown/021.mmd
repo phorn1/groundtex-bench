@@ -1,0 +1,17 @@
+*If $n_0 < d_0$ and $n_0 \le n < d_0$, the estimator is minimum norm OLS so the test error is*
+
+$$\begin{aligned}R_{(n)}& = \sigma^2 + \operatorname{E} \|({\boldsymbol{X}} ^T{\boldsymbol{A}} ^{11}{\boldsymbol{X}} + {\boldsymbol{W}} ^T{\boldsymbol{A}} ^{21}{\boldsymbol{X}} - {\boldsymbol{I}} _{d_0}){\mbox{\boldmath$\beta$}} _0\|^2\\ &+ \sigma^2\operatorname{E} \operatorname{trace} \{{\boldsymbol{A}} ^{11}{\boldsymbol{X}} {\boldsymbol{X}} ^T{\boldsymbol{A}} ^{11} + ({\boldsymbol{A}} ^{21})^T{\boldsymbol{W}} {\boldsymbol{X}} ^T{\boldsymbol{A}} ^{11} + {\boldsymbol{A}} ^{11}{\boldsymbol{X}} {\boldsymbol{W}} ^T{\boldsymbol{A}} ^{21} + ({\boldsymbol{A}} ^{21})^T{\boldsymbol{W}} {\boldsymbol{W}} ^T{\boldsymbol{A}} ^{21}\}.\end{aligned}$$
+
+*where ${\boldsymbol{A}} ^{11} = \{{\boldsymbol{X}} {\boldsymbol{X}} ^T - {\boldsymbol{X}} {\boldsymbol{W}} ^T({\boldsymbol{W}} {\boldsymbol{W}} ^T)^{-1}{\boldsymbol{W}} {\boldsymbol{X}} ^T\}^{-1}$ and ${\boldsymbol{A}} ^{21} = -({\boldsymbol{W}} {\boldsymbol{W}} ^T)^{-1}{\boldsymbol{W}} {\boldsymbol{X}} ^T{\boldsymbol{A}} ^{11}$. If $d_0 < n_0$ and $d_0 \le n < n_0$, the estimator is OLS and the test error is*
+
+$$\begin{aligned}R_{(n)} &= \left\{\begin{array}{ll} \infty, & n \in\{d_0, d_0+1\} \\ \sigma^2\Big(1 +\frac{d_0}{n-d_0-1}\Big), & n \ge d_0+2\end{array}\right. .\end{aligned}$$
+
+*If $n > \max(n_0,d_0)$, the training set is augmented by noise observations, and the estimator is OLS, so the test error is*
+
+$$\begin{aligned}R_{(n)} &= \sigma^2 + \operatorname{E} \|\{({\boldsymbol{X}} ^T{\boldsymbol{X}} + {\boldsymbol{W}} ^T{\boldsymbol{W}} )^{-1}{\boldsymbol{X}} ^T{\boldsymbol{X}} -{\boldsymbol{I}} _{d_0} \} {\mbox{\boldmath$\beta$}} _0\|^2 \\ &\qquad+ \sigma^2\operatorname{E} \operatorname{trace} \{{\boldsymbol{X}} ^T{\boldsymbol{X}} ({\boldsymbol{X}} ^T{\boldsymbol{X}} + {\boldsymbol{W}} ^T{\boldsymbol{W}} )^{-2}\}.\end{aligned}$$
+
+The proof is given in the Supplementary material. As $d=d_0$, there is no decomposition of the test error (2) corresponding to that of (1).
+
+### 3.3 The effect of including noise on the test error
+
+We saw empirically in Figures 3 and 5 and theoretically in Section 3.1 that adding noise to the training data shrinks the estimators to zero as $d$ or $n \rightarrow\infty$. This means that, as shown in Figure 1, the test errors should converge as $d$ or $n \rightarrow\infty$ to the test error of the null model with $d=n=0$. That is, both ends of the test error should equal the same value $\operatorname{E} (y^{'2}) = \|{\mbox{\boldmath$\beta$}} _0\|^2 + \sigma^2$. This has also been observed by Muthukumar et al. (2020) and, in a different setup, by Hastie et al. (2022) but it has not been proved to occur. That these asymptotes hold under sequence I follows immediately from Theorem 3.1. It is much more challenging to prove that they hold under sequence II (because there is no analytic form

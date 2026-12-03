@@ -1,0 +1,39 @@
+GRAPH MINORS, EHRHART THEORY, AND A MONOTONICITY PROPERTY 3
+
+## 2. Preliminaries
+
+### 2.1. Graph notations.
+
+A directed graph (digraph for short) is _weakly connected_ if the undirected graph obtained by forgetting the orientations is connected.
+
+A digraph is _strongly connected_ if there is a directed path from _u_ to _v_, as well as from _v_ to _u_, for any pair of vertices _u_ and _v_.
+
+A _cut_ of a digraph is a set of edges _C_<sup>∗</sup> so that there is a partition \(V_0\sqcup V_1\) of the vertices such that _C_<sup>∗</sup> contains exactly the edges going between _V_<sub>0</sub> and _V_<sub>1</sub>. In this case, we call _V_<sub>0</sub> and _V_<sub>1</sub> the _shores_ of the cut. A cut is _elementary_ if it is minimal for inclusion among cuts, that is, if its shores induce weakly connected subgraphs. The cut is called _directed_ if either each edge points from _V_<sub>0</sub> to _V_<sub>1</sub> or each edge points from _V_<sub>1</sub> to _V_<sub>0</sub>.
+
+An edge that forms a one-element cut is called a _bridge_. A set of edges is called a _directed join_, or _dijoin_ for short, if it contains at least one edge from each directed cut.
+
+A _spanning tree T_ of a digraph _D_ is a subgraph whose underlying undirected graph is a tree that spans all vertices. (In particular, the orientation does not play a role in the definition.) We will identify spanning trees with their edge sets, e.g., write \(e\in T\) if the edge _e_ is in the spanning tree _T_. We denote the set of spanning trees of the digraph _D_ by SpT(_D_).
+
+### 2.2. Definition of the _h_<sup>∗</sup>-polynomial.
+
+Let \(Q\subset\mathbb{R}^n\) be a _d_-dimensional lattice polytope (that is, its vertices are in Z_<sup>n</sup>_). The _h_<sup>∗</sup>_-polynomial_ (also commonly called the _h_<sup>∗</sup>_-vector_) of _Q_ is the polynomial \(\sum_{i=0}^dh_i^*t^i\) defined by Ehrhart’s identity
+
+(2.1) \(\sum_{i=0}^dh_i^*t^i=(1-t)^{d+1}\mathrm{Ehr}_Q(t),\text{where}\mathrm{Ehr}_Q(t)=\sum_{k=0}^\infty|(k\cdot Q)\cap\mathbb{Z}^n|t^k\)
+
+is the so called _Ehrhart series_ of _Q_. We note that \(h_0^*=1\) whenever \(d\ge 0\), i.e., whenever _Q_ is non-empty.
+
+Intuitively, the _h_<sup>∗</sup>-polynomial can be thought of as a refinement of volume. Indeed, _h_<sup>∗</sup>(1) (that is, the sum of the coefficients) is equal to the normalized volume of the polytope, where by normalized we mean that the volume of a _d_-dimensional unimodular simplex is 1.
+
+### 2.3. The extended root polytope.
+
+Here, we gather results on the dimension and facets of extended root polytopes. Before citing these, let us remark that we can make some simplifying assumptions on our digraph.
+
+**Claim 2.1.** _If e is a loop edge, or_ \(e=\overrightarrow{th}\) _and there is at least one more edge_ \(f=\overrightarrow{th}\)_, then_ \(\tilde{\mathcal{Q}}_D=\tilde{\mathcal{Q}}_{D-e}\)_._
+
+_Proof._ If _e_ is a loop then **x**_<sub>e</sub>_=**0**. Hence both if _e_ is a loop and if _e_ has parallel copies, \(\tilde{\mathcal{Q}}_{D-e}\) has the same generators as \(\tilde{\mathcal{Q}}_D\). □
+
+Thus we may assume that _D_ is loopless and does not have any parallel edges. The next statement shows us that we may also suppose that _D_ is weakly connected.
+
+Finally, we give the statement on the dimension of \(\tilde{\mathcal{Q}}_D\), and the description of the facets.
+
+**Proposition 2.2.** [9, 14] _For a weakly connected digraph D, we have_ \(\mathrm{dim}(\tilde{\mathcal{Q}}_D)=|V|-1\)_. More generally_ \(\mathrm{dim}(\tilde{\mathcal{Q}}_D)=|V(D)|-c(D)\)_, where c_(_D_) _is the number of weakly connected components of D._

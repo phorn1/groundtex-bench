@@ -1,0 +1,382 @@
+{
+  "markdown": "out/papers/2405.02310/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 13,
+    "spurious_content": 16,
+    "wrong_text": 5,
+    "wrong_structure": 0,
+    "reading_order": 14,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author list (Paweł Maczuga, Marcin Łoś, Eirik Valseth, etc.) and the numbered affiliations (AGH University, Norwegian University of Life Sciences, etc.) are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page, after 'Despite such an extreme cost, the'. It adds text from the following page: 'project is being considered very seriously...', the sea-level rise figures, the scenario sentences, and the West Antarctic Ice Sheet sentence."
+        }
+      ],
+      "analysis": "The title, abstract and the first part of the Introduction match the page. Two problems. First, the author names and the seven affiliations under the title are missing. Second, the page's last line ends at 'Despite such an extreme cost, the'. The extraction goes on past that point with text that is not on this page: 'project is being considered very seriously...', the sea-level statistics, the scenarios, and the West Antarctic sentence. That text comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page ('The water depth at the dam sites reaches 110 meters ... Despite such an extreme cost, the project is being considered...'). It comes from the previous page. The page begins with 'project is being considered very seriously'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The two body paragraphs after the Section 2 heading are missing: 'The first building block for our simulator is the composition graph grammar model...' and 'The Rivara longest-edge refinement algorithm is summarized in Figure 2...'."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'project is being considered very seriously...'. The extraction starts earlier, with text from the previous page ('The water depth at the dam sites reaches 110 meters... cost of building such a dam...'). The middle of the extraction matches the page: the sea-level paragraph, the scenario paragraph, the tool list and the closing sentences. Citations and section refs are rendered as LaTeX commands, which is acceptable. The section heading is present. The extraction stops after the heading and omits the two body paragraphs under it: 'The first building block for our simulator...' and 'The Rivara longest-edge refinement algorithm is summarized in Figure 2...'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The introductory paragraph at the top of the page is missing: 'The composition graph grammars have been successfully used to model mesh refinements ... differences between the previous model described in [30] and the new model presented in this paper:'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'Summing up, our new model presented in Figure 3-7 is simpler and cheaper to implement than our previous model described in [30].' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'Let us now introduce the new composition graph grammar model for breaking two-dimensional triangular elements without the creation of the hanging nodes.' is missing. The paragraph starts abruptly at 'Figure ... presents an exemplary two-element mesh...'."
+        }
+      ],
+      "analysis": "The page opens with a paragraph that the extraction omits: 'The composition graph grammars have been successfully used... differences between the previous model described in [30] and the new model...'. The bullets follow and match the page, with citations and figure references rendered as LaTeX commands. The paragraph 'Summing up, our new model presented in Figure 3-7 is simpler and cheaper...' is missing. The Rivara paragraph and its bullets are present. The paragraph 'Let us now introduce the new composition graph grammar model for breaking two-dimensional triangular elements without the creation of the hanging nodes.' is truncated: the extraction starts at 'Figure ... presents an exemplary...' and drops the leading sentence. The figure caption and image appear, and the final sentence is present. The figure is placed after the final sentence, but that is a minor float placement.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text from the next page ('unknowns. Multiple surrogates exist that are valid in certain limited cases ... long wave theory.'). Page 4 ends at 'nonlinear nature and multiple'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure (Figure 2 graphic) is placed at the very end of the extraction, after the section text. On the page it sits between the bullet list and the 'Figure 8 presents derivation...' paragraph, so its caption is also detached from it and placed before the heading text."
+        }
+      ],
+      "analysis": "The list items, the caption, the 'Figure 8 presents...' sentence and the section heading match the page. The extraction's last paragraph is cut off wrongly. Page 4 ends mid-sentence at '...due to its nonlinear nature and multiple'. The extraction continues past that with 'unknowns. Multiple surrogates exist... long wave theory.', which is on the next page. The figure image is placed after the section text, but on the page it sits between the list and the 'Figure 8 presents' sentence. Its caption is placed before the image and apart from it. The first sentence of that paragraph also differs slightly: it has no break, but it ends at 'multiple'. Otherwise the text is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the text 'The second building block for our simulations ... due to its nonlinear nature and multiple unknowns.' This is not on page 5. The page's text starts at 'unknowns.' and the earlier text belongs to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'to the following wave equation:'. The page's text stops at 'the SWE can be reduced', and the continuation is on the next page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The body text paragraphs come before the figures and captions in the extraction. On the page, the figures and captions come first and the text follows at the bottom."
+        }
+      ],
+      "analysis": "The page shows three figures (Fig. 3, 4, 5) with captions, followed at the bottom by a text paragraph that begins mid-sentence with 'unknowns. Multiple surrogates exist...' and ends with 'the SWE can be reduced'. The extraction puts the text before the figures, although on the page it comes after them. It also includes text that is not on this page: the opening paragraph ('The second building block...' through '...multiple unknowns.') and the ending 'to the following wave equation:'. This text probably comes from adjacent pages. The captions and the shared content are otherwise correct. The figure graphics are only placeholders, and the equation text inside the figures is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds the sentences 'The approach we use has been studied extensively and appears in, e.g., ... Starting with nonlinear shallow water theory and performing modeling assumptions (see ...), the SWE can be reduced' before 'to the following wave equation:'. This text is not on page 6, which begins with 'to the following wave equation:'."
+        }
+      ],
+      "analysis": "The page shows Figures 6 and 7 at the top, then a paragraph that begins mid-sentence with 'to the following wave equation:', then equations (1)-(4) with their surrounding text. The extraction reproduces the captions, equations and body text accurately. It also adds a sentence that is not on this page: 'The approach we use has been studied extensively and appears in, e.g., [citations]. Starting with nonlinear shallow water theory and performing modeling assumptions (see ...), the SWE can be reduced'. That sentence belongs to the previous page. The page itself starts at 'to the following wave equation:'. The graphics appear as placeholders after the text, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the paragraph with text that is not on this page: 'use the generalized alpha scheme\\cite{generalized_alpha} to perform time stepping. After integration by parts and application of boundary conditions, we can write the equivalent weak formulation ... as:'. The page ends after 'Finite Element method and'."
+        }
+      ],
+      "analysis": "The page has two figures (Figure 8 and Figure 9) with captions, then the heading '4 Numerical scheme'. Below the heading is one line of body text: 'To develop numerical simulations using (4), we discretize in space using the Finite Element method and'. The page ends there. The extraction has both captions, the heading, and that first sentence fragment. It then adds 'use the generalized alpha scheme... After integration by parts ... weak formulation of ... as:', which is not on this page. That text is spurious and probably comes from the next page. The extraction also lists the captions before the images, which is a minor ordering oddity. The figures are shown as placeholders, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The group of three images appears three times, so the extraction has nine image placeholders. The page shows only three. The two extra groups are spurious."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The caption comes before the images in the extraction. On the page it is below them."
+        }
+      ],
+      "analysis": "The page shows one figure made of three stacked images, with the caption 'Figure 10: Generation of the topography of the Earth (1/3) with composition graph grammar expressing the Rivara method.' The extraction includes the caption, but it also repeats the three-image group three times, which gives nine images. Only three are on the page. The caption is also placed before the images, whereas the page shows it below them. That placement is a minor matter. The page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicate graphics (earth.0004 and earth.0005 appear twice). The page has only three images, but the extraction has five placeholders."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The caption is placed before the images in the extraction, but on the page it comes after the three images."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The caption lacks the 'Figure 11:' label that the page shows."
+        }
+      ],
+      "analysis": "The page shows three stacked images followed by the caption 'Figure 11: Generation of the topography of the Earth (2/3) with composition graph grammar expressing the Rivara method.' The extraction puts the caption first, then lists four graphic placeholders: earth.0003, earth.0004, earth.0005, and then earth.0004 and earth.0005 again. The repeated graphics are not on the page, so they are spurious. The caption comes before the images, but the page shows it after them. The 'Figure 11:' label is also missing from the caption, though that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated graphics: earth.0008 and earth.0009 appear twice. The page has only three images, but the extraction has five placeholders."
+        }
+      ],
+      "analysis": "The page shows three stacked images followed by the caption 'Figure 12: Generation of the topography of the Earth (3/3) with composition graph grammar expressing the Rivara method.' and the page number 10. The extraction puts the caption first, which is acceptable for a figure caption. It then lists five image placeholders (earth.0007, 0008, 0009, then 0008 and 0009 again), where the page has only three images. The last two placeholders duplicate images and are spurious. The caption text is accurate, though it lacks the 'Figure 12:' label.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a sentence fragment, 'To develop numerical simulations using (4), we discretize in space using the Finite Element method and', that is not on this page. The page starts at 'use the generalized alpha scheme'."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'use the generalized alpha scheme [27] to perform time stepping.' The extraction instead opens with an extra clause, 'To develop numerical simulations using (4), we discretize in space using the Finite Element method and use...'. That clause is on the previous page, not this one. The remaining text and equations (5)-(13) match the page, including the inconsistent subscripts (α_f, α_m, and the α_2 index on u) that the page itself shows. The LaTeX is raw source with macros and refs, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The bullets 'solver', 'step update' and 'file output' are not on this page. The page ends after the 'assembly' bullet."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The trailing \\includegraphics{terrain-final-water.png} is an image that does not appear on this page."
+        }
+      ],
+      "analysis": "The extraction matches the page text through the 'assembly' bullet. The page ends there, at the bottom of page 12. The extraction adds three more bullets ('solver', 'step update', 'file output'). It also ends with an \\includegraphics of 'terrain-final-water.png'. None of these appear on this page. The only image on the page is the Earth globe at the top, which the extraction handles as a floating caption. The remaining text, headings and equations are faithful. The \\cite and \\ref commands are LaTeX source for citations and references, which is acceptable notation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The bullets \"mesh loading\", \"setup\" and \"assembly\" are not on this page. The page's list starts at \"solver\", so these three are carried over from the previous page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure (image placeholder) is placed at the end of the extraction. On the page it sits between the table and the bullet list, directly after the table caption. Its caption \"Figure 14: 41 minutes after breaking of the NEED.\" is also separated from the image."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The figure references are raw \\ref{fig:...} commands instead of the visible numbers (Figure 29, 30, 31, 32, 29), so the rendered text differs from the page."
+        }
+      ],
+      "analysis": "The table matches the page. Its caption \"Snapshots of the simulation\" is present, and the \"Table 1:\" label is omitted, which is fine. The page shows the figure, with its caption \"Figure 14: 41 minutes after breaking of the NEED.\", between the table and the bullet list. The extraction has three problems. First, it starts the bullet list with \"mesh loading\", \"setup\" and \"assembly\", but this page's list begins at \"solver\". Those three bullets are on the previous page. Second, the image placeholder is placed at the end, after the paragraphs, when it belongs between the table and the bullets. Third, the figure references are unresolved \\ref{...} commands, where the page shows the numbers 29, 30, 31, 32 and 29. This is a minor point.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The two figure images (water-new-2.png, water-new-3.png) appear after the Conclusions section. On the page they come first, each above its caption and before the Conclusions heading."
+        }
+      ],
+      "analysis": "The text matches the page: both captions, the Conclusions heading (the page numbers it 7, and \\section would produce that), and all three paragraphs, which are accurate. The two figure images are placed at the very end, after the Conclusions text. On the page, each figure sits above its caption and both come before the Conclusions section. The captions are in the right order, but the images are displaced.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The two figure images appear after the 'Computer Code Availability' heading. On the page they are above the captions and the Acknowledgements section, so they are misplaced and appear to belong to section 9. The captions are also separated from their images."
+        }
+      ],
+      "analysis": "The page has two figures (17 and 18) with captions, then section 8 Acknowledgements, then the heading of section 9 Computer Code Availability at the bottom. The extraction puts the captions first, with no image placeholders, and then the sections. The captions are reasonable, though the figure numbers are dropped. The extraction places two includegraphics (water-new-4.png and water-new-5.png) after the section 9 heading. On the page, those images are the figures above the Acknowledgements, not content under section 9. This is a reading-order error and spurious placement. Section 9 has no content on the page, so the images there are spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The URLs https://fenicsproject.org/download/archive/ and https://github.com/marcinlos/tsunami-europe are visible on the page but missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues beyond what is on the page. The page ends at 'tsunami-europe-', but the extraction adds 'mesh script developed by Paweł Maczuga and Albert Oliver-Serra. You can access the script... repository:', which belongs to the next page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figures (images) are placed after all the text, while on the page they come first, with each caption below its image. The captions are also listed before the images."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The captions lack the 'Figure 19:' and 'Figure 20:' labels."
+        }
+      ],
+      "analysis": "The page has two figures with captions (Figure 19, Figure 20), followed by text containing three URLs (fenicsproject.org archive, github marcinlos/tsunami-europe), and a final paragraph that ends mid-sentence at the page bottom with 'tsunami-europe-'. The extraction places the captions first, then the text, then the images at the end. The captions lose their 'Figure 19:' and 'Figure 20:' labels, though this could be handled by the caption environment. The extraction omits the URLs (the FEniCS archive URL and the github URL), which are visible on the page. The paragraph about meshes is also cut off differently: it goes on to say 'tsunami-europe-mesh script developed by Paweł Maczuga and Albert Oliver-Serra. You can access the script in the following publicly available repository:', which is NOT on this page (it continues on the next page). That is spurious content. The images appear after the text instead of before, so the order is wrong. LaTeX escapes such as \\L{}o\\'s are acceptable, though odd.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph's opening is not what the page shows. The extraction has 'The meshes used in the NEED dam break simulation have been generated using the tsunami-europe-mesh script', but the page has only the fragment 'mesh script developed by Pawel Maczuga...'. This invents text that is not on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The three GitHub URLs are missing: Tsunami-Europe-mesh, MeshGraphs.jl and TerrainGraphs.jl.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The captions lack the 'Figure 21:' and 'Figure 22:' labels.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure images come at the end of the extraction, after the text and captions. On the page they come first, with each caption below its image.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has two figures (21 and 22) with captions, followed by a paragraph that begins with the fragment 'mesh script developed by...'. The paragraph is followed by three URLs and the sentences between them. The extraction has several differences from the page. Its captions lack the 'Figure 21:' and 'Figure 22:' labels. Both captions are placed before the images instead of after them. The fragment 'mesh script developed by' is missing from the first paragraph, which instead begins with 'The meshes used in the NEED dam break simulation have been generated using the tsunami-europe-mesh script'. That text is not on the page. All three URLs are missing. The sentence 'This library implements...' is on the page, but the extraction places it directly after the missing URLs, which is roughly right. The images come at the end of the extraction, after the text, when they belong at the top of the page. This contradicts the reading order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'References' section heading is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Reference entry [1] is missing: S. Groeskamp, J. Kjellsson, Northern Europe Enclosed: Engineering a Solution to Sea Level Rise, Bulletin of the American Meteorological Society 101(11) (2020) 971-974."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The captions lack the 'Figure 23:' and 'Figure 24:' labels shown on the page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The captions come before their images, but on the page each caption sits below its image."
+        }
+      ],
+      "analysis": "The page shows two figures with captions (Figure 23 and Figure 24), a paragraph about the library, a \"References\" heading, one reference entry, and the page number. The extraction keeps both captions, which are missing their \"Figure N:\" labels, but this is a minor point. It also has the paragraph and the MIT license sentence. It omits the \"References\" heading and the reference entry [1] entirely. The images and captions come before the paragraph, as on the page, though the extraction puts the captions before the figures. That is acceptable. The figures use the same filename twice, which is only a placeholder issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference list entries [2] to [5] (Groeskamp & Kjellsson, Church & White, Levermann et al.) are missing from the extraction."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Both captions are listed before both images. On the page, each caption sits below its own figure (image, caption 25, image, caption 26)."
+        }
+      ],
+      "analysis": "The page has two figures (25 and 26) with captions, followed by a reference list [2]-[5] and the page number 19. The extraction has the two captions and two image placeholders. It leaves out the whole reference list, which is body text. It also puts both captions before both images, so the order is wrong: each caption should follow its image. The 'Figure 25:' and 'Figure 26:' labels are dropped from the captions, but that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The bibliography entries [6], [7] and [8] (DeConto & Pollard; Edwards et al.; Jevrejeva et al.) are on the page but not in the extraction."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Both captions come before both images. On the page, each image comes first and is followed by its own caption (Fig. 27 image, then its caption, then Fig. 28 image, then its caption)."
+        }
+      ],
+      "analysis": "The page has two figures, each followed by a caption (Figures 27 and 28). Below them is a reference list with entries [6], [7] and [8], then the page number 20. The extraction has the two captions and two image placeholders. Its order is caption, caption, image, image, which doesn't match the page, where each image comes before its own caption. It also omits the three references. The 'Figure 27:' and 'Figure 28:' labels are missing from the captions, but that is minor because the caption macro would number them.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Reading order is wrong. Both captions come before both graphics. The page has plot 29, caption 29, plot 30, caption 30."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference list entries are missing. These are [9] Kopp et al., 'Probabilistic 21st and 22nd century sea-level projections...', Earth's Future 2 (2014), and [10] Bars, Drijfhout, de Vries, 'A high-end sea level rise probabilistic projection...', Environmental Research Letters 12 (2017) 044013."
+        }
+      ],
+      "analysis": "The page has Figure 29 (a plot, then its caption), Figure 30 (a plot, then its caption), and a reference list with entries [9] and [10]. The extraction puts both captions first and both graphics afterwards, so the order contradicts the page. It also leaves out the two bibliography entries entirely. The caption wording matches the page. The \\caption markup replaces the 'Figure 29/30' labels, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference list entries [11] Carrier & Harry, [12] Cho, Yoon, and [13] Ryszka et al. (truncated at the page bottom) are missing from the extraction."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Both captions come before both graphics. On the page, each caption sits below its figure, with the figure first. The order should be graphic, caption, graphic, caption."
+        }
+      ],
+      "analysis": "The page has two figures with captions (Figures 31 and 32) and three bibliography entries ([11], [12], [13]), followed by the page number. The extraction has the two captions and two graphics, but the order is captions first and then graphics. That puts the captions ahead of the images they describe. It also leaves out all three references, which are real text on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 23,
+    "extracted": 22,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 22,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

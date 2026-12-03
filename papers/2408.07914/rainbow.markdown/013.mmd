@@ -1,0 +1,35 @@
+**Theorem 3.1.** _ (Breiman and Freedman 1983, Belkin et al. 2019) Suppose that the training_ 
+
+**Theorem 3.2.** 
+
+_set is constructed as in sequence I. If_ \(d<d_{0}\)_, partition_ \({\mbox{\boldmath$\beta$}}_{0}\)_ into the first_ \(d\)_ elements and the_ _remaining_ \(d_{0}-d\)_ elements as_ \({\mbox{\boldmath$\beta$}}_{0}=[{\mbox{\boldmath$\beta$}}_{0}^{(d)T},\tilde{ \mbox{\boldmath$\beta$}}_{0}^{(d)T}]^{T}\)_; if_ \(d\geq d_{0}\)_,_ \({\mbox{\boldmath$\beta$}}_{0}^{(d)}={\mbox{\boldmath$\beta$}}_{0}\)_ and_ \(\tilde{\mbox{\boldmath$\beta$}}_{0}^{(d)}\)\(\tilde{\mbox{\boldmath$\beta$}}_{0}^{(d)}\)_is replaced_ _by zero. Then, for_ \(d\leq n_{0}-2\)_, the estimator is OLS and the test error is_ 
+
+\[R^{(d)} =(\|\tilde{\mbox{\boldmath$\beta$}}_{0}^{(d)}\|^{2}+\sigma^{2}) \Big{(}1+\frac{d}{n_{0}-1-d}\Big{)},\]  
+
+_for_ \(d\in\{n_{0}-1,n_{0},n_{0}+1\}\)_, the test error is infinite, and for_ \(d\geq n_{0}+2\)_, the estimator is_ _minimum norm OLS and the test error is_ 
+
+\[R^{(d)} =(\|\tilde{\mbox{\boldmath$\beta$}}_{0}^{(d)}\|^{2}+\sigma^{2}) \Big{(}1+\frac{n_{0}}{d-1-n_{0}}\Big{)}+\|{\mbox{\boldmath$\beta$}}_{0}^{(d)} \|^{2}\Big{(}1-\frac{n_{0}}{d}\Big{)}.\] (1)  
+
+One insight that is not obvious from the form of Theorem 3.1 is that for \(d>\max(n_{0},d_{0})\),
+ the test error \(R^{(d)}\)in (1) can be written as the sum of \(\sigma^{2}+\operatorname{E}\|\{{\mathbf{X}}^{T}({\mathbf{X}}{\mathbf{X}}^{T}+{ \mathbf{Z}}{\mathbf{Z}}^{T})^{-1}{\mathbf{X}}-{\mathbf{I}}_{d_{0}}\}{\mbox{ \boldmath$\beta$}}_{0}\|^{2}+\sigma^{2}\operatorname{E}\operatorname{trace}\{{ \mathbf{X}}{\mathbf{X}}^{T}({\mathbf{X}}{\mathbf{X}}^{T}+{\mathbf{Z}}{\mathbf{ Z}}^{T})^{-2}\}\), the test error due to the first \(d_{0}\) components of  \(\hat{{\mbox{\boldmath$\beta$}}}^{(d)}\)\(\hat{{\mbox{\boldmath$\beta$}}}^{(d)}\), and
+ \(\operatorname{E}\|{\mathbf{Z}}^{T}({\mathbf{X}}{\mathbf{X}}^{T}+{\mathbf{Z}}{ \mathbf{Z}}^{T})^{-1}{\mathbf{X}}{\mbox{\boldmath$\beta$}}_{0}\|^{2}+\sigma^{2 }\operatorname{E}\operatorname{trace}\{{\mathbf{Z}}({\mathbf{X}}{\mathbf{X}}^{ T}+{\mathbf{Z}}{\mathbf{Z}}^{T})^{-2}\}\), the test error due to the last \(d-d_{0}\) components of  \(\hat{{\mbox{\boldmath$\beta$}}}^{(d)}\)\(\hat{{\mbox{\boldmath$\beta$}}}^{(d)}\), respectively. See the Supplementary material for details. We do not have analytic expressions for these component terms. Nonetheless, they are important because they show that the estimated coefficients of the noise predictors contribute to the test error so these predictors need not be beneficial or even harmless. 
+
+The test error under sequence II is more complicated to work with than that under sequence I because analytic expressions are not available once we augment the data with noise observations ( \(n>n_{0}\)). Nonetheless, we obtain the following theorem. 
+
+_ Suppose the training set is constructed as in sequence II. For_ \(n<\min(n_{0},d_{0})\)_,_ _the estimator is minimum norm OLS and the test error is_ 
+
+\[R_{(n)} =\left\{\begin{array}[]{ll}\|{\mbox{\boldmath$\beta$}}_{0}\|^{2} \Big{(}1-\frac{n}{d_{0}}\Big{)}+\sigma^{2}\Big{(}1+\frac{n}{d_{0}-1-n}\Big{)}, &n\leq d_{0}-2\\ \infty,&n\in\{d_{0}-1,d_{0}\}\end{array}\right..\]  
+
+_If_ \(n_{0}<d_{0}\)_ and_ \(n_{0}\leq n<d_{0}\)_, the estimator is minimum norm OLS so the test error is_ 
+
+\[R_{(n)} =\sigma^{2}+\operatorname{E}\|({\mathbf{X}}^{T}{\mathbf{A}}^{11}{ \mathbf{X}}+{\mathbf{W}}^{T}{\mathbf{A}}^{21}{\mathbf{X}}-{\mathbf{I}}_{d_{0}} ){\mbox{\boldmath$\beta$}}_{0}\|^{2}\] \[+\sigma^{2}\operatorname{E}\operatorname{trace}\{{\mathbf{A}}^{11 }{\mathbf{X}}{\mathbf{X}}^{T}{\mathbf{A}}^{11}+({\mathbf{A}}^{21})^{T}{\mathbf {W}}{\mathbf{X}}^{T}{\mathbf{A}}^{11}+{\mathbf{A}}^{11}{\mathbf{X}}{\mathbf{W} }^{T}{\mathbf{A}}^{21}+({\mathbf{A}}^{21})^{T}{\mathbf{W}}{\mathbf{W}}^{T}{ \mathbf{A}}^{21}\}.\]  
+
+_where_ \({\mathbf{A}}^{11}=\{{\mathbf{X}}{\mathbf{X}}^{T}-{\mathbf{X}}{\mathbf{W}}^{T}( {\mathbf{W}}{\mathbf{W}}^{T})^{-1}{\mathbf{W}}{\mathbf{X}}^{T}\}^{-1}\)_and_ \({\mathbf{A}}^{21}=-({\mathbf{W}}{\mathbf{W}}^{T})^{-1}{\mathbf{W}}{\mathbf{X}} ^{T}{\mathbf{A}}^{11}\)_._ _If_ \(d_{0}<n_{0}\)_ and_ \(d_{0}\leq n<n_{0}\)_, the estimator is OLS and the test error is_ 
+
+\[R_{(n)} =\left\{\begin{array}[]{ll}\infty,&n\in\{d_{0},d_{0}+1\}\\ \sigma^{2}\Big{(}1+\frac{d_{0}}{n-d_{0}-1}\Big{)},&n\geq d_{0}+2\end{array} \right..\]  
+
+_If_ \(n>\max(n_{0},d_{0})\)_, the training set is augmented by noise observations, and the estimator_ _is OLS, so the test error is_ 
+
+\[R_{(n)} =\sigma^{2}+\operatorname{E}\|\{({\mathbf{X}}^{T}{\mathbf{X}}+{ \mathbf{W}}^{T}{\mathbf{W}})^{-1}{\mathbf{X}}^{T}{\mathbf{X}}-{\mathbf{I}}_{d_ {0}}\}{\mbox{\boldmath$\beta$}}_{0}\|^{2}\] \[\qquad+\sigma^{2}\operatorname{E}\operatorname{trace}\{{\mathbf{X }}^{T}{\mathbf{X}}({\mathbf{X}}^{T}{\mathbf{X}}+{\mathbf{W}}^{T}{\mathbf{W}})^ {-2}\}.\] (2)  
+
+The proof is given in the Supplementary material. As \(d=d_{0}\), there is no decomposition of the test error (2) corresponding to that of (1). 

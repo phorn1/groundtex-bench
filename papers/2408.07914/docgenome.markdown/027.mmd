@@ -1,0 +1,12 @@
+The test error in Figure \ref{GWAS_error_plot} shows double descent, reaching its minimum in the over-parameterized regime. The noticeable decrease in test error just after $d=800$ highlights a SNP previously identified as significantly associated with grain length.
+
+\caption{Root mean squared error (RMSE) from regression analysis predicting average grain length in Indica rice using selected genetic markers on chromosome-3. }
+
+\section{Discussion}
+
+Most datasets are assumed to include noise predictors; this is encapsulated in the widely used assumption of sparsity and underlies the use of model selection methods which try to identify the important predictors. Datasets may also include noise observations.  Our study of the effect of including noise predictors and noise observations when fitting linear regression models show that both forms of noise perform shrinkage in a similar way to ridge regression estimators.  We develop the consequences of this shrinkage due to noise to provide simple, intuitive explanations for double descent (in terms of the asymptotes of the test error and the ``condition number anomaly'') and negative ridging (in terms of ``double shrinkage''). These explanations also apply to shrinkage due to measurement error \citep{webb1994functional, bishop1995training, hastie2022surprises}.
+
+Moreover, the fact that double descent occurs both in the overparameterized regime (when fitting noise predictors) and in the underparameterized regime (when fitting noise observations) shows that it is not directly driven by overparameterization (which occurs only in the first case), but rather is driven by the shrinkage (which occurs in both cases) due to fitting noise.  
+
+\includegraphics[width=6cm, height=10cm, keepaspectratio]{applicationGWASplot.png}
+

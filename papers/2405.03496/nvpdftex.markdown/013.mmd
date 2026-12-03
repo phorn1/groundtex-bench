@@ -1,0 +1,43 @@
+The triangular system of PDEs with nonlocal terms (24) can be approximated using an implicit scheme. Once _A_ and _B_ are obtained, approximations of the optimal strategies can be computed by replacing \(\theta\) by \(\check{\theta}\) in Eqs. (21) and (22). We thereby obtain
+
+\(\check{\delta}^{0,1*}(t,z)=\bar{\delta}^{0,1}\big(z,A(t,\bar{\lambda}_{t-})\left(z-2Y_{t-}\right)-B(t,\bar{\lambda}_{t-})\big)\)(25)
+
+and
+
+\(\check{\delta}^{1,0*}(t,z)=\bar{\delta}^{1,0}\big(z,A(t,\bar{\lambda}_{t-})\left(z+2Y_{t-}\right)+B(t,\bar{\lambda}_{t-})\big).\)(26)
+
+## 3.5 Extension to quadratic Hawkes processes
+
+### 3.5.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+Extensions of Hawkes processes have been proposed in the market microstructure literature to model intraday effects such as the Zumbach effect. In particular, [10] introduced what they termed Z-Hawkes, which are low-rank quadratic Hawkes processes. Inspired by this approach, we consider in this section that the price process \((S_t)_{t\in\mathbb{R}_+}\) is a pure jump process,<sup>9</sup> i.e.
+
+\(dS_t=S_t\int_{\eta\in\mathbb{R}}\eta\bar{J}(dt,d\eta)\)
+
+where \(\bar{J}\) is a marked point process with dynamic kernel \(\bar{\lambda}_t\zeta(d\eta)\) where \(\zeta\) is the probability measure of jump sizes in relative value (assumed to be such that \(\int_{\eta\in\mathbb{R}}\eta\zeta(d\eta)=0\)), but where the process \((\bar{\lambda}_t)_{t\in\mathbb{R}_+}\) is now defined by
+
+\(\bar{\lambda}_t=\bar{\lambda}_\infty+h_t+\xi_t^2\)
+
+where
+
+\(dh_t=-\kappa h_tdt+\kappa\mathfrak{n}_H\int_{\eta\in\mathbb{R}}\bar{J}(dt,d\eta),\)<br>
+\(d\xi_t=-\omega\xi_tdt+\sqrt{2\mathfrak{n}_Z\omega}\int_{\eta\in\mathbb{R}}\text{sign}(\eta)\bar{J}(dt,d\eta)\)
+
+with \(\kappa,\omega,\mathfrak{n}_H,\mathfrak{n}_Z>0\) and n_<sub>H</sub>_+n_<sub>Z</sub>\<_1.<sup>10</sup> Introducing as above \(Y_t=(q_t^1-q_0^1)S_t\), we see that
+
+\(dY_t=Y_t\int_{\eta\in\mathbb{R}}\eta\bar{J}(dt,d\eta)+\int_{z\in\mathbb{R}_+^*}z\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right).\)
+
+Subsequently, the triplet \((Y_t,h_t,\xi_t)_{t\in\mathbb{R}_+}\) is Markovian.
+
+The stochastic optimal control problems (2) then write
+
+\(sup_{\left(\delta^{0,1},\delta^{1,0}\right)\in\mathcal{A}}\mathbb{E}\big[\int_0^T\big\{\int_{z\in\mathbb{R}_+^*}\big(z\delta^{0,1}(t,z)\Lambda^{0,1}(z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)\Lambda^{1,0}(z,\delta^{1,0}(t,z))\big)m(dz)\big\}dt\)<br>
+\(-\frac{\gamma}{2}\int_0^T(\bar{\lambda}_\infty+h_t+\xi_t^2)\bar{\eta}^2Y_t^2dt\big],\)(27)
+
+where \(\bar{\eta}=\left(\int_{\eta\in\mathbb{R}}\eta^2\zeta(d\eta)\right)^\frac{1}{2}\).
+
+<sup>9</sup>Here again, we consider zero drift.
+
+<sup>10</sup>This model is an extension of the model of Section 3.4 since we recover it when \(\xi_0=\omega=0\).
+
+13

@@ -1,0 +1,134 @@
+{
+  "markdown": "out/papers/2312.13694/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 11,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifacts leave stray spaces in compound words: 'rule- based' (abstract), 'deep- learning- based' (abstract), 'deep-learning- based' and 'large- scale' (introduction). The page shows 'rule-based', 'deep-learning-based' and 'large-scale'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: title, authors, abstract, introduction left then right column, and footnotes. The content is complete. The only problem is line-break hyphenation artifacts. Words that were hyphenated across line breaks were left with a stray space, for example 'rule- based', 'deep- learning-based', 'large- scale'. 'dataset.Because' matches the page, which also lacks a space there.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The line-break hyphenation of \"text-to-SQL\" left a stray space, giving \"text- to-SQL\". This happens in \"A data entry of text- to-SQL includes...\" and in \"data entry of text- to-SQL and NL2ERM\"."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order: the figure and caption, then the left column, then the right column through the Related Work heading. I checked the numbers (200 databases, 10181 pairs, 24241 databases, 87726 pairs, 160 ER models, 50 sentences, 140/20 split), the citations, the bullet list and the section heading, and they match the page. The one defect is a whitespace artifact. The page breaks \"text-to-SQL\" across a line after the hyphen. The extraction renders it as \"text- to-SQL\", with a stray space, in two places: \"A data entry of text- to-SQL\" and \"between the data entry of text- to-SQL and NL2ERM\".",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text paragraph by paragraph and in reading order. It covers the left column from 'ER-converter...' through the Data Transformation intro. It then covers the right column through the Overview, Input and Output paragraphs, the Transformation of Database into Raw ER Model section and the final 'and add'. The wording matches the page, including the page's 'deep-leaning-based' typo. Headings, bold run-in labels, italic terms and math subscripts are all rendered correctly. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Figure 3 caption has a stray space from the line break: 'many-to- many' should be 'many-to-many'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A stray space from the line-break hyphenation: 'sub- sequence' should be 'sub-sequence'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: figures and captions first, then the left-column text, then the right column. The prose matches the page, including the Schema Linking heading and the italics. Two line-break artifacts remain. In the Figure 3 caption, 'many-to-many' appears as 'many-to- many'. In the schema-linking paragraph, 'sub-sequence' appears as 'sub- sequence'. Neither space belongs in the text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifacts leave a spurious space after the hyphen: \"cross- domain\" (should be \"cross-domain\"), \"state-of-the- art\" (should be \"state-of-the-art\"), and \"entity- entity\" (should be \"entity-entity\")."
+        }
+      ],
+      "analysis": "The extraction covers all the text on the page, in the right order, with correct headings, bullets and figure captions. The figure placement is acceptable. The only problems are stray spaces left where the page breaks a hyphenated word across lines: \"cross- domain\", \"state-of-the- art\" and \"entity- entity\". The page shows these as \"cross-domain\", \"state-of-the-art\" and \"entity-entity\".",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation left a stray space: 'rule- based tool' should be 'rule-based tool'."
+        }
+      ],
+      "analysis": "The table, caption, equation, and all section text match the page in content and reading order. Typos such as 'corresonding' are on the page, so they are not errors. One whitespace artifact: the extraction reads 'rule- based tool' in the Scenario-ER paragraph, where the page has 'rule-based' split across a line break.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphens with a stray space: \"rule- based approaches\", \"rule- based tools\", \"deep- learning-based models\". The page reads \"rule-based\" and \"deep-learning-based\".",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The tables (2, 3, 4) match the page: all values and captions are correct. The section text matches the page, and the reading order is correct. The figure is a placeholder, which is acceptable. The extraction does have leftover line-break hyphens with a stray space: \"rule- based\" (twice in Example Case, once in Limitation) and \"deep- learning-based\" (Conclusion and Limitation). The page shows these as \"rule-based\" and \"deep-learning-based\", broken across lines. The italic rule phrase \"the attributes must belong to the entity in the same sentence\" is italic on the page, and the extraction renders it with underscores, so that is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifacts: a space is inserted after the hyphen in compounds that wrap across lines, e.g. 'entity- relationship', 'Cross- Domain', 'LSTM- CRF', 'Scenario- based', 'Springer- Verlag', 'Auto- Regressive'. The page shows 'entity-relationship', 'Cross-Domain', 'LSTM-CRF', 'Scenario-based', 'Springer-Verlag' and 'Auto-Regressive'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Page ranges split across lines are rendered as '127- 149' and '260- 270' with a stray space. The page shows '127–149' and '260–270' with en dashes."
+        }
+      ],
+      "analysis": "All reference entries are present and in the correct order. The two-column layout is read left column then right column, which is correct. Italics match the page. The extraction has whitespace artifacts where the page breaks words across lines at hyphens. Examples are 'entity- relationship', '127- 149', 'Cross- Domain', 'LSTM- CRF', 'Scenario- based', '260- 270', 'Springer- Verlag' and 'Auto- Regressive'. In the page, 'entity-relationship' is a real hyphenated compound split across a line, and 'Cross-Domain', 'LSTM-CRF', 'Scenario-based', 'Springer-Verlag' and 'Auto-Regressive' are likewise real compounds. The extraction wrongly inserts a space after each hyphen. The page ranges '127–149' and '260–270' use en dashes with the line break after the dash, and the extraction turns them into '127- 149' and '260- 270'. Several other page ranges are also flattened to plain hyphens, for example '39-43'. That is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Stray space after the hyphen in 'entity- relationship' (Yeh et al.). The page has 'entity-relationship', split across lines."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Stray space after the hyphen in 'Text-to- SQL' (Yu et al.). The page has 'Text-to-SQL', split across lines."
+        }
+      ],
+      "analysis": "The extraction covers all six reference entries in the correct order. The text, years, page ranges and italics match the page. Two line-break artifacts remain. 'entity- relationship' has a stray space after the hyphen, where the page has 'entity-relationship' broken across lines. 'Text-to- SQL' has the same problem, where the page has 'Text-to-SQL'. Every other line-break hyphenation was joined correctly.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

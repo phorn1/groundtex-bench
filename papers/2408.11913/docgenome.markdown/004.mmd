@@ -1,0 +1,95 @@
+
+and
+
+
+\begin{equation}
+s = \frac{3k}{h^2} + \frac{\alpha k}{h},
+\label{eq:second_poly_coeff_solv}
+\end{equation}
+
+
+specifying the spline kernel function. We compare in Fig.~\ref{fig:spline_decay} the time course of the edge weight between an exponential (shown in Fig.~\ref{fig:spline_decay}(a)) and spline (shown in Fig.~\ref{fig:spline_decay}(b)) tie-decay network for the same sequence of time-stamped events. The spline tie-decay network realizes a smooth time course of the edge weight, $b_{ij}(t)$, and peaks of the edge weight occurs with some delay after each event. 
+
+We recall that $h$ and $k$ are parameters controlling the shape of $\phi(t)$. The limit $h\to 0$ corresponds to an exponential kernel as follows:
+
+
+
+By direct calculation, we obtain
+
+
+\begin{equation}
+\lim_{h\to 0}\phi(t) = 
+\begin{cases}
+0 & \text{if } t = 0, \\
+ke^{-\alpha t} & \text{if } t\in (0,\infty).
+\end{cases}
+\end{equation}
+
+
+Therefore, $\displaystyle\lim_{h\to 0}\phi(t) = ke^{-\alpha t}$ almost everywhere on $[0,\infty)$.
+
+
+
+The statement trivially holds true with equality when $t \ge h$.
+
+To analyze the case of $t < h$, let us consider
+
+
+\begin{equation}
+g_1(t) \equiv ke^{-\alpha (t-h)} - r t^3 - s t^2.
+\end{equation}
+
+
+We want to show $g_1(t) \ge 0$, $t \in [0, h]$.
+We obtain
+
+
+\begin{equation}
+g'_1(t) = - \alpha k e^{-\alpha (t-h)} - 3rt^2 - 2st
+= - \alpha k e^{-\alpha (t-h)} + 3\left(\frac{\alpha k}{h^2} + \frac{2k}{h^3}\right)t^2 - 2\left( \frac{3k}{h^2} + \frac{\alpha k}{h} \right)t.
+\label{eq:g'_1-original}
+\end{equation}
+
+
+Because $g_1(h) = 0$, it suffices to show that $g'_1(t) < 0$ in $t\in [0, h)$.
+
+By changing the variable to $v \equiv t/h$, we obtain
+
+
+\begin{align}
+(\text{RHS of Eq.~}\eqref{eq:g'_1-original}) &= -\alpha ke^{\alpha h(1-v)} + 3\alpha kv^2 + \frac{6k}{h} v^2 - \frac{6k}{h} v - 2\alpha kv\notag\\
+&=  \alpha k\left[-e^{\alpha h(1-v)} + v^2\right] + \left(2\alpha k + \frac{6k}{h}\right) v (v-1).
+\end{align}
+
+
+Because $\alpha k, 2\alpha k + \frac{6k}{h} > 0$, $v \in [0, 1]$, and $g'_1(h) = 0$, it suffices to show that
+
+
+\begin{equation}
+g_2(v) \equiv - e^{\alpha h(1-v)} + v^2
+\end{equation}
+
+
+is negative in $v \in [0, 1)$. In fact, $g_2(v) < 0$ for $v \in [0, 1)$ because $g_2(1) = 0$ and
+
+
+\begin{equation}
+g'_2(v) = \alpha h e^{\alpha h (1-v)} + 2v > 0.
+\end{equation}
+
+
+Thus, we have shown that $g_1(t) \ge 0$, $t\in [0, h]$.
+
+
+
+Using Proposition~\ref{prop:spline-is-smaller}, we obtain
+
+
+\begin{equation}
+\left\| \phi(t) - ke^{-\alpha(t-h)}\right\|_1 = \int_{0}^h \left[ ke^{-\alpha(t-h)} - \phi(t) \right] dt 
+= \frac{k(e^{\alpha h}-1)}{\alpha} - \frac{\alpha h^2 k}{12} - \frac{hk}{2} = O(h)
+\end{equation}
+
+
+as $h\to 0$.
+

@@ -1,0 +1,87 @@
+{
+  "markdown": "out/papers/2404.00179/groundtex.markdown",
+  "source_pdf": "groundtex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 0,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Abstract' heading above the abstract paragraph is missing, so the abstract is not marked as its own section.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction's title, authors, affiliations, abstract text, introduction, figure caption, and the following paragraph all match the page. The intro paragraph runs continuously across the column break, and the figure and caption are placed after it. That placement is acceptable for a float that interrupts a paragraph. The footnote copyright text is present. The only discrepancy is that the page shows a centered 'Abstract' heading above the abstract, and the extraction omits it. The abstract body appears directly under the affiliations with no heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, left column first and then right. The text matches the page, including the dehyphenated words, the citations, and the 'Related work' heading. The reading order is correct and nothing is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text, column by column. The left column's paragraphs, the Methods heading and the Multi-region transfer learning heading all match. The paragraph that continues into the right column is complete. The Figure 2 caption is present, and the figure is represented by a placeholder. The Model architecture section matches, including the math, the ResNet-50 and ResNet-34 sentence, and the truncated last line. The page's own typos ('but there key differences', 'the number bands') are reproduced faithfully. The figure and caption interrupt the paragraph on the page, and the extraction places them after it, which is allowed. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and the text matches in both columns, in the right reading order. That covers the numbers, the bounding-box coordinates, the license names and the date ranges. The 'Experiments' and 'Datasets' headings are present. 'Instance labels' and 'Satellite data' are run-in paragraph headings on the page, and the extraction renders them as separate #### headings. That is an acceptable way to mark them up. I found no missing or spurious content and no garbled text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The page has two columns. The extraction reads the left column (figure, caption, partition paragraph, Evaluation metrics, F1/accuracy, mean IoU with Eq. 1), then continues into the right column ('the predicted masks with the ground-truth mask pixel-wise.', Precision at 0.95 IoU, Eq. 2, and the Kenya paragraph). That matches the page's reading order. The text matches the page, with no dropped or added sentences and no hyphenation leftovers. Both equations are correct. The omitted equation numbers and the figure placeholder are acceptable. The 'Evaluation metrics' heading is a reasonable subsection heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the table and the text of both columns against the page. Table 1 values, headers and caption match. The Experimental protocol, France, South Africa, Kenya and Baselines paragraphs match the page. The Results heading, the Quantitative results subheading and the final paragraph also match. The sentence 'unsupervised method from as a non-learning baseline' is garbled on the page as well, so it is faithfully reproduced. The column order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has the figure placeholder and caption, the continued results paragraph with the same numbers, and the Qualitative results, Discussion and Conclusion sections. Reading order is correct and I found no missing, spurious or garbled text. The headings are marked up at plausible levels.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction against the page image row by row. The table structure matches: the Border and Interior column groups, the three region groups, and the sub-header rows for each experimental setting. The numeric values I checked match the image. The bold markings match too, including the all-bold rows, the partial bold in the South Africa and Kenya rows, and the single bold F1 for France PS fine-tune ResNet-101. The footnote markers, the em-dashes, and the odd '—-' in the Kenya Canny row are all present. The caption is complete. The gray shading is omitted, which is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the page and the extraction entry by entry. The page has the Acknowledgments paragraph, the References heading, and 24 reference entries across two columns. The extraction has all of them in the correct order: the left column from Aung to Meyer, then the right column from Nakalembe to Yosinski. Author lists, years, titles, venues, volume and page numbers, and DOIs/identifiers (111253, 111741, 2201.04771, 3459) match the page. Line-break hyphens are correctly rejoined. The only difference is that 'Acknowledgments.' is a run-in bold-style lead-in on the page, and the extraction makes it a separate heading. That is a minor formatting choice and not a content error.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 8,
+    "flagged": 1,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

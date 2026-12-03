@@ -1,0 +1,61 @@
+How serious is this problem?  To illustrate this, we report a brief computational experiment involving spectral clustering \citep{rohe2011spectral}, a popular and relatively fast community detection method.
+We generated networks from the SBM with $(n,K)= (100000, 20)$ and $(150000, 30)$.
+In Table \ref{memcomp}, we report three aspects of the computational cost from this study: 
+(i) data storage size, 
+(ii) the memory requirement (given by \textit{peakRAM}) for creating/ accessing the intermediate matrices involved in spectral clustering, and 
+(iii) the runtime of the algorithm.
+We observe that, even for such moderately sized networks, the memory requirement is well over the 8000 Mb RAM of a typical laptop and the runtime is as high as 20-40 minutes.
+Note that spectral clustering is one of the fastest community detection algorithms \citep{mukherjee2021two, wang2021fast}, especially with our implementation in R using fast spectral algorithms from the package \textit{irlba}.
+Other community detection algorithms, e.g., likelihood-based methods, are likely to fare much worse.
+
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+   $n$ & $K$ & storage size (Mb.) & memory requirement (Mb.) & runtime (seconds)\\
+  \hline
+100000 & 20 & 120.0 & 9232.5 & 1126.7\\ 
+   150000 & 30 & 270.0 & 20934.5 & 2439.0 \\
+   \hline
+\end{tabular}
+
+\caption{Computational cost of spectral clustering, with units in parentheses, on a server with Intel Xeon(R) E5-4627 v3 processors.
+The R functions \textit{irlba} and \textit{peakRAM} were used to implement spectral clustering and to compute the memory requirement, respectively.}
+
+Classical strategies such as {subsampling} 
+\citep{ma2015statistical,politis1999subsampling}
+and 
+
+
+
+\citep{kleiner2014scalable,jordan2019communication},
+that have worked well in other areas of massive data inference,
+unfortunately do not work for
+networks due to two reasons.
+First, each node has its own parameter, which rules out subsampling
+since each node must be included. 
+For example, 
+Consider the RDPG model, where $P = XX^T$ and the $i^{th}$ row of $X_{n \times d}$ represents the latent position of the $i^{th}$ node \citep{young2007random}.
+if the $i^{th}$ node is not in the subsample, then the subsample carries no information about the $i^{th}$ row of $X$, making it impossible to estimate $X$.
+Second, the model parameters are not identifiable due to invariance properties, e.g., under the RDPG model, $P = XX^T = (XQ)(XQ)^T$ for any orthogonal matrix $Q_{d \times d}$, which means $X$ and $XQ$ are invariant.
+Therefore, results from disjoint data subsets cannot be aggregated, and divide-and-conquer does not work.
+To see this, suppose we partition 
+$X = \begin{pmatrix}
+    X_1\\X_2
+\end{pmatrix}$ and 
+$P = XX^T = 
+\begin{pmatrix}
+    X_1X_1^T \; X_1X_2^T \\
+    X_2X_1^T \; X_2X_2^T
+\end{pmatrix}$,
+and 
+estimate $X_1$ and $X_2$ separately.
+Due to invariance, we end up with estimates of $X_1Q_1$ and $X_2Q_2$, where $Q_1$ and $Q_2$ could be any $d\times d$ orthogonal matrices.
+Since $X_1Q_1 (X_2Q_2)^T \neq X_1 X_2^T$ in general, combining the estimates does not provide a valid estimate of the top-right quadrant of $P$.
+Therefore, we need new ideas for carrying out statistical inference tasks on large-scale networks.
+
+As another example, consider a large-scale network with a million nodes belonging to 10 communities (or latent groups), and suppose we are interested in estimating the community membership of each node by using spectral clustering.
+Suppose we partition this network into 20 subnetworks (each with $m=50,000$ nodes) and carry out spectral clustering on each subnetwork, in parallel.
+For each subnetwork, we have now estimated the community membership for the nodes in that subnetwork.
+However, this does not accomplish our goal of estimating the community membership of all nodes in the original network.
+This is because community detection has an intrinsic non-identifiability issue \cite{rohe2011spectral,senguptapabm} for community labels.
+The first community in subnetwork 1 could correspond to any of the $10$ communities in subnetwork 2, and similarly for the other subnetworks.
+This means that there are $10!$ possible combinations to aggregate the community memberships across the first two subnetworks, and there is no way to know which combination is correct.

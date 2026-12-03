@@ -1,0 +1,23 @@
+where $H^{0,1}$ and $H^{1,0}$ are defined as above.
+
+Using the same ideas as in [20] and with the same notations as above, we find that the markups that maximize our modified objective function are
+
+$$\begin{aligned}\delta^{0,1*}(t,z) = \bar\delta^{0,1} \left(z, \frac{\theta(t,Y_{t-}, \bar\lambda_{t-}) - \theta(t,Y_{t-}-z, \bar\lambda_{t-}) }{z} \right)\end{aligned}$$
+
+and
+
+$$\begin{aligned}\delta^{1,0*}(t,z) = \bar\delta^{1,0} \left(z, \frac{\theta(t,Y_{t-}, \bar\lambda_{t-}) - \theta(t,Y_{t-}+z, \bar\lambda_{t-}) }{z} \right).\end{aligned}$$
+
+#### 3.4.2 Discussion and numerical methods
+
+Under the Hawkes dynamics specified for the price, computing the optimal markups primarily requires solving a partial integro-differential equation – here (20) – to derive the value function $\theta$. This function depends on time and two state variables: the spread to Hodl $y$ and the intensity $\bar\lambda$. Subsequently, one can substitute the current values of $y$ and $\bar\lambda$ into Eqs. (21) and (22) to determine the optimal markups. It is important to note that there are two different approaches for determining the current value of $\bar\lambda$. The first approach starts with an initial value $\bar\lambda_0$ (whose influence diminishes over time) and treats $\bar\lambda$ as an observable variable that evolves in real-time with market dynamics. The second approach uses statistical methods to estimate the current value of $\bar\lambda$ based on recent historical price data. In this scenario, $\bar\lambda$ is not treated as an observable variable, but rather similarly to how instantaneous volatility was treated in the case of stochastic volatility models.
+
+It is possible to approximate $\theta$ numerically and subsequently make a market making strategy rely on the resolution of Eq. (20). However, to reduce the dimensionality of equations by $1$, one can again use the quadratic Hamiltonian approximation technique, although it leads to more complex equations than in the case of stochastic volatility models because of the nonlocal term in $\bar\lambda$. Let us indeed define $\check\theta$ as the approximation of $\theta$ associated with the functions
+
+$$\check{H}^{0,1}: (z,p) \mapsto\alpha^{0,1}_0(z) + \alpha^{0,1}_1(z) p + \frac12 \alpha^{0,1}_2(z) p^2 \quad\textrm{and} \quad\check{H}^{1,0}: (z,p) \mapsto\alpha^{1,0}_0(z) + \alpha^{1,0}_1(z) p + \frac12 \alpha^{1,0}_2(z) p^2.$$
+
+$\check\theta$ solves
+
+$$\begin{cases} \!&0 = \partial_t \check\theta(t,y, {\bar\lambda}) - \frac{\gamma}{2} {\bar\lambda} {\bar\eta}^2 y^2 -\beta({\bar\lambda} - {\bar\lambda}_\infty)\partial_{\bar\lambda} \check\theta(t,y, {\bar\lambda})+ {\bar\lambda} \int_{\eta\in\mathbb R}(\check\theta(t,y(1+\eta), {\bar\lambda} + \beta\frak{n}) - \check\theta(t,y, {\bar\lambda})) \zeta(d\eta) \\ \!& \qquad+ \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda^{0,1}\phi^{0,1}(z) \check H^{0,1} \left(z,\frac{\check\theta(t,y, {\bar\lambda}) - \check\theta(t,y- z, {\bar\lambda}) }{z}\right) + z\lambda^{1,0}\phi^{1,0}(z) \check H^{1,0} \left(z,\frac{\check\theta(t,y, {\bar\lambda}) - \check\theta(t,y+z, {\bar\lambda}) }{z}\right) \right)m(dz),\\ \!&\check\theta(T,y, {\bar\lambda}) = 0. \end{cases}$$
+
+As above, Eq. (23) has a solution of the form $\check\theta(t,y, {\bar\lambda}) = - A(t, {\bar\lambda})y^2 - B(t, {\bar\lambda})y - C(t, {\bar\lambda})$, where $(t,{\bar\lambda}) \mapsto A(t,{\bar\lambda}) \in\mathbb R$, $(t,{\bar\lambda}) \mapsto B(t,{\bar\lambda}) \in\mathbb R$ and $(t,{\bar\lambda}) \mapsto C(t,{\bar\lambda}) \in\mathbb R$ solve a system of PDEs, but this time with nonlocal

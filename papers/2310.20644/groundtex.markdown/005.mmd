@@ -1,0 +1,31 @@
+**Definition 1** (Sub-level sets and sequence of graphs). *Let $f$ be a function from the vertices $V$ of a graph $G$ to $\mathbb{R}$, and fix $a \in\mathbb{R}$. The* sublevel set $G_a:= f^{-1}((-\infty, a])$ *is the sub-graph consisting of the set $V_{a}$ of vertices $v$ with $f(v) \leq a$ and the set of edges $E_{a}$ between any pair of neighbouring vertices that are both in $V_{a}$. Note that for any*
+
+$$a \leq b \in\mathbb{R}$$
+
+*we have*
+
+$$f^{-1}((-\infty, a]) \subseteq f^{-1}((-\infty, b]),$$
+
+*and the sub-level sets form a sequence of nested graphs*.
+
+### 2.2 Persistence Diagrams
+
+Given a nested sequence of graphs $G_0 \subseteq G_1 \subseteq\ldots\subseteq G_{\alpha}$ (in general $G_\alpha= G$ the full graph), we can track the changes in the connected components of the graphs as the filtering parameter varies. Consider some $G_{\beta}$, and let $C_{\beta}:=\left\{\left[v_j\right]^{\beta} \right\}_{j=1}^{n_i}$ be the set of connected components in $G_{\beta}$. For each connected component of $G_{\beta}$ we choose a canonical representative vertex, namely the vertex with the lowest function value. We say that a connected component $\left[ v_j \right]$ is *born* at time $\beta$ if there is no vertex $v_k$ in the connected component $\left[v_j\right]$ such that $v_k$ is in $C_{\beta- 1}$. We say $\left[ v_j \right]$ *dies* in $\gamma$ if in $G_{\gamma}$, $[v_j]$ becomes a path connected to a component born before $v_j$. For any pair $\beta\leq\gamma$ we obtain a map $\mathfrak{A}_{\beta}^{\gamma}: C_{\beta} \rightarrow C_{\gamma}$, which is induced by the inclusion $\iota_{\beta}^{\gamma}: G_{\beta} \rightarrow G_{\gamma}$.
+
+**Remark 1**. The map $\mathfrak{A}_{\beta}^{\gamma}: C_{\beta} \rightarrow C_{\gamma}$is obtained from the inclusion $\iota_{\beta}^{\gamma}: G_{\beta} \rightarrow G_{\gamma}$ by
+
+$$\begin{aligned}\mathfrak{A}_{\beta}^{\gamma}\left( \left[ v \right] \right) := \left[ \iota_{\beta}^{\gamma}(v) \right],\end{aligned}$$
+
+which is a well-defined map.
+
+The births and deaths of the connected components can be visualised in a *persistence diagram*.
+
+**Definition 2** (dimension $0$ Persistence Diagram). *Let $f$ be a function from a graph $G$ to $\mathbb{R}$, and let $\mathfrak{G} = \{G_a\}_{a \in\mathbb{R}}$. Let $C = \bigcup_{a \in\mathbb{R}} C_a$ be the set of connected components across the sequence of graphs $\mathfrak{G}$. The* dimension $)$persistence diagram, $\mathfrak{D}(\mathfrak{G})$ *of $\mathfrak{G}$ is the multi-set of points $(b_j,d_j) \in\mathbb{R}^2$, where $b_j$ is the birth time of $[v_j] \in C$, and $d_j$ its death time. A point with $d_j = \infty$ is called an* essential point, *and the corresponding equivalence class an* essential class.
+
+**Remark 2**. Here, we have only defined the persistence diagram in dimension $0$. It can defined analogously for in dimension $n$ be replacing connected components with $n$-cycles.
+
+We can also define these filtrations and persistence diagrams algebraically, including persistence modules, as in [20].
+
+### 2.3 Illustration on a simple cell contour
+
+The *input contour* $C$ (see Figure 2A), with the centre of the nucleus marked, forms a graph. Using the centre as a reference point, we construct a *radial distance function* to the graph as follows: for vertices, we use the standard Euclidean distance to the centre of the nucleus, and for edges, we take the maximum of the distances of their two endpoints. Vertices and edges whose radial distances are below a certain threshold (or ‘time step’), form a sub-graph of $C$ (Figure 2B). The *persistence diagram* (Figure 2D),

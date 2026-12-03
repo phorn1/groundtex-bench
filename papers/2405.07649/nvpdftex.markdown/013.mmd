@@ -1,0 +1,27 @@
+Hence, the discriminant of the above quadratic must always be non-positive. Let’s analyze the discriminant:
+
+\(\Delta=\left(\sum_{P_4}u_{1i}-\sum_{P_2}u_{1i}\right)^2-4\left(\frac{|P_2|+|P_4|}{4}\right)\)
+
+Or,
+
+\(\Delta=\left(\sum_{P_4}u_{1i}-\sum_{P_2}u_{1i}\right)^2-|P_2|-|P_4|\)
+
+Since
+
+\(max\left(\sum_{P_4}u_{1i}-\sum_{P_2}u_{1i}\right)=\sqrt{|P_2|+|P_4|}\)<br>
+\(\Delta\le 0\forall\mathbf{u}_\mathbf{1}\)
+
+Thus, when given a **u<sub>1</sub>** vector, the corresponding possible **u<sub>2</sub>** vector can be found. Only 2 of these can exist for a given (**u<sub>1</sub>** vector, column vector of **X<sub>1</sub>**) pair and only one can exist upto sign. Now, with respect to the ground truth column vector **X<sub>1</sub>**, which contains say _k_ ones, we want to find how many other **u<sub>2</sub>**, **X<sub>2</sub>** pairs can give the same column vector in **Y**, upto sign. From 15, we conclude that for a given **u<sub>1</sub>** vector, the **u<sub>2</sub>** vector depends on \(|P_4|\) (or equivalently \(|P_2|\)) only. This number can vary from 0 to at most _k_. _k_ must be less than or equal to \(\frac{n}{2}\), since at most half the entries can be of the same kind whilst still ensuring \(|P_2|=|P_4|\). Thus, the total number of **H**_,_**X** pairs that can give the same **Y** from the first column is at most _k_=_O_(_n_) (subject to sign and permutation). However, we argue that this does not affect the number of columns needed to recover the ground truth **u** vector.<br>
+To do so, we now consider the second column. We need to check if the same **u<sub>2</sub>** vector obtained from the first column can satisfy the equations corresponding to the second column. Note that there is a conflict iff a **u<sub>2</sub>** vector generated from the second column is exactly the same as that generated from the first column. This is because, when we solve the equations to find the ground truth **u<sub>1</sub>** vector, the result is exactly the same from both columns, since this is how the matrix **Y** was generated. There is no variation even in permutation or sign. Thus, we check if this is possible. Assume that the **u<sub>2</sub>** vector generated from the second column is the same as that generated from the first column. This implies that both _c_<sub>1</sub> and _c_<sub>2</sub> are the same.
+
+Consider the lemma 2.
+
+Using 11 and 12, the equations in lemma 2 are equal to:
+
+\(u_{1i}=u_{2i}\frac{c_1}{c_2}i\in P_1\cup P_3\)<br>
+\(u_{1i}=\frac{1}{2(c_1-c_{s1})}+u_{2i}\frac{c_1}{c_2}i\in P_2\)<br>
+\(u_{1i}=-\frac{1}{2(c_1-c_{s1})}+u_{2i}\frac{c_1}{c_2}i\in P_4\)
+
+Note that since **u<sub>1</sub>** is the same, _c_<sub>1</sub> is the same in the equations above as that from the first column. Thus, if **u<sub>2</sub>** has to be the same , then _c_<sub>1</sub>-_c_<sub>_s_1</sub> must be the same for the ground **u<sub>1</sub>** vector generated from the first column. Thus, _c_<sub>_s_1</sub> must also be the same. Not only this, but \(|P_2|\) and \(|P_4|\) must be the same because there is a one-to-one relationship between the known ground truth **u<sub>1</sub>** vector and the **u<sub>2</sub>** vector generated from any column. If \(|P_2|\) is different, the number of entries which are calculated using the above equation for \(i\in P_2\) will change. Thus, the **u<sub>2</sub>** vector generated will be different. The only way it won’t change is if \(\frac{1}{c_1-c_{s1}}\) is
+
+13

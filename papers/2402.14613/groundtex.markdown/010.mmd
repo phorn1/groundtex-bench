@@ -1,0 +1,37 @@
+**Lemma 3.1**. *Let $m,n>1$, $~k\geq1$, $\beta\in\mathcal{F} _q(n)$ and $\phi\in\mathbb{F} _q[X,Y]$ have a representation*
+
+$$\phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y).$$
+
+*Further, let $\{v_s(\beta) \mid s=1,\dots,r\}$ be linearly independent over $\mathbb{F} _{q^m}$ and $\alpha\in\mathcal{F} _q(m)$. Then $\phi(\alpha^{q^k},\beta) = \phi(\alpha,\beta)$ if and only if $u_s(\alpha) \in\mathbb{F} _{q^k}$ for every* $s = 1,\dots,r$.
+
+*Proof*. Assuming that $\phi(\alpha^{q^k},\beta) = \phi(\alpha,\beta)$, simple calculation shows
+
+$$\begin{aligned}0 &= \phi(\alpha^{q^k},\beta) - \phi(\alpha,\beta)\\ &= \sum_{s=1}^r \left(u_s(\alpha)-u_s(\alpha^{q^k})\right) v_s(\beta)\\ &= \sum_{s=1}^r \left(u_s(\alpha)-u_s(\alpha)^{q^k}\right) v_s(\beta),\end{aligned}$$
+
+where we use that $u_s\in\mathbb{F} _q[X]$ and hence $u_s(\alpha) \in\mathbb{F} _{q^m}$. Because of the linear independence of the elements $v_s(\beta)$ over $\mathbb{F} _{q^m}$, we must have $u_s(\alpha) = u_s(\alpha)^{q^k}$ for all $s = 1,\dots,r$. The converse is obvious.
+
+**Lemma 3.2**. *Let $m,n>1$ and $\phi\in\mathbb{F} _q[X,Y]$ have a representation*
+
+$$\phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y).$$
+
+*Further, let $\beta\in\mathcal{F} _q(n)$ such that $\{v_s(\beta) \mid s=1,\dots,r\}$ are linearly independent over $\mathbb{F} _{q^m}$ and $\alpha\in\mathcal{F} _q(m)$. Then the implication*
+
+$$\phi(\alpha,\beta) = \phi(\alpha^{q^k},\beta)\implies\alpha= \alpha^{q^k}$$
+
+*holds for every $k\in\mathbb{Z} $ if and only if* $\mathbb{F} _q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)) = \mathbb{F} _{q^m}$.
+
+*Proof*. Assume that Eq. (3.4) holds. Let $k\in\mathbb{N} $ such that $\mathbb{F} _q(u_1(\alpha),\dots,u_r(\alpha)) = \mathbb{F} _{q^k}$. We claim that $k = m$. Note that, by construction, $\mathbb{F} _{q^k}$ is a subfield of $\mathbb{F} _{q^m}$. Therefore, we have $k \leqslant m$. For $\beta\in\mathcal{F} _q(n)$ the following equation holds:
+
+$$\begin{aligned}\phi(\alpha,\beta)-\phi(\alpha^{q^k},\beta) &= \sum_{s=1}^r\left(u_s(\alpha)-u_s(\alpha^{q^k})\right)v_s(\beta) \\ &= \sum_{s=1}^r\left(u_s(\alpha)-u_s(\alpha)^{q^k}\right)v_s(\beta)\\ &= 0,\end{aligned}$$
+
+where we use that $u_s\in\mathbb{F} _q[X]$ and $u_s(\alpha)\in\mathbb{F} _{q^k}$. From Eq. (3.4) it follows that $\alpha= \alpha^{q^k}$. This implies $m\mid k$ because $\alpha\in\mathcal{F} _q(m)$. Together with $k\leqslant m$ we arrive at $k = m$.
+
+To prove the converse, take $k\in\mathbb{Z} $ such that $\phi(\alpha,\beta) = \phi(\alpha^{q^k},\beta)$. Without loss of generality we may assume $k>0$. From Lemma 3.1 it follows that
+
+$$u_s(\alpha) = u_s(\alpha)^{q^k} \text{ for all } s = 1,\dots,r.$$
+
+Therefore, $u_s(\alpha)\in\mathbb{F} _{q^k}$ for all indices $s$. Now the assumption implies
+
+$$\mathbb{F} _{q^m} = \mathbb{F} _q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)) \subseteq\mathbb{F} _{q^k}.$$
+
+In particular, $\mathbb{F} _{q^m}$ is a subfield of $\mathbb{F} _{q^k}$, so $m\mid k$. Since $\alpha\in\mathcal{F} _q(m)$, we arrive at $\alpha= \alpha^{q^k}$.

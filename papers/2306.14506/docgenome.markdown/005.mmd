@@ -1,0 +1,63 @@
+(b) Suppose that $\ES_\alpha(X)>0$ and take any $\varepsilon\in(0,\ES_\alpha(X))$. Note that, for every $m\in\N$, we have $X_{m,n}+\varepsilon\downarrow \min\{X,m\}+\varepsilon$, which implies $\ES_\alpha(X_{m,n}+\varepsilon)\to\ES_\alpha(\min\{X,m\}+\varepsilon)$ by Proposition~\ref{prop:ES}(d). In particular, for every $m\in\N$ with $m\ge k$, we have $\ES_\alpha(X_{m,n}+\varepsilon)\to\ES_\alpha(X+\varepsilon)>0$ by cash invariance of $\ES_\alpha$. Hence, we can take $m,n\in\N$ large enough to obtain both $\ES_\alpha(X_{m,n}+\varepsilon)>0$ and $\E_\probp(|X-X_{m,n}|)<\alpha\varepsilon$. By (b) in Step 2, we find $\probq\in\cP_\alpha$ such that $\E_\probq(X_{m,n}+\varepsilon)<0$. It remains to observe that
+
+
+\[
+\E_\probq(X) \le \E_\probq(|X-X_{m,n}|)+\E_\probq(X_{m,n}) \le \frac{1}{\alpha}\E_\probp(|X-X_{m,n}|)-\varepsilon < 0.\qedhere
+\]
+
+ The preceding result delivers at once the desired representation of Expected Shortfall.
+
+
+Let $\alpha\in(0,1)$. For every $X \in L^1$ the following representation holds:
+
+
+\begin{equation}
+\label{eq:theo: dual representation}
+\ES_{\alpha} (X) = \sup_{\Q \in \cP_\alpha} \E_\probq\left(-X\right).
+\end{equation}
+
+
+In particular, $\ES_\alpha$ is subadditive, i.e., for all $X,Y\in L^1$,
+
+
+\[
+\ES_\alpha(X+Y) \le \ES_\alpha(X)+\ES_\alpha(Y).
+\]
+
+
+Let $X\in L^1$. For $m \in \R$, by cash invariance of $\ES_\alpha$ and Proposition~\ref{prop: key inequality}(a) and (b),
+
+
+\begin{align*}
+\ES_\alpha(X) \leq  m&\;\; \Rightarrow \;\; \ \ES_\alpha(X+m) \leq 0 \;\; \Rightarrow \;\;
+\inf_{\probq \in \cP_\alpha}\E_\probq(X+m)\ge0
+\;\; \Rightarrow \;\;
+\sup_{\probq \in \cP_\alpha}\E_\probq(-X )\leq m, \\
+\ES_\alpha(X) > m&\;\; \Rightarrow \;\; \ \ES_\alpha(X+m) > 0 \;\; \Rightarrow \;\;
+\inf_{\probq \in \cP_\alpha}\E_\probq(X+m) < 0
+\;\; \Rightarrow \;\;
+\sup_{\probq \in \cP_\alpha}\E_\probq(-X )>m.
+\end{align*}
+
+
+Combining the inequalities above yields \eqref{eq:theo: dual representation}. Finally, subadditivity follows directly from the the right-hand side of \eqref{eq:theo: dual representation} and subadditivity of the supremum.
+
+
+We have opted to divide the proof of Proposition \ref{prop: key inequality} into three steps to enhance versatility. If the interest is only on the dual representation of Expected Shortfall on a finite probability space or on a general probability space for bounded random variables, then one has to read only up to the end of  Step 1 or Step 2, respectively. The proof of Theorem \ref{theo: dual representation} is identical in these cases.
+
+
+\section{Some properties of quantile functions}
+
+Fix a probability space $(\Omega,\cF,\probp)$. For a random variable $X\in L^1$ we define the cumulative probability at $x\in\R$ by $F_X(x):=\probp(X\le x)$ and the upper quantile at level $\alpha\in(0,1)$ by
+
+
+\[
+q^+_\alpha(X) := \inf\{x\in\R \,; \ F_X(x)>\alpha\}.
+\]
+
+
+For a sequence $(X_n)\subset L^1$ we write $X_n\downarrow X$ whenever $X_n\ge X_{n+1}$ for every $n\in\N$ and $X_n\to X$ $\probp$-a.s.. Moreover, we set $X^+:=\max\{X,0\}$ and $X^-:=\max\{-X,0\}$. The next lemma collects some basic properties of quantile functions. We include a proof for completeness.
+
+
+For all $X\in L^1$ and $\alpha\in(0,1)$ the following statements hold:
+

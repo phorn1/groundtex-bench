@@ -1,0 +1,42 @@
+\section{Preliminaries}
+
+$\N=\{1,2,\dots\}$, $\R$ denotes the real numbers and $\R_+=[0,\infty)$. Whenever relevant, for $T\in \N$, a vector $x\in \R^T$ is assumed to be column vector and its transpose $x^{\trans}$ a row vector. For $x=(x_1,\dots,x_T)^{\trans}\in \R^T$, ${\Vert x \Vert}^2=x^{\trans}x$ and we let $x_{\leq t}=(x_1,\dots,x_t)^{\trans}$ and $x_{> t}=(x_{t+1},\dots,x_T)^{\trans}$.  
+For $d\in\N$ and a Borel set $A\in\calB(\R^d)$, $\calP(A)$ denotes the set of probability measures on $A$. For $\mu\in\calP(A)$, $\supp(\mu)$ denotes its support. 
+We consider a probability space $(\Omega,\calF,\P)$. 
+For a $\sigma$-algebra $\calF_t\subset \calF$, $L^0(\calF_t,\P)$ denotes the vector space of all real-valued $\calF_t$-measurable random variables, and for $p\in (0,\infty)$, $L^p(\calF_t,\P)$ denotes the subset $\{Y\in L^0(\calF_t,\P):\E[|Y|^p]<\infty\}$.  
+
+For an $\R^d$-valued random variable $Y$ we let $\calL(Y)$ denote its distribution, i.e.~the induced probability measure $\P(Y\in \cdot)$ on $\R^d$. Given $\sigma$-algebras $\calF_t\subset \calF$ and a random variable $Y$, a regular conditional distribution $Q_{\calF_t,Y}$ is a version of $\P(Y\in \cdot\mid \calF_t)$ which forms a probability kernel from $(\Omega,\calF_t)$ to $(\R^d,\calB(\R^d))$.  
+If $\calF_t=\sigma(Z)$ for an $\R^{d'}$-valued random variable $Z$, then $Q_{\calF_t,Y}$ is an $\calF_t$-measurable random measure $\omega\mapsto\kappa(Z(\omega),\cdot)$ on $\R^d$, where $\kappa$ is a probability kernel from $(\R^{d'},\calB(\R^{d'}))$ to $(\R^d,\calB(\R^d))$, see Theorem 6.3 in Kallenberg \cite{Kallenberg-02}. The notation $\calL(Y\mid Z=z)$ means $\kappa(z,\cdot)$. In particular, $z\mapsto\calL(Y\mid Z=z)$ is well defined on $\supp(\calL(Z))$.   
+
+We define the conditional $p$-quantile of $Y\in L^0(\calF,\P)$ given $\calF_t$ as the random variable $F_{Y\mid \calF_t}^{-1}(p)$ given by  
+
+
+\begin{align*}
+\omega\mapsto \min\{m\in \R:Q_{\calF_t,Y}(\omega,(-\infty,m])\geq p\}. 
+\end{align*}
+
+
+If $Q_{\calF_t,Y}(\omega,\cdot)=\kappa(Z(\omega),\cdot)$, then $F_{Y\mid Z=z}^{-1}(p)$ means $\min\{m\in \R:\kappa(z,(-\infty,m])\geq p\}$ and is well defined on $\supp(\calL(Z))$. 
+Similar to ordinary quantiles, the conditional quantiles have the property $F_{aY+b\,\mid \calF_t}^{-1}(p)=aF_{Y\mid \calF_t}^{-1}(p)+b$ if $a\in\R_+$ and $b\in L^0(\calF_t,\P)$ (in particular if $b\in\R$).  
+Monetary conditional risk measures appear naturally for multi-period valuations, see e.g.~Chapter 11 in F\"ollmer and Schied \cite{foell2016}.  
+The risk measures Value-at-Risk and Average Value-at-Risk, conditional on $\calF_t$ and for $u\in (0,1)$, are given by 
+
+
+\begin{align*}
+\VaR_{u}(Y\mid \calF_t)&=F_{-Y\mid \calF_t}^{-1}(1-u), \\
+\AVaR_{u}(Y\mid \calF_t)&=\frac{1}{u}\int_0^{u}\VaR_{v}(Y\mid\calF_t)dv. 
+\end{align*}
+
+ 
+In \cite{foell2016}, $\VaR_{u}(Y\mid \calF_t)$ is defined as $\essinf\{m_t\in L^0(\calF_t,\P):\P(Y+m_t<0\mid\calF_t)\leq u\}$ but the two definitions of $\VaR_{u}(Y\mid \calF_t)$ are equal almost surely. For $p\geq 1$, $\VaR_{u}(Y\mid \calF_t)\in L^p(\calF_t,\P)$ if $Y\in L^p(\calF,\P)$, and similarly for $\AVaR_{u}(Y\mid \calF_t)$. 
+Let $\calP([0,1])'$ denote the subset of $\calP([0,1])$ consisting of measures $\mu\in\calP([0,1])$ that either have a bounded density with respect to Lebesgue measure or satisfy $\supp(\mu)\subset[a,b]$ for some $0<a<b<1$. 
+Both $\VaR_{u}(Y\mid \calF_t)$ and $\AVaR_{u}(Y\mid \calF_t)$ can be expressed as 
+
+
+\begin{align}\label{eq:quantriskmeas}
+\rho(Y\mid \calF_t)=\int_0^1 F_{-Y\mid \calF_t}^{-1}(p)\mu(dp), \quad \mu\in \calP([0,1])'.
+\end{align}
+
+
+$\VaR_{u}(Y\mid \calF_t)$ corresponds to $\mu(dp)=\delta_{1-u}(dp)$ (a unit point mass at $1-u$) and $\AVaR_{u}(Y\mid \calF_t)$ corresponds to $\mu(dp)=u^{-1}I\{p\in [1-u,1]\}(dp)$ (a bounded density).  
+Conditional risk measures of the form \eqref{eq:quantriskmeas} satisfy $\rho(aY+b\mid \calF_t)=a\rho(Y\mid \calF_t)-b$ if $a\in\R_+$ and $b$ is $\calF_t$-measurable, called positive homogeneity and conditional cash additivity. Moreover, they are monotone: $\widetilde{Y}\geq Y$ implies $\rho(\widetilde{Y}\mid \calF_t)\leq \rho(Y\mid \calF_t)$. Throughout the paper (in)equalities between random variables should be interpreted in the almost sure sense. 

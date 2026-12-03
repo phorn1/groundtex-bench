@@ -1,0 +1,29 @@
+Evaluation metrics. Following previous VFI methods [27, 24], we adopt the widely-used signal-to-noise ratio (PSNR), structural similarity (SSIM) [72], and interpolation error (IE) [1] to evaluate the interpolation results. For PSNR and SSIM, higher indicates better performance. And for IE, the lower the better.
+
+Implementation details. For the human segmentation and keypoint loss terms, to avoid the influence of Batch Normalization (BN) layers on the training phase, we replaced the BN layers with frozen Batch Normalization (frozen BN) layers. We use the default hyperparameters provided by each VFI model. Training and evaluation are both conducted on 8 NVIDIA RTX A6000 GPUs.
+
+During training, we randomly sample a frame between the first and the ninth (last) frame for VFI methods supporting arbitrary time frame interpolation like SuperSlomo [27], M2MVFI [23], RIFE [25], EBME [29], UPR-Net [28], and EMA-VFI [82]. For VFI methods that can only synthesize the middle frame like AdaCoF [36], we randomly generate triplets within the nine frames such that the target frame is always in the middle of the input two frames. During evaluation, arbitrary-time-supported VFI methods take the time step as input and interpolate every intermediate frame, while single-frame methods recursively generate each intermediate frame.
+
+### 5.2. Benchmarking Existing Methods
+
+Table 2 shows quantitative comparisons between existing VFI methods on our proposed SportsSloMo dataset. We can see that EMA-VFI [82] performs the best interms of all three evaluation metrics. It is worth noting that the performance for each model decreases compared with results on popular datasets. For instance, two top-performing approaches on SportsSloMo, EBME [29] and EMA-VFI [82] produce PSNR scores of 30.15 and 30.70, respectively, compared with 36.19 and 36.64 on the Viemo90K [79] as well as 30.64 and 30.94 on the hard split of the SNU-FILM [14] benchmarks. It highlights the difficulty of our benchmark and suggests significant challenges need to be addressed. We provide more details in the supplementary material.
+
+### 5.3. Enhanced Human-aware VFI
+
+Table 2 also demonstrates the effectiveness of our proposed human-aware losses. Specifically, we incorporate the proposed human segmentation and keypoint losses into each of the VFI models. As can be seen, they consistently improve the performance of every single VFI method for all three evaluation metrics. Specifically, in terms of PSNR, our proposed human-aware losses lead to improvement of 1.6% and 1.1% for SuperSloMo [27] and EBME [29], respectively. In terms of IE, the improvement for these two methods are 7.4% and 5.6%, respectively. Qualitatively, we can see from Fig. 6 and Fig. 7, our proposed human-aware loss terms can improve interpolation results for the highly deformable arms of the athletes and the background under occlusions.
+
+Table 3: Effectiveness of different auxiliary loss terms.
+
+<table><tr><th rowspan="2">Model</th><th>segmentation</th><th>keypoint</th><th rowspan="2">PSNR$\uparrow$</th><th rowspan="2">SSIM$\uparrow$</th><th rowspan="2">IE$\downarrow$</th></tr><tr><th>loss</th><th>loss</th></tr><tr><td rowspan="4">SuperSloMo</td><td>✗</td><td>✗</td><td>29.77</td><td>0.910</td><td>9.14</td></tr><tr><td>✓</td><td>✗</td><td>30.19</td><td>0.916</td><td>8.56</td></tr><tr><td>✗</td><td>✓</td><td>30.22</td><td>0.916</td><td>8.49</td></tr><tr><td>✓</td><td>✓</td><td>30.24</td><td>0.917</td><td>8.46</td></tr><tr><td rowspan="4">EBME</td><td>✗</td><td>✗</td><td>30.15</td><td>0.941</td><td>4.66</td></tr><tr><td>✓</td><td>✗</td><td>30.26</td><td>0.942</td><td>4.61</td></tr><tr><td>✗</td><td>✓</td><td>30.34</td><td>0.943</td><td>4.46</td></tr><tr><td>✓</td><td>✓</td><td>30.48</td><td>0.944</td><td>4.40</td></tr></table>
+
+### 5.4. Ablation Study
+
+In this section, we present ablation study on SuperSloMo [27] and EBME [29] to analyze the design choices of our proposed human-aware losses in Table 3. As can be seen, both human segmentation and keypoint detection losses can successfully improve the performance of SuperSloMo and EBME. This justifies our motivation to leverage human-aware priors to improve the human-centric VFI. By combining these two losses, the largest performance gain can be obtained for both methods. Furthermore, from Fig. 6, we can clearly see that better interpolation results can be obtained around the elbow and hand.
+
+### 5.5. Limitations and Discussions
+
+While we have introduced human-aware loss terms to handle challenging human-centric scenarios in our proposed dataset, there still remains noteworthy limitations for future exploration.
+
+First of all, for human-centric scenes, the presence of large, complex, and highly deformable human motions and occlusion by crowds make finding correspondences of humans (i.e., optical flow) between input frames a challenging task. Recent studies [25, 35] have demonstrated the effectiveness of knowledge distillation [22] to improve the intermediate optical flow estimation.
+
+We also explored this loss to incorporate extra supervision for flow-based VFI methods (e.g., SuperSloMo [27], EBME [29]). Specifically, we use the optical flow results obtained from state-of-the-art model

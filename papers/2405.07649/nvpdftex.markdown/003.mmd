@@ -1,0 +1,43 @@
+### 3.2 Matrix Recovery for Bernoulli Matrix
+
+**Lemma 1.** _(_Parameter Recovery_): Consider the parametric model on the coefficient matrix described in_ (1)_. For_ any _orthogonal matrix_ **V**_, the Bernoulli parameter_ \(\theta\) _can be recovered with the probability of error upper bounded by the following relation:_
+
+\(\mathbb{P}\left[|\hat{\theta}-\theta|>t\right]\le 2exp\left(-2t^2np\right).\)
+
+Thus, recovery with high accuracy is possible in \(\Omega(1)\) columns. The computational complexity of calcu lating \(\hat{\theta}\) is _O_(_np_).
+
+**Theorem 3.** _(_Householder Recovery_) Consider the parametric model described in_ (1)_. Then, the unit vector_ **u** _defining the Householder matrix_ **H** _can be recovered with high accuracy with the following recovery guarantee_
+
+\(\mathbb{P}\left(\|\mathbf{u}-\hat{\mathbf{u}}\|_\infty>t\right)\le 2nexp\left(-8t^2c^2\theta^2p\right)\)
+
+_where_ \(c=\sum_{i=1}^nu_i\) _and_ \(c\neq 0\)_. Thus for_
+
+\(p=\Omega\left(\frac{log(2n^2)}{8t^2\theta^2c^2}\right),\mathbb{P}\left(\|\mathbf{u}-\hat{\mathbf{u}}\|_\infty>t\right)\rightarrow 0.\)
+
+_The computational complexity involved in calculating_ \(\hat{\mathbf{u}}\) _is O_(_np_)_._
+
+## 4 Algorithms
+
+The first algorithm pertains to zero error recovery of the Householder matrix **H** and the corresponding unit vector **u**.We show that a brute-force elimination of possibilities on the columns of **X** (see Algorithm 1) uniquely identifies the vector **u** (Theorem 1). We show that any solution to the problem **Y**=**HX** is unique if it exists. The rest of our algorithms operate by exploiting the correlation in the entries of **Y**=**HX** that **Algorithm 1** Finding **H**_,_**X** for **Y**=**HX** with zero error
+
+**Input: Y**<br>
+**Output: H**_,_**X**
+
+while all n length binary vectors have not been exhausted do<br>
+   Set the first column of X as a random n length binary vector<br>
+   Find u<br>
+end while<br>
+Repeat the above for the second column of X<br>
+If any of the u vectors obtained from a vector in the first column of X match with that of a u vector obtained from a random vector in the second column of X, then set H as the corresponding Householder matrix, which is generated from u
+
+manifest due to the Householder structure of the matrix **H** (see Algorithm 3). The proofs involve using suitable concentrations on the empirical correlations.
+
+**Algorithm 2** Finding \(\theta\) for **Y**=**VX**
+
+**Input: Y**<br>
+**Output:** \(\theta\)
+
+Set \(\theta=\frac{\sum_{i=1}^n\sum_{j=1}^p\mathbf{Y}_{ij}^2}{(n)(p)}\)<br>
+This is the estimate for \(\theta\)
+
+3

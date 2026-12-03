@@ -1,0 +1,23 @@
+\(\left\{\begin{array}{ c c }
+\partial_tA(t,h,\xi) & =2A(t,h,\xi)^2\int_{\mathbb{R}_+^*}z\left(\lambda^{0,1}\phi^{0,1}(z)\alpha_2^{0,1}(z)+\lambda^{1,0}\phi^{1,0}(z)\alpha_2^{1,0}(z)\right)m(dz)-\frac{\gamma}{2}(\lambda_\infty+h+\xi^2)\bar{\eta}^2 \\
+\partial_tB(t,h,\xi) & =\kappa h\partial_hB(t,h,\xi)+\omega\xi\partial_\xi B(t,h,\xi) \\
+A(T,h,\xi) & =B(T,h,\xi)=0.
+\end{array}\right.\)(32)
+
+The triangular system of PDEs with nonlocal terms (32) can be approximated using an implicit scheme. Once _A_ and _B_ are obtained, approximations of the optimal strategies can be computed by replacing \(\theta\) by \(\check{\theta}\) in Eqs. (29) and (30). We thereby obtain
+
+\(\check{\delta}^{0,1*}(t,z)=\bar{\delta}^{0,1}\big(z,A(t,h_{t-},\xi_{t-})\left(z-2Y_{t-}\right)-B(t,h_{t-},\xi_{t-})\big)\)(33)
+
+and
+
+\(\check{\delta}^{1,0*}(t,z)=\bar{\delta}^{1,0}\big(z,A(t,h_{t-},\xi_{t-})\left(z+2Y_{t-}\right)+B(t,h_{t-},\xi_{t-})\big).\)(34)
+
+## 3.6 Conclusion on advanced price dynamics models
+
+In this section, we have addressed two stochastic volatility models from the derivatives pricing literature and two Hawkes-based models from the market microstructure literature. Utilizing these models to compute optimal quotes for a price-aware automated market maker (AMM) requires solving a partial differential equation (PDE). Once the quadratic Hamiltonian approximation technique is applied, for the first three models, these PDEs involve time and one spatial dimension, enabling the use of fast numerical methods. However, this task becomes more complex with models such as the quadratic Hawkes model, which presents greater computational challenges to be used in practice.
+
+Like all automated market makers, price-aware AMMs can offer swaps across a vast spectrum of cryptocurrencies. The selection of an appropriate model for determining price dynamics is crucial and depends on the specific cryptocurrency pair involved. For instance, pools involving a stablecoin and a major cryptocurrency might utilize a different model than pools for two independent cryptocurrencies, or pairs of cryptocurrencies that are highly correlated due to shared risk factors.
+
+For each cryptocurrency pair, there is a significant trade-off between the simplicity of the model and its capacity to realistically capture market dynamics. This trade-off not only influences the computational efficiency of the AMM but also affects its effectiveness in accurately reflecting the inherent market dynamics of each asset pair, and thus its ability to manage risk appropriately.
+
+15

@@ -1,0 +1,176 @@
+{
+  "markdown": "out/papers/2408.14476/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 11,
+    "spurious_content": 1,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author footnotes (affiliations and email addresses for ∗, † and ‡) at the bottom of the page are omitted. Examples: 'Lomonosov Moscow State University, Higher School of Economics, Professor Emeritus from the University of Warwick, Email: v.n.kolokoltsov@gmail.com' and 'Moscow Institute of Physics and Technology, Email: dranov.em@phystech.edu'."
+        }
+      ],
+      "analysis": "The title, authors, funding line, date, abstract, key words and introduction text match the page. The abstract wording is the same, including the typos 'Nobel-price' and 'Marcowitz', and the introduction is complete. The three footnotes at the bottom of the page are missing from the extraction. They give the affiliations and emails for the ∗, † and ‡ author markers: Lomonosov Moscow State University / Higher School of Economics / Warwick, Moscow Institute of Physics and Technology, and Lomonosov Moscow State University.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The final displayed equation u(c,l) = c − l^2/2 at the bottom of the page is missing. The extraction ends at 'we shall use the utility function'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading is rendered without its number '2' ('Piecewise-linear tax in the standard setting'). The body text refers to 'Section 2'."
+        }
+      ],
+      "analysis": "The extraction matches the page text in order through the intro paragraphs, the Section 2 heading, and the body paragraphs. The typo 'ta evasion' is on the page too. The extraction drops the section number from the heading ('## Piecewise-linear tax...' has no '2'), which is minor. The page ends with a displayed formula, u(c,l)=c−l²/2, after 'we shall use the utility function'. The extraction stops at that phrase and omits the formula.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Theorem 2.1 statement is truncated at the start. The words 'The maximum of (1' are missing, leaving a stray ')' at the beginning."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference '(2)' after 'under constraint' is missing from the theorem statement."
+        }
+      ],
+      "analysis": "The extraction matches the page for the intro text, equations (1)-(4), the piecewise tax definition, and the proof's utility cases and maximisers. The theorem statement is damaged. The page reads 'The maximum of (1) over the parameter set ... of under constraint (2) is realised on the linear case...'. The extraction starts with a stray ') over the parameter set', so 'The maximum of (1' is missing. It also drops the reference '(2)' after 'under constraint'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page in text, order and content. The n1, n2, n3 definitions, the paragraph about the proof and reference [2], Lemma 2.1 (i) and (ii) with all three case systems, and the closing optimization statement with U are all present. The case formulas are in a Unicode/MathML-like form with invisible operators rather than clean LaTeX, but their content matches the page. The only other difference is the missing period after the n3 formula, which is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared each line of the extraction with the page: the constraint, equations (5) and (6), the U expressions for both cases, the derivatives ∂U/∂β2 and ∂U/∂β1, the text 'which both are positive', and the final ∂U/∂β2 for β1≥β2. Limits, coefficients, subscripts and reading order all match the page. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading number '3' is missing from 'New paradigm: linear tax'."
+        }
+      ],
+      "analysis": "The extraction matches the page text and equations. The heading is rendered as '## New paradigm: linear tax' and lacks the section number '3'. The page's heading is numbered '3 New paradigm: linear tax'. The QED box after the first paragraph is missing, but it is a minor symbol. Equation (7) and equation (8) are correct, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated formulas that appear only once on the page: the normalised variables definition, equation (10) with its tag, and many inline expressions (σ̃_u≥0, σ̃_u=0, σ̃_u=2, Ũ, 1/2, σ̃=1/2, σ̃>1/2, σ̃∈[0,1/2], Ũ=U, σ̃_u=σ_u=σ)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The words 'which, by (8)' are missing before '(recall that we assumed σ(N²)=1), corresponds to β=β(c)'. The sentence loses its reference to equation (8) and its grammatical link to the preceding formula."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and most of the text is correct. Three problems stand out. First, many formulas are duplicated. The normalised-variables definition appears twice. Equation (10) appears twice, with its tag. Most inline math in the parabola paragraph and in the 'For an example' paragraph is repeated, for example σ̃_u ≥ 0, σ̃_u = 0, σ̃_u = 2, Ũ, 1/2, σ̃ = 1/2, σ̃ > 1/2 and σ̃ ∈ [0,1/2]. None of these repeats is on the page. Second, the phrase 'which, by (8)' before '(recall that we assumed σ(N²)=1)' is missing. The extraction reads '(recall that we assumed σ(N²)=1), corresponds to β...', so the reference to equation (8) is lost. Third, the text has whitespace artifacts, such as the missing space in '\\(\\sigma^{2}(N^{2})\\)is'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The final paragraph of the page is missing. It begins \"The issue remains unchanged from the previous paragraph. The objective is to maximise the value of V = U − cσ_u. Rather than finding the tangent to the graph, according...\"."
+        }
+      ],
+      "analysis": "The extraction matches the page through the paragraph that ends \"the grid size is 10 x 100 x 100.\" The heading, formulas and text agree. The page's last paragraph is missing from the extraction. It begins \"The issue remains unchanged from the previous paragraph. The objective is to maximise the value of V = U − cσ_u. Rather than finding the tangent to the graph, according...\". The heading number \"4\" is also dropped, but that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading is missing its number. The page shows '5 Logarithmic utility function', but the extraction has only 'Logarithmic utility function'."
+        }
+      ],
+      "analysis": "The intro text, table values, paragraphs and figure placeholder or caption all match the page. The table has the same numbers in every row. Reading order is correct. The one discrepancy is the heading: the page shows it as '5 Logarithmic utility function', and the extraction drops the section number 5. The figure caption 'Figure 1:' prefix is also missing, leaving only the bare U(σ_u). That is optional graphic content and acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The final paragraph is truncated after \"They are qualitatively the\". The page continues \"same for different parameters A and s. Consider as an example s=10^{12}, A=1. Then the graph is\", and that text is missing."
+        }
+      ],
+      "analysis": "The equations (11)–(15) and the surrounding text match the page. The extraction is cut off at the end. The page's last paragraph reads: \"Let's plot the dependence of U on β for fixed A and s. They are qualitatively the same for different parameters A and s. Consider as an example s=10^12, A=1. Then the graph is\". The extraction stops after \"They are qualitatively the\" and omits the rest of that paragraph.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The caption 'Figure 2: U(β)' under the first plot is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The caption 'Figure 3: σ_u(β)' under the second plot is missing."
+        }
+      ],
+      "analysis": "The body text matches the page: the maximum paragraph, the (β,U)_max value, the σ_u(β) paragraph, and the final paragraph with s=10^12, A=1. The extraction leaves out the two figure captions, 'Figure 2: U(β)' and 'Figure 3: σ_u(β)'. Captions are real text on the page, not part of the graphics. The figures themselves may be left out or replaced with a placeholder. Spacing around the math, such as '\\(U\\)are', is a minor issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The figure caption 'Figure 4: σ_u(β)' is missing from the extraction.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction reads '\\(c=1\\)then' with no space between the math and the word 'then'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction has the body text and the displayed formula, and both match the page. It omits the caption 'Figure 4: σ_u(β)'. The figure is a graphic and the caption sits just below it, so the omission is a real but small loss. There is also a small whitespace glitch, 'c=1then', with the space missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 13,
+    "extracted": 12,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 10,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

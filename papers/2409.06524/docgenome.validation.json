@@ -1,0 +1,95 @@
+{
+  "markdown": "out/papers/2409.06524/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 4,
+    "wrong_text": 1,
+    "wrong_structure": 1,
+    "reading_order": 3,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author list (Daniele Passaro, Giulio Cordova, Federico Lazzari, Elena Graverini, Micheal Morello, Giovanni Punzi), their four affiliations and the e-mail address are on the page but not in the extraction."
+        }
+      ],
+      "analysis": "The extraction has the title, the abstract and section 1. The abstract and body text match the page. The author names, the affiliations and the e-mail address are missing. The \\cite commands stand in for the '[?]' markers, which is acceptable. The section heading is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence is cut off on the page after 'used to define the'. The extraction adds text that is not on this page: 'luminosity counter, refer to ... for details. An example of calibration performed for one counter using the average method is shown in Figure ...'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image (clustering_firmware_overview.png) is placed at the end of the extraction, after all the text. On the page it sits between the first paragraph and its caption, so the caption is separated from its image."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, headings, bullet list and formula, including the 'scanss' typo that appears on the page. The page text stops mid-sentence at 'depends on the method that is used to define the'. The extraction goes on to add 'luminosity counter, refer to \\cite{LHCB-FIGURE-2024-019} for details. An example of calibration performed for one counter using the average method is shown in Figure \\ref{fig:lumi_2D_vdM_2024}.' None of that is on this page. In the extraction, the Figure 1 image comes at the very end, after the Figure 1 caption and the whole page's text. On the page it sits right after the first paragraph, just above its caption.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a calibration paragraph that is not on the page: 'Any luminosity counter needs to be calibrated... vdM scans... L_inst = N_bb μ_vis/σ_vis f_LHC... f_LHC=11.245 kHz...'. The page's paragraph starts mid-sentence at 'luminosity counter, refer to [?] for details'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last visible text ('...collision rate of 30 MHz.'). It adds the rest of the conclusions, the numbered list of statistics, and the Run-4 and Run-5 paragraph, none of which is on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Typo 'scanss' in the extracted text."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The extraction ends with stray LaTeX fragments (a lone '}', \\label{fig:lumi_firmware}}, \\includegraphics for the vdM figure). Figure 3's image is placed after all the text instead of between the paragraph and its caption. The Figure 2 caption is separated from its subfigures."
+        }
+      ],
+      "analysis": "The page starts with the Figure 2 caption, then a paragraph that begins mid-sentence ('luminosity counter, refer to [?] for details'). Next come the trimmed-mean paragraph, the Figure 3 plot and caption, and Section 5 (track-less monitoring). The page ends with the start of Section 6 and the first conclusions sentence, ending at '30 MHz.' The extraction adds a whole paragraph before the mid-sentence start: 'Any luminosity counter needs to be calibrated... vdM scans ... L_inst formula ... f_LHC'. None of this is on the page. It also continues past '30 MHz.' with the rest of the conclusions, the numbered list, and the Run-4 and Run-5 paragraph, none of which is on the page. It contains a typo, 'scanss'. The figure environment fragments (\\label, \\includegraphics) are stray LaTeX. The Figure 3 image appears after its caption and the text, not before the caption. The page also shows garbled overlapping text where the Section 6 heading collides with the end of the Section 5 paragraph. The extraction does not reproduce the sentence 'An example of the luminous region position estimate computed via the PCA method is shown in Figure 4' as it appears on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains a sentence that is not on the page: 'These results represent a successful implementation of a real-time hit-statistics evaluation, transparently embedded in the readout in a complex detector at the full LHC average collision rate of 30 MHz.'"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image is placed at the end of the extraction, after the Acknowledgements. On the page it is at the top, before its caption and the body text."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The numbered items 1-4 are inline in the page's paragraph, and the extraction renders them as a separate list with raw \\bfseries and \\mdseries commands."
+        }
+      ],
+      "analysis": "The page has the figure at the top, then the caption, a paragraph, and an Acknowledgements section. The extraction has the caption text and the closing paragraph. It adds a sentence at the start of the paragraph, 'These results represent a successful implementation of a real-time hit-statistics evaluation... at the full LHC average collision rate of 30 MHz.' That sentence is not on the page, which begins with 'The real-time luminosity measurement...'. The extraction also puts the figure image after the Acknowledgements text, although the figure sits above the caption on the page. The numbered items are inline in the page's paragraph, and the extraction splits them into a list. The raw \\bfseries markup is a minor notation issue. The citations render as [?], and the extraction uses \\cite, which is acceptable.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "extracted": 4,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

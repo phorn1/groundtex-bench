@@ -1,0 +1,21 @@
+studied the problem under the random dot product graph framework and its generalization. In [71], the authors studied the problem under the stochastic blockmodel. In [37], the authors proposed a test based on the spectral norm, and in [36, 35] the authors studied the problem from an information theoretic perspective to derive minimax bounds. In [104], the authors studied the problem under the RDPG model, proposing
+
+$$T_{ase}(A_1, A_2) = \min_{W \in\mathcal{O}_n}||\hat{X}_1-\hat{X}_2W||_F,$$
+
+as the test statistic. Here $\hat{X}_1$ and $\hat{X}_2$ are estimated from $A_1$ and $A_2$ by using ASE and $\mathcal{O}_n$ is the set of all $n$-by-$n$ orthogonal matrices. Two independent sets of parametric bootstrap iterations are carried out, using the generative models $\hat{X}_1\hat{X}_1^T$ and $\hat{X}_2\hat{X}_2^T$, and the p-value is defined as the larger of the two bootstrap p-values.
+
+In [37], the authors studied the problem under the generic inhomogeneous Erdös-Renýi model. Given $A_1 \sim P_1$ and $A_2 \sim P_2$, they propose estimating $\hat{P}_1$ and $\hat{P}_2$ as stochastic blockmodel approximations with $r$ communities. Then, they consider the differenced adjacency matrix, $C$, and construct a scaled version given by
+
+$$\Tilde{C}(i,j) = \frac{A_1(i,j) - A_2(i,j)} {\sqrt{(n-1)\left(\hat{P}_1(i,j) (1-\hat{P}_1(i,j) + \hat{P}_2(i,j) (1-\hat{P}_2(i,j) \right)}}.$$
+
+The test statistic is given by
+
+$$T_{eig}(A_1, A_2) = n^{2/3}(||\Tilde{C}|| -2),$$
+
+where $||\cdot||$ denotes the spectral norm of a matrix. The test is rejected for large values of $T_{eig}$ with p-values computed from the standard Tracy-Widom distribution [107]. The $T_{eig}$ test has two advantages: first, it is computationally efficient since no bootstrapping is needed, and second, it is highly versatile as it does not require model specification.
+
+There are several important open problems in this research area. The present literature encompasses two matched networks. There’s potential to scale this up to consider multiple matched networks simultaneously. Another important next step is to consider more intricate notions of similarity, moving beyond equality and scaling, and extending to other important network features in scientific domains, e.g., epidemic thresholds [68, 23], and networks with node/edge covariates.
+
+### 3.4 Model selection
+
+Model selection is the problem of determining the most appropriate statistical model for a given network. All the network inference methodologies discusssed so far are dependent on the knowledge of the underlying network model. When multiple models might fit the observed network to some extent, model selection helps in identifying the most parsimonious and predictive model, which best explains the observed data. For example, any community detection algorithm for blockmodels require the knowledge of the true number of communities. Using a smaller or higher number of communities than the truth results in underfitting or overfitting of the network model, thus reducing the overall prediction accuracy. Another

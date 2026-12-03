@@ -1,0 +1,31 @@
+## A Omitted Proofs
+
+**Proof of Lemma 1**. Our proof will leverage the following result from [2].
+
+**Lemma 5.** _Given any_ \(x\in\mathbb{R}^n\)_, the following is true:_
+
+\(\|P_\mu x\|_D\le\|x\|_D.\)
+
+We will also make use of the fact that \(\bar{g}(\theta)=\bar{A}\theta-\bar{b}\), where \(\bar{A}=\Phi^\top D\left(\gamma P_\mu-I\right)\Phi\), and \(\bar{b}=-\Phi^\top DR_\mu\) [2]. Using \(\bar{g}(\theta^*)=0\) and \(\hat{V}_\theta=\Phi\theta\), we then have
+
+\(\langle\theta-\theta^*,\bar{g}(\theta)\rangle=\langle\theta-\theta^*,\bar{g}(\theta)-\bar{g}(\theta^*)\rangle=\langle\theta-\theta^*,\bar{A}\left(\theta-\theta^*\right)\rangle=\gamma(\theta-\theta^*)^\top\Phi^\top DP_\mu\Phi(\theta-\theta^*)-(\theta-\theta^*)^\top\Phi^\top D\Phi(\theta-\theta^*)=\underbrace{\gamma(\hat{V}_\theta-\hat{V}_{\theta^*})^\top DP_\mu(\hat{V}_\theta-\hat{V}_{\theta^*})}_{(*)}-\underbrace{(\hat{V}_\theta-\hat{V}_{\theta^*})^\top D(\hat{V}_\theta-\hat{V}_{\theta^*})}_{(**)}.\) (23)
+
+Observe that \((**)=\|\hat{V}_\theta-\hat{V}_{\theta^*}\|_D^2.\) Next, note that given any two vectors \(x,y\in\mathbb{R}^n\), it holds that \(x^\top Dy=x^\top D^{1/2}D^{1/2}y\le\|D^{1/2}x\|\|D^{1/2}y\|=\|x\|_D\|y\|_D.\) Applying this to (∗) yields:
+
+\((*)\le\gamma\|(\hat{V}_\theta-\hat{V}_{\theta^*})\|_D\|P_\mu(\hat{V}_\theta-\hat{V}_{\theta^*})\|_D\le\gamma\|\hat{V}_\theta-\hat{V}_{\theta^*}\|_D^2,\)
+
+where the second inequality follows from Lemma 5. Combining this fact with Eq. (23), we obtain
+
+\(\langle\theta-\theta^*,\bar{g}(\theta)\rangle\le-(1-\gamma)\|\hat{V}_\theta-\hat{V}_{\theta^*}\|_D^2=-(1-\gamma)(\theta-\theta^*)^\top\Phi^\top D\Phi(\theta-\theta^*)=-(1-\gamma)(\theta-\theta^*)^\top\Sigma(\theta-\theta^*)\le-\omega(1-\gamma)\|\theta-\theta^*\|^2,\) (24)
+
+where in the last step, we used that \(\Sigma\) is positive definite with smallest eigenvalue \(\omega.\) This completes the proof of Lemma 1.
+
+**Proof of Theorem 3**. Our first goal is to get an estimate of _e<sub>t</sub>_ in Eq. (9) for \(t\in[\tau-1].\) To that end, fix any \(t\in[\tau-1]\), and observe that
+
+\(\langle\theta_t-\theta^*,g_t(\theta_t)-\bar{g}(\theta_t)\rangle\le\|\theta_t-\theta^*\|\left(\|g_t(\theta_t)\|+\|\bar{g}(\theta_t)\|\right)\le 4\|\theta_t-\theta^*\|\left(\|\theta_t-\theta^*\|+\sigma\right)\le 8B,\)
+
+where in the second inequality, we used equations (6) and (7), and for the last inequality, we used \(\|\theta_t-\theta^*\|\le\sqrt{B},\forall t\in[\tau-1]\) from Lemma 2. Thus, \(e_t\le 8B,\forall t\in[\tau-1].\) Plugging this bound in Eq. (10), we obtain
+
+\(d_{t+1}\le(1-\alpha\omega(1-\gamma))d_t+O(\alpha B),\forall t\in[\tau-1],\) (25)
+
+where we used the choice of the step-size in Eq. (15). To proceed, we note that for any \(\theta\in\mathbb{R}^K\), \(\|\hat{V}_\theta-\hat{V}_{\theta^*}\|_D^2=(\theta-\theta^*)^\top\Sigma(\theta-\theta^*)\le\|\theta-\theta^*\|^2\), since \(\Sigma\) is positive definite with largest eigenvalue

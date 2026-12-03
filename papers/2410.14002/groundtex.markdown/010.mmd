@@ -1,0 +1,41 @@
+where the covariates $x_{i,1}$ and $u_{i,1}$, for $i=1, \ldots, n$, are drawn from a uniform distribution on the interval (0, 1), with $\beta_0=3$ and $\beta_1=2$. The smooth function $\mathsf{f}_1(u)$ is constructed as
+
+$$\mathsf{f}_1(u) = 2250\left( 20 u^{11} (1 - u)^{6} + u{^3} (1 - u)^{10} \right) - \frac{3}{4}.$$
+
+The random effects $b_1$ and $b_2$ are sampled from a standard normal distribution. The variables $z_{i,1}$ and $z_{i,2}$ are defined as $z_{i,1} = v_i$ and $z_{i,2} = 1 - v_i$, where $v_i$, for $i = 1, \ldots, n$, is drawn from a Bernoulli distribution with a success probability of $0.5$. This setup partitions the $n$ observations into two groups, one associated with random effect $b_1$ and the other with $b_2$.
+
+```
+n <- 200
+u1 <- runif(n, 0, 1)
+f1 <- 2250 * (20 * u1^11 * (1 - u1)^6 + u1^3 * (1 - u1)^10) - 3/4
+b1 <- rnorm(2, 0, 1)
+dat <- data.frame(x1=runif(n, 0, 1),
+    z1=sample(1:2, size=n, replace=TRUE), u1=u1, f1=f1)
+eta <- 3 + 2 * dat$x1 +  b1[dat$z1] + dat$f1
+dat$y <- rnbinom(n, mu=exp(eta), size=2)
+```
+
+We fit three models to the simulated data using the model-fitting functions from the rstanarm package in R: a model with only the fixed effect (fit0), a model with both fixed and random effects (fit1), and a model including the fixed and random effects and the smooth term (fit2).
+
+```
+library("rstanarm")
+fit0 <- stan_glm(y ~ x1, data=dat, family=neg_binomial_2)
+fit1 <- stan_glmer(y ~ x1 + (1|z1), data=dat, family=neg_binomial_2)
+fit2 <- stan_gamm4(y ~ x1 + s(u1), random= ~ (1|z1),
+                   data = dat, family=neg_binomial_2)
+```
+
+Histograms of $R^{2}_{\mathrm{Bayes}}$ for the fitted models, along with a comparison between the true smooth term (dashed line) and the estimated smooth term $\mathsf{f}_1(u)$ from the third model, are shown in Figure 1. Despite some minor discrepancies, the estimated smooth term closely matches the true $\mathsf{f}_1(u)$.
+
+Figure 1 shows that the three fitted models explain approximately 10%, 35%, and 60% of the variation in the posterior predictions, respectively. The partial Bayesian $R^{2}$ can be used to assess how much of the unexplained variation in the model fit0 is due to the exclusion of random effects and the smooth term.
+
+```
+mean(bayes_R2_partial(fit2, term="x1"))
+[1] 0.5641814
+```
+
+The partial Bayesian $R^{2}$ indicates that around 55% of the unexplained variation in the fit0 model is attributable to the exclusion of random effects and the smooth term.
+
+## 6 Conclusion
+
+Despite its limitations and criticisms, such as being sensitive to sample size, not accounting for model overfitting, and potential for misleading interpretations,

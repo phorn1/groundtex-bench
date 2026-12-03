@@ -1,0 +1,76 @@
+
+Note that $\Ga_m$ is finite and $\Ga_m\cap \Ga_n = \Ga_{\gcd(m,n)}$.
+The set $\FFA_q(m)$, defined in \cref{eq:finite-field-gens}, consists of all elements of $\FF_{q^m}$ which do not belong to any proper subfield of the form $\FF_{q^k}$ with $k < m$. Therefore, the elements of $\FFA_q(m)$, and hence those from $\Gap_m$, have a minimal polynomial of degree $m$ over $\FF_q$.
+Recall that the minimal polynomial $f$ of $\alpha \in \FFA_q(m)$ over $\FF_q$ factorizes as follows in $\FF_{q^m}[X]$
+
+
+\[f = \prod_{i=0}^{m-1}(X-\alpha^{q^i}).\]
+
+In this paper we consider diamond products $\diamond$ on $\Ga\times\Gb$, where $\Ga,\Gb\subseteq\FFC_q$ are arbitrary Frobenius invariant subsets.  In previous papers mainly the case $\Ga=\Gb=G$ was studied. We call $\diamond:\Ga\times\Gb\rightarrow\FFC_q$ a \emph{diamond product} if
+
+
+\begin{equation} \label{eq:g_dimond}
+	(\alpha\diamond\beta)^q=\alpha^q\diamond\beta^q
+\end{equation}
+
+
+for any $(\alpha,\beta)\in\Ga\times\Gb$. Note that $\alpha \diamond \beta \in \FF_{q^{\lcm(m,n)}}$
+if $\alpha \in \Gap_m$ and $\beta \in \Gbp_n$.
+Given $\alpha\in\Gap_m$ and $\beta \in \Gbp_n$ with minimal polynomials
+
+
+\[f = \prod_{i=0}^{m-1}(X-\alpha^{q^i}) \text{ and } g= \prod_{j=0}^{n-1}(X-\beta^{q^j}),\]
+
+
+resp., the composed product of the polynomials $f$ and $g$ is then defined as
+
+
+\begin{equation} \label{eq:g_dppol}
+	f\diamond g = \prod_{i=0}^{m-1}\prod_{j=0}^{n-1} (X-\alpha^{q^i}\diamond\beta^{q^j}) \in \FF_q[X].
+\end{equation}
+
+
+Hence, to compute $f\diamond g$ we need the $mn$ values $\alpha^{q^i}\diamond\beta^{q^j}$ of the diamond product.
+Next we observe that these $mn$ values can be uniquely determined if we have the values of the diamond product
+for $\gcd(m,n)$ many pairs $(\alpha^{q^i},\beta^{q^j})$.
+Indeed, by the definition of the diamond product, the value of $\alpha^{q^u} \diamond \beta^{q^v}$ for a fixed pair $(u,v)$
+determines the values for all $\alpha^{q^i}\diamond\beta^{q^j}$ for which there is a $t$ satisfying
+
+
+\begin{equation}\label{eq:g_orbit}
+	(\alpha^{q^i})^{q^t} = \alpha^{q^{i+t}}= \alpha^{q^u} \text{ and }  (\beta^{q^j})^{q^t} = \beta^{q^{j+t}}= \beta^{q^v}.
+\end{equation}
+
+
+If \cref{eq:g_orbit} holds, we say that $(\alpha^{q^u}, \beta^{q^v})$ and $(\alpha^{q^i}, \beta^{q^j})$ belong to the same orbit.
+Since
+$\alpha^{q^m}=\alpha$ and $\beta^{q^n } = \beta$, we may consider, abusing the notation, the exponents $i$ and $j$ as
+elements of $\mathbb{Z}_m$ and $\mathbb{Z}_n$, resp., or $(i,j)$ as an element of $\mathbb{Z}_m \times \mathbb{Z}_n$.
+Then simultaneous taking $\alpha^{q^i}$ and $\beta^{q^j}$ to the $q$-th power translates to adding $(1,1)$ to $(i,j)$
+in $\mathbb{Z}_m \times \mathbb{Z}_n$. Thus, $(\alpha^{q^u}, \beta^{q^v})$ and $(\alpha^{q^i}, \beta^{q^j})$ belong to the same orbit
+if and only if $(u,v)$ and $(i,j)$ belong to the same coset of the cyclic subgroup $U =\langle(1,1)\rangle$ in
+$\mathbb{Z}_m \times \mathbb{Z}_n$.
+Since the order of $U$ is $\lcm(m,n)$, the length of any orbit is also $\lcm(m,n)$.
+The number of cosets of $U$ in $\mathbb{Z}_m \times \mathbb{Z}_n$ is $\gcd(m,n)$, which is then also the number of orbits.
+Consequently, the values of the diamond product on any set of representatives of the orbits will determine
+those for all $mn$ pairs of conjugates of $\alpha$ and $\beta$.
+
+The generalized Chinese Remainder Theorem (see, for example, \cite[Theorem 2.4.1]{ding1996ChineseRemainderTheorem})
+yields the characterization of elements of $\mathbb{Z}_m \times \mathbb{Z}_n$ belonging to the same coset of $U = \langle(1,1)\rangle$,
+as stated in \cref{g_orbits}.
+
+
+	Let $m,n$ be two positive integers. Then the system of congruences
+	
+
+\[x \equiv a_1\pmod m,\qquad x \equiv a_2 \pmod n\]
+
+
+	has solutions if and only if $\gcd(m,n)\mid a_1-a_2$. Under this condition, the above system has only one solution modulo $\lcm(m,n)$.
+
+
+Combining our above discussions with the generalized Chinese Remainder Theorem we get:
+
+
+	Let $\alpha \in \FFA_q(m)$ and $\beta \in \FFA_q(n)$.
+	

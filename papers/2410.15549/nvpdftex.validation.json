@@ -1,0 +1,136 @@
+{
+  "markdown": "out/papers/2410.15549/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 9,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Title line break was merged without a space, giving 'A Dual Process VLA:Efficient' instead of 'A Dual Process VLA: Efficient'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text, abstract, keywords, author block, footnote and conference footer all match the page. The introduction ends at 'advancements in ren', which is where the page's hyphenated line break cuts it off, so that is faithful. The one discrepancy is in the title. On the page it is two lines, 'A Dual Process VLA:' and 'Efficient Robotic Manipulation Leveraging VLM'. The extraction joins them as 'VLA:Efficient' with no space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The bolded term 'Dual-process Theory' appears as 'Dual- process Theory', with a spurious space after the hyphen. This is a line-break artifact.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text, section heading, bold and italic emphasis, and citations all match the page. The one error is in the third paragraph, where the bolded term 'Dual-process Theory' is rendered as 'Dual- process Theory'. The page breaks this word across a line after the hyphen, and the extraction keeps a stray space there. Nothing is missing, and nothing is added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page. The figure placeholder and caption match the page. The continuation paragraph, the heading '3 Method: Dual Process VLA', the intro paragraph and list items (1) to (4) all match the page text. The line-break hyphens in 'trajectories', 'particularly' and 'separation' were correctly rejoined. The bold labels are correct, and the page number is present. The order is correct. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact from a line break: 'L- Sys2-only' should be 'L-Sys2-only'."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, headings, equations (1)-(3), and reading order. The typo 'propsoe' is on the page, so it is correctly preserved. The one discrepancy is in the last paragraph. The page breaks 'L-Sys2-only' across a line, and the extraction renders it as 'L- Sys2-only' with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text paragraph by paragraph. The headings, body paragraphs, figure caption and page number all match the page. The wording is the same. The figure is represented by a placeholder, which is allowed. The reading order is correct. I found no meaningful discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The line-break split of 'DP-VLA' was kept as 'DP- VLA' with a stray space. The model name should read 'DP-VLA'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The table caption and all rows match the page: categories, task names, every value, and the averages 0.098, 0.476 and 0.573. The body paragraphs, the 4.2.2 heading, and the truncated last line also match. The only discrepancy is in the second paragraph, where the line-break split of 'DP-VLA' became 'DP- VLA', with a stray space. The page ends with 'impressive in-', and the extraction ends with 'in', which is acceptable because the sentence continues on the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The extraction reads 'dual- processing', with a stray space left over from a line-break hyphen. The page shows 'dual-processing'."
+        }
+      ],
+      "analysis": "The extraction matches the page. Compared in order: the opening paragraph, the Table 2 caption and data, the section headings, the four list items, the Table 3 caption and data, the analysis paragraph, and the start of 4.3.2. One small difference is that the extraction has 'dual- processing' with a space after the hyphen, where the page shows the line-break hyphenation 'dual-/processing'. This is a minor whitespace artifact. All other text and numbers match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The line-break hyphen is left in with a space: \"task- specific\" instead of \"task-specific\".",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page. The body paragraphs, the Table 4 caption and values, and the Future Work and Conclusion sections are all present and in order. The only oddity is \"task- specific\", which keeps the line-break hyphen with a stray space. The page prints \"task-specific\" as one word, hyphenated across the line break.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [2] URL contains a spurious space from the line break: 'https://lmsys.org/blog/ 2023-03-30-vicuna/' instead of 'https://lmsys.org/blog/2023-03-30-vicuna/'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [14] has 'language- conditioned' with a stray space after the hyphen. The page shows 'language-conditioned', with the line break falling after the hyphen."
+        }
+      ],
+      "analysis": "The extraction matches the page in content and order. It includes the Acknowledgments, the References heading, entries [1]–[14], and the page number. Italics are correct. There are two whitespace artifacts from line breaks. In [2] the URL is written as 'https://lmsys.org/blog/ 2023-03-30-vicuna/', with a space inside the code span. In [14] 'language- conditioned' keeps a space after the hyphen, where the page shows the compound 'language-conditioned'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The URL in reference [22] has a stray space from the line break: 'https://proceedings.mlr. press/v139/radford21a.html'. The correct URL is 'https://proceedings.mlr.press/v139/radford21a.html'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction contains references [15]–[24] and the page number, in the correct order. Author lists, titles, venues, years and page ranges all match the page, and italics appear on the venues as shown. The one discrepancy is the URL in [22]. The page breaks it across two lines after 'mlr.', and the extraction keeps that break as a space ('mlr. press'). The real URL is 'mlr.press', so the space is a line-break artifact.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 10,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

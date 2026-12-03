@@ -1,0 +1,43 @@
+which implies
+
+$$\begin{aligned}\mathcal{L} ((\psi^n_{t+1}(Z^n_{\leq t+1}))^2 \mid Z^n_{\leq s} = z^n_{\leq s}) \stackrel{w}{\to} \mathcal{L} ((\psi_{t+1}(Z_{\leq t+1}))^2 \mid Z_{\leq s} = z_{\leq s}).\end{aligned}$$
+
+Lemma 3 shows that the limiting distribution in (42) is Gaussian. We can bound
+
+$$\begin{aligned}\psi^n_t(z)^2 &\leq2\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z]^2 + 2c_t^2\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})|^2 \mid Z^n_{\leq t} = z] \\ &\leq(2+2c_t^2)\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})|^2 \mid Z^n_{\leq t} = z].\end{aligned}$$
+
+Therefore,
+
+$$\begin{aligned}\operatorname{E} [|\psi^n_t(Z^n_{\leq t})|^2 \, \mid Z^n_{\leq s} = z^n_{\leq s}] &\leq(2+2c_t^2)\operatorname{E} [\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})|^2 \, \mid Z^n_{\leq t}]\mid Z^n_{\leq s} = z^n_{\leq s}]\\ &=(2+2c_t^2)\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})|^2 \, \mid Z^n_{\leq s} = z^n_{\leq s}].\end{aligned}$$
+
+Hence, it is sufficient to show uniform integrability of
+
+$$\begin{aligned}\Big(\mathcal{L} \big(\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})|^2 \mid Z^n_{\leq t}] \mid Z^n_{\leq s}=z^n_{\leq s}\big)\Big)_n.\end{aligned}$$
+
+Setting $\widetilde{W}^{n}=\operatorname{E} [|\psi^n_{t+1}(Z^n_{\leq t+1})|^2 \mid Z^n_{\leq t}]$ and $W^{n}=|\psi^n_{t+1}(Z^n_{\leq t+1})|^2$, this follows from Lemma 4 together with (43) and **UI**($t+1$). Hence, **UI**($t$) holds.
+
+We proceed by showing **CC**($t$). Let $z^n_{\leq t} \to z_{\leq t}$. We need to show convergence of
+
+$$\begin{aligned}\psi^n_t(z^n_{\leq t}) &= \operatorname{E} [\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t}] \\ & \quad+ c_t \left(\operatorname{E} [(\psi^n_{t+1}(Z^n_{\leq t+1}))^2 \mid Z^n_{\leq t} = z^n_{\leq t}] - \operatorname{E} [\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t}]^2 \right)^{1/2}.\end{aligned}$$
+
+Indeed, by (42) and (43),
+
+$$\begin{aligned}&\mathcal{L} (\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t}) \stackrel{w}{\to} \mathcal{L} (\psi_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t}), \\ &\mathcal{L} ((\psi^n_{t+1}(Z^n_{\leq t+1}))^2 \mid Z^n_{\leq t} = z^n_{\leq t}) \stackrel{w}{\to} \mathcal{L} ((\psi_{t+1}(Z_{\leq t+1}))^2 \mid Z_{\leq t} = z_{\leq t}),\end{aligned}$$
+
+and by [8, Lemma 4.11] applied to **UI**($t+1$), it follows that
+
+$$\operatorname{E} [\psi^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t}] \to\operatorname{E} [\psi_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t}]$$
+
+and
+
+$$\operatorname{E} [(\psi^n_{t+1}(Z^n_{\leq t+1}))^2 \mid Z^n_{\leq t} = z^n_{\leq t}] \to\operatorname{E} [(\psi_{t+1}(Z_{\leq t+1}))^2 \mid Z_{\leq t} = z_{\leq t}],$$
+
+yielding **CC**($t$) which completes the proof of the induction step.
+
+As a result of the induction,
+
+$$\mathcal{L} (\psi^n_1(Z^n_1)) \stackrel{w}{\to} \mathcal{L} (\psi_1(Z_1))$$
+
+and $(\psi^n_1(Z^n_1))_n, ((\psi^n_1(Z^n_1))^2)_n$ are uniformly integrable. Therefore,
+
+$$\begin{aligned}\psi^n_0 &= \operatorname{E} [\psi^n_{1}(Z^n_1)] + c_0\left(\operatorname{E} [(\psi^n_{1}(Z^n_1))^2] - \operatorname{E} [\psi^n_1(Z^n_1)]^2 \right)^{1/2} \\ &\to\operatorname{E} [\psi_{1}(Z_1)] + c_0\left(\operatorname{E} [(\psi_{1}(Z_1))^2] - \operatorname{E} [\psi_1(Z_1)]^2 \right)^{1/2} = \psi_0.\end{aligned}$$

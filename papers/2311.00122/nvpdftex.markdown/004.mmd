@@ -1,0 +1,27 @@
+_A_ [108]. This result provides a natural and elegant connection between network paths and eigenvalues.
+
+Next, we briefly describe three key results/concepts in spectral graph theory that are especially relevant to statistical network analysis.
+
+## 2.3.1 Cheeger’s Inequality and Fiedler Vector
+
+Cheeger’s inequality characterizes the relationship between the edge expansion of a graph and the second smallest eigenvalue of the graph Laplacian matrix [21, 108]. Consider a graph _G_ whose set of vertices is given by _V_ and set of edges is given by _E_. The Laplacian matrix, denoted by _L_, is defined as
+
+\(L=D-A\)
+
+where _D_ is the diagonal matrix of vertex degrees. The edge expansion _h_(_G_) of _G_ is defined for a subset of vertices \(S\subset V\) with \(0<|S|\le\frac{|V|}{2}\) as
+
+\(h(S)=\frac{|\partial(S)|}{|S|}\)
+
+where \(|\partial(S)|\) is the number of edges with one end in _S_ and the other in _V_\\_S_. The edge expansion of the graph _h_(_G_) is the minimum of _h_(_S_) over all such subsets _S_. Cheeger’s inequality states that
+
+\(2h(G)\ge\lambda_2\ge\frac{h(G)^2}{2\Delta(G)}\)
+
+with _h_(_G_) representing edge expansion, \(\Delta(G)\) denoting the maximum degree for the nodes in _G_, and \(\lambda_2\) denoting the second smallest eigenvalue of the graph Laplacian matrix.
+
+The Fiedler vector is the eigenvector associated with the second smallest eigenvalue of the Laplacian matrix. The Fiedler vector characterizes the connectivity of a graph, partitioning it into two segments based on the sign of its components. This partition finds the minimal edge expansion cut, effectively identifying the graph’s densely connected regions, and providing the conceptual bedrock of the popular spectral clustering approach for graph clustering [110, 94] These results have several connections and applications to modern statistical network analysis. The Fiedler vector is instrumental in spectral graph partitioning and aids in visualizing the graph structure. Furthermore, Cheeger’s inequality provides insights into the connectivity of a graph. It helps measure how easily information or influence can spread within a network, making it relevant in analyzing the robustness and efficiency of networks.
+
+## 2.3.2 Epidemic Threshold
+
+Consider the following question: a pathogen (e.g., virus) is introduced into an entirely uninfected population connected via a social contact network. Will the transmission die out or lead to an epidemic? Specifically, consider the SIR epidemiological model: the population is divided into three compartments based on the disease status of individuals: susceptible (S), infected (I), and recovered (R). All individuals start in the susceptible compartment, meaning they are susceptible to the disease. When a susceptible individual comes into contact
+
+4

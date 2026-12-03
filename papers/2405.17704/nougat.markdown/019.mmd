@@ -1,0 +1,23 @@
+,  Posterize(),  Sharpness(),  Solarize()] In Tab. 11 the performance of the depth estimation model \(f(\cdot)\) is compared in mulitple variations of the hyperparameters \(s\),\(n\) and \(m\). The results indicate that the augmentation set \(s_{geo}\) is outperformed by \(s_{fm}\). The best performance is given for the parameter combination \(s=s_{fm}\),\(n=1\) and \(m=7\) although performance gaps in general are minor for parameters within \(s_{fm}\). During our analysis of the augmented data, we observed that for the parameter setting of the depth parameter \(n=1\), the transformations sometimes did not perturb the input at all, limiting their regularisation effect. To address this, we introduce a static CutOut augmentation applied to the input images prior to the other transformations.
+
+
+
+Qualitative resultsTo further evaluate our approach on more complex KITTI scenes, Fig. 6 compares our refined model \(f(\cdot)\) to other state-of-the-art methods using denser samples from the KITTI eigen test split. Qualitatively, our method produces depth maps that better preserve fine structural details throughout the scenes.
+
+
+
+Prior work tends to oversmooth object boundaries and thin structures such as street signs. In contrast, \(f(\cdot)\) trained with our domain adaptation framework more sharply smoothes objects at boundaries while still maintaining consistent predictions. This indicates its capability to balance high-frequency content with regularizing across image domains \(D_{S}\) and \(D_{T}\).
+
+To further demonstrate the effectiveness of our approach in indoor scenes, we present qualitative evaluations on the NYUv2 (Nathan Silberman and Fergus, 2012) eigen test set (Eigen et al., 2014) in Fig. 8. Similar to the outdoor KITTI results, our method preserves fine-scale structural details that prior methods often overlook.
+
+For example, as shown in the first row of Fig. 8, our predicted depth maps are able to sharply identify objects like toilet seats with thin structures. Additionally, Fig. 8 shows that our approach accurately infers the scene layout while also capturing small objects such as a desk lamp against complex indoor backgrounds.
+
+Hardware requirementsEmpirically, we found a ratio parameter \(r=2\) performed best across indoor and outdoor scenes. With a batch size \(N\) of 12, the concatenated inputs contain \(N_{concat}=42\) images as:
+
+\[N_{concat}=\underbrace{3\times N\times\frac{1}{r}}_{[x_{u},\tilde{x}_{u,1}, \tilde{x}_{u,2}]\in D_{T}}+\underbrace{2\times N\times r}_{[x_{s,1},x_{s,2}] \in D_{S}}\bigg{|}_{r=2,b=12}\] (15)
+
+For KITTI resized to 640x192, this requires 35GB of GPU memory. With NYUv2 at 256x192, memory usage is 20GB.
+
+Higher resolutions increase memory cost due to redundant feature representations. We also tested varying \(N\), but larger batches exceed GPU limits whereas smaller \(N\) weakened the overall regularisation effect. Given hardware constraints, the above configuration provides the optimal trade-off between batch size, memory requirements, and regularisation effect during our refinement approach.
+
+\begin{table} \begin{tabular}{c c c c c c c c c c} \hline \(s\) & \(n\) & \(m\) & AbsRel\(\downarrow\) & SqRel\(\downarrow\) & RMSE\(\downarrow\) & RMSE log\(\downarrow\) & A1\(\uparrow\) & A2\(\uparrow\) & A3\(\uparrow\) \\ \hline \(s_{geo}\) & 1 & 5 & 0.172 & 1.164 & 4.490 & 0.244 & 0.781 & 0.916 & 0.966 \\ \(s_{fm}\) & 1 & 5 & 0.169 & 1.087 & **4.428** & 0.239 & 0.783 & 0.917 & 0.967 \\ \(s_{fm}\) & 5 & 7 & 0.173 & 1.123 & 4.41 & 0.242 & 0.781 & 0.916 & 0.966 \\ \(s_{fm}\) & 1 & 7 & **0.161** & **1.028** & 4.449 & **0.237** & **0.785** & **0.918** & **0.968** \\ \hline \end{tabular} \end{table} Table 11: Comparison of the refinement process trained on vKITTI-KITTI and tested on the KITTI eigen split (capped to 50m), depending on the augmentation set \(s\), depth \(n\) and severity \(m\) of the augmentation in \(D_{T}\).

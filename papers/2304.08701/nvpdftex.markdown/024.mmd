@@ -1,0 +1,31 @@
+**Appendix: Proofs, Derivations, and Extra Table**
+
+## A1 Proofs and Derivations
+
+**Proof of** (9)
+
+_Proof._
+
+\(\Psi(\mathbf{X}|\mu_0,\sigma^2)=\int p(\mathbf{y},\mathbf{z}|\mu_0,\sigma^2)\int log\left(p(\unknown^{(1)},\unknown^{(2)},\unknown|\mathbf{y},\mathbf{z},\mu_0,\sigma^2)\right)\)<br>
+\(p(\unknown^{(1)},\unknown^{(2)},\unknown|\mathbf{y},\mathbf{z},\mu_0,\sigma^2)d\unknown^{(1)}d\unknown^{(2)}d\unknown d\mathbf{y}d\mathbf{z}\)<br>
+\(=\int p(\mathbf{y},\mathbf{z}|\mu_0,\sigma^2)\left\{\int log\left(p(\unknown|\mathbf{z})\right)p(\unknown|\mathbf{z})d\unknown\right.\)<br>
+\(+\left.\sum_{i=1}^2\int log\left(p(\unknown^{(i)}|\mathbf{y},\mathbf{z},\mu_0,\sigma^2)\right)p(\unknown^{(i)}|\mathbf{y},\mathbf{z},\mu_0,\sigma^2)d\unknown^{(i)}\right\}d\mathbf{y}d\mathbf{z}\)<br>
+\(=\int p(\mathbf{y},\mathbf{z}|\mu_0,\sigma^2)\left\{\int log\left(p(\unknown|\mathbf{z})\right)p(\unknown|\mathbf{z})d\unknown\right.\)<br>
+\(-\left.\frac{1}{2}\sum_{i=1}^2logdet\{\sigma^{-2}(\mathbf{F}'\mathbf{V}_i\mathbf{F})^{-1}\}-nlog(2\pi)-n\right\}d\mathbf{y}d\mathbf{z}\)<br>
+\(=\int log(p(\unknown|\mathbf{z}))p(\unknown|\mathbf{z})p(\mathbf{z})d\unknown d\mathbf{z}\)<br>
+\(-\frac{1}{2}\sum_{i=1}^2\int logdet\{\sigma^{-2}(\mathbf{F}'\mathbf{V}_i\mathbf{F})^{-1}\}p(\mathbf{z})d\mathbf{z}+\text{constants}\)<br>
+\(=\int log(p(\unknown|\mathbf{z}))p(\mathbf{z},\unknown)d\unknown d\mathbf{z}\)<br>
+\(+\frac{1}{2}\sum_{i=1}^2\int logdet\{(\mathbf{F}'\mathbf{V}_i\mathbf{F})\}p(\mathbf{z}|\unknown)p(\unknown)d\mathbf{z}d\unknown+\text{constants}.\)
+
+Write the integration into the form of expectation,
+
+\(\Psi(\mathbf{X}|\mu_0,\sigma^2)=\mathbb{E}_{\mathbf{z},\unknown}\left\{log(p(\unknown|\mathbf{z}))\right\}\)<br>
+\(+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_\unknown\mathbb{E}_{\mathbf{z}|\unknown}\left\{logdet(\mathbf{F}'\mathbf{V}_i\mathbf{F})\right\}+\text{constants}.\)
+
+**Proof of Theorem 1**
+
+_Proof._ To show (12), we just need to show that \(\mathbb{E}_{\mathbf{z}|\unknown}\left(logdet(\mathbf{F}'\mathbf{V}_i\mathbf{F})\right)\le logdet(\mathbf{F}'\mathbf{W}_i\mathbf{F}')\) for _i_=1_,_2.
+
+First we need to show that \(logdet(\mathbf{F}'\mathbf{AF})=logdet(\sum_{i=1}^na_i\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)')\) with **_A_**=diag{_a_<sub>1</sub>_,...,a<sub>n</sub>_} is a concave function of \(\mathbf{a}=(a_1,\dots,a_n)'\) for \(\mathbf{a}\in[0,1]^n\). Denote **_B_**=diag{_b_<sub>1</sub>_,...,b<sub>n</sub>_} for \(\mathbf{b}=(b_1,\dots,b_n)'\in[0,1]^n\). We assume that \(\mathbf{F}'\mathbf{AF}\) is nonsingular, thus \(\mathbf{F}'\mathbf{AF}\) is positive definite.
+
+24

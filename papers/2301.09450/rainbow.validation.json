@@ -1,0 +1,359 @@
+{
+  "markdown": "out/papers/2301.09450/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 21,
+    "spurious_content": 7,
+    "wrong_text": 14,
+    "wrong_structure": 2,
+    "reading_order": 1,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The 'Abstract' heading is duplicated before the second abstract paragraph. The page has a single Abstract heading, so this splits the abstract in two."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The footnote texts (emails and affiliations) are embedded in the title/author heading line and after the date. This makes the title heading contain the footnote content and breaks the order of the title block."
+        }
+      ],
+      "analysis": "The title, authors, date, abstract text, keywords and the introduction section all match the page. Two problems stand out. First, the extraction has an 'Abstract' heading twice. The page has one, and the second copy splits the abstract's two paragraphs. Second, the author footnote text (emails and affiliations) is inserted into the title heading line and after the date, rather than staying as page-bottom footnotes. That is messy, but footnotes may be moved, so I treat it as minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphenation: 'stochas-\\n tic' should be the single word 'stochastic'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page in content and order. This covers the motivating problem, the example formula, the convergence assumption, equation (1), the discussion of extended weak convergence, and the paper outline. The math is rendered correctly. One flaw is a leftover line-break hyphenation: the word 'stochastic' appears as 'stochas-\\n tic', split across a line break with a hyphen.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The citation 'Kallenberg [8]' is missing, so the text reads 'see Theorem 6.3 in .'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference '[6]' is missing in 'In [6], V@R_u(Y|F_t) is defined as essinf...', so the text reads 'In ,'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence start 'Conditional risk measures of the form (2)' is missing, so the sentence begins with a bare 'satisfy ...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The formula '\\widetilde{Y}\\geq Y' appears twice in a row in the monotonicity sentence."
+        },
+        {
+          "kind": "other",
+          "description": "The heading is rendered as 'Preliminaries' and drops the section number '2'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and its math is mostly correct. Four problems: three pieces of text are missing, and one formula is duplicated. The heading also lacks its section number, which is minor. The missing text is the Kallenberg [8] citation, the '[6]' citation in 'In [6], V@R...', and the start of the sentence 'Conditional risk measures of the form (2)'. The monotonicity statement has the formula '\\widetilde{Y}\\geq Y' repeated twice.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The body text, equations (3)–(6), the claims about Theorems 1 and 2, and the 'Economic motivation' paragraph all match the page. The extraction omits the section numbers '3' and '3.1' from the headings. The heading text itself is intact, and the headings are still marked up as headings. This is a minor omission, so I don't report it. I found no missing, spurious, garbled or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'Let V_0 be the value at time 0 of the liability cashflow X' is garbled to 'Let \\(V_{0}\\)\\(0\\)of the liability cashflow'. The words 'be the value at time' are missing and a stray '0' remains."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The monotonicity inequality is duplicated: '\\widetilde{Y}\\geq Y\\widetilde{Y}\\geq Y'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The umlauts are broken into separate characters with a stray space, giving 'W¨ uthrich' and 'M¨ ohr' instead of 'Wüthrich' and 'Möhr'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and its equations (7)–(11) match. It has three text defects. The first is a garbled sentence: 'Let V_0 0 of the liability cashflow X' should read 'Let V_0 be the value at time 0 of the liability cashflow X'. The second is a duplicated fragment: '\\widetilde{Y}\\geq Y' appears twice in a row. The third is that the umlauts in 'Wüthrich' and 'Möhr' are rendered as detached diaeresis characters ('W¨ uthrich', 'M¨ ohr'). The extraction also writes 'is constructed' where the page has 'is constructed', so that part is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated math fragments that do not appear on the page: 'Ỹ∈L^1(F_t)' repeated twice after 'for a∈R_+ and', 'Ỹ≥Y' repeated, and 'Ỹ∈L^1(F_t)' repeated in the 'Also in this case' paragraph and in the 'whenever' sentence."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Equation references are missing or dropped: 'given by (8), (11) or (14)' is rendered as 'given by , or all satisfy', and 'Therefore, (3) can be expressed' is rendered as 'Therefore, can be expressed'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The theorem label is truncated: 'Theorem 1.' appears only as 'Theorem'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading number is missing: '3.2 Main results' appears as 'Main results'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and most of the math is correct. It has several defects. Fragments are duplicated: the L^1(F_t) membership after 'for a∈R_+ and', the 'Ỹ≥Y' condition, and the L^1 membership twice more in the next paragraph. Equation references are missing: the page says 'given by (8), (11) or (14)' and 'Therefore, (3) can be expressed', but the extraction leaves 'given by , or all satisfy' and 'Therefore, can be expressed'. The theorem label 'Theorem 1.' is cut to 'Theorem'. The section number '3.2' is missing from the heading. The remaining text and equations (12)-(16) match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The references 'by (3) and (4)' are missing from the first sentence. It reads 'be given by _ and_ _ with', so the equation numbers are lost."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference '(20)' is missing in Remark 1: 'φ_{t-1}(ε_t)=φ_0(ε_1) in _ does not depend on t'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference '(14)' is missing in Remark 3: 'In case of _, the expectation ...'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Remark 2 label is missing. It appears as a bare 'Remark' with no number and no bold formatting, unlike Remarks 1 and 3."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Other references are lost too, such as 'Remark 1 ... conditional variances in (20) are nonrandom' and the '(14)' reference in the sentence before it."
+        }
+      ],
+      "analysis": "The equations (17)-(20) and the remark texts match the page. The extraction drops several cross-references and the number of Remark 2. Eq. (19) is plain Unicode text instead of LaTeX, which is acceptable notation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The theorem heading reads just 'Theorem' and omits its number, 2, which the page shows as 'Theorem 2.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "In Remark 5, 'in case of (11), (18)' is extracted as 'in case of _, _,' and the references (11) and (18) are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "In the sentence 'Let V_t(X) and V^n_t(X^n) be given by (3) and (4) with ...', the references (3) and (4) are missing and only stray underscores remain."
+        }
+      ],
+      "analysis": "The extraction matches the page in order and in most content. The equations (21)–(28), the Remark 4 and 5 text, and the V_0(X) formula all appear. There are three defects. The theorem label lost its number, and two sets of equation references were dropped, leaving placeholder underscores.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The cross-reference '(20)' is missing after 'in'. The sentence reads 'φ_{t-1}(ε_t)=φ_0(ε_1) in . We write', but the page has 'in (20)'."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, formulas, theorem, Remark 6 and the proof opening in the correct order. The V_0(X,F) formula, Theorem 3, Remark 6, and equations (29) and (30) all match the page. One discrepancy: the page says 'φ_{t-1}(ε_t)=φ_0(ε_1) in (20)', but the extraction ends that phrase at 'in' and drops the equation reference '(20)'. The section number '4' is also absent from the heading, which is a minor point.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The phrase 'UI(T) follows from (16)' is missing from the induction base. The sentence starts at 'since norms on Euclidean spaces...', so the citation of (16) is lost."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The page says 'yielding CC(T).' The extraction ends with 'yielding .', so CC(T) is missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definition \\widetilde{W}^n=E[|ψ^n_{t+1}|| Z^n_{≤t}] appears twice in a row. The page shows it once."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and most formulas match. There are three discrepancies. (1) In the induction base, the page reads 'UI(T) follows from (16) since norms on...'. The extraction drops 'UI(T) follows from (16)' and starts at 'since norms'. (2) The page ends that paragraph with 'yielding CC(T).' The extraction ends with 'yielding .', so CC(T) is missing. (3) The extraction repeats the definition of \\widetilde{W}^n twice, but the page shows it once.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The text 'Pratt’s Lemma [11].' is truncated to 'Pratt’s .', dropping the words 'Lemma [11]'."
+        }
+      ],
+      "analysis": "The extraction matches the page's equations, structure and reading order. The one exception is the sentence 'We start by the integral in (33) and will show convergence by an application of Pratt’s Lemma [11].' The extraction renders it as 'Pratt’s .', so the words 'Lemma [11]' are missing. The other formulas, the 'and' connectors and the closing display agree with the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious stray symbol \"≤\" after \"d>0\" in \"we can find d>0 ≤, such that\"; it is not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation (36) is broken: the left side is in LaTeX but the right side is plain unicode text (\"=νtn(z≤tn)−γtE[((νtn(z≤tn)−ψt+1n(Z≤t+1n))+)βt∣...]1/βt\"). The math is garbled and loses its superscripts and subscripts, and the equation is split across markup."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and equations in reading order. It has two defects. First, \"we can find \\(d>0\\)≤\\n, such that\" contains a spurious \"≤\" symbol that is not on the page. Second, equation (36) is garbled: it is given as plain text, \"=νtn(z≤tn)−γtE[...]1/βt. (36)\", instead of LaTeX, and the \"\\psi^n_t(z^n_{\\leq t})\" part is split from the equation. Minor spacing issues, such as \")is\" and \"and\\(p...\", are not significant.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The labels 'UI(t):' and 'CC(t):' that introduce the two induction statements are missing. The statements appear as bare formulas."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definition \\widetilde{W}^{n}=E[|ψ^n_{t+1}(Z^n_{≤t+1})| | Z^n_{≤t}] is duplicated. The page shows it once."
+        }
+      ],
+      "analysis": "The page's prose and equations are mostly reproduced in order. There are three discrepancies. (1) The two displayed claims on the page are labelled 'UI(t):' and 'CC(t):'. The extraction drops both labels, so the statements appear as unlabelled fragments, and the later references to UI(t) and CC(t) have nothing to point to. (2) The definition of \\widetilde{W}^n is written twice in a row in the extraction. It appears only once on the page. (3) Equation (37) is rendered in a garbled, non-standard way, but its content is still recognisable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Lemma 1 heading is garbled: the number '1' is missing and a stray underscore is left ('Lemma\\n _ Let_'). The page shows 'Lemma 1.' in bold followed by italic statement text."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and formulas in order. The only difference is the Lemma 1 label. The page reads 'Lemma 1.' The extraction reads 'Lemma' followed by an underscore and no number. A stray '_' also appears. The rest of the extraction (conditional-expectation lines, the proof, Lemma 2) is faithful. The page puts the conditioning as Z^n_{≤t} = z^n_{≤t}, and the extraction does the same. The page has no QED symbols in the extraction, but those are optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The expression 'W̃^n = E[W^n | Z^n_{≤t}]' appears twice in a row in Lemma 4. The second copy is spurious."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The lemma headings omit their numbers. The page shows 'Lemma 3.' and 'Lemma 4.', but the extraction has just 'Lemma'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all of its content: the proof ending, Lemma 3 with its proof, and Lemma 4. Two problems stand out. The headings read 'Lemma' with no number, where the page shows 'Lemma 3.' and 'Lemma 4.'. The statement 'If W̃^n = E[W^n | Z^n_{≤t}]' is also duplicated, and the second copy is garbled. Some formulas are written as plain Unicode text instead of LaTeX, which is acceptable. Equation numbers (39) and (40) are present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The phrase 'instead of \\(\\widetilde{W}^{n}\\)' is followed by a duplicated '\\(\\widetilde{W}^{n}\\)', which is not on the page."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and order: the proof, the displayed equations including (41), the Markov inequality chain, and Lemma 5. One text error appears. The sentence 'and similarly with W^n instead of W~^n' is rendered with a duplicated '\\(\\widetilde{W}^{n}\\)' after 'instead of'. The page shows that symbol once. The '[\\eqref{bound:23}]' stands for the reference (41) and is a LaTeX reference artifact that I treat as acceptable. The math otherwise matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The labels 'UI(t):' and 'CC(t):' that introduce the two statements are missing. The definitions of UI(t) and CC(t) therefore run on as unlabeled text.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The induction-base sentence is truncated. The page says 'UI(T) follows immediately from (28) since ...'. The extraction has 'For s ... z→z, since ψ_T = Σ x_s^n', which drops 'UI(T) follows immediately from (28)' and leaves a dangling 'since' clause.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "'yielding CC(T)' appears as 'yielding .', so the reference CC(T) is missing.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The Lemma 5 proof and the Theorem 2 definitions match the page. The extraction drops some text in the induction part. The labels 'UI(t):' and 'CC(t):' that start the two statements being shown are missing, so the statements read as run-on text. In the induction base, the page says 'UI(T) follows immediately from (28) since ψ_T^n = Σ x_s^n'. The extraction has only 'since ...', with no main clause and no reference to (28). Near the end of the base case, 'yielding CC(T)' is shown as 'yielding .', so the referenced item is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The definition of \\widetilde{W}^n is duplicated in the extraction. The page shows it only once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Parts of several formulas are plain text instead of LaTeX, for example the first line of the ψ_t^n(z)^2 bound, the '+c_t(...)^{1/2}' line, and the ψ_0^n display. The text is garbled, for example 'ψt+1n(Z≤t+1n)' and 'ct(E[...'."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and order. It has two problems. First, in the bound on ψ_t^n(z)^2 the formula is garbled: the first line is rendered as plain-text math ('≤2E[|ψt+1n...') instead of LaTeX. Second, the definition of W̃^n is duplicated ('Setting \\widetilde{W}^n = ... \\widetilde{W}^n = ...'). The CC(t) display also has its '+c_t(...)' line as plain text, and the final ψ_0 display is partly plain text. The equation numbers (43) and (44) are present, and the page number and the end-of-proof box are omitted, which is acceptable. The duplicated W̃^n definition is spurious content, and the unrendered plain-text math is a markup problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The lemma number is missing. The heading reads 'Lemma' where the page shows 'Lemma 6.'"
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and includes the proof text, equations (45) and (46), the definition of X, the b_i vectors, the span_+ claim, both displayed sums, and the gradient. The math matches the page. The only discrepancy is the lemma heading. The page reads 'Lemma 6.' and the extraction has only 'Lemma', so the number 6 is dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The definitions of c_t and d_t are malformed. Only the left-hand side is in math. The right-hand sides are plain Unicode text with flattened sums and subscripts (e.g. 'Var(∑s=1TXs)−1(...)'), not proper LaTeX display equations."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference [1] has 'costof-capital' where the page has 'cost-of-capital'. The line-break hyphen was mishandled."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spaces are missing in 'λ_k ≥ 0and' and 'g(d) ≤ g(c)and'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' heading is rendered as a bullet list item ('* References') instead of a heading."
+        }
+      ],
+      "analysis": "The first proof paragraph and the display equation match the page. Several problems appear after that. The definitions of c_t and d_t are broken: only the left-hand side is in a LaTeX display (\\[c_{t}\\]), and the rest is plain Unicode text (Var(∑s=1TXs)−1(...)). The sums and subscripts are flattened into plain text, and the trailing commas and periods are lost. The title 'References' is rendered as a bullet item '* References' instead of a heading. In reference [1], the line-break hyphen in 'cost-of-capital' was mishandled and came out as 'costof-capital'. Several spaces are missing, such as '\\geq 0and' and 'g(c)and'. The remaining text and the references otherwise match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 21,
+    "extracted": 20,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 19,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

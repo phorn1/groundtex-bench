@@ -1,0 +1,52 @@
+\begin{enumerate} 
+
+\item In a recent work~\cite{tianNN}, the authors investigate the finite-time performance of TD learning with neural-network based function approximators. Their analysis builds on their prior work~\cite{liuTD} where an interesting ``gradient-splitting" interpretation is provided for the TD update direction. However, both~\cite{liuTD} and~\cite{tianNN} require a projection step in the algorithm to ensure stability of the iterates. Whether our inductive technique to guarantee uniform boundedness of the iterates (in expectation) carries over to neural function approximators remains to be seen.
+
+\item Our results in this paper focus exclusively on single-time-scale SA algorithms. It would be interesting to see if similar simpler proofs can be developed for two-time-scale SA schemes in the context of RL. 
+
+\item As we described in the main paper, one immediate benefit of our technique is that it can allow for handling multiple forms of disturbances/perturbations in the update rule simultaneously. In this context, we briefly talked about handling perturbations in the form of delays. We plan to explore how one can use our technique to study other types of perturbations typical in large-scale problems, such as those in~\cite{mitraTDEF} involving aggressive compression. 
+
+\item As alluded to in Remark~\ref{rem:Remark1}, the design of the step-size in our work, and other relevant papers on TD learning, requires some knowledge of the underlying Markov chain induced by the policy to be evaluated, whether it is in the form of the mixing time $\tau$ and/or the smallest eigenvalue $\omega$ of the matrix $\Sigma$. Instead of assuming such knowledge ahead of time, one can potentially estimate $\tau$ and $\omega$ from samples, using, for instance, the ideas in~\cite{mixing1} and~\cite{mixing2}. These estimates can then be used to design an appropriate step-size sequence. We conjecture that the analysis of such a scheme will be quite non-trivial. To see why, note that if the step-size at each time-step is designed based on data, then it will become a random object that inherits randomness from the underlying Markov chain. This will in turn create further complex correlations between the iterate, the step-size, and the data tuples. We are unaware of any existing work that studies such stochastic dependencies.  
+
+\item Finally, extensions of our technique to the multi-agent setting~\cite{wang2023federated, khodadadian}  would also be interesting to pursue. 
+\end{enumerate}
+
+\section{Omitted Proofs}
+
+ \textbf{Proof of Lemma~\ref{lemma:convex}}. Our proof will leverage the following result from~\cite{tsitsiklisroy}.
+
+
+Given any $x \in \mathbb{R}^n$, the following is true:
+
+
+$$ \Vert P_{\mu} x \Vert_D \leq \Vert x \Vert_D. $$
+
+We will also make use of the fact that $\bar{g}(\theta)=\bar{A}\theta-\bar{b}$, where  $\bar{A} = \Phi^{\top} D \left(\gamma P_{\mu} - I \right) \Phi$, and $\bar{b} = - \Phi^{\top} D R_{\mu}$~\cite{tsitsiklisroy}. Using $\bar{g}(\theta^*)=0$ and $\hat{V}_{\theta} = \Phi \theta$, we then have  
+
+
+\begin{equation}
+\begin{aligned}
+\langle \theta - \theta^*, \bar{g}(\theta) \rangle &= \langle \theta - \theta^*, \bar{g}(\theta) - \bar{g}(\theta^*) \rangle\\
+&= \langle \theta - \theta^*, \bar{A} \left(\theta - \theta^*\right) \rangle\\
+&=\gamma (\theta - \theta^*)^{\top} \Phi^{\top} D P_{\mu} \Phi (\theta - \theta^*)\\
+&\hspace{2.5mm} - (\theta - \theta^*)^{\top} \Phi^{\top} D \Phi (\theta - \theta^*)\\
+&=\underbrace{\gamma (\hat{V}_{\theta} - \hat{V}_{\theta^*})^{\top} D P_{\mu} (\hat{V}_{\theta} - \hat{V}_{\theta^*})}_{(*)} \\
+&\hspace{2.5mm} - \underbrace{(\hat{V}_{\theta} - \hat{V}_{\theta^*})^{\top} D (\hat{V}_{\theta} - \hat{V}_{\theta^*})}_{(**)}.\\
+\end{aligned}
+\label{eqn:Lemmaconvex}
+\end{equation}
+
+
+Observe that $(**) = \Vert \hat{V}_{\theta} - \hat{V}_{\theta^*} \Vert^2_D.$ {Next, note that given any two vectors $x,y \in \mathbb{R}^n$, it holds that $x^{\top} D y = x^{\top} D^{1/2} D^{1/2} y \leq \Vert D^{1/2} x \Vert \Vert D^{1/2} y \Vert = \Vert x \Vert_D \Vert y \Vert_D.$ Applying this to $(*)$ yields: 
+$$(*) \leq \gamma{\Vert  (\hat{V}_{\theta} - \hat{V}_{\theta^*}) \Vert}_D {\Vert P_{\mu} (\hat{V}_{\theta} - \hat{V}_{\theta^*}) \Vert}_D 
+\leq \gamma \Vert \hat{V}_{\theta} - \hat{V}_{\theta^*} \Vert^2_D, $$ where the second inequality follows from Lemma~\ref{lemma:roytsit}.} Combining this fact with Eq.~\eqref{eqn:Lemmaconvex}, we obtain
+
+
+\begin{equation}
+\begin{aligned}
+\langle \theta - \theta^*, \bar{g}(\theta) \rangle &\leq - (1-\gamma) \Vert \hat{V}_{\theta} - \hat{V}_{\theta^*} \Vert^2_D\\
+&= -(1-\gamma) (\theta- \theta^*)^{\top} \Phi^{\top} D \Phi (\theta- \theta^*)\\
+&= - (1-\gamma) (\theta- \theta^*)^{\top} \Sigma (\theta- \theta^*)\\
+& \leq - \omega (1-\gamma) \Vert \theta - \theta^*\Vert^2,
+\end{aligned}
+\end{equation}

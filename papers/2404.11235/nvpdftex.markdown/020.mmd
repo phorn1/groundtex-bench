@@ -1,0 +1,45 @@
+• generate \(s_{t+1}(\ell)\) from \(f(s_{t+1}|s_t(\ell),\mathsf{P}(\ell),\mathcal{F}_0)\),
+
+• generate \(s_{t+2}(\ell)\) from \(f(s_{t+2}|s_{t+1}(\ell),\mathsf{P}(\ell),\mathcal{F}_0)\),
+
+_..._
+
+• generate \(s_T(\ell)\) from \(f(s_T|s_{T-1}(\ell),\mathsf{P}(\ell),\mathcal{F}_0)\).
+
+Collect \(s_u(\ell)\) for _u_=_t_+1_,...,T_ into \(([T-t]\times 1)\) vector \(\bar{s}_t^c(\ell)\), namely, \(\bar{s}_t^c(\ell):=(s_{t+1}(\ell),\dots,s_T(\ell))'\).
+
+Third, we consider a simulation method that generate the coefficient vector \(\pi_{\bar{s}_t^c(\ell)}(\ell)\) and covariance matrix \(\Sigma_{\bar{s}_t^c(\ell)}(\ell)\) from the density function \(f\big(\pi_{\bar{s}_t^c(\ell)},\Sigma_{\bar{s}_t^c(\ell)}\big|s(\ell),\mathcal{F}_t\big)\). Let \(\mathcal{A}_{\bar{s}_t(\ell)}=\big\{\alpha_1(\ell),\dots,\alpha_{r_{\alpha(\ell)}}(\ell)\big\}\) and \(\mathcal{A}_{\bar{s}_t^c(\ell)}=\big\{\beta_1(\ell),\dots,\beta_{r_{\beta(\ell)}}(\ell)\big\}\) be the duplication removed sets, corresponding the regime vectors \(\bar{s}_t(\ell)\) and \(\bar{s}_t^c(\ell)\), respectively. To eliminate unnecessary simulations, instead of the regimes in the set \(\mathcal{A}_{\bar{s}_t(\ell)}\), one should consider regimes in intersection set of the sets \(\mathcal{A}_{\bar{s}_t(\ell)}\) and \(\mathcal{A}_{\bar{s}_t^c(\ell)}\). Let us assume that the intersection set and a difference set of the sets are given by \(\mathcal{A}_{\bar{s}_t(\ell)}\cap\mathcal{A}_{\bar{s}_t^c(\ell)}=\big\{\gamma_1(\ell),\dots,\gamma_{r_{\gamma(\ell)}}(\ell)\big\}\) and \(\mathcal{A}_{\bar{s}_t^c(\ell)}\backslash\mathcal{A}_{\bar{s}_t(\ell)}=\big\{\delta_1(\ell),\dots,\delta_k(\ell)\big\}\), respectively. Then, according to equations (10), (73) and (74), a simulation method that generates \(\big(\pi_{\gamma_k(\ell)}(\ell),\Sigma_{\gamma_k(\ell)}(\ell)\big)\) for \(\ell=1,\dots,r_{\gamma(\ell)}\) as follows: for \(k=1,\dots,r_{\gamma(\ell)}\),
+
+• generate \(\Sigma_{\gamma_k(\ell)}(\ell)\) from \(\mathcal{IW}\big(\nu_{0,\gamma_k(\ell)}+q_{t,\gamma_k(\ell)},\bar{B}_{t,\gamma_k(\ell)}+V_{0,\gamma_k(\ell)}\big),\)
+
+• generate \(\pi_{\gamma_k(\ell)}(\ell)\) from \(\mathcal{N}\big(A_{\gamma_k(\ell)}b_{\gamma_k(\ell)},A_{\gamma_k(\ell)}\big)\).
+
+On the other hand, according to equations (10) and (15) and marginal density functions of equations (50) and (51), a simulation method that generates \(\big(\pi_{\delta_k(\ell)}(\ell),\Sigma_{\delta_k(\ell)}(\ell)\big)\) for \(\ell=1,\dots,r_{\delta(\ell)}\) as follows: if \(r_{\delta(\ell)}>0\), then for \(k=1,\dots,r_{\delta(\ell)}\),
+
+• generate \(\Sigma_{\delta_k(\ell)}(\ell)\) from \(\mathcal{IW}\big(\nu_{0,\delta_k(\ell)},V_{0,\delta_k(\ell)}\big)\),
+
+• generate \(\pi_{\delta_k(\ell)}(\ell)\) from \(\mathcal{N}\big(\pi_{0,\delta_k(\ell)},\Lambda_{0,\delta_k(\ell)}\otimes\Sigma_{\delta_k(\ell)}(\ell)\big)\).
+
+Let \(\hat{\beta}(\ell):=\big(\gamma_1(\ell),\dots,\gamma_{r_\gamma(\ell)}(\ell),\delta_1(\ell),\dots,\delta_{r_{\delta(\ell)}}(\ell)\big)'\) be an \((r_{\beta(\ell)}\times 1)\) regime vector. The regime vector \(\hat{\beta}(\ell)\) has same elements as the duplication removed regime vector \(\beta(\ell)\), but positions of the elements are different for the two regime vectors. Collect the realizations for \(k=1,\dots,r_{\gamma(\ell)}\), \(\Sigma_{\gamma_k(\ell)}(\ell)\) and \(\pi_{\gamma_k(\ell)}(\ell)\) and for \(k=1,\dots,r_{\delta(\ell)}\), \(\Sigma_{\delta_k(\ell)}(\ell)\) and \(\pi_{\delta_k(\ell)}(\ell)\) into \(([ndr_{\beta(\ell)}]\times 1)\) vector \(\pi_{\hat{\beta}(\ell)}(\ell)\) and \((n\times[ndr_{\beta(\ell)}])\) matrix \(\Sigma_{\hat{\beta}(\ell)}(\ell)\), namely,
+
+\(\pi_{\hat{\beta}(\ell)}(\ell):=\big(\pi_{\gamma_1(\ell)}(\ell)',\dots,\pi_{\gamma_{r_{\gamma(\ell)}}(\ell)}(\ell)',\pi_{\delta_1(\ell)}(\ell)',\dots,\pi_{\delta_{r_{\delta(\ell)}}(\ell)}(\ell)'\big)'\) (125)
+
+and
+
+\(\Sigma_{\hat{\beta}(\ell)}(\ell):=\big[\Sigma_{\gamma_1(\ell)}(\ell):\cdots:\Sigma_{\gamma_{r_{\gamma(\ell)}}(\ell)}(\ell),\Sigma_{\delta_1(\ell)}(\ell):\cdots:\Sigma_{\delta_{r_{\delta(\ell)}}(\ell)}(\ell)\big].\) (126)
+
+Similar to equation (37), for _u_=_t_+1_,...,T_, we denote a position of the regime \(s_u(\ell)\) in the regime vector \(\hat{\beta}(\ell)\) by \(o_\ell(\ell)\). Let us define a matrix \(D_{\hat{\beta}(\ell)}:=\big[j_{o_{t+1}(\ell)}:\cdots:j_{o_T(\ell)}\big]'\), where \(j_o(\ell)\) is an (\(r_{\beta(\ell)}\times 1\)) unit vector, whose _o_-th element 1 and others 0. Then, one revives the vector \(\pi_{\bar{s}_t^c(\ell)}=\big(D_{\hat{\beta}(\ell)}\otimes I_{nd}\big)\pi_{\hat{\beta}(\ell)}\) and matrix
+
+\(\Sigma_{\bar{s}_t^c(\ell)}=\text{diag}\big\{\big((D_{\hat{\beta}(\ell)}\otimes I_n)\Sigma_{\hat{\beta}(\ell)}\big)_1,\dots,\big((D_{\hat{\beta}(\ell)}\otimes I_n)\Sigma_{\hat{\beta}(\ell)}\big)_T\big\}.\) (127)
+
+Fourth, we consider a simulation method that generate the regime vector \(\bar{y}_t^c(\ell)\) from the density function \(f(\bar{y}_t^c|\pi_\beta,\Sigma_\beta,s,\mathcal{F}_t)\). Let us assume that
+
+\(\varphi_s=\left[\begin{array}{ c }
+\varphi_{1,\bar{s}_t} \\
+\varphi_{2,\bar{s}_t^c}
+\end{array}\right]\text{and}\Psi_s=\left[\begin{array}{ c c }
+\Psi_{11,\bar{s}_t} & 0 \\
+\Psi_{21,\bar{s}_t^c} & \Psi_{22,\bar{s}_t^c}
+\end{array}\right]\) (128)
+
+20

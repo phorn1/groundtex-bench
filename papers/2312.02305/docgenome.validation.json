@@ -1,0 +1,91 @@
+{
+  "markdown": "out/papers/2312.02305/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 2,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title ('Effects of a Mixed Reality Headset on the Delay of Visually Evoked Potentials'), the author list, the affiliations and the corresponding-author line are missing from the extraction."
+        }
+      ],
+      "analysis": "The extraction contains the abstract and the introduction text, and both match the page. It omits the title, the authors and the affiliations, which appear above the abstract. The citations appear on the page as bold unresolved keys (EEG˙VR and similar), and the extraction renders them as \\parencite commands. That is an acceptable representation of them. The abstract and introduction wording is otherwise faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The Analysis section continues past the page's last line ('very distorted'). The extraction adds 'signals were set aside. From the remaining data, 75 random VEPs ... resampling test (n=20) ... \\parencite{resampling}.' This text is not on page 2 and presumably belongs to the next page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image appears at the end of the extraction, but on the page it is at the top, above the caption and the Methods heading."
+        }
+      ],
+      "analysis": "The extraction matches the page in the caption, the section headings, and the Subjects and Experiments text. Two problems remain. The page's Analysis section ends mid-sentence at 'Those recordings with ocular movement or with very distorted'. The extraction goes on past that point with text that is not on this page. The figure image sits at the top of the page above its caption, but the extraction puts the image at the very end, after all the text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the sentences 'All analyses were conducted with IGOR 9 PRO. For each VEP recording, we isolated 100 [ms] before and 300 [ms] after ... with very distorted' at the start of the paragraph. This text is not on page 3, where the paragraph begins with 'signals were set aside.'"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure graphic (EEG_setup_3.png) is placed at the very end of the extraction. On the page it sits at the top, above its caption and before all the text."
+        }
+      ],
+      "analysis": "The page starts with the Figure 2 graphic, then its caption, then a paragraph that begins mid-sentence with 'signals were set aside.', then the '3 Results' heading and its paragraph. The extraction adds a first part of the methods paragraph ('All analyses were conducted with IGOR 9 PRO... Those recordings with ocular movement or with very distorted') that is not on this page. It was probably on the previous page. The extraction also puts the figure image after all the text, although the page shows it above the caption. The 'Results' heading is written as \\section{Results}, which is acceptable. The remaining text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure (EEG_resum_std includegraphics) is placed at the end, after the caption and paragraph. On the page it appears at the top, above the caption.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The caption and body text match the page, including the Bonferroni sentence and the reference to Figure 4. The short caption title 'Potencials' is only the optional bracketed caption argument and not visible text, so it doesn't matter. On the page, the figure (six VEP panels) comes first, then the Figure 3 caption, then the paragraph. In the extraction, the figure include comes last, after the paragraph, so the order is wrong.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure image is placed at the end, after the Discussion section. On the page it sits at the top, above its caption. The caption is therefore detached from its figure."
+        }
+      ],
+      "analysis": "The page has a six-panel histogram figure at the top, then its Figure 4 caption, then Section 4 Discussion, a single long paragraph. The extraction's caption text matches the page. The Discussion text also matches, and the \\section heading would render as '4 Discussion'. The \\parencite markers stand in for the bold 'VEP·alterations' citations on the page, which is acceptable. The extraction places the caption first and the \\includegraphics figure after the Discussion text. On the page the figure comes before the caption and the Discussion. The caption is therefore separated from its figure and the figure is moved to the end of the page. This contradicts the page order.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 5,
+    "extracted": 5,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

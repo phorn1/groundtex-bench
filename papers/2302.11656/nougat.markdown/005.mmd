@@ -1,0 +1,17 @@
+and the mortality rate for Medicare enrollees (Wu et al., 2020) in Texas at the ZIP code level. In Section 5, we conclude the paper with a discussion and avenues for future work. The code for the simulations and the application can be found at https://github.com/dafzorzetto/HTEBayes.
+
+## 2 Confounder-Dependent Mixture Model
+
+### Setup, Definitions, and Assumptions
+
+Let \(i\) be the study unit, with \(i\in\{1,\dots,n\}\), and \(T_{i}\in\{0,1\}\) be the binary treatment with observed value \(t_{i}\). According to the Rubin Causal Model (Rubin, 1974), the potential outcomes for unit \(i\) are defined as \(\{Y_{i}(0),Y_{i}(1)\}\in{\mathds{R}}^{2}\), for \(i=1,\dots,n\). Specifically, \(Y_{i}(0)\) is the outcome when the unit \(i\) is assigned to the control group, while \(Y_{i}(1)\) is the outcome when it is assigned to the treatment group.
+
+In practice, however, for \(i=1,\dots,n\), we observe only \(y_{i}\in{\mathds{R}}\), that is the realization of the random variable \(Y_{i}\) defined as
+
+\[Y_{i}:=(1-T_{i})\cdot Y_{i}(0)+T_{i}\cdot Y_{i}(1).\]
+
+Conversely, we can not observe the realization \(y_{i}^{mis}\in{\mathds{R}}\) of the random variable \(Y_{i}^{mis}\) defined as \(Y_{i}^{mis}:=T_{i}\cdot Y_{i}(0)+(1-T_{i})\cdot Y_{i}(1)\).
+
+Additionally, we define \({x}_{i}\subseteq\mathcal{X}\) the \(p\)-dimensional vector of subject-specific background characteristics, covariates, and potential confounders--also called pre-treatment variables. Each vector \({x}_{i}\) can contain both categorical and continuous variables. The tuple \((y_{i},t_{i},{x}_{i})\) for \(i=1,\dots,n\) therefore represents the observed quantities.
+
+Our goal is to estimate the causal effect of the treatment on the outcome on the basis of the potential outcome and the observed covariates \(x\). To do so, it is necessary to specify causal effects of interest and the assumptions needed to identify these estimands from real-world data. In particular, the causal effects are defined as functions of the two potential outcomes. While it is possible to

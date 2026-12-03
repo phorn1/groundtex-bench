@@ -1,0 +1,21 @@
+world model can provide constraints on the inputs to the program and indicates what an attacker can/cannot do. Such a systems-based perspective helps not only add potentially missing (composite) subsystems but also to develop systems with specific properties, e.g., reliability and security like in the given example.
+
+We highlight the role of compositionality in designing systems, including Generative AI systems. The concept of compositionality as stated here is broad and blurry. Compositionality is studied in various domains, e.g., in DL Bereska & Gavves (2024), causality theory Cohen (2022), software engineering Tripakis (2016). A mathematical field called category theory Fong & Spivak (2018) tries to encompass all these perspectives on compositionality so that it can help to find analogies and build upon them. There are multiple great examples of how category theory can be used in various domains, e.g., for understanding causality Cohen (2022), or analyzing systems Bakirtzis et al. (2021); Lloyd (2021).
+
+## 3 Generative AI Systems
+
+### 3.1 LLMs as systems
+
+Language Models are probabilistic models of a language, e.g., a natural language or a programming language. As such, they take processed language (e.g., n-grams, a bag of words) as input and generate new content. Large Language Models (LLMs) are language models parameterized by neural networks, e.g., Recurrent Neural Networks (RNNs), transformers, or state space models. However, in fact, LLMs are not only language models, they consist of multiple modules. Each LLM requires a *tokenizer* to turn text into numbers (e.g., integers), and an *embedding* that changes tokenized text to real-valued vectors. Sometimes, both modules are treated as one (e.g., vectorizers in scikit-learn). A popular choice for a tokenizer these days is *byte pair encoding* which greedily merges commonly occurring sub-strings based on their frequency Gage (1994). The embedding module serves only a single purpose, namely, to map a token represented as a one-hot vector to a real-valued vector of size $D$. Then, after processing embeddings using a neural network, the output must be de-tokenized to a string again.
+
+<table><tr><td><img></td><td><img></td></tr><tr><td>A</td><td>B</td></tr></table>
+
+Figure 3: Diagrams for LLMs: **A**. An unconditional LLM. **B**. A conditional LLM.
+
+In general, we can distinguish three types of LLMs:
+
+1. **Encoders** take a piece of text (string) and return an encoding, i.e., a numerical representation of the input. Encoders can have access to the whole input at any point of processing and they do not require any specific constraints. They provide outputs in a single forward run both during training and at the inference time.
+
+2. **Decoders** are used for *generating* new texts (strings). They can be seen as autoregressive models and, as such, neural networks parameterizing them must be *causal*. For decoders, the sampling procedure is an iterative process, which is typically slow.
+
+3. **Encoder-Decoders** and **Encoder-Encoders** are LLMs that are conditioned on additional information. Therefore, an additional encoder is used to process conditioning, and then an encoder or a decoder provides an encoding of input text or generates new text, respectively.

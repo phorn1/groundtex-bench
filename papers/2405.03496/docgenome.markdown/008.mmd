@@ -1,0 +1,60 @@
+The interest of this quadratic approximation is that Eq. \eqref{eqn:quadHJBHB} has a solution in the form of a quadratic polynomial in $y$, i.e. $\check \theta(t,y, \nu) = - A(t, \nu)y^2 -  B(t, \nu)y - C(t, \nu)$, where $(t,\nu) \mapsto A(t,\nu) \in \mathbb R$, $(t,\nu) \mapsto B(t,\nu) \in \mathbb R$ and $(t,\nu) \mapsto C(t,\nu) \in \mathbb R$ solve a system of PDEs. As the value of $C$ is irrelevant for what follows, we only report here the equations for $A$ and $B$:
+
+
+\begin{align}\label{PDEsysHB}
+\begin{cases}
+\partial_tA(t,\nu) &= 2A(t,\nu)^2 \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1}\phi^{0,1}(z)\alpha^{0,1}_2(z) + \lambda^{1,0}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz) - (2\mu + \nu + \bar \lambda{\bar \eta}^2)A(t,\nu)\\
+&\qquad - \left( 2\rho \nu \xi +k(\bar \nu - \nu)\right) \partial_\nu A(t,\nu) - \frac 12 \nu \xi^2 \partial^2_{\nu \nu } A(t,\nu)  - \frac{\gamma}{2}\left(\nu + \bar \lambda{\bar \eta}^2\right),\\
+\partial_tB(t,\nu)  &= \mu \left(1 - B(t,\nu) \right) -  \left( \rho \nu \xi +k(\bar \nu - \nu)\right) \partial_\nu B(t,\nu) - \frac 12 \nu \xi^2 \partial^2_{\nu \nu } B(t,\nu) \\
+&\qquad  + 2A(t,\nu)\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1}\phi^{0,1}(z)\alpha^{0,1}_1(z) - \lambda^{1,0}\phi^{1,0}(z)\alpha^{1,0}_1(z) \right)m(dz)\\
+&\qquad - 2A(t,\nu)^2\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z^2 \left(\lambda^{0,1}\phi^{0,1}(z)\alpha^{0,1}_2(z) - \lambda^{1,0}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz) \\
+&\qquad + 2A(t,\nu)B(t,\nu)\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1}\phi^{0,1}(z)\alpha^{0,1}_2(z) + \lambda^{1,0}\phi^{1,0}(z)\alpha^{1,0}_2(z) \right)m(dz)  ,\\
+A(T,\nu) &= 0,\\
+B(T,\nu) &= 0.\\
+\end{cases}
+\end{align}
+
+The PDE system \eqref{PDEsysHB} can be solved numerically far more easily than Eq. \eqref{eqn:HJBHB}. Indeed, the dimensionality of the problem has been reduced and there is no more cross derivatives terms, hence no more geometric problem related to the numerical grid. Furthermore, the system is triangular. One can first solve numerically the equation for $A$ which is a nonlinear parabolic PDE with one state variable whose only nonlinear term is of order $0$. An implicit scheme is therefore perfectly suited to approximate $A$. Once $A$ is approximated numerically, $B$ can be approximated numerically very easily since it is the solution of a linear parabolic PDE with one state variable. Once we have $A$ and $B$, approximations of the optimal markups can be computed by replacing $\theta$ by $\check \theta$ in Eqs. \eqref{optquotes01H} and \eqref{optquotes10H}. We thereby obtain 
+
+
+\begin{align}\label{quadoptquotes01HB}
+ \check \delta^{0,1*}(t,z) = \bar \delta^{0,1} \Big(z, A(t,\nu_t) \left(z-2Y_{t-} \right) -B(t,\nu_t) \Big)
+ \end{align}
+
+
+ and
+
+
+\begin{align}\label{quadoptquotes10HB}
+\check \delta^{1,0*}(t,z) = \bar \delta^{1,0} \Big(z, A(t,\nu_t) \left(z+2Y_{t-} \right) +B(t,\nu_t) \Big).   
+ \end{align}
+
+\subsection{A Stein-Stein volatility model with jumps}
+
+\subsubsection{Model, Hamilton-Jacobi-Bellman equation and optimal markups}
+
+Stochastic volatility models were initially introduced in the 1990s as extensions of the Black-Scholes model, designed to capture the volatility smile or skew observed in option prices. The Heston model describes the dynamics of the instantaneous variance using a square-root (CIR) process, whereas the Stein-Stein model utilizes an Ornstein-Uhlenbeck process to model the instantaneous volatility. In the subsequent discussion, we explore an extension of the Stein-Stein model in two directions: (i) the extension \textit{à la} Schöbel and Zhu \cite{schobel1999stochastic}, which permits any correlation coefficient between the Brownian motions driving the price and volatility processes, and (ii) the addition of price jumps.\\
+
+Mathematically, the price process $(S_t)_{t \in \mathbb R_+}$ has the following dynamics:
+
+
+$$
+\begin{cases}
+    dS_t = \mu S_t dt + \sigma_t S_t dW^S_t + S_t\int_{\eta \in \mathbb R} \eta \bar J(dt,d\eta),\\
+    d\sigma_t = k (\bar \sigma - \sigma_t) dt +  \xi dW^\sigma_t
+\end{cases}
+$$
+
+
+where:
+
+
+\begin{itemize}
+\item $\mu \in \mathbb R$ is a known deterministic drift;
+\item $(\sigma_t)_{t\in \mathbb R_+}$ is the instantaneous volatility process with values in~$\mathbb R$;
+\item $\bar J$ is a marked point process with constant-in-time kernel $\bar \lambda \zeta(d\eta)$ where $\bar \lambda$ is the rate of jumps and $\zeta$ the probability measure of jump sizes in relative value (assumed to be such that $\int_{\eta \in \mathbb R} \eta \zeta(d\eta) = 0$);
+\item $k>0$ is the rate of mean reversion of the instantaneous volatility;
+\item $\xi>0$ measures the stochasticity of the instantaneous volatility process;
+\item $\bar \sigma >0$ is the long-term instantaneous volatility;
+\item $\left(W^S_t, W^\sigma_t \right)_{t\in \mathbb R_+}$ is a 2-dimensional standard Brownian motion independent of $\bar J$ with $d\langle W^S, W^\sigma \rangle_t = \rho dt$ for $\rho \in [-1,1]$.\\
+\end{itemize}

@@ -1,0 +1,25 @@
+and we see therefore that \((Y_{t},\lambda_{t}^{0,1},\lambda_{t}^{1,0})_{t\in\mathbb{R}_{+}}\)is Markovian. 
+
+The stochastic optimal control problems (2) write therefore 
+
+\[\sup_{\left(\delta^{0,1},\delta^{1,0}\right)\in\mathcal{A}}\] 𝔼[∫0T{∫z∈ℝ+∗(zδ0,1(t,z)Λ0,1(t,z,δ0,1(t,z))+zδ1,0(t,z)Λ1,0(t,z,δ1,0(t,z)))m(dz)}dt +∫0TμYtdt−γ2σ2∫0TYt2dt]. (35)  
+
+For a given \(\gamma\), we associate with (35) a value function \(\theta:[0,T]\times\mathbb{R}\times\mathbb{R}_{+}^{*}\times\mathbb{R}_{+}^{*} \rightarrow\mathbb{R}\) and the following Hamilton-Jacobi-Bellman equation: 
+
+{0=∂tθ⁢(t,y,λ0,1,λ1,0)+μ⁢y⁢(1+∂yθ⁢(t,y,λ0,1,λ1,0))−γ2⁢σ2⁢y2+12⁢σ2⁢y2⁢∂y⁢y2θ⁢(t,y,λ0,1,λ1,0)−κ⁢(λ0,1−λ∞0,1)⁢∂λ0,1θ⁢(t,y,λ0,1,λ1,0)−κ⁢(λ1,0−λ∞1,0)⁢∂λ1,0θ⁢(t,y,λ0,1,λ1,0)+ℝ+∗(zλ0,1ϕ0,1(z)H0,1(z,θ⁢(t,y,λ0,1,λ1,0)−θ⁢(t,y−z,λ0,1+κ⁢𝔪,λ1,0)z)+zλ1,0ϕ1,0(z)H1,0(z,θ⁢(t,y,λ0,1,λ1,0)−θ⁢(t,y+z,λ0,1,λ1,0+κ⁢𝔪)z))m(dz),θ⁢(T,y,λ0,1,λ1,0)=0, (36)  
+
+where \(H^{0,1}\)and \(H^{1,0}\)are defined as in Section 3. 
+
+Using the same ideas as in [20] and with the same notations as above, we find that the markups that maximize our modified objective function are 
+
+\[\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t- },\lambda^{0,1}_{t-},\lambda^{1,0}_{t-})-\theta(t,Y_{t-}-z,\lambda^{0,1}_{t-}, \lambda^{1,0}_{t-})}{z}\right)\] (37)  
+
+and 
+
+\[\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t- },\lambda^{0,1}_{t-},\lambda^{1,0}_{t-})-\theta(t,Y_{t-}+z,\lambda^{0,1}_{t-}, \lambda^{1,0}_{t-})}{z}\right).\] (38)  
+
+#### Curse of dimensionality 
+
+The principal challenge with the above model is its dimensionality. In the basic geometric Brownian setting for prices, solving the optimal stochastic control problems (35) necessitates a value function with time and three state variables. Incorporating the models from Section 3 would increase the number of state variables to four or even five. Relying on such high-dimensional equations for a market making strategy is highly problematic. Moreover, the situation becomes even more critical as the quadratic Hamiltonian approximation technique, often utilized in Section 3, does not provide a means to reduce this dimensionality. This limitation arises because assuming the value function to be quadratic in \(y\) does not result in linear terms in \(y\) when computing finite differences in the Hamiltonian terms, due to simultaneous jumps in both the \(y\) variable and the intensity variables. 
+
+While liquidity models based on Hawkes processes may offer a good statistical representation, they prove inadequate for our stochastic optimal control problems. The next section presents an alternative approach that effectively sidesteps the complications associated with Hawkes processes, thereby providing a more tractable solution for incorporating varying liquidity into our quoting strategies. 

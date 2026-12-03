@@ -1,0 +1,19 @@
+<graphics>
+
+Figure 2: An overview of the data transformation process
+
+<graphics>
+
+Figure 3: An example of a special case: the relationship between _Teacher_ and _Student_ has a cardinality of many-to- many, so the relationship corresponds to a table (_teach_) in the database.
+
+the _relation tables_ into the ER model as entity-entity relationships.
+
+## Schema Linking
+
+Schema linking is a widely used technique in text-to-SQL (Wang et al. 2020; Guo et al. 2019). The goal of schema linking is to recognize which tokens in the NL utterances correspond to tables and columns. Previous work (Wang et al. 2020; Guo et al. 2019) typically uses string-match to match the tokens of the NL utterances with the names of tables/columns.
+
+For our work, the goal of schema linking is to recognize the entities, attributes, and relationships in an NL utterance. There are some differences between the previous work and ours. In text-to-SQL, the target SQL query is invisible to the model, so the schema linking algorithm needs to match the tokens with all the tables/columns in the database. Our data transformation algorithm takes advantage of the corresponding SQL query, which contains all potential tables/columns that may appear in the NL utterance. In this way, the data transformation algorithm needs to match the tokens with only the tables/columns that appear in the corresponding SQL query, and the range of matches has been greatly narrowed.
+
+Our schema linking consists of three steps. First, we extract the tables/columns from the SQL query. To further narrow the range, we remove _relation tables_ and their columns because these tables/columns do not correspond to any entities/attributes in the raw ER model. Second, we enumerate all n-grams of lengths 1 to 5 in the NL utterance in the descending order of length, and we match each of them with the candidate tables/columns names. If an n-gram exactly matches the name of a table/column, or it is a sub- sequence of the name of a table/column, we label the tokens in this n-gram as _Table_/_Column_. Once an n-gram is recognized, we remove other n-grams that overlap with it from the candidates, and doing so ensures that each token has at most one type of label. After string-matching, we label all the unlabeled tokens as _Other_. Third, we map all of the matched tables/columns into the raw ER model to get the corresponding entities/attributes. For all relationships between the matched tables/columns, if the relationship appears in the SQL query, such as table joining, or belonging relationship between tables and columns, we also map the relationship into the raw ER model to get the corresponding relationship.
+
+After schema linking, we get a token-level annotation for each NL utterance, we can also get the set of entities, attributes, and relationships that appear in each NL utterance.

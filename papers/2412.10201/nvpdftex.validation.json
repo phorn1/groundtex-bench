@@ -1,0 +1,134 @@
+{
+  "markdown": "out/papers/2412.10201/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 7,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact: 'doubly- asymptotic' has a space after the hyphen. The page has the compound 'doubly-asymptotic', which only breaks across a line there."
+        }
+      ],
+      "analysis": "The extraction matches the page's title, authors, date, abstract, section heading and all introduction paragraphs, in the correct order. The equation (1) content is present, though the equation number is not shown in the extraction. The only discrepancy is a stray space in 'doubly- asymptotic' in the second paragraph. On the page this is a genuine hyphenated compound that happens to break across a line, so it should read 'doubly-asymptotic'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifact in Theorem 1.1: 'self- similar metric' should be 'self-similar metric'."
+        }
+      ],
+      "analysis": "The extraction follows the page closely. It has all paragraphs, the theorem, the section heading, the V_n definitions and the final sentence, in the right order. The math matches the page, including the max over |i|=1, γ(*f^N) < C/λ^{N/2}, and the superstructure definitions. One flaw: Theorem 1.1 has 'self- similar', which keeps a line-break hyphen and adds a space. The page shows 'self-similar' broken across two lines.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. All the text is present and in reading order. This covers the Transfer Principle paragraph, Theorem 2.1, Proposition 2.2, the bi-Lipschitz, hyperbolic and self-similar definitions with their three displayed formulas, and the Section 3 heading and intro. The page number is also included. The only differences are cosmetic. The calligraphic X is rendered as plain X, and some sub/superscript and italic markup is messy. The typo 'Thoughout' is in the original. No content is missing, added or reordered.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The 'not asymptotic' symbol ≁ is garbled as '\\unknown\\sim' in three places: 'f^m(x) \\unknown\\sim f^m(y)' at the end of the Proposition 3.1 proof, and '*f^N(x) \\unknown\\sim *f^N(y)' in the Lemma 3.2 proof."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inequality 'r < *dist(...)' is garbled as '_r\\<_<sup>*</sup>dist(...)', with a stray backslash and mixed emphasis and superscript markup."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, formulas and reading order. The two exceptions are the non-asymptotic symbol and one garbled inequality. The page shows ≁ (not asymptotic) in three places: the end of the Proposition 3.1 proof, and twice in the Lemma 3.2 proof ('*f^N(x) ≁ *f^N(y)' and 'f^m(x) ≁ f^m(y)'). The extraction renders each of these as '\\unknown\\sim', which is invalid LaTeX and not the intended symbol. The inequality 'r < *dist(...)' is rendered as 'r\\<' inside italic and superscript markup, which is a mild markup artifact. Plain 'lim' appears instead of \\lim, which is minor. The QED boxes are missing, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. It covers the opening line, Remark 3.3 with its formula, the Utz intro, Theorem 3.4, the proof, the Figure 1 placeholder and caption, the closing continuity argument, and the start of Remark 3.5. The text and math match the page, and the reading order is correct. I found no missing or spurious content and no markup errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The 'not infinitely close' relation f^m(x) ≁ f^m(y) is rendered as the garbled, invalid LaTeX '\\unknown\\sim'. The negated-similarity symbol is lost."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, theorem, proof steps and reading order. The one error is in step (3→1). The page shows f^m(x) ≁ f^m(y), meaning 'not infinitely close'. The extraction renders this as \\unknown\\sim, which is a garbled, invalid LaTeX command and drops the negation. Everything else matches, apart from minor notation differences that don't change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In Example 4.2 the condition '0<a<b<1' and the interval 'I=[0,1)' are garbled. The text has stray backslash-escaped '<' characters and misplaced underscore emphasis markers ('0_\\<a\\<b\\<_1'), instead of clean inline math.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page's text, the two piecewise definitions, the Figure 2 caption and the page number. The commutative diagram at the bottom (Σ^Z, σ, it, I, T) is represented only by empty includegraphics placeholders, which is acceptable for a graphic. The end-of-proof square is omitted, which is minor. The one real flaw is the markup in Example 4.2: the inequality '0 < a < b < 1' and the interval 'I = [0,1)' are written as '_I_=[0_,_1), 0_\\<a\\<b\\<_1', with stray backslash escapes and misplaced italic markers, so the text is garbled.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: the opening paragraph, the Section 5 definitions and bullet list, Theorem 5.1 with its proof, Section 6, Remark 6.1 and Lemma 6.2. The text, the math, the heading structure and the order all match the page. The page number is included, which is optional. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. These parts match the page: the end of Lemma 6.2 and its proof, Theorem 6.3 and its proof, and Theorem 6.4 and its proof. The formulas, the order of content and the emphasis all agree. I found no missing, spurious or garbled content. The page number is included, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "The extraction matches the page. The opening sentence, the Figure 3 caption, both paragraphs, and the two displayed formulas are all present, in order. The math reads correctly: m' in *Z, the c/2 bound, x', y', x'', y'', h, the continuity statement, and the bi-Lipschitz formula with its Transfer Principle version. One phrase, *f^m(x), uses clumsy HTML sup/italic markup, but it renders as the same content. The figure is shown as a placeholder, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the page with the extraction section by section. The figure and caption match, and the placeholder stands in for the graphic. The three displayed equations match the page: the chain of inequalities, the logarithm step, and the bound on N. The sentence beginning 'But ...' and the Theorem 1.1 proof match. The four references match, and the page number is included. The ∗dist notation and the \\(\\gamma(^*f^N)\\) formula are rendered acceptably. I found no missing, spurious, or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In reference [13], the author name \"Pražák\" is extracted as \"Pra˘zák\". The háček on the z is garbled into a separate breve character placed after the a."
+        }
+      ],
+      "analysis": "I compared all 13 references, [5] to [17], and the page number against the page. The order, numbering, authors, titles, venues, volumes, page ranges and years all match. Italic titles are preserved. Hyphens in place of en dashes are only typographic. The one discrepancy is in reference [13]: the page shows the surname \"Pražák\", and the extraction has \"Pra˘zák\", with a detached breve and no proper ž.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 12,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 6,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

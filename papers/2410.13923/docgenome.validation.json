@@ -1,0 +1,157 @@
+{
+  "markdown": "out/papers/2410.13923/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 12,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title 'Mathematical modelling to inform outbreak response vaccination' is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author list (Manjari Shankar, Anna-Maria Hartner, Callum R.K. Arnold, etc., with affiliation superscripts) is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The date 'October 29, 2026' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The ampersand is rendered as '\\&\\ ' in 'Hygiene \\&\\ Tropical Medicine', a garbled escape. A stray line break also splits 'use / of limited vaccine supply' in the abstract."
+        }
+      ],
+      "analysis": "The extraction begins at the affiliations and omits everything above them. The page shows the title 'Mathematical modelling to inform outbreak response vaccination', the full author list with superscripts, and the date 'October 29, 2026'. The affiliations, corresponding author line, abstract and keywords match the page. Minor artifacts: 'Hygiene \\&\\ Tropical' has a stray escape, and the abstract has an unexpected line break between 'use' and 'of'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The footnote text is duplicated. It appears inline at the '10 VPDs' marker and again as a standalone footnote after the paragraph, but the page shows it only once."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph is extended past the page's final visible word 'it'. The extraction adds 'is helpful for the purposes of this review to classify outbreak response distinctly into the investigative, scale-up and control phases ... These phases are illustrated below in figure', which is not on this page."
+        }
+      ],
+      "analysis": "The extraction matches the page's Background section and the 'Main text' and 2.1 headings, and the paragraph text is faithful. Citations are rendered as \\cite commands, which is acceptable because the page shows them as [?]. There are two problems. First, the footnote appears once on the page, but the extraction gives it twice: inline at the '10 VPDs' marker and again as a standalone footnote at the end of the Background section. Second, the page's last paragraph stops at 'it', but the extraction continues with 'is helpful for the purposes of this review to classify outbreak response ... figure \\ref{fig:outbreak_timeline}.' That text is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a sentence and a half ('Mathematical models are useful tools... To understand the significance of iterative policy-oriented modelling, it') that is not on this page. It belongs to the previous page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure (\\includegraphics) is placed at the end, after the subsubsection heading. On the page it comes right after the first paragraph and before the caption. The caption is also separated from its figure."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'is helpful for the purposes of this review...'. The extraction begins with 'Mathematical models are useful tools... To understand the significance of iterative policy-oriented modelling, it', which is not on this page. That text is carried over from the previous page. The remaining paragraphs, the caption and the heading match the page. Citations are given as \\cite commands where the page shows [?], which is acceptable. The figure sits between the first paragraph and the 'The earliest stage' paragraph on the page. The extraction puts the caption right after the first paragraph, but the \\includegraphics comes at the very end, after the 2.1.1 heading. That order contradicts the page, where the figure comes before the caption and the body paragraphs.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. The meningitis sentence continues past 'whilst the largest' with 'reported epidemic occurred in 1996 ... faltered and families avoided seeking healthcare', and the extraction also adds a full paragraph beginning 'Similarly, YF has a non-specific symptom set...'. The page ends at 'whilst the largest', so this text belongs to the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page through the start of section 2.1.4 and the sentence 'By synthesising data and evidence... whilst the largest'. The page ends there, at the bottom of page 4. The extraction continues past that point with 'reported epidemic occurred in 1996... \\cite{greenwood1999manson, mohammed2000severe}', and then a whole further paragraph beginning 'Similarly, YF has a non-specific symptom set...'. Neither appears on this page. The earlier paragraphs and headings are faithful. The \\cite commands stand for the '[?]' references on the page, and the \\subsubsection markup is an acceptable way to mark the headings.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page ('By synthesising data and evidence ... largest reported epidemic occurred in 1996' and the cited sentence start). The page begins mid-sentence at 'reported epidemic occurred in 1996'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues beyond the page's last line ('based on whether there is'). It adds 'IgM confirmation, as well as the recency and coverage of vaccination campaigns', the 'Model simulations of the underlying dynamics...' sentence, and the 'Further, modelling methods...' sentence. None of this is on the page."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'reported epidemic occurred in 1996...' and ends mid-sentence at '...based on whether there is'. The extraction has extra text at both ends. At the start, it adds 'By synthesising data and evidence ... whilst the largest \\emph{reported}', which is not on this page. At the end, it continues past the page with 'IgM confirmation, as well as the recency ... \\cite{msf2024guidelines}' and then adds the two sentences that follow ('Model simulations...', 'Further, modelling methods...'). None of that is on the page. The middle sections (2.1.5, 2.2, 2.2.1, 2.2.2) match the page in order and wording. The LaTeX markup (\\subsubsection, \\cite) is acceptable notation. The headings are unnumbered, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page: \"In practice, it is often not possible...\" through \"Médecins Sans Frontières use different measles outbreak definitions based on whether there is\". The page itself starts at \"IgM confirmation\"."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line (\"...may involve dealing with\") with text from the next page: \"competing objectives or other social and economic costs ... how the end of an outbreak is declared\". This includes several sentences about vaccination benefits and the calendar-year and birth-cohort views."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at \"IgM confirmation, as well as the recency and coverage...\". The extraction begins earlier with \"In practice, it is often not possible...\" and runs through \"Médecins Sans Frontières use different measles outbreak definitions based on whether there is\". None of that text is on this page, so it is spurious. The page ends at \"long-term decision making may involve dealing with\". The extraction carries on past that point, with \"competing objectives or other social and economic costs ... Vaccination activities ... end of an outbreak is declared\", which is also not on this page. The middle sections (2.2.3, 2.3, 2.3.1, and the start of 2.3.2) match the page, apart from the citation commands standing in for [?]. Heading levels and reading order are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on page 7: 'During outbreaks, policymakers often rely on modelling estimates ... Later in an outbreak, long-term decision making may involve dealing with'. This text belongs to the previous page. The page starts at 'competing objectives or other social and economic costs'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page text. After 'Mathematical and statistical' it adds 'models are not always the most appropriate method... They are also dependant on some degree of data... These limitations must be understood... Ultimately, models are only as good as the data that inform them.' None of this is on page 7. It comes from the next page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence at 'competing objectives or other social and economic costs [?]'. The extraction starts earlier, with text that is not on this page ('During outbreaks, policymakers often rely on modelling estimates... Later in an outbreak, long-term decision making may involve dealing with'). The page ends in section 2.5 at 'Mathematical and statistical'. The extraction continues past that point with sentences that are not on this page, from 'models are not always the most appropriate method...' to 'Ultimately, models are only as good as the data that inform them.' The rest of the body text and the two headings (2.4, 2.5) match the page. The headings are marked up as unnumbered \\subsection, which is acceptable. Citations appear as \\cite keys where the page shows [?], which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the sentences 'Modelled estimates cannot substitute for a complete lack of data ... public health action.' These are not on this page. They belong to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts the paragraph with 'Mathematical and statistical models are not always...'. The page text starts at 'models are not always...', so 'Mathematical and statistical' is spurious."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'models are not always the most appropriate method...'. The extraction adds text before this that is not on page 8: the sentences 'Modelled estimates cannot substitute for a complete lack of data...public health action.' and the words 'Mathematical and statistical' before 'models'. This text likely comes from the previous page. The rest matches the page: the remaining paragraph text, the Conclusions section, the Declarations subsections and the Funding text. The \\cite commands stand in for the page's unresolved '[?, ?]' citations, which is acceptable. The heading numbers are dropped because the LaTeX \\section commands generate them, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The extraction's body text matches the page word for word. That covers the funding paragraph, the Authors' contributions paragraph and the Acknowledgements paragraph. The reading order is correct. The two headings are written as \\subsection{...} and the section numbers 4.6 and 4.7 are not shown. That is an acceptable heading representation, since the numbers are auto-generated by the markup. The page number is omitted, which is optional. I found nothing missing, spurious or garbled.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

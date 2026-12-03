@@ -1,0 +1,47 @@
+First we need to show that $\log\det(\bm F'\bm A\bm F)=\log\det(\sum_{i=1}^n a_i\bm f(\bm x_i)\bm f(\bm x_i)')$ with $\bm A=\diag\{a_1, \ldots, a_n\}$ is a concave function of $\bm a=(a_1, \ldots, a_n)'$ for $\bm a\in [0, 1]^n$.
+Denote $\bm B=\diag\{b_1, \ldots, b_n\}$ for $\bm b=(b_1, \ldots, b_n)'\in [0, 1]^n$. We assume that $\bm F'\bm A\bm F$ is nonsingular, thus $\bm F'\bm A\bm F$ is positive definite.
+For any scalar value of $t$, define function $g(t)$
+
+
+\begin{align*}
+g(t)&=\log\det\left(\bm F'\bm A\bm F+\bm F'(t\bm B)\bm F\right)\\
+&=\log\det(\bm F'\bm A\bm F)+\log\det(\bm I_q+t(\bm F'\bm A\bm F)^{-1/2}(\bm F'\bm B\bm F)(\bm F'\bm A\bm F)^{-1/2})\\
+&=\log\det(\bm F'\bm A\bm F)+\sum_{i=1}^q\log(1+t\lambda_i),
+\end{align*}
+
+
+where $\lambda_i$'s are the eigenvalues of the positive definite matrix $(\bm F'\bm A\bm F)^{-1/2}(\bm F'\bm B\bm F)(\bm F'\bm A\bm F)^{-1/2}$.
+Thus $g(t)$ is a concave function in $t$ for any choice of $\bm a$, which is the sufficient and necessary condition that $\log\det (\bm F'\bm A\bm F)$ is a concave function of $\bm a$.
+According to Jensen's inequality, if $\pi(\bm x_i, \bm \eta)\in (0, 1)$ for $i=1, \ldots, n$, then
+
+
+\begin{align*}
+\mathbb{E}_{\bm z|\bm \eta}\left(\log \det(\bm F'\bm V_1\bm F)\right)&\leq \log \det\left(\sum_{i=1}^n \mathbb{E}(Z_i|\bm \eta)\bm f(\bm x_i)\bm f(\bm x_i)'\right)\\
+&=\log \det\left(\sum_{i=1}^n \pi(\bm x_i,\bm \eta)\bm f(\bm x_i)\bm f(\bm x_i)'\right), \\
+\mathbb{E}_{\bm z|\bm \eta}\left(\log \det(\bm F'\bm V_2\bm F)\right)&\leq \log \det\left(\sum_{i=1}^n \mathbb{E}((1-Z_i)|\bm \eta)\bm f(\bm x_i)\bm f(\bm x_i)'\right)\\
+&=\log \det\left(\sum_{i=1}^n(1- \pi(\bm x_i,\bm \eta))\bm f(\bm x_i)\bm f(\bm x_i)'\right).\\
+\end{align*}
+
+
+So we have proved \eqref{eq:lower}.
+
+
+\[
+m=\sum_{i=1}^m I\left(0<\sum_{j=1}^{n_i}Z_{ij}<n_i\right)+\sum_{i=1}^m I\left(\sum_{j=1}^{n_i}Z_{ij}=0\right)+\sum_{i=1}^m I\left(\sum_{j=1}^{n_i}Z_{ij}=n_i\right)\geq q
+\]
+
+
+If $m=q$, \eqref{eq:iffcond} is equivalent to $I\left(0<\sum_{j=1}^{n_i}Z_{ij}<n_i\right)=1$ for $i=1, 2, \ldots, m$.
+A sufficient condition for any $\Pr\left(0<\sum_{j=1}^{n_i} Z_{ij}<n_i\right)\geq \kappa$ can be derived as follows.
+
+
+\begin{align*}
+\Pr\left(0<\sum_{j=1}^{n_i} Z_{ij}<n_i\right) &=1-\pi(\bm x_i, \bm \eta)^{n_i}-(1-\pi(\bm x_i, \bm \eta))^{n_i}\geq \kappa\\
+\Longleftrightarrow \quad &\pi(\bm x_i, \bm \eta)^{n_i}+(1-\pi(\bm x_i, \bm \eta))^{n_i}\leq 1-\kappa.
+\end{align*}
+
+
+Next develop an upper bound for $\pi(\bm x_i, \bm \eta)^{n_i}+(1-\pi(\bm x_i, \bm \eta))^{n_i}$.
+If $\pi(\bm x_i,\bm \eta)\geq 1/2$, denote $a=(1-\pi(\bm x_i, \bm \eta))/\pi(\bm x_i, \bm \eta)$ and $a\leq 1$.
+Then
+

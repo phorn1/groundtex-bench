@@ -1,0 +1,21 @@
+3. We used a \(K\)-Nearest Neighbors (KNN) classifier with the number of neighbors set to 20, a value determined to be optimal through brute-force search. The distance metric used was Minkowski distance.
+4. For RF we used a Random Forest Classifier with 100 estimators, which were chosen through trial and error to balance performance without overfitting.
+
+Below, we present a series of tables and graphs comparing the FA-LR-IS algorithm with other ML methods.
+
+Figure 5 displays the results of goodness of fit for each model, obtained by running the different algorithms. (\(AUC\)) was used to assess the goodness of fit. Each system is color-coded for clarity.
+
+
+
+Table 1 shows the mean and standard deviation (SD) of the \(AUC\) calculated over all repetitions in the experiment. The FA-LR-IS algorithm consistently outperforms the other methods across all system configurations, demonstrating superior discriminatory power as a classification method.
+
+
+
+Figure 6 illustrates the accuracy of reliability estimation for each method. For each system, given a particular sample with a test dataset \(\chi_{2}=\{{\bf x}^{m}_{j},y^{m}_{j};j=1,\ldots,n_{2}\}\), with \(m=1,\ldots,M\), the mean square error \(MSE_{m}\) was calculated using the formula:
+
+\[MSE_{S,m}^{\bullet}=\frac{1}{n_{2}}\sum_{j=1}^{n_{2}}\left(\widehat{R}_{S,j}^{ \bullet,m}-R_{S}({\bf x}_{j}^{m})\right)^{2},\] (2)
+
+where \(R_{S}({\bf x}_{j}^{m})\) represents the true reliability function for the structure \(S\) and \(\widehat{R}_{S,j}^{\bullet,m}\) denotes the reliability estimated using the corresponding method. Table 2 presents the average values and standard deviations (SD) of \(MSE_{S,m}^{\bullet}\) across \(M\) repetitions. As seen in Figure 6,
+
+\begin{table} \begin{tabular}{l c c c c} \hline
+**Models** & **System 1** & **System 2** & **System 3** & **System 4** \\ \hline  & Mean (SD) & Mean (SD) & Mean (SD) & Mean (SD) \\ \hline FA-LR-IS & **0.8218** (0.1338) & **0.7708** (0.1273) & **0.7599** (0.1045) & **0.7674** (0.0992) \\ ANN & 0.6902 (0.1423) & 0.6702 (0.1373) & 0.6907 (0.0970) & 0.6998 (0.0941) \\ KNN & 0.5763 (0.1212) & 0.5510 (0.0905) & 0.6428 (0.0981) & 0.6754 (0.0929) \\ RF & 0.6315 (0.1395) & 0.5928 (0.1110) & 0.6632 (0.1021) & 0.6894 (0.0933) \\ \hline \end{tabular} \end{table} Table 1: Mean and SD of area under the ROC curve (\(AUC\)), defined in (1).

@@ -1,0 +1,84 @@
+{
+  "markdown": "out/papers/2404.14434/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 4,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author list (Marek Wodzinski, Niccolò Marini, Manfredo Atzori, Henning Müller), the four affiliations, and the correspondence email are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues past the end of the page. The text from 'the desired registration steps and algorithms' through 'Several pre-defined configurations are available in the method repository.' is not visible on this page, which ends at 'JSON file with'."
+        }
+      ],
+      "analysis": "The extraction has the title, abstract, section 1, and the start of section 2.1 in the right order. Two things are wrong. The author names and the four affiliations plus the correspondence line under the title are left out. The extraction also continues the last paragraph past where the page ends. The page's last line is 'The user configures the pipeline using a JSON file with'. The extraction adds 'the desired registration steps and algorithms…' and a following sentence about pre-defined configurations, none of which is visible. The \\cite and \\ref commands stand in for the page's '[?]' and the reference number, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a sentence fragment from the previous page ('The user configures the pipeline using a JSON file with'). The page text starts at 'the desired registration steps and algorithms.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The Affine Registration paragraph includes a sentence the page does not show ('Exemplary results of the initial alignment using WSIs from the ANHIR dataset ... Figure 3'). The page ends at 'consecutive slices.'"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure image (includegraphics) is placed at the end of the extraction, but it appears at the top of the page, before the caption and the text."
+        }
+      ],
+      "analysis": "The extraction is mostly faithful, but it has three discrepancies. (1) It opens with 'The user configures the pipeline using a JSON file with', which is not on this page. The page text starts at 'the desired registration steps and algorithms.' (2) The last paragraph continues past where the page ends. The page stops at 'consecutive slices.', but the extraction adds 'Exemplary results of the initial alignment using WSIs from the ANHIR dataset ... Figure 3.' (3) The figure image appears at the top of the page, but the extraction puts the includegraphics at the end, after the caption and all the text. That contradicts the page order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The page holds three figures with captions (Figures 2, 3 and 4) and the page number 3. The extraction has the three caption texts, including the original 'preproccesing' typo, and three includegraphics placeholders. The captions are emitted as bare \\caption commands, grouped before the images. The figure order matches the page. The page number is optional. The caption text is accurate. The captions lack their 'Figure N.' labels, which a LaTeX caption would number automatically. Grouping the captions before the graphics is a minor ordering oddity, but the order within each group is consistent. I find no substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The page shows a figure and its caption, 'Figure 5. Exemplary results ... at the cell level.' The extraction has the caption text and an image placeholder. The caption text matches. The 'Figure 5.' label is missing from the caption. The label is part of the visible caption text, but the \\caption command would usually generate it, so this is an acceptable omission. The graphic content (column headers and level labels) may be omitted, and the image placeholder stands in for it. The page number is optional. The extraction is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with two sentences (\"The library is useful for performing the initial affine registration of WSIs. The affine registration may be useful for e.g. 3-D reconstruction from numerous consecutive slices.\") that do not appear on this page. They are probably carried over from the previous page."
+        }
+      ],
+      "analysis": "The extraction matches the page from \"Exemplary results of the initial alignment...\" onward. That includes the Nonrigid Registration, Computational details, Impact and conclusions, Acknowledgements, Declaration and Data availability sections, in the right order. The extraction opens with two sentences that are not on this page: \"The library is useful for performing the initial affine registration of WSIs. The affine registration may be useful for e.g. 3-D reconstruction from numerous consecutive slices.\" The page begins directly with \"Exemplary results of the initial alignment...\". The LaTeX citations and figure references stand in for the page's [?] and figure numbers, which is acceptable.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 5,
+    "extracted": 5,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

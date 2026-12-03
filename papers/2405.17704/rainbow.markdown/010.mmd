@@ -1,0 +1,41 @@
+Table 4: Ablation study of our approach with ratio hyperparameter \(r\). All approaches are capped to 50m. 
+
+   ratio $r$    AbsRel$\downarrow$   SqRel$\downarrow$   RMSE$\downarrow$   RMSE log $\downarrow$   A1$\uparrow$    A2$\uparrow$    A3$\uparrow$    Uncertainty $u$
+  ------------ -------------------- ------------------- ------------------ ----------------------- --------------- --------------- --------------- -----------------
+   ${7}/{4}$          0.170                1.092          \*\*4.406\*\*             0.241               0.783           0.918           0.967           216.83
+   ${9}/{2}$          0.169                1.115              4.437                 0.240               0.783           0.918           0.967           198.83
+   ${6}/{5}$          0.183                1.441              4.635                 0.252               0.775           0.912           0.963           219.29
+   ${8}/{15}$         0.176                1.153              4.414                 0.243               0.779           0.915           0.966           210.15
+     $2/1$        \*\*0.161\*\*        \*\*1.028\*\*          4.449             \*\*0.237\*\*       \*\*0.785\*\*   \*\*0.918\*\*   \*\*0.968\*\*   \*\*170.73\*\*
+
+
+our method to a standard baseline inspired by FixMatch ( Sohn et al. ,  2020 ) that only leverages data augmentations within the target KITTI domain, i.e., without considering our multi-stream perturbation consistency losses. Note: all experiments in Tab.  5  are conducted without using the pairwise source loss \(\mathcal{L}_{\sum}^{s}\) except from the experiment ’Ours’ in the last row. In particular, we evaluate a setup using strong color-space augmentations only, and compare to RandAugment’s geometric transformations. No weak augmentations were applied in all these setups. 
+
+The ablation study allowed us to assess the benefits of including geometric augmentations into our approach. Our experimental findings indicate that semi-supervised techniques for depth estimation consistently outperform direct pretraining (see the ”all synthetic” experiment in Tab.  2 ) without additional adaptation or regularisation. However, incorporating geometric data augmentations into the consistency regulariser provides a substantial boost in performance. Overall, our complete approach shows considerable improvements on the absolute relative error and squared relative error - two key metrics for assessing depth estimation accuracy. 
+
+Table 5: Ablation study: comparison with FixMatch ( Sohn et al. ,  2020 ) baselines. All approaches are capped to 50m and all experiments are subjected to pre-training. 
+
+                  Method                  AbsRel$\downarrow$   SqRel$\downarrow$   RMSE$\downarrow$   RMSE log $\downarrow$   A1$\uparrow$    A2$\uparrow$    A3$\uparrow$
+  -------------------------------------- -------------------- ------------------- ------------------ ----------------------- --------------- --------------- ---------------
+   Colorspace perturbations in $D_{T}$          0.183                1.393              4.697                 0.250               0.775           0.912           0.964
+   RandAugment perturbations in $D_{T}$         0.172                1.159              4.475                 0.239               0.781           0.916           0.965
+    Ours with $\mathcal{L}_{\sum}^{s}$      \*\*0.161\*\*        \*\*1.028\*\*      \*\*4.449\*\*         \*\*0.237\*\*       \*\*0.785\*\*   \*\*0.918\*\*   \*\*0.968\*\*
+
+
+**Significance of combining** _ L_ _s_ P ** and** _ L_ _t_ _cons_ To determine the effectiveness of our proposed approach combining source loss \(\mathcal{L}_{\sum}^{s}\) and target loss \(\mathcal{L}_{cons}^{t}\)we conduct an ablation study using the losses separately (see Tab.  6 ). 
+
+Table 6: Comparison of our approach when combining and separating both the source loss \(\mathcal{L}_{\sum}^{s}\) and the target loss \(\mathcal{L}_{cons}^{t}\). 
+
+                           Losses                            AbsRel$\downarrow$   SqRel$\downarrow$   RMSE$\downarrow$   RMSE log$\downarrow$   A1$\uparrow$    A2$\uparrow$    A3$\uparrow$
+  --------------------------------------------------------- -------------------- ------------------- ------------------ ---------------------- --------------- --------------- ---------------
+   with $\mathcal{L}_{\sum}^{s}$, $\mathcal{L}_{cons}^{t}$     \*\*0.161\*\*        \*\*1.028\*\*      \*\*4.449\*\*        \*\*0.237\*\*       \*\*0.785\*\*   \*\*0.918\*\*   \*\*0.968\*\*
+                with $\mathcal{L}_{cons}^{t}$                      0.171                1.178              4.544                0.248               0.781           0.912           0.965
+                with $\mathcal{L}_{\sum}^{s}$                      0.178                1.356              5.040                0.258               0.779           0.912           0.961
+                      Only pretraining                             0.173                1.413              5.062                0.264               0.767           0.906           0.957
+
+
+These results reveal that the primary driver of the model’s enhanced performance is the unsupervised consistency loss enforced on target perturbations (i.e. \(\mathcal{L}_{cons}^{t}\)). Specifically, the pairwise loss on the source domain (i.e. \(\mathcal{L}_{\sum}^{s}\)) alone provides only minimal regularisation benefits compared to the baseline. However, when combining both proposed objectives, we observe more noticeable gains according to certain error metrics such as absolute relative error (Abs Rel) and root mean squared error of the logarithm (RMSE log). This suggests that jointly leveraging source supervision together with unsupervised consistency across target transformations produces a regularisation effect superior to utilising either loss separately. 
+
+## C ONCLUSION 
+
+We formalised the problem of unsupervised domain adaptation for monocular depth estimation as consistency-based semi-supervised learning. Our key contributions are the simplicity and effectiveness of our method for training a single model to produce high quality depth estimates in the unlabelled target domain, based on the consistency of the predictions under different input augmentations. The proposed joint optimisation of the source and target domains with the proposed perturbation consistency loss and the pairwise source loss functions simplifies the training process 

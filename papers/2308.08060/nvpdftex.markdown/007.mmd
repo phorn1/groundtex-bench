@@ -1,0 +1,33 @@
+ROBUST BAYESIAN TENSOR FACTORIZATION WITH ZERO-INFLATED POISSON MODEL AND CONSENSUS AGGREGATION 7
+
+The overview of the proposed pipeline is depicted in Figure 1. In the remainder of this section, we will refer to the steps 1<br>
+○ \-5<br>
+○ given in the figure.
+
+Running a generic rank _R_ factorization given in Eqn. (3.9) for \(\mathcal{X}\in\mathbb{R}^{I_1\times I_2\times\dots\times I_N}\) with _M_ different random seeds yields the sets of non-negative factor matrices \(\{(A^{(1)})_m,(A^{(2)})_m,\dots,(A^{(N)})_m\},1\le m\le M\) (Step 1<br>
+○ ). For a chosen modality \(k(1\le k\le N\)), we can aggregate and normalize the factor matrices from independent runs (Step 2<br>
+○ ):
+
+(3.22) \(\overline{A^{(k)}}=\big[\frac{(A^{(k)})_1}{||(A^{(k)})_1||_F}\frac{(A^{(k)})_2}{||(A^{(k)})_2||_F}\dots\frac{(A^{(k)})_M}{||(A^{(k)})_M||_F}\big]\in I_k\times(R\times M).\)
+
+The cophenetic correlation coefficient, commonly used to select ranks for matrix factorizations [7], assumes one-to-one mapping between features and factors based on maximum loadings. However, this assumption may not be valid when a feature contributes significantly to multiple factors.
+
+Our method for selecting the rank and evaluating factorization stability involves clustering column factors of aggregated matrices and fixing the initial guess to ensure reliability. Initially, we perform K-means clustering [31] on the columns of the aggregated factor matrix <o>_A_<sup>(_k_)</sup></o> with _K_=_R_ (Step 3<br>
+○ ). The resulting cluster sets are given as \(C_i^{(k)}=\{\text{columns of}\overline{A^{(k)}}\text{assigned to cluster}i\},1\le i\le R.\) The Local Outlier Factor algorithm [6] is used to remove outliers by considering the local density deviation of a data point compared to its neighbors. We evaluate the _goodness_ of the clustering with the silhouette coefficient [36], computed as (b-a)/max(a,b), where a is the average intra-cluster distance, and b is the average inter-cluster distance. The silhouette coefficient ranges from -1 to 1, with higher values indicating more coherence. After clustering, we obtain the consensus factors \(f_{C_i}^{(k)}\), where \(1\le i\le R\), by computing the median value of the factors in each cluster (Step 4<br>
+○ ) and form the consensus matrix:
+
+(3.23) \(\overline{A^{(k)}_C}=[f_{C_1}^{(k)}f_{C_2}^{(k)}\dots f_{C_R}^{(k)}]\in\mathbb{R}^{I_k\times R},1\le k\le N.\)
+
+We perform the decomposition using <o>_A_<sup>(_k_)</sup></o>_<sub>C</sub>_ as the fixed initial guess for the _k_-th modality to obtain the final factor matrices (Step 5<br>
+○ ).
+
+Notice that if ZIPTF is employed as the factorization method in Step 1<br>
+○ described above, we refer to the resulting factorization as C-ZIPTF.
+
+## 4. Experiments
+
+Here we present results showing the superior performance of C-ZIPTF across multiple evaluation metrics. We implemented C-ZIPTF in Python, using the probabilistic programming language Pyro [3]. Our presentation in Section 3.1 focused on Bayesian tensor factorization frameworks that utilize Poisson and Zero-Inflated Poisson based models. However, our implementation is designed to be more versatile and can accommodate different types of noise models. We conduct three different evaluations to assess the performance of our proposed method. First, we compare ZIPTF with alternative factorization methods on simulated tensors with known factors and ZIP noise and evaluate the benefits of using a ZIP model and the inclusion of the consensus approach (Section 4.1). Second, we evaluate the performance of our method on simulated single-cell RNA sequencing data and compare it with other matrix and tensor factorization methods at the task of recovering identity and activity gene expression programs (GEPs), Section 4.2. Finally, we demonstrate the ability of our method to capture biologically meaningful gene expression programs by applying it to a real single-cell RNA sequencing dataset of immune cells stimulated with interferon beta (Section 4.3).
+
+### 4.1. Synthetic tensor experiment.
+
+To evaluate the performance of C-ZIPTF on synthetic data, we generate tensors using known factors and Poisson noise with varying degrees of zero inflation

@@ -1,0 +1,36 @@
+\section{Experimental evaluation}
+
+		\subsection{Experimental setup}
+The device is worn by the user and remains on standby until the user begins to sign, then it starts the system starts recording the data. Each sign is split into 19 instances using three sensors, which add up to 57 scalar values per sign. Because of the small scale of the system, the models were created to take the whole sign data as input. 
+
+A dataset of 1044 words and expressions (after data cleaning) is created using the device. The dataset is shuffled, then approximately 80\% of this dataset (that is: 835 words and expressions)- is used for training the classifiers. The remaining samples are used for the performance test of the final classifiers.\\
+
+The machine learning models are done in python using \textit{sklearn} package and jupyter notebook in anaconda3. The classifiers' hyperparameters were either left at their default values or modified slightly based on authors' expertise and trial-and-error approach. The final set of hyperparameter values is as follows:
+
+\begin{enumerate}
+  \item{ \textbf{RF}: RandomForestClassifier(n\_estimators=100, max\_depth=10, random\_state=0)}
+\item \textbf{KNN Model 1}: KNeighborsClassifier(n\_neighbors=5)
+  \item \textbf{KNN Model 2}: KNeighborsClassifier(n\_neighbors=3)
+\item  \textbf{DT}: DecisionTreeClassifier(random\_state=0) 
+\end{enumerate}
+
+		\subsection{Evaluation criteria}
+The classifiers evaluation is statistic-based.
+
+\begin{itemize}
+  \item\textbf{Accuracy}: the model's ability to correctly classify data.
+  \item\textbf{Precision}:  the ratio of the correctly classified samples in a class among all the samples classified in that class.
+  \item\textbf{Recall}: the ratio of correctly classified samples in a certain class with respect to all data points belonging to that class.
+  \item\textbf{F1 Score}: Correct positive predictions percentage.
+  \item\textbf{Confusion Matrix}: to view the classification performance details for all the data points
+\end{itemize}
+
+The weighted average of these parameters are the focus of the evaluation because that way if there are any imbalances in the tested data, they will be taken into account.
+
+		\subsection{Experimental results}
+
+After testing all the trained classifiers, a comparison between them is drawn in Table \ref{tab:table3} showing the weighted averages of the accuracy, precision, recall and f1 score.
+
+Figure \ref{fig:cm} shows the confusion matrices for all the classifiers. They don't show patterns of misclassifying specific signs nor random overall failure in the system.
+
+\section{Discussion}

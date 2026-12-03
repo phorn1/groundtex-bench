@@ -1,0 +1,105 @@
+{
+  "markdown": "out/papers/2304.05609/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 2,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the last paragraph beyond where the page ends. The page stops at 'We think that a good', but the extraction adds the text from 'formulation of surface gravity is crucial' through 'highlight the differences between the proposals in a dynamical setting.' None of that text is on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author list (Anamika Avinash Pathak, Konka Raviteja, Swastik Bhattacharya, Sashideep Gutti) is missing. So are the affiliation (Department of Physics, Birla Institute of Technology and Sciences-Pilani, Hyderabad, India), the date line, and the footnote email addresses."
+        }
+      ],
+      "analysis": "The title, abstract and introduction text match the page up to the end of the right column at 'We think that a good'. The extraction continues past that point with text that is not on this page: 'formulation of surface gravity is crucial ... Nielsen-2011 ... highlight the differences between the proposals in a dynamical setting.' This is the top of the next page. The extraction also omits the author names, the department and institute affiliation, and the date line. The footnote email addresses are omitted too. The citations appear as cite commands, which is acceptable because the page renders them as '?'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a long passage that is not on this page: 'The thermodynamics of evolving horizons is a work in progress ... We think that a good'. The page actually starts at 'formulation of surface gravity is crucial'. The passage appears to be carried over from page 1."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'formulation of surface gravity is crucial...'. The extraction begins much earlier, with the text 'The thermodynamics of evolving horizons is a work in progress...' through 'We think that a good'. That text is not on this page. It comes from page 1 and is spurious here. The rest of the extraction matches the page. This covers the remaining paragraphs, the section heading, equations 1-5 and the in-text citations, which appear as \\cite keys where the page shows [?]. The reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The run-in heading \"FRW case:\" is missing. The paragraph starts with a stray \": The metric ...\" and the label \"FRW case\" is dropped."
+        }
+      ],
+      "analysis": "The extraction follows the page in order. All equations (6)–(18) and the unnumbered ones match the page. The citations appear as \\cite keys, which is acceptable. One discrepancy: the italic run-in heading \"FRW case\" before \"The metric (1) can be brought...\" is missing. The extraction leaves only a stray \": \" at the start of that paragraph.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, which has two columns. The extraction follows the column order correctly. It reproduces equations (19)–(25), including the unnumbered R_critical equation. The body text matches the page, including the original typo 'timeline'. The section III heading and the subsection A heading are marked up as headings. Citations appear as references, which the page renders as '[? ]'. I found no missing, spurious, or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, equation by equation (26 to 35) and paragraph by paragraph. The text and equations match the page. Equation 27 has the same terms as the page. Equations 29 to 32 and 34 to 35 also match, including the 2κ̃(ρ−p) in the numerator of 35. The reading order is correct. References and cross-references are shown as LaTeX \\ref and \\cite commands, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the extraction with both columns of the page in reading order. The text matches the page, including the section headings B and C and the equations numbered 36 to 46. Equation 40 is (C_2/(2√2))(e^{-λ/2}σ' + e^{-σ/2}λ̇), as on the page. Equations 37, 38, 43, 44, 45 and 46 also match. The citation and reference placeholders show as '?' on the page and as LaTeX \\cite and \\ref commands in the extraction, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, which has two columns read left then right. The text, the equations (47)–(57) and the two unnumbered equations all match the page. The left column runs from the marginally trapped region through the Booth and Fairhurst heading, and the right column continues from there. The section headings are present, and the extraction ends with the Conclusions heading. I found no missing, extra or garbled content. Citations and references appear as LaTeX commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The prose contains unresolved raw \\ref{...} commands (kodamahayward, kbf, etc.) where the page shows the equation numbers (32), (34), (37), (38), (49), (52). The numbers are missing from the text. Stray '\\\\' line-break markers also appear in the prose."
+        }
+      ],
+      "analysis": "The prose and all equations (58)-(66) match the page in content and order. The extraction leaves raw LaTeX in place of what the page shows. It has unresolved \\ref{...} commands where the page shows reference numbers (32), (34), (37), (38), (49), (52). It also has stray '\\\\' line breaks in the text. It writes \\section{Appendix}, where the page shows 'V. APPENDIX', and several equations have no numbers. These are rendering artifacts rather than content errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extracted text and equations with the page. The text before and after each equation matches the page. The left column's two equations (67, 68) and the right column's two (69, 70) all match term by term. These include the signs, the factors n(n-1)/2, the Λ terms, and the dot and prime derivatives. The reading order is correct. The equation numbers come from LaTeX labels and cross-references, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 5,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

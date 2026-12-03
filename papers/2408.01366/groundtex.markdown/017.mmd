@@ -1,0 +1,15 @@
+### A.2 Peg Insertion with Keyway.
+
+![](image)
+
+Figure 6: Illustration of the peg insertion with keyway task. We randomly shift the fixed base along a $12$cm-long parallel line on the desktop (the yellow arrow), and randomly initialize the position of the robot arm inside a 40cm $\times$ 20cm rectangular area (the green rectangle) in training demonstrations. During testing, we fix the position of the base (the red points) and the robot arm (the green points) to several pre-defined points.
+
+Setup Details. This task is an upgraded version of peg insertion, where the robot needs to first align a peg with a key to the keyway on the base by rotating, and then insert the peg fully. The alignment between the key and the keyway in this task primarily relies on tactile feedback, as the camera cannot observe inside the hole. Hence, we use RGB, depth and touch modalities in this task. Considering generalization, we randomly fix the base at any position along a $12$cm-long parallel line on the desktop in demonstrations, as illustrated in Fig. 6. The robot arm holding the peg can also be initialized inside a 40cm $\times$ 20cm rectangular area around the base. During testing, to ensure fairness, the positions of the base and the robot arm are several pre-defined points.
+
+Robot Action Space. In this task, the robot arm can move on the three axes $x,y,z$ of Cartesian coordinate, where $x,y$ represents the horizontal movement and $z$ represents the vertical movement. The gripper can also rotate along axis $\phi$ to align the key with the keyway. Since the vertical movement of the robot arm ($-\Delta z$) and the rotation of the gripper ($+\Delta\phi$) are both unidirectional, there are a total of $7$ possible actions ($\pm\Delta x$, $\pm\Delta y$, $- \Delta z$, $+\Delta\phi$ and $0$).
+
+Stage Division. This task consists of three stages: 1) First Insertion, where the robot aligns the peg with the hole and inserts it until the key collides with the base, 2) Rotating, where the robot aligns the key with the keyway on the base by rotating the peg based on tactile feedback, and 3) Second Insertion, where the robot further inserts the peg to the bottom. Similar to the pouring task, we consider the timesteps of the first gripper rotation ($+\Delta\phi$) and the first downward movement ($-\Delta z$) after rotation as stage transition points.
+
+### A.3 Generalization Experiments with Distractors
+
+To verify the generalization of our framework to distractors in the environment, we conduct experiments with visual distractors on both tasks. For the pouring task, we change the color of the cylinder from white to red. As for the peg insertion task, we respectively change the color of the base from black to green, and scatter some clutter around the base. These task settings are illustrated in Fig. 7. The distractors only exist during testing. Besides introducing distractors, the settings for these tasks remain consistent with the main experiments.

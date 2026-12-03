@@ -1,0 +1,276 @@
+{
+  "markdown": "out/papers/2405.03496/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 23,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author names (Philippe Bergault, Louis Bertucci, David Bouba, Olivier Guéant, Julien Guilbert) under the title are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph beginning 'When holding inventory' continues past the page's last visible words, 'primarily through'. The extraction adds 'the strategic setting of their quotes...' and the following paragraph ('In the literature...' onwards, covering Avellaneda and Stoikov, extensions and multi-asset settings). This text is not on the page."
+        }
+      ],
+      "analysis": "The title, abstract, keywords, the section heading and the first three paragraphs match the page. The footnotes are present, though the markers (*, †, ‡, §, ¶) are dropped. Two problems remain. First, the author line (Philippe Bergault, Louis Bertucci, David Bouba, Olivier Guéant, Julien Guilbert) is missing. Second, the page's fourth paragraph stops at 'primarily through' at the bottom of the page. The extraction continues past that point with 'the strategic setting of their quotes...' and adds a whole further paragraph about Avellaneda and Stoikov and the extensions to multi-asset settings. None of that text is on this page, so it appears to have been taken from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page ('When holding inventory, market makers are confronted ... primarily through'). It comes from the previous page. The page begins at 'the strategic setting of their quotes.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote text is duplicated. It appears once inline as \\footnote and again as a standalone \\footnote block in the middle of the text. The page has only one footnote, at the bottom."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'the strategic setting of their quotes.' The extraction begins with a full paragraph of text from the previous page, ending '...primarily through the strategic setting of their quotes.' That text is not on this page. The rest of the body text matches the page and is in the right order. Citations are rendered as \\cite commands instead of numbers, which is acceptable. The footnote appears twice: once inline after 'price-aware AMMs.' and again as a standalone block after the paragraph. The page shows it only once, at the bottom.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Footnotes 2, 3 and 4 appear twice. Each is given inline and then repeated as a standalone \\footnote block after the paragraph. The page shows each footnote only once."
+        }
+      ],
+      "analysis": "The body text, section heading, the set A definition, and the equations for dX_t, dq^0_t and dq^1_t all match the page. The page shows each of footnotes 2, 3 and 4 once, at the bottom. The extraction puts each footnote inline with \\footnote{...} and then repeats the full text as a standalone \\footnote{...} block after the paragraph. That duplicates all three footnotes, so the repeated text is not on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on page 4. It starts at 'penalize risk. In Eq. (PnL), risk originates from two main sources...' and runs to '...This modification leads to the following objective functions (for γ ≥ 0):'. The page itself stops at 'we adopt very close but alternative objective functions that'."
+        }
+      ],
+      "analysis": "The extraction matches the page through the sentence 'To address this issue, we adopt very close but alternative objective functions that'. That is where page 4 ends. The extraction then keeps going with 'penalize risk. In Eq. (PnL), risk originates from two main sources... This modification leads to the following objective functions (for γ ≥ 0):'. None of that continuation is on this page, because it belongs to the next page. Everything before it (the intensity kernels, the bullet lists, the logistic forms, the PnL derivation and the E-V objective) is faithful and in order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text from the previous page ('for γ spanning R_+. Traditional optimization problems ... we adopt very close but alternative objective functions that'), which is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line with next-page text: the rest of the Stein-Stein sentence (Schöbel and Zhu extension), the Hawkes model sentence and the Z-Hawkes sentence. The page cuts off at 'Section examines the stochastic optimal control'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 5 and footnote 6 are each duplicated as standalone \\footnote blocks in the body, in addition to the inline footnotes."
+        }
+      ],
+      "analysis": "The page begins mid-sentence at 'penalize risk.' The extraction begins earlier, at 'for γ spanning R_+ ... we adopt very close but alternative objective functions that', which is page 4 content. The page ends mid-sentence at 'Section examines the stochastic optimal control'. The extraction continues past that point with text from the next page: the rest of the Stein-Stein sentence, the Hawkes sentence and the Z-Hawkes sentence. Each of the two footnotes appears twice, once inline as \\footnote{} and once as a stray duplicate block (footnote 5 after the paragraph, footnote 6 after the intro paragraph). The math and the section heading otherwise match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page: the Heston model introduction, the Heston-Bates sentence, and the start of the Stein-Stein sentence. It runs from 'In the field of derivatives pricing' to 'stochastic optimal control problems \\eqref{sto_opt_cont} within the Stein-Stein' and does not appear on this page. This page starts at 'problems (2) within the Stein-Stein framework'."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph with 'problems (2) within the Stein-Stein framework, specifically in its Schöbel and Zhu extension [28]...'. The extraction starts earlier. It adds a whole passage that is not on this page: 'In the field of derivatives pricing, the Heston model...' through 'Another seminal model... Section examines the stochastic optimal control'. That text belongs to the previous page. The rest of the page matches the extraction: the section headings, the SDE system, the bullet list, the dY_t equation, the control problem (3), the definition of eta-bar, and the HJB equation (4). The equations and bullets are transcribed faithfully. The \\ref and \\eqref macros stand in for the numbers on the page, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the page with the extraction section by section. The Hamiltonian definitions, the formula for the optimal delta-bar, the markup equations (5) and (6), the 3.2.2 discussion paragraphs, the quadratic Hamiltonian approximations and the approximate HJB system (7) all match. Citations and equation references appear as \\cite and \\eqref, which is acceptable. Reading order is preserved. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the bullets for σ_t, J̄, k, ξ, σ̄ and (W^S, W^σ). These are not on page 8, which ends after the μ bullet."
+        }
+      ],
+      "analysis": "The extraction matches the page through the first bullet (μ is a known deterministic drift). That covers the PDE system, the paragraph after it, Eqs. (9) and (10), the 3.3 and 3.3.1 headings, the model paragraph, the SDE system and \"where:\". The equations are transcribed correctly. After the μ bullet, the extraction goes on to bullets for σ_t, J̄, k, ξ, σ̄ and the Brownian motions. The page doesn't show these. It ends with the μ bullet, so they are presumably from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The first bullet, 'μ ∈ R is a known deterministic drift', is not on the page. The page starts with the (σ_t) bullet."
+        }
+      ],
+      "analysis": "The extraction matches the page in the equations, the later bullets, the surrounding text and the reading order. The one difference is at the top. The extraction begins with a bullet, 'μ ∈ R is a known deterministic drift', that does not appear on this page. The page's first bullet is the σ_t one. That bullet most likely belongs to the previous page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering the section heading, both paragraphs, the quadratic Hamiltonian definitions, Eq. (15), the A and B system (16) and Eq. (17). The text and every equation match the page. Equation numbers appear as \\eqref labels, which is acceptable. This includes the ν left in the jump term of Eq. (15), which the page also shows. The page number is omitted, which is optional. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Footnotes 7 and 8 appear twice each: once inline, immediately after the text that cites them, and again as a standalone repeated line. The page shows each footnote once, at the bottom."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and equations. It places each footnote twice: once inline after the sentence and again as a standalone line. The page prints each footnote once, at the bottom. The extraction also contains the 'H^{1,0}H^{1,0}' duplication, which the page shows too, so it is faithful. Equation numbers are omitted, which is acceptable. The equation (19) body has \\bar\\lambda_t, and the page also shows it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'terms. As the value of $C$ is irrelevant for what follows, we only report the equations for $A$ and $B$:'. The page ends at 'but this time with nonlocal', so this continuation is not on the page."
+        }
+      ],
+      "analysis": "The extraction matches the page for the opening line, equations (21) and (22), the 3.4.2 heading, both discussion paragraphs, the quadratic Hamiltonians, system (23), and the sentence about the A, B, C solution form. The page ends mid-sentence at 'but this time with nonlocal'. The extraction carries on past that point with 'terms. As the value of C is irrelevant for what follows, we only report the equations for A and B:'. That text is not on this page. It appears to come from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a sentence from the previous page ('As above, Eq. ... has a solution of the form ... but this time with nonlocal terms.'). The page starts at 'terms. As the value of C is irrelevant...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 9 ('Here again, we consider zero drift.') is duplicated. It appears inline and again as a standalone \\footnote line after the paragraph."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 10 ('This model is an extension of the model of Section ... ') is duplicated. It appears inline and again as a standalone \\footnote line at the end."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'terms. As the value of C is irrelevant...'. The extraction instead begins with a full sentence from the previous page: 'As above, Eq. (quadHJBH) has a solution of the form ... but this time with nonlocal terms.' That text is not on this page. The rest matches the page: system (24), the sentence after it, Eqs. (25) and (26), the section 3.5 and 3.5.1 headings, the model text, and the h and xi equations. The footnotes are duplicated. Footnote 9 appears inline and again as a standalone '\\footnote{Here again...}' line. Footnote 10 appears inline and again as a standalone line. The page shows each footnote once.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Footnote 11 is duplicated. After its inline occurrence, the same footnote text appears again as a stray \\footnote before the quadratic Hamiltonian formulas, but the page has only one copy.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page's equations (27)–(30), the surrounding text, the section heading and the quadratic Hamiltonian definitions all appear in the extraction in the right order and match the page. The one discrepancy is footnote 11 (\"Similar to the intensity in the classical Hawkes model, h and ξ can be regarded as observable variables.\"). The page prints it once, at the bottom. The extraction places it inline after the \"h and ξ\" sentence and then repeats it as a second \\footnote just before the \\check{H} formulas. That second copy does not exist on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's final sentence continues past the end of the page. The text 'becomes more complex with models such as the quadratic Hawkes model, which presents greater computational challenges to be used in practice.' is not on this page, which ends at 'However, this task'."
+        }
+      ],
+      "analysis": "The equations (31)–(34), the intervening text and the section heading 3.6 match the page. The page's last visible line is 'However, this task'. The extraction goes on with 'becomes more complex with models such as the quadratic Hawkes model, which presents greater computational challenges to be used in practice.' That text is not on this page. It probably comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text from the previous page ('In this section, we have addressed two stochastic volatility models ... However, this task'). The page begins at 'becomes more complex with models such as the quadratic Hawkes model'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Footnotes 12, 13 and 14 are each duplicated: the text appears in an inline \\footnote{} and again as a separate repeated \\footnote line after the paragraph. The page shows each footnote once."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'becomes more complex with models such as the quadratic Hawkes model...'. The extraction begins earlier, with 'In this section, we have addressed two stochastic volatility models ... However, this task', which is not on this page. The rest of the body text, the section headings and the equations match the page. Each footnote appears twice in the extraction, once as an inline \\footnote{} and again as a standalone repeated line, but it appears only once on the page. The \\ref placeholders are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page, after 'we can'. It includes text that is not on page 17: 'adopt a framework involving Markov-modulated Poisson processes, as proposed in bergault2023modeling... rate matrix Q... footnote on lexicographic ordering'."
+        }
+      ],
+      "analysis": "The equations (35)-(38), the HJB system, the headings and the paragraphs on the curse of dimensionality all match the page. The page ends mid-sentence at 'To disentangle these two aspects and thus circumvent the curse of dimensionality, we can'. The extraction goes on past that point. It adds the rest of the sentence, about Markov-modulated Poisson processes, the finite set, the rate matrix Q and the footnote on lexicographic ordering. None of this appears on page 17; it belongs to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The footnote on lexicographic ordering appears twice, once inline and once as a standalone duplicate block. The page shows it only once."
+        }
+      ],
+      "analysis": "The page text and equations (39)–(41) are all present in the extraction and in the right order. The one real problem is the footnote. The page shows it once, but the extraction includes it twice: once inline at the first mention and again as a separate block. The extraction also contains a stray `\\\\` after the first footnote, which has no counterpart on the page. The rest is acceptable. Citation and reference macros stand in for the numbers on the page. The page's \"Section .\" has a blank reference where the extraction uses \\ref.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The footnote 'See [9] for estimation techniques.' appears twice in the extraction: once inline after 'estimate' and again as a standalone line after the paragraph. The page has it only once."
+        }
+      ],
+      "analysis": "The text and equations (42)-(44) match the page: the two Hamiltonian approximations, the HJB system, the A and B ODE system with its terminal conditions, and the final quote formula. The one discrepancy is the footnote. The extraction places it inline after 'estimate' and then repeats it as a separate standalone footnote line, but the page shows it only once, at the bottom. The inline placement is fine, but the repeat is not.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The References section is missing: the heading and entries [1]-[6] (Avellaneda & Stoikov, Barzykin et al. x3, Bates, Bergault et al.) are on the page but not in the extraction."
+        }
+      ],
+      "analysis": "The page has the lead-in 'and', equation (45), the Conclusion, Acknowledgement, Statement on funding, Statement on data availability, a References heading with entries [1]-[6], and page number 20. The extraction matches the body text and the equation (the equation number is replaced by a label, which is fine). It stops after the data availability statement. The References heading and all six reference entries are missing. The extraction is therefore incomplete.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 22,
+    "extracted": 20,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 18,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

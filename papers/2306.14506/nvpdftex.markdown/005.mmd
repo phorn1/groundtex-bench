@@ -1,0 +1,38 @@
+Proposition 1(d). In particular, for every \(m\in\mathbb{N}\) with \(m\ge k\), we have \(\mathrm{ES}_\alpha(X_{m,n}+\varepsilon)\rightarrow\mathrm{ES}_\alpha(X+\varepsilon)>0\) by cash invariance of \(\mathrm{ES}_\alpha\). Hence, we can take \(m,n\in\mathbb{N}\) large enough to obtain both \(\mathrm{ES}_\alpha(X_{m,n}+\varepsilon)>0\) and \(E_P(|X-X_{m,n}|)<\alpha\varepsilon\). By (b) in Step 2, we find \(Q\in\mathcal{P}_\alpha\) such that \(E_Q(X_{m,n}+\varepsilon)<0\). It remains to observe that
+
+\(E_Q(X)\le E_Q(|X-X_{m,n}|)+E_Q(X_{m,n})\le\frac{1}{\alpha}E_P(|X-X_{m,n}|)-\varepsilon<0.\)
+
+The preceding result delivers at once the desired representation of Expected Shortfall.
+
+**Theorem 3.** _Let_ \(\alpha\in(0,1)\)_. For every_ \(X\in L^1\) _the following representation holds:_
+
+\(\mathrm{ES}_\alpha(X)=\mathrm{sup}_{Q\in\mathcal{P}_\alpha} E_Q\left(-X\right).\) (2.3)
+
+_In particular,_ \(\mathrm{ES}_\alpha\) _is subadditive, i.e., for all_ \(X,Y\in L^1\)_,_
+
+\(\mathrm{ES}_\alpha(X+Y)\le\mathrm{ES}_\alpha(X)+\mathrm{ES}_\alpha(Y).\)
+
+_Proof._ Let \(X\in L^1\). For \(m\in\mathbb{R}\), by cash invariance of \(\mathrm{ES}_\alpha\) and Proposition 2(a) and (b),
+
+\(\mathrm{ES}_\alpha(X)\le m\Rightarrow\mathrm{ES}_\alpha(X+m)\le 0\Rightarrow\mathrm{inf}_{Q\in\mathcal{P}_\alpha} E_Q(X+m)\ge 0\Rightarrow\mathrm{sup}_{Q\in\mathcal{P}_\alpha} E_Q(-X)\le m,\)<br>
+\(\mathrm{ES}_\alpha(X)>m\Rightarrow\mathrm{ES}_\alpha(X+m)>0\Rightarrow\mathrm{inf}_{Q\in\mathcal{P}_\alpha} E_Q(X+m)<0\Rightarrow\mathrm{sup}_{Q\in\mathcal{P}_\alpha} E_Q(-X)>m.\)
+
+Combining the inequalities above yields (2.3). Finally, subadditivity follows directly from the the right-hand side of (2.3) and subadditivity of the supremum.
+
+**Remark 4.** We have opted to divide the proof of Proposition 2 into three steps to enhance versatility. If the interest is only on the dual representation of Expected Shortfall on a finite probability space or on a general probability space for bounded random variables, then one has to read only up to the end of Step 1 or Step 2, respectively. The proof of Theorem 3 is identical in these cases.
+
+## A Some properties of quantile functions
+
+Fix a probability space \((\Omega,\mathcal{F},P)\). For a random variable \(X\in L^1\) we define the cumulative probability at \(x\in\mathbb{R}\) by \(F_X(x):=P(X\le x)\) and the upper quantile at level \(\alpha\in(0,1)\) by
+
+\(q_\alpha^+(X):=\mathrm{inf}\{x\in\mathbb{R};F_X(x)>\alpha\}.\)
+
+For a sequence \((X_n)\subset L^1\) we write \(X_n\downarrow X\) whenever \(X_n\ge X_{n+1}\) for every \(n\in\mathbb{N}\) and \(X_n\rightarrow XP\)-a.s.. Moreover, we set _X_<sup>+</sup>:=max{_X,_0} and _X_<sup>-</sup>:=max{-_X,_0}. The next lemma collects some basic properties of quantile functions. We include a proof for completeness.
+
+**Lemma 5.** _For all_ \(X\in L^1\) _and_ \(\alpha\in(0,1)\) _the following statements hold:_
+
+(a) \(q_\alpha^+(X)\in\mathbb{R}\) _and_ \(\int_0^1|q_\beta^+(X)|\mathrm{d}\beta<\infty\)_._
+
+(b) \(q_\alpha^+(X)\ge q_\alpha^+(Y)\) _for all_ \(X,Y\in L^1\) _with_ \(X\ge YP\)_-a.s._
+
+5

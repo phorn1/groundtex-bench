@@ -1,0 +1,31 @@
+This finishes the proof that ${\mathcal{T}} '={\rm tree} (D',\tau)$. Therefore ${\mathcal{T}} '$ is indeed a dissecting tree set.
+
+Now let us apply Theorem 3.4 to $D/e$, the tree set ${\mathcal{T}} '$, and the ordering $\pi'$ induced by $\pi$ on $E-e$. Theorem 3.4 tells us that
+
+$$h^*_{D/e}(x)=\sum_{T'\in{\mathcal{T}} '} x^{e_{\pi'}(T')},$$
+
+where $e_{\pi'}(T')$ is the external semipassivity of $T'$ with respect to $\pi'$. As for each $T'\in{\mathcal{T}} '$, there is a unique $T\in{\mathcal{T}} $ with $T=T'\cup e$, it is enough to show that in this case $e_\pi(T)=e_{\pi'}(T')$.
+
+We will prove this by showing that for each edge $f\in T'$, $f$ is internally semi-passive in $T'$ if and only if it is internally semi-passive in $T$. Moreover, we show that $e$ is not internally semi-passive in $T$.
+
+As we got $T'$ by contracting $e\in T$, for each $f\in T$, we have $C_{D'}^*(T',f)=C_D^*(T,f)$. As $\pi'$ is the restriction of $\pi$ to $E-e$, indeed the semi-activity of $f$ does not change.
+
+As $e$ is the minimal element in $\pi$, it is also the minimal element in $C_D^*(T,e)$, hence it is internally semi-active.
+
+This finishes the proof of Theorem 1.2.
+
+## 6 The case of equality
+
+We turn to examining the cases when a graph minor of $D$ inherits $h^*_D$. The relevant statements were given in the introduction.
+
+*Proof of Proposition 1.5*. By Claim 2.1 we can suppose that $D$ does not have any loops and parallel edges.
+
+Choose $\pi$, $w$, ${\mathcal{T}} $, and $\pi'$, $\bar{w}$, ${\mathcal{T}} '$ as in the proof of Theorem 1.2. From the proof, we see that $h^*_D=h^*_{D/e}$ if and only if $|{\mathcal{T}} |=|{\mathcal{T}} '|$, which is equivalent to $e\in T$ for each $T\in{\mathcal{T}} $.
+
+We start with showing that if $\mathbf x_e$ is not included in some facet $F$ of ${\tilde{\mathcal{Q}}} _D$, then there needs to be a tree in ${\mathcal{T}} $ that does not contain $e$. Indeed, take a generic point $\mathbf{p}$ in the relative interior of the facet $F$. Then there is a unique tree $T\in{\mathcal{T}} $ such that $\mathbf{p}\in{\tilde{\mathcal{Q}}} _T$. However, for each $f\in T$, the vector $\mathbf{x}_f$ is on the facet $F$, which implies $e\notin T$. As ${\mathcal{T}} $ is a dissecting tree set, some of these trees need to be in ${\mathcal{T}} $.
+
+Next, we show that if $\mathbf{x}_e$ is contained by each facet that does not contain $\mathbf{0}$, then $e\in T$ for each $T\in{\mathcal{T}} $. By Proposition 2.3, the vector $\mathbf{x}_e$ is in each facet not containing $\mathbf{0}$ if and only if $\ell\cdot\mathbf{x}_e = 1$ for each admissible layering $\ell$.
+
+Suppose for a contradiction that there exist $T\in{\mathcal{T}} $ such that $e\notin T$. Fix $\ell(v_0)=0$ for an arbitrary vertex $v_0\in V(D)$. This can be extended in a unique way to a layering of $D$ with $\ell\cdot\mathbf{x}_f = 1$ for each $f\in T$. We claim that $\ell$ is admissible. Since $\ell\cdot\mathbf{x}_f = 1$ for each $f\in T$, it is clear that tight edges form a connected subgraph. Hence we need to show $\ell\cdot\mathbf{x}_g\leq1$ for each $g\in E(D)-T$. To see this, note that $g\in\sigma(C(T,g))^+$ by the definition of ${\mathcal{T}} $, which implies that $\ell\cdot\mathbf{x}_g= 1-|\sigma(C(T,g))^+|+|\sigma(C(T,g))^-|\leq1$, since
+
+$$\mathbf{x}_g=\sum_{f\in T\cap\sigma(C(T,g))^-}\mathbf{x}_f - \sum_{f\in\sigma(C(T,g))^+} \mathbf{x}_f.$$

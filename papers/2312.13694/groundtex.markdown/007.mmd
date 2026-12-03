@@ -1,0 +1,35 @@
+<table><tr><th rowspan="2"><img> Dataset Model</th><th colspan="3">UIE</th><th colspan="3">REBEL</th><th colspan="3">ER-Gen</th><th colspan="3">Scenario-ER</th></tr><tr><td>E</td><td>A</td><td>R</td><td>E</td><td>A</td><td>R</td><td>E</td><td>A</td><td>R</td><td>E</td><td>A</td><td>R</td></tr><tr><td>Question</td><td>0.76</td><td>0.78</td><td>0.55</td><td>0.78</td><td>0.78</td><td>0.48</td><td>0.49</td><td>0.34</td><td>0.06</td><td>0.48</td><td>0.35</td><td>0.08</td></tr><tr><td>Requirement</td><td>0.87</td><td>0.86</td><td>0.69</td><td>0.77</td><td>0.82</td><td>0.60</td><td>0.75</td><td>0.78</td><td>0.14</td><td>0.73</td><td>0.81</td><td>0.21</td></tr><tr><td>Scenario</td><td>0.79</td><td>0.71</td><td>0.52</td><td>0.72</td><td>0.71</td><td>0.54</td><td>0.69</td><td>0.63</td><td>0.10</td><td>0.61</td><td>0.58</td><td>0.11</td></tr></table>
+
+Table 2: Main experimental results, where the scores in the table are $F_1$ scores, and E, A, and R represent entity, attribute, and relationship extraction, respectively.
+
+<table><tr><th></th><th colspan="3">Requirement</th><th colspan="3">Scenario</th></tr><tr><td></td><td>E</td><td>A</td><td>R</td><td>E</td><td>A</td><td>R</td></tr><tr><td>UIE</td><td>0.87</td><td>0.86</td><td>0.69</td><td>0.79</td><td>0.71</td><td>0.52</td></tr><tr><td>w/o</td><td>0.35</td><td>0.10</td><td>0.04</td><td>0.26</td><td>0.08</td><td>0.02</td></tr><tr><td>REBEL</td><td>0.77</td><td>0.82</td><td>0.60</td><td>0.72</td><td>0.71</td><td>0.54</td></tr><tr><td>w/o</td><td>0.47</td><td>0.39</td><td>0.25</td><td>0.25</td><td>0.36</td><td>0.05</td></tr></table>
+
+Table 3: The results of the ablation study, where “w/o” denotes the model without training on our dataset, and the scores in the table are $F_1$ scores. For a fair comparison, the models are evaluated on only the requirement and scenario parts of the test dataset.
+
+Although an NL utterance in the training dataset is of the type of question, the deep-learning-based models achieve a high $F_1$ score in the parts of software requirements and scenario descriptions. The success illustrates the effectiveness of our data transformation algorithm. The main reason for the success is that both questions and other types of NL utterances contain similar and sufficient information about the ER model, and the consistency in information helps the model to overcome the gap between different types of NL utterances in the training and test datasets.
+
+### Ablation on Generated Dataset
+
+To investigate the effect of our generated training dataset, we also conduct an ablation study by evaluating the IE models without training on our dataset. We train UIE and REBEL on some other IE datasets, according to their authors’ scripts. We train UIE on the NYT dataset (Riedel, Yao, and McCallum 2010) and REBEL on the REBEL dataset (Huguet Cabot and Navigli 2021).
+
+When evaluating the IE models without training on our NL2ERM dataset, there are two difficulties: (1) the outputs of IE models are $<entity_1, relation, entity_2>$, and we need to distinguish entities and attributes; (2) the set of relation types is different between the IE training datasets and our test dataset.
+
+To overcome the difficulties, we choose some special relation types as entity-attribute relationships, based on the semantics of the relation types. An entity-attribute relationship indicates that the two entities contained in the relationship can be seen as an entity and an attribute in an ER model. According to the IE datasets (NYT and REBEL) and our observation on models outputs, we choose the relation types contains as the entityattribute relationship for UIE and part of, has part, subclass of , and facet of as entity-attribute relationships for REBEL. Given a model output, we can first distinguish entities and attributes by these entity-attribute relationships, and then we treat all remaining relationships as entity-entity relationships in the ER model.
+
+<table><tr><th></th><th>P</th><th>R</th><th>$F_1$</th></tr><tr><td>Entity</td><td>0.90</td><td>0.94</td><td>0.92</td></tr><tr><td>Attribute</td><td>0.96</td><td>0.96</td><td>0.96</td></tr><tr><td>Relationship</td><td>0.92</td><td>0.91</td><td>0.92</td></tr></table>
+
+Table 4: Human evaluation result for the dataset, where P, R, and $F_1$ are precision, recall, and $F_1$ score, respectively.
+
+![](image)
+
+Figure 5: A sentence from a scenario description, where the ground truth entities and attributes are underlined in yellow and blue, and the relationships are labeled as arrows.
+
+As shown in Table 3, the IE models trained on our generated dataset perform better, and the results illustrate our dataset is essential.
+
+### Dataset Evaluation
+
+To evaluate the annotation accuracy of our data transformation algorithm, we randomly select 50 NL utterances from Spider. We annotate the table names, column names, and relationships from the NL utterances. We compare the manual annotation result with our automatic schema linking result, and Table 4 shows the evaluation results. The results show that our data transformation algorithm achieves a high $F_1$ score on the entity, attribute, and relationship extraction, and our generated dataset is of sufficient quality to be used to train NL2ERM models.
+
+### Example Case
+
+We show an example case to illustrate the advantages of deep-learning-based models compared with existing rule-based approaches. For relationship extraction, some rule-based approaches use a rule: the attributes must belong to the entity in the same sentence (Ahmed et al. 2021; Hettiarachchi et al. 2019; Omar, Hanna,

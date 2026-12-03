@@ -1,0 +1,25 @@
+Introducing as above \(Y_{t}=(q_{t}^{1}-q_{0}^{1})S_{t}\), we see that \[dY_{t}=Y_{t}\int_{\eta\in\mathbb{R}}\eta\bar{J}(dt,d\eta)+\int_{z\in\mathbb{R} _{+}^{*}}\!\!\!\!\!\!\!\!z\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right).\]  Subsequently, the triplet \((Y_{t},h_{t},\xi_{t})_{t\in\mathbb{R}_{+}}\) is Markovian. 
+
+The stochastic optimal control problems (2) then write 
+
+\[\sup_{\left(\delta^{0,1},\delta^{1,0}\right)\in\mathcal{A}}\] 𝔼[∫0T{∫z∈ℝ+∗(zδ0,1(t,z)Λ0,1(z,δ0,1(t,z))+zδ1,0(t,z)Λ1,0(z,δ1,0(t,z)))m(dz)}dt −γ2∫0T(λ¯∞+ht+ξt2)η¯2Yt2dt], (27)  
+
+where \(\bar{\eta}=\left(\int_{\eta\in\mathbb{R}}\eta^{2}\zeta(d\eta)\right)^{\frac{1} {2}}\)\(\bar{\eta}=\left(\int_{\eta\in\mathbb{R}}\eta^{2}\zeta(d\eta)\right)^{\frac{1} {2}}\) . 
+
+For a given \(\gamma\), we associate with (27) a value function \(\theta:[0,T]\times\mathbb{R}\times\mathbb{R}_{+}^{*}\times\mathbb{R} \rightarrow\mathbb{R}\) and the following Hamilton-Jacobi-Bellman equation: 
+
+{0=∂tθ⁢(t,y,h,ξ)−γ2⁢(λ∞+h+ξ2)⁢η¯2⁢y2−κ⁢h⁢∂hθ⁢(t,y,h,ξ)−ω⁢ξ⁢∂ξθ⁢(t,y,h,ξ)+(λ¯∞+h+ξ2)(∫η>0(θ(t,y(1+η),h+κ𝔫H,ξ+2⁢𝔫Z⁢ω)−θ(t,y,λ))ζ(dη)+∫η<0(θ(t,y(1+η),h+κ𝔫H,ξ−2⁢𝔫Z⁢ω)−θ(t,y,λ))ζ(dη))+ℝ+∗⁢(z⁢λ0,1⁢ϕ0,1⁢(z)⁢H0,1⁢(z,θ⁢(t,y,λ)−θ⁢(t,y−z,λ)z)+z⁢λ1,0⁢ϕ1,0⁢(z)⁢H1,0⁢(z,θ⁢(t,y,λ)−θ⁢(t,y+z,λ)z))⁢m⁢(d⁢z),θ⁢(T,y,λ)=0, (28)  
+
+where \(H^{0,1}\)and \(H^{1,0}\)are defined as above. 
+
+Using the same ideas as in [20] and with the same notations as above, we find that the optimal markups are given by 
+
+\[\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t- },h_{t-},\xi_{t-})-\theta(t,Y_{t-}-z,h_{t-},\xi_{t-})}{z}\right)\] (29)  
+
+and 
+
+\[\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t- },h_{t-},\xi_{t-})-\theta(t,Y_{t-}+z,h_{t-},\xi_{t-})}{z}\right).\] (30)  
+
+#### Discussion and numerical methods 
+
+Under the specified dynamics for the price, computing the optimal markups largely entails solving the partial integro-differential equation (28) to determine the value function \(\theta\), which is dependent on time and three state variables: the spread to Hodl \(y\), and the intensity drivers \(h\) and \(\xi\). 11 11 Similar to the intensity in the classical Hawkes model, \(h\) and \(\xi\) can be regarded as observable variables. Due to its high dimensionality, this equation poses significant challenges for numerical solutions. However, the dimensionality can be reduced by one using the quadratic Hamiltonian approximation technique, though this approach still results in more complex equations compared to those found in stochastic volatility models. Let us indeed define \(\check{\theta}\)\(\check{\theta}\) as the approximation of \(\theta\) associated with the functions \[\check{H}^{0,1}:(z,p)\mapsto\alpha^{0,1}_{0}(z)+\alpha^{0,1}_{1}(z)p+\frac{1}{ 2}\alpha^{0,1}_{2}(z)p^{2}\quad\textrm{and}\quad\check{H}^{1,0}:(z,p)\mapsto \alpha^{1,0}_{0}(z)+\alpha^{1,0}_{1}(z)p+\frac{1}{2}\alpha^{1,0}_{2}(z)p^{2}.\]  \[\check{H}^{0,1}:(z,p)\mapsto\alpha^{0,1}_{0}(z)+\alpha^{0,1}_{1}(z)p+\frac{1}{ 2}\alpha^{0,1}_{2}(z)p^{2}\quad\textrm{and}\quad\check{H}^{1,0}:(z,p)\mapsto \alpha^{1,0}_{0}(z)+\alpha^{1,0}_{1}(z)p+\frac{1}{2}\alpha^{1,0}_{2}(z)p^{2}.\]  

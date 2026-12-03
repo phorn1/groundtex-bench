@@ -1,0 +1,212 @@
+{
+  "markdown": "out/papers/2403.02476/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 16,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering the title, author, abstract, the Introduction heading and paragraph, and the footnote. The text matches the page. The emphasis on the italic phrases is right. O(\\alpha^2) is rendered correctly, and the footnote is placed at the end. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifact: \"time- varying iterates\" has a spurious space. The page shows \"time-varying\"."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order across all three paragraphs and the start of the Motivation paragraph. Citations, emphasis, TD(0) formatting and the O(α²) expression all match. One defect: the page breaks \"time-varying\" across a line, and the extraction renders it as \"time- varying\" with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In 'where S is a finite state space of size n, A is a finite action space, P is a set of action-dependent Markov transition kernels, R is a reward function', the calligraphic symbols 𝒮, 𝒜, 𝒫 and ℛ on the page are rendered as plain letters. This is inconsistent with the \\mathcal tuple earlier in the same sentence."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, both equations, the section heading, the footnote and the reading order. Two small notation slips: in the sentence listing the MDP components, the page uses calligraphic letters for the state space, action space, transition kernels and reward function. The extraction renders them as plain S, A, P and R, although the tuple just before them uses \\mathcal. The extraction also writes 'TD(0)' and 'TD(λ)' with code-style markup, which matches the page's typewriter font. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The symbol ≪ in 'K ≪ n' is rendered as \\checkmark, which is garbled: \\(K\\checkmark n\\).",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The ≜ definition symbol in the g_t(θ) definition is rendered as the invalid command \\unknown.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The ≜ definition symbol in Eq. 4, the \\bar{g}(θ) definition, is rendered as the invalid command \\unknown.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's text and order closely. Two LaTeX commands are broken. The page shows K ≪ n, but the extraction has \\(K\\checkmark n\\), which is wrong. The page shows g_t(θ) ≜ (...), but the extraction has \\unknown instead of \\triangleq in both the g_t definition and the \\bar{g} definition in Eq. 4. These are garbled symbols. Everything else matches: the TD(0) definitions, Eq. 3, Assumption 1, the stationary-distribution paragraph and Eq. 4.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In Definition 1, the 'defined as' symbol ≜ was extracted as the invalid macro '\\unknown', which is garbled and will not render."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and equations (5)-(8) in the correct order. The one real error is in Definition 1. The page shows the symbol ≜, but the extraction has the broken macro \\unknown. The extraction also has 'O(log(1/\\epsilon))' where the page has O(log(1/ε)), which is fine. The rest matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The ≜ symbol is rendered as the invalid macro \\unknown in Eq. (9) (d_t and e_t) and in the definition of B in Lemma 2, so the formulas are garbled."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'step- size' keeps the line-break hyphen and adds a space. The page reads 'step-size'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'10max' is written without a space or backslash, so the operator is not formatted as a math operator. The page shows 10 max{...}."
+        }
+      ],
+      "analysis": "The extraction follows the page in text, equations and reading order. Three defects remain. The definition symbol ≜ is rendered as the invalid macro \\unknown in Eq. (9) and in the definition of B in Lemma 2. The page's 'step-size' is split across a line break, and the extraction writes it as 'step- size' with a stray space. 'max' in the definition of B is written as 'max' with no space after the 10, which is a minor formatting problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "The extraction matches the page's text and math. The multi-line aligned inequality chain is merged into one display line, and the content and order stay the same. Equation numbers (13) and (14), the lemma statements, the decomposition and T1–T4 all match the page. Only the end-of-proof square symbols are omitted, which is trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page line by line. It covers the T1, T3 and T2 bounds, the remark about T4, the explanation of steps (a)–(c), and the statement of Theorem 1 with equation (15). All of the math matches the page. The equation tag (15) is kept. The only omission is the end-of-proof square, which is trivial. The T1 and T3 chains use the same inequalities and references, (7), (8) and (5), as the page. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The multi-line display equation is merged into one run. The first line's trailing '+2αe_t' is followed directly by the next line's 'd_{t+1}', producing '2αe_t d_{t+1}'. The (a) and (b) steps are no longer on separate lines."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Remark 1 contains the garbled markup 'K\\>_0_' where the page shows 'K > 0'. 'Klog' is also written without the log operator."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order. The only problems are in the formulas. In the display chain, the page shows three separate lines, with d_{t+1} starting each of the (a) and (b) lines. The extraction runs them together on one line, so the first inequality ends in '2αe_t d_{t+1}'. That reads as a product with d_{t+1}, which the page does not show. In Remark 1, 'K\\>_0_' is a garbled rendering of 'K > 0', and 'Klog' lacks the log operator's spacing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The 'defined as' symbol (≜, \\triangleq) is rendered as the invalid token \\unknown in the definitions of A and \\bar{w}_t in Theorem 3. This makes the definitions garbled."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order. Theorem 3, Eq. (16), the C_1 expression, the paragraphs, the three bullet steps, the Comments paragraph and Eq. (17) are all present. The one defect is in the theorem statement. The definitions of A and \\bar{w}_t use the symbol \"\\unknown\" where the page shows the 'defined as' symbol (≜, \\triangleq). That is not valid LaTeX and does not match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, paragraph by paragraph. The first paragraph, the Section 4 heading and intro, the bullet on nonlinear SA, equation (18), Assumptions 2 and 3, equations (19) and (20), and the closing paragraph all match the page. The extraction omits nothing and adds nothing. Italic markup, math notation and reading order are all correct. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The defining symbol ≜ (\\triangleq) is rendered as the undefined macro \\unknown in the Theorem 4 definitions of \\bar{\\beta}, B and d_t, so these formulas are broken."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifacts from line breaks: 'time- varying' and 'Q- learning' have a stray space after the hyphen."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order. It omits no paragraphs, equations or sentences, and adds none. The one fault is in the notation. The defining symbol (≜) appears as the undefined macro \\unknown in Theorem 4, in \\bar{\\beta}, B and d_t. It reads \\unknown min{...} and \\unknown 10max{...}, and the same macro replaces the symbol in d_t \\unknown E[...]. These definitions do not render correctly. A smaller issue is the stray spaces in 'time- varying' and 'Q- learning', which are line-break artifacts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, paragraph by paragraph. The opening paragraph, the Conclusion heading, the intro paragraph, and list items 1–5 all match the page. The italic phrase is preserved. Line-break hyphens were joined correctly ('perturbations', 'direction'). Symbols (α², τ, ω, Σ) are rendered correctly. I found no missing or extra content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The Lemma 5 statement, the chain of equations (23) and (24), the Theorem 3 proof opening, Eq. (25), and the final truncated sentence all match the page. The extraction runs the multi-line equations together, which is only a formatting difference. I found no missing, spurious, or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The definition symbol ≜ (\\triangleq) is rendered as the invalid command \\unknown in three places: s_t, \\bar{w}_t, and \\lambda. The math will not render correctly there."
+        }
+      ],
+      "analysis": "The page text and equations are otherwise reproduced in the right order. This includes Eq. (26), the weighted-sum inequality, the bounds on (*), (**) and (***), Eq. (27), the definition of lambda, and the two cases. The one defect is the definition symbol ≜, which appears on the page in s_t, w̄_t, and λ. The extraction renders it as the invalid LaTeX command \\unknown in all three places. Elsewhere the math is correct, apart from minor non-backslashed exp and ln, which do not change the meaning.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Reference [9] page range is rendered as '1691- 1692', with a stray space after the hyphen from the line break. The page shows '1691–1692'."
+        }
+      ],
+      "analysis": "The body text and both displayed equations match the page: the Case 1 bound, the Case 2 bound, the C_1 definition, and the closing paragraph. The reference list is complete and in order. One whitespace artifact: reference [9] reads 'pages 1691- 1692', but the page shows an unbroken range '1691–1692' that was only wrapped across a line. Other differences, such as hyphen versus en dash and 'ln' versus '\\ln', are trivial.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "I compared each of the references [10] to [25] against the page. The authors, titles, venues, volumes, pages and years all match. The italics match too. Line-break hyphens such as 'heteroge-neous', 'man-agement', 'Per-formance', 'SIG-METRICS', 'approxima-tion' and 'Auto-matic' are correctly joined in the extraction. The order is correct and nothing is missing or added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "The page holds five references, [26] to [30]. The extraction has all five, in the same order and with the same text. Author names, titles, page ranges, years and the arXiv ID match the page. The italics on venue names and the arXiv preprint are correct. The line-break hyphens in 'hetero-geneity' and 'Rein-forcement' are correctly joined. The en dashes in the page ranges are rendered as hyphens, which is acceptable. I found no missing or spurious content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 18,
+    "extracted": 18,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 8,
+    "flagged": 10,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

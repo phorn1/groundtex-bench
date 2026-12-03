@@ -1,0 +1,33 @@
+6 TAMÁS KÁLMÁN AND LILLA TÓTHMÉRÉSZ
+
+two _arcs_ of \(\overrightarrow{C}\). The _vector_ of a signed cycle \(\overrightarrow{C}\) is the vector \(\chi_\overrightarrow{C}\in\mathbb{Z}^E\), where the coordinate of \(\chi_\overrightarrow{C}\) corresponding to _e_ is +1 if \(e\in C^+\), -1 if \(e\in C^-\), and 0 if \(e\notin C\).
+
+A _circuit signature_ \(\sigma\) is a collection of signed cycles such that for each cycle _C_, \(\sigma\) contains exactly one of the signed cycles supported on _C_. By a slight abuse of notation, we denote by \(\sigma(C)\) the signed cycle in \(\sigma\) supported on _C_.
+
+A circuit signature \(\sigma\) is called _acyclic_ if for any non-empty set of cycles _C_<sub>1</sub>_,...,C<sub>s</sub>_ and nonnegative coefficients _a_<sub>1</sub>_,...,a<sub>s</sub>_, we have \(\sum_{i=1}^sa_i\cdot\chi_{\sigma(C_i)}\neq\mathbf{0}\).
+
+Let \(w:E\rightarrow\mathbb{R}\) be a weight function. We call _w_ generic if we have \(\sum_{f\in C^+}w(f)\neq\sum_{f\in C^-}w(f)\) for each signed cycle of _D_.
+
+We can associate a circuit signature cir_<sup>w</sup>_ to a generic weight function _w_ in the following way:
+
+**Definition 4.1.** For a generic weight function \(w:E\rightarrow\mathbb{R}\), let cir_<sup>w</sup>_ be the following circuit signature: Put a signed cycle \(\overrightarrow{C}=C^+\sqcup C^-\) into the signature if and only if \(\sum_{f\in C^+}w(f)>\sum_{f\in C^-}w(f)\).
+
+It is easy to see that such a signature is acyclic, since the vector \(\sum_{i=1}^sa_i\chi_{\sigma(C_i)}\) for _a<sub>i</sub>\>_0 always has a positive scalar product with \(w\in\mathbb{R}^E\). In fact, it is a consequence of Farkas’ lemma that all acyclic signatures arise this way.
+
+**Proposition 4.2.** [1, Lemma 2.3.1] _A signature_ \(\sigma\) _is acyclic if and only if_ \(\sigma=\mathrm{cir}^w\) _for some generic weight function w._
+
+Let us also recall a way to construct an acyclic circuit signature of _D/e_ based on an acyclic circuit signature of _D_.
+
+Recall how the cycles of _D/e_ look like: If \(e\in C\) for a cycle, then _C_-_e_ is a cycle of _D/e_. If \(e\notin C\) for a cycle, then it might happen that _C_ is still a cycle in _D/e_ (if the cycle does not contain both endpoints of _e_), or it might be that _C_ becomes two cycles _C_<sub>1</sub> and _C_<sub>2</sub> glued at a vertex (if both endpoints of _e_ are on the cycle). However, in this case \(C_1\cup e\) and \(C_2\cup e\) are also cycles of _D_, and we get _C_<sub>1</sub> and _C_<sub>2</sub> from them by the first method. Hence we can say that the cycles of _D/e_ are either also cycles in _D_, or of the form _C_-_e_ where \(e\in C\) is a cycle of _D_.
+
+Knowing this, it is quite natural to define the circuit signature \(\sigma/e\): If \(e\in C\) for a cycle _C_ of _D_, then let \((\sigma/e)(C-e)=\sigma(C)|_{E-e}\), by which we mean that \(((\sigma/e)(C-e))^+=(\sigma(C))^+\cap(E-e)\) and \(((\sigma/e)(C-e))^-=(\sigma(C))^-\cap(E-e)\). If \(e\notin C\) where _C_ is a cycle of both _D_ and _D/e_, then let \((\sigma/e)(C)=\sigma(C)\). By the above remark, this way we have assigned exactly one signed cycle to each underlying cycle.
+
+The following statement was proved in [4], but we repeat the proof since it is very short.
+
+**Proposition 4.3.** [4, Lemma 5.8] _If_ \(\sigma\) _is an acyclic circuit signature of D, and e is a non-loop edge, then_ \(\sigma/e\) _is an acyclic circuit signature of D/e._
+
+_Proof._ Take an arbitrary nonnegative linear combination of vectors of signed circuits
+
+\(\sum_{i=1}^sa_i\chi_{(\sigma/e)(C_i)},\)
+
+summing to zero. Recall that for each \((\sigma/e)(C_i)\), there is a unique signed circuit \(\sigma(C'_i)\) such that \(\chi_{\sigma(C_i^\prime)}|_{E-e}=\chi_{(\sigma/e)(C_i)}\). Now consider \(\sum_{i=1}^sa_i\chi_{\sigma(C_i^\prime)}\), which must be everywhere zero except possibly over _e_. But as this sum is still a circulation,

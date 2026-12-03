@@ -1,0 +1,34 @@
+Table 10: Comparison of different implementations for the source loss.
+
+<table><tr><th>source loss</th><th>AbsRel$\downarrow$</th><th>SqRel$\downarrow$</th><th>RMSE$\downarrow$</th><th>RMSE log$\downarrow$</th><th>A1$\uparrow$</th><th>A2$\uparrow$</th><th>A3$\uparrow$</th></tr><tr><td>no source loss</td><td>0.171</td><td>1.178</td><td>4.544</td><td>0.248</td><td>0.781</td><td>0.912</td><td>0.965</td></tr><tr><td>$\mathcal{L}_{\sum}^s$</td><td>0.161</td><td>1.028</td><td>4.449</td><td>0.237</td><td>0.785</td><td>0.918</td><td>0.968</td></tr><tr><td>$\mathcal{L}_1^s$</td><td>0.167</td><td>1.143</td><td>4.468</td><td>0.241</td><td>0.783</td><td>0.913</td><td>0.965</td></tr><tr><td>$\mathcal{L}_{\sum,sep}^s$</td><td>0.164</td><td>1.109</td><td>4.491</td><td>0.241</td><td>0.781</td><td>0.912</td><td>0.966</td></tr></table>
+
+a notable performance gap. Specifically, the pairwise loss ${\mathcal{L}_{\sum}}^s$ substantially outperformed the standard per-sample ${\mathcal{L}1}^s$ and independently applied pairwise ${\mathcal{L}_{\sum,sep}}^s$ variants.
+
+Hyperparameter selection Given the lack of depth annotations in the target domain, we required an unsupervised method to assess prediction performance without ground truth labels. Gradient-based uncertainty estimation (Hornauer & Belagiannis, 2022) allows for such an evaluation under this unlabelled setting. By approximating a model’s uncertainty through perturbations and gradients, this technique enables quantification of a prediction’s ambiguity even without a labelled target. As our goal was to validate the quality and reliability of our estimated depth maps for the unlabelled target domain, we opted to apply this approach. The hyperparameters ($r$, learning rate, number of epochs) were optimised via predictive uncertainty estimation of the trained models. Models trained with various hyperparameter values were evaluated, model selection was then based on minimizing average estimated uncertainty. Specifically, we generated reference depth predictions by augmenting inputs through horizontal flipping (Hornauer & Belagiannis, 2022). To approximate uncertainty, gradients of the convolutional blocks within the UNet-based depth estimation network, particularly in the expansion phase, were extracted. We performed gradient-based uncertainty analysis on the KITTI Eigen validation split comprising 888 to evaluate outdoor performance. For indoors, we applied the uncertainty estimation to a held-out 1000 image NYUv2 subset, both unseen during training.
+
+### A.4 Training process in $D_T$
+
+To gain deeper insights, ablation experiments are also conducted investigating the impact of perturbations applied via RandAugment (Cubuk et al., 2019) mutli-stream consistency regularisation. RandAugment utilises randomly composed augmentations parameterised by the augmentation set $S$, depth $n$ and severity $m$. Specifically, we analyse variations in these hyperparameters which control the RandAugment transformations enforcing predictive consistency between augmented unlabelled target samples. The parameters studied include the augmentation set $S$ from which augmentations are selected, as well as the ranges $n$ and $m$ defining the permissible number and strength of augmentations in a random augmentation chain. Our default augmentation set is similar to the configuration presented in the FixMatch (Sohn et al., 2020) literature, though we additionally evaluate removing geometric transforms to analyse their contribution. The official augmentation set $s_{fm}$ used in FixMatch are:
+
+```
+s_fm = [AutoContrast(),
+    Brightness(),
+    Color(),
+    Contrast(),
+    Equalize(),
+    Identity(),
+    Posterize(),
+    Rotate(),
+    Sharpness(),
+    ShearX(),
+    ShearY(),
+    Solarize(),
+    TranslateX(),
+    TranslateY()]
+```
+
+In our ablation studies we removed all geometric augmentation, such that $s_{geo}$:
+
+```
+s_geo = [AutoContrast(),
+```

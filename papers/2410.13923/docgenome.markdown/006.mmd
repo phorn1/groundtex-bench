@@ -1,0 +1,39 @@
+
+In practice, it is often not possible to observe the transmission of infection events that lead to an outbreak, only the change in the reported burden \cite{farrington2003outbreak}.
+This highlights the importance of capturing uncertainty at each stage of the outbreak modelling. 
+For example, the speed and accuracy of diagnostic tests (if they are available) should be considered when developing alerts or thresholds for outbreak detection, as well as background-noise infections (non-target diseases that present with clinically similar symptoms).
+Médecins Sans Frontières use different measles outbreak definitions based on whether there is IgM confirmation, as well as the recency and coverage of vaccination campaigns \cite{msf2024guidelines}. 
+Model simulations of the underlying dynamics and testing components can be used to explore the interaction between diagnostic test uncertainty, levels of background noise, testing rates, and outbreak and alert definitions providing insight into appropriate outbreak thresholds and response triggers \cite{brett2018anticipating, brett2020detecting}. 
+Further, modelling methods to account for delayed and reduced reporting rates have been developed, but due to their computational complexity they may not be feasible to deploy in real-time and/or resource-constrained environments that are typical of outbreak settings \cite{gostic2020practical}. 
+
+\subsubsection{Data requirements for modelling}
+
+
+As seen during the recent COVID-19 pandemic, challenges in finding and accessing data and its varying quality and coverage has underscored the need for a better data ecosystem for modelling needs in the future \cite{shadbolt2022challenges}. 
+Despite this, modellers and the COVID-19 response benefited from analytical and visualisation capabilities and collective efforts to improve models \cite{chen2022rampvis}.
+Using locally available, granular data alongside country-owned modelling has formed the basis of user-friendly tools for outbreak response \cite{mandal2022imperfect}.
+This approach improves both the socialisation of model outputs as well as the quality of the model itself through the integration of relevant data.
+Key data sources for epidemiological modelling of outbreak response vaccination include aspects such as case counts, disease occurrence, seroprevalence surveys and historical outbreak response timing \cite{lim2023systematic, KANG2024488}. 
+Other information such as demography, mobility and historic immunisation coverage are also critical to establish the epidemiological state of the population at the time of the outbreak.
+As noted later, the quality of modelled outputs is contingent on the quality of input data and assumptions. 
+
+\subsection{Vaccine-specific considerations in modelling outbreaks}
+
+\subsubsection{Common and unique vaccine questions}
+
+
+Vaccine-preventable disease outbreaks can present unique, disease-specific questions, but there are often common analysis needs that are relevant for many epidemics- particularly around healthcare demand forecasting or timing of interventions. 
+For yellow fever, vaccine-specific considerations often include the time required to manufacture the vaccine due to frequent supply shortages; similarly, this often results in the need for fractional dosing during outbreaks \cite{wu_2016}. 
+For yellow fever, Dengue, Ebola, and Mpox, there are challenges in our understanding of immune correlates of protection \cite{domingo_2019, guttieres_2023, king_2015, recker_2016}; ongoing discussions for yellow fever consider whether booster-doses are needed or if assumptions of lifelong protection are appropriate \cite{wu_2016}. 
+For Dengue, there are differences in the variations of efficacies in endemic settings and across different serotypes \cite{recker_2016}. 
+Additionally, differences have been seen in efficacies between naive individuals and individuals with dengue antibodies \cite{recker_2016}. 
+For Mpox, there are large uncertainties on effectiveness that must be taken into account, as current research assumes it confers similar protection to smallpox \cite{yuan_2022}. 
+For Ebola and measles, the duration of vaccine-induced protection is unknown, though for the latter the timescale is greater than a single outbreak \cite{guttieres_2023, king_2015}. 
+The vaccines for Ebola Virus Disease also have additional considerations, as supply constraints often mean there is a trade-off between priority geographies, policy aims, and feasibility; strategies like ring vaccination may not always be possible \cite{guttieres_2023, king_2015, henao2017efficacy}.
+Recent studies have focused on assessing the use cases of the novel vaccines in a variety of settings with varying model structures \cite{henao2017efficacy, chen2021hybrid, bodine2017potential, potluri2022model, xie2019data, wells2015harnessing, kucharski2016effectiveness}. 
+And as seen with COVID-19, future vaccine considerations may need to consider the possibility of immune escape, as this could jeopardise vaccine-induced herd immunity \cite{caldwell_2021}.
+
+\subsubsection{Evaluating long and short-term benefits}
+
+
+During outbreaks, policymakers often rely on modelling estimates for both short and long-term decision making. Short-term timelines often focus on the emergency aspects of the response — guiding policy and potential actions \cite{baker_2022}. Later in an outbreak, long-term decision making may involve dealing with competing objectives or other social and economic costs \cite{baker_2022}. Vaccination activities, whether they are outbreak response campaigns or routine immunisation, can also have both immediate and longer-term benefits. During an outbreak-response, the aim of the vaccination activity is usually to stop the spread of an outbreak thus reducing the burden of severe disease and deaths. However, depending on the pathogen and vaccine, such activities can have benefits over the lifetimes of vaccinees that should not be overlooked in impact assessments. This can be captured by different views of vaccine impact such as by calendar year, for more immediate effects, or by vaccinated birth cohort, to capture longer-term benefits \cite{echeverria2021can}. However, it is also important to consider the time window that an intervention is evaluated over which can be linked to how the end of an outbreak is declared \cite{djaafara2021quantitative}.

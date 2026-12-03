@@ -1,0 +1,173 @@
+{
+  "markdown": "out/papers/2410.14002/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 6,
+    "wrong_text": 2,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title 'A note on Bayesian R-squared for generalized additive mixed models', the authors (Abdollah Jalilian, Aki Vehtari, Luigi Sedda) with their affiliations, and the date 'October 29, 2026' are missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The introduction paragraph continues past the end of the page. The text 'across different software. Because of these issues, finding a universally accepted ... remains an unsolved problem.' is not on this page, which ends at 'inconsistent implementation'."
+        }
+      ],
+      "analysis": "The abstract, keywords, AMS classification and the start of the introduction match the page. The extraction omits the title block: the title, the three authors with their affiliations, and the date. The page's last line ends at 'inconsistent implementation'. The extraction continues past that point with 'across different software. Because of these issues, ... remains an unsolved problem.' None of that text is on the page. The citation commands (\\citep and similar) stand in for the '(?)' marks that the page shows, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with the first part of the introduction paragraph, from 'The coefficient of determination...' through '...inconsistent implementation'. This text is not on page 2, which begins at 'across different software.'. It appears to be carried over from page 1.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with 'across different software. Because of these issues, ...'. The extraction begins with the earlier part of that paragraph: 'The coefficient of determination ... such as incomplete partitioning of variance and inconsistent implementation'. That text comes from page 1 and is not on this page. The rest follows the page in order: the Bayesian R² paragraphs, the implementation paragraph, the outline paragraph, the Background heading, the covariate vector and equation (1). The extraction is raw LaTeX source with citation and reference macros, whereas the page shows '?' and unresolved 'section' boxes. This is a source-versus-rendering difference, so I am not counting it as an issue. The text and math otherwise match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The extraction follows the page in order and content. It covers the link function sentence, the eta formula, the smooth function definition, the wiggliness measure (2), the conditional distribution (3), the variance (4), the Parameter estimation subsection, the likelihood integral and the penalised arg max. The formula contents match the page, including eta and mu not containing phi. The extraction is raw LaTeX with custom macros such as \\bx, \\RR, \\citep, \\autoref, \\eqref and \\label. These are source-level notation for what the page renders as '?', 'Table 1' and equation numbers. I treat that as acceptable notation, not a content error. No text is missing or invented.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the caption, the table, every paragraph, the displayed equations including the numbered posterior density, the section heading and the final equation against the page. All of them match in content and order. The table entries, the prior and posterior formulas, the conditional mean and variance reductions, and the y_i decomposition with its model and residual braces are all present. Citation and reference placeholders appear as '?' on the page, which is just how the extraction's LaTeX commands render. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'TSS remains a constant. Within this framework, the coefficient of determination (9) can be replaced by the Bayesian version [gelman2006bayesian]'. The page ends at 'while the total sum of'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page from the opening 'where e_i...' through the Bayesian alternative paragraph. The equations, their order and the LaTeX macros all match. Citations appear as \\citep, and the page renders them as '(??)'. That is acceptable. The page's last line ends mid-sentence at 'while the total sum of'. The extraction continues past that point with 'TSS remains a constant. Within this framework, the coefficient of determination \\eqref{eq:classicalr2} can be replaced by the Bayesian version~\\citep{gelman2006bayesian}'. None of this text is on page 5. It comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'In the Bayesian approach, the random effects b are treated as parameters ... while the total sum of squares'. The page starts at 'squares TSS remains a constant.' The extra text comes from the previous page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'squares TSS remains a constant. Within this framework...'. The extraction begins earlier, with 'In the Bayesian approach, the random effects b are treated as parameters... considered random quantities, while the total sum of squares'. That text is not on this page and was carried over from the previous page. The rest matches the page: the R^2_Bayes formula, the ESS definition, the toy-example paragraph, Section 3 with equation (10) and the conditional independence formula, Section 3.1, the TSS-tilde definition and the residual definition. Reading order is correct, and the math markup is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. It covers the closing lines of the preceding paragraph, the RSS definition, the explanatory paragraph, the decomposition (11), the ESS definition, the paragraph after it, the 3.2 heading, the R²_Bayes definition, the Gelman formula with var_fit and var_res, and the closing sentence. Equation (11) and the ESS formula match the page, including the argument lists. Citations and cross-references are LaTeX commands (\\eqref, \\autoref, \\cite) that the page shows as numbers or '?'. That is an acceptable difference. I found no missing or spurious content, and the reading order matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "The extraction matches the page text, equations, bullet list and final ratio. It uses LaTeX source macros and references (\\eqref, \\cite, \\autoref), which is acceptable for LaTeX source. The sentence on the extra-sum-of-squares term, the section heading, the reduced model definition and the ordering all match the page. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. The opening paragraph, the ratio formula, the section heading '5 Application', the conditional mean formula, the f1 definition, the simulation description, and both R code blocks all match the page. The extraction uses custom macros such as \\bb and \\btheta, which is acceptable. I found no missing, spurious, garbled, or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the last paragraph beyond the page, which ends at 'more consistent, applicable'. The added text from 'and interpretable measure of model fit' onward comes from the next page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The sentence 'Figure 1 shows that the three fitted models...' is extracted as ' shows that...'. The figure reference is missing and a leading space is left."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure and its caption appear at the top of the page, before the paragraphs. The extraction places the caption after the first paragraph."
+        }
+      ],
+      "analysis": "The body text, code block and conclusion match the page. Problems: (1) The figure and its caption sit at the top of the page, but the extraction puts the caption after the first paragraph. (2) The sentence starting 'Figure 1 shows that...' is extracted as ' shows that...', so the reference is missing and a leading space is left. (3) The last paragraph on the page ends at 'more consistent, applicable', but the extraction continues past it with text that is not on this page ('and interpretable measure of model fit... goodness of fit across a wide range of statistical models').",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page ('In this work, we provided a clear decomposition of the total sum of squares... allowing us to naturally define Bayesian R^2 as the ratio... This approach provides a more consistent, applicable and'). The page starts at 'and interpretable measure of model fit'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'SUPPLEMENTARY MATERIAL' section heading is missing before the Implementation item."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading is marked as an unnumbered/plain section and does not show the appendix label 'A'. Raw LaTeX macros such as \\bx and \\bbeta are used without definitions, and a \\begin{description} environment is used in place of the page's plain text."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'and interpretable measure of model fit...'. The extraction instead starts with an earlier passage ('In this work, we provided a clear decomposition... more consistent, applicable and') that is not on this page. It also omits the 'SUPPLEMENTARY MATERIAL' heading. The supplementary item is rendered as a LaTeX description environment, which is acceptable, though the heading is missing. The section heading is rendered as '\\section{...}', which is fine, but it lacks the 'A' appendix numbering and the page's line-break hyphenation 'pre-dictive' is correctly joined. The equations match the page, apart from minor omissions of gamma in some e_i terms, which the page also omits in places. The page's final formula and the trailing comma and period are not material. The main problems are the spurious opening text and the missing heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The equations match the page. The heading differs. The page shows 'B Relation with the ? R^2', where the '?' is a rendered broken citation, and the section is numbered B. The extraction has '\\section{Relation with the \\cite{gelman2019r} $R^2$}', which is a LaTeX source form of the same heading. It shows the citation key where the page shows '?', and it has no 'B' number. The numbering comes from the LaTeX section command, so that is acceptable. Citation rendering is a minor point. The body text and formulas are complete and in order, including the doubled comma in 'X, , b' that the page also shows.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "The extraction matches the page. It has the Var decomposition with the Cov term, the RSS expression, the chain of R²_Bayes equalities, the Gelman et al. statistic S(y), the R²_classic formula, the R²_Bayes alternative, and the var_fit definition, all in the same order as the page. The citation renders as '?' on the page and appears as \\cite in the extraction, and the equation reference is \\eqref. Both are acceptable. I found no missing or spurious content and no ordering or structure problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In the cross term of the decomposition, the extraction writes \\mu_0(\\bx_i, \\bbeta, \\bgamma). The page shows \\mu_0(x_i, \\beta) with no gamma argument."
+        }
+      ],
+      "analysis": "The extraction follows the page closely and in reading order. It covers the var_res formula, section C, the definitions of the residuals, the decomposition, the zero-expectation statement and the final RSS_0 identity. One transcription error appears in the cross-term of the long decomposition. The extraction writes mu_0(x_i, beta, gamma), but the page shows mu_0(x_i, beta). The other mu_0 terms match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 15,
+    "extracted": 14,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 7,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

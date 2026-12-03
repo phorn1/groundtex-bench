@@ -1,0 +1,46 @@
+\begin{abstract}
+We study the extended root polytope associated to a directed graph. We show that under the operations of deletion and contraction of an edge of the digraph, none of the coefficients of the $h^*$-polynomial of its associated lattice polytope will increase.
+\end{abstract}
+
+
+    Acyclicity follows from Proposition \ref{prop:acycl_signature_char}. For long-arc positivity, notice that if we have a signed cycle $\overrightarrow{C}$ with $|C^-| > |C^+|$, then 
+    
+
+\[w(C^-)=|C^-|-(\sum_{e\in C^-} 2^{-\pi(e)-1}) > |C^+|- (\sum_{e\in C^+} 2^{-\pi(e)-1})=w(C^+),\]
+
+ 
+    whence $\overrightarrow{C}$ is not in $\cir^w$.
+
+
+Thus, by Proposition \ref{prop:triang_tree_set_from_signature}, $\cT$ is a dissecting tree set for $D$.
+By Theorem \ref{thm:interior_poly_fixed_order}, we have the following formula for $h^*_D$: 
+
+$$h^*_{D}(x)=\sum_{T\in \cT} x^{e_{\pi}(T)},$$
+
+ where $e_{\pi}(T)$ is the external semipassivity of $T$ with respect to $\pi$.
+
+For further arguments, let us note what the fundamental cycles of a tree $T\in \cT$ look like:
+
+
+\begin{multline}
+\label{eq:fundamental_circuits_of_T}
+\text{For $f\notin T$, either the arc of $C(T,f)$ containing $f$ has more edges than the}\\ \text{arc opposite to $f$, or the two arcs contain the same number of edges,}\\ \text{and the minimal edge according to $\pi$ is along the arc opposite to $f$.}
+\end{multline}
+
+This is true, because the terms $- 2^{-\pi(g)-1}$ in $w(g)$ are negligible compared to the term $1$, hence if the number of edges on the two arcs is different, then the arc with more edges will be the one with higher weight. However, if the two arcs have equal number of edges, then the terms $-2^{-\pi(g)-1}$ decide with arc has larger weight. This term is the smallest for the edge with smallest $\pi(g)$ value, and the rest of the edges cannot compensate for this value, hence the arc containing the edge with the smallest $\pi$-value has the smaller weight.
+
+Now let us turn to $D/e$. 
+As our edge ordering, we will use the restriction $\pi'$ of $\pi$ to $E(D/e)=E\setminus \{e\}$. 
+
+For the dissecting tree set, we also take a construction closely related to $\cT$. Let 
+
+$$\mathcal{T}'=\{T' \in \spt(D/e) \mid T'\cup e\in \mathcal{T}\}.$$
+
+
+We will show that $\cT'$ is a dissecting tree set for $D'$. For this, we show that it arises as $\tree(D/e, \tau)$ for some acyclic, long arc positive circuit signature $\tau$ of $D/e$.
+
+First, let us examine the fundamental circuits of a tree $T'\in \cT'$. By definition, there is some $T\in \cT$ such that $T=T'\cup e$. Recall that we explained the fundamental circuits of $T$ in \eqref{eq:fundamental_circuits_of_T}. If $e\notin C_D(T,f)$, then $C_{D'}(T',f)=C_D(T,f)$. That is, in this case \eqref{eq:fundamental_circuits_of_T} describes $C(T,f)$.
+
+If $e\in C_D(T,f)$, then $C_{D'}(T',f)=C_D(T,f)-e$. If the arc of $f$ in $C_D(T,f)$ had more edges than the opposite arc, then this either remains true after contracting $e$, or the two arcs have the same length after contraction, but in the latter case, in $C_D(T,f)$, edge $e$ was on the longer arc, that is, $e$ was on the same arc of $C_D(T,f)$ as $f$.
+
+If the two arcs of $C_D(T,f)$ had an equal number of edges, then by \eqref{eq:fundamental_circuits_of_T}, $e$ was on the arc opposite to $f$, hence after contraction, the arc of $f$ has more edges than the arc opposite to $f$.

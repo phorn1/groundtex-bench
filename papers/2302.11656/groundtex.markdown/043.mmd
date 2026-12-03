@@ -1,0 +1,9 @@
+## G Study Design
+
+Our proposed model is applied to a matched dataset, where the census and meteorological variables are used for the matching. Matching is commonly used in observational studies to adjust for potential measured confounding bias (Rosenbaum and Rubin, 1983). In this context, similarly to what has already been done in the literature on air pollution effects on health (see, e.g.,  Lee et al., 2021; Wu et al., 2020), we decide to use matching before running our model to make our analyses as robust as possible with respect to potential measured confounding bias.
+
+We employ a 1-to-1 nearest neighbor propensity score matching, obtaining 1,402 selected units. The reduction of units is due to the different sample sizes of the treated and control groups in the original data, and 1-to-1 matching creates a sample with the same size for the treated and control groups. Using matching greatly improves the covariates balance. In Figure 3, we depict the covariate balance before and after the matching. Before the matching, there was a significant difference between the difference in standardized means of the observed values of some covariates, like poverty, education, or median household income, for the treated and control groups. These imbalances in the data might have led to spurious discoveries of effect heterogeneity. After the matching, the mean standardized differences of the covariates and the propensity score are included in the interval $[-0.1,0.1]$, which is usually used as a rule-of-thumb for good quality matches (Ho et al., 2007; Austin, 2011).
+
+## H Additional results for the Application: group average treatment effect
+
+As introduced in Section 2.3, our proposed method allows us to define and estimate any functions of the potential outcomes conditional to the group allocation. In particular, in the application, reported in Section 4, we also are interested in the Group Average Risk Ratio (GARR). This causal

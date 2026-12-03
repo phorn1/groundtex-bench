@@ -1,0 +1,48 @@
+The \emph{edge-connectivity} of a graph $G\neq K_1$, denoted  $\lambda{(G)}$, is the minimum $k$ such that $G$ has a $k$-edge-cut. Let $F$ be an edge-cut of $G$. We say $F$ \emph{separates} a set $S$ of vertices of $G$ if $F$ contains all edges with precisely one endpoint in $S$ and no edge with both endpoints in $S$. Notice that $F$ may also contain some edges with no endpoints in $S$. If $S=\{v\}$ for some vertex $v$ of $G$, we say that $F$ is \emph{vertex-separating}. If $S=\{u,v\}$ where $u$ and $v$ are the endpoints of an edge $e$ of $G$, we say that $F$ is \emph{edge-separating}. An edge-cut is \emph{nontrivial} if it is neither vertex-separating nor edge-separating. If $S$ induces a graph $H$ in $G$, we say $F$ is \emph{$H$-separating}.
+
+Let $G$ be a graph with no loops. An edge $e$ is \emph{incident} to a vertex $v$ if $v$ is an endpoint of $e$. The \emph{degree} $d_G(v)$ of a vertex $v$ of $G$ is the number of edges incident to it. We say $G$ is \emph{cubic} if all its vertices have degree $3$. Two edges are \emph{nonincident}, \emph{incident}, or \emph{parallel} if they share precisely 0, 1, or 2 endpoints, respectively. By \emph{subdividing $k$ times} an edge with endpoints $x$ and $y$, we mean replacing the edge $xy$ by $k+1$ edges $xv_1,v_1v_2,\ldots,v_{k-1}v_k, v_ky$, where $v_1,v_2,\ldots,v_k$ are $k$ new vertices of degree $2$ each.
+
+A simple graph $G$ is \emph{2-connected} if it has at least $3$ vertices, it is connected, and $G-v$ is connected for all $v$ in $V(G)$. Let $G$ be a $2$-connected simple graph having more edges than vertices. A \emph{chain $\gamma$ of $G$} is the edge set of a path $P$ in $G$, where all internal vertices of $P$ (if any) have degree $2$ in $G$ and $P$ has two distinct endpoints of degree greater than $2$ in $G$ each. The \emph{endpoints} of $\gamma$ are those of $P$ and $\gamma$ is \emph{incident} to a vertex $v$ if $v$ is one of its endpoints. The \emph{internal vertices} of $\gamma$ are those of $P$. By \emph{removing} $\gamma$ from $G$, we mean removing the edges and internal vertices of $\gamma$ (but not its endpoints). The graph that results by removing $\gamma$ from $G$ is denoted $G\ominus\gamma$. If $\mathcal{H}$ is a set of chains of $G$, we denote $G\ominus \mathcal{H}$ the graph that arises from $G$ by removing all the chains in $\mathcal{H}$. By \emph{collapsing $\gamma$} we mean removing $\gamma$ and adding an edge with the same endpoints as $\gamma$. We denote $\Gamma(G)$ the set of all chains of $G$. The \emph{distillation of $G$}, denoted $D(G)$, is the graph that arises from $G$ by collapsing all of its chains. Clearly, $G$ arises from $D(G)$ by a sequence of (possibly zero) subdivisions. 
+
+Let $G$ be in $\mathcal{C}_{n,m}$. If $k\in\{0,1,\ldots,m\}$, we say $G$ is \emph{min-$\mu_k$} if $\mu_k(G) \leq \mu_k(H)$ for every $H$ in $\mathcal{C}_{n,m}$. Theorem~\ref{theorem:strong} restricts our study to $2$-connected graphs. 
+
+
+
+Let $G$ be a simple graph on $n$ vertices and $m$ edges such that $m>n$. If $G$ is min-$\mu_k$ for some $k\in \{\lambda(G),\lambda(G)+1,\ldots,m-n+1\}$, then $G$ is 2-connected.
+
+
+If $c$ is a positive integer, $[c]$ denotes the set $\{1,2,\ldots,c\}$. If $k$ is a nonnegative integer, then the family of all the subsets of a set $S$ with cardinality $k$ is denoted $\binom{S}{k}$. Let $G$ be a $2$-connected simple graph having more edges than vertices. Let $\Gamma(G)$ be the set of all chains of $G$. Moreover, if $k$ is a nonnegative integer, let $\Gamma^{(k)}(G)$ be the family of all subsets of $\Gamma(G)$ of size $k$; i.e., $\Gamma^{(k)}(G)=\binom{\Gamma(G)}k$. We also let
+
+
+\[ \Gamma^{(k)}_-(G)=\{\mathcal{H}\in\Gamma^{(k)}(G):\,G\ominus \mathcal{H}\text{ is disconnected}\}. \]
+
+The following lemma gives a closed form for the number of $k$-edge-cuts of any $2$-connected simple graph having more edges than vertices.
+
+ 
+For each $2$-connected graph $G$ in $\mathcal{C}_{n,m}$ such that $m> n$ and each $k\in \{0,1,\ldots,m\}$,
+
+
+\begin{equation}\label{eq:mk}
+  \mu_k(G)=\binom mk-\sum_{\mathcal{H}\in\Gamma^{(k)}(G)}\prod_{\gamma\in \mathcal{H}}\ell(\gamma)+\sum_{\mathcal{H}\in\Gamma^{(k)}_-(G)}\prod_{\gamma\in \mathcal{H}}\ell(\gamma).
+\end{equation}
+
+If the graph $G$ in Lemma~\ref{lemma:objetivo} has precisely $t$ chains and the lengths of all its chains are $\ell_1,\ell_2,\ldots,\ell_t$, then the second term of the right-hand side of~\eqref{eq:mk} is
+
+
+\begin{equation}\label{eq:aux} \sum_{\mathcal{H}\in\Gamma^{(k)}(G)}\prod_{\gamma\in \mathcal{H}}\ell(\gamma)=\sum_{J\in\binom{[t]}{k}}\prod_{i\in J}\ell_i. \end{equation}
+
+
+If $\ell_1+\ell_2+\cdots+\ell_t$ equals to a fixed value $m$, the right-hand side of~\eqref{eq:aux} is maximized when the tuple $(\ell_1,\ell_2,\ldots,\ell_t)$ is fair as defined below. This maximality result is stated in Lemma~\ref{lemma:fairness}.
+
+
+A tuple $(x_1,x_2,\ldots,x_t)\in \mathbb{Z}_{+}^t$ is \emph{fair} if $|x_i-x_j|\leq 1$ for all $i,j \in \{1,2,\ldots,t\}$. A graph $G$ is \emph{fair} if it is a $2$-connected simple graph having more edges than vertices such that the tuple whose entries are the lengths of all the chains in $G$ is fair. 
+
+
+ Let $k$ and $t$ be integers such that $2 \leq k\leq t$ and let
+
+
+\[ \phi^{(k)}_{t}(\ell_1,\ell_2,\ldots,\ell_t)=\sum_{J\in\binom{[t]}{k}}\prod_{i\in J}\ell_i\qquad\text{for each }(\ell_1,\ell_2,\ldots,\ell_t)\in\mathbb Z_+^t. \]
+
+
+Let $m$ be any integer such that $m \geq t$ and let $L_{t,m}=\{(\ell_1,\ell_2,\ldots,\ell_t)\in\mathbb Z_+^t:\ell_1+\ell_2+\cdots+\ell_t=m\}$. The following assertions hold.
+

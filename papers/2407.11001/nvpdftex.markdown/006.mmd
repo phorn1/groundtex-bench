@@ -1,0 +1,17 @@
+<graphics>
+
+Figure 4: A general architecture of a Generative AI system with encoders for various modalities, a retrieval/storage module for accessing external tools and databases, and a central generative AI model producing new content (output). The snowflake icon represents that a module is "frozen" (i.e., already trained).
+
+new training schemes, GenAISys will be trained in a better way and, eventually, will improve through the utilization of multiple data modalities at the same time.
+
+Nowadays, a widely applied solution is to take advantage of foundation models Bommasani et al. (2021) that are pre-trained separately to formulate DEs and an R/S subsystem. Then, by _freezing_ these components, a GeM is trained. As a result, we distinguish two steps:
+
+1. **Pre-training**: In the initial stage, data encoders and/or other subsystems (e.g., an R/S subsystem) are trained involving large volumes of data. The goal of this stage is to train general patterns in data, e.g., grammar and co-occurrences of words, a specific programming language, and a representation of images.
+
+2. **Fine-tuning**: Pre-trained models are later kept frozen and are used for processing data for a GeM. Alternatively, they can be further specialized on another dataset for a downstream task. For instance, an LLM can be trained on specific data, e.g., legal data to generate legal documents or a new programming language. However, the LLM can be also fine-tuned to carry out other tasks like text summarization, Q&A, text classification, sentiment analysis, etc. Eventually, once all subsystems are trained, the GeM is trained with frozen DEs and an R/S module.
+
+An example of a learning system with GenAISys is depicted in Figure 5. Note that the states of the dotted subsystems and the dashed subsystems are different.
+
+These two steps are quite general and fully depend on a given task at hand. For instance, the first Generative Pretrained Transformers (GPTs) Radford et al. (2018) were pre-trained using the negative log-likelihood or they were initialized by training with the masked loss like in Bidirectional Encoder Representations from Transformers (BERT) Devlin et al. (2018). Eventually, GPTs were fine-tuned with the negative log-likelihood loss. It is also possible to combine various losses to better reflect the tasks at hand. This idea was utilized in pre-training LLMs for various problems at once Dong et al. (2019) or for pre-training an LLM for molecules Izdebski et al. (2023).
+
+6

@@ -1,0 +1,26 @@
+**Remark 2.1.** _ Using Proposition 2, we obtain_ 
+
+\[\left\|\phi(t)-ke^{-\alpha(t-h)}\right\|_{1}=\int_{0}^{h}\left[ke^{-\alpha(t-h )}-\phi(t)\right]dt=\frac{k(e^{\alpha h}-1)}{\alpha}-\frac{\alpha h^{2}k}{12}- \frac{hk}{2}=O(h)\] (17)  
+
+_as_ \(h\to 0\)_._ 
+
+Now we derive a convenient updating equation for the edge weight of the spline tie-decay network. We obtain 
+
+\[b_{ij}(t)=\sum_{\ell;\tilde{t}_{\ell}\leq t}\phi(t-\tilde{t}_{\ell}).\] (18)  
+
+It should be noted that Eq. (18) is reduced to Eq. (1) when \(\phi(t)=e^{-\alpha t}\). 
+
+We show in Algorithm 1 the computation of \(b_{ij}(t)\)as
+ \(t\) advances from  \(\tilde{t}_{n}\)\(\tilde{t}_{n}\) to  \(\tilde{t}_{n+1}\)\(\tilde{t}_{n+1}\). The algorithm to update \(B(t)\)as
+ \(t\) advances from \(t_{n}\) to \(t_{n+1}\)works by expressing
+ \(b_{ij}(\tilde{t}_{n})\)as a sum of two types
+ of quantities. The first quantity, denoted by \(c_{ij}(t)\), is the aggregate contribution of events whose effects are
+ exponentially decaying. These events occurred before  \(\tilde{t}_{n}-h\)\(\tilde{t}_{n}-h\). We initialize \(c_{ij}(t)\)by setting
+ \(c_{ij}(0)=0\). The
+ second type of quantity is the contribution of the other events, i.e., those that occurred between  \(\tilde{t}_{n}-h\)\(\tilde{t}_{n}-h\) and \(\tilde{t}_{n}\)\(\tilde{t}_{n}\). The effect of these events is determined by the cubic polynomial part of the kernel function. For each of these events, we need to maintain  \(\tilde{t}_{\ell}\)\(\tilde{t}_{\ell}\), which we realize by variables \(m\) and \(Q\) in Algorithm 1. The algorithm updates these two types of quantity as the time advances from  \(\tilde{t}_{n}\)\(\tilde{t}_{n}\) to  \(\tilde{t}_{n+1}\)\(\tilde{t}_{n+1}\) as follows. First, it moves the \(m\)th events satisfying  \(\tilde{t}_{n}-h\leq\tilde{t}_{m}\leq\tilde{t}_{n}\)\(\tilde{t}_{n}-h\leq\tilde{t}_{m}\leq\tilde{t}_{n}\) and  \(\tilde{t}_{m}<\tilde{t}_{n+1}-h\)\(\tilde{t}_{m}<\tilde{t}_{n+1}-h\) from the second type to the first type. Algorithm 1 does this by removing such  \(\tilde{t}_{m}\)\(\tilde{t}_{m}\) from \(Q\), increase \(m\)\(1\), and adding the contribution of the event at
+ \(\tilde{t}_{m}\)\(\tilde{t}_{m}\) to \(c_{ij}(t)\). Second, it registers the (
+ \(n+1\))th event to the second type by adding
+ \(\tilde{t}_{n+1}\)\(\tilde{t}_{n+1}\) to \(Q\)removes
+ the need of maintaining all the event times  \(\tilde{t}_{1},\ldots,\tilde{t}_{n}\)\(\tilde{t}_{1},\ldots,\tilde{t}_{n}\); one only needs to keep track of the event times after \(t-h\), i.e.,  \(\tilde{t}_{m},\ldots,\tilde{t}_{n}\)\(\tilde{t}_{m},\ldots,\tilde{t}_{n}\). The number of such recent events would not indefinitely increase because older events move from the second to the first type as time goes by. **Input** _ c_ _ij_ ( ˜ _t_ _n_ ), _ m_ , _ Q_  = _ {_ ˜ _t_ _m_ _,_ ˜ _t_ _m_ +1 _, . . . ,_ ˜ _t_ _n_ _}_ , where _ m_  = argmin _ℓ_ =1 _,...,n_ _{_ ˜ _t_ _ℓ_ _|_ ˜ _t_ _n_ _ −_ ˜ _t_ _ℓ_ _≤_ _h_ _}_ , and  ˜ _t_ _n_ +1 1:  If _ b_ _ij_ ( _t_ ), _ t_ _ ∈_ ( ˜ _t_ _n_ _,_ ˜ _t_ _n_ +1 ] is requested, output _ b_ _ij_ ( _t_ ) = _ e_ _−_ _α_ ( _t_ _−_ ˜ _t_ _n_ ) _c_ _ij_ (˜ _t_ _n_ ) + X ˜ _t_ _ℓ_ _∈_ _Q_ _f_ ( _t_ _ −_ ˜ _t_ _ℓ_ ) 2: _ c_ _ij_ ( ˜ _t_ _n_ +1 ) = _ e_ _−_ _α_ (˜ _t_ _n_ +1 _−_ ˜ _t_ _n_ ) _c_ _ij_ (˜ _t_ _n_ ) 3: ** while** ˜ _t_ _n_ +1 _ −_ ˜ _t_ _m_ _ > h_ ** do** 4: _c_ _ij_ ( ˜ _t_ _n_ +1 ) _ ←_ _c_ _ij_ ( ˜ _t_ _n_ +1 ) + _ ke_ _−_ _α_ (˜ _t_ _n_ +1 _−_ ˜ _t_ _m_ ) 5: _Q_ _ ←_ _Q_ _ \ {_ ˜ _t_ _m_ _}_ 6: _m_ _ ←_ _m_  + 1 7: ** end while** 8: _ Q_ _ ←_ _Q_ _ ∪{_ ˜ _t_ _n_ +1 _}_ 9: ** return** _ c_ _ij_ ( ˜ _t_ _n_ +1 ), _ m_ , _ Q_ 
+
+**Algorithm 1**  Updating the edge weight of the spline tie-decay network 

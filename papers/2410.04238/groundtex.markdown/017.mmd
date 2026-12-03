@@ -1,0 +1,15 @@
+algorithm compared to the supervised learning methods mentioned above.
+
+### 4.1 Simulations
+
+To evaluate our procedure, we conducted a simulation study with systems based on different configurations. Many scientific fields involve static or dynamic systems composed of multiple components, which can be grouped into distinct, interacting blocks. We assume that the system’s structural logic can be represented using a block diagram. Figure 4 presents a graphical representation of the four cases analyzed in this section.
+
+The data for each case have been generated as follows. We simulate 500 samples with size $n=125$. Let $p$ denote the number of components of the system, then $p=9, 10, 15, 25$ respectively, in our examples. The data consists of a matrix with $p+1$ columns. The first $p$ columns report the state of the components $X_{1},X_{2},\ldots,X_{p}$ where each $X_k \in[0,1]$, $k=1,\ldots,p$; while the $p+1$ column refers to the state of system $Y$, which takes value 1 if the system is in operation and 0 otherwise. Then the components are combined in blocks, denoted as $F_j$, for $j = 1, 2, 3$. for example, in System 1. We assume that $cor(X_k,X_{k'})=0.9$ if components $k$ and $k'$ are disposed in the same block $F$; and $cor(X_k,X_{k'})=0$ otherwise. This point is considered in Figure 4, where the blocks of dependent components have been highlighted using dashed lines.
+
+The state of the system is simulated considering a latent variable that is not directly observed and is assumed to be $Y\rightarrow N(\Phi(\textbf{X}),\sigma)$, with $\textbf{X}=(X_{1},X_{2},\ldots,X_{p})$ being a particular configuration of the state vector. We fix $\sigma=0.2$ and finally, the information about the state of system $Y$ is simulated from a Binomial distribution with event probability given by $R(\textbf{x})=P(Y>y_{0})$, with $y_{0}=0.5$.
+
+The structure function of each model is given in the following.
+
+• **System 1**. We consider a series-parallel system with $p=9$ components, as shown in Figure 4 (top plot). The system is composed of three blocks connected in series. The first two blocks are arranged in parallel and have three and four components, respectively. The third block consists of two components in series. In this context, the structure function of the system is given by the following expression
+
+$$\phi(\textbf{x})=\min(\max(x_{1},\min(x_{2},x_{3})),\max(\min(x_{4},x_{5}), \min(x_{6},x_{7})),\min(x_{8},x_{9})),$$

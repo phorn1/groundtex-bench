@@ -1,0 +1,25 @@
+and thus
+
+\(\mathbf{R}=\left(\left(\frac{1+\zeta}{2}\right)^{p_2}\left(\frac{1+2\zeta}{3}\right)^{p_{3,c}}\left(\frac{3+4\zeta+2\zeta^4}{9}\right)^{p_{3,q}}\right)^{-1}\times\otimes_{j=1}^{p_2+p_{3,c}+p_{3,q}}\mathbf{F}_j(x_j)^{-1}\unknown_j(x_j)(\mathbf{F}_j(x_j)^{-1})'.\)
+
+It is straightforward to prove that **_R_** is a diagonal matrix if only 2-level and 3-level qualitative factors are involved, but not so if any 3-level quantitative factors are involved, and the first diagonal entry of **_R_** is always 1.
+
+To specify different prior distributions for \(\unknown^{(1)}\) and \(\unknown^{(2)}\), we only need to use different values _r_<sub>1</sub> (or \(\zeta_1\)) and _r_<sub>2</sub> (or \(\zeta_2\)) to construct the prior correlation matrix. If the prior knowledge assumes that the two responses _Z_ and _Y_ are independent, one can set _r_<sub>1</sub>=_r_<sub>2</sub>=_r_ so that the two correlation matrices **_R_**_<sub>i</sub>_’s are the same, denoted as **_R_**. Kang and Joseph (2009) has used _r_=1_/_3 (equivalently \(\zeta=1/2\)) according to a meta-analysis of 113 data sets from published experiments (Li et al., 2006). Thus we also use _r_=1_/_3 in all the examples. The readers can specify different values for _r_<sub>1</sub> and _r_<sub>2</sub> if needed.
+
+In computation, we construct **_R_** using the Kronecker product in (28). But such **_R_** is for **_f_**(**_x_**) containing effects of all possible orders. Usually, we would assume the model just contains lower- order effects. So we just pick the rows and columns that correspond to the lower-order effects assumed in the model as the correlation matrix.
+
+## 5 Design Search Algorithm
+
+In this work, we focus on the construction of optimal design based on factorial design, which is suited for the prior distribution introduced in Section 4.3. For optimizing the design criterion _Q_(**_X_**) we consider two cases. First, for fixed \(\unknown\) value, we develop a point-exchange algorithm to construct a _local optimal design_ that maximizes the criterion \(Q(\mathbf{X}|\unknown)\). Second, we construct a _global optimal design_ based on the prior distribution of \(\unknown\). Specifically, we construct the local optimal designs for different \(\unknown\)’s sampled from its prior distribution. Then the global optimal continuous design is obtained by accumulating the frequencies of design points selected into those local optimal designs.
+
+### 5.1 Local Optimal Design for Fixed \(\eta\)
+
+For a fixed \(\unknown\), we adapt the point-wise exchange algorithm to maximize the criterion
+
+\(Q(\mathbf{X}|\unknown)=logdet(\mathbf{F}'\mathbf{W}_0\mathbf{F})+\frac{1}{2}\sum_{i=1}^nlogdet(\mathbf{F}'\mathbf{W}_i\mathbf{F}+\rho\mathbf{R}_i^{-1}).\)
+
+The point-wise exchange algorithm is commonly used to construct _D_-optimal designs. It was first introduced by Fedorov (1972) and then widely used in many works (Cook and Nachtrheim, 1980; Nguyen and Miller, 1992).
+
+The point-wise exchange algorithm finds the optimal design from a candidate set. Here the candidate set is chosen to be the full factorial design without replicates. For now, we develop the method for 2- and 3-level factors, but it can be generalized to factors of more levels. Use previous notation that _p_<sub>2</sub>, _p_<sub>3_,c_</sub>, _p_<sub>3_,q_</sub> as the number of 2-level, 3-level categorical, and 3-level quantitative factors. The total number of full factorial design points is _N_=2<sup>_p_<sub>2</sub></sup>3<sup>_p_<sub>3_,c_</sub>+_p_<sub>3_,q_</sub></sup>, which can be large if the experiment involves many factors. To make the algorithm efficient, we filter out the candidate points that are unlikely to be the optimal design points. Following the suggestion from Dror and Steinberg (2005), we exclude the candidate design points whose corresponding probabilities \(\pi(\mathbf{x},\unknown)\)
+
+12

@@ -1,0 +1,20 @@
+_remaining d_<sub>0</sub>-_d elements as_ \(\beta_0=[\beta_0^{(d)T},\tilde{\beta}_0^{(d)T}]^T\)_; if_ \(d\ge d_0\)_,_ \(\beta_0^{(d)}=\beta_0\) _and_ \(\tilde{\beta}_0^{(d)}\) _is replaced by zero. Then, for_ \(d\le n_0-2\)_, the estimator is OLS and the test error is_
+
+\(R^{(d)}=(\|\tilde{\beta}_0^{(d)}\|^2+\sigma^2)\big(1+\frac{d}{n_0-1-d}\big),\)
+
+_for_ \(d\in\{n_0-1,n_0,n_0+1\}\)_, the test error is infinite, and for_ \(d\ge n_0+2\)_, the estimator is minimum norm OLS and the test error is_
+
+\(R^{(d)}=(\|\tilde{\beta}_0^{(d)}\|^2+\sigma^2)\big(1+\frac{n_0}{d-1-n_0}\big)+\|\beta_0^{(d)}\|^2\big(1-\frac{n_0}{d}\big).\)(1)
+
+One insight that is not obvious from the form of Theorem 3.1 is that for _d\>_max(_n_<sub>0</sub>_,d_<sub>0</sub>), the test error _R_<sup>(_d_)</sup> in (1) can be written as the sum of \(\sigma^2+E\|\{X^T(XX^T+ZZ^T)^{-1}X-I_{d_0}\}\beta_0\|^2+\sigma^2Etrace\{XX^T(XX^T+ZZ^T)^{-2}\}\), the test error due to the first _d_<sub>0</sub> components of \(\hat{\beta}^{(d)}\), and \(E\|Z^T(XX^T+ZZ^T)^{-1}X\beta_0\|^2+\sigma^2Etrace\{Z(XX^T+ZZ^T)^{-2}\}\), the test error due to the last _d_-_d_<sub>0</sub> components of \(\hat{\beta}^{(d)}\), respectively. See the Supplementary material for details. We do not have analytic expressions for these component terms. Nonetheless, they are important because they show that the estimated coefficients of the noise predictors contribute to the test error so these predictors need not be beneficial or even harmless.
+
+The test error under sequence II is more complicated to work with than that under sequence I because analytic expressions are not available once we augment the data with noise observations (_n\>n_<sub>0</sub>). Nonetheless, we obtain the following theorem.
+
+**Theorem 3.2.** _Suppose the training set is constructed as in sequence II. For n\<_min(_n_<sub>0</sub>_,d_<sub>0</sub>)_, the estimator is minimum norm OLS and the test error is_
+
+\(R_{(n)}=\left\{\begin{array}{ c c }
+\|\beta_0\|^2\big(1-\frac{n}{d_0}\big)+\sigma^2\big(1+\frac{n}{d_0-1-n}\big), & n\le d_0-2 \\
+\infty, & n\in\{d_0-1,d_0\}
+\end{array}\right..\)
+
+20

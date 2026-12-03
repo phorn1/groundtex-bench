@@ -1,0 +1,35 @@
+because its value depends on the random parameters \((\unknown^{(1)},\unknown^{(2)},\unknown)\) and the experimental outputs (**_y_**_,**z**_) that are not yet observed. The randomness of \((\unknown^{(1)},\unknown^{(2)},\unknown)\) can be removed by calculating the mean of \(\psi\) with respect to these parameters. The uncertainty of (**_y_**_,**z**_) can be removed by calculating the mean \(\mathbb{E}(\mathbb{E}(\psi|\mathbf{y},\mathbf{z}))\). Therefore, the general Bayesian optimal design criterion on the design matrix **_X_** is
+
+\(\Psi(\mathbf{X}|\mu_0,\sigma^2)=\int p(\mathbf{y},\mathbf{z}|\mu_0,\sigma^2,\mathbf{X})\times\left(\int\psi(p(\unknown^{(1)},\unknown^{(2)},\unknown|\mathbf{y},\mathbf{z},\mu_0,\sigma^2,\mathbf{X}))\times\right.\)(6)
+
+\(\left.p(\unknown^{(1)},\unknown^{(2)},\unknown|\mathbf{y},\mathbf{z},\mu_0,\sigma^2,\mathbf{X})d\unknown^{(1)}d\unknown^{(2)}d\unknown\right)d\mathbf{y}d\mathbf{z}.\)
+
+It is well-known that the Bayesian _D_-optimal design is equivalent to the Shannon information criterion (Chaloner and Verdinelli, 1995), omitting the constant terms to **_X_**. The criterion function \(\psi(\cdot)\) of Shannon information is \(log(\cdot)\). Next, we develop the Bayesian _D_-optimal design criteria (6) under different prior distributions.
+
+## 3 Optimal Design under Noninformative Priors
+
+When lacking domain knowledge or proper historical data, experimenters often favor the frequentist approach as no priors need to be specified. The frequentist approach can be seen as the Bayesian approach using noninformative priors. In this section, we derive the optimal design criterion and the regularity conditions for noninformative priors.
+
+### 3.1 Design Criterion
+
+Assume the non-informative priors \(p(\unknown^{(i)})\propto 1\) for _i_=1_,_2 and \(p(\unknown)\propto 1\). The conditional posterior distribution in (5) is the same as the joint distribution of the data. It can be further factorized into
+
+\(p(\unknown^{(1)},\unknown^{(2)},\unknown|\mathbf{y},\mathbf{z},\mu_0,\sigma^2,\mathbf{X})\propto p(\unknown|\mathbf{z},\mathbf{X})\prod_{i=1}^2p(\unknown^{(i)}|\mathbf{y},\mathbf{z},\mu_0,\sigma^2,\mathbf{X}),\)
+
+with the posterior distributions
+
+\(\unknown^{(i)}|\mathbf{y},\mathbf{z},\mu_0,\sigma^2,\mathbf{X}\sim N\left((\mathbf{F}'\mathbf{V}_i\mathbf{F})^{-1}\mathbf{F}'\mathbf{V}_i(\mathbf{y}-\mu_0\mathbf{1}),\sigma^2(\mathbf{F}'\mathbf{V}_i\mathbf{F})^{-1}\right)\text{for}i=1,2,\)(7)
+
+\(p(\unknown|\mathbf{z},\mathbf{X})\propto exp\left\{\sum_{i=1}^n\left(z_i\mathbf{f}(\mathbf{x}_i)'\unknown-log(1+e^{\mathbf{f}(\mathbf{x}_i)^\prime\unknown})\right)\right\}.\)(8)
+
+Conditioning on **_z_**, the posterior distributions of \((\unknown^1,\unknown^2)\) and \(\unknown\) are independent. Note that the noninformative prior \(p(\unknown)\propto 1\) is proper because it leads to proper posterior \(p(\unknown|\mathbf{z},\mathbf{X})\). Under the noninformative priors, the Bayesian estimation is identical to the frequentist estimation.
+
+Using the posterior distributions (7)-(8) and the criterion function \(\psi(\cdot)=log(\cdot)\) in the general Bayesian optimal design criterion (6), we obtain the Bayesian _D_-optimal design criterion (9).
+
+\(\Psi(\mathbf{X}|\mu_0,\sigma^2)=\mathbb{E}_{\mathbf{z},\unknown}\left\{log(p(\unknown|\mathbf{z},\mathbf{X}))\right\}\)(9)
+
+\(+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_\unknown\mathbb{E}_{\mathbf{z}|\unknown}\left\{logdet\{(\mathbf{F}'\mathbf{V}_i\mathbf{F})\}\right\}+\text{constants}.\)
+
+The derivation is in Appendix A1. The first additive term in (9) is exactly the Bayesian _D_-optimal
+
+5

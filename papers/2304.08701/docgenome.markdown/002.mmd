@@ -1,0 +1,40 @@
+This work is motivated by a study of an etching process in a wafer manufacturing process.
+In the production of silicon wafers, the silicon ingot is sliced into wafers in fine geometry parameters.
+Inevitably, this step leaves scratches on the wafers' surface.
+An etching process is used to improve the surface finish, during which the wafers are submerged in the container of etchant for chemical reaction.
+The quality of the wafers after etching is measured by two response variables: the total thickness variation of the wafer (TTV) and the binary judgment that whether the wafer has cloudy stains in its appearance.
+The two responses measure the quality from different but connected aspects.
+There is a hidden dependency between the continuous TTV and binary judgment of stains.
+To improve the etching quality, expensive experiments are to be carried out to reveal this hidden dependency and to model the quality-process relationship.
+Therefore, an ideal experimental design for continuous and binary responses should be able to extract such useful information with economic run size.
+
+The classic design of experiments methods mainly focus on experiments with a single continuous response. 
+There have been various methods developed for a single discrete response too, including \cite{sitter1995optimal, woods2006designs, russell2008, woods2010robust, woods2012blocked}.
+For multiple responses, \cite{draper1966design} proposed the seminal work for continuous responses, \cite{denman2011design} developed a design method for bivariate binary responses modeled by Copula functions. 
+In the case of mixed types of responses, the literature is very scarce. 
+A naive design method is to combine the two designs that are separately constructed for each type of response.
+However, such a naive strategy could be reasonable for one type of response but problematic for the other by ignoring the dependency between the types of responses, as shown in Example 1.
+
+
+Denote by $Y$ and $Z$ a continuous response and a binary response, respectively.
+Assume that the true model of the binary response $Z$ is $\mathbb{E}(Z|x)=\pi(x)=\exp(1+x)/(1+\exp(1+x))$. 
+The true model of $Y$ is related to $Z$ in the form $Y|Z=z \sim N(1-(1-z)x^2, 0.3^2)$.
+Thus, $\mathbb{E}(Y|Z=1)=1$ and $\mathbb{E}(Y|Z=0)=1-x^2$. 
+Using the naive design method, a 14-point design is constructed, which consists of an 8-point local $D$-optimal design for the model of $Z$ with $\log(\pi(x)/(1-\pi(x))=\eta_0+\eta_1x$, and a 6-point $D$-optimal design for linear regression with a quadratic model of $x$. 
+Given the design, we generate the responses from the true models of $Y$ and $Z$. Figure \ref{fig:eg1} (a)-(c) show the data $(x_i, y_i, z_i)$ from the 8-point, 6-point and their combined 14-point design, respectively.
+
+
+\caption{(a) Observations from design for $Z$; (b) Observations from design for $Y$; (c) Observations from the combined design. Dashed line ``- - -'' denotes $\mathbb{E}(Y|Z=1)=1$; solid line ``---'' denotes $\mathbb{E}(Y|Z=0)=1-x^2$; point ``+'' denotes $(x_i, y_i)$ with $z_i=1$; point ``o'' denotes $(x_i,y_i)$ with $z_i=0$. \label{fig:eg1}}
+
+In this example, there is a strong dependency between the two responses since the true underlying models of $\mathbb{E}(Y|Z)$ are different when $Z=1$ and $Z=0$.
+In both designs for a single response shown in Figure \ref{fig:eg1} (a) and (b), the design points are balanced and reasonably distributed for the targeted response.
+However, since there are no $Y$ observations for $Z=0$ at $x=1.0$ shown in Figure \ref{fig:eg1} (c), the quadratic model for $Y|Z=0$ is not estimable.
+Clearly, the combined design is not suitable here.
+Note that this problem is not caused by outliers, since all the points for $Z=1$ (with ``+'') are varied around $Y=1$ and the points for $Z=0$ (with ``o'') are around $Y=1-x^2$.
+In fact $P(Z=0|x=1)=0.12$, which is relatively small.
+Thus it is less likely to observe $Y$ with $Z=0$ at $x=1.0$.
+A simple solution is to add more replications at $x=1.0$, but it is not clear how many replications should be sufficient.
+It becomes more difficult to spot a direct solution when the experiments get more complicated.
+
+\includegraphics[scale=0.53]{eg1.png}
+

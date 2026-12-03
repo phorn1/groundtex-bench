@@ -1,0 +1,29 @@
+**1.1** 
+
+) as in Bartlett et al. (2020) sofar as many predictors are “less important” (have non-zero but small coefficients), they 
+
+optimal sparse models in the underparameterized regime ( \(d<n\)). Confusingly, double descent also occurs with increasing \(n\)
+
+ (e.g. Nakkiran et al. 2021). As this represents moving 
+
+from the overparameterized to the underparameterized regime, it suggests the opposite conclusion, namely that for large datasets, fitting small models is better than fitting large models. 
+
+### Our setting 
+
+This study aims to improve our understanding of sparsity and overfitting when fitting linear models by exploring both empirically and theoretically the effect of including either irrelevant predictors (increasing \(d\)) or irrelevant observations (increasing \(n\)). Specifically, suppose that we arrange the training data in a response vector \({\mathbf{y}}=[y_{1},\ldots,y_{n_{0}}]^{T}\in\mathbb{R}^{n_{0}}\)and a \(n_{0}\times d_{0}\) matrix of predictors \(\mathbf{X}=[{\mathbf{x}}_{1},\ldots,{\mathbf{x}}_{n_{0}}]^{T}\), such that \({\mathbf{x}}_{i}\sim\mbox{independent}N_{d_{0}}({\mbox{\boldmath$0$}}_{d_{0}}, {\mathbf{I}}_{d_{0}})\),
+ where \({\mbox{\boldmath$0$}}_{d_{0}}\) is the \(d_{0}\)-vector of zeros and \({\mathbf{I}}_{d_{0}}\) is the \(d_{0}\times d_{0}\) identity matrix, and \({\mathbf{y}}={\mathbf{X}}{\mbox{\boldmath$\beta$}}_{0}+{\mathbf{e}}\)with \(\mathbf{e}\sim N_{n_{0}}({\mbox{\boldmath$0$}}_{n_{0}},\sigma^{2}{\mathbf{I}}_ {n_{0}})\), where
+ \({\mbox{\boldmath$\beta$}}_{0}\in\mathbb{R}^{d_{0}}\)is an unknown regression parameter and \(\sigma^{2}>0\)is an unknown variance parameter. We consider two sequences of training sets \(\mathcal{D}\): I (Adding predictors; \(d\) increases with \(n=n_{0}\) fixed) for \(d\leq d_{0}\), we set \(\mathcal{D}^{(d)}=({\mathbf{y}},{\mathbf{X}}^{(d)})\), where
+ \({\mathbf{X}}^{(d)}\)contains the first \(d\) columns of \({\mathbf{X}}\), and for \(d>d_{0}\), we set \(\mathcal{D}^{(d)}=({\mathbf{y}},[{\mathbf{X}},{\mathbf{Z}}])\), where
+ \({\mathbf{Z}}\) is an \(n_{0}\times(d-d_{0})\)matrix with independent
+ \(N_{d-d_{0}}({\mbox{\boldmath$0$}}_{d-d_{0}},{\mathbf{I}}_{d-d_{0}})\)rows that are independent
+ of \({\mathbf{X}}\) and \({\mathbf{e}}\); II (Adding observations; \(n\) increases with \(d=d_{0}\) fixed) for \(n\leq n_{0}\), we set \(\mathcal{D}_{(n)}=({\mathbf{y}}_{(n)},{\mathbf{X}}_{(n)})\), where
+ \({\mathbf{y}}_{(n)}\) contains the first \(n\) elements of \({\mathbf{y}}\) and \({\mathbf{X}}_{(n)}\) contains the first \(n\) rows of \({\mathbf{X}}\), and for \(n>n_{0}\), we set \(\mathcal{D}_{(n)}=([{\mathbf{y}}^{T},{\mbox{\boldmath$0$}}_{n-n_{0}}^{T}]^{T}, [{\mathbf{X}}^{T},{\mathbf{W}}^{T}]^{T})\), where
+ \({\mathbf{W}}\) is an \((n-n_{0})\times d_{0}\) matrix with independent \(N_{d_{0}}({\mbox{\boldmath$0$}}_{d_{0}},{\mathbf{I}}_{d_{0}})\)rows that are independent of
+ \({\mathbf{X}}\) and \({\mathbf{e}}\). We follow Kobak et al. (2020) in setting the responses corresponding to \({\mathbf{W}}\) equal to zero (the marginal mean response); a more complicated alternative would be to set them equal to \(N_{n-n_{0}}({\mbox{\boldmath$0$}}_{n-n_{0}},\sigma^{2}{\mathbf{I}}_{n-n_{0}})\)noise that is independent of
+ \({\mathbf{e}}\), \({\mathbf{X}}\) and \({\mathbf{W}}\) . 
+
+As we are interested in the conflicting consequences of the two types of sequences, we study them separately rather than together (i.e. both \(d,n\rightarrow\infty\)
+
+and Hastie et al. (2022). These authors make all the predictors important ( \(d=d_{0}\)), although Hastie et al. (2022) introduced noise by adding measurement error to the predictors. Nakkiran et al. (2021) increased the number of predictors and the number of observations separately, but made these all important predictors and true observations. Intuitively, inhave a similar effect to noise predictors. However, clearly separating important and noise predictors as we do is essential for understanding their separate effects. Mitra (2019), albeit studying different estimators from us, included noise predictors but mixed them with important predictors and masked some of the effects we observe. Kobak et al. (2020) also considered both sequences I and II but used specially normalized noise, replacing \({\mathbf{Z}}\) by \((d-d_{0})^{-1/2}\lambda_{z}^{1/2}{\mathbf{Z}}\) and \({\mathbf{W}}\)by
+ \((n-n_{0})^{-1/2}\lambda_{w}^{1/2}{\mathbf{W}}\) , where \(\lambda_{z},\lambda_{w}>0\). We argue that our
+ results for unnormalized noise predictors are more interesting and relevant because normalized noise predictors have to be constructed and added by the analyst whereas we allow noise predictors to simply occur in the data and/or to be added by the analyst. The noise predictors of Kobak et al. (2020) are also asymptotically zero, so increasingly negligible, and following the general recommendation to standardize the predictors (to have variance one) to reduce heterogeneity would remove the normalization. Muthukumar et al. (2020) considered sequences similar to our sequence I, but in their empirical work they only con

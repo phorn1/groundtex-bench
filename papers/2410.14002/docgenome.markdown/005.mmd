@@ -1,0 +1,59 @@
+
+where $e_i(\bx_i, \widehat{\bbeta}) = y_i - \mu(\bx_i, \widehat{\bbeta})$ and  $\widehat{\bbeta}=(\bX^{\Tr} \bX)^{-1} \bX^{\Tr} \by$ is the least squares and maximum likelihood estimate of $\bbeta$. Moreover, the total sum of squares of deviations for the response vector $\by$,
+
+
+\[
+  \mathrm{TSS} = \sum_{i=1}^{n} (y_i - \bar{y})^2
+\]
+
+
+is decomposed to
+
+
+\begin{equation}\label{eq:TSSdecomp}
+    \mathrm{TSS} = \mathrm{RSS}(\widehat{\bbeta}) + \mathrm{ESS}(\widehat{\bbeta}),
+\end{equation}
+
+
+where
+
+
+\begin{equation}\label{eq:ssreslm}
+  \mathrm{RSS}(\widehat{\bbeta}) = \sum_{i=1}^{n} \left( y_i - \mu(\bx_i, \widehat{\bbeta}) \right)^2 = \sum_{i=1}^{n} \left( e_i(\bx_i, \widehat{\bbeta})  - \frac{1}{n}\sum_{j=1}^{n} e_j(\bx_j, \widehat{\bbeta}) \right)^2
+\end{equation}
+
+
+is the residual sums of squares, and
+
+
+\begin{equation}\label{eq:ssreg}
+  \mathrm{ESS}(\widehat{\bbeta}) = \sum_{i=1}^{n} \left( \mu(\bx_i, \widehat{\bbeta}) - \bar{y} \right)^2 = \sum_{i=1}^{n} \left( \mu(\bx_i, \widehat{\bbeta}) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j, \widehat{\bbeta}) \right)^2
+\end{equation}
+
+
+is the explained sum of squares. The last two equations in~\eqref{eq:ssreslm} and~\eqref{eq:ssreg} hold because $\sum_{i=1}^{n} \mu(\bx_i, \widehat{\bbeta}) / n= \bar{y}$ and hence $\sum_{j=1}^{n} e_j(\bx_j, \widehat{\bbeta}) = 0$.
+
+This decomposition breaks down the total variations in the observed response vector $\by$ into two parts: the amount of variation explained by the covariates' matrix $\bX$ through the specified model and the residual unexplained variation. Thus, the coefficient of determination
+
+
+\begin{equation}\label{eq:classicalr2}
+  R_{\mathrm{classic}}^{2} = \frac{\mathrm{ESS}(\widehat{\bbeta})}{\mathrm{TSS}} = \frac{\mathrm{ESS}(\widehat{\bbeta})}{\mathrm{RSS}(\widehat{\bbeta}) + \mathrm{ESS}(\widehat{\bbeta})}.
+\end{equation}
+
+
+quantifies the proportion of variations in the response vector $\by$ that is explained by the considered linear model.
+
+In the case of a GAMM model defined by distribution structure~\eqref{eq:conddist} and conditional mean~\eqref{eq:condmean},  unlike the parameters $\btheta$, random effects $\bb$ are unobservable random quantities. As a result, the conditional mean $\mu(\bx_i, \bbeta, \bb, \bgamma)$ and the residual
+
+
+\[
+  e_i(\bx_i, \bbeta, \bb, \bgamma)= y_i - \mu(\bx_i, \bbeta, \bb, \bgamma)
+\]
+
+
+are not directly computable. This makes it challenging to define computable equivalents for the residual sum of squares~\eqref{eq:ssreslm} and the explained sum of squares~\eqref{eq:ssreg} \citep{jaeger2017r, piepho2019coefficient}.
+
+\subsection{Bayesian alternative}
+
+In the Bayesian approach, the random effects $\bb$ are treated as parameters, allowing the residual sum of squares~\eqref{eq:ssreslm} and the explained sum of squares~\eqref{eq:ssreg} to be expressed in terms of the conditional mean $\mu(\bx_i, \bbeta, \bb, \bgamma)$ and the residual $e_i(\bx_i, \bbeta, \bb, \bgamma)$ instead of $\mu(\bx_i, \widehat{\bbeta})$ and $e_i(\bx_i, \widehat{\bbeta})$. In this approach, $\mathrm{RSS}(\bbeta, \bb, \bgamma)$ and $\mathrm{ESS}(\bbeta, \bb, \bgamma)$ are considered random quantities, while the total sum of squares $\mathrm{TSS}$ remains a constant. Within this framework, the coefficient of determination \eqref{eq:classicalr2} can be replaced by the Bayesian version~\citep{gelman2006bayesian}
+

@@ -1,0 +1,547 @@
+{
+  "markdown": "out/papers/2302.11656/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 43,
+    "wrong_text": 10,
+    "wrong_structure": 3,
+    "reading_order": 0,
+    "other": 2
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first PM2.5 mention is written as the unexpanded custom macro '\\PMns', and the second as '\\PM'. The page shows 'PM2.5' in both places. The macros are undefined, so the notation is garbled and the '2.5' is lost in the second one."
+        }
+      ],
+      "analysis": "The abstract text and keywords match the page in content and order. The one problem is the PM2.5 notation. The page shows 'PM2.5' (small-caps PM with subscript 2.5) in two places. The extraction writes the undefined LaTeX macros '\\PMns' and '\\PM' instead. These macros do not render as PM2.5, so the first occurrence is garbled and the second drops the '2.5'. Using \\begin{abstract} for the abstract is acceptable markup.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues beyond the last visible line ('The CATE can be specified at'). It adds the text 'different levels of granularity. For instance, ... group average treatment effect (GATE) ... Both causal estimands are special cases of CATE.', which is not on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Raw LaTeX source is output instead of the rendered text. Citation commands with keys (\\citep{carone2020pursuit}, \\cite{hill2011bayesian}, etc.) appear where the page shows '?'. The macro \\PMns appears where the page shows PM2.5, and there are \\section and \\textit commands."
+        }
+      ],
+      "analysis": "The page shows the Introduction, with citations rendered as '?' and the last line ending at 'The CATE can be specified at'. The extraction reproduces the paragraphs in order, but it has two problems. First, it continues past the end of the page with text that is not on it: 'different levels of granularity. For instance, ... Both causal estimands are special cases of CATE.' Second, it is raw LaTeX source rather than the visible text. It contains \\citep and \\cite commands with citation keys, \\PMns instead of PM2.5, \\section, and \\textit. The page shows none of these, and the citation keys do not appear on it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'In causal inference, there is a rich literature on estimating heterogeneous causal effects via the conditional average treatment effects (CATE) \\cite[...]. The CATE can be specified at'. The page begins at 'different levels of granularity.'"
+        },
+        {
+          "kind": "other",
+          "description": "Citations appear as raw LaTeX \\cite/\\citep commands with bibliography keys. The page shows unresolved '?' markers, so the citation text does not match what is visible."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'different levels of granularity.' The extraction begins with an extra sentence and a half that is not on this page: 'In causal inference, there is a rich literature ... The CATE can be specified at'. That text probably comes from the previous page. The rest of the body follows the page in order and matches the wording. The only other difference is citations. The page shows unresolved '?' markers, while the extraction gives raw LaTeX \\cite commands with keys. That is a minor rendering difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The PM2.5 notation appears as the unexpanded macro \\PM, so the '2.5' subscript shown on the page is missing from the text."
+        }
+      ],
+      "analysis": "The extraction follows the page text in the right order. The page shows unresolved citations as '(?)' and section references as blank. The extraction keeps the LaTeX source commands instead (\\citep, \\ref, \\PM). That is a representation difference, not a content error. The headings 'Confounder-Dependent Mixture Model' and 'Setup, Definitions, and Assumptions' are present as section and subsection. The page number is omitted, which is allowed. One possible problem is the '\\PM' macro, which renders as PM_{2.5} on the page. The extraction leaves the macro unexpanded, so the '2.5' subscript is not visible in the text. This is a minor rendering matter. The prose otherwise matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "other",
+          "description": "The extraction uses undefined custom macros (\\R, \\x, \\E) and \\citep{rubin1974estimating} instead of standard notation (\\mathbb{R}, x_i, \\mathbb{E}). The page shows ℝ, x_i, 𝔼 and an unresolved '(?)' citation, so the markup does not match the visible content."
+        }
+      ],
+      "analysis": "The extraction follows the page text in order: the intro paragraph, the Y_i definition, the Y_i^mis definition, the covariates paragraph, the goal paragraph, the CATE equation, and the final truncated sentence. No content is missing and no text appears that isn't on the page. The equation number (1) is shown as a \\label, which is fine. The extraction is raw LaTeX source rather than rendered notation. It uses undefined custom macros (\\R, \\x, \\E) and a \\citep command. The page shows a bare '(?)' for the citation, and it shows ℝ, bold-free x_i, and 𝔼. A reader of the markup alone would not get these symbols without the document's macro definitions. This is a minor notation issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with the sentence 'In this paper, we assume that the heterogeneity of the treatment effect ... defined as'. Only the word 'as' is on this page; the rest of the sentence is from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'can be expressed as'. The page ends at 'the statistical estimand of CATE', so these words are from the next page."
+        }
+      ],
+      "analysis": "The page begins with only the word 'as', followed by equation (2). The extraction opens with a full sentence that is not on this page. That sentence is 'In this paper, we assume that the heterogeneity ... the GATE causal estimand for group g is defined as', and it comes from the previous page. The rest of the body matches the page: the GATE paragraph, the SUTVA and strong ignorability assumptions, and the equations. The page ends at 'the statistical estimand of CATE'. The extraction adds 'can be expressed as', which appears on the next page. The page's 'strong the ignorability' wording is reproduced as shown. The LaTeX citations render as '(?)' on the page, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with 'If the SUTVA and strong the ignorability assumption hold, the statistical estimand of CATE ...'. This text is not on this page, which begins only with '(1) can be expressed as'. It was carried over from the previous page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with '(1) can be expressed as'. The extraction instead begins 'If the SUTVA and strong the ignorability assumption hold, the statistical estimand of CATE \\eqref{eq:cate} can be expressed as'. That is the end of a sentence from the previous page. The visible part of that sentence on this page is only '(1) can be expressed as'. The rest of the extraction matches the page. This covers equations 3 and 4, the sentence about m>2 treatments, the 2.2 heading, both paragraphs, and equation 5. The LaTeX cross-references and citation commands correspond to the page's '(3)' and '??' placeholders, so they are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "The extraction matches the page text and equations (6) and (7) in order. The unresolved citations appear as '(?)' on the page and as \\citep commands in the extraction, which is an acceptable difference. The unnumbered displayed model equation is also present. The raw LaTeX macros (\\x, \\P) and the \\label commands are source-level markup. The page has no content that the extraction omits, and the extraction has no content that the page lacks.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with the sentence 'Among the plethora of dependent nonparametric processes ... Consistently with this,', which is not on this page. The page begins at 'this, we specify:'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('groups into'). It adds the rest of that sentence ('which the observations are divided, and for each group, we calculate a different GATE.') and the following paragraph beginning 'Note that we use the term cluster differently from group...'. None of this text appears on the page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'this, we specify:'. The extraction starts earlier with the whole sentence 'Among the plethora of dependent nonparametric processes ... Consistently with this, we specify:', and the page does not show that earlier part. The equations, priors, InvGamma description, Gibbs sampling sentence and section 2.3 heading match the page. The page's last line ends 'groups into'. The extraction continues past that with the rest of the paragraph ('which the observations are divided...') and a further paragraph about clusters and groups, and none of that text is on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'Consistently with the BNP literature, we call clusters the sets defining the estimated partition for each treatment level t∈{0,1}. We then combine these clusters to estimate the groups into which...'. The page starts at 'which the observations are divided, and for each group...'. The extra text comes from the previous page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'which the observations are divided, and for each group, we calculate a different GATE.' The extraction instead opens with 'Consistently with the BNP literature, we call clusters the sets defining the estimated partition... We then combine these clusters to estimate the groups into which the observations are divided...'. That opening text is not on this page; it carries over from the previous page. The rest of the extraction matches the page. The citations appear as \\citet commands, which stand in for the '?' marks the page shows, and that is acceptable. The remaining paragraphs match the page text and appear in the right order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. After 'In the simulated scenarios, we investigate different situations that can arise in real data applications', it continues with 'when the expected value of the outcome decreases...' through 'Scenario 7'. It then adds the whole paragraph beginning 'Refer to Appendix B...' and ending '...(details in the Supplementary material).' The page itself stops at 'real data appli-'. All of this continuation is from the next page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction leaves a raw unresolved LaTeX command, '\\ref{sec:application}', in the text. The page shows a blank reference, 'Section .'."
+        }
+      ],
+      "analysis": "The first two paragraphs, the Simulation Study heading, and the next two paragraphs match the page. The page's last line ends mid-word at 'real data appli-', where the page break falls. The extraction continues well past that point. It includes the rest of that paragraph ('cations: when the expected value... Scenario 7') and a whole further paragraph ('Refer to Appendix B... non-informative...'), none of which is on this page. The page also shows 'Section .' with a blank reference. The extraction has a raw '\\ref{sec:application}' command there, which is a LaTeX artifact. The heading is written as '\\section{Simulation Study}', which is acceptable as a heading, though it omits the number 3.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with 'In the simulated scenarios, we investigate different situations that can arise in real data applications', but the page starts at 'cations:'. The earlier text belongs to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page. After 'e.g. the scenario' it adds '7 has boxplot with longer tails ... outliers for scenario 4 for this model.' That text is not on this page."
+        }
+      ],
+      "analysis": "The middle of the extraction matches the page text. The page starts mid-word at 'cations:' and ends at 'e.g. the scenario'. The extraction adds text before and after that range. The citations are written as \\citet commands where the page shows '?', which is acceptable. The extraction also has no truncated words or reading-order problems within the visible range.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('First, we analyze the result for the ATE... e.g. the scenario') that is not on this page. The page starts at '7 has boxplot'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The text after 'While previous studies have made significant contributions' ('in assessing the average treatment effect... more effective health policies.') is not on this page, which ends there."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading is raw LaTeX '\\section{...}' and not a rendered heading. The number '4' shown on the page is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction has raw unrendered macros '\\PM', '\\PMns' and '\\citep{...}'. The page shows 'PM2.5 (see ??)'."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with '7 has boxplot with longer tails...'. The extraction begins earlier, with 'First, we analyze the result for the ATE...' through 'the scenario', which is not on this page. At the bottom, the page ends mid-sentence at 'While previous studies have made significant contributions'. The extraction continues past that point with text that is not on the page. The section heading appears as raw LaTeX '\\section{...}', and the number 4 is lost. The page shows 'PM2.5 (see ??)', but the extraction has the unrendered macros '\\PM' and '\\citep{...}'. The middle paragraphs match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens its text with 'The literature has found significant evidence of decreasing mortality ... While previous studies have made significant contributions', which is not on this page. The page starts mid-sentence at 'in assessing the average treatment effect'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('Hispanic residents make up over 39% of') with 'the Texas population \\citep{UScensus}. Studies have shown that low-income and Hispanic communities ...'. This text is not on the page."
+        }
+      ],
+      "analysis": "The table and caption match the page values. The page's text begins mid-sentence at 'in assessing the average treatment effect of long-term PM2.5, ...' and ends at '...Hispanic residents make up over 39% of'. The extraction adds text before and after that span. At the start it adds 'The literature has found ... While previous studies have made significant contributions' and its citations. At the end it adds 'the Texas population ... compared to wealthier and non-Hispanic communities'. None of this added text is on page 15. It probably comes from the neighbouring pages. The middle of the text matches. The raw LaTeX citation commands are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: the whole first paragraph up to 'make up over 39% of'. The page starts at 'the Texas population (?)'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text not on the page: 'is a proxy of low social-economic status and is reported as S.E.S.). Moreover, ... winter (December to February).' The page stops at '(this variable'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading appears as raw '\\subsection{Data}' and loses its number, where the page shows '4.1 Data'. Raw macros such as \\PM, \\citet, \\citep and \\cite are also left unrendered in the text."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'the Texas population (?). Studies have shown...' and ends mid-sentence at 'the percentage of people who are eligible for Medicare (this variable'. The extraction adds the first part of the paragraph, which is on the previous page, starting 'With a focus on uncovering...' and running through 'make up over 39% of the'. It also continues past the page's last line with 'is a proxy of low social-economic status ... winter (December to February).' The middle paragraphs match the page. The extraction also leaves raw LaTeX in the text: \\citet, \\citep, \\cite, \\PM and \\subsection{Data}. The page shows these as '(?)', '?' and 'PM2.5', and shows the heading '4.1 Data'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a long passage from the previous page, from 'We conduct our analysis at the ZIP code level (1,929 units)...' through '(this variable'. The page starts at 'is a proxy of low social-economic status'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The heading '4.2 Results' is given as a raw LaTeX '\\subsection{Results}' command, with no number and no proper heading markup."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'and study design.', which is not on this page. The page ends at 'about the threshold'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Unrendered macros remain in the text: '\\PM' stands in for PM2.5, and '\\citep'/'\\cite' stand in for the '(?)' citation marks shown on the page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence at 'is a proxy of low social-economic status...'. The extraction starts earlier, with text from the previous page ('We conduct our analysis at the ZIP code level ... the percentage of people who are eligible for Medicare (this variable'), which is not on this page. The rest of the first paragraph and the second paragraph match. The section heading '4.2 Results' appears as a raw '\\subsection{Results}' command, not a Markdown heading. The page's last line ends 'about the threshold', but the extraction adds 'and study design.', which is on the next page. Unrendered macros such as \\PM and \\citep appear where the page shows PM2.5 and '(?)'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The caption writes the pollutant as the undefined macro '\\PM'. The page shows 'PM2.5', so the '2.5' subscript is missing from the text."
+        }
+      ],
+      "analysis": "The page shows a three-panel figure of Texas maps with the caption 'Figure 2: ...'. The extraction gives the caption text as a LaTeX \\caption and an \\includegraphics placeholder. The caption text matches the page, including the (a), (b) and (c) parts. The only difference is that 'PM_{2.5}' is written as the macro '\\PM', which drops the '2.5' subscript that the page shows. The figure number and page number are optional content. The macro leaves the visible '2.5' out of the caption.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a whole paragraph (treatment variable definition, 10 µg/m³ threshold, EPA NAAQS proposal, and so on) that is not on this page. It comes from the previous page. The page starts only with the fragment 'and study design.'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph continues past the page's last line ('The estimated model identifies'). The extra text 'mutually exclusive groups. Therefore, we can describe the distribution of these characteristics ... different groups.' is not on this page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'and study design.', then has three paragraphs. The last paragraph ends at 'The estimated model identifies'. The extraction opens with a long paragraph about the treatment variable, the 10 µg/m³ threshold, the NAAQS and the EPA. That paragraph is not on this page; it belongs to the previous page. It also ends with 'See the Supplementary Material for additional details about the threshold and study design.', whereas the page shows only the fragment 'and study design.'. The middle paragraphs match the page, including the GATE values and the percentages. The final paragraph in the extraction continues past where the page ends, adding 'mutually exclusive groups. Therefore, we can describe the distribution of these characteristics for the ZIP codes allocated in the different groups.' That text is not on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [],
+      "analysis": "The page shows a placeholder box for the figure, which reads 'posterior_GATE_TX_new.png', followed by the caption 'Figure 3: Posterior distribution of GATEs for the six estimated groups in the ZIP codes. The black line identifies the null causal effects and the gray lines are the mean of each posterior distribution for the GATEs.' The page number is 20. The extraction gives the caption text, which matches the page. It wraps the caption in a LaTeX \\caption command and leaves out the 'Figure 3:' label, which the LaTeX markup would generate. The figure content is a graphic, so it may be omitted or replaced by a placeholder. The extraction is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page ('The demographic and socio-economic characteristics of the ZIP codes are helpful ... The estimated model identifies'). It belongs to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page. From 'in the literature \\citep{jbaily2022air}. This finds an explanation in potential survival bias...' to 'likely to be the case for these two groups.', the text is not visible on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Unrendered LaTeX macros (\\PM, \\citep{...}) appear in place of the visible 'PM2.5' and the '?' citation placeholders."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'mutually exclusive groups. Therefore, ...' and ends mid-sentence at 'has already been documented'. The extraction has the three middle paragraphs in the correct order. It also adds text from outside this page at both ends. At the start it includes 'The demographic and socio-economic characteristics ... The estimated model identifies', which is from the previous page. At the end it continues past 'has already been documented' with 'in the literature ... likely to be the case for these two groups', which is from the next page. The extraction also uses raw LaTeX macros (\\PM, \\citep{...}) where the page shows 'PM2.5' and a '?' for the unresolved citation. These are source-level artifacts, not what the page shows.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: the 'In juxtaposition, the groups (a) and (b)...' paragraph and the start of the next sentence, 'This decrease in mortality ... has already been documented'. The page starts at 'in the literature (?)'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text not on this page: 'hyperparameters, unlike CDBMM, which operates without such adjustments. Finally, CDBMM introduces a propagation of uncertainty ... proper Bayesian setting.' The page ends at 'fine-tuning of multiple'."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'in the literature (?).' and ends mid-sentence with 'fine-tuning of multiple'. The extraction adds text before the page's start. This is the paragraph beginning 'In juxtaposition, the groups (a) and (b)...' plus 'This decrease in mortality ... documented'. It also adds text after the page's end, starting at 'hyperparameters, unlike CDBMM...' and running to the end of the paragraph. That text is not visible on this page. The rest of the content matches: the survival bias paragraph, the Supplementary Materials sentence, the Discussion heading and its paragraphs. The (?) citation placeholders are rendered as \\citep commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 23,
+      "issues": [],
+      "analysis": "The page shows six placeholder image boxes (file names such as covariates_cdbmm_cl1.png) and the Figure 4 caption. The extraction contains only the caption. It matches the page text, including the em-dashes, 'analysed' and 'analyzed', and the sentence order. The graphics are optional content and may be omitted. The caption is wrapped in \\caption with a \\label, and the 'Figure 4:' prefix is generated by the caption command, so this is acceptable. The page number is optional. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 24,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page. It covers the first part of the paragraph, from 'The proposed CDBMM method offers...' to 'fine-tuning of multiple', and belongs to the previous page. The page begins at 'hyperparameters, unlike CDBMM'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the last visible text, which ends at 'CDBMM's computational requirements'. The added text 'are not significantly greater than those of alternative methods, further highlighting its practicality... Moving forward, further research is needed...' belongs to the next page."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph at 'hyperparameters, unlike CDBMM, which operates without such adjustments.' The extraction begins earlier in that paragraph, with text from the previous page: 'The proposed CDBMM method offers...' through 'Additionally, post-processing-based methods often require fine-tuning of multiple'. The page ends mid-sentence at 'CDBMM's computational requirements'. The extraction continues past that with 'are not significantly greater than those of alternative methods... Moving forward, further research is needed...', which is on the next page. The middle paragraphs match the page. Citation commands render as '?' on the page, and the extraction's LaTeX citations are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 25,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'Furthermore, using the CDBMM's approach ensures ... we find that CDBMM's computational requirements'. The page starts at 'are not significantly greater...'."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'are not significantly greater than those of alternative methods...'. The extraction starts with an extra passage ('Furthermore, using the CDBMM's approach ... we find that CDBMM's computational requirements') that is not on this page. It most likely comes from the previous page. The rest of the first paragraph and the two following paragraphs match the page, including the 'is been' wording. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 26,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph is extended beyond what is visible on the page. The page ends at 'we know for each cluster l ∈ {1,…,L}, the allocated', but the extraction adds 'units and we can update the values of the parameters from their posterior distributions:'."
+        }
+      ],
+      "analysis": "The page shows the title, section A heading, two paragraphs, the Cluster Allocation paragraph with two displayed equations, and the start of the Cluster Specific Parameters paragraph. The extraction matches all of this: the citations are rendered as \\citet commands where the page shows '?', and the equations match. The page's last line ends at 'the allocated'. The extraction continues past that with 'units and we can update the values of the parameters from their posterior distributions:'. That text is not on this page and presumably belongs to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 27,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with the heading \"Cluster Specific Parameters.\" and the sentence \"Thanks to the latent variables ... we know for each cluster l ..., the allocated units and\". Neither is on this page, which begins at \"units and we can update...\". This text was carried over from the previous page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with \"units and we can update the values of the parameters from their posterior distributions:\". The extraction instead begins with a heading and text that are not on this page: \"Cluster Specific Parameters. Thanks to the latent variables ... we know for each cluster l ..., the allocated units and\". That text belongs to the previous page. The remaining content matches the page: the eta and sigma posterior equations, the definition of V_l, the Augmentation Scheme paragraph, the Z cases, the alpha formula, the Confounder-Dependent Weights paragraph and the beta equations. Citations show as \"?\" on the page and as \\citet in the extraction, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 28,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "A duplicate standalone caption line 'Estimation Confounder-Dependent Mixture Model (CDBMM)' appears after the algorithm. The page shows the caption only once, as the algorithm title."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page with 'under control and Y(1)|G_i=g ~ N(η_g^(1), σ_g^(1)) under treatment.' The page ends after the Y_i(0) distribution, so this text is not visible on it."
+        }
+      ],
+      "analysis": "The first paragraph, the algorithm body, and the Section B text match the page. There are two problems. First, after the algorithm environment the extraction repeats a standalone caption, 'Estimation Confounder-Dependent Mixture Model (CDBMM)'. The page shows that caption only once, as the algorithm title. Second, the page ends mid-sentence after 'Y_i(0)|G_i=g ~ N(η_g^(0), σ_g^(0))'. The extraction goes on with 'under control and Y(1)|G_i=g ~ ... under treatment.', which is not on this page and presumably comes from the next one.",
+      "status": "judged"
+    },
+    {
+      "page_no": 29,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph that does not appear on this page (from 'Each scenario assumes...' through 'Conditionally on G_i=g we simulate both potential outcomes as Y_i(0)|G_i=g ~ ...'). The page starts at 'under control and Y(1)|G_i=g ~ ...'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction uses the custom macro \\Norm, which is not standard LaTeX and would not render as the calligraphic N shown on the page. It also uses \\emph inside Markdown.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'under control and Y(1)|G_i = g ~ N(...) under treatment.' The extraction opens with a paragraph that is not on this page: 'Each scenario assumes a different conformation...', 'Note that we use the words group and cluster...' and 'Conditionally on G_i=g we simulate...'. That text appears to come from the previous page. The rest of the page, covering Scenarios 1-4, matches the page, including the numbers and the sigma^(0) typo in Scenario 3. The extraction also uses the unrendered macros \\emph and \\Norm, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 30,
+      "issues": [],
+      "analysis": "The extraction matches the page text in order. This covers the Scenario 5, 6 and 7 paragraphs, the simulation setup, the figure reference, the priors and the closing sentence. The numeric values, including the repeated η^(0) in Scenario 7 and the typos 'spesific' and 'degenerative', match the page. The custom macros (\\X, \\Norm) and the \\ref are source-level artifacts and are acceptable. The page number is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 31,
+      "issues": [],
+      "analysis": "The page shows seven placeholder boxes with the filenames sim_ITE_1.png to sim_ITE_7.png, then the caption 'Figure B.1: Histograms of the distribution of the simulated causal effects in the seven scenarios. The blue lines show the values of the GATEs.', then the page number 6. The extraction has the caption text word for word, in a LaTeX \\caption command. The command supplies the 'Figure B.1' numbering, and the \\label is only markup. The boxes are graphics, so omitting them or their filenames is acceptable. The page number is optional. I found no faithfulness problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 32,
+      "issues": [],
+      "analysis": "The extraction's text matches the page in content and reading order. The two section headings are rendered as \\section commands, which is acceptable. The figure and table references appear as \\ref commands instead of the rendered 'Figure D.1' and 'Table D.1', which is acceptable. The page number is omitted, which is acceptable. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 33,
+      "issues": [],
+      "analysis": "The page shows seven placeholder image boxes (GATEs_1.png to GATEs_7.png), a caption 'Figure C.1: GATEs for the groups in the seven simulated scenarios. The dashed lines show the true values.', and the page number 8. The extraction contains only the caption, written as a LaTeX \\caption with a label. The graphics may be omitted, and the page number is optional. The caption text matches the page. The 'Figure C.1:' prefix is dropped, but that is the usual caption-environment rendering. The \\caption command is used without a figure environment, which is acceptable notation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 34,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. It continues past 'all the models have the' with 'same time magnitude. Moreover, we want to underline that the times for the CDBMM include ... statistical modeling than statistical modeling.' That text belongs to the next page."
+        }
+      ],
+      "analysis": "The table values match the page for all seven scenarios (mean and sd across the three σ² settings). The caption is present, and the section heading and first paragraph are also present. The page's text stops mid-sentence at 'all the models have the'. The extraction goes on to add 'same time magnitude. Moreover, we want to underline ... statistical modeling.', which is not on this page and belongs to the next page. The extraction also uses an unresolved \\ref in place of the visible 'Table E.1', drops the 'E' section number, and drops the 'Table D.1:' caption label. These are minor markup artifacts of the LaTeX source.",
+      "status": "judged"
+    },
+    {
+      "page_no": 35,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the first part of the paragraph ('We compared the run time ... all the models have the') that belongs to the previous page. The visible page starts at 'same time magnitude.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues section F past the last line on the page. The text from 'potential harm associated with exposure...' to '...critical policy question.' is from the next page. The visible page ends at 'we started exploring the'."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph at 'same time magnitude. Moreover, ...'. It then shows the run-time table, the caption, and section F, which ends mid-sentence at 'we started exploring the'. The table values and caption match the extraction. The extraction also contains text that is not on this page. At the start it includes the earlier part of the paragraph, from 'We compared the run time...' to '...all the models have the same'. At the end it includes the continuation of section F after 'exploring the', from 'potential harm associated...' to 'critical policy question.' The page does not show any of this text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 36,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a sentence that is not on this page: 'On January 27, 2023, the EPA announced a proposal to lower the annual to reduce the annual PM2.5 NAAQS... \\citep{epa2022}. To provide relevant information... we started exploring the'. The page starts at 'potential harm associated with...'. The sentence is probably from the previous page, and it contains a garbled duplicated phrase ('lower the annual to reduce the annual')."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues the final 'Second, one could check...' paragraph past the page's last line ('correspond to'). The text from 'units with larger/smaller values of the underlying PM2.5 exposure...' to '...no empirical evidence...' is not on this page."
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with 'potential harm associated with exposure...' and ends with 'Second, one could check whether the larger/smaller estimated treatment effects correspond to'. The extraction begins with an extra sentence, 'On January 27, 2023, the EPA announced...', that is not on this page. It also continues past the page's last line, adding the rest of the 'Second' paragraph ('units with larger/smaller values... no empirical evidence...'), which is not on this page either. The middle content (dichotomization paragraph, 'First' paragraph, ranges, percentages) matches the page. The citation commands stand in for the '?' the page shows, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 37,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on the page ('Second, one could check whether the larger/smaller estimated treatment effects correspond to'). The page starts at 'units with larger/smaller values...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last words 'After the' with 'matching, the mean standardized differences of the covariates and the propensity score are included in the interval [-0.1,0.1]... (ho2007matching, austin2011introduction).' This text belongs to the next page and is not visible here."
+        }
+      ],
+      "analysis": "The page begins mid-sentence at 'units with larger/smaller values of the underlying PM2.5 exposure.' The extraction adds a preceding clause, 'Second, one could check whether the larger/smaller estimated treatment effects correspond to', which is not on this page. The page's last line ends mid-sentence at 'After the'. The extraction continues past that point with 'matching, the mean standardized differences ... austin2011introduction}.', which is also not on this page. The rest of the content matches: the PM2.5 paragraph, the Study Design heading (shown as 'G Study Design'), and the matching paragraphs. Citation commands stand in for the '?' placeholders, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 38,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the text 'We employ a 1-to-1 nearest neighbor propensity score matching ... Before the matching, ... spurious discoveries of effect heterogeneity. After the' (up to just before 'matching, the mean standardized...'). This is not on the page, which starts at 'matching, the mean standardized differences'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "After 'in the bigger group (c) the mortality rate of the', the extraction continues with 'population increases by 2% ... lower level.' That text is not on this page. It is cut off at the page bottom and belongs to the next page."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'matching, the mean standardized differences...' and ends mid-sentence at 'in the bigger group (c) the mortality rate of the'. The extraction adds text from the previous page at the start: the paragraph about 1-to-1 nearest neighbor matching, 1,402 units and Figure 3. It also adds text from the next page at the end, from 'population increases by 2%' through the end of the final paragraph. The middle part (the section heading, equations 10 and 11, and the GARR paragraphs) matches the page. The citation, which the page renders as '(??)', is written as a \\citep command. That is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 39,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a sentence fragment ('The four groups, where exposure to higher levels of PM increases the mortality rate... in the bigger group (c) the mortality rate of the') that does not appear on this page. The page starts at 'population increases by 2%'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The raw LaTeX macros \\PM and \\PMns appear in place of the rendered 'PM2.5'. The subscript 2.5 is missing, and the macro text is garbled."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'population increases by 2% under a high level of PM2.5...'. The extraction adds an opening passage that is not on this page: 'The four groups, where exposure ... in the bigger group (c) the mortality rate of the'. The rest of the text matches the page: the GATE/GARR paragraph, the section heading and the spatial-distribution paragraph. The extraction also leaves the unrendered macros \\PM and \\PMns where the page shows PM2.5. The heading is given as \\section, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 40,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 41,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 42,
+      "issues": [],
+      "analysis": "The page shows a placeholder box for the figure (loveplot.png), a caption reading 'Figure G.1: Comparison of the covariate balance ... respectively.', and the page number 17. The extraction has the caption text as a LaTeX \\caption with a label. The wording matches, including the values -0.1 and 0.1. The figure box is a graphic, so it may be omitted. The page number is optional. The 'Figure G.1' label is generated by the caption command, so leaving it out is acceptable. Nothing is missing, spurious or wrong.",
+      "status": "judged"
+    },
+    {
+      "page_no": 43,
+      "issues": [],
+      "analysis": "The page shows a placeholder box for a missing image (posterior_RR_TX_new.png), a caption reading 'Figure H.1: Posterior distribution of GARR for the six estimated groups in the ZIP codes. The black line identifies the null causal effects and the gray lines are the mean of each posterior distribution for the GARRs.', and the page number 18. The extraction gives the caption text in full and accurately, written as a LaTeX \\caption with a label. The figure content is a placeholder and may be omitted, and the page number is optional. The 'Figure H.1:' prefix is generated by the caption command, so leaving it out is acceptable. No substantive discrepancies.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 43,
+    "extracted": 40,
+    "not_extracted": 3
+  },
+  "judgment_counts": {
+    "clean": 9,
+    "flagged": 31,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

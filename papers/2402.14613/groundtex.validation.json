@@ -1,0 +1,200 @@
+{
+  "markdown": "out/papers/2402.14613/groundtex.markdown",
+  "source_pdf": "groundtex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 0,
+    "wrong_text": 3,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the page image with the extraction. The title, authors, abstract, introduction text, both displayed formulas, the date line, the MSC line and footnote 1 all match the page. The footnote marker is placed correctly, and the heading and the paragraph order follow the page. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The opening paragraph, the weak cancellation display, equation (1.1), Definition 1.1, the two paragraphs after it, the Section 2 heading and the closing lines all match the page. I found no omitted or added text, and the order is correct. The extraction drops the equation number (1.1) and the running header, which is acceptable. The math is rendered correctly. The odd spacing in `\\mathcal{F} _q` is only a notation artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. The paragraphs, the displayed formulas, Theorem 2.1 and the start of Lemma 2.2 all match the page, in the same order. The text, subscripts and superscripts, and italics (diamond product, theorem statement) are rendered correctly. The equation tags (2.1), (2.2) and (2.3) are not reproduced, but the text still refers to (2.3) correctly. The running header and page number are omitted, which is allowed. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. The two italic bullets, the paragraph on irreducible factors, questions (i) and (ii), the two following paragraphs, Definition 2.3, the paragraph after it, and Example 2.4 are all present and in the right order. The text, math and wording match the page. The page's final sentence is cut off mid-sentence ('this is not a'), and the extraction is cut off at the same place. The only difference is that the equation tags (2.4) and (2.5) are missing, and the text later refers to them. That is a minor omission and does not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text, theorem statement, proof steps, displayed equations and closing paragraph. They match in content and order. The only difference is that the equation number (2.6) beside the displayed equation is not shown. The proof refers to (2.6) later, but the label is minor, and the running header and page number are optional. I found no other discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Corollary 2.6 is missing the word 'if': the page says 'if and only if α◇β ∈ F_q(mn)', and the extraction says 'if and only α◇β ∈ F_q(mn)'.",
+          "mark": "false_positive"
+        }
+      ],
+      "analysis": "The extraction closely matches the page in structure, formulas and reading order. One text error: in Corollary 2.6 the page reads 'if and only if α◇β ∈ F_q(mn)', but the extraction reads 'if and only α◇β…' and drops the second 'if'. The other differences are only markup or placement. The run-in heading is rendered as a separate heading, and the equation number (2.7) is omitted. Both are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. It covers the end of the theorem statement, the proof, the special-cases paragraph, Corollary 2.10, and the start of Section 2.2 with the formula for m_α ◇ m_β. The text and formulas match the page, and the reading order is correct. The only differences are the omitted equation numbers (2.8) and (2.9), which is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. These parts match: the opening paragraph, the paragraph on characterizing r, the definition of ν_p, Lemma 2.11 and its proof, Theorem 2.12 with items (i)–(iii) and its proof, and Corollary 2.13. In the corollary, the product formulas, the exponents (q^j, q^{i+j}), the m_{α⋄β^{q^i}} and m_{α^{q^i}⋄β} formulas, and the final statement all match. The reading order is correct. I found no missing text, no spurious text, and no structural errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The text, the formulas, the heading and the run-in subsection title all match the page. The equation numbers (3.1) to (3.3) are not shown as tags in the extraction. The text still refers to them correctly, so this is minor. I found no missing, spurious or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The equation number (3.4) on the displayed implication in Lemma 3.2 is missing. The later references to 'Eq. (3.4)' in the proof therefore point to nothing.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "I compared the extraction with the page. The text of Lemma 3.1, its proof, Lemma 3.2 and its proof all match the page in wording, formulas and order. The one discrepancy is that the displayed implication in Lemma 3.2 carries the equation number (3.4) on the page. The extraction drops this label, although the proof refers to 'Eq. (3.4)' three times. The page header is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Malformed emphasis markup in Theorem 3.4 item (i): '(*i) ... and*' leaves a stray literal asterisk instead of a clean italic '(i)'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text and formulas in order: Remark 3.3 (i) and (ii), the section 3.2 heading and paragraphs, Theorem 3.4, and the start of the proof. The one defect is in the theorem's item (i), where the emphasis markup is broken. It reads '(*i) ...' with a stray asterisk and does not use the '(*ii*)' form used for item (ii). The page shows a plain italic '(i)'. The text and math are otherwise faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "I compared the page and the extraction section by section: the proof ending, Remark 3.5, the rank decomposition and displayed formula, Theorem 3.6 and its proof. The text, formulas and reading order match. The equation number (3.5) is dropped from the display, and item (i) has a minor italic-markup glitch (\"(*i)\"). Both are trivial and not substantive errors. Nothing is missing or spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Algorithm 1 is flattened into one paragraph; its Require/Ensure lines and numbered steps 1-8 are not laid out as a structured algorithm or list.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Proposition 3.8 items have misplaced italic markers, such as \"(*i)\", \"(*ii)\" and \"(*iii)\", which leave stray asterisks in the text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The text, formulas, algorithm steps, remark and proposition all match the page, and the reading order is correct. There are two formatting problems. First, Algorithm 1 is collapsed into a single run-on paragraph, so its numbered steps and the for-loop indentation are lost. Second, the Proposition 3.8 list items contain stray asterisks, for example \"(*i) The cost...\", from broken italic markup that the page does not show.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "The extraction matches the page text, the algorithm, and the formulas. The math is rendered correctly, and the end-of-proof square, the running header and the page number are optional. I found no missing, extra or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "I compared the page and the extraction section by section. The opening paragraph, Proposition 3.9 with items (i) and (ii), and Example 3.10 all match. The matrices A, B, C_phi and (A^2-I)C_phi match, as do the phi and zeta products and both composed polynomials. The sets {alpha, alpha^3, alpha^9} and {beta, beta^3, beta^9, beta^27} match. Proposition 3.11 and the start of its proof also match. The only difference is that section 3.4 is a run-in heading on the page, where the heading and its first sentence share a line. The extraction splits them into a heading and a paragraph, which is acceptable. I found no missing, spurious, or garbled content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. It covers the closing lines of the previous proof, Lemma 3.12 and its proof, Proposition 3.13 and its proof, Example 3.14 and Remark 3.15. The text, formulas, theorem and reference numbers, and inequalities all match the page, and the reading order is the same. I found no missing, spurious or garbled content. The running header is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "I compared the extraction against the page, section by section. The section heading, the intro paragraph, the definition of N_q(m), Theorem 4.1 with items (i)–(iii), and the proof all match the page. The proof's last sentence is cut off on the page too, so the extraction ends at the same place. The only discrepancy is in the proof. The page reads \"gcd(m,n) = 1\" and the extraction has \"gcd(m,n) = 1\" as well, so that is fine. One small difference is that the page shows the subsection title 4.1 in bold, run in with the following text, while the extraction makes it a separate heading. That is acceptable. I found no other substantive errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. It matches the page text, the displayed equations, the cyclic-shift matrix A, the φ-product formula, Theorem 4.2 with its proof, and the closing sentence. The page's phrase 'conjugate conjugation' is reproduced as written. The running header and the end-of-proof squares are omitted, which is allowed. The reading order is correct. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The equation number (4.1) on the display defining φ(X,Y) is missing. Definition 4.4 refers to it as 'as in (4.1)'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text, formulas, proposition, proof, definition and closing paragraph in order. The sums, including the odd lower index i=1 in the proof, match the page. The one omission is the equation label (4.1) on the φ(X,Y) display, which Definition 4.4 refers to. The running header and page number are optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The equation tag (4.2) on the aligned display is missing from the extraction, although the following text refers to \"(4.2)\".",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "I compared the extraction with the page, section by section. The opening paragraph, the displayed sum, Theorems 4.5 and 4.6, the proof, the gcd property and case (i) all match the page. Case (ii) and the aligned equation labelled (4.2) also match. The only difference is that the extraction drops the equation number (4.2) from the displayed equation. The later text still refers to (4.2). The page's own running header is omitted, which is allowed. No content is missing or spurious beyond that.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "I compared the extraction with the page image: item (iii), the closing sentence, Proposition 4.7 with its proof, Remark 4.8, and references [1] to [14]. The text, math and citations match the page, and the order is correct. The header and page number are omitted, which is allowed. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "I compared the extraction with the page entry by entry. References [15] to [18] match the page in text, page ranges (84–92, 273–280, 27–32), years and italic titles. The three author affiliation and email blocks are also present and in the right order. The running header and page number are omitted, which is allowed. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 22,
+    "extracted": 22,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 16,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

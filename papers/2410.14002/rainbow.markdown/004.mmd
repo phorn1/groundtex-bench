@@ -1,0 +1,31 @@
+Table 1: Examples of common conditional distributions for the response variable in a GAMM and their corresponding response space \(\mathcal{Y}\), link function \(g(x)\),
+ variance function \(V(x,\boldsymbol{\phi})\)and dispersion parameter
+ \(\boldsymbol{\phi}\). 
+
+  distribution          $\mathcal{Y}$           $g(x)$              $V(x,\boldsymbol{\phi})$       dispersion parameter $\boldsymbol{\phi}$
+  ------------------- ------------------ --------------------- ---------------------------------- ------------------------------------------
+  Gaussian               $\mathbb{R}$             $x$                   $\frac{1}{\phi}$                   $\phi=1/\text{variance}$
+  Gamma                $\mathbb{R}_{+}$          $1/x$                $\frac{x^{2}}{\phi}$                   $\phi=\text{shape}$
+  Inverse Gaussian     $\mathbb{R}_{+}$        $1/x^{2}$              $\frac{x^{3}}{\phi}$                  $\phi=1/\text{scale}$
+  Beta                     $[0,1]$        $\log\frac{x}{1-x}$      $\frac{x(1-x)}{(1+\phi)}$       $\phi=\text{shape}_{1}+\text{shape}_{2}$
+  Bernoulli               $\{0,1\}$       $\log\frac{x}{1-x}$               $x(1-x)$                                 ---
+  Poisson              $\mathbb{Z}_{+}$        $\log(x)$                      $x$                                    ---
+  Negative binomial    $\mathbb{Z}_{+}$        $\log(x)$        $x\left(1+\frac{x}{\phi}\right)$             $\phi=\text{shape}$
+
+
+In frequentist statistical inference, the maximum likelihood estimate of \(\boldsymbol{\theta}\) is obtained by maximizing a penalised version of the above likelihood function with respect to \(\boldsymbol{\theta}\); i.e., \[\widehat{\boldsymbol{\theta}}=\arg\max_{\boldsymbol{\theta}}\left(p(\mathbf{y} |\mathbf{X},\boldsymbol{\theta})+\sum_{j=1}^{m_{3}}\lambda_{j}\Omega_{j}( \boldsymbol{\gamma}_{j})\right),\]  \[\widehat{\boldsymbol{\theta}}=\arg\max_{\boldsymbol{\theta}}\left(p(\mathbf{y} |\mathbf{X},\boldsymbol{\theta})+\sum_{j=1}^{m_{3}}\lambda_{j}\Omega_{j}( \boldsymbol{\gamma}_{j})\right),\]  where
+ \(\Omega_{j}(\boldsymbol{\gamma}_{j})\)is a wiggliness measure as in
+ and
+ \(\lambda_{1},\ldots,\lambda_{m_{3}}\) are smoothing parameters (Wood, 2017). 
+
+In Bayesian inference (Gelman et al., 2013), model parameters \(\boldsymbol{\theta}\) are regarded as random variables and their uncertainty is quantified using a prior probability distribution with density function \(\pi(\boldsymbol{\theta})=\pi(\boldsymbol{\beta})\pi(\boldsymbol{\gamma})\pi( \boldsymbol{\psi})\pi(\boldsymbol{\phi})\). Random effects
+ \(\mathbf{b}\) are also considered as unknown parameters of the model, with their prior distribution given by \(q(\mathbf{b}|\mathbf{X},\boldsymbol{\psi})\). Moreover, improper priors such as
+ \[\pi(\boldsymbol{\gamma})\propto\exp\left(-\sum_{j=1}^{m_{3}}\lambda_{j}\Omega_ {j}(\boldsymbol{\gamma}_{j})/\alpha_{j}\right)\]  can be defined to control the wiggliness of \(\mathsf{f}_{j}\)’s, where \(\lambda_{1},\ldots,\lambda_{m_{3}}\) are smoothing parameters and \(\alpha_{1},\ldots,\alpha_{m_{3}}\) are hyper parameters (Wood et al., 2013). The posterior density 
+
+\[\pi(\mathbf{b},\boldsymbol{\theta}|\mathbf{y},\mathbf{X})=\frac{\prod_{i=1}^{n }f(y_{i}|\mathbf{x}_{i},\boldsymbol{\beta},\mathbf{b},\boldsymbol{\gamma}, \boldsymbol{\phi})q(\mathbf{b}|\mathbf{X},\boldsymbol{\psi})\pi(\boldsymbol{ \theta})}{p(\mathbf{y}|\mathbf{X})}.\] (5)  
+
+is used to make any inference about \(\mathbf{b}\) and \(\boldsymbol{\theta}\). For example, the posterior mean can be used to estimate \(\mathbf{b}\) and \(\boldsymbol{\theta}\). 
+
+Efficient computational implementations of the above-mentioned frequentist and Bayesian estimation approaches of the model parameters in  R  are available in packages such as  gamm4  (Wood and Scheipl, 2020) and  rstanarm  (Goodrich et al., 2024), respectively. 
+
+### Classical coefficient of determination 

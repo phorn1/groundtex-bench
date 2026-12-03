@@ -1,0 +1,33 @@
+where 1_<sub>n</sub>_ is a _n_ vector of ones, \(W=I_p/\sigma_\beta^2+(\tilde{X})^T\tilde{X}\), _I<sub>p</sub>_ is a \(p\times p\) diagonal matrix, \(\tilde{X}\) is a matrix such that it is composed by the rows _i_ in _X_, such that \(S_i^{(t)}\le l\), and \(\tilde{\mathbf{Z}}\) is a vector composed by the \(z_l^{(t)}(x_i)\) for the units _i_ such that \(S_i^{(t)}\le l\).
+
+**Algorithm 1** Estimation Confounder-Dependent Mixture Model (CDBMM)
+
+**Inputs:** the observed data (_y,t,x_).
+
+**Outputs:**
+
+\- posterior distributions of parameters: \(\eta\), \(\sigma\), and \(\beta\);
+
+\- posterior distribution over the space of partitions of the units.
+
+**Procedure:**
+
+Initialization of all parameters and latent variables.<br>
+for \(r\in\{1,\dots,R\}\) do<br>
+  for \(t\in\{0,1\}\) do<br>
+    Compute \(\omega^{(t)}(x_i)\) for i=1,...,n;<br>
+    Draw \(S_i^{(t)}\) for i=1,...,n;<br>
+    Draw \(\eta^{(t)}\) and \(\sigma^{(t)}\);<br>
+    Compute \(\alpha^{(t)}(x_i)\) for i=1,...,n;<br>
+    Draw z<sup>(t)</sup>(x<sub>i</sub>) for i=1,...,n;<br>
+    Draw \(\beta^{(t)}\).<br>
+  end for<br>
+end for
+
+## B Simulated scenarios
+
+In each scenario reported in Section 3, we assume that the treatment variable and the confounders are binary and, for _i_=1_,...,n_ we simulate them from _X_<sub>1_i_</sub>∼Be(0_._4), _X_<sub>2_i_</sub>∼Be(0_._6), _X_<sub>3_i_</sub>∼Be(0_._3), _X_<sub>4_i_</sub>∼Be(0_._5), _X_<sub>5_i_</sub>∼Be(0_._2) and _T<sub>i</sub>_∼Be(logit(0_._4_X_<sub>1_i_</sub>+0_._6_X_<sub>2_i_</sub>)), for all scenarios except for Scenario 5 where the treatment is defined as _T<sub>i</sub>_∼Be(logit(0_._4_X_<sub>1_i_</sub>+0_._6_X_<sub>2_i_</sub>-0_._3_X_<sub>3_i_</sub>+0_._2_X_<sub>4_i_</sub>_X_<sub>5_i_</sub>)), where \(\text{Be}(\theta)\) represents a Bernoulli random variable with success probability \(\theta\).
+
+Each scenario assumes a different conformation of the groups. Each group is obtained by introducing, for each unit, categorical variables _G<sub>i</sub>_ with _k_ categories and allocating them according to covariates values. Note that we use the words _group_ and _cluster_ consistently with the previous section. Conditionally on _G<sub>i</sub>_=_g_ we simulate both potential outcomes as \(Y_i(0)|G_i=g\sim\mathcal{N}(\eta_g^{(0)},\sigma_g^{(0)})\)
+
+3

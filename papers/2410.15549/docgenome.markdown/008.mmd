@@ -1,0 +1,37 @@
+We compared the contributions of the pretrained and finetuned OpenVLA as L-Sys2. 
+It is well known that the pretrained OpenVLA captures general knowledge about robot manipulation. 
+In this analysis, we compared the performance of general knowledge (from the pretrained model) and task-specific knowledge (from the finetuned model) in their roles as L-Sys2.
+For this experiment, we trained each S-Sys1 model on the Generated-3000 dataset with a batch size of 128 for 300,000 iterations, using latent features of the End-of-Text type.
+
+Interestingly, DP-VLA utilizing latent features from the pre-trained OpenVLA outperformed the one based on features from the fine-tuned OpenVLA as described in Table \ref{tab:pt_vs_ft}.
+This observation indicates that fine-tuning may have diminished OpenVLA’s general understanding of tasks, potentially sacrificing some of its broader task knowledge. 
+Thus, fine-tuning only the S-Sys1 is sufficient, highlighting the efficiency of the training process.
+
+\caption{Performance comparison based on latent features extracted from the pre-trained OpenVLA (OpenVLA-pt) and the fine-tuned OpenVLA (OpenVLA-ft)}
+
+\begin{tabular}{l|c|c}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Large System 2 Model}} \\\cmidrule(r){2-3}
+ &  OpenVLA-pt & OpenVLA-ft \\
+\midrule
+\textbf{Average Task Success Rate} & \textbf{0.556} & 0.512 \\
+\bottomrule
+\end{tabular}
+
+\section{Future Work}
+
+
+In this paper, we divide the entire VLA process into two sub-processes: the S-Sys1 and L-Sys2, inspired by the dual-process theory of human cognition. However, we believe that this approach can be further optimized for VLA tasks through a more precise, adaptive design. 
+A key consideration is designing a dynamic scheduling mechanism for L-Sys2, where its execution frequency adapts to task requirements by introducing a supervisory module that determines when L-Sys2 is necessary, allowing it to skip complex reasoning during simpler tasks and adjust its involvement based on task or environment complexity.
+Additionally, the L-Sys2 can be decomposed into multiple levels, each operating at different frequencies depending on the level of reasoning or decision-making required. 
+By refining the design and scheduling of these processes, VLA models can achieve greater efficiency and faster inference times.
+We also plan to further our research on robotic manipulation by investigating advanced architectures and learning strategies for DP-VLA. 
+Furthermore, we will experiment with various VLMs to leverage latent features that can further extend the model's capabilities. For example, these features can be utilized for long-horizon task planning or improving contextual understanding through Chain of Thought reasoning.
+Building on these improvements, we aim to extend this work by developing a more precise and adaptive framework, optimizing the balance between computational efficiency and task performance. 
+
+\section{Conclusion}
+
+In this work, we have introduced Dual Process VLA, inspired by the dual-process theory from human cognitive psychology. This approach involves partitioning the VLA process into two distinct modules: L-Sys2, which processes complex reasoning and high-level decision-making tasks less frequently, and S-Sys1, which manages routine, frequent tasks such as sensory processing, intermediate action prediction, and motor control. 
+By scheduling L-Sys2 operations less frequently while S-Sys1 operates continuously, we achieve both computational efficiency and smooth, natural robotic actions.
+Our experimental results demonstrate that the proposed dual-process VLA framework effectively reduces redundant computations and overcomes the limitations of prior VLA models, such as high computational burden and discontinuous actions. This hierarchical separation provides a flexible, efficient approach for real-time action prediction, enhancing both the responsiveness and overall performance of robots in diverse environments. 
+We believe that Dual Process VLA represents a significant step toward more efficient and natural robotic behavior in complex tasks involving vision, language, and action. This approach has the potential to contribute to a future where humans and robots coexist seamlessly. 

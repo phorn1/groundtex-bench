@@ -1,0 +1,82 @@
+We also train the REBEL according to the REBEL authors' script.
+We train it for 50 epochs too, on a 3080 GPU for five hours.
+We also use the Adam optimizer \cite{adam} with a learning rate of 1e-4.
+The training batch size is 16.
+
+\subsection{Baselines}
+
+
+Because the authors of the previous NL2ERM approaches~\cite{Scenario-based, Novel-Natural-Language, Generating-ER-Diagrams} do not release their corresonding tools and do not respond to our requests for their tools, we reproduce/reimplement two very recent rule-based tools.
+
+\textbf{ER-Gen}. \citet{Novel-Natural-Language} propose a rule-based tool that relies on the help of the OpenNLP API. We reproduce this tool because it is the latest work in this field, so it can represent  one of the state-of-the-art approaches  in this field.
+
+\textbf{Scenario-ER}. \citet{Scenario-based} propose a rule-based tool that can extract an ER model from a given scenario. The tool uses six, four, and one rules for entity, attribute, and relationship extraction, respectively. We reproduce this tool  because the heuristic rules used in this tool are also widely used in previous work \cite{Generating-ER-Diagrams}.
+
+
+\section{Results and Discussion}
+
+\subsection{Main Results}
+
+
+As shown in Table \ref{tab:main result}, two deep-learning-based models achieve high $F_1$-scores and outperform all the baselines in all three parts of the test dataset.
+
+Among the three parts of the test dataset, the question part is the most difficult for both the deep-learning-based models and the baselines.
+A reason is that the formats of the questions in Spider vary substantially, while the formats of software requirements and scenario descriptions are relatively fixed. Despite the difficulty, our model still achieves high performance (around 80\% F-1 score on entity/attribute) whereas the baselines achieve low performance. 
+
+Although an NL utterance in the training dataset is of the type of question, the deep-learning-based models achieve a high $F_1$ score in the parts of software requirements and scenario descriptions.
+The success illustrates the effectiveness of our \dataaugmentation{} algorithm.
+The main reason for the success is that both questions and other types of NL utterances contain similar and sufficient information about the ER model, and the consistency in information helps the model to overcome the gap between different types of NL utterances in the training and test datasets.
+
+\subsection{Ablation on Generated Dataset}
+
+
+To investigate the effect of our generated training dataset, we also conduct an ablation study by evaluating the IE models without training on our dataset. 
+We train UIE and REBEL on some other IE datasets, according to their authors'  scripts.
+We train UIE on the NYT dataset \cite{nyt} and REBEL on the REBEL dataset \cite{rebel}.
+
+When evaluating the IE models without training on our 
+ NL2ERM dataset, there are two difficulties: (1) the outputs of IE models are $<entity_1, relation, entity_2>$, and we need to distinguish entities and attributes; (2) the set of relation types is different between the IE training datasets and our test dataset.
+
+To overcome the difficulties, we choose some special relation types as entity-attribute relationships, based on the semantics of the relation types.
+An entity-attribute relationship indicates that the two entities contained in the relationship can be seen as an entity and an attribute in an ER model.
+According to the IE datasets (NYT and REBEL) and our observation on models outputs, we choose the relation types \textit{contains} as the entity-attribute relationship for UIE and \textit{part of}, \textit{has part}, \textit{subclass of
+}, and \textit{facet of} as entity-attribute relationships for REBEL.
+Given a model output, we can first distinguish entities and attributes by these entity-attribute relationships, and then we treat all remaining relationships as entity-entity relationships in the ER model.
+
+As shown in Table \ref{tab: ablation study}, the IE models trained on our generated dataset perform better, and the results illustrate our dataset is essential.
+
+
+\subsection{Dataset Evaluation}
+
+
+To evaluate the annotation accuracy of our \dataaugmentation{} algorithm, we randomly select 50 NL utterances from Spider. 
+We annotate the table names, column names, and relationships from the NL utterances.
+We compare the manual annotation result with our automatic schema linking result, and Table \ref{tab:human_eval} shows the evaluation results.
+The results show that our \dataaugmentation{} algorithm achieves a high $F_1$ score on the entity, attribute, and relationship extraction, and our generated dataset is of  sufficient quality to be used to train NL2ERM models.
+
+
+\caption{A sentence from a scenario description, where the ground truth entities and attributes are underlined in yellow and blue, and the relationships are labeled as arrows.}
+
+\subsection{Example Case}
+
+
+We show an example case to illustrate the advantages of deep-learning-based models compared with existing rule-based approaches.
+For relationship extraction, some rule-based approaches use a rule: \textit{the attributes must belong to the entity in the same sentence} \cite{Novel-Natural-Language, Scenario-based, heuristic-based}.
+This rule works based on the  assumption that there is no sentence containing attributes or two or more entities, while in some compound sentences, the assumption does not hold.
+As shown in Figure \ref{fig:case_study_c}, there are two entities ``actor'' and ``author'' in a sentence, with the attributes ``name'' and ``date of birth''. In this case, the UIE model identifies the entities/attributes and determines that both attributes belong to the entity ``actor'', while the baselines wrongly determine  that the attributes belong to both entities ``actor'' and ``movie'' based on the rule.
+The failure of rule-based approaches shows that due to the various linguistic ways of describing the same requirement, the generalization ability of rule-based approaches is poor.
+
+
+\section{Conclusion}
+
+
+In this paper, we have proposed a \dataaugmentation{} algorithm that can automatically transform text-to-SQL datasets to NL2ERM datasets. 
+We have applied  the algorithm on Spider, one of the most popular text-to-SQL datasets, to produce a large-scale NL2ERM dataset, which can be used to train deep-learning-based models for NL2ERM.
+We have collected software requirements, scenarios descriptions, and their corresponding ER models to complete the test dataset.
+To the best of our knowledge, we are the first to collect and release a large-scale dataset of NL2ERM.
+We have also trained two state-of-the-art IE models on our training dataset and evaluate them.
+The results show that our large-scale dataset is helpful for model training, and the two deep-learning-based models can achieve high performance on our test dataset.
+
+
+\includegraphics[width=1\linewidth]{case_study_c.png}
+

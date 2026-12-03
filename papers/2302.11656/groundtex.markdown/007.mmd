@@ -1,0 +1,19 @@
+ment is strongly ignorable if
+
+$$\{Y_i(1), Y_i(0)\} \perp T_i \mid X_i = x_i,$$
+
+and $0<\mathds{P} (T_i=1 \mid X_i=x_i)<1$, for all $i=1, \dots, n$. This assumption states that: (i) we have a random treatment assignment in each group conditional on some covariates values; (ii) all units have a positive chance of receiving the treatment.
+
+If the SUTVA and strong the ignorability assumption hold, the statistical estimand of CATE (1) can be expressed as
+
+$$\begin{aligned}\tau(x) &=& \mathds{E} [Y_i(1) \mid X_i=x] - \mathds{E} [Y_i(0) \mid X_i=x] \\ &=& \mathds{E} [Y_i \mid X_i=x, T_i=1] - \mathds{E} [Y_i \mid X_i=x, T_i=0];\end{aligned}$$
+
+and consequently also the statistical estimand of GATE (2) can be defined as:
+
+$$\begin{aligned}\tau_g &=& \mathds{E} [Y_i(1) \mid G_i = g] - \mathds{E} [Y_i(0) \mid G_i = g] \\ &=& \mathds{E} [Y_i \mid G_i = g, T_i=1] - \mathds{E} [Y_i \mid G_i = g, T_i=0].\end{aligned}$$
+
+Notably, this framework can be easily extended to contexts where the treatment variable is a discrete variable with $m>2$ possible different treatments.
+
+### 2.2 Bayesian Nonparametric Model Specification
+
+The estimation of the causal effects can be seen as a missing data problem where, for each subject, we observe just one of the potential outcomes while the other potential outcome is always missing. Likewise, Rubin (1974) refers to the missing potential outcomes as counterfactual outcomes. From (3), we know that under strong ignorability—that is, under a sufficiently rich collection of control variables—treatment effect estimation reduces to the estimation of the conditional expectations of $\mathds{E} [Y_i \mid X_i=x, T_i=1]$ and $\mathds{E} [Y_i \mid X_i=x, T_i=0]$. Provided the excellent predictive performance of Bayesian methodologies, BNP models have been widely used for this task (Sivaganesan et al., 2017; Hill, 2011; Roy et al., 2018; Hahn et al., 2020; Oganisian et al., 2021).

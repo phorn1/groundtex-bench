@@ -1,0 +1,37 @@
+\subsubsection{Goodness of embedding}
+
+We evaluate the goodness of network embedding using two criteria. The first criterion stands on the fact that the MDS preserves the pairwise distances between the points in $S$ in the Euclidean space if and only if matrix $D = -\frac{1}{2}H_n\Delta H_n$ is positive semi-definite \cite{graepel1999classification, pekalska2001generalized}. Therefore, as goodness of fit, we use the ratio of the $\omega$ largest positive eigenvalues over the sum of the absolute values of all eigenvalues \cite{duin2005dissimilarity}, i.e.,
+
+
+\begin{equation}
+g = \frac{\displaystyle\sum_{\ell=1}^{\omega} \lambda_\ell}{\displaystyle\sum_{\ell'=1}^{n}\left|\lambda_{\ell'}\right|},
+\label{eq:eigen_ratio}
+\end{equation}
+
+
+where $\lambda_1 >\cdots > \lambda_n$ are the eigenvalues of $D$, and we have assumed that $D$ possesses at least $\omega$ positive eigenvalues. Index $g$ ranges from $0$ to $1$. A larger $g$ value suggests better embedding.
+
+The second criterion is the normalized stress function~\cite{borg2005modern, duin2005dissimilarity}
+defined by
+
+
+\begin{equation}
+\theta = \sqrt{\frac{\displaystyle\sum_{\ell=1}^{n}\sum_{\ell'=1}^{\ell-1} \left[d(x_{\ell'},x_{\ell}) - \left|\psi(x_{\ell'})-\psi(x_\ell)\right|_2\right]^2}{\displaystyle\sum_{\ell=1}^{n}\sum_{\ell'=1}^{\ell-1}d^2(x_{\ell'},x_{\ell})}},
+\label{eq:stress_function}
+\end{equation}
+
+
+where $\left|\psi(x_{\ell'})-\psi(x_\ell)\right|_2$ is the Euclidean distance in $\mathbb{R}^{\omega}$. One obtains a smaller $\theta$ if the embedding better preserves the distance between pairs of data points in the original space. A guideline of acceptable $\theta$ values is $\theta < 0.15$ \cite{borg2005modern}.
+
+\subsubsection{Results}
+
+We show in Figs.~\ref{fig:embedding}(a) and~\ref{fig:embedding}(b) the trajectories of Primary School network for each of the two days in the two-dimensional embedding space with the use of the spline tie-decay network. We set $\alpha = 10^{-2}$, $h=60$, and $k=1$ in this figure and Fig.~\ref{fig:hosp_embedding}. As expected, the embedded trajectories do not abruptly change as new contact events arrive. This is not the case for the trajectories in the case of the exponential tie-decay network, which we show in Figs.~\ref{fig:embedding}(c) and \ref{fig:embedding}(d) for each of the two days. We remark that Figs.~\ref{fig:embedding}(c) and \ref{fig:embedding}(d) replicate Figs.~3(a) and 3(b), respectively, in our previous article~\cite{thongprayoon2023embedding}.
+
+In Figs.~\ref{fig:embedding}(a) and~\ref{fig:embedding}(b), the segments of the trajectory during the morning break (around the points labeled 10:30 AM) and the lunch break (around the points labeled 12 PM to 2 PM) inhabit in the second quadrant and the fourth quadrant, respectively. The segments of the trajectories during these breaks are relatively distinguishable from those for the rest of the day. This feature is shared by the trajectories with the exponential tie-decay network (see Figs.~\ref{fig:embedding}(c) and~\ref{fig:embedding}(d)).
+
+For the present embedding with the spline tie-decay network, we obtain $g=95.23\%$ and $\theta=0.05$ with the embedding dimension $\omega=2$. These values indicate that $\omega=2$ is enough, which is the same conclusion as that for the exponential tie-decay network applied to the same data set~\cite{thongprayoon2023embedding}. As a comparison, the trajectories for the two days
+with the exponential tie-decay network and $\omega = 2$ shown in Figs.~\ref{fig:embedding}(c) and~\ref{fig:embedding}(d) yield $g=95.16\%$ and $\theta=0.06$.
+
+The trajectories of the spline tie-decay network are approximately confined in $(x,y)\in(-70,50)\times (-20,25)$. This spans a wider area than that for the exponential tie-decay network shown in Figs.~\ref{fig:embedding}(c) and~\ref{fig:embedding}(d), in which the trajectories are denser and reside approximately in $(x,y)\in (-50,40)\times (-15,20)$. Although the difference in the quality of the embedding, measured by $g$ and $\theta$, between the two cases is not substantial, we propose that trajectories that are not too much condensed in the embedding space is desirable for visualization purposes. Figure~\ref{fig:embedding} suggests that the different densities of the trajectories are not due to the difference in the scale of the embedding space, which is automatically set by the MDS.
+
+We show in Fig.~\ref{fig:hosp_embedding}(a) the two-dimensional trajectory of the Hospital data from 6 AM to 8 PM on Tuesday using the spline tie-decay network. We show in Fig.~\ref{fig:hosp_embedding}(b) the corresponding trajectory using the exponential tie-decay network. Similar to the case of the Primary School data, the trajectory with the spline tie-decay network is continuous, smooth, and not too condensed, which contrasts with the case of the exponential tie-decay network. We obtain $g=88.41\%$ and $\theta=0.11$ for Fig.~\ref{fig:hosp_embedding}(a), and $g=87.90\%$ and $\theta=0.12$ for Fig.~\ref{fig:hosp_embedding}(b). These values assure that the embedding dimension of $\omega=2$ is adequate and that the results for the exponential kernel are consistent with our previous results~\cite{thongprayoon2023embedding}.

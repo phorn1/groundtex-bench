@@ -1,0 +1,154 @@
+{
+  "markdown": "out/papers/2305.04053/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 2,
+    "wrong_text": 4,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 2,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The opening text, equations (1) and (2), the paragraph on delayed versions and extinction, and the final paragraph on the paper's organization all match the page. I found no omissions, additions, garbled text or ordering problems. The page number and the other optional elements don't affect the result.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with a sentence that is not on the page: 'The Briot-Bouquet transformation blows up the origin into an entire z-axis [46]. Hence, we should'. The page ends after equation (5)."
+        }
+      ],
+      "analysis": "I compared the extraction with the page, including the headings, equations (3) to (5), the steady-state formulas, the stability condition and the prose. All of these match the page. The only discrepancy is at the end. The extraction adds the sentence 'The Briot-Bouquet transformation blows up the origin into an entire z-axis [46]. Hence, we should'. The page does not contain it, because the page ends with equation (5) and the page number.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The display equation defining z1 and z2 (with W_0 and W_{-1}) is missing. The text jumps from 'where' straight to 'and W_0(·) and W_{-1}(·) are...'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The first sentence of the page, 'The Briot-Bouquet transformation blows up the origin into an entire z-axis [46]. Hence, we should', is missing. The extraction begins mid-sentence.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction omits the z1/z2 display equation that follows 'where'. The page's first line, 'The Briot-Bouquet transformation blows up the origin into an entire z-axis [46]. Hence, we should', is also missing, so the extraction starts mid-sentence at 'investigate equilibria'. The rest of the text, equations (6) and (7), and the Routh-Hurwitz inequality match the page. The figure is represented only by its caption, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The final sentence is truncated. It ends with 'predator growth rate' and is missing the closing 'b.' that appears on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The heading, the paragraph and the Figure 2 caption all match the page. The figure itself is a graphic and may be omitted, and the caption placed after the paragraph is acceptable float placement. The one flaw is that the paragraph stops at 'increasing predator growth rate'. The page ends the sentence with 'b.' on its own line, so the extraction drops the final symbol and period.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Stray leading fragment '\\(b\\).' that is not page body text; it looks like a mis-extracted plot label."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 3 caption is placed after both body paragraphs. On the page, the figure and caption come first, before the paragraphs."
+        }
+      ],
+      "analysis": "The body paragraphs match the page text. The caption matches too, including the parameter values. Two problems remain. The extraction opens with a stray '\\(b\\).' that is not page text. It is probably a fragment of the plot label '(b)'. The figure and its caption sit at the top of the page, above both paragraphs, but the extraction puts the caption after them. The figure is not a float interrupting a paragraph, so this is a reading-order deviation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "The extraction's paragraph text and the Figure 4 caption match the page word for word, including the math, parameter values and figure references. The page shows the figure and caption first and the paragraph below. The extraction puts the paragraph first and the caption after it. This is a float placement, and the paragraph isn't interrupted, so it is acceptable. The figure panels are omitted, which is allowed. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "The page shows a figure with six panels and a caption. The extraction contains only the caption, and it matches the page text word for word. The figure content, including the axis labels and the plots, may be omitted. Nothing in the caption is missing, spurious or garbled.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The heading, all three paragraphs, the math (\\(\\alpha\\), \\(n=-1\\), \\((0,0)\\)), the citations and the final truncated sentence match the page. I found no missing or extra content and no wording changes. The reading order is correct, and the page number is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text, section by section. The opening paragraph, the Conflict of Interest, Author Contributions and Funding sections, and references 1–9 all match the page. The headings are correctly marked and the reference list is in order. Italics are used on the right titles. The page's \"nonau-tonomous\" and \"harvest-ing\" are line-break hyphens, and the extraction correctly joins them. The only difference is a minor one: en dashes in page ranges and \"predator–prey\" appear as hyphens. I count that as acceptable. The page number is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Diacritic dropped in reference [17]: the page shows 'Saïah', the extraction has 'Saiah'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Accent dropped in reference [25]: the page shows 'González-Olivares', the extraction has 'Gonzalez-Olivares'."
+        }
+      ],
+      "analysis": "All 16 references (10–25) appear in the correct order, and the italic journal and book titles are marked correctly. The page number is omitted, which is allowed. Two author names lose their diacritics. Reference [17] reads 'Saïah' on the page but 'Saiah' in the extraction. Reference [25] reads 'González-Olivares' on the page but 'Gonzalez-Olivares' in the extraction. The extraction also uses plain hyphens where the page has en dashes in page ranges and in 'predator–prey'. I treated that as a minor normalization and did not report it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [],
+      "analysis": "All 15 references, [26] to [40], are present in the correct order. The text matches the page, including author names, titles, journals, volumes, pages and years. Journal-name italics and the italic 'daphnia' match the page. Line-break hyphenations (sys-tem, sig-moid, incorpo-rating) are correctly rejoined. The only difference is that the extraction uses plain hyphens where the page has en dashes in page ranges and in 'predator–prey', which is a trivial typographic difference. The page number is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In reference [46], the author name 'Artés' lost its accent and was extracted as 'Artes'."
+        }
+      ],
+      "analysis": "The extraction has all eight references, [41] to [48], in the right order. Journal and book titles are italicized as on the page, and the volumes, pages and years match. The one difference is in [46], where the page shows the author name 'Artés' with an acute accent and the extraction has 'Artes'. The line-break hyphen in 'au-toimmune' was joined correctly. The page number is omitted, which is acceptable.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 14,
+    "extracted": 12,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 6,
+    "flagged": 6,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

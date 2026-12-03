@@ -1,0 +1,41 @@
+where $h_n(w) = \big(\big(\nu^n_t(z^n_{\leq t}) - w\big)^{+}\big)^{\beta_t}$ converges continuously towards $h(w) = \big(\big(\nu_t(z_{\leq t}) - w\big)^{+}\big)^{\beta_t}$. Moreover, since
+
+$$|h_n(w)| \leq\bigg(\sup_n(\nu^n_t(z^n_{\leq t})) + |w|\bigg)^{\beta_t}, \quad\sup_n(\nu^n_t(z^n_{\leq t})) < \infty,$$
+
+and $\beta_t\in(0,1]$, uniform integrability of $\mathcal{L} \big(h_n\big(\psi^n_{t+1}(Z^n_{\leq t+1})\big) \mid Z^n_{\leq t} = z^n_{\leq t}\big)$ follows from **UI**($t+1$). This means convergence
+
+$$\begin{aligned}\operatorname{E} \Big[h_n\big(\psi^n_{t+1}(Z^n_{\leq t+1})\big) \mid Z^n_{\leq t} = z^n_{\leq t}\Big] \to\operatorname{E} \Big[h\big(\psi_{t+1}(Z_{\leq t+1})\big) \mid Z_{\leq t} = z_{\leq t}\Big]\end{aligned}$$
+
+which implies **CC**($t$) and the proof of the induction step is complete.
+
+Finally, the proof of the convergence $\lim_{n\to\infty}\psi^n_0=\psi_0$ follows by arguments analogous to those in the proof of Theorem 1 assuming (21) and (22).
+
+**Lemma 1**. *Let $W$ be a random variable with quantile function $F^{-1}(p)=\min\{x\in\mathbb{R} :F_{W}(x)\geq p\}$. If $\mu\in\mathcal{P} ([0,1])'$, then there exists $c\in(0,\infty)$ such that*
+
+$$\begin{aligned}\Big|\int F^{-1}_{W}(p)\mu(dp) \Big| \leq c\operatorname{E} [|W|].\end{aligned}$$
+
+*Proof*. We have the general bounds $l,u$ given by
+
+$$\begin{aligned}l=\int F^{-1}_{-|W|}(p)\mu(dp) \leq\int F^{-1}_{W}(p)\mu(dp) \leq\int F^{-1}_{|W|}(p)\mu(dp)=u.\end{aligned}$$
+
+Moreover,
+
+$$\begin{aligned}F^{-1}_{-|W|}(p)=-F^{-1}_{|W|}((1-p)+)=-\lim_{v\downarrow1-p}F^{-1}_{|W|}(v).\end{aligned}$$
+
+For any $p\in(0,1)$,
+
+$$\begin{aligned}pF^{-1}_{|W|}(1-p)&\leq\int_{1-p}^{1}F^{-1}_{|W|}(v)dv\leq\operatorname{E} [|W|], \\ pF^{-1}_{-|W|}(p)&\geq\int_{0}^{p}F^{-1}_{-|W|}(v)dv\geq-\operatorname{E} [|W|].\end{aligned}$$
+
+Consequently, if $\operatorname{supp} (\mu)\subset[a,b]\subset(0,1)$, then
+
+$$\begin{aligned}l\geq-\frac{1}{a}\operatorname{E} [|W|], \quad u\leq\frac{1}{1-b}\operatorname{E} [|W|], \quad\Big| \int F^{-1}_{W}(p)\mu(dp)\Big| \leq\max\Big(\frac{1}{a},\frac{1}{1-b}\Big)\operatorname{E} [|W|].\end{aligned}$$
+
+If $\mu$ has a density bounded by $c'\in(0,\infty)$, then
+
+$$\begin{aligned}l\geq-c'\operatorname{E} [|W|], \quad u\leq c'\operatorname{E} [|W|], \quad\Big| \int F^{-1}_{W}(p)\mu(dp)\Big| \leq c'\operatorname{E} [|W|].\end{aligned}$$
+
+**Lemma 2**. *If $\psi^n_t$ is given by* (29) *and* (30), *then exists $c\in(0,\infty)$ such that*
+
+$$\begin{aligned}|\psi^n_{0}| \leq c \operatorname{E} [|\psi_{1}^n(Z^n_{1})|] \quad\text{and} \quad|\psi^n_{t}(z)| \leq c \operatorname{E} [|\psi_{t+1}^n(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z]\end{aligned}$$
+
+*for any* $z\in\operatorname{supp} (\mathcal{L} (Z^{n}_{\leq t}))$.

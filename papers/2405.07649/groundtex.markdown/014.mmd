@@ -1,0 +1,25 @@
+$0$. But this is not possible. Therefore, the only way of getting an identical $\mathbf{u_2}$ vector is if the ground truth $\mathbf{X}$ column vector for the first and second column are identical. But this is a contradiction, since we assume them to be different. Thus, we will be able to recover the ground truth $\mathbf{u_1}$ vector uniquely, by using only 2 columns.
+
+### A.2 Proof of Theorem 2
+
+*Proof*. We use a proof by counter-example here. We will show that there exists a pair of matrices, $(\mathbf{H_1}, \mathbf{X_1})$ and another pair $(\mathbf{H_2}, \mathbf{X_2})$, such that $\mathbf{H_1}\mathbf{X_1} = \mathbf{H_2}\mathbf{X_2}$. Consider the householder vectors
+
+$$\begin{aligned}\mathbf{u_1} & = \begin{bmatrix} \sqrt{\frac{1}{3}} \\ \sqrt{\frac{2}{3}} \\ \end{bmatrix} \\ \mathbf{u_2} & = \begin{bmatrix} \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} \end{bmatrix} \\\end{aligned}$$
+
+The corresponding householder matrices are
+
+$$\begin{aligned}\mathbf{H_1} & = \begin{bmatrix} \frac{1}{3} & \frac{-2\sqrt{2}}{3} \\ \frac{-2\sqrt{2}}{3} & \frac{-1}{3} \end{bmatrix} \\ \mathbf{H_2} & = \begin{bmatrix} 0 & -1 \\ -1 & 0 \end{bmatrix} \\\end{aligned}$$
+
+Consider the $p^{th}$ column vector of $\mathbf{X_1}$ and $\mathbf{X_2}$ as
+
+$$\begin{aligned}\mathbf{X_{1p}} & = \begin{bmatrix} x_{11p} \\ x_{12p} \end{bmatrix} \\ \mathbf{X_{2p}} & = \begin{bmatrix} x_{21p} \\ x_{22p} \end{bmatrix} \\\end{aligned}$$
+
+Thus, the corresponding column vectors of the $\mathbf{Y}$ matrices are
+
+$$\begin{aligned}\mathbf{Y_{1p}} & = \begin{bmatrix} \frac{x_{11p}-2\sqrt{2}x_{12p}}{3} \\ \frac{-x_{12p}-2\sqrt{2}x_{11p}}{3} \end{bmatrix} \\ \mathbf{Y_{2p}} & = \begin{bmatrix} -x_{22p} \\ -x_{21p} \end{bmatrix} \\\end{aligned}$$
+
+We need $\mathbf{Y_{1p}} = \mathbf{Y_{2p}}$. Thus, we need
+
+$$\begin{aligned}\frac{x_{11p}-2\sqrt{2}x_{12p}}{3} & = -x_{22p} \\ \frac{-x_{12p}-2\sqrt{2}x_{11p}}{3} & = -x_{21p} \\\end{aligned}$$
+
+This can be done for every column $p$. For example, a satisfying assignment would be:

@@ -1,0 +1,133 @@
+{
+  "markdown": "out/papers/2304.05609/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 1,
+    "wrong_text": 10,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers are wrong: Hayward [12] should be [3]; works [3, 14, 17, 19] should be [4–7]; Bousso [7] should be [8]; Engelhardt [5, 6] should be [9, 10]."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray '+' line and a 'Footnote †: preprint: APS/123-QED' line appear in the extraction but not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The affiliation text is run onto the last email line (\"sashideep@... Department of Physics, ...\"), and the author names lack their footnote marks, so the author block is garbled."
+        }
+      ],
+      "analysis": "The extraction matches the page's text in order. Citation numbers differ from the page in four places. The page reads Hayward [3], works [4–7], Bousso [8], and Engelhardt [9, 10]. The extraction has Hayward [12], works [3, 14, 17, 19], Bousso [7], and Engelhardt [5, 6]. The extraction also adds a stray \"+\" line and a \"Footnote †: preprint: APS/123-QED\" line that are not on the page. The email addresses are moved up into the author block, which is acceptable, and the affiliation is merged with the last email line.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers throughout do not match the page. Examples: Kodama-Hayward [13] should be [11]; Hayward [12] should be [3]; Fodor et al. [11] should be [12]; Booth-Fairhurst [4] should be [13]; 'well described in [15]' should be [14]; 'In the paper [16]' should be [15]; '[9]' should be [16]; '[3, 14, 17, 19]' should be [4-7]; '[9, 14, 17, 10, 3]' should be [4-6, 16, 17]; '[19]' should be [7]."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, equations (1)-(4), heading and reading order closely. The only systematic problem is the citation numbers. The page shows Kodama-Hayward [11], Hayward [3], Fodor et al. [12], Booth-Fairhurst [13], 'well described in [14]', 'In the paper [15]', 'first paper ... by [16]', 'FLRW, the paper [16]', 'transition ... [4-7]', 'results can be found in [4-6, 16, 17]', 'derived in [7]' and 'As shown in [7]'. The extraction instead gives [13], [12], [11], [4], [15], [16], [9], [3, 14, 17, 19], [9, 14, 17, 10, 3] and [19]. These do not match the page. The page's 'Hawyard' and 'Kodama-Hawyard' spellings are reproduced as shown.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Equation (8), β_k = -((£_kΘ_k)(£_lΘ_k))|_{Θ_k=0}, is missing. Only the equation number '(8)' appears.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation before equation (8) reads [19], but the page shows [7].",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation for the proof reads [12, 8], but the page shows [3, 18].",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page in reading order, and equations (5)-(7) and (9)-(18) match. Three differences stand out. Equation (8), the formula for β_k, is left blank. The citation before equation (8) reads [19] but the page shows [7]. The citation for the proof reads [12, 8] but the page shows [3, 18].",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: the page says 'as shown in [7]' for Hayward's classification, but the extraction says [19]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: the page says 'The paper [16]' at the start of the Kodama-Hayward section, but the extraction says [9]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: the page says the Kodama-Hayward surface gravity is 'shown in [16] to be negative', but the extraction says [9]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number is wrong: the page says the Painleve-Gullstrand expressions were 'obtained in [15]', but the extraction says [16]."
+        }
+      ],
+      "analysis": "The equations (19)-(24), the unnumbered R_critical formula, the section heading and the prose all match the page. The citation numbers differ in three places. The page says Hayward's classification is 'shown in [7]', and the extraction says [19]. The page says 'The paper [16]' for the Kodama-Hayward work, and the extraction says [9]. The page says the surface gravity is 'shown in [16]' to be negative, and the extraction says [9]. The page says the Painleve-Gullstrand expressions were 'obtained in [15]', and the extraction says [16].",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation is wrong. The page says 'using reference [19]' but the extraction says 'using reference [18]'."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and equations (25)–(35) in order. One discrepancy: the page cites reference [19] in the FRW sentence, but the extraction says [18]. The heading is rendered as 'iii.1.1' where the page shows '1.', which is a minor numbering artifact. Equations 26, 27, 32, 34 and 35 match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 5,
+    "not_extracted": 4
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

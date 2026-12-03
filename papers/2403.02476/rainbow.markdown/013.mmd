@@ -1,0 +1,21 @@
+imperfect channels, and, as such, have been extensively studied in the context of optimization with i.i.d. data. However, there is little to no work providing an understanding of how arbitrary time-varying (albeit bounded) delays affect the finite-time performance of SA schemes driven by Markovian noise. Now suppose we try to invoke some variant of Lemma 3 from [ 10 ] to account for Markovian sampling. In this context, a bound of the form in Eq. ( 17 ) is no longer applicable, since due to the presence of delays, \(\|\theta_{t}-\theta_{t-\tau}\|\)_is not just a function of the current iterate, but several_ _other iterates from the past._ 
+
+The above discussion tells us why existing proof techniques for SA under Markov noise do not immediately lend themselves to the analysis of perturbed SA schemes, where the perturbation can contain terms from the past. Now suppose we rewrite Eq. ( 21 ) in the following way: 
+
+\[\theta_{t+1}=\underbrace{\theta_{t}+\alpha\bar{g}(\theta_{t})}_{\mathcal{A}}+ \underbrace{\alpha\left(g(\theta_{t};X_{t})-\bar{g}(\theta_{t})\right)}_{e_{1, t}}+\underbrace{\alpha\left(\tilde{g}_{t}-g(\theta_{t};X_{t})\right)}_{e_{2,t}}.\] (22)  
+
+In the above decomposition, \(e_{1,t}\) and \(e_{2,t}\) can be each viewed as a disturbance to the nominal steady-state dynamics of Eq. ( 18 ), as captured by the term \(\mathcal{A}.\) Here, while \(e_{1,t}\) arises from Markovian sampling, \(e_{2,t}\) captures the effect of delays (or more generally, some other perturbation). The main message is that we can lump these iterate-dependent disturbances together, and use an inductive argument - akin to what we did in Section  3  - to establish uniform bounds on them in expectation. Once this is done, we are again back to a scenario where a uniformly bounded additive perturbation hits the steady-state nominal dynamics. While we flesh out these details for delayed SA in a companion paper [ 13 ], _ the scope of the above argument is by no means just limited to perturbations_ _arising from delays_ . In principle, as long as we can use induction to argue that the perturbation is on the order of \(O(\alpha^{2})\), the approach in Section
+  3  will go through. 
+
+## Conclusion 
+
+We provided a simple and self-contained finite-time analysis of TD learning with linear function approximation based on a novel inductive argument. We showed that our proof technique extends to more general nonlinear SA schemes, and can be used to analyze inexact SA schemes with perturbations. The relative simplicity of our overall approach opens up various interesting possibilities. We discuss some of them below. 
+
+
+1. In a recent work [25 ], the authors investigate the finite-time performance of TD learning with neural-network based function approximators. Their analysis builds on their prior work [ 26 ] where an interesting “gradient-splitting” interpretation is provided for the TD update direction. However, both [ 26 ] and [ 25 ] require a projection step in the algorithm to ensure stability of the iterates. Whether our inductive technique to guarantee uniform boundedness of the iterates (in expectation) carries over to neural function approximators remains to be seen. 
+
+
+2. Our results in this paper focus exclusively on single-time-scale SA algorithms. It would beinteresting to see if similar simpler proofs can be developed for two-time-scale SA schemes in the context of RL. 
+
+
+3. As we described in the main paper, one immediate benefit of our technique is that it can allowfor handling multiple forms of disturbances/perturbations in the update rule simultaneously. In this context, we briefly talked about handling perturbations in the form of delays. We plan to explore how one can use our technique to study other types of perturbations typical in large-scale problems, such as those in [ 17 ] involving aggressive compression. 

@@ -1,0 +1,24 @@
+The second term in Eqn. (3.18) is called Evidence Lower Bound (ELBO). We know that the KL divergence is non-negative, therefore,
+ log⁡(P⁢(𝒳,ℋ))≥ELBO⁢(q⁢(Z))=∫q⁢(Z)⁢log⁡(P(Z,𝒳,ℋq⁢(Z))⁢𝑑Z.
+
+(120.1) \[\text{ELBO}(q(Z)) = \int q(Z)\log\left(P(Z,\mathcal{X},\mathcal{H})\right)dZ-\int q(Z )\log\left(q(Z)\right)dZ\ \[=\] Eq⁢(Z)[log(P(𝒳,Z,ℋ)]−Eq⁢(Z)[logq(Z)].  
+
+(120.1) \[\text{ELBO}(q(Z)) = \int q(Z)\log\left(P(Z,\mathcal{X},\mathcal{H})\right)dZ-\int q(Z )\log\left(q(Z)\right)dZ\ \[=\] Eq⁢(Z)[log(P(𝒳,Z,ℋ)]−Eq⁢(Z)[logq(Z)].  
+
+The evidence lower bound serves as a transformative tool that converts intractable inference problems into optimization problems that can be tackled using gradient-based methods [5]. 
+
+Coordinate ascent algorithms are frequently employed in maximizing the evidence lower bound (ELBO)[5, 39]. However, these algorithms require tedious gradient calculations and may not scale well for very large datasets [18, 34]. Closed-form coordinate-ascent updates are applicable to conditionally conjugate exponential family models, but they necessitate analytic computation of various expectations for each new model[18, 34]. 
+
+Stochastic Variational Inference (SVI) [18] offers a more efficient algorithm by incorporating stochastic optimization [35]. This technique involves utilizing noisy estimates of the gradient of the objective function. To maximize the evidence lower bound (ELBO), we employ a stochastic optimization algorithm known as the _ Black Box Inference Algorithm_  [34]. This algorithm operates by stochastically optimizing the variational objective using Monte Carlo samples from the variational distribution to compute the noisy gradient (see Section 2, [34] for details). By doing so, it effectively 
+
+Figure 1. alleviates the burden of analytic computations and provides a more efficient approach to ELBO  Overview of the consensus meta-analysis approach discussed in Section maximization. 3.4 for the 3-way tensor \(\mathcal{X}\). 
+
+### Generic consensus-based tensor factorization
+ 
+
+3.4. 
+
+.
+  Selecting the number of components in tensor factorization is challenging [24, 1]. The dependence on initial guesses for latent factors can lead to substantially different factor sets across repeated runs, making it difficult to interpret the results [24, 1, 41]. We typically select the minimum value of \(R\) in Eqn. (3.9) that maximizes the explained variance of the approximation, defined as follows: 
+
+(123.1) \[\text{explained variance}=1-\frac{||\mathcal{X}-\tilde{\mathcal{X}}||_{F}}{|| \mathcal{X}||_{F}}.\]  

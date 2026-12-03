@@ -1,0 +1,60 @@
+
+ and
+
+
+\begin{align}\label{quadoptquotes10SSJ}
+\check \delta^{1,0*}(t,z) = \bar \delta^{1,0} \Big(z, A(t,\sigma_t) \left(z+2Y_{t-} \right) +B(t,\sigma_t) \Big).   
+ \end{align}
+
+\subsection{Beyond stochastic volatility models: the use of a simple Markovian Hawkes framework}
+
+\subsubsection{Model, Hamilton-Jacobi-Bellman equation and optimal markups}
+
+Beyond stochastic volatility models, there exists a rich landscape of alternative frameworks for price dynamics, especially those emerging from the field of market microstructure. One prominent category of these models extensively utilizes Hawkes processes to capture the self-exciting nature of market events and their influence on asset prices. These models provide a distinct perspective on price evolution in financial markets and can more effectively capture certain stylized facts, like time reversal asymmetries, compared to traditional stochastic volatility models (see \cite{bouchaud2018trades}).\\
+
+In what follows, we propose one of the simplest pure jump models, which relies on Hawkes processes for the price dynamics. Mathematically, the dynamics of $(S_t)_{t \in \mathbb{R}_+}$ writes as follows:\footnote{In this model, we consider zero drift.}
+
+
+\footnote{In this model, we consider zero drift.}
+
+$$dS_t =  S_t\int_{\eta \in \mathbb R} \eta \bar J(dt,d\eta)$$
+
+
+where $\bar J$ is a marked point process with dynamic kernel $\bar \lambda_t \zeta(d\eta)$ with $\zeta$ the probability measure of jump sizes in relative value (assumed to be such that $\int_{\eta \in \mathbb R} \eta \zeta(d\eta) = 0$) and $(\bar \lambda_t)_{t \in \mathbb R_+}$ following the dynamics\footnote{Power law kernels may be more realistic than exponential ones, but they do not lead to Markovian setups.}
+
+
+\footnote{Power law kernels may be more realistic than exponential ones, but they do not lead to Markovian setups.}
+
+$$d\bar\lambda_t = -\beta(\bar\lambda_t - \bar\lambda_\infty) dt + \beta \frak{n} \int_{\eta \in \mathbb R} \bar J(dt,d\eta)$$
+
+ with $\bar \lambda_0$ higher than the long-term limit $\bar\lambda_\infty$ in the absence of jumps, $\beta > 0$ controlling the memory of the process and $\frak{n} \in (0,1)$ corresponding to the percentage of price moves that are purely endogenous.\\
+
+As above, we introduce \(Y_t = (q_t^1 - q_0^1) S_t\) and observe that the pair \((Y_t, \bar{\lambda}_t)_{t \in \mathbb{R}_+}\) is Markovian since
+
+
+$$ 
+dY_t = Y_t \int_{\eta \in \mathbb R} \eta \bar J(dt,d\eta) +  \int_{z \in \mathbb R_+^*}\!\!\!\!\!\!\!\!  z \left(J^{1,0}(dt,dz) -  J^{0,1}(dt,dz) \right).$$
+
+ and \eqref{sto_opt_cont} writes therefore as
+
+
+\begin{align}
+\sup_{\left(\delta^{0,1},\delta^{1,0}\right) \in \mathcal A}&\mathbb{E}\Bigg[\int\limits_{0}^{T}\Bigg\lbrace \int_{z \in \mathbb R_+^*} \Big(z\delta^{0,1}(t,z)  \Lambda^{0,1}(z,\delta^{0,1}(t,z))+z\delta^{1,0}(t,z)  \Lambda^{1,0}(z,\delta^{1,0}(t,z))  \Big)m(dz)\Bigg\rbrace dt\nonumber\\
+&  - \frac{\gamma}{2} \int\limits_{0}^{T}\bar\lambda_t {\bar \eta}^2 Y_t^2 dt  \Bigg], \label{soc_H}
+\end{align}
+
+
+where $\bar \eta = \left(\int_{\eta \in \mathbb R} \eta^2 \zeta(d\eta)\right)^{\frac 12}$.\\
+
+For a given $\gamma$, we associate with \eqref{soc_H} a value function $\theta:[0,T]\times \mathbb R \times \mathbb R_+^* \rightarrow \mathbb{R}$ and the following Hamilton-Jacobi-Bellman equation:
+
+
+\begin{equation}
+\begin{cases}
+ \!&0 = \partial_t \theta(t,y, \bar\lambda) - \frac{\gamma}{2} \bar\lambda{\bar \eta}^2 y^2 
+ -\beta(\bar\lambda - \bar\lambda_\infty)\partial_{\bar\lambda} \theta(t,y, \bar\lambda)+ \bar\lambda \int_{\eta \in \mathbb R}(\theta(t,y(1+\eta), \bar\lambda + \beta \frak{n}) - \theta(t,y, \bar\lambda)) \zeta(d\eta) \\
+\!& \quad + \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} \left(z\lambda^{0,1}\phi^{0,1}(z)H^{0,1} \left(z,\frac{\theta(t,y, \bar\lambda) -  \theta(t,y- z, \bar\lambda) }{z}\right) + z\lambda^{1,0}\phi^{1,0}(z)H^{1,0}H^{1,0} \left(z,\frac{\theta(t,y, \bar\lambda) -  \theta(t,y+z, \bar\lambda) }{z}\right) \right)m(dz),\\
+\!&\theta(T,y, \lambda) = 0,
+\end{cases}
+\label{eqn:HJBH}
+\end{equation}

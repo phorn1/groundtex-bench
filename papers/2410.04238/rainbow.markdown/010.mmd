@@ -1,0 +1,84 @@
+**3.1** 
+
+1.
+ 
+
+2.
+ 
+
+(a)
+ 
+
+(b)
+ 
+
+(c)
+ 
+
+i.
+ 
+
+ii.
+ 
+
+iii.
+ 
+
+iv.
+ 
+
+v.
+ 
+
+systems of the sample in one of the two classes, 0 and 1, based on the predicted system reliability  \(\hat{R}(\bf{x})\)\(\hat{R}(\bf{x})\). So we define the following statistic
+ 
+
+\[\widehat{AUC}=\frac{1}{n_{F}\cdot n_{O}}\sum_{i\in A_{F}}\sum_{j\in A_{O}}I \left(\hat{R}({\bf x}_{i})<\hat{R}({\bf x}_{j})\right).\] (1)  \[\widehat{AUC}=\frac{1}{n_{F}\cdot n_{O}}\sum_{i\in A_{F}}\sum_{j\in A_{O}}I \left(\hat{R}({\bf x}_{i})<\hat{R}({\bf x}_{j})\right).\] (1)  
+
+The \(\widehat{AUC}\)\(\widehat{AUC}\) value thus be used as an assesses the classifier’s discriminatory power (its ability to distinguish between the two classes). A perfect classifier would yield an \(\widehat{AUC}\)\(\widehat{AUC}\)=1. 
+
+### Description 
+
+Let \(\{\textbf{X},Y\}\) be the observed data where \({\bf X}\) is a matrix of dimension \(n\times p\). Each input into the matrix, for \(i=1,\ldots,n\), represents a configuration of the components states of a system of dimension \(p\). The state of each component is given by a random variable that is assumed to range in the interval
+ \([0,1]\). The components of the system are not necessarily
+ independent. \(Y\) denotes a vector of dimension \(n\). For \(i=1,2,\ldots,n\), \(Y_{i}=1\)if the system
+ is operative, and \(Y_{i}=0\)otherwise. Figure 3 represents the flowchart of the algorithm
+ described below: 
+
+Split the data in two sets: train (
+ \(80\%\)data,
+ \(n_{1}\)\(20\%\)data,
+ \(n_{2}\)). 
+
+Working with train dataset:
+ 
+
+Center the columns of matrix
+ \({\bf X}_{\text{train}}\) that is, for each \(j=1,2,\ldots,p\), define \(U_{j}=(X_{j}-\mu_{j})/\sigma_{j}\). Let \({\boldsymbol{\Sigma}}_{0}\) a diagonal matrix with \(j\)th element \(\sigma_{j}\), and \({\bf M}_{\text{train}}={\bf 1}_{p}(\mu_{1},\mu_{2},\ldots,\mu_{p})\), with
+ \({\bf 1}_{p}\) a unitary column vector of size \(p\). Let us denote \({\bf U}_{\text{train}}=\left({\bf X}_{\text{train}}-{\bf M}_{\text{train}} \right){\boldsymbol{\Sigma}}_{0}^{-1}\), then \({\bf U}_{\text{train}}\)is a matrix with dimension \(n_{1}\times p\). 
+
+Apply an algorithm for factorial analysis (FA) to the scaled dataset
+ \({\bf U}_{\text{train}}\) and transform the data to a reduced set denoted \(\{{\bf Z}_{\text{train}},Y_{\text{train}}\}_{n_{1}\times p_{0}}\), with \(p_{0}<p\), and \({\bf Z}_{\text{train}}={\bf U}_{\text{train}}\boldsymbol{\Gamma}_{\text{train}}\), being \(\boldsymbol{\Gamma}_{\text{train}}\) the FA coefficient-matrix of dimension \(p\times p_{0}\). 
+
+Fit a local-logistic model based on reduced dataset
+ \(\{{\bf Z}_{\text{train}},Y_{\text{train}}\}\) using the leaveone-out-cross-validation (LOOCV) criterion for bandwidth selection. 
+
+Let
+ \(h\) a bandwidth varying in a grid \(\{h_{1},h_{2},\ldots,h_{m}\}\). 
+
+Build the local-logistic model based on
+ \(\{{\bf Z}_{\text{train}},Y_{\text{train}}\}\) and estimate \(\widetilde{R}_{h}({\bf z}_{i})\)\(\widetilde{R}_{h}({\bf z}_{i})\)for all \(i=1,2,\ldots,n_{1}\). 
+
+For
+ \(i=1,2,\ldots,n_{1}\), let the leave-one-out ( \(loo\)) dataset \(\{{\bf Z}_{\text{train}},Y_{\text{train}}\}^{(-i)}\), the dataset without the \(i\)th input. Let \(\widetilde{R}_{h}^{(-i)}({\bf z}_{\text{train}})\)\(\widetilde{R}_{h}^{(-i)}({\bf z}_{\text{train}})\)the fitted model using the
+ \(loo\) dataset and estimate \(\widetilde{R}^{(-i)}_{h}({\bf z}_{i})\)\(\widetilde{R}^{(-i)}_{h}({\bf z}_{i})\)for all
+ \(i=1,2,\ldots,n_{1}\). 
+
+Define the cross-validation score as
+ 
+
+\[Q(h)=\sum_{i=1}^{n_{1}}\widetilde{R}_{h}({\bf z}_{i})^{2}-2\sum_{i=1}^{n_{1}}Y _{i}\widetilde{R}_{h}^{(-i)}({\bf z}_{\text{train}}).\]  
+
+Define
+ \(h_{CV}=\arg\min_{h}\ Q(h)\).
+ 

@@ -1,0 +1,56 @@
+Now we derive a convenient updating equation for the edge weight of the spline tie-decay network.
+We obtain
+
+
+\begin{equation}
+b_{ij}(t) = \sum_{\ell;\tilde{t}_\ell\le t}\phi(t-\tilde{t}_\ell).
+\label{eq:spline_decay_weight}
+\end{equation}
+
+
+It should be noted that Eq.~\eqref{eq:spline_decay_weight} is reduced to Eq.~\eqref{eq:tie_decay_edge_update} when $\phi(t) = e^{-\alpha t}$. 
+
+We show in Algorithm~\ref{alg:phylo_class} the computation of $b_{ij}(t)$ as $t$ advances from $\tilde{t}_{n}$ to $\tilde{t}_{n+1}$.
+The algorithm to update $B(t)$ as $t$ advances from $t_n$ to $t_{n+1}$ is similar.
+Algorithm~\ref{alg:phylo_class} works by expressing $b_{ij}(\tilde{t}_n)$ as a sum of two types of quantities. The first quantity, denoted by $c_{ij}(t)$, is the aggregate contribution of events whose effects are exponentially decaying. These events occurred before $\tilde{t}_n - h$. 
+We initialize $c_{ij}(t)$ by setting $c_{ij}(0) = 0$.
+The second type of quantity is the contribution of the other events, i.e., those that occurred between $\tilde{t}_n - h$ and $\tilde{t}_n$. The effect of these events is determined by the cubic polynomial part of the kernel function. For each of these events, we need to maintain $\tilde{t}_{\ell}$, which we realize by variables $m$ and $Q$ in Algorithm~\ref{alg:phylo_class}.
+The algorithm updates these two types of quantity as the time advances from $\tilde{t}_n$ to $\tilde{t}_{n+1}$ as follows. First, it moves the $m$th events satisfying $\tilde{t}_n - h \le \tilde{t}_{m} \le \tilde{t}_n$ and $\tilde{t}_{m} < \tilde{t}_{n+1} - h$ from the second type to the first type. Algorithm~\ref{alg:phylo_class} does this by removing such $\tilde{t}_{m}$ from $Q$, increase $m$ by $1$, and adding the contribution of the event at $\tilde{t}_m$ to $c_{ij}(t)$. Second, it registers the ($n+1$)th event to the second type by adding $\tilde{t}_{n+1}$ to $Q$.
+Algorithm~\ref{alg:phylo_class} removes the need of maintaining all the event times $\tilde{t}_1, \ldots, \tilde{t}_n$; one only needs to keep track of the event times after $t-h$, i.e., $\tilde{t}_m, \ldots, \tilde{t}_n$. The number of such recent events would not indefinitely increase because older events move from the second to the first type as time goes by.
+
+\begin{algorithm}
+\caption{Updating the edge weight of the spline tie-decay network}
+\label{alg:phylo_class}
+	\hspace*{\algorithmicindent} \textbf{Input} $\displaystyle c_{ij}(\tilde{t}_n)$, $m$, $Q = \{ \tilde{t}_m, \tilde{t}_{m+1}, \ldots, \tilde{t}_n\}$, where $m = \displaystyle \mathop{\mathrm{argmin}}\limits_{\ell=1,\ldots,n} \{\tilde{t}_\ell \mid \tilde{t}_n - \tilde{t}_\ell \le h\}$, and $\tilde{t}_{n+1}$
+	\begin{algorithmic}[1]
+	\State If $b_{ij}(t)$, $t \in (\tilde{t}_n, \tilde{t}_{n+1}]$ is requested, output $b_{ij}(t) = e^{-\alpha (t - \tilde{t}_n)} c_{ij}(\tilde{t}_n) + \displaystyle\sum_{\tilde{t}_\ell\in Q} f(t-\tilde{t}_\ell)$ \State $c_{ij}(\tilde{t}_{n+1}) = e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_n)} c_{ij}(\tilde{t}_n)$
+	\While{$\tilde{t}_{n+1} - \tilde{t}_m > h$}\State{$c_{ij}(\tilde{t}_{n+1}) \gets c_{ij}(\tilde{t}_{n+1}) + k e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_m)}$}
+		\State $Q \gets Q \setminus \{\tilde{t}_m\}$ \State $m \gets m+1$ \EndWhile
+	\State $Q \gets Q \cup \{ \tilde{t}_{n+1} \}$
+	\State\Return $c_{ij}(\tilde{t}_{n+1})$, $m$, $Q$
+	\end{algorithmic} 
+\end{algorithm}
+
+\caption{Updating the edge weight of the spline tie-decay network}
+
+Algorithm~\ref{alg:phylo_class} is justified because
+
+
+\begin{align}
+b_{ij}(\tilde{t}_{n+1}) =& \sum_{\ell=1}^{n+1} \phi(\tilde{t}_{n+1} - \tilde{t}_{\ell}) \notag\\
+=& \sum_{\ell; \tilde{t}_{n+1} - \tilde{t}_{\ell} \ge h} k e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_{\ell})} 
++ \sum_{\ell; \tilde{t}_{n+1} - \tilde{t}_{\ell} < h} f(\tilde{t}_{n+1} - \tilde{t}_{\ell}) \notag\\
+=& \sum_{\ell; \tilde{t}_{n} - \tilde{t}_{\ell} \ge h} k e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_{\ell})} 
++ \sum_{\ell; \tilde{t}_{n+1} - \tilde{t}_{\ell} \ge h \text{ and } \tilde{t}_{n} - \tilde{t}_{\ell} < h} k e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_{\ell})} 
++ \sum_{\ell; \tilde{t}_{n+1} - \tilde{t}_{\ell} < h} f(\tilde{t}_{n+1} - \tilde{t}_{\ell}) \notag\\
+=& e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_n)} \sum_{\ell; \tilde{t}_{n} - \tilde{t}_{\ell} \ge h} k e^{-\alpha(\tilde{t}_{n} - \tilde{t}_{\ell})} 
++ \sum_{\ell; \tilde{t}_{n+1} - \tilde{t}_{\ell} \ge h \text{ and } \tilde{t}_{n} - \tilde{t}_{\ell} < h} k e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_{\ell})} 
++ \sum_{\ell; \tilde{t}_{n+1} - \tilde{t}_{\ell} < h} f(\tilde{t}_{n+1} - \tilde{t}_{\ell}) \notag\\
+=& e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_n)} c_{ij}(\tilde{t}_n)
++ \sum_{\ell; \tilde{t}_{n+1} - \tilde{t}_{\ell} \ge h \text{ and } \tilde{t}_{n} - \tilde{t}_{\ell} < h} k e^{-\alpha(\tilde{t}_{n+1} - \tilde{t}_{\ell})} 
++ \sum_{\ell; \tilde{t}_{n+1} - \tilde{t}_{\ell} < h} f(\tilde{t}_{n+1} - \tilde{t}_{\ell}).
+\label{eq:update}
+\end{align}
+
+
+The sum of the first and second terms on the right-hand side of Eq.~\eqref{eq:update} is equal to $c_{ij}(\tilde{t}_{n+1})$.

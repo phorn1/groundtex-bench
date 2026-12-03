@@ -1,0 +1,29 @@
+where we used (7) in the second step. Iterating the above inequality yields the following $\forall k \in[\tau]$:
+
+$$\begin{aligned} \Vert\theta_{k} - \theta^*\Vert& \leq(1+2\alpha)^k \Vert\theta_0 - \theta^* \Vert+ 4 \alpha\sigma\sum_{j=0}^{k-1} (1+2\alpha)^j\\ &\leq(1+2\alpha)^\tau\Vert\theta_0 - \theta^* \Vert+ 4 \alpha\tau(1+2\alpha)^\tau\sigma\\ &\leq2\Vert\theta_0 - \theta^* \Vert+ 8 \alpha\tau\sigma\\ &\leq2\Vert\theta_0 - \theta^* \Vert+ \sigma, \end{aligned}$$
+
+where in the third step, we used $(1+x) \leq\exp(x), \forall x \in\mathbb{R}$ to deduce that $(1+2\alpha)^\tau\leq\exp(0.25) < 2$, for $\alpha\leq1/(8\tau).$ Squaring both sides of the final inequality above leads to the desired claim.
+
+Our next goal is to show that a bound akin to that in the above lemma applies to time-steps greater than $\tau$ as well. To that end, we need the following intermediate result.
+
+**Lemma 3**. *Consider any $t \geq\tau.$ Suppose $d_k \leq B, \forall k \in[t].$ Then, the following is true*:
+
+$$\mathbb{E}[ \Vert\theta_t - \theta_{t-\tau} \Vert^2 ] \leq O(\alpha^2 \tau^2 B).$$
+
+*Proof*. Observe:
+
+$$\begin{aligned} \Vert\theta_t - \theta_{t-\tau} \Vert&\leq\sum_{k=t-\tau}^{t-1} \Vert\theta_{k+1}-\theta_k \Vert\\ & \leq\alpha\sum_{k=t-\tau}^{t-1} \Vert g_k(\theta_k) \Vert\\ & \leq O(\alpha) \sum_{k=t-\tau}^{t-1} \left( \Vert\theta_k-\theta^* \Vert+ \sigma\right), \end{aligned}$$
+
+where in the last step, we used (7). Squaring both sides of the above inequality, and taking expectations, we obtain
+
+$$\begin{aligned} \mathbb{E}[ \Vert\theta_t - \theta_{t-\tau} \Vert^2 ] &\leq O(\alpha^2 \tau) \sum_{k=t-\tau}^{t-1} (d_k + \sigma^2)\\ &\leq O(\alpha^2 \tau^2 B), \end{aligned}$$
+
+where we used $d_k \leq B, \, \forall k \in[t]$, and $\sigma^2 \leq B$.
+
+The final piece we need to complete our main inductive argument is the following lemma.
+
+**Lemma 4**. *Consider any $t \geq\tau.$ Suppose $d_k \leq B, \forall k \in[t].$ Then, the following is true*: $e_t \leq O(\alpha\tau B).$
+
+*Proof*. Let us start with the following decomposition: $\langle\theta_t -\theta^*, g_t(\theta_t) - \bar{g}(\theta_t)\rangle=T_1+T_2+T_3+T_4$, where
+
+$$\begin{aligned} T_1&=\langle\theta_t-\theta_{t-\tau}, g_t(\theta_t)-\bar{g}(\theta_t)\rangle,\\ T_2&=\langle\theta_{t-\tau}-\theta^*, g_t(\theta_{t-\tau})-\bar{g}(\theta_{t-\tau})\rangle,\\ T_3&=\langle\theta_{t-\tau}-\theta^*, g_t(\theta_t)- g_t(\theta_{t-\tau})\rangle, \hspace{2mm} \textrm{and}\\ T_4&=\langle\theta_{t-\tau}-\theta^*,\bar{g}(\theta_{t-\tau})-\bar{g}(\theta_t)\rangle.\\ \end{aligned}$$

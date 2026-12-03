@@ -1,0 +1,38 @@
+is the vector of _m_=_m_<sub>1</sub>+_m_<sub>2</sub>+_m_<sub>3</sub> covariates (independent or explanatory variables). In this model, the conditional mean of the response variable is expressed as
+
+\(\mu(\mathbf{x}_i,\beta,\mathbf{b},\gamma)=\mathbb{E}\left[y_i|\mathbf{x}_i,\beta,\mathbf{b},\gamma\right]=g^{-1}\left(\eta(\mathbf{x}_i,\beta,\mathbf{b},\gamma)\right),\) (1)
+
+where \(g:\mathbb{R}\rightarrow\mathbb{R}\) is a known link function, and
+
+\(\eta(\mathbf{x}_i,\beta,\mathbf{b},\gamma)=\beta_0+\sum_{j=1}^{m_1}\beta_jx_{i,j}+\sum_{j=1}^{m_2}b_jz_{i,j}+\sum_{j=1}^{m_3}\mathsf{f}_j(u_{i,j},\gamma_j)\)
+
+is a linear combination of fixed effects \(\beta=(\beta_0,\beta_1,\dots,\beta_{m_1})\), random effects **b**=(_b_<sub>1</sub>_,...,b_<sub>_m_<sub>2</sub></sub>) and smooth functions f<sub>1</sub>_,...,_f<sub>_m_<sub>3</sub></sub>. Here, each smooth function \(\mathsf{f}_j(u,\gamma_j)\) is assumed to be given by
+
+\(\mathsf{f}_j(u,\gamma_j)=\sum_{l=1}^{k_j}\gamma_{j,l}h_{j,l}(u),\)
+
+where _h<sub>j,l</sub>_(_u_) are known spline basis functions chosen to have convenient properties, and \(\gamma_{j,l}\) are unknown coefficients that need to be estimated. Often, the basis dimension _k<sub>j</sub>_ is fixed at a sufficiently large size and the smoothness of f_<sub>j</sub>_ function is controlled by imposing a constraint on a _wiggliness_ measure such as
+
+\(\Omega_j(\gamma_j)=\gamma_j^\mathsf{T}S_j\gamma_j,\) (2)
+
+where _S<sub>j</sub>_ is a semi-definite matrix of known constants (Wood, 2017).
+
+Moreover, the conditional distribution of the random effects **b** and the response vector **y**=(_y_<sub>1</sub>_,...,y<sub>n</sub>_)<sup>T</sup> are given by
+
+\(\left\{\begin{array}{ c }
+\mathbf{b}|\mathbf{X},\psi\sim q(\mathbf{b}|\mathbf{X},\psi) \\
+\mathbf{y}|\mathbf{X},\beta,\mathbf{b},\gamma,\phi\sim\prod_{i=1}^nf(y_i|\mathbf{x}_i,\beta,\mathbf{b},\gamma,\phi)
+\end{array}\right.,\) (3)
+
+where \(\mathbf{X}=[\mathbf{x}_1^\mathsf{T},\dots,\mathbf{x}_n^\mathsf{T}]^\mathsf{T}\) is the matrix of covariates, \(q(\mathbf{b}|\mathbf{X},\psi)\) is the probability density function of random effects with parameter vector \(\psi\), and \(f(y|\mathbf{x},\beta,\mathbf{b},\gamma,\phi)\) denote the probability density (mass) function of a distribution belonging to the exponential family of distributions which depends on the coefficients \(\beta\), **b** and \(\gamma\) and possibly nuisance parameters \(\phi\). The conditional variance
+
+\(\sigma^2(\mathbf{x}_i,\beta,\mathbf{b},\gamma,\phi)=\mathbb{V}\mathrm{ar}[y_i|\mathbf{x}_i,\beta,\mathbf{b},\gamma,\phi]=V\left(\mu(\mathbf{x}_i,\beta,\mathbf{b},\gamma),\phi\right)\) (4)
+
+depends upon the conditional mean (1) through the variance function \(V(\cdot,\phi):\mathbb{R}\rightarrow\mathbb{R}_+\) as well as upon extra parameters \(\phi\) (see McCulloch et al., 2008, Chapter 7). Table 1 provides examples of common distributions used for the response variable, along with their corresponding link and variance functions.
+
+## 2.1 Parameter estimation
+
+Let \(\theta=(\beta,\gamma,\psi,\phi)\) denote the vector of all model parameters. The likelihood function for the response **y** and covariates **X** is given by
+
+\(p(\mathbf{y}|\mathbf{X},\theta)=\int\prod_{i=1}^nf(y_i|\mathbf{x}_i,\beta,\mathbf{b},\gamma,\phi)q(\mathbf{b}|\mathbf{X},\psi)\mathrm{d}\mathbf{b}.\)
+
+3

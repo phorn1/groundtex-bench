@@ -1,0 +1,27 @@
+experiment was to evaluate the effectiveness of model transfer to a different spatial resolution for the same region. For both experiments, we evaluated multiple backbone architectures to evaluate the sensitivity of the results to the choice of backbone.
+
+#### South Africa
+
+We conducted three experiments for the South Africa test set. To evaluate our proposed cross-region and cross-sensor approach, we pre-trained a model on the France Sentinel-2 training set, fine-tuned it using the South Africa PlanetScope training set, and evaluated it using the South Africa PlanetScope test set. To evaluate the performance gained by fine-tuning, we also evaluated the South Africa PlanetScope test set performance without the fine- tuning from the previous experiment. Finally, we evaluated the performance gained by pre-training with the France Sentinel-2 training set by conducting an experiment in which the model was trained and evaluated with the South Africa PlanetScope data. We used only the ResNet-50 backbone for these and the Kenya experiments since it had comparable performance to ResNet-101 in the France experiments but required significantly less time to train.
+
+#### Kenya
+
+The Kenya dataset contains only a test set, thus we did not conduct any experiments involving training using Kenya data. We conducted three experiments for the Kenya test set. To evaluate the baseline performance without multi-region transfer learning, we trained a model on the France Sentinel-2 training set and evaluated its performance on both the Kenya Sentinel-2 and PlanetScope test sets without any fine-tuning. To evaluate the performance of our proposed multi-region, cross-sensor transfer learning approach, we pre-trained a model on the France Sentinel-2 training set, fine-tuned using the South Africa PlanetScope training set, and evaluated using the Kenya PlanetScope test set.
+
+#### Baselines
+
+For the experiments that did not use transfer learning (labeled "no fine-tune" in Table 2), we included the method from Aung et al. (2020) as a baseline comparison. The models used in Aung et al. (2020) have the same architecture as ours, except Aung et al. (2020) used a ResNet-34 backbone. For the France dataset, we also evaluated shallower and deeper ResNet backbones (ResNet- 18 and ResNet-101). We also evaluated an unsupervised method from as a non-learning baseline for the test sets in all three regions. We implemented the best-performing method from Watkins and Van Niekerk (2019) which delineates field boundaries using a combination of Canny edge detection and watershed segmentation method followed by a rule-set to discard uncultivated areas and reduce noise. This method produces a segmentation mask for the field boundary (border) and does not produce an interior mask as in the other methods.
+
+## Results
+
+### Quantitative results
+
+Table 2 summarizes the results from the experiments described in Experiments. Across all experiments in each location, ST-U-net models performed better than a U-net model with the same backbone in all metrics. Inputting images from three different times in the ST-U-net instead of one in the standard U-net significantly improved performance. The performance of models improved as the number of layers in the ResNet backbone increased for all datasets, but deeper models also required significantly more training time than shallower models. Across all experiments, performance was substantially higher for the interior prediction task compared to the border prediction task. The unsupervised Canny + watershed method (Watkins and Van Niekerk 2019) had the lowest performance for all experiments. The effect of fine-tuning is demonstrated in the South Africa and Kenya experiments. Models pre-trained with the France (Sentinel- 2) training set and fine-tuned with the South Africa (PlanetScope) training set performed significantly better across all metrics compared to experiments without fine-tuning. Fine-tuning the model with examples from South Africa improved F1 score by 9% and 16% for the border and interior predictions respectively, accuracy by 6% and 13%, mIoU by 17% and 5%, and \(P_{IoU\ge 0.95}\) by 18% and 22% on the Kenya test set for the ST-U-net with ResNet-50 backbone. When the fine-tuning and test dataset were both from South Africa, fine-tuning improved F1 score by 18% and 30% for border and interior predictions respectively, accuracy by 18% and 26%, mIoU by 14% and 19%, and \(P_{IoU\ge 0.95}\) by 17% and 29% for the ST-U-net with ResNet-50 backbone.
+
+<graphics>
+
+Figure 4: Qualitative field boundary segmentation results for example test images in selected experiments from Table 2.
+
+### Qualitative results
+
+Figure 4 shows example qualitative results from selected experiments for each dataset. Consistent with the quantitative results, these examples show that the ST-U-net results more closely match the ground-truth masks in both the border and interior predictions. The ST-U-net appears to more accurately predict fully-closed field boundaries, as disconnected boundary lines can be seen more frequently in the standard U-net predictions which has the most negative effect on the \(P_{IoU\ge 0.95}\) metric. The Kenya example illustrates the

@@ -1,0 +1,277 @@
+{
+  "markdown": "out/papers/2402.04021/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 15,
+    "spurious_content": 16,
+    "wrong_text": 1,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The author line 'Nigel Hitchin' and the date 'October 29, 2026' under the title are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page text ('twistor'). The text from 'lines -- in the twistor space.' through 'orbits of a general twistor line.' is not on this page."
+        }
+      ],
+      "analysis": "The extraction reproduces the title, the section heading and the first paragraphs correctly. The citations are rendered as \\cite commands, which is acceptable. The page also shows the author line 'Nigel Hitchin' and the date 'October 29, 2026' under the title, and neither appears in the extraction. The page body ends mid-sentence at 'twistor'. The extraction goes on past that point with 'lines -- in the twistor space. In [9] we identified ... general twistor line.' This text is not on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'Here we replace the equations by a compactification of the twistor space. This aspect appeared in a recent paper... The basis of twistor theory consists of studying a distinguished family of rational curves -- twistor lines --'. It comes from page 1. The page itself starts at 'lines – in the twistor space.'"
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'lines – in the twistor space. In [9] we identified...'. The extraction begins earlier, with 'Here we replace the equations by a compactification...', and runs through 'The basis of twistor theory consists of studying a distinguished family of rational curves -- twistor lines -- in the twistor space.' That text belongs to the previous page and is not visible here. From 'In \\cite{Hit3} we identified...' onward, the extraction matches the page. The remaining paragraphs are faithful and in order. Citations and references are rendered as LaTeX commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The final sentence is extended past where the page ends. The page stops at 'Pontryagin and', but the extraction adds 'Euler classes for ${\\bf D_k}$:', which is not on this page."
+        }
+      ],
+      "analysis": "The extraction matches the page text closely, in the right order. Custom macros such as \\PP, \\OO, \\C and \\lie are unrendered, but they stand for the right symbols. The last paragraph is the problem. On the page it stops mid-sentence at 'Pontryagin and', but the extraction continues 'Euler classes for D_k:', which is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text from the previous page ('The A and D series are easy to write down ... Pontryagin and'). Only 'Euler classes for D_k:' appears on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark:' paragraph at the bottom of the page is omitted. It begins 'Since this approach predates Kronheimer's work...' and ends 'almost the same as the one'."
+        }
+      ],
+      "analysis": "The page begins with the fragment 'Euler classes for D_k:', which finishes a sentence from the previous page. The extraction instead reproduces the whole sentence ('The A and D series are easy to write down ... Pontryagin and Euler classes for D_k:'). The earlier part is not on this page. The equations (1)-(3) and the paragraphs on the Diophantine problem, the A_k case, the D_k case, and the elliptic curve are faithfully rendered. The final 'Remark:' paragraph, which runs from 'Since this approach predates Kronheimer's work' to the end of the page, is entirely missing from the extraction.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paragraph at the top of the page is missing ('above. The difference, which changes the asymptotic behaviour of the metric to ALF ... apply to the ALE case.')."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The closing 'Remark: We consider A_k with k odd for uniformity here. The point is that the' is missing at the bottom of the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The D_k diagram is missing. It has C, -1, -(k-2), -2, -2 and E, F, G, and it sits left of the D1/D2 diagram. Only the D1/D2 diagram is present."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Ek tikz figure has a duplicated G node. The 3-k label is also malformed as '${3}-{k}$'. The figure's markup is also not reliably rendered."
+        }
+      ],
+      "analysis": "The extraction omits the first paragraph of the page and the closing Remark. It also leaves out the D_k diagram that sits beside the A_{2l-1} diagram. It does include the Ek paragraph, the section heading, the compactification paragraph and the Ek and two-curve diagrams. Details:\n\n1. The top paragraph is missing. It begins 'above. The difference, which changes the asymptotic behaviour...' and ends '...apply to the ALE case.'\n2. The bottom 'Remark: We consider A_k with k odd for uniformity here. The point is that the' is missing.\n3. The page shows three diagrams: Ek, a D_k diagram with -(k-2), -2, -2 and a -1 label, and the D1/D2 diagram. The extraction has only two, so the D_k diagram is missing.\n4. The Ek diagram in the extraction has a duplicated G node. Its labels also differ from the page: the C label is at the wrong position, and 3-k is rendered as '3 - k' without the minus sign structure being an issue. The duplicate G is spurious, but this is a graphics placeholder, so it matters little.\n5. The extraction contains a double space in 'difficult  and'. Several \\cite{Pink} and \\C, \\PP macros also appear, where the page shows [4] and C², P². The citation shows 'Pink' instead of [4], which is a minor difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The whole paragraph after the figure is missing. It begins 'D_k, E_k Dynkin diagrams have a unique trivalent vertex...' and ends '...-1 ∈ Γ for all cases except A_k for k even.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph continues past where the page ends. The page stops at 'After blowing up this gives a'. The extraction adds 'compactification which extends the fibration so we obtain \\bar Z → P^1 where each fibre ... projective surfaces described above.', which is on the next page."
+        }
+      ],
+      "analysis": "The page has the figure with caption 'Figure 1: D_4 blowing up', then a paragraph beginning 'D_k, E_k Dynkin diagrams have a unique trivalent vertex...', then the 'Conversely...' paragraph, then the 'The above describes...' paragraph. That last paragraph is cut off at 'After blowing up this gives a'. The extraction omits the Dynkin diagram paragraph entirely. It also continues the last paragraph past the page break, with text that is not on this page. It places the caption mid-text, between paragraphs, which is a minor point.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'The above describes a compactification of the fibres ... After blowing up this gives a'. It comes from the previous page. The page starts at 'compactification which extends the fibration'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'X∩\\bar Z_0. Note that the intersection number (L_1+L_2+C_0).C_0=1+1-2=0. In fact the cohomology class of X ...'. The page ends at 'another component of the intersection'. This text belongs to the next page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'compactification which extends the fibration...'. The extraction starts earlier, with text from the previous page: 'The above describes a compactification of the fibres...' through 'After blowing up this gives a'. The body of section 4 matches the page, including the formulas. The page ends at 'another component of the intersection'. The extraction continues past that with 'X∩Z̄_0. Note that the intersection number ... u=0,∞.', which is not on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with a paragraph ('In the ALE case we take a generic twistor line P ... another component of the intersection X∩Z̄_0') that is not on this page. It appears to be carried over from the previous page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Proof of Theorem 1 is missing. It covers the disjointness of the curves, QE=QF=QG=0, QC=2, and the Q^2 and KQ computation via adjunction, and it ends with the QED box."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Theorem 1' label and heading are missing. The theorem statement is shown as an ordinary paragraph."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'X∩Z̄_0. Note that...'. The extraction begins with a paragraph ('In the ALE case we take a generic twistor line P ... component of the intersection') that is not on this page. It belongs to the previous page. The next paragraphs match the page. The 'Theorem 1' label is dropped, and the theorem statement is rendered as plain text. The page's Proof paragraph is missing entirely. It runs from 'Proof: Since the curves C,E,F,G and D1,D2 are disjoint...' to 'C,E,.. etc.' and the QED box. The remaining text and the equations match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The Remark paragraph at the top of the page ('Remark: Note that since E came from a conic in the plane and G a line... apart from the movable nodes.') is missing from the extraction.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph runs past the end of the page. The page ends at 'take three of the four points to be'. The extraction adds '(0,1,\\infty) and write q(x)=\\lambda^2\\wp(z) using the Weierstrass \\wp-function. Then the general constraint is...', which is not on this page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page opens with a Remark paragraph. The extraction omits it. The Examples section, the A_{2l-1} subsection, the diagram, the hyperelliptic equation and the paragraphs on nodes and l=1 all match the page. The last paragraph on the page stops mid-sentence at 'take three of the four points to be'. The extraction continues past that point with '(0,1,\\infty) and write q(x)=\\lambda^2 \\wp(z)...' and a following sentence about the constraint. That text is not on this page. The 'equation (\\ref{divisor})' reference corresponds to '(4)' on the page, which is acceptable. The '5cm' artifact also appears on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with 'When ℓ=2, by a projective transformation we can take three of the four points to be', which is not on this page. It is the end of the previous page's text, and the page begins at '(0,1,∞)'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page, from 'branched over f and the point of contact...' to 'is then'. The page ends at 'express the conic E_**', so this text is from the next page."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure caption is placed after the paragraph beginning 'The cubic surface Σ is the blow-up...'. On the page the figure and its caption come first, before all the text. The caption also lacks the 'Figure 2:' label."
+        }
+      ],
+      "analysis": "The page opens with Figure 2 and its caption, then continues the sentence '(0,1,∞) and write q(x)=...'. The extraction adds the text before that, 'When ℓ=2, by a projective transformation we can take three of the four points to be', which belongs to the previous page. The page text ends at 'express the conic E_**' at the foot of the page. The extraction continues well past that, from 'branched over f...' through 'is then', and all of that is from the next page. The caption 'the planar model' is placed in the middle of the text after 'Blowing down further...'. On the page it sits at the top, directly under the figure and before all the text. The caption also lacks the 'Figure 2:' label. The extraction splits the 'Consider the pencil of planes' sentence into a new paragraph, but this is minor. Unresolved \\ref and \\PP macros are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a sentence fragment ('In Figure \\ref{pic2}, the lines through x are the points of X_*, but also express the conic E_{**}') that is not on this page. It most likely comes from the previous page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Example paragraph is missing. It covers A_1, the quadric surface P^1×P^1, the divisor classes O(1,0), O(0,1) and O(1,1), and the Eguchi-Hanson metric on the real quadric x1^2+x2^2+x3^2=1."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The Remark paragraph at the bottom of the page is missing ('An expression for D is given in [9] in terms of the exceptional curves ... there is an unfortunate')."
+        }
+      ],
+      "analysis": "The page opens mid-sentence with 'as a double cover of X_* ...'. The extraction adds an opening sentence fragment, 'In Figure \\ref{pic2}, the lines through x are the points of X_*, but also express the conic E_{**}', which is not on this page. The remaining body text, the displayed formula, the section heading and the Section 6 paragraphs match the page. The extraction ends after the second paragraph of Section 6. It omits the 'Example: For A_1, S blows down to a quadric surface...' paragraph and the start of the 'Remark: An expression for D is given in [9]...' paragraph.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The two paragraphs before the display formula are missing: 'choice of notation with Ē_i denoting the −1 curve...' and 'One way to determine the action of the real structure τ... acting on the invariant polynomials'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The sentence after the display formula is missing: 'shows that τ interchanges the cohomology classes E and G.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final paragraph includes text that is not on this page. After 'with an induced holomorphic structure and', the page ends, but the extraction continues with 'u_t e^u(dx^2+dy^2) at t=c is this metric. The time-dependent metric h=... Gaussian curvature.'"
+        }
+      ],
+      "analysis": "The page opens with two paragraphs. The first begins 'choice of notation with Ē_i denoting the −1 curve...' and the second begins 'One way to determine the action of the real structure τ...'. They lead into the displayed polynomials, and the sentence 'shows that τ interchanges the cohomology classes E and G.' follows the display. The extraction contains only the display formula and omits all of this text. The Einstein-Weyl section is otherwise reproduced faithfully. The extraction's last paragraph runs past the page bottom, which ends at 'with an induced holomorphic structure and'. It adds 'u_t e^u(dx^2+dy^2) at t=c is this metric. The time-dependent metric h=... Gaussian curvature.', and none of that is on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: 'We can describe this more globally, following \\cite{Hit4}. The circle action on the ALE space ... is a Kähler quotient, with an induced holomorphic structure and'. The page begins at 'u_t e^u(dx^2+dy^2) at t=c is this metric.' The extra text appears to come from the previous page."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'u_t e^u(dx^2+dy^2) at t=c is this metric.' The extraction opens with a passage that is not on this page: 'We can describe this more globally, following Hit4. The circle action ... with an induced holomorphic structure and'. That text belongs to the previous page. The rest of the extraction matches the page in content and order. This covers the Gaussian curvature paragraph, the hyperkähler vector field paragraph, the twistor theory paragraph, the Honda paragraph, and the A_{2l-1} paragraph. Citations and references appear as LaTeX commands, which is acceptable. The missing section number after 'Section' on the page is just an unresolved \ref.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'cone, globally we obtain geodesics which return with a different direction, ... to give |Γ|/2-1 singularities.' The page cuts off at 'geodesics on'."
+        }
+      ],
+      "analysis": "The page text matches the extraction through the sentence 'But, as with the geodesics on'. The formulas, the Kähler form, and the hyperbolic metric are all rendered correctly. Page 14 ends at 'But, as with the geodesics on', and the page number 14 follows. The extraction continues with 'cone, globally we obtain geodesics which return with a different direction... giving |Γ|/2-1 singularities.' That text is not on this page and comes from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'The same principal applies to a single point $p$. In a local normalized neighbourhood ... along each of which passes a geodesic. But, as with the geodesics on'. The page starts at 'a cone, globally...'. This text comes from the previous page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'References' heading and all 12 bibliography entries ([1]–[12]) are missing from the extraction."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'a cone, globally we obtain geodesics...' and ends that paragraph with '|Γ|/2 − 1 singularities.' It then has a 'References' heading and 12 entries, followed by the page number 15. The extraction has the paragraph, but it also includes a first sentence ('The same principal applies to a single point p... passes a geodesic. But, as with the geodesics on') that isn't on this page. It leaves out the References heading and all 12 reference entries.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Reference [13] P.B.Kronheimer, A Torelli-type theorem for gravitational instantons, J.Differential Geom. 29 (1989) 685–697 is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Reference [14] R.S.Ward, Einstein-Weyl spaces and SU(∞) Toda fields, Class. Quantum Grav. 7 (1990) 95–98 is missing from the extraction."
+        }
+      ],
+      "analysis": "The page shows references [13] and [14], then the address line '1cm Mathematical Institute, Woodstock Road, Oxford OX2 6GG, UK', then the email, then the page number 16. The extraction contains only the address and email. It leaves out both references, [13] Kronheimer and [14] Ward, which are the main content of the page. The page number may be omitted. The literal '1cm' appears on the page too, so keeping it is faithful.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 16,
+    "extracted": 16,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 16,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,4734 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            135.5,
+            91.4,
+            483.5,
+            145.4
+          ],
+          "content": [
+            "An elementary proof of the dual representation of Expected Shortfall",
+            {
+              "label": "footnote_mark",
+              "bbox": [
+                476.5,
+                122.1,
+                483.5,
+                134.8
+              ],
+              "content": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            153.6,
+            159.2,
+            457.8,
+            197.5
+          ],
+          "content": [
+            "Martin Herdegen University of Warwick Cosimo Munari University of Zurich"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            253.5,
+            205.6,
+            358.5,
+            225.8
+          ],
+          "content": [
+            "October 28, 2026"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            282.0,
+            266.8,
+            330.0,
+            282.4
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                282.0,
+                266.8,
+                330.0,
+                282.4
+              ],
+              "content": [
+                "Abstract"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            86.6,
+            287.9,
+            529.1,
+            357.6
+          ],
+          "content": [
+            "We provide an elementary proof of the dual representation of Expected Shortfall on the space of integrable random variables over a general probability space. Unlike the results in the extant literature, our proof only exploits basic properties of quantile functions and can thus be easily implemented in any graduate course on risk measures. As a byproduct, we obtain a new proof of the subadditivity of Expected Shortfall."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            376.2,
+            424.9,
+            393.2
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                376.2,
+                300.2,
+                393.2
+              ],
+              "content": [
+                "Mathematics Subject Classification (2020"
+              ]
+            },
+            "): 49N15, 60E15, 91G70"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            402.6,
+            247.5,
+            419.6
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                402.6,
+                162.6,
+                419.6
+              ],
+              "content": [
+                "JEL Classification"
+              ]
+            },
+            ": G22, D81, C61"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            429.0,
+            407.9,
+            446.0
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                429.0,
+                114.8,
+                446.0
+              ],
+              "content": [
+                "Keywords"
+              ]
+            },
+            ": Expected Shortfall, Dual Representation, Subadditivity"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            56.7,
+            462.9,
+            190.2,
+            487.5
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                462.9,
+                190.2,
+                487.5
+              ],
+              "content": [
+                "1 Introduction"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            495.3,
+            559.2,
+            700.0
+          ],
+          "content": [
+            "The debate on capital adequacy and solvency regulation in the past thirty years has been dominated by two competing risk measures: Value at Risk and Expected Shortfall. As is well known, Value at Risk became popular as part of the RiskMetrics package developed by J.P. Morgan in the 1990s with the aim to provide market participants with a set of techniques and data to measure market risks in their portfolios; see [20]. Shortly after, Value at Risk was chosen by the Basel Committee on Banking Supervision as the reference market risk measure in the Basel II framework and was later to become the reference credit risk measure in the Basel III framework as well as the reference metric used by European insurance regulators for the computation of solvency capital requirements within the Solvency II framework; see [6, 8, 16]. The introduction of Value at Risk raised a number of concerns about its ability to properly capture (tail) risks and to create the right incentives towards portfolio diversification, which eventually led to the definition of Expected Shortfall in the early 2000s; see [2, 4, 9, 27, 31, 32]. Currently, Expected Shortfall has replaced Value at Risk as the reference market risk measure in the Basel III framework and is employed to compute solvency capital requirements for insurance and reinsurance companies in the Swiss Solvency Test;"
+          ]
+        },
+        {
+          "label": "footnote",
+          "bbox": [
+            56.7,
+            706.9,
+            552.0,
+            733.0
+          ],
+          "content": [
+            {
+              "label": "footnote_label",
+              "bbox": [
+                73.7,
+                709.7,
+                77.7,
+                715.9
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            "We thank Hans Föllmer, Alexander Schied and Ruodu Wang for helpful bibliographical suggestions and comments."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            52.3,
+            559.2,
+            98.1
+          ],
+          "content": [
+            "see [7, 17]. Both risk measures have been the subject of an intense research program that was aimed to uncover their relative merits and drawbacks both from a theoretical and empirical point of view; see, e.g., [1, 5, 10, 11, 13, 21, 22, 25, 26, 34, 35, 36, 38]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            98.4,
+            559.2,
+            202.0
+          ],
+          "content": [
+            "A key difference at a theoretical level is that Expected Shortfall is a coherent risk measure in the sense of [4] whereas Value at Risk is not as it fails to satisfy the important property of subadditivity. Being coherent, Expected Shortfall can be equivalently described as a “robust expectation”, i.e., as a supremum of expectations over a suitable family of probability measures. More precisely, let ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                160.7,
+                103.7,
+                172.0
+              ],
+              "text": "(Ω,F,P)",
+              "latex": "$(\\Omega,{\\mathcal{F}} ,P )$"
+            },
+            " be a probability space and denote by ",
+            {
+              "label": "formula",
+              "bbox": [
+                297.2,
+                159.8,
+                309.4,
+                172.0
+              ],
+              "text": "L1",
+              "latex": "$L^1$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                335.6,
+                159.3,
+                352.0,
+                172.0
+              ],
+              "text": "L∞",
+              "latex": "$L^\\infty$"
+            },
+            " the space of ",
+            {
+              "label": "formula",
+              "bbox": [
+                419.2,
+                161.3,
+                426.7,
+                172.0
+              ],
+              "text": "P",
+              "latex": "$P $"
+            },
+            "-integrable and ",
+            {
+              "label": "formula",
+              "bbox": [
+                508.3,
+                161.3,
+                515.9,
+                172.0
+              ],
+              "text": "P",
+              "latex": "$P $"
+            },
+            "-almost surely bounded random variables, respectively. Following [18], we define the ",
+            {
+              "label": "italic",
+              "bbox": [
+                459.0,
+                170.6,
+                551.2,
+                187.5
+              ],
+              "content": [
+                "Expected Shortfall"
+              ]
+            },
+            ", also called ",
+            {
+              "label": "italic",
+              "bbox": [
+                113.3,
+                185.1,
+                226.1,
+                202.0
+              ],
+              "content": [
+                "Average Value at Risk"
+              ]
+            },
+            ", of ",
+            {
+              "label": "formula",
+              "bbox": [
+                246.6,
+                188.7,
+                284.0,
+                200.9
+              ],
+              "text": "X∈L1",
+              "latex": "$X\\in L^1$"
+            },
+            " at level ",
+            {
+              "label": "formula",
+              "bbox": [
+                329.4,
+                189.6,
+                377.6,
+                200.9
+              ],
+              "text": "α∈(0,1)",
+              "latex": "$\\alpha\\in(0,1)$"
+            },
+            " by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            227.1,
+            210.4,
+            384.9,
+            241.4
+          ],
+          "latex": "$$\\mathop{\\rm ES}\\nolimits_\\alpha(X) := \\frac{1}{\\alpha}\\int_0^\\alpha\\mathop{\\rm VaR}\\nolimits_\\beta(X) \\,\\mathrm{d} \\beta,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            246.4,
+            559.2,
+            292.1
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                91.0,
+                250.9,
+                318.8,
+                263.2
+              ],
+              "text": "VaRβ(X):=−inf{x∈R;P(X≤x)>β}",
+              "latex": "$\\mathop{\\rm VaR}\\nolimits_\\beta(X) := -\\inf\\{x\\in\\mathbb{R} \\,; \\ P (X\\le x)>\\beta\\}$"
+            },
+            " is the ",
+            {
+              "label": "italic",
+              "bbox": [
+                356.3,
+                246.4,
+                426.1,
+                263.3
+              ],
+              "content": [
+                "Value at Risk"
+              ]
+            },
+            " of ",
+            {
+              "label": "formula",
+              "bbox": [
+                445.1,
+                251.5,
+                454.8,
+                262.1
+              ],
+              "text": "X",
+              "latex": "$X$"
+            },
+            " at level ",
+            {
+              "label": "formula",
+              "bbox": [
+                502.3,
+                250.9,
+                552.1,
+                262.1
+              ],
+              "text": "β∈(0,1)",
+              "latex": "$\\beta\\in(0, 1)$"
+            },
+            ", which coincides, up to a sign, with the upper quantile of ",
+            {
+              "label": "formula",
+              "bbox": [
+                366.2,
+                266.0,
+                375.9,
+                276.6
+              ],
+              "text": "X",
+              "latex": "$X$"
+            },
+            " at level ",
+            {
+              "label": "formula",
+              "bbox": [
+                426.0,
+                266.0,
+                432.6,
+                276.6
+              ],
+              "text": "β",
+              "latex": "$\\beta$"
+            },
+            ". We denote by ",
+            {
+              "label": "formula",
+              "bbox": [
+                524.4,
+                265.3,
+                532.7,
+                276.6
+              ],
+              "text": "P",
+              "latex": "$\\mathcal{P} $"
+            },
+            " the collection of all probability measures on ",
+            {
+              "label": "formula",
+              "bbox": [
+                264.6,
+                279.8,
+                273.2,
+                291.0
+              ],
+              "text": "F",
+              "latex": "${\\mathcal{F}} $"
+            },
+            ", and for ",
+            {
+              "label": "formula",
+              "bbox": [
+                322.2,
+                279.8,
+                370.4,
+                291.0
+              ],
+              "text": "α∈(0,1)",
+              "latex": "$\\alpha\\in(0, 1)$"
+            },
+            " we set"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            192.7,
+            302.7,
+            555.3,
+            330.6
+          ],
+          "latex": "$$\\mathcal{P} _\\alpha:= \\left\\{Q \\in\\mathcal{P} \\,; \\ Q \\ll P , \\ \\frac{\\,\\mathrm{d} Q }{\\,\\mathrm{d} P }\\le\\frac{1}{\\alpha} \\ \\mbox{$P $-a.s.}\\right\\}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            338.4,
+            555.3,
+            355.2
+          ],
+          "content": [
+            "We can then express the Expected Shortfall of ",
+            {
+              "label": "formula",
+              "bbox": [
+                296.4,
+                342.0,
+                333.8,
+                354.2
+              ],
+              "text": "X∈L1",
+              "latex": "$X\\in L^1$"
+            },
+            " as a “robust expectation” over ",
+            {
+              "label": "formula",
+              "bbox": [
+                496.4,
+                342.9,
+                511.1,
+                355.2
+              ],
+              "text": "Pα",
+              "latex": "$\\mathcal{P} _\\alpha$"
+            },
+            ", namely"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            240.9,
+            362.8,
+            555.3,
+            388.2
+          ],
+          "latex": "$$\\mathop{\\rm ES}\\nolimits_\\alpha(X) = \\sup_{Q \\in\\mathcal{P} _\\alpha}E _Q (-X).$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            394.8,
+            559.2,
+            469.4
+          ],
+          "content": [
+            "This representation corresponds to the classical “Fenchel-Moreau-Rockafellar” dual representation from convex analysis applied to Expected Shortfall; see [37, Theorem 2.3.3] for a general formulation. The representation is informative ",
+            {
+              "label": "italic",
+              "bbox": [
+                311.0,
+                423.7,
+                342.9,
+                440.6
+              ],
+              "content": [
+                "per se"
+              ]
+            },
+            " and becomes a useful tool in a variety of applications featuring Expected Shortfall, e.g., to pricing, hedging, portfolio selection; see [3, 12, 19, 24, 29, 30, 31, 32, 33]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            469.7,
+            559.2,
+            515.4
+          ],
+          "content": [
+            "Historically, the intuition behind the dual representation of Expected Shortfall can be traced back to the link between Expected Shortfall and the Worst Conditional Expectation at level ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                503.1,
+                104.9,
+                514.4
+              ],
+              "text": "α∈(0,1)",
+              "latex": "$\\alpha\\in(0,1)$"
+            },
+            ", which, following [4], is defined for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                318.6,
+                502.2,
+                356.0,
+                514.4
+              ],
+              "text": "X∈L1",
+              "latex": "$X\\in L^1$"
+            },
+            " by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            212.4,
+            527.6,
+            399.6,
+            548.4
+          ],
+          "latex": "$$\\mathop{\\rm WCE}\\nolimits_\\alpha(X) := \\sup_{A\\in{\\mathcal{F}} ,\\,P [A]>\\alpha}E _P (-X\\vert A).$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            555.9,
+            559.2,
+            659.4
+          ],
+          "content": [
+            "In a nonatomic setting, the Worst Conditional Expectation admits a dual representation in the form of the right hand side of (1.2); this was established in [14, Example 4.2].",
+            {
+              "label": "footnote_mark",
+              "bbox": [
+                461.1,
+                570.6,
+                465.3,
+                581.9
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            " This result then automatically delivers the dual representation of Expected Shortfall for atomless probability spaces because the two risk measures coincide in this setting; see, e.g., [14, Theorem 6.10]. However, as shown in [2], the two risk measures (and their dual representations) do not coincide on general probability spaces, thereby requiring an independent study of Expected Shortfall in a general setting."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            659.8,
+            559.2,
+            719.9
+          ],
+          "content": [
+            "To the best of our knowledge, the first complete derivation of the dual representation of Expected Shortfall was obtained in [18, Theorem 4.39] for bounded random variables. The proof is based on two steps. First, the equivalent formulation of Expected Shortfall as a tail conditional expectation, which was originally proved in [2, 27], is used to show that Expected Shortfall"
+          ]
+        },
+        {
+          "label": "footnote",
+          "bbox": [
+            73.7,
+            726.7,
+            399.8,
+            741.0
+          ],
+          "content": [
+            {
+              "label": "footnote_label",
+              "bbox": [
+                73.7,
+                726.7,
+                77.7,
+                736.6
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            "The result can already be found in the preprint version from March 2000."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            52.3,
+            559.2,
+            199.2
+          ],
+          "content": [
+            "dominates from above each expectation in (1.2). Second, a Neyman-Pearson type argument is employed to show that Expected Shortfall coincides with one of those expectations for a suitable choice of the underlying probability so that one has actually equality in (1.2). A similar two-step argument is used in [28] but the representation is stated for integrable random variables defined on a nonatomic probability space. In the aforementioned references the dual representation was also used to derive – as a direct byproduct – another important property of Expected Shortfall, subadditivity. This duality-based proof of subadditivity is included in the survey article [15], where it is said that “[this proof] is probably the most mathematically advanced among all proofs in this paper”. In fact, the authors recommend it “in an advanced course where the axiomatic theory of coherent risk measures is a point of interest”."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            199.6,
+            559.2,
+            404.3
+          ],
+          "content": [
+            "The goal of this short note is to provide an elementary proof of the dual representation (1.2) of Expected Shortfall, and, as a byproduct, a new proof of its subadditivity, for integrable random variables over a general probability space. Our approach only relies on basic properties of quantile functions and standard results from measure theory. In particular, it does not require the equivalent formulation of Expected Shortfall as a tail conditional expectation. We first obtain the desired representation for simple random variables. A straightforward limiting argument allows to extend it to bounded random variables. Finally, the continuity from above of quantile functions makes it possible to further extend it to all integrable random variables. The advantage of this multi-layer approach is that one can tailor to the reference audience the choice of the model space and, hence, the overall mathematical complexity of the argument (finite/general probability space, simple/bounded/integrable random variables). We believe that the proof in the present note is considerably simpler than the ones in the extant literature and can thus be successfully implemented in any graduate course on risk measures. In this pedagogical spirit, we collect all the basic properties of quantile functions that are used in the note in the appendix and provide a full proof."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            56.7,
+            421.1,
+            251.8,
+            445.7
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                421.1,
+                251.8,
+                445.7
+              ],
+              "content": [
+                "2 Dual representation"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            453.5,
+            559.2,
+            528.1
+          ],
+          "content": [
+            "In this section we establish the dual representation (1.2) of Expected Shortfall. As a preliminary step, we collect some elementary properties of Expected Shortfall that are used in the proof. They are direct consequences of elementary properties of quantile functions recorded in Lemma 5 in the appendix. In particular, note that Expected Shortfall is well defined by Lemma 5(a) and is continuous from above by combining Lemma 5(d) with monotone convergence."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            534.8,
+            402.1,
+            551.8
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                534.8,
+                136.1,
+                551.8
+              ],
+              "content": [
+                "Proposition 1"
+              ]
+            },
+            ". ",
+            {
+              "label": "italic",
+              "bbox": [
+                144.9,
+                534.9,
+                398.5,
+                551.8
+              ],
+              "content": [
+                "For every ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    197.6,
+                    539.4,
+                    245.8,
+                    550.7
+                  ],
+                  "text": "α∈(0,1)",
+                  "latex": "$\\alpha\\in(0,1)$"
+                },
+                " the following statements hold"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            65.6,
+            558.4,
+            245.4,
+            575.4
+          ],
+          "content": [
+            "(a) ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.6,
+                562.9,
+                150.0,
+                575.2
+              ],
+              "text": "ESα(X)∈R",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)\\in\\mathbb{R} $"
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.2,
+                558.5,
+                199.6,
+                575.4
+              ],
+              "content": [
+                "for every"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                203.8,
+                562.0,
+                241.3,
+                574.2
+              ],
+              "text": "X∈L1",
+              "latex": "$X\\in L^1$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            65.0,
+            582.6,
+            483.6,
+            599.5
+          ],
+          "content": [
+            "(b) ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.6,
+                587.1,
+                181.6,
+                599.4
+              ],
+              "text": "ESα(X)≤ESα(Y)",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)\\le\\mathop{\\rm ES}\\nolimits_\\alpha(Y)$"
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                185.8,
+                582.6,
+                475.2,
+                599.5
+              ],
+              "content": [
+                "for all ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    221.5,
+                    586.2,
+                    272.9,
+                    598.4
+                  ],
+                  "text": "X,Y∈L1",
+                  "latex": "$X,Y\\in L^1$"
+                },
+                " such that ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    328.1,
+                    587.1,
+                    361.5,
+                    598.4
+                  ],
+                  "text": "X≥Y",
+                  "latex": "$X\\ge Y$"
+                },
+                " ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    368.3,
+                    587.7,
+                    375.9,
+                    598.4
+                  ],
+                  "text": "P",
+                  "latex": "$P $"
+                },
+                "-a.s. (monotonicity"
+              ]
+            },
+            ")."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            66.3,
+            606.7,
+            450.6,
+            623.6
+          ],
+          "content": [
+            "(c) ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.6,
+                611.2,
+                221.8,
+                623.5
+              ],
+              "text": "ESα(X+c)=ESα(X)−c",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X+c)=\\mathop{\\rm ES}\\nolimits_\\alpha(X)-c$"
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                225.9,
+                606.7,
+                442.2,
+                623.6
+              ],
+              "content": [
+                "for all ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    261.7,
+                    610.3,
+                    299.1,
+                    622.5
+                  ],
+                  "text": "X∈L1",
+                  "latex": "$X\\in L^1$"
+                },
+                " and ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    326.5,
+                    611.2,
+                    354.8,
+                    622.5
+                  ],
+                  "text": "c∈R",
+                  "latex": "$c\\in\\mathbb{R} $"
+                },
+                " (cash invariance"
+              ]
+            },
+            ")."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            65.0,
+            630.8,
+            445.8,
+            647.7
+          ],
+          "content": [
+            "(d) ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.6,
+                635.3,
+                184.2,
+                647.6
+              ],
+              "text": "ESα(Xn)↑ESα(X)",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X_n)\\uparrow\\mathop{\\rm ES}\\nolimits_\\alpha(X)$"
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                188.4,
+                630.8,
+                442.2,
+                647.7
+              ],
+              "content": [
+                "for all ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    224.1,
+                    634.4,
+                    276.7,
+                    647.6
+                  ],
+                  "text": "(Xn)⊂L1",
+                  "latex": "$(X_n)\\subset L^1$"
+                },
+                " and ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    304.1,
+                    634.4,
+                    341.6,
+                    646.6
+                  ],
+                  "text": "X∈L1",
+                  "latex": "$X\\in L^1$"
+                },
+                " with ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    371.7,
+                    635.3,
+                    409.4,
+                    647.6
+                  ],
+                  "text": "Xn↓X",
+                  "latex": "$X_n\\downarrow X$"
+                },
+                " ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    414.5,
+                    636.0,
+                    422.0,
+                    646.6
+                  ],
+                  "text": "P",
+                  "latex": "$P $"
+                },
+                "-a.s"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            66.3,
+            654.9,
+            536.4,
+            671.9
+          ],
+          "content": [
+            "(e) ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.6,
+                655.0,
+                472.3,
+                671.9
+              ],
+              "content": [
+                "For every ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    139.4,
+                    658.5,
+                    176.8,
+                    670.7
+                  ],
+                  "text": "X∈L1",
+                  "latex": "$X\\in L^1$"
+                },
+                ", there is ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    226.8,
+                    659.4,
+                    256.5,
+                    670.7
+                  ],
+                  "text": "k∈N",
+                  "latex": "$k\\in\\mathbb{N} $"
+                },
+                " such that ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    311.2,
+                    659.4,
+                    453.6,
+                    671.7
+                  ],
+                  "text": "ESα(X)=ESα(min{X,m})",
+                  "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)=\\mathop{\\rm ES}\\nolimits_\\alpha(\\min\\{X,m\\})$"
+                },
+                " for"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                476.5,
+                659.4,
+                532.8,
+                670.7
+              ],
+              "text": "m∈[k,∞)",
+              "latex": "$m\\in[k,\\infty)$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            681.3,
+            559.2,
+            741.5
+          ],
+          "content": [
+            "In order to prove (1.2), we first establish a link between the sign of Expected Shortfall and the sign of expectations taken under probabilities in the dual set ",
+            {
+              "label": "formula",
+              "bbox": [
+                365.0,
+                700.3,
+                379.7,
+                712.6
+              ],
+              "text": "Pα",
+              "latex": "$\\mathcal{P} _\\alpha$"
+            },
+            " from (1.1). In the language of risk measures, this is equivalent to establishing a dual representation of the acceptance set associated with Expected Shortfall."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            52.2,
+            469.4,
+            69.3
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                52.2,
+                136.1,
+                69.3
+              ],
+              "content": [
+                "Proposition 2"
+              ]
+            },
+            ". ",
+            {
+              "label": "italic",
+              "bbox": [
+                144.9,
+                52.4,
+                465.9,
+                69.3
+              ],
+              "content": [
+                "Let ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    165.0,
+                    56.8,
+                    213.2,
+                    68.1
+                  ],
+                  "text": "α∈(0,1)",
+                  "latex": "$\\alpha\\in(0,1)$"
+                },
+                ". For every ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    275.2,
+                    55.9,
+                    312.6,
+                    68.1
+                  ],
+                  "text": "X∈L1",
+                  "latex": "$X \\in L^1$"
+                },
+                " the following statements hold"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            65.6,
+            76.1,
+            350.5,
+            93.1
+          ],
+          "content": [
+            "(a) ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.6,
+                76.2,
+                303.6,
+                93.1
+              ],
+              "content": [
+                "If ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    98.9,
+                    80.6,
+                    160.8,
+                    93.0
+                  ],
+                  "text": "ESα(X)≤0",
+                  "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)\\le0$"
+                },
+                ", then ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    194.6,
+                    80.6,
+                    254.0,
+                    93.0
+                  ],
+                  "text": "EQ(X)≥0",
+                  "latex": "$E _Q \\left(X\\right)\\ge0$"
+                },
+                " for every"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                307.8,
+                80.6,
+                346.4,
+                93.0
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            65.0,
+            100.3,
+            349.0,
+            117.3
+          ],
+          "content": [
+            "(b) ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.6,
+                100.4,
+                302.1,
+                117.3
+              ],
+              "content": [
+                "If ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    98.9,
+                    105.5,
+                    160.6,
+                    117.2
+                  ],
+                  "text": "ESα(X)>0",
+                  "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X) > 0$"
+                },
+                ", then ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    194.4,
+                    105.5,
+                    253.6,
+                    117.2
+                  ],
+                  "text": "EQ(X)<0",
+                  "latex": "$E _Q \\left(X\\right)<0$"
+                },
+                " for some"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                306.3,
+                104.9,
+                344.9,
+                117.2
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            124.0,
+            559.2,
+            171.5
+          ],
+          "content": [
+            {
+              "label": "italic",
+              "bbox": [
+                56.7,
+                124.2,
+                83.9,
+                141.1
+              ],
+              "content": [
+                "Proof"
+              ]
+            },
+            ". ",
+            {
+              "label": "bold",
+              "bbox": [
+                92.8,
+                124.0,
+                297.0,
+                141.1
+              ],
+              "content": [
+                "Step 1: Discrete random variables"
+              ]
+            },
+            ". Let ",
+            {
+              "label": "formula",
+              "bbox": [
+                328.8,
+                129.3,
+                338.5,
+                139.9
+              ],
+              "text": "X",
+              "latex": "$X$"
+            },
+            " be a discrete random variable taking the values ",
+            {
+              "label": "formula",
+              "bbox": [
+                91.2,
+                143.1,
+                161.4,
+                155.4
+              ],
+              "text": "x1<···<xN",
+              "latex": "$x_1 < \\cdots< x_N$"
+            },
+            " with probabilities ",
+            {
+              "label": "formula",
+              "bbox": [
+                259.4,
+                143.8,
+                331.8,
+                155.4
+              ],
+              "text": "p1,...,pN>0",
+              "latex": "$p_1, \\ldots, p_N > 0$"
+            },
+            ". For ",
+            {
+              "label": "formula",
+              "bbox": [
+                360.7,
+                143.1,
+                399.3,
+                155.4
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            " set ",
+            {
+              "label": "formula",
+              "bbox": [
+                421.3,
+                143.8,
+                507.2,
+                155.4
+              ],
+              "text": "qk:=Q(X=xk)",
+              "latex": "$q_k := Q (X = x_k)$"
+            },
+            " and note that ",
+            {
+              "label": "formula",
+              "bbox": [
+                82.1,
+                155.2,
+                144.5,
+                171.5
+              ],
+              "text": "∑︁Nk=1qk=1",
+              "latex": "$\\sum_{k=1}^Nq_k=1$"
+            },
+            ". Let ",
+            {
+              "label": "formula",
+              "bbox": [
+                173.9,
+                155.2,
+                384.1,
+                171.5
+              ],
+              "text": "K=min{h∈{1,...,N};∑︁hk=1pk≥α}",
+              "latex": "$K=\\min\\{h\\in\\{1,\\dots,N\\} \\,; \\ \\sum_{k =1}^h p_k \\geq\\alpha\\}$"
+            },
+            ". Then"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            120.6,
+            182.9,
+            555.3,
+            219.5
+          ],
+          "latex": "$$\\begin{aligned}\\mathop{\\rm ES}\\nolimits_\\alpha(X) = \\frac{1}{\\alpha} \\left(\\sum_{k =1}^{K-1} -x_k p_k - x_K \\bigg(\\alpha- \\sum_{k=1}^{K-1} p_k \\bigg)\\right)= \\sum_{k =1}^{K-1} (x_K - x_k) \\frac{p_k}{\\alpha} - x_K,\\end{aligned}$$"
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            137.9,
+            243.3,
+            555.3,
+            279.8
+          ],
+          "latex": "$$\\begin{aligned}E _Q (X) = \\sum_{k=1}^Nx_kq_k = \\sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K + \\sum_{k =K+1}^N (x_k - x_K) q_k.\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            288.1,
+            559.2,
+            319.3
+          ],
+          "content": [
+            "(a) Suppose that ",
+            {
+              "label": "formula",
+              "bbox": [
+                168.5,
+                292.6,
+                234.7,
+                304.9
+              ],
+              "text": "ESα(X)≤0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)\\le0$"
+            },
+            " and take ",
+            {
+              "label": "formula",
+              "bbox": [
+                290.4,
+                292.6,
+                333.3,
+                304.9
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            ". As ",
+            {
+              "label": "formula",
+              "bbox": [
+                364.5,
+                292.6,
+                433.2,
+                304.9
+              ],
+              "text": "xK−xk>0",
+              "latex": "$x_K-x_k>0$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                462.3,
+                290.7,
+                502.2,
+                307.2
+              ],
+              "text": "qk≤pkα",
+              "latex": "$q_k \\leq\\frac{p_k}{\\alpha}$"
+            },
+            " for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                307.0,
+                153.1,
+                318.3
+              ],
+              "text": "k∈{1,...,K−1}",
+              "latex": "$k\\in\\{1,\\dots,K-1\\}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                179.8,
+                307.0,
+                242.6,
+                319.3
+              ],
+              "text": "xk−xK>0",
+              "latex": "$x_k-x_K>0$"
+            },
+            " for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                295.3,
+                307.0,
+                396.3,
+                318.3
+              ],
+              "text": "k∈{K+1,...,N}",
+              "latex": "$k\\in\\{K+1,\\dots,N\\}$"
+            },
+            ", (2.1) and (2.2) give"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            90.4,
+            331.9,
+            521.6,
+            368.5
+          ],
+          "latex": "$$E _Q (X) \\ge E _Q (X)+\\sum_{k =K+1}^N -(x_k - x_K) q_k = \\sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K \\ge-\\mathop{\\rm ES}\\nolimits_\\alpha(X) \\ge0.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            377.5,
+            555.3,
+            408.8
+          ],
+          "content": [
+            "(b) Suppose that ",
+            {
+              "label": "formula",
+              "bbox": [
+                161.7,
+                382.7,
+                223.4,
+                394.4
+              ],
+              "text": "ESα(X)>0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)>0$"
+            },
+            ". We always find ",
+            {
+              "label": "formula",
+              "bbox": [
+                308.8,
+                382.0,
+                347.4,
+                394.4
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            " such that ",
+            {
+              "label": "formula",
+              "bbox": [
+                399.8,
+                380.8,
+                444.0,
+                396.7
+              ],
+              "text": "qk=1αpk",
+              "latex": "$q_k = \\frac{1}{\\alpha} p_k$"
+            },
+            " for ",
+            {
+              "label": "formula",
+              "bbox": [
+                464.0,
+                382.0,
+                555.3,
+                393.3
+              ],
+              "text": "k∈{1,...,K−1}",
+              "latex": "$k \\in\\{1, \\ldots, K-1\\}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                79.5,
+                397.2,
+                111.4,
+                408.8
+              ],
+              "text": "qk=0",
+              "latex": "$q_k = 0$"
+            },
+            " for ",
+            {
+              "label": "formula",
+              "bbox": [
+                133.1,
+                396.5,
+                234.1,
+                407.8
+              ],
+              "text": "k∈{K+1,...,N}",
+              "latex": "$k \\in\\{K+1, \\ldots, N\\}$"
+            },
+            ". Then, (2.2) together with (2.1) give"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            105.2,
+            421.4,
+            506.8,
+            457.9
+          ],
+          "latex": "$$E _Q (X) = \\sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K = \\sum_{k =1}^{K-1} -(x_K - x_k) \\frac{p_k}{\\alpha} + x_K = - \\mathop{\\rm ES}\\nolimits_\\alpha(X) < 0.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            467.5,
+            559.2,
+            498.9
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                74.6,
+                467.5,
+                279.1,
+                484.6
+              ],
+              "content": [
+                "Step 2: Bounded random variables"
+              ]
+            },
+            ". Let ",
+            {
+              "label": "formula",
+              "bbox": [
+                308.5,
+                470.8,
+                350.2,
+                483.5
+              ],
+              "text": "X∈L∞",
+              "latex": "$X\\in L^\\infty$"
+            },
+            ". Below we use the elementary fact that ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                487.3,
+                66.4,
+                497.9
+              ],
+              "text": "X",
+              "latex": "$X$"
+            },
+            " can be approximated uniformly from above by discrete random variables."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            496.6,
+            559.2,
+            544.3
+          ],
+          "content": [
+            "(a) Suppose that ",
+            {
+              "label": "formula",
+              "bbox": [
+                165.4,
+                501.1,
+                228.1,
+                513.4
+              ],
+              "text": "ESα(X)≤0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)\\le0$"
+            },
+            " but assume there is ",
+            {
+              "label": "formula",
+              "bbox": [
+                336.6,
+                501.1,
+                375.9,
+                513.4
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            " with ",
+            {
+              "label": "formula",
+              "bbox": [
+                407.4,
+                501.7,
+                465.3,
+                513.4
+              ],
+              "text": "EQ(X)<0",
+              "latex": "$E _Q (X) < 0$"
+            },
+            ". Then, we find a discrete random variable ",
+            {
+              "label": "formula",
+              "bbox": [
+                188.4,
+                516.2,
+                201.4,
+                528.9
+              ],
+              "text": "X′",
+              "latex": "$X'$"
+            },
+            " satisfying ",
+            {
+              "label": "formula",
+              "bbox": [
+                259.2,
+                514.8,
+                373.8,
+                532.2
+              ],
+              "text": "X−EQ(X)2≥X′≥X",
+              "latex": "$X-\\frac{E _Q (X)}{2} \\geq X' \\geq X$"
+            },
+            ". This yields ",
+            {
+              "label": "formula",
+              "bbox": [
+                446.0,
+                514.8,
+                555.3,
+                532.2
+              ],
+              "text": "EQ(X′)≤EQ(X)2<0",
+              "latex": "$E _Q (X') \\leq\\frac{E _Q (X)}{2} < 0$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                79.5,
+                530.7,
+                200.3,
+                544.3
+              ],
+              "text": "ESα(X′)≤ESα(X)≤0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X') \\leq\\mathop{\\rm ES}\\nolimits_\\alpha(X) \\leq0$"
+            },
+            " by monotonicity of ",
+            {
+              "label": "formula",
+              "bbox": [
+                304.7,
+                532.7,
+                324.6,
+                544.3
+              ],
+              "text": "ESα",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha$"
+            },
+            ", which contradicts point (a) in Step 1."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            543.2,
+            559.2,
+            591.3
+          ],
+          "content": [
+            "(b) If ",
+            {
+              "label": "formula",
+              "bbox": [
+                104.8,
+                548.4,
+                166.5,
+                560.0
+              ],
+              "text": "ESα(X)>0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)>0$"
+            },
+            ", then there exists a discrete random variable ",
+            {
+              "label": "formula",
+              "bbox": [
+                397.9,
+                546.4,
+                410.9,
+                559.0
+              ],
+              "text": "X′",
+              "latex": "$X'$"
+            },
+            " with ",
+            {
+              "label": "formula",
+              "bbox": [
+                440.9,
+                545.4,
+                551.1,
+                562.3
+              ],
+              "text": "X+ESα(X)2≥X′≥X",
+              "latex": "$X+\\frac{\\mathop{\\rm ES}\\nolimits_\\alpha(X)}{2} \\geq X' \\geq X$"
+            },
+            ". As a result, ",
+            {
+              "label": "formula",
+              "bbox": [
+                121.1,
+                562.2,
+                237.3,
+                579.1
+              ],
+              "text": "ESα(X′)≥ESα(X)2>0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X') \\geq\\frac{\\mathop{\\rm ES}\\nolimits_\\alpha(X)}{2} > 0$"
+            },
+            " by monotonicity and cash invariance of ",
+            {
+              "label": "formula",
+              "bbox": [
+                449.2,
+                565.2,
+                469.1,
+                576.8
+              ],
+              "text": "ESα",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha$"
+            },
+            ". It follows from point (b) in Step 1 that ",
+            {
+              "label": "formula",
+              "bbox": [
+                182.2,
+                577.6,
+                293.7,
+                591.2
+              ],
+              "text": "EQ(X)≤EQ(X′)<0",
+              "latex": "$E _Q (X) \\leq E _Q (X')< 0$"
+            },
+            " for some ",
+            {
+              "label": "formula",
+              "bbox": [
+                344.8,
+                578.9,
+                383.4,
+                591.2
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            594.5,
+            559.2,
+            669.3
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                74.6,
+                594.5,
+                290.5,
+                611.6
+              ],
+              "content": [
+                "Step 3: Integrable random variables"
+              ]
+            },
+            ". Let ",
+            {
+              "label": "formula",
+              "bbox": [
+                322.6,
+                598.3,
+                362.3,
+                610.4
+              ],
+              "text": "X∈L1",
+              "latex": "$X\\in L^1$"
+            },
+            " and for all ",
+            {
+              "label": "formula",
+              "bbox": [
+                426.3,
+                599.2,
+                474.3,
+                610.4
+              ],
+              "text": "m,n∈N",
+              "latex": "$m,n\\in\\mathbb{N} $"
+            },
+            " define ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                599.8,
+                555.3,
+                624.9
+              ],
+              "text": "Xm,n:=max{min{X,m},−n}∈L∞",
+              "latex": "$X_{m,n}:=\\max\\{\\min\\{X,m\\},-n\\}\\in L^\\infty$"
+            },
+            ". It follows from dominated convergence that ",
+            {
+              "label": "formula",
+              "bbox": [
+                430.6,
+                613.6,
+                533.7,
+                625.9
+              ],
+              "text": "EP(|X−Xm,n|)→0",
+              "latex": "$E _P (|X-X_{m,n}|)\\to0$"
+            },
+            ". As for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                105.6,
+                628.1,
+                144.4,
+                640.4
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            ", we have ",
+            {
+              "label": "formula",
+              "bbox": [
+                197.7,
+                626.2,
+                233.0,
+                642.7
+              ],
+              "text": "dQdP≤1α",
+              "latex": "$\\frac{\\mathrm{d} Q }{\\mathrm{d} P}\\le\\frac{1}{\\alpha}$"
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                238.2,
+                628.7,
+                245.7,
+                639.3
+              ],
+              "text": "P",
+              "latex": "$P $"
+            },
+            "-a.s., this gives ",
+            {
+              "label": "formula",
+              "bbox": [
+                327.1,
+                628.1,
+                433.9,
+                640.4
+              ],
+              "text": "EQ(|X−Xm,n|)→0",
+              "latex": "$E _Q (|X-X_{m,n}|)\\to0$"
+            },
+            ". Below we additionally use that, by Proposition 1(e), there exists ",
+            {
+              "label": "formula",
+              "bbox": [
+                276.0,
+                642.5,
+                306.6,
+                653.8
+              ],
+              "text": "k∈N",
+              "latex": "$k\\in\\mathbb{N} $"
+            },
+            " such that ",
+            {
+              "label": "formula",
+              "bbox": [
+                362.9,
+                642.5,
+                506.1,
+                654.8
+              ],
+              "text": "ESα(min{X,m})=ESα(X)",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(\\min\\{X,m\\})=\\mathop{\\rm ES}\\nolimits_\\alpha(X)$"
+            },
+            " for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                656.9,
+                90.2,
+                668.2
+              ],
+              "text": "m∈N",
+              "latex": "$m\\in\\mathbb{N} $"
+            },
+            " with ",
+            {
+              "label": "formula",
+              "bbox": [
+                120.7,
+                656.9,
+                153.0,
+                668.2
+              ],
+              "text": "m≥k",
+              "latex": "$m\\ge k$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            666.9,
+            559.2,
+            712.6
+          ],
+          "content": [
+            "(a) Assume that ",
+            {
+              "label": "formula",
+              "bbox": [
+                164.1,
+                671.4,
+                228.3,
+                683.7
+              ],
+              "text": "ESα(X)≤0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)\\le0$"
+            },
+            " and take any ",
+            {
+              "label": "formula",
+              "bbox": [
+                305.0,
+                671.4,
+                345.8,
+                683.7
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            ". For all ",
+            {
+              "label": "formula",
+              "bbox": [
+                395.2,
+                671.4,
+                443.1,
+                682.7
+              ],
+              "text": "m,n∈N",
+              "latex": "$m,n\\in\\mathbb{N} $"
+            },
+            " with ",
+            {
+              "label": "formula",
+              "bbox": [
+                474.9,
+                671.4,
+                509.4,
+                682.7
+              ],
+              "text": "m≥k",
+              "latex": "$m\\ge k$"
+            },
+            " we have ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                685.8,
+                292.8,
+                698.1
+              ],
+              "text": "ESα(Xm,n)≤ESα(min{X,m})=ESα(X)≤0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X_{m,n})\\le\\mathop{\\rm ES}\\nolimits_\\alpha(\\min\\{X,m\\})=\\mathop{\\rm ES}\\nolimits_\\alpha(X)\\le0$"
+            },
+            " by monotonicity of ",
+            {
+              "label": "formula",
+              "bbox": [
+                397.8,
+                686.5,
+                417.7,
+                698.1
+              ],
+              "text": "ESα",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha$"
+            },
+            ", whence ",
+            {
+              "label": "formula",
+              "bbox": [
+                466.6,
+                685.8,
+                538.9,
+                698.1
+              ],
+              "text": "EQ(Xm,n)≥0",
+              "latex": "$E _Q (X_{m,n})\\ge0$"
+            },
+            " by (a) in Step 2. This yields ",
+            {
+              "label": "formula",
+              "bbox": [
+                189.8,
+                700.3,
+                247.2,
+                712.6
+              ],
+              "text": "EQ(X)≥0",
+              "latex": "$E _Q (X)\\ge0$"
+            },
+            " as well."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            710.2,
+            559.2,
+            741.5
+          ],
+          "content": [
+            "(b) Suppose that ",
+            {
+              "label": "formula",
+              "bbox": [
+                168.2,
+                715.4,
+                233.1,
+                727.0
+              ],
+              "text": "ESα(X)>0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X)>0$"
+            },
+            " and take any ",
+            {
+              "label": "formula",
+              "bbox": [
+                311.0,
+                714.7,
+                394.6,
+                727.0
+              ],
+              "text": "ε∈(0,ESα(X))",
+              "latex": "$\\varepsilon\\in(0,\\mathop{\\rm ES}\\nolimits_\\alpha(X))$"
+            },
+            ". Note that, for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                515.4,
+                714.7,
+                552.1,
+                726.0
+              ],
+              "text": "m∈N",
+              "latex": "$m\\in\\mathbb{N} $"
+            },
+            ", we have ",
+            {
+              "label": "formula",
+              "bbox": [
+                103.5,
+                729.2,
+                245.9,
+                741.5
+              ],
+              "text": "Xm,n+ε↓min{X,m}+ε",
+              "latex": "$X_{m,n}+\\varepsilon\\downarrow\\min\\{X,m\\}+\\varepsilon$"
+            },
+            ", which implies ",
+            {
+              "label": "formula",
+              "bbox": [
+                330.4,
+                729.2,
+                537.8,
+                741.5
+              ],
+              "text": "ESα(Xm,n+ε)→ESα(min{X,m}+ε)",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X_{m,n}+\\varepsilon)\\to\\mathop{\\rm ES}\\nolimits_\\alpha(\\min\\{X,m\\}+\\varepsilon)$"
+            },
+            " by"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            52.3,
+            559.2,
+            112.5
+          ],
+          "content": [
+            "Proposition 1(d). In particular, for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                269.1,
+                56.8,
+                302.6,
+                68.1
+              ],
+              "text": "m∈N",
+              "latex": "$m\\in\\mathbb{N} $"
+            },
+            " with ",
+            {
+              "label": "formula",
+              "bbox": [
+                332.7,
+                56.8,
+                365.0,
+                68.1
+              ],
+              "text": "m≥k",
+              "latex": "$m\\ge k$"
+            },
+            ", we have ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                56.8,
+                555.3,
+                82.6
+              ],
+              "text": "ESα(Xm,n+ε)→ESα(X+ε)>0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X_{m,n}+\\varepsilon)\\to\\mathop{\\rm ES}\\nolimits_\\alpha(X+\\varepsilon)>0$"
+            },
+            " by cash invariance of ",
+            {
+              "label": "formula",
+              "bbox": [
+                213.0,
+                72.0,
+                232.9,
+                83.6
+              ],
+              "text": "ESα",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha$"
+            },
+            ". Hence, we can take ",
+            {
+              "label": "formula",
+              "bbox": [
+                352.4,
+                71.3,
+                402.1,
+                82.6
+              ],
+              "text": "m,n∈N",
+              "latex": "$m,n\\in\\mathbb{N} $"
+            },
+            " large enough to obtain both ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                86.4,
+                158.8,
+                98.0
+              ],
+              "text": "ESα(Xm,n+ε)>0",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha(X_{m,n}+\\varepsilon)>0$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                188.0,
+                85.7,
+                304.6,
+                98.0
+              ],
+              "text": "EP(|X−Xm,n|)<αε",
+              "latex": "$E _P (|X-X_{m,n}|)<\\alpha\\varepsilon$"
+            },
+            ". By (b) in Step 2, we find ",
+            {
+              "label": "formula",
+              "bbox": [
+                457.7,
+                85.7,
+                500.5,
+                98.0
+              ],
+              "text": "Q∈Pα",
+              "latex": "$Q \\in\\mathcal{P} _\\alpha$"
+            },
+            " such that ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                100.9,
+                148.3,
+                112.5
+              ],
+              "text": "EQ(Xm,n+ε)<0",
+              "latex": "$E _Q (X_{m,n}+\\varepsilon)<0$"
+            },
+            ". It remains to observe that"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            130.6,
+            124.4,
+            554.4,
+            151.3
+          ],
+          "latex": "$$E _Q (X) \\le E _Q (|X-X_{m,n}|)+E _Q (X_{m,n}) \\le\\frac{1}{\\alpha}E _P (|X-X_{m,n}|)-\\varepsilon< 0.\\qedhere$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            159.3,
+            497.7,
+            176.1
+          ],
+          "content": [
+            "The preceding result delivers at once the desired representation of Expected Shortfall."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            183.2,
+            476.5,
+            200.2
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                183.2,
+                120.4,
+                200.2
+              ],
+              "content": [
+                "Theorem 3"
+              ]
+            },
+            ". ",
+            {
+              "label": "italic",
+              "bbox": [
+                129.2,
+                183.3,
+                472.9,
+                200.2
+              ],
+              "content": [
+                "Let ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    149.3,
+                    187.8,
+                    197.5,
+                    199.1
+                  ],
+                  "text": "α∈(0,1)",
+                  "latex": "$\\alpha\\in(0,1)$"
+                },
+                ". For every ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    259.5,
+                    186.9,
+                    296.9,
+                    199.1
+                  ],
+                  "text": "X∈L1",
+                  "latex": "$X \\in L^1$"
+                },
+                " the following representation holds"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            238.9,
+            209.2,
+            555.3,
+            234.6
+          ],
+          "latex": "$$\\mathop{\\rm ES}\\nolimits_{\\alpha} (X) = \\sup_{Q \\in\\mathcal{P} _\\alpha} E _Q \\left(-X\\right).$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            243.7,
+            344.7,
+            260.6
+          ],
+          "content": [
+            {
+              "label": "italic",
+              "bbox": [
+                56.7,
+                243.7,
+                285.0,
+                260.6
+              ],
+              "content": [
+                "In particular, ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    129.1,
+                    248.8,
+                    149.0,
+                    260.5
+                  ],
+                  "text": "ESα",
+                  "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha$"
+                },
+                " is subadditive, i.e., for all"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                289.2,
+                247.2,
+                340.6,
+                259.4
+              ],
+              "text": "X,Y∈L1",
+              "latex": "$X,Y\\in L^1$"
+            },
+            ","
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            217.7,
+            274.1,
+            394.3,
+            286.4
+          ],
+          "latex": "$$\\mathop{\\rm ES}\\nolimits_\\alpha(X+Y) \\le\\mathop{\\rm ES}\\nolimits_\\alpha(X)+\\mathop{\\rm ES}\\nolimits_\\alpha(Y).$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            295.5,
+            508.8,
+            312.4
+          ],
+          "content": [
+            {
+              "label": "italic",
+              "bbox": [
+                56.7,
+                295.5,
+                83.9,
+                312.4
+              ],
+              "content": [
+                "Proof"
+              ]
+            },
+            ". Let ",
+            {
+              "label": "formula",
+              "bbox": [
+                113.4,
+                299.1,
+                150.9,
+                311.3
+              ],
+              "text": "X∈L1",
+              "latex": "$X\\in L^1$"
+            },
+            ". For ",
+            {
+              "label": "formula",
+              "bbox": [
+                180.8,
+                300.0,
+                214.3,
+                311.3
+              ],
+              "text": "m∈R",
+              "latex": "$m \\in\\mathbb{R} $"
+            },
+            ", by cash invariance of ",
+            {
+              "label": "formula",
+              "bbox": [
+                332.4,
+                300.7,
+                352.3,
+                312.3
+              ],
+              "text": "ESα",
+              "latex": "$\\mathop{\\rm ES}\\nolimits_\\alpha$"
+            },
+            " and Proposition 2(a) and (b),"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            75.4,
+            325.9,
+            536.6,
+            373.4
+          ],
+          "latex": "$$\\begin{aligned}\\mathop{\\rm ES}\\nolimits_\\alpha(X) \\leq m&\\;\\; \\Rightarrow\\;\\; \\ \\mathop{\\rm ES}\\nolimits_\\alpha(X+m) \\leq0 \\;\\; \\Rightarrow\\;\\; \\inf_{Q \\in\\mathcal{P} _\\alpha}E _Q (X+m)\\ge0 \\;\\; \\Rightarrow\\;\\; \\sup_{Q \\in\\mathcal{P} _\\alpha}E _Q (-X )\\leq m, \\\\ \\mathop{\\rm ES}\\nolimits_\\alpha(X) > m&\\;\\; \\Rightarrow\\;\\; \\ \\mathop{\\rm ES}\\nolimits_\\alpha(X+m) > 0 \\;\\; \\Rightarrow\\;\\; \\inf_{Q \\in\\mathcal{P} _\\alpha}E _Q (X+m) < 0 \\;\\; \\Rightarrow\\;\\; \\sup_{Q \\in\\mathcal{P} _\\alpha}E _Q (-X )>m.\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            381.9,
+            559.2,
+            413.2
+          ],
+          "content": [
+            "Combining the inequalities above yields (2.3). Finally, subadditivity follows directly from the the right-hand side of (2.3) and subadditivity of the supremum."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            432.0,
+            559.2,
+            506.7
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                432.0,
+                116.5,
+                449.1
+              ],
+              "content": [
+                "Remark 4"
+              ]
+            },
+            ". We have opted to divide the proof of Proposition 2 into three steps to enhance versatility. If the interest is only on the dual representation of Expected Shortfall on a finite probability space or on a general probability space for bounded random variables, then one has to read only up to the end of Step 1 or Step 2, respectively. The proof of Theorem 3 is identical in these cases."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            56.7,
+            523.7,
+            406.1,
+            548.2
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                523.7,
+                406.1,
+                548.2
+              ],
+              "content": [
+                "A Some properties of quantile functions"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            556.1,
+            559.2,
+            587.4
+          ],
+          "content": [
+            "Fix a probability space ",
+            {
+              "label": "formula",
+              "bbox": [
+                186.2,
+                560.6,
+                233.2,
+                571.9
+              ],
+              "text": "(Ω,F,P)",
+              "latex": "$(\\Omega,{\\mathcal{F}} ,P )$"
+            },
+            ". For a random variable ",
+            {
+              "label": "formula",
+              "bbox": [
+                372.5,
+                559.7,
+                416.5,
+                571.9
+              ],
+              "text": "X∈L1",
+              "latex": "$X\\in L^1$"
+            },
+            " we define the cumulative probability at ",
+            {
+              "label": "formula",
+              "bbox": [
+                130.9,
+                575.0,
+                160.7,
+                586.3
+              ],
+              "text": "x∈R",
+              "latex": "$x\\in\\mathbb{R} $"
+            },
+            " by ",
+            {
+              "label": "formula",
+              "bbox": [
+                180.9,
+                575.0,
+                282.8,
+                587.3
+              ],
+              "text": "FX(x):=P(X≤x)",
+              "latex": "$F_X(x):=P (X\\le x)$"
+            },
+            " and the upper quantile at level ",
+            {
+              "label": "formula",
+              "bbox": [
+                449.0,
+                575.0,
+                497.2,
+                586.3
+              ],
+              "text": "α∈(0,1)",
+              "latex": "$\\alpha\\in(0,1)$"
+            },
+            " by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            217.7,
+            599.5,
+            394.3,
+            614.4
+          ],
+          "latex": "$$q^+_\\alpha(X) := \\inf\\{x\\in\\mathbb{R} \\,; \\ F_X(x)>\\alpha\\}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            622.4,
+            559.2,
+            668.1
+          ],
+          "content": [
+            "For a sequence ",
+            {
+              "label": "formula",
+              "bbox": [
+                136.9,
+                626.0,
+                190.6,
+                639.2
+              ],
+              "text": "(Xn)⊂L1",
+              "latex": "$(X_n)\\subset L^1$"
+            },
+            " we write ",
+            {
+              "label": "formula",
+              "bbox": [
+                243.1,
+                626.9,
+                281.9,
+                639.2
+              ],
+              "text": "Xn↓X",
+              "latex": "$X_n\\downarrow X$"
+            },
+            " whenever ",
+            {
+              "label": "formula",
+              "bbox": [
+                338.7,
+                626.9,
+                396.8,
+                639.2
+              ],
+              "text": "Xn≥Xn+1",
+              "latex": "$X_n\\ge X_{n+1}$"
+            },
+            " for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                451.0,
+                626.9,
+                482.3,
+                638.2
+              ],
+              "text": "n∈N",
+              "latex": "$n\\in\\mathbb{N} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                509.6,
+                626.9,
+                554.4,
+                639.2
+              ],
+              "text": "Xn→X",
+              "latex": "$X_n\\to X$"
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                642.0,
+                64.2,
+                652.6
+              ],
+              "text": "P",
+              "latex": "$P $"
+            },
+            "-a.s.. Moreover, we set ",
+            {
+              "label": "formula",
+              "bbox": [
+                190.4,
+                640.4,
+                284.8,
+                652.6
+              ],
+              "text": "X+:=max{X,0}",
+              "latex": "$X^+:=\\max\\{X,0\\}$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                313.1,
+                640.0,
+                416.7,
+                652.6
+              ],
+              "text": "X−:=max{−X,0}",
+              "latex": "$X^-:=\\max\\{-X,0\\}$"
+            },
+            ". The next lemma collects some basic properties of quantile functions. We include a proof for completeness."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            675.1,
+            428.0,
+            692.2
+          ],
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                675.1,
+                111.1,
+                692.2
+              ],
+              "content": [
+                "Lemma 5"
+              ]
+            },
+            ". ",
+            {
+              "label": "italic",
+              "bbox": [
+                119.8,
+                675.3,
+                424.5,
+                692.2
+              ],
+              "content": [
+                "For all ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    158.7,
+                    678.9,
+                    196.1,
+                    691.0
+                  ],
+                  "text": "X∈L1",
+                  "latex": "$X\\in L^1$"
+                },
+                " and ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    223.5,
+                    679.8,
+                    271.7,
+                    691.0
+                  ],
+                  "text": "α∈(0,1)",
+                  "latex": "$\\alpha\\in(0,1)$"
+                },
+                " the following statements hold"
+              ]
+            },
+            ":"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            65.6,
+            700.4,
+            270.0,
+            719.6
+          ],
+          "content": [
+            "(a) ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.6,
+                704.0,
+                142.3,
+                718.4
+              ],
+              "text": "q+α(X)∈R",
+              "latex": "$q^+_\\alpha(X)\\in\\mathbb{R} $"
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                146.5,
+                700.4,
+                165.0,
+                717.3
+              ],
+              "content": [
+                "and"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                169.2,
+                701.9,
+                266.5,
+                719.6
+              ],
+              "text": "∫︁10|q+β(X)|dβ<∞",
+              "latex": "$\\int_0^1 |q^+_\\beta(X)| \\,\\mathrm{d} \\beta< \\infty$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            65.0,
+            724.7,
+            359.1,
+            742.6
+          ],
+          "content": [
+            "(b) ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.6,
+                728.3,
+                166.2,
+                742.6
+              ],
+              "text": "q+α(X)≥q+α(Y)",
+              "latex": "$q^+_\\alpha(X)\\ge q^+_\\alpha(Y)$"
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                170.4,
+                724.7,
+                355.5,
+                741.6
+              ],
+              "content": [
+                "for all ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    206.1,
+                    728.3,
+                    257.5,
+                    740.5
+                  ],
+                  "text": "X,Y∈L1",
+                  "latex": "$X,Y\\in L^1$"
+                },
+                " with ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    287.6,
+                    729.2,
+                    321.0,
+                    740.5
+                  ],
+                  "text": "X≥Y",
+                  "latex": "$X\\ge Y$"
+                },
+                " ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    327.8,
+                    729.8,
+                    335.3,
+                    740.5
+                  ],
+                  "text": "P",
+                  "latex": "$P $"
+                },
+                "-a.s"
+              ]
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            66.3,
+            52.3,
+            342.8,
+            70.3
+          ],
+          "content": [
+            "(c) ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.6,
+                55.9,
+                206.2,
+                70.3
+              ],
+              "text": "q+α(X+c)=q+α(X)+c",
+              "latex": "$q^+_\\alpha(X+c)=q^+_\\alpha(X)+c$"
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                210.4,
+                52.4,
+                306.8,
+                69.3
+              ],
+              "content": [
+                "for all ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    246.1,
+                    55.9,
+                    283.5,
+                    68.1
+                  ],
+                  "text": "X∈L1",
+                  "latex": "$X\\in L^1$"
+                },
+                " and"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                310.9,
+                56.8,
+                339.2,
+                68.1
+              ],
+              "text": "c∈R",
+              "latex": "$c\\in\\mathbb{R} $"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            65.0,
+            76.6,
+            347.5,
+            94.6
+          ],
+          "content": [
+            "(d) ",
+            {
+              "label": "formula",
+              "bbox": [
+                86.6,
+                80.2,
+                168.8,
+                94.6
+              ],
+              "text": "q+α(Xn)↓q+α(X)",
+              "latex": "$q^+_\\alpha(X_n)\\downarrow q^+_\\alpha(X)$"
+            },
+            " ",
+            {
+              "label": "italic",
+              "bbox": [
+                173.0,
+                76.6,
+                301.1,
+                93.5
+              ],
+              "content": [
+                "for every ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    222.6,
+                    80.2,
+                    275.2,
+                    93.4
+                  ],
+                  "text": "(Xn)⊂L1",
+                  "latex": "$(X_n)\\subset L^1$"
+                },
+                " with"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                305.3,
+                81.1,
+                343.0,
+                93.4
+              ],
+              "text": "Xn↓X",
+              "latex": "$X_n\\downarrow X$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            66.3,
+            100.9,
+            555.3,
+            119.2
+          ],
+          "content": [
+            "(e) ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.6,
+                100.9,
+                515.3,
+                119.2
+              ],
+              "content": [
+                "There is ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    132.0,
+                    105.4,
+                    161.7,
+                    116.7
+                  ],
+                  "text": "k∈N",
+                  "latex": "$k\\in\\mathbb{N} $"
+                },
+                " such that ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    215.3,
+                    103.9,
+                    342.2,
+                    119.2
+                  ],
+                  "text": "q+β(X)=q+β(min{X,m})",
+                  "latex": "$q^+_\\beta(X)=q^+_\\beta(\\min\\{X,m\\})$"
+                },
+                " for all ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    381.0,
+                    105.4,
+                    430.6,
+                    116.7
+                  ],
+                  "text": "β∈(0,α)",
+                  "latex": "$\\beta\\in(0,\\alpha)$"
+                },
+                " and ",
+                {
+                  "label": "formula",
+                  "bbox": [
+                    456.7,
+                    105.4,
+                    490.2,
+                    116.7
+                  ],
+                  "text": "m∈N",
+                  "latex": "$m\\in\\mathbb{N} $"
+                },
+                " with"
+              ]
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                519.1,
+                105.4,
+                551.3,
+                116.7
+              ],
+              "text": "m≥k",
+              "latex": "$m\\ge k$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            124.9,
+            559.2,
+            156.2
+          ],
+          "content": [
+            {
+              "label": "italic",
+              "bbox": [
+                56.7,
+                124.9,
+                83.9,
+                141.8
+              ],
+              "content": [
+                "Proof"
+              ]
+            },
+            ". We only prove integrability in (a) and the assertions in (d) and (e) as the other statements are straightforward to verify by definition."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            153.8,
+            559.2,
+            185.1
+          ],
+          "content": [
+            "To establish integrability in (a), assume first that ",
+            {
+              "label": "formula",
+              "bbox": [
+                334.1,
+                158.3,
+                367.5,
+                169.6
+              ],
+              "text": "X≥0",
+              "latex": "$X\\ge0$"
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                371.7,
+                159.0,
+                379.2,
+                169.6
+              ],
+              "text": "P",
+              "latex": "$P $"
+            },
+            "-a.s., in which case ",
+            {
+              "label": "formula",
+              "bbox": [
+                482.0,
+                156.8,
+                537.1,
+                172.1
+              ],
+              "text": "q+β(X)≥0",
+              "latex": "$q^+_\\beta(X)\\ge0$"
+            },
+            " for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                87.6,
+                172.8,
+                135.5,
+                184.0
+              ],
+              "text": "β∈(0,1)",
+              "latex": "$\\beta\\in(0,1)$"
+            },
+            ". For all ",
+            {
+              "label": "formula",
+              "bbox": [
+                181.2,
+                172.8,
+                211.1,
+                184.0
+              ],
+              "text": "x∈R",
+              "latex": "$x\\in\\mathbb{R} $"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                237.8,
+                172.8,
+                285.7,
+                184.0
+              ],
+              "text": "β∈(0,1)",
+              "latex": "$\\beta\\in(0,1)$"
+            },
+            " we have"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            182.0,
+            197.2,
+            430.0,
+            212.5
+          ],
+          "latex": "$$q^+_\\beta(X)>x \\ \\implies\\ F_X(x)\\le\\beta\\ \\implies\\ q^+_\\beta(X)\\ge x.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            220.1,
+            267.1,
+            236.9
+          ],
+          "content": [
+            "By Fubini’s theorem, we therefore obtain"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            161.5,
+            247.7,
+            450.5,
+            312.2
+          ],
+          "latex": "$$\\begin{aligned}E (X) &= \\int_0^\\infty(1-F_X(x))\\,\\mathrm{d} x = \\int_0^\\infty\\int_0^1\\mathbbm1 _{[F_X(x),1]}(\\beta)\\,\\mathrm{d} \\beta\\,\\mathrm{d} x \\\\ &= \\int_0^1\\int_0^\\infty\\mathbbm1 _{[0,q^+_\\beta(X)]}(x) \\,\\mathrm{d} x \\,\\mathrm{d} \\beta= \\int_0^1q^+_\\beta(X) \\,\\mathrm{d} \\beta,\\end{aligned}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            319.1,
+            559.2,
+            367.5
+          ],
+          "content": [
+            "proving the desired assertion. For a generic ",
+            {
+              "label": "formula",
+              "bbox": [
+                280.3,
+                322.7,
+                317.8,
+                334.9
+              ],
+              "text": "X∈L1",
+              "latex": "$X\\in L^1$"
+            },
+            " it suffices to observe that, for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                504.1,
+                323.6,
+                552.1,
+                334.9
+              ],
+              "text": "β∈(0,1)",
+              "latex": "$\\beta\\in(0,1)$"
+            },
+            ", we have ",
+            {
+              "label": "formula",
+              "bbox": [
+                101.7,
+                336.5,
+                190.7,
+                351.9
+              ],
+              "text": "q+β(X)=q+β(X+)",
+              "latex": "$q^+_\\beta(X)=q^+_\\beta(X^+)$"
+            },
+            " if ",
+            {
+              "label": "formula",
+              "bbox": [
+                206.1,
+                336.5,
+                261.7,
+                351.9
+              ],
+              "text": "q+β(X)≥0",
+              "latex": "$q^+_\\beta(X)\\ge0$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                289.1,
+                336.5,
+                387.4,
+                351.9
+              ],
+              "text": "q+β(X)=q+β(−X−)",
+              "latex": "$q^+_\\beta(X)=q^+_\\beta(-X^-)$"
+            },
+            " if ",
+            {
+              "label": "formula",
+              "bbox": [
+                402.8,
+                336.5,
+                458.2,
+                351.9
+              ],
+              "text": "q+β(X)<0",
+              "latex": "$q^+_\\beta(X)<0$"
+            },
+            ", whence we derive that ",
+            {
+              "label": "formula",
+              "bbox": [
+                82.1,
+                352.2,
+                300.8,
+                367.5
+              ],
+              "text": "|q+β(X)|=q+β(X+)−q+β(−X−)≤2q+β(|X|)",
+              "latex": "$|q^+_\\beta(X)|=q^+_\\beta(X^+)-q^+_\\beta(-X^-)\\le2q^+_\\beta(|X|)$"
+            },
+            " by (b)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            363.6,
+            559.2,
+            439.4
+          ],
+          "content": [
+            "To prove (d), take a sequence ",
+            {
+              "label": "formula",
+              "bbox": [
+                241.9,
+                367.2,
+                301.1,
+                380.4
+              ],
+              "text": "(Xn)⊂L1",
+              "latex": "$(X_n)\\subset L^1$"
+            },
+            " such that ",
+            {
+              "label": "formula",
+              "bbox": [
+                363.0,
+                368.1,
+                407.3,
+                380.4
+              ],
+              "text": "Xn↓X",
+              "latex": "$X_n\\downarrow X$"
+            },
+            " but assume that ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                367.2,
+                555.3,
+                396.0
+              ],
+              "text": "q+α(X)<infn∈Nq+α(Xn)",
+              "latex": "$q^+_\\alpha(X)<\\inf_{n\\in\\mathbb{N} }q^+_\\alpha(X_n)$"
+            },
+            ". Being increasing, ",
+            {
+              "label": "formula",
+              "bbox": [
+                232.0,
+                383.3,
+                246.5,
+                394.9
+              ],
+              "text": "FX",
+              "latex": "$F_X$"
+            },
+            " has at most countably many discontinuity points. Hence, we find a continuity point ",
+            {
+              "label": "formula",
+              "bbox": [
+                199.1,
+                397.0,
+                233.2,
+                408.3
+              ],
+              "text": "x∈R",
+              "latex": "$x\\in\\mathbb{R} $"
+            },
+            " for ",
+            {
+              "label": "formula",
+              "bbox": [
+                257.4,
+                397.7,
+                271.9,
+                409.3
+              ],
+              "text": "FX",
+              "latex": "$F_X$"
+            },
+            " such that ",
+            {
+              "label": "formula",
+              "bbox": [
+                332.4,
+                396.1,
+                481.7,
+                410.5
+              ],
+              "text": "q+α(X)<x<infn∈Nq+α(Xn)",
+              "latex": "$q^+_\\alpha(X)<x<\\inf_{n\\in\\mathbb{N} }q^+_\\alpha(X_n)$"
+            },
+            ". As a result, ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                411.5,
+                164.0,
+                424.4
+              ],
+              "text": "FXn(x)≤α<FX(x)",
+              "latex": "$F_{X_n}(x)\\le\\alpha<F_X(x)$"
+            },
+            " for every ",
+            {
+              "label": "formula",
+              "bbox": [
+                217.0,
+                411.5,
+                247.6,
+                422.8
+              ],
+              "text": "n∈N",
+              "latex": "$n\\in\\mathbb{N} $"
+            },
+            " but ",
+            {
+              "label": "formula",
+              "bbox": [
+                273.2,
+                411.5,
+                359.5,
+                424.4
+              ],
+              "text": "FXn(x)→FX(x)",
+              "latex": "$F_{X_n}(x)\\to F_X(x)$"
+            },
+            " by convergence in distribution, which is implied by almost-sure convergence. This is impossible and yields ",
+            {
+              "label": "formula",
+              "bbox": [
+                409.3,
+                425.0,
+                491.6,
+                439.4
+              ],
+              "text": "q+α(Xn)↓q+α(X)",
+              "latex": "$q^+_\\alpha(X_n)\\downarrow q^+_\\alpha(X)$"
+            },
+            " by (b)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.7,
+            435.9,
+            559.2,
+            530.0
+          ],
+          "content": [
+            "Finally, to prove (e), take ",
+            {
+              "label": "formula",
+              "bbox": [
+                213.5,
+                440.4,
+                265.1,
+                451.7
+              ],
+              "text": "γ∈(α,1)",
+              "latex": "$\\gamma\\in(\\alpha,1)$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                293.3,
+                440.4,
+                325.5,
+                451.7
+              ],
+              "text": "k∈N",
+              "latex": "$k\\in\\mathbb{N} $"
+            },
+            " such that ",
+            {
+              "label": "formula",
+              "bbox": [
+                383.4,
+                439.5,
+                491.4,
+                453.8
+              ],
+              "text": "k>q+γ(X)>q+α(X)",
+              "latex": "$k>q^+_\\gamma(X)>q^+_\\alpha(X)$"
+            },
+            ". By (b), to conclude the proof, it suffices to show that, for all ",
+            {
+              "label": "formula",
+              "bbox": [
+                323.6,
+                454.8,
+                375.5,
+                466.1
+              ],
+              "text": "β∈(0,α)",
+              "latex": "$\\beta\\in(0,\\alpha)$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                403.5,
+                454.8,
+                439.4,
+                466.1
+              ],
+              "text": "m∈N",
+              "latex": "$m\\in\\mathbb{N} $"
+            },
+            " with ",
+            {
+              "label": "formula",
+              "bbox": [
+                471.3,
+                454.8,
+                505.9,
+                466.1
+              ],
+              "text": "m≥k",
+              "latex": "$m\\ge k$"
+            },
+            ", we have ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                467.7,
+                184.3,
+                483.1
+              ],
+              "text": "q+β(X)≤q+β(min{X,m})",
+              "latex": "$q^+_\\beta(X)\\le q^+_\\beta(\\min\\{X,m\\})$"
+            },
+            ". To this effect, take an arbitrary ",
+            {
+              "label": "formula",
+              "bbox": [
+                359.7,
+                469.3,
+                390.1,
+                480.5
+              ],
+              "text": "x∈R",
+              "latex": "$x\\in\\mathbb{R} $"
+            },
+            " such that ",
+            {
+              "label": "formula",
+              "bbox": [
+                446.2,
+                469.9,
+                532.4,
+                481.6
+              ],
+              "text": "Fmin{X,m}(x)>β",
+              "latex": "$F_{\\min\\{X,m\\}}(x)>\\beta$"
+            },
+            ". As ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                483.4,
+                236.4,
+                498.7
+              ],
+              "text": "q+β(min{X,m})≤q+β(X)<q+γ(X)",
+              "latex": "$q^+_\\beta(\\min\\{X,m\\})\\le q^+_\\beta(X)<q^+_\\gamma(X)$"
+            },
+            " again by (b), we may assume without loss of generality that ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.7,
+                499.6,
+                111.6,
+                514.0
+              ],
+              "text": "x<q+γ(X)",
+              "latex": "$x<q^+_\\gamma(X)$"
+            },
+            ". It is then easy to see that ",
+            {
+              "label": "formula",
+              "bbox": [
+                254.7,
+                501.2,
+                387.6,
+                512.9
+              ],
+              "text": "FX(x)=Fmin{X,m}(x)>β",
+              "latex": "$F_X(x)=F_{\\min\\{X,m\\}}(x)>\\beta$"
+            },
+            ", implying that ",
+            {
+              "label": "formula",
+              "bbox": [
+                469.0,
+                499.0,
+                524.1,
+                514.4
+              ],
+              "text": "q+β(X)≤x",
+              "latex": "$q^+_\\beta(X)\\le x$"
+            },
+            ". This yields ",
+            {
+              "label": "formula",
+              "bbox": [
+                89.6,
+                514.7,
+                216.8,
+                530.0
+              ],
+              "text": "q+β(X)≤q+β(min{X,m})",
+              "latex": "$q^+_\\beta(X)\\le q^+_\\beta(\\min\\{X,m\\})$"
+            },
+            " as desired."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            56.7,
+            545.5,
+            147.3,
+            570.0
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                56.7,
+                545.5,
+                147.3,
+                570.0
+              ],
+              "content": [
+                "References"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            578.1,
+            495.0,
+            593.6
+          ],
+          "content": [
+            "[1] Acerbi, C., and B. Szekely (2014), Back-testing expected shortfall. ",
+            {
+              "label": "italic",
+              "bbox": [
+                407.2,
+                578.2,
+                427.7,
+                593.6
+              ],
+              "content": [
+                "Risk"
+              ]
+            },
+            " 27(11):76–81."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            601.5,
+            559.2,
+            630.5
+          ],
+          "content": [
+            "[2] Acerbi, C., and D. Tasche (2002), On the coherence of expected shortfall. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                601.5,
+                555.3,
+                630.5
+              ],
+              "content": [
+                "Journal of Banking & Finance"
+              ]
+            },
+            " 26(7):1487–1503."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            638.4,
+            558.9,
+            667.4
+          ],
+          "content": [
+            "[3] Arduca, M., and C. Munari (2023), Fundamental theorem of asset pricing with acceptable risk in markets with frictions. ",
+            {
+              "label": "italic",
+              "bbox": [
+                198.1,
+                652.0,
+                312.9,
+                667.4
+              ],
+              "content": [
+                "Finance and Stochastics"
+              ]
+            },
+            ", to appear."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            675.4,
+            551.4,
+            704.4
+          ],
+          "content": [
+            "[4] Artzner, P., F. Delbaen, F., J.M. Eber, and D. Heath (1999), Coherent measures of risk. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                675.4,
+                551.4,
+                704.4
+              ],
+              "content": [
+                "Mathematical Finance"
+              ]
+            },
+            " 9(3):203–228."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            712.3,
+            559.2,
+            741.3
+          ],
+          "content": [
+            "[5] Barrieu, P., and G. Scandolo (2015), Assessing financial model risk. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                712.3,
+                555.3,
+                741.3
+              ],
+              "content": [
+                "European Journal of Operational Research"
+              ]
+            },
+            " 242(2):546–556."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            53.5,
+            558.9,
+            82.8
+          ],
+          "content": [
+            "[6] Basel Committee on Banking Supervision (1996), Amendment to the capital accord to incorporate market risks, https://www.bis.org/publ/bcbs24.htm."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            90.1,
+            555.3,
+            119.4
+          ],
+          "content": [
+            "[7] Basel Committee on Banking Supervision (2012), Fundamental review of the trading book, https://www.bis.org/publ/bcbs219.htm."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            126.7,
+            555.3,
+            156.0
+          ],
+          "content": [
+            "[8] Basel Committee on Banking Supervision (2023), Risk-based capital requirements, https://www.bis.org/basel_framework/chapter/RBC/20.htm"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            69.3,
+            163.3,
+            558.9,
+            192.3
+          ],
+          "content": [
+            "[9] Bertsimas, D., Lauprete, G.J., and A. Samarov (2004), Shortfall as a risk measure: properties, optimization and applications. ",
+            {
+              "label": "italic",
+              "bbox": [
+                235.3,
+                176.9,
+                446.3,
+                192.3
+              ],
+              "content": [
+                "Journal of Economic Dynamics and Control"
+              ]
+            },
+            " 28:1353–1381."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            199.9,
+            551.7,
+            228.9
+          ],
+          "content": [
+            "[10] Bignozzi, V., Burzoni, M., and C. Munari (2020). Risk measures based on benchmark loss distributions. ",
+            {
+              "label": "italic",
+              "bbox": [
+                128.6,
+                213.5,
+                273.1,
+                228.9
+              ],
+              "content": [
+                "Journal of Risk and Insurance"
+              ]
+            },
+            " 87(2):437–475."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            236.5,
+            559.2,
+            265.5
+          ],
+          "content": [
+            "[11] Burzoni, M., Munari, C., and R. Wang (2022), Adjusted Expected Shortfall. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                236.5,
+                555.3,
+                265.5
+              ],
+              "content": [
+                "Journal of Banking & Finance"
+              ]
+            },
+            " 134:106297."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            273.1,
+            559.2,
+            302.1
+          ],
+          "content": [
+            "[12] Cherny, A. (2008), Pricing with coherent risk. ",
+            {
+              "label": "italic",
+              "bbox": [
+                336.2,
+                273.1,
+                555.3,
+                288.6
+              ],
+              "content": [
+                "Theory of Probability and Its Applications"
+              ]
+            },
+            " 52(3):389–415."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            309.7,
+            551.7,
+            338.7
+          ],
+          "content": [
+            "[13] Cont, R., Deguest, R., and G. Scandolo (2010), Robustness and sensitivity analysis of risk measurement procedures. ",
+            {
+              "label": "italic",
+              "bbox": [
+                191.8,
+                323.3,
+                292.6,
+                338.7
+              ],
+              "content": [
+                "Quantitative Finance"
+              ]
+            },
+            " 10(6):593–606."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            346.3,
+            558.9,
+            375.3
+          ],
+          "content": [
+            "[14] Delbaen, F. (2002). Coherent risk measures on general probability spaces. In: Sandmann, K., Schönbucher, P.J. (eds) Advances in Finance and Stochastics 1–37. Springer."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            382.9,
+            558.9,
+            411.9
+          ],
+          "content": [
+            "[15] Embrechts, P., and R. Wang (2015), Seven proofs for the subadditivity of Expected Shortfall. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                396.5,
+                189.0,
+                411.9
+              ],
+              "content": [
+                "Dependence Modeling"
+              ]
+            },
+            " 3(1):126–140."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            419.5,
+            555.3,
+            448.8
+          ],
+          "content": [
+            "[16] European Parliament (2009), Directive 2009/138/EC, https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=celex\\%3A32009L0138."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            456.1,
+            555.3,
+            485.4
+          ],
+          "content": [
+            "[17] Federal Office of Private Insurance (2006), Technical Document on the Swiss Solvency Test, https://www.finma.ch/FinmaArchiv/bpv/e/themen/00506/00553/00735/index.html?lang=en."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            492.7,
+            558.9,
+            521.7
+          ],
+          "content": [
+            "[18] Föllmer, H., and A. Schied (2002), ",
+            {
+              "label": "italic",
+              "bbox": [
+                264.5,
+                492.7,
+                533.3,
+                508.2
+              ],
+              "content": [
+                "Stochastic Finance: An Introduction in Discrete Time"
+              ]
+            },
+            ". 1st edition, De Gruyter."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            529.3,
+            558.9,
+            558.3
+          ],
+          "content": [
+            "[19] Herdegen, M., and N. Khan (2022). Mean-portfolio selection and ",
+            {
+              "label": "formula",
+              "bbox": [
+                416.2,
+                534.0,
+                421.9,
+                543.7
+              ],
+              "text": "ρ",
+              "latex": "$\\rho$"
+            },
+            "-arbitrage for coherent risk measures. ",
+            {
+              "label": "italic",
+              "bbox": [
+                136.6,
+                542.9,
+                242.1,
+                558.3
+              ],
+              "content": [
+                "Mathematical Finance"
+              ]
+            },
+            " 32(1):226–272."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            565.9,
+            555.3,
+            595.2
+          ],
+          "content": [
+            "[20] J.P. Morgan/Reuters, RiskMetrics – Technical Document (1996), 4th ed, https://www.msci.com/documents/10199/5915b101-4206-4ba0-aee2-3449d5c7e95a."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            602.5,
+            558.9,
+            631.5
+          ],
+          "content": [
+            "[21] Koch-Medina, P., and C. Munari (2016), Unexpected shortfalls of expected shortfall: Extreme default profiles and regulatory arbitrage. ",
+            {
+              "label": "italic",
+              "bbox": [
+                284.6,
+                616.1,
+                430.4,
+                631.5
+              ],
+              "content": [
+                "Journal of Banking & Finance"
+              ]
+            },
+            " 62:141–151."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            639.1,
+            555.3,
+            668.1
+          ],
+          "content": [
+            "[22] Krätschmer, V., Schied, A., and H. Zähle (2014). Comparative and qualitative robustness for law-invariant risk measures. ",
+            {
+              "label": "italic",
+              "bbox": [
+                203.4,
+                652.7,
+                318.1,
+                668.1
+              ],
+              "content": [
+                "Finance and Stochastics"
+              ]
+            },
+            " 18:271–295."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            675.7,
+            558.9,
+            704.7
+          ],
+          "content": [
+            "[23] Kusuoka, S. (2001). On law invariant coherent risk measures. In: Kusuoka, S., Maruyama, T. (eds) Advances in Mathematical Economics 3:83–95. Springer."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            712.3,
+            558.9,
+            741.3
+          ],
+          "content": [
+            "[24] Madan, D., and A. Cherny (2010). Markets as a counterparty: an introduction to conic finance. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                725.9,
+                360.1,
+                741.3
+              ],
+              "content": [
+                "International Journal of Theoretical and Applied Finance"
+              ]
+            },
+            " 13(08):1149–1177."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            53.5,
+            559.2,
+            82.5
+          ],
+          "content": [
+            "[25] Mao, T., and R. Wang (2020), Risk aversion in regulatory capital principles. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                53.5,
+                555.3,
+                82.5
+              ],
+              "content": [
+                "SIAM Journal on Financial Mathematics"
+              ]
+            },
+            " 11(1):169–200."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            90.6,
+            558.9,
+            119.6
+          ],
+          "content": [
+            "[26] Munari, C., Weber, S., and L. Wilhelmy (2022), Capital requirements and claims recovery: A new perspective on solvency regulation. ",
+            {
+              "label": "italic",
+              "bbox": [
+                256.9,
+                104.2,
+                401.4,
+                119.6
+              ],
+              "content": [
+                "Journal of Risk and Insurance"
+              ]
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            127.6,
+            551.4,
+            156.6
+          ],
+          "content": [
+            "[27] Pflug, G.Ch. (2000), Some remarks on the value-at-risk and the conditional value-at-risk. In: ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                127.7,
+                551.4,
+                156.6
+              ],
+              "content": [
+                "Probabilistic constrained optimization: Methodology and applications"
+              ]
+            },
+            ", 272–281. Springer."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            164.7,
+            554.3,
+            180.2
+          ],
+          "content": [
+            "[28] Pflug, G.Ch., and W. Römisch (2007), ",
+            {
+              "label": "italic",
+              "bbox": [
+                273.9,
+                164.7,
+                469.1,
+                180.2
+              ],
+              "content": [
+                "Modeling, Measuring and Managing Risk"
+              ]
+            },
+            ". World Scientific."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            188.2,
+            551.4,
+            217.2
+          ],
+          "content": [
+            "[29] Pflug, G.Ch., and A. Ruszczyński (2005), Measuring risk for income streams. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                188.2,
+                551.4,
+                217.2
+              ],
+              "content": [
+                "Computational Optimization and Applications"
+              ]
+            },
+            " 32:161–178."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            225.3,
+            421.0,
+            240.7
+          ],
+          "content": [
+            "[30] Rockafellar, R.T. (1974), ",
+            {
+              "label": "italic",
+              "bbox": [
+                209.5,
+                225.3,
+                383.1,
+                240.7
+              ],
+              "content": [
+                "Conjugate Duality and Optimization"
+              ]
+            },
+            ". SIAM."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            248.8,
+            559.2,
+            277.8
+          ],
+          "content": [
+            "[31] Rockafellar, R.T., and S. Uryasev (2000), Optimization of conditional value-at-risk. ",
+            {
+              "label": "italic",
+              "bbox": [
+                483.2,
+                248.8,
+                555.3,
+                264.2
+              ],
+              "content": [
+                "Journal of Risk"
+              ]
+            },
+            " 2:21–42."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            285.8,
+            558.9,
+            314.9
+          ],
+          "content": [
+            "[32] Rockafellar, R.T., and S. Uryasev (2002), Conditional value-at-risk for general loss distributions. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                299.4,
+                232.6,
+                314.9
+              ],
+              "content": [
+                "Journal of Banking & Finance"
+              ]
+            },
+            " 26(7):1443–1471."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            322.9,
+            551.4,
+            351.9
+          ],
+          "content": [
+            "[33] Ruszczyński, A., and A. Shapiro (2006), Optimization of risk measures. In: ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                322.9,
+                551.4,
+                351.9
+              ],
+              "content": [
+                "Probabilistic and randomized methods for design under uncertainty"
+              ]
+            },
+            ", 119–157. Springer."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            360.0,
+            559.2,
+            389.0
+          ],
+          "content": [
+            "[34] Wang, R., and R. Zitikis (2021), An axiomatic foundation for the Expected Shortfall. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                360.0,
+                555.3,
+                389.0
+              ],
+              "content": [
+                "Management Science"
+              ]
+            },
+            " 67(3):1413–1429."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            397.0,
+            559.2,
+            426.0
+          ],
+          "content": [
+            "[35] Weber, S. (2018), Solvency II, or how to sweep the downside risk under the carpet. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                397.1,
+                555.3,
+                426.0
+              ],
+              "content": [
+                "Insurance: Mathematics and Economics"
+              ]
+            },
+            " 82:191–200."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            434.1,
+            558.9,
+            463.1
+          ],
+          "content": [
+            "[36] Yamai, Y., and T. Yoshiba (2005), Value-at-risk versus expected shortfall: A practical perspective. ",
+            {
+              "label": "italic",
+              "bbox": [
+                86.7,
+                447.7,
+                232.6,
+                463.1
+              ],
+              "content": [
+                "Journal of Banking & Finance"
+              ]
+            },
+            " 29(4):997–1015."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            471.2,
+            475.9,
+            486.6
+          ],
+          "content": [
+            "[37] Zălinescu, C. (2002), ",
+            {
+              "label": "italic",
+              "bbox": [
+                189.2,
+                471.2,
+                390.7,
+                486.6
+              ],
+              "content": [
+                "Convex Analysis in General Vector Spaces"
+              ]
+            },
+            ". World Scientific."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            63.8,
+            494.7,
+            492.1,
+            510.1
+          ],
+          "content": [
+            "[38] Ziegel, J.F. (2016), Coherence and elicitability. ",
+            {
+              "label": "italic",
+              "bbox": [
+                313.8,
+                494.7,
+                419.3,
+                510.1
+              ],
+              "content": [
+                "Mathematical Finance"
+              ]
+            },
+            " 26(4):901–918."
+          ]
+        }
+      ]
+    }
+  ]
+}

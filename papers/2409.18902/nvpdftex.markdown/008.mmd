@@ -1,0 +1,29 @@
+8 TAMÁS KÁLMÁN AND LILLA TÓTHMÉRÉSZ
+
+\(\sum_{e\in C-T_2}\chi_{\overrightarrow{C}(T_2,e)}\), which is a positive linear combination of signed circuits in \(\sigma\), contradicting the assumption that \(\sigma\) is acyclic.
+
+Now it is enough to show that \(\tilde{\mathcal{Q}}_D\subseteq\bigcup\{\tilde{\mathcal{Q}}_T|T\in\mathrm{tree}(D,\sigma)\}\).
+
+Let **p** be an arbitrary point in \(\tilde{\mathcal{Q}}_D\). By Caratheodory’s theorem, we can choose |_V_| affine independent generators such that **p** is in their convex hull. If 0 is one of these vectors, then we have \(\mathbf{p}\in\tilde{\mathcal{Q}}_T\) for some spanning tree _T_ (not necessarily in \(\mathrm{tree}(D,\sigma)\)).
+
+If 0 is not one of the vectors, then we have \(\mathbf{p}\in\mathcal{Q}_S\) for some _S_ where \(S\subset D\) contains a cycle _C_. Suppose that \(\mathbf{p}=\sum_{e\in S}\lambda_e\mathbf{x}_e\). We have \(|\sigma(C)^+|\ge|\sigma(C)^-|\). Hence we can take \(\mathbf{p}=\sum_{e\in S-C}\lambda_e\mathbf{x}_e+\sum_{e\in\sigma(C)^+}(\lambda_e-\varepsilon)\mathbf{x}_e+\sum_{e\in\sigma(C)^-}(\lambda_e+\varepsilon)\mathbf{x}_e\), where \(\varepsilon=\mathrm{argmin}\{\lambda_e|e\in\sigma(C)^+\}\). Then, this is a nonnegative linear combination, where the coefficient of one edge of _S_ became 0, and where the sum of the coefficients is \(1-(|\sigma(C)^+|-|\sigma(C)^-|)\varepsilon\le 1\), hence we can add 0 with a nonnegative coefficient to make it a convex combination. We have thus found a spanning tree \(T\subset S\) such that \(\mathbf{p}\in\tilde{\mathcal{Q}}_T\).
+
+Now we have to deal with the case if \(T\notin\mathrm{tree}(D,\sigma)\). That means that for some \(f\notin T\), \(f\in\sigma(C(T,f))^-\). Let again \(\mathbf{p}=\sum_{e\in T}\lambda_e\mathbf{x}_e+\lambda_0\cdot\mathbf{0}\). We employ the same trick as before, that is, let \(\lambda_f=0\), and take the combination
+
+\(\mathbf{p}=\sum_{e\in T-C(T,f)}\lambda_e\mathbf{x}_e+\sum_{e\in\sigma(C(T,f))^+}(\lambda_e-\varepsilon)\mathbf{x}_\mathbf{e}+\sum_{e\in\sigma(C(T,f))^-}(\lambda_e+\varepsilon)\mathbf{x}_\mathbf{e}\)<br>
+\(+(\lambda_0+(|\sigma(C(T,f))^+|-|\sigma(C(T,f))^-|)\varepsilon)\cdot\mathbf{0},\)
+
+where \(\varepsilon=\mathrm{argmin}\{\lambda_e|e\in\sigma(C(T,f))^+\}\). Since \(\sigma\) is long arc positive, \(|\sigma(C(T,f))^+|-|\sigma(C(T,f))^-|\ge 0\), thus, the new combination is again a convex combination. As \(f\in\sigma(C(T,f))^-\) by assumption, the coefficient of some \(g\in\sigma(C(T,f))^+\) is 0 in the new convex combination, while the coefficient of _f_ might become positive. Hence we can take \(T'=T-g+f\). Now let us show that in a well-defined sense, we improved our solution.
+
+Since \(\sigma\) is acyclic, by Proposition 4.2, there exists a weight function _w_ such that \(\sigma=\mathrm{cir}^w\). Let \(\mathrm{value}(T,p)=\sum_{e\in E}\lambda_ew(e)\). Then
+
+\(\mathrm{value}(T',p)=\mathrm{value}(T,p)-\varepsilon\cdot[w(\sigma(C(T,f))^+)-w(\sigma(C(T,f))^-)]\)<br>
+\(<\mathrm{value}(T,p),\)
+
+where \(w(\sigma(C(T,f))^+)-w(\sigma(C(T,f))^-)>0\) follows from the definition of \(\mathrm{cir}^w=\sigma\). This means that if there is any \(f\notin T\) such that \(f\in\sigma(C(T,f))^-\), then we can get another tree \(T'\) such that \(\mathbf{p}\in\tilde{\mathcal{Q}}_{T^\prime}\) and \(\mathrm{value}(T',p)<\mathrm{value}(T,p)\). As there are finitely many trees, we cannot continue this indefinitely, which means that there is a tree _T_ such that \(T\in\mathrm{tree}(D,\sigma)\) and \(\mathbf{p}\in\tilde{\mathcal{Q}}_T\). □
+
+We note that one could also deduce the previous result from the flat case (discussed in [12]) by embedding each generator of the extended root polytope to one higher dimension, with last coordinate equal to 1, and setting the weight of 0 to be a negative number with absolute value an order of magnitude larger than the other vectors.
+
+## 5. Proof of Theorem 1.2
+
+Now we are ready to prove our main theorem.

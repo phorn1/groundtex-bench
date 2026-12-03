@@ -1,0 +1,86 @@
+{
+  "markdown": "out/papers/2312.02305/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 0,
+    "wrong_text": 3,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author names have garbled accents and spacing: 'V´ ıctor' and 'Andr´ es' instead of 'Víctor' and 'Andrés'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The author names are merged into the title heading, so the H1 contains the title and the authors together instead of the authors being a separate block."
+        }
+      ],
+      "analysis": "The abstract and introduction text match the page. The differences are in the title and author block. The accents in the author names are garbled: 'V´ ıctor' and 'Andr´ es' appear with stray spacing and detached accent marks, where the page shows 'Víctor' and 'Andrés'. The authors line is also merged into the title heading, so it is marked up as part of the H1 instead of a separate author block. The section number '1' is missing from the 'Introduction' heading, but this is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The accented characters in the ethics committee name are garbled and split. The page reads \"Comité de Ética\", but the extraction has \"Comit´ e de  ´ Etica\", with detached accent marks and extra whitespace."
+        }
+      ],
+      "analysis": "The extraction covers the figure caption, the Methods, Subjects and Experiments headings, and all the paragraph text in the right order. The section numbers (2, 2.1, 2.2) are dropped, which is acceptable. The one real defect is the accent rendering in the ethics committee name. The page shows \"Comité de Ética\", and the extraction has the garbled \"Comit´ e de  ´ Etica\" with stray spacing and detached accents. The \"_ c1_\" and \"_ c2_\" emphasis markup also has a stray space, but this is minor. The remaining text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section numbers are missing from the headings: '2.3 Analysis' is extracted as 'Analysis' and '3 Results' as 'Results'."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and reading order. The caption, the Analysis section and the Results section are all present. The section headings lose their numbers: '2.3 Analysis' appears as 'Analysis' and '3 Results' appears as 'Results'. The empty '()' citation is on the page itself. The caption's italic and roman mix is rendered in a slightly odd way, but this is only a notation difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction contains the Figure 3 caption and the paragraph below it, both in the correct order, with the text matching the page. The caption's italic and bold formatting is reasonable. The page says the dotted line is the stimulus onset and the dash-dot line is the zero line. The caption itself says \"dotted horizontal\" for zero and \"dashed\" for onset, and the extraction copies that, so it is faithful. The figure content is a graphic and may be omitted. The page number is optional. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section number '4' is missing from the heading; the page shows '4 Discussion'."
+        }
+      ],
+      "analysis": "The caption and the Discussion paragraph match the page text. The only differences are small. The section heading on the page is '4 Discussion', but the extraction has '## Discussion' with no section number. The caption markup has stray underscores and spacing (e.g. '_ Each_ _panel'), which are formatting artifacts only. The figure graphics are omitted, which is allowed. Reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 5,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

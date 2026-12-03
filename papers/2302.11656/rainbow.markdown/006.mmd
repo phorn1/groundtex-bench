@@ -1,0 +1,37 @@
+, we can write model in (5), exploiting conditioning on 
+
+in (9) 
+
+**2.3** 
+
+clusters are defined by heterogeneous responses to the treatment level \(t\). Assuming \(\mathds{P}\{S_{i}^{(t)}=l\}=\omega_{l}^{(t)}({x}_{i})\)\(S_{i}^{(t)}\), as 
+
+{Yi|xi,t,ψ(t),Si(t)=l}∼𝒦(⋅∣ψl(t)),ψl(t)∼G0(t).  
+
+where \(\psi^{(t)}\)represents the infinite sequence \(\{\psi_{l}^{(t)}\}_{l\geq 1}\), for \(t=\{0,1\}\). 
+
+Among the plethora of dependent nonparametric processes (see the recent review by Quintana et al., 2022, for a detailed description), we focused on the Dependent Probit Stick-Breaking (DPSB) process for its success in applications, good theoretical properties, and ease of computation (Rodriguez and Dunson, 2011). Consistently with this, we specify: 
+
+\[V_{l}^{(t)}(x_{i})=\Phi(\alpha_{l}^{(t)}(x_{i})),\quad\alpha_{l} ^{(t)}(x_{i})\sim\mathcal{N}(\beta_{0l}^{(t)}+x_{i}^{T}\beta_{l}^{(t)},1),\] (8)  
+
+where \(\Phi(\cdot)\) is the Probit function and \(\{\alpha_{l}^{(t)}(x_{i})\}_{l\geq 1}\) has Gaussian distributions with mean a linear combination of the \(p\) covariates \(x_{i}\). 
+
+As commonly done, we assume the kernel \(\mathcal{K}\) to be a Gaussian, so that model (5)–(6) specifies to 
+
+\[\{Y_{i}|{x}_{i},t,S_{i}^{(t)}=l,\eta^{(t)},\sigma^{(t)}\}\sim \mathcal{N}(\eta^{(t)}_{l},\sigma^{2(t)}_{l}).\] (9)  
+
+where \(\eta^{(t)}\)and \(\sigma^{(t)}\)represent the infinite sequences \(\{\eta_{l}^{(t)}\}_{l\geq 1}\) and \(\{\sigma_{l}^{(t)}\}_{l\geq 1}\), respectively. 
+
+Prior elicitation is completed by assuming for the regression parameters in (8) the conjugate priors \[\beta_{ql}^{(t)}\sim\mathcal{N}(\mu_{\beta},\sigma^{2}_{\beta}),\]  for \(t=0,1\), \(l\geq 1\),and \(q=0,1,\dots,p\) and for the parameters \(\eta_{l}^{(t)}\)and \(\sigma_{l}^{(t)}\)
+
+\[\eta_{l}^{(t)}\stackrel{{ iid}}{{\sim}}\mathcal{N}(\mu_{\eta}, \sigma_{\eta}^{2}),\mbox{ and }\sigma_{l}^{(t)}\stackrel{{ iid}}{{ \sim}}\mbox{InvGamma}(\gamma_{1},\gamma_{2}).\]  where InvGamma( \(\gamma_{1},\gamma_{2}\)) represents the inverse-gamma distribution with shape parameter \(\gamma_{1}\in\mathbb{R}^{+}\)and scale parameter \(\gamma_{2}\in\mathbb{R}^{+}\), and mean equal to \(\frac{\gamma_{2}}{\gamma_{1}-1}\)and variance \(\frac{\gamma_{2}^{2}}{(\gamma_{1}-1)^{2}(\gamma_{1}-2)}\). 
+
+Sampling from the posterior distribution is straightforward via Gibbs sampling. Details are reported in the Supplementary Material. 
+
+### Groups Identification and Causal Effects Estimation 
+
+One of the advantages of BNP mixtures is their ability to cluster the observations. Consistently with our goal of defining heterogeneous causal effects, herein we discuss how to estimate mutually exclusive _ groups_  of observations, each characterized by different GATEs. 
+
+Consistently with the BNP literature, we call _ clusters_  the sets defining the estimated partition for each treatment level \(t\in\{0,1\}\). We then combine these clusters to estimate the _ groups_  into which the observations are divided, and for each group, we calculate a different GATE. Note that we use the term _ cluster_  differently from _ group_ . The former refers to the sets defined for a specific \(t\)as a byproduct of the infinite mixture model specification obtained through Wade and Ghahramani (2018) procedure, while the latter refers to the final groups for which we computed different GATE. 
+
+The model specification introduced in the previous section allows us to define a group of observation based on the Cartesian product of the latent categorical variables \(\{S_{i}^{(0)},S_{i}^{(1)}\}\), for each unit \(i=1,\dots,n\). Under our fully Bayesian approach \(S_{i}=\{S_{i}^{(0)},S_{i}^{(1)}\}\) are couples of random variables 

@@ -1,0 +1,272 @@
+{
+  "markdown": "out/papers/2406.19996/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 17,
+    "spurious_content": 1,
+    "wrong_text": 9,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The abstract is split in two by a duplicated 'Abstract' heading placed after 'Here'. The page has only one Abstract heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The abstract is missing the text 'we address this challenge for a well-known algorithm for linear systems of equations, originally proposed by Harrow,'. The sentence is truncated after 'Here' and resumes mid-sentence at 'Hassidim and Lloyd (HHL)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The author names and affiliation lines are merged into one run-on block. The superscripts are rendered as odd italic markup such as '_1∗_' and '¹', and the affiliation line breaks are lost."
+        }
+      ],
+      "analysis": "The title, authors and introduction match the page. The abstract is damaged. The extraction ends the first abstract block at 'Here', adds a second '##### Abstract' heading, and resumes at 'Hassidim and Lloyd (HHL)...'. The page has one abstract with one heading. The text 'we address this challenge for a well-known algorithm for linear systems of equations, originally proposed by Harrow,' is missing. The author and affiliation lines are run together with odd italic markup on the superscripts, which is minor. The '@twocolumnfalse' artifacts are omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The third paragraph is truncated after 'In doing so we best'. The remaining text is missing: 'leverage the inherently quantum ability of HHL to sample from a population without explicit knowledge of the entire solution, resulting in a novel type of predictor-corrector. Moreover, such a speedup cannot be reliably reproduced by randomly or regularly skipping resolution of the LSP.'",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'predictor-corrector' is rendered as 'predictorcorrector' in the first paragraph ('utilizing HHL as a predictorcorrector mechanism') and in the last paragraph. The hyphen at the line break was dropped, so the word is wrongly merged.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading 'Methods' and the subsection heading 'Solving systems of linear equations' are merged into one heading line. The page shows them as two separate heading levels.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order across both columns. The third paragraph is cut off after 'In doing so we best'. The page continues: 'leverage the inherently quantum ability of HHL to sample from a population without explicit knowledge of the entire solution, resulting in a novel type of predictor-corrector. Moreover, such a speedup cannot be reliably reproduced by randomly or regularly skipping resolution of the LSP.' The words 'predictor-corrector' are split across a line break at two places, in the first and last paragraphs. The extraction renders both as 'predictorcorrector', which drops the hyphen. The headings 'Methods' and 'Solving systems of linear equations' are merged into one '## Methods Solving systems of linear equations' heading, although the page shows a section heading and a subsection heading. The rest of the text matches.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first bullet is truncated. The opening 'The quantum computer must be able to apply unitary' is missing, so the bullet starts mid-sentence at 'transformations of the form'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The second bullet is missing its opening words 'The quantum state,'. It starts at '|b⟩, needs to be prepared efficiently'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The third bullet is truncated. 'On successful completion of HHL, the final out-' is missing, so it starts at 'put is |x⟩'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph 'While using HHL to generate replicas of the state |x⟩ has been proven useful as a subroutine for other quantum algorithms [18, 32]... usually the complete solution that is the desired state.' is missing entirely."
+        }
+      ],
+      "analysis": "The extraction matches the page for the first paragraph, both equations, the HHL description and the scaling paragraph. It differs in three bullets and one paragraph. The first bullet starts at 'transformations of the form', so 'The quantum computer must be able to apply unitary' is missing. The second bullet starts at '|b⟩, needs to be prepared efficiently', so 'The quantum state,' is missing. The third bullet is cut to 'put is |x⟩ and...', so 'On successful completion of HHL, the final out-' is missing. The paragraph 'While using HHL to generate replicas of the state |x⟩...' sits between the 'read-out problem' paragraph and 'This study introduces...' on the page, and the extraction omits it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'However, this is not a signifi' is truncated. The page continues 'cant drawback even in the context of near term hardware.' The ending of the paragraph is missing."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: the left column, then the right column. The text, headings and Equation 3 match the page. One passage is cut off. The sentence 'However, this is not a signifi' stops mid-word, and the page continues 'cant drawback even in the context of near term hardware.' The extraction then jumps straight to the next paragraph. The end of the page, 'update veloci', is also cut mid-word, but the page itself breaks there with a hyphen, so that is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentence 'is that in order to enforce incompressibility the following Poisson equation for pressure is solved,' is missing. The text jumps from 'Of particular importance' straight to Eq. 4."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph after Eq. 4 is missing: 'with P, ρ and u*_i referring to pressure, density and intermediate particle velocity respectively. When discretised by the ISPH operator, Equation 4 becomes a linear sys-'. The extraction therefore starts with the fragment 'tem of equations.'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Other Methods' section heading is missing before 'The Vlasov-Poisson system of equations...'."
+        }
+      ],
+      "analysis": "The extraction covers the figure caption, equations 4–6 and most of the body text. It drops several pieces of left-column text. After 'Of particular importance' it omits 'is that in order to enforce incompressibility the following Poisson equation for pressure is solved,'. After Eq. 4 it omits 'with P, ρ and u*_i referring to pressure, density and intermediate particle velocity respectively. When discretised by the ISPH operator, Equation 4 becomes a linear sys-'. As a result, the following 'tem of equations.' starts mid-word. It also omits the 'Other Methods' section heading, which sits before 'The Vlasov-Poisson system...'. The rest of the text and the equations match the page, including the typo 'classsical'. Reading order is otherwise fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Text cut off mid-word at 'depen' and resumes at 'tors for example'. The missing text is 'dency on problem size such as additional logarithmic fac-'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph ends at 'taking each an'. The remainder is missing: 'cilla bit measurement as an independent Bernoulli trial and then approximating the Binomial distribution with a normal distribution, it is possible to rearrange the expression for margin of error into,'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text after equation (7) is missing: 'where n is the required number of samples, Z refers to the Z-score for a particular confidence interval, p is the'."
+        }
+      ],
+      "analysis": "The left column is faithfully extracted. The right column is truncated in two places. The first paragraph breaks off mid-word at 'depen' and the next paragraph starts at 'tors for example', so the text 'dency on problem size such as additional logarithmic fac-' is missing. The paragraph 'For determining the complete solution...' ends at 'For the Q-PC, taking each an' and omits the rest of the sentence, 'cilla bit measurement as an independent Bernoulli trial ... into,'. The text after equation (7) is also missing: 'where n is the required number of samples, Z refers to the Z-score for a particular confidence interval, p is the'. The rest of the extraction matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The first left-column paragraph is missing: 'probability of measuring 0 for the ancilla and E is the acceptable error margin. The worst case scenario of p = 0.5 was then used in conjunction with a 95% confidence interval and 5% error margin.'"
+        }
+      ],
+      "analysis": "The extraction reproduces the Figure 2 and Figure 3 captions accurately. It also reproduces the Figure 4a paragraph, which runs from the left column into the right column, and the trailing 'However, these trends...' line. It omits the first paragraph of the left column, which sits below the Figure 3 caption and before the 'Figure 4a demonstrates' paragraph. That paragraph reads 'probability of measuring 0 for the ancilla and E is the acceptable error margin. The worst case scenario of p = 0.5 was then used in conjunction with a 95% confidence interval and 5% error margin.' Nothing else differs from the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extracted text with the page, including the Figure 4 caption, both body columns, the 'Dam Break' heading and the last paragraph. The text matches the page, and line-break hyphens are correctly rejoined. The duplicated 'a a' is also on the page. The heading is marked up as a heading, and the reading order is correct (caption, left column, right column). The figure graphics are omitted, which is acceptable. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "'divergence-free' is rendered as 'divergencefree'. The hyphen is a real one that fell at the line break, and the extraction dropped it.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "I compared the extraction with the page paragraph by paragraph, in reading order. The text matches, including the heading 'Other Applications' and the percentages. One difference: the page breaks 'divergence-free' across a line at 'divergence-', and the hyphen there is a real one. The extraction renders it as 'divergencefree', which drops the hyphen. 'quasineutral' is a valid join of 'quasi-neutral' and the other line-break hyphens are correctly removed. Nothing is missing and nothing is added.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The body text at the bottom of the page is missing. The left column has 'As a second example, consider the linearisation of the reactive source term of Equation 6, as detailed in [15, 45].' The right column has 'This formulation leads to a distinct LSP at each grid point, representing the set of ODEs for the source term of each species. This contrasts with approaches like ISPH,'. Only the fragment 'bution functions).' was extracted."
+        }
+      ],
+      "analysis": "The extraction has the figure labels T1–T4 twice and the full Figure 5 caption, which match the page. It ends with the fragment 'bution functions).'. It omits the body text at the bottom of the page. That text is 'As a second example, consider the linearisation of the reactive source term of Equation 6, as detailed in [15, 45].' in the left column, and 'This formulation leads to a distinct LSP at each grid point, representing the set of ODEs for the source term of each species. This contrasts with approaches like ISPH,' in the right column. The extraction also leaves out the 'FCS' and 'Q-PC' row labels. Those labels are part of the graphic, so omitting them is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The first body paragraph of the left column is omitted. It begins 'where the LSP addresses a singular variable (e.g., pressure) across the entire domain. This distinction could allow the PC strategy to exploit differences in spatial scales...' and ends '...warrant the computation of R_k between time steps.'"
+        }
+      ],
+      "analysis": "The figure caption is transcribed accurately. In the body text, the first paragraph of the left column is missing. It begins 'where the LSP addresses a singular variable (e.g., pressure) across the entire domain...' and ends '...computation of R_k between time steps.' The extraction jumps straight to 'A archetypal configuration...'. The remaining paragraphs, including the right column that continues from the left, match the page. The final word 'no' is cut off, but that is just the page-break hyphenation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The sentences 'Moreover, the proposed PCs do so with an in-built adaptability that facilitates a dynamic response... randomly allocate the same number of LSP bypasses instead leads to simulation failure.' are missing from the end of the second Conclusions paragraph."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The ISPH paragraph is cut off after 'ISPH codes can'. The rest is missing: 'potentially be dedicating 47% of the total compute time purely to the pressure-Poisson subroutines [49], therefore being able to bypass this bottleneck is extremely valuable.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph beginning 'To the best of our knowledge, there is currently no existing classical paradigm...' is missing. It runs from the bottom of the left column to the top of the right column and ends with 'machine learning based classical alternatives could be a potentially rich direction for future work.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph ending 'In particular, it is' is truncated. The continuation is missing: 'envisaged that this work will highlight how important it is to carefully budget for data transfer costs... [50, 21], in general this remains a key bottleneck.'"
+        }
+      ],
+      "analysis": "The extraction follows the two-column reading order and has the correct headings. It omits four passages that are on the page. Two paragraphs are truncated mid-sentence, one sentence of the Conclusions is dropped, and one whole paragraph is dropped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Hyphen lost in \"twentyeighth\" in ref [10]. The page shows \"twenty-eighth\", so the line-break hyphen was wrongly removed and the word merged."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Hyphen lost in \"quantph/9511026\" in ref [12]. The page shows \"quant-ph/9511026\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Author name \"Orús\" in ref [6] is garbled as \"Or´ us\", with a stray accent character and a space."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The \"References\" section heading is rendered as a bullet list item (\"* References\") instead of a heading."
+        }
+      ],
+      "analysis": "The acknowledgment paragraph and references [1]–[21] are present and in order. Several details differ from the page. The hyphens in \"twenty-eighth\" and \"quant-ph\" were dropped. The accented name \"Orús\" came out as \"Or´ us\". The \"References\" heading was turned into a bullet list item.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 15,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 16,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 17,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 18,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 20,
+    "extracted": 13,
+    "not_extracted": 7
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 12,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

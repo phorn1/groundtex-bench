@@ -1,0 +1,29 @@
+
+where $\tilde{g}_t$ is a perturbed version of $g(\theta_t; X_t)$. To convey our key points, let us consider a specific type of perturbation introduced by delays, where $\tilde{g}_t = g(\theta_{t-\tau_t}; X_{t-\tau_t})$, and $0 \leq \tau_t \leq t$ is a time-varying (potentially random) delay that is uniformly bounded, i.e., $\tau_t \leq \tau_{\max}, \forall t \geq 0$, where $\tau_{\max}$ is some positive integer. Such delays are usually unavoidable in the context of distributed/networked learning problems where information (e.g., models and model-differentials) gets exchanged over imperfect channels, and, as such, have been extensively studied in the context of optimization with i.i.d. data. However, there is little to no work providing an understanding of how arbitrary time-varying (albeit bounded) delays affect the finite-time performance of SA schemes driven by Markovian noise. Now suppose we try to invoke some variant of Lemma 3 from~\cite{srikant2019finite} to account for Markovian sampling. In this context, a bound of the form in Eq.~\eqref{eqn:srikantlemma} is no longer applicable, since due to the presence of delays, $\Vert \theta_t - \theta_{t-\tau} \Vert$ \emph{is not just a function of the current iterate, but several other iterates from the past.} 
+
+The above discussion tells us why existing proof techniques for SA under Markov noise do not immediately lend themselves to the analysis of perturbed SA schemes, where the perturbation can contain terms from the past. Now suppose we rewrite Eq.~\eqref{eqn:inexactSA} in the following way:
+
+
+\begin{equation}
+\theta_{t+1} = \underbrace{\theta_t + \alpha \bar{g}(\theta_t)}_{\mathcal{A}}+ \underbrace{\alpha \left(g(\theta_t; X_t)-\bar{g}(\theta_t)\right)}_{e_{1,t}} + \underbrace{\alpha \left(\tilde{g}_t - g(\theta_t; X_t)\right)}_{e_{2,t}}. 
+\end{equation}
+
+In the above decomposition, $e_{1,t}$ and $e_{2,t}$ can be each viewed as a disturbance to the nominal steady-state dynamics of Eq.~\eqref{eqn:SA}, as captured by the term $\mathcal{A}.$ Here, while $e_{1,t}$ arises from Markovian sampling, $e_{2,t}$ captures the effect of delays (or more generally, some other perturbation). The main message is that we can lump these iterate-dependent disturbances together, and use an inductive argument - akin to what we did in Section~\ref{sec:analysis} - to establish uniform bounds on them in expectation. Once this is done, we are again back to a scenario where a uniformly bounded additive perturbation hits the steady-state nominal dynamics. While we flesh out these details for delayed SA in a companion paper~\cite{delayedSA}, \emph{the scope of the above argument is by no means just limited to perturbations arising from delays}. In principle, as long as we can use induction to argue that the perturbation is on the order of $O(\alpha^2)$, the approach in Section~\ref{sec:analysis} will go through. 
+
+\section{Conclusion}
+
+
+We provided a simple and self-contained finite-time analysis of TD learning with linear function approximation based on a novel inductive argument. We showed that our proof technique extends to more general nonlinear SA schemes, and can be used to analyze inexact SA schemes with perturbations. The relative simplicity of our overall approach opens up various interesting possibilities. We discuss some of them below.
+
+\begin{enumerate} 
+
+\item In a recent work~\cite{tianNN}, the authors investigate the finite-time performance of TD learning with neural-network based function approximators. Their analysis builds on their prior work~\cite{liuTD} where an interesting ``gradient-splitting" interpretation is provided for the TD update direction. However, both~\cite{liuTD} and~\cite{tianNN} require a projection step in the algorithm to ensure stability of the iterates. Whether our inductive technique to guarantee uniform boundedness of the iterates (in expectation) carries over to neural function approximators remains to be seen.
+
+\item Our results in this paper focus exclusively on single-time-scale SA algorithms. It would be interesting to see if similar simpler proofs can be developed for two-time-scale SA schemes in the context of RL. 
+
+\item As we described in the main paper, one immediate benefit of our technique is that it can allow for handling multiple forms of disturbances/perturbations in the update rule simultaneously. In this context, we briefly talked about handling perturbations in the form of delays. We plan to explore how one can use our technique to study other types of perturbations typical in large-scale problems, such as those in~\cite{mitraTDEF} involving aggressive compression. 
+
+\item As alluded to in Remark~\ref{rem:Remark1}, the design of the step-size in our work, and other relevant papers on TD learning, requires some knowledge of the underlying Markov chain induced by the policy to be evaluated, whether it is in the form of the mixing time $\tau$ and/or the smallest eigenvalue $\omega$ of the matrix $\Sigma$. Instead of assuming such knowledge ahead of time, one can potentially estimate $\tau$ and $\omega$ from samples, using, for instance, the ideas in~\cite{mixing1} and~\cite{mixing2}. These estimates can then be used to design an appropriate step-size sequence. We conjecture that the analysis of such a scheme will be quite non-trivial. To see why, note that if the step-size at each time-step is designed based on data, then it will become a random object that inherits randomness from the underlying Markov chain. This will in turn create further complex correlations between the iterate, the step-size, and the data tuples. We are unaware of any existing work that studies such stochastic dependencies.  
+
+\item Finally, extensions of our technique to the multi-agent setting~\cite{wang2023federated, khodadadian}  would also be interesting to pursue. 
+\end{enumerate}

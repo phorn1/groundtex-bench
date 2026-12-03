@@ -1,0 +1,57 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+It is shown in \cite{brawley1987IrreduciblesComposedProduct} that if $(G,\diamond)$ forms a group, then the composed product $f\diamond g$ is irreducible if and only if $f$ and $g$ are irreducible and have coprime degrees. Furthermore, it was observed in \cite{brawley1987IrreduciblesComposedProduct} that the same property holds if $(G,\diamond)$ is a semigroup satisfying the cancellation rule. However, all diamond products that form cancellation semigroups are already groups. The authors of \cite{munemasa2016NoteBrawleyCarlitzTheorem} noticed that a weaker hypothesis on the cancellation property already implies the result. Indeed, it is enough when the so-called weak cancellation is satisfied:
+
+
+\begin{align*}
+	\alpha \diamond \beta = \alpha' \diamond \beta &\implies \alpha = \alpha',\\
+	\alpha \diamond \beta = \alpha \diamond \beta' &\implies \beta = \beta',
+\end{align*}
+
+
+for all $\alpha,\alpha'\in\FFA_q(m)$ and $\beta,\beta'\in\FFA_q(n)$, where
+
+
+\begin{equation}\label{eq:finite-field-gens}
+	\FFA_q(n) = \{\alpha\in\FF_{q^n} \mid \FF_q(\alpha) = \FF_{q^n}\}
+\end{equation}
+
+
+and $\FFA_q(m)\cup\FFA_q(n)\subseteq G$.
+The attentive reader of \cite{munemasa2016NoteBrawleyCarlitzTheorem} notices that in its proofs even a weaker cancellation property than the above one is used. This  was independently mentioned in \cite{irimagzi2023DiamondProductsEnsuring} and \cite{krompholz}. The proofs of
+\cite{munemasa2016NoteBrawleyCarlitzTheorem} remain valid if the following cancellation rule is fulfilled.
+
+
+	Let $n,m$ be integers and $G\subseteq \FFC_q$ be a Frobenius invariant subset with $\FFA_q(m),\FFA_q(n)\subseteq G$. A diamond product $\diamond:G\times G\rightarrow\FFC_q$ is said to satisfy conjugate cancellation on $\FFA_q(m)\times\FFA_q(n)$ if for every integer $k$  it holds that:
+	
+
+\begin{align*}
+		\alpha \diamond \beta = \alpha^{q^k} \diamond \beta &\implies \alpha = \alpha^{q^k}\\
+		\alpha \diamond \beta = \alpha \diamond \beta^{q^k} &\implies \beta = \beta^{q^k}
+	\end{align*}
+
+
+	where $\alpha \in \FFA_q(m)$, $\beta \in \FFA_q(n)$.
+
+
+
+In \cite{irimagzi2023DiamondProductsEnsuring} this property was called \emph{weaker cancellation}. We prefer to use, in our opinion, the more self-explanatory term \emph{conjugate cancellation}. In this paper, we extend the definition of conjugate cancellation by requiring that
+the implications  hold only for integers $k$ dividing $\gcd(m,n)$, see \cref{Def:Conjugate-Cancellation}. This allows us to cover a larger set of diamond products, as explained in \cref{Sec:Opimality}.\\
+
+\section{Factorization of composed products of polynomials}
+
+Let $\Ga \subseteq\FFC_q$ be an arbitrary Frobenius invariant set. For  $m\in\NN$ we define
+
+
+\[\Ga_m = \Ga \cap \FF_{q^m}\qquad \text{and} \qquad \Gap_m = \Ga\cap\FFA_q(m).\]
+
+
+Note that $\Ga_m$ is finite and $\Ga_m\cap \Ga_n = \Ga_{\gcd(m,n)}$.
+The set $\FFA_q(m)$, defined in \cref{eq:finite-field-gens}, consists of all elements of $\FF_{q^m}$ which do not belong to any proper subfield of the form $\FF_{q^k}$ with $k < m$. Therefore, the elements of $\FFA_q(m)$, and hence those from $\Gap_m$, have a minimal polynomial of degree $m$ over $\FF_q$.
+Recall that the minimal polynomial $f$ of $\alpha \in \FFA_q(m)$ over $\FF_q$ factorizes as follows in $\FF_{q^m}[X]$
+

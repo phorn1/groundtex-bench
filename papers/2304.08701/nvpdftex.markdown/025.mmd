@@ -1,0 +1,31 @@
+For any scalar value of _t_, define function _g_(_t_)
+
+\(g(t)=logdet\left(\mathbf{F}'\mathbf{AF}+\mathbf{F}'(t\mathbf{B})\mathbf{F}\right)\)<br>
+\(=logdet(\mathbf{F}'\mathbf{AF})+logdet(\mathbf{I}_q+t(\mathbf{F}'\mathbf{AF})^{-1/2}(\mathbf{F}'\mathbf{BF})(\mathbf{F}'\mathbf{AF})^{-1/2})\)<br>
+\(=logdet(\mathbf{F}'\mathbf{AF})+\sum_{i=1}^qlog(1+t\lambda_i),\)
+
+where \(\lambda_i\)’s are the eigenvalues of the positive definite matrix \((\mathbf{F}'\mathbf{AF})^{-1/2}(\mathbf{F}'\mathbf{BF})(\mathbf{F}'\mathbf{AF})^{-1/2}\). Thus _g_(_t_) is a concave function in _t_ for any choice of **_a_**, which is the sufficient and necessary condition that \(logdet(\mathbf{F}'\mathbf{AF})\) is a concave function of **_a_**. According to Jensen’s inequality, if \(\pi(\mathbf{x}_i,\unknown)\in(0,1)\) for _i_=1_,...,n_, then
+
+\(\mathbb{E}_{\mathbf{z}|\unknown}\left(logdet(\mathbf{F}'\mathbf{V}_1\mathbf{F})\right)\le logdet\left(\sum_{i=1}^n\mathbb{E}(Z_i|\unknown)\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)'\right)\)<br>
+\(=logdet\left(\sum_{i=1}^n\pi(\mathbf{x}_i,\unknown)\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)'\right),\)<br>
+\(\mathbb{E}_{\mathbf{z}|\unknown}\left(logdet(\mathbf{F}'\mathbf{V}_2\mathbf{F})\right)\le logdet\left(\sum_{i=1}^n\mathbb{E}((1-Z_i)|\unknown)\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)'\right)\)<br>
+\(=logdet\left(\sum_{i=1}^n(1-\pi(\mathbf{x}_i,\unknown))\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)'\right).\)
+
+So we have proved (12).
+
+**Proof of Proposition 1**
+
+_Proof._
+
+\(m=\sum_{i=1}^mI\left(0<\sum_{j=1}^{n_i}Z_{ij}<n_i\right)+\sum_{i=1}^mI\left(\sum_{j=1}^{n_i}Z_{ij}=0\right)+\sum_{i=1}^mI\left(\sum_{j=1}^{n_i}Z_{ij}=n_i\right)\ge q\)
+
+If _m_=_q_, (13) is equivalent to \(I\left(0<\sum_{j=1}^{n_i}Z_{ij}<n_i\right)=1\) for _i_=1_,_2_,...,m_. A sufficient condition for any \(Pr\left(0<\sum_{j=1}^{n_i}Z_{ij}<n_i\right)\ge\kappa\) can be derived as follows.
+
+\(Pr\left(0<\sum_{j=1}^{n_i}Z_{ij}<n_i\right)=1-\pi(\mathbf{x}_i,\unknown)^{n_i}-(1-\pi(\mathbf{x}_i,\unknown))^{n_i}\ge\kappa\)<br>
+\(\Longleftrightarrow\pi(\mathbf{x}_i,\unknown)^{n_i}+(1-\pi(\mathbf{x}_i,\unknown))^{n_i}\le 1-\kappa.\)
+
+Next develop an upper bound for \(\pi(\mathbf{x}_i,\unknown)^{n_i}+(1-\pi(\mathbf{x}_i,\unknown))^{n_i}\). If \(\pi(\mathbf{x}_i,\unknown)\ge 1/2\), denote \(a=(1-\pi(\mathbf{x}_i,\unknown))/\pi(\mathbf{x}_i,\unknown)\) and \(a\le 1\). Then
+
+\(\pi(\mathbf{x}_i,\unknown)^{n_i}+(1-\pi(\mathbf{x}_i,\unknown))^{n_i}=\frac{1+a^{n_i}}{(1+a)^{n_i}}\le\frac{1+a}{(1+a)^{n_i}}.\)
+
+25

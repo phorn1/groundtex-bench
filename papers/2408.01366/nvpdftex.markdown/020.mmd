@@ -1,0 +1,11 @@
+<graphics>
+
+Figure 11: **An example of automatic stage labeling by LLM.** We provide the task setup, robot action space and an compressed target action sequence to the LLM to obtain the stage labels.
+
+comparable to MS-Bot. This demonstrates that our proposed explicit stage understanding and stage- guided dynamic fusion are still effective for models with more powerful policy networks. Our proposed fusion module can help the policy network focus more on generating actions using the already fused multi-sensor features. However, under the same conditions of using stage-guided dynamic fusion, the model with diffusion policy as the policy network does not outperform the model with MLP. We think this may be due to the relatively small scale of data in this task, which does not allow the Diffusion Policy to fully leverage its advantages.
+
+## G Comparison with Stage-Aware and Context-Aware Baselines
+
+Due to not fully considering the importance of explicit stage understanding in guiding multi-sensory fusion, the original Concat and MULSA baselines does not utilize contextual inputs and additional stage information. To make a fairer comparison with our MS-Bot, we respectively construct Concat and MULSA baselines that incorporate a stage prediction auxiliary task and multi-sensory observation context. Specifically, we add an extra head (an MLP identical to the gate network in MS-Bot) to both the Concat and MULSA models to predict the stage, trained with the same form of loss
+
+20

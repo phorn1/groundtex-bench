@@ -1,0 +1,33 @@
+terms. As the value of $C$ is irrelevant for what follows, we only report the equations for $A$ and $B$:
+
+$$\begin{aligned}\begin{cases} \partial_tA(t,{\bar\lambda}) &= 2A(t,{\bar\lambda})^2 \text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1} \phi^{0,1}(z) \alpha^{0,1}_2(z) + \lambda^{1,0} \phi^{1,0}(z) \alpha^{1,0}_2(z) \right)m(dz) - \frac{\gamma}{2}{\bar\lambda} {\bar\eta}^2\\ &\quad+ \beta({\bar\lambda} - {\bar\lambda}_\infty)\partial_{\bar\lambda} A(t,{\bar\lambda}) - {\bar\lambda}\left(A(t,{\bar\lambda} + \beta\frak{n}) (1 +{\bar\eta}^2) - A(t,{\bar\lambda})\right),\\ \partial_tB(t,{\bar\lambda}) &= \beta({\bar\lambda} - {\bar\lambda}_\infty)\partial_{\bar\lambda} B(t,{\bar\lambda}) - {\bar\lambda}\left(B(t,{\bar\lambda} + \beta\frak{n}) - B(t,{\bar\lambda})\right)\\ &\qquad+ 2A(t,{\bar\lambda})\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1} \phi^{0,1}(z) \alpha^{0,1}_1(z) - \lambda^{1,0} \phi^{1,0}(z) \alpha^{1,0}_1(z) \right)m(dz)\\ &\qquad- 2A(t,{\bar\lambda})^2\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z^2 \left(\lambda^{0,1} \phi^{0,1}(z) \alpha^{0,1}_2(z) - \lambda^{1,0} \phi^{1,0}(z) \alpha^{1,0}_2(z) \right)m(dz) \\ &\qquad+ 2A(t,{\bar\lambda})B(t,{\bar\lambda})\text{\scalebox{0.6}[1]{$\bigint$}}_{\!\!\mathbb{R}_{+}^{*}} z \left(\lambda^{0,1} \phi^{0,1}(z) \alpha^{0,1}_2(z) + \lambda^{1,0} \phi^{1,0}(z) \alpha^{1,0}_2(z) \right)m(dz) ,\\ A(T,{\bar\lambda}) &= 0,\\ B(T,{\bar\lambda}) &= 0.\\ \end{cases}\end{aligned}$$
+
+The triangular system of PDEs with nonlocal terms (24) can be approximated using an implicit scheme. Once $A$ and $B$ are obtained, approximations of the optimal strategies can be computed by replacing $\theta$ by $\check\theta$ in Eqs. (21) and (22). We thereby obtain
+
+$$\begin{aligned}\check\delta^{0,1*}(t,z) = \bar\delta^{0,1} \Big(z, A(t,{\bar\lambda}_{t-}) \left(z-2Y_{t-} \right) -B(t,{\bar\lambda}_{t-}) \Big)\end{aligned}$$
+
+and
+
+$$\begin{aligned}\check\delta^{1,0*}(t,z) = \bar\delta^{1,0} \Big(z, A(t,{\bar\lambda}_{t-}) \left(z+2Y_{t-} \right) +B(t,{\bar\lambda}_{t-}) \Big).\end{aligned}$$
+
+### 3.5 Extension to quadratic Hawkes processes
+
+#### 3.5.1 Model, Hamilton-Jacobi-Bellman equation and optimal markups
+
+Extensions of Hawkes processes have been proposed in the market microstructure literature to model intraday effects such as the Zumbach effect. In particular, [10] introduced what they termed Z-Hawkes, which are low-rank quadratic Hawkes processes. Inspired by this approach, we consider in this section that the price process $(S_t)_{t \in\mathbb{R}_+}$ is a pure jump process,<sup>9</sup> i.e.
+
+$$dS_t = S_t\int_{\eta\in\mathbb R} \eta\bar J(dt,d\eta)$$
+
+where $\bar J$ is a marked point process with dynamic kernel $\bar\lambda_t \zeta(d\eta)$ where $\zeta$ is the probability measure of jump sizes in relative value (assumed to be such that $\int_{\eta\in\mathbb R} \eta\zeta(d\eta) = 0$), but where the process $(\bar\lambda_t)_{t \in\mathbb R_+}$ is now defined by
+
+$$\bar\lambda_t = \bar\lambda_\infty+ h_t + \xi_t^2$$
+
+where
+
+$$\begin{aligned}dh_t &=& -\kappa h_t dt + \kappa\frak{n}_H \int_{\eta\in\mathbb R} \bar J(dt,d\eta),\\ d\xi_t &=& - \omega\xi_t dt + \sqrt{2\frak{n}_Z \omega} \int_{\eta\in\mathbb R} \text{sign}(\eta) \bar J(dt,d\eta)\end{aligned}$$
+
+with $\kappa, \omega, \frak{n}_H, \frak{n}_Z >0$ and $\frak{n}_H + \frak{n}_Z < 1$.<sup>10</sup>
+
+<sup>9</sup> Here again, we consider zero drift.
+
+<sup>10</sup> This model is an extension of the model of Section 3.4 since we recover it when $\xi_0 = \omega= 0$.

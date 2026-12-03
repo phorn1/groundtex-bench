@@ -1,0 +1,31 @@
+expected difference between the residual sum of squares of the full model and that of the reduced model; i.e., (see Appendix C)
+
+$$\begin{aligned}\widetilde{\mathrm{ESS}}_{1} & (\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{X} ) = \widetilde{\mathrm{RSS}}_0(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{y} , \mathbf{X} ) - \widetilde{\mathrm{RSS}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{y} , \mathbf{X} ) \\ &= \sum_{i=1}^{n} \left( \left( \mu(\mathbf{x} _i, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \mu_0(\mathbf{x} _i, \boldsymbol{\beta} ) \right) - \frac{1}{n} \sum_{j=1}^{n} \left( \mu(\mathbf{x} _j, \boldsymbol{\beta} , \tilde{\mathbf{b} }, \boldsymbol{\gamma} ) - \mu_0(\mathbf{x} _j, \boldsymbol{\beta} ) \right) \right)^2.\end{aligned}$$
+
+Here, $\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{X} )$ represents the variation attributable solely to the difference between the full and reduced models. In other words, $\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{X} )$ can be interpreted as the sum of squares of deviation for including excluded terms (i.e., random effect) in the reduced model.
+
+Equation (12) implies that the posterior predictive residual sum of squares for the reduced model, $\widetilde{\mathrm{RSS}}_0(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{y} , \mathbf{X} )$, can be decomposed into two non-negative components:
+
+• one component, $\widetilde{\mathrm{RSS}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{y} , \mathbf{X} )$, is the posterior predictive residual sum of squares for the full model, and
+
+• the other component, $\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{X} )$, captures the sum of squared deviations caused by the inclusion of excluded terms in the reduced model.
+
+Thus, the ratio
+
+$$\frac{\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{X} )}{ \widetilde{\mathrm{RSS}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{y} , \mathbf{X} ) + \widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{X} ) }$$
+
+represents the amount of total posterior predictive variation not explained by the reduced model that can be attributed to the excluded terms from the full model. This ratio can be considered as a partial Bayesian $R^{2}$ to quantify the contribution of the excluded terms.
+
+Note that the above ratio is different than the ratio
+
+$$\frac{\widetilde{\mathrm{ESS}}_{1}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{X} )}{\widetilde{\mathrm{TSS}}(\tilde{\mathbf{b} }, \boldsymbol{\theta} | \mathbf{y} , \mathbf{X} )}$$
+
+which measures the proportion of the total posterior predictive variation explained by the excluded terms in the full model.
+
+The same approach can be repeated for any other term of the model by removing it from the conditional mean (1) to obtain the corresponding partial Bayesian $R^{2}$.
+
+## 5 Application
+
+To illustrate the applicability of the introduced $R^{2}_{\mathrm{Bayes}}$ and its partial variant, we simulated a dataset with $n=200$ observations from a negative binomial model with the shape (size) parameter $\phi=2$. The conditional mean is defined as
+
+$$\mu(\mathbf{x} _i, \boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} ) = \exp\left(\beta_0 + \beta_1 x_{i,1} + b_{1}z_{i, 1} + b_{2} z_{i,2} + \mathsf{f}_1(u_{i,1}) \right),$$

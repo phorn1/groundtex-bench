@@ -1,0 +1,118 @@
+{
+  "markdown": "out/papers/2309.14159/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 5,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title 'Long-term monitoring of the radio-galaxy M87 in gamma-rays: joint analysis of MAGIC, VERITAS and Fermi-LAT data' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author list, the three affiliations and the e-mail address are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The full abstract paragraph on M87 is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The conference information (ICRC2023, Nagoya), the '*Speaker' footnote and the copyright notice are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction consists only of a duplicated \\maketitle LaTeX command, which is not text shown on the page."
+        }
+      ],
+      "analysis": "The page is a full title page. It has the title, authors, affiliations, an e-mail address, an abstract, conference information, a speaker footnote and a copyright notice. The extraction contains only two \\maketitle commands and none of this text. The title, authors, affiliations, abstract and the other text are all missing. The repeated \\maketitle is spurious markup.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the page text and the extraction paragraph by paragraph. The introduction, section 2, the table and its caption, and section 3 all match the page. The extraction uses LaTeX citation keys (\\cite) and \\ref in place of the numbered references and table numbers, which is acceptable notation. The table values and headers match, and \\deg for 'deg' is fine. I found no missing, spurious, garbled or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The extraction matches the page text, table values and order. Citations, figure references and section headings appear as LaTeX commands (\\cite, \\ref, \\section), which is acceptable notation. The table content is correct. The caption is present. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The last paragraph continues beyond where the page ends. The page stops at 'spans from below 1 GeV to more than 10'. The extraction adds text from the next page: 'TeV, and can also be described by a power-law with f_0=(1.25±0.08)×10^-8 ... Gamma=-2.28±0.02 ... previous measurements ... low activity state of M87 \\cite{...}'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has two figures with captions (Figure 1, Figure 2), then a paragraph about the joint analysis, then the start of a second paragraph. That second paragraph is cut off at 'more than 10' at the bottom of the page. The extraction's captions and first paragraph match the page, including the numbers. The figure placeholders come after the text, but the captions come first, so the order is acceptable. The extraction's second paragraph continues past the page break. It includes 'TeV, and can also be described by a power-law with f_0=..., E_0=10 GeV and Gamma=-2.28±0.02...' through the citations. None of that text is on this page; it belongs to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('The joint fit, shown in Figure ... as a gray band, spans from below 1 GeV to more than 10'). The page begins at 'TeV, and can also be described...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's final paragraph continues past the page end with 'state than what would be obtained for a single experiment.'. The page stops at 'source'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure placeholder is at the very end, after the conclusions. On the page the figure comes before its caption, between the first paragraph and the Conclusions heading."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'TeV, and can also be described by a power-law...'. The extraction starts earlier, with 'The joint fit, shown in Figure ... spans from below 1 GeV to more than 10 TeV, and can also...', and that text is not on this page. The page's last paragraph ends with '...a denser sampling of the source'. The extraction adds 'state than what would be obtained for a single experiment.', which is also not on the page. The extraction puts the figure placeholder after the conclusions, but on the page the figure sits between the first paragraph and the caption. The caption, conclusions text and numbers otherwise match. The section number '5.' is missing from the heading, and the 'repectively' typo is in the source.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'The extension of the results presented in this work to more years could provide new insights to understand the evolution of the M87 VHE emission, and provide a denser sampling of the source'. The page only shows the continuation 'state than what would be obtained for a single experiment.'"
+        }
+      ],
+      "analysis": "The page opens with the fragment 'state than what would be obtained for a single experiment.', then the heading '6. Acknowledgments' and two paragraphs. The extraction's acknowledgment paragraphs and heading match the page. The heading is rendered as \\section{Acknowledgments}, which is acceptable because the number is auto-generated. The extraction's opening sentence, 'The extension of the results presented in this work to more years could provide new insights ... denser sampling of the source', is not on this page. It belongs to the previous page and was prepended to the visible fragment.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 6,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 4,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

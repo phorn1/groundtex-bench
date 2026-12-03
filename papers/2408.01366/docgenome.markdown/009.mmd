@@ -1,0 +1,53 @@
+Tab.~\ref{tab:compare} shows the performance of baselines and our method on two tasks. Our MS-Bot outperforms all baselines in both the pouring task and peg insertion task, demonstrating the superiority of stage-guided dynamic multi-sensory fusion. 
+Despite using proprioceptive information, the improvement of Du et al.~\cite{du2022play} over the concat model is minimal, indicating that the inadequate understanding of the coarse-grained and fine-grained modality importance change is the critical barrier. 
+Moreover, these two baselines exhibit delayed responses to stage changes, causing excessive pouring in the pouring task and misalignment in the insertion task.
+MULSA employs self-attention for dynamic fusion, but its lack of a thorough stage understanding  prevents it from fully leveraging the advantages of dynamic fusion.
+Our MS-Bot achieves the best performance by better allocating modality weights during fusion based on the understanding of the fine-grained state within the current stage (\textbf{Q1}).
+
+The notable performance drop when one modality is removed indicates that each modality contributes significantly. In the pouring task, removing audio and tactile modalities degrades the model's ability to assess the quality of poured beads. The impact is more significant when the audio modality is removed, corresponding to the notable decrease in confidence observed after masking the audio features in Stage 3 as shown in Fig.~\ref{fig:teaser}. In the peg insertion task, removing either the RGB or depth modality will degrade the alignment performance. It is worth noting that even without the assistance of the depth or RGB modality, our MS-Bot achieves an equal success rate compared to concat model and Du et al.~\cite{du2022play}, demonstrating the superiority of stage comprehension and dynamic fusion (\textbf{Q1}). 
+
+\begin{tabular}{c|c}
+\toprule
+\multirow{2}{*}{Method} & \multirow{2}{*}{Overall}\\
+\\
+\midrule
+MS-Bot&\textbf{3.88 $\pm$ 2.55}  \\
+- Attention Blur& 4.01 $\pm$ 2.54  \\
+- Stage Comprehend& 4.62 $\pm$ 2.34\\
+- State Tokenizer& 5.19 $\pm$ 2.21\\
+\bottomrule
+\end{tabular}
+
+\caption{Impact of each component of our method in pouring task (\textbf{Q2}). `-' indicates further removing the module from the model in the previous line. Overall error on all settings is shown.}
+
+\begin{tabular}{c|c|cc}
+\toprule
+\multirow{2}{*}{Method} &Pouring&\multicolumn{2}{c}{Insertion}\\
+& Color  &Color & Mess\\
+\midrule
+Concat & 8.75 $\pm$ 2.02&2/10&3/10\\
+Du et al.~\cite{du2022play}& 8.04 $\pm$ 1.85&3/10&3/10\\
+MULSA~\cite{li2022see}&  5.56 $\pm$ 1.13&4/10&5/10\\
+\midrule
+MS-Bot& \textbf{2.41 $\pm$ 1.47}&\textbf{6/10} &\textbf{6/10} \\
+\bottomrule
+\end{tabular}
+
+\caption{Comparison of models in scenes with visual distractors (\textbf{Q3}).  ``Color'' indicates the color of the cylinder or the base is changed and ``Mess'' indicates there are some clutter near the base.
+		}
+
+\subsection{Why is stage-based dynamic fusion superior to fusion based solely on the input itself?}
+
+
+To better understand the working principles of MS-Bot and the reasons for performance improvement, we visualize the attention scores of each modality and the scores of the stage tokens. As shown in Fig.~\ref{fig:one}, MS-Bot accurately predicts the rapid stage changes. Due to the model's coarse-to-fine task stage comprehension, the aggregated attention scores of the three modalities remain relatively stable, exhibiting clear inter-stage changes and minor intra-stage adjustment (\textbf{Q2}). 
+Vision initially dominates during the first stage. Upon entering the second stage, the model begins to use the sound of beads to find the appropriate angle and distinguishes this stage from the last stage through touch. 
+During the holding still stage, the model primarily relies on audio and tactile deformation to assess the mass of beads. In the final stage, the model discerns the completion of the pouring based on tactile deformation and the rise of tactile attention scores is observed. The changes in attention scores for the peg insertion task (see Fig.~\ref{fig:stage-peg}) also follow a similar pattern, demonstrating the validity and explainability of the proposed stage-guided dynamic multi-sensory fusion (\textbf{Q2}).
+
+We also conduct ablation experiments on the pouring task to examine the contributions of each module, as shown in Tab.~\ref{tab:abiltion}. We observe significant contributions to performance from both the state tokenizer and the stage comprehension module (\textbf{Q2}). 
+These two modules provide critical task state understanding and coarse-to-fine stage comprehension.
+In addition, removing random attention blur results in a minor performance decline.
+The complete ablation results are located in Tab.~\ref{tab:abiltion-supp}.
+
+\subsection{Can stage-guided dynamic fusion maintain its advantage in out-of-distribution settings?}
+
+To verify the generalization of our method to distractors, we conduct experiments with visual distractors in both tasks. In the pouring task, we changed the cylinder's color from white to red. For the peg insertion task, we altered the base color from black to green (``Color''), and placed clutter around the base (``Mess''). As shown in Tab.~\ref{tab:distractors}, our method exhibits minimal impact across various scenarios with distractors and consistently maintains performance superiority, demonstrating the generalizability of stage comprehension (\textbf{Q1, Q3}). Two baseline methods, the concat model and Du et al.~\cite{du2022play}, suffer from performance degradation when the visual modality is disturbed. Due to their lack of ability to understand the stages and dynamically adjust modality weights, even when information from visual modality is not needed in a particular stage, the model is still affected by distractors. This leads to unsatisfying performance. Our method dynamically allocates modality weights based on the understanding of the current stage, thereby reducing the impact of visual distractors on the fused features (\textbf{Q2, Q3}). Consequently, it outperforms the two baseline methods using static fusion and the MULSA that solely relies on the current observation for dynamic fusion.

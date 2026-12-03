@@ -1,0 +1,245 @@
+{
+  "markdown": "out/papers/2402.14613/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 18,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "The extraction matches the page. The title, authors, abstract, introduction text, display formulas, date, MSC line and footnote are all present and in order. The footnote marker is shown as 'product1', which is acceptable. The F_q and overline F_q markup is a minor stylistic choice. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found it faithful. The header, the weak cancellation formulas, equation (1.1), Definition 1.1, the two paragraphs that follow, the section 2 heading and the final definitions all match the page in content and order. The Definition 1.1 body is rendered in emphasis italics, but that is a minor style point. I found no missing or extra text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Inline math is rendered as garbled pseudo-markup with stray underscores and misplaced italic/subscript markers, for example `A_<sub>m</sub>_`, `F_<sub>q</sub>_(_m_)`, `F_<sub>q<sup>m</sup></sub>_[_X_]`, `Z_<sub>m</sub>_`, `_k\\<m_`, `a_<sub>1</sub>-_a_<sub>2</sub>_`. The calligraphic and blackboard-bold letters are lost, so the symbols are wrong or inconsistent, and `A=B=_G_` has the same problem."
+        }
+      ],
+      "analysis": "The extraction contains all of the page text, formulas, and Theorem 2.1 in the correct order. The formulas (2.1)–(2.3) and the displayed products are rendered correctly. The problem is the inline markup. Many symbols are written as broken pseudo-Markdown, such as `A_<sub>m</sub>_`, `F_<sub>q</sub>_(_m_)`, `F_<sub>q<sup>m</sup></sub>_[_X_]`, `Z_<sub>m</sub>_`, `_k\\<m_`, and `a_<sub>1</sub>-_a_<sub>2</sub>_`. These put stray underscores and italic markers around mathematical symbols that the page shows as plain math. The page also has calligraphic 𝒜, 𝓕 and 𝒢 and blackboard-bold 𝔽, which these fragments render as plain letters. `A=B=_G_` has the same problem: the page shows calligraphic letters, and the extraction gives plain A and B with an italic G.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break word split 'inte gers' in Definition 2.3 (the page has 'integers')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Malformed markup 'F_<sub>q</sub>_' and 'F_<sub>q</sub>_(_m_)' appears where the page shows 𝔽_q or ℱ_q(m). The sets 'A=F_q(m)' and 'B=F_q(n)' are also written with plain letters and broken markup instead of calligraphic 𝒜 and ℬ."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order: Lemma 2.2, the paragraph after it, questions (i) and (ii), Definition 2.3 with (2.4) and (2.5), the following paragraphs, and the start of Example 2.4. The math matches. There are a few text artifacts. The word 'integers' is split as 'inte gers'. Several places use stray emphasis and subscript markup such as 'F_<sub>q</sub>_', where the page shows plain 𝔽_q or ℱ_q(m). Calligraphic 𝒜, ℬ and ℛ appear as plain letters in some spots.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The congruence modulus is run together with its argument and has no space or operator formatting. The extraction has `t\\equiv 0(modr)`, `t\\equiv k(modm)`, `(modn)` and `(modlcm(n,r))`. The page shows `(mod r)`, `(mod m)`, `(mod n)` and `(mod lcm(n,r))`. This changes the text, and the unescaped `modr` would render as a single garbled italic token.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's text, theorem, proof and closing paragraph in the right order. The prose and the displayed equations match the page. The one problem is in several math expressions. In `(modr)`, `(modm)`, `(modn)` and `(modlcm(n,r))`, the word mod is run together with the next symbol, where the page shows `(mod r)`, `(mod m)` and so on. The extraction also writes gcd and lcm without a backslash or `\\operatorname`, so they would render as italic variables. This is a smaller formatting problem than the mod errors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section: the header, the 2.1 paragraph, Corollary 2.6 and its proof, Theorem 2.7 with items (i)–(iii), Lemma 2.8 with equation (2.7), the observation paragraph with the f_0 product formula, the paragraph citing [4], and the start of Theorem 2.9. The text, formulas and reading order all match the page. The run-in heading '2.1. Irreducible diamond products of polynomials.' is rendered as a separate heading, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The word 'cancellation' in Corollary 2.10 is split as 'cancella tion', a line-break hyphenation artifact that leaves a stray space."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order: the theorem tail with (2.8), the proof, Corollary 2.10, the section 2.2 heading, and equation (2.9). The formulas match the page. The one defect is in Corollary 2.10, where the page's end-of-line hyphenation 'cancella-tion' appears as 'cancella tion'. Some italic markup is stray, such as the underscores around F_<sub>q</sub>, but it is harmless.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the page with the extraction paragraph by paragraph. This covers the opening paragraph, the definition of ν_p, Lemma 2.11 and its proof, Theorem 2.12 with items (i)–(iii) and its proof, and Corollary 2.13 with its product formulas and closing sentence. The text, formulas, indices and reading order all match the page. The only differences are cosmetic markup quirks, such as the italic and subscript handling around F_q and the line break in the product formulas, and these do not change the content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Garbled markup around F_q in 'over F_<sub>q</sub>_, so-called': stray underscores and a sub tag are used instead of proper math (\\(\\mathbb{F}_q\\))."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifact: 'More pre cisely' should be 'More precisely'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all the content: the section heading, the paragraphs, equations (3.1) to (3.3), the representation line, and the closing sentence. Two text errors appear. In the φ-product paragraph, 'over F_<sub>q</sub>_, so-called' has broken markup, because the page shows plain 𝔽_q. The same paragraph also contains 'More pre cisely', where the page has 'More precisely' and a stray space was inserted. The section 3.1 heading is rendered as a heading, whereas the page has a run-in bold title. That is acceptable. The math is otherwise correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inequality symbol ≤ is garbled into the invalid macro '\\unknown' in three places in the proof of Lemma 3.2: 'we have k\\unknown m', 'k\\unknown m' (the second use), and 'Together with k\\unknown m we arrive at k=m'."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order: Lemma 3.1 and its proof, then Lemma 3.2 and its proof, with the formulas matching. The one defect is the symbol 'k ≤ m' (\\leqslant on the page). It is rendered as the invalid LaTeX macro '\\unknown' in three places: 'Therefore, we have k\\unknown m', 'k\\unknown m' in the claim, and 'Together with k\\unknown m'. The other markup oddities, such as escaped '>' and F_<sub>q<sup>m</sup></sub> for the field, are cosmetic.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inequality symbol in 'deg(v_s) ⩽ n-1' was rendered as the garbled token '\\unknown'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page in content and reading order. This covers Remark 3.3, the Section 3.2 heading and text, Theorem 3.4 and the start of its proof. One error: in the proof, the page shows 'deg(v_s) ⩽ n−1', but the extraction has the garbled token '\\unknown' in place of the ≤ symbol.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. It covers the proof ending, Remark 3.5, Theorem 3.6 with its proof, and Section 3.3. The math, the text, and the reading order match the page. The page's own typo \"form Lemma\" and the \"s=1,...,n-1 =: r\" index range are reproduced as printed. The emphasis markup is only cosmetic. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inequality symbol (⩽) in 'The estimate 1/2 ⩽ |F_q(m)|/q^m' is replaced by the garbled token \\unknown."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The inequality symbol (⩾) in 'the probability ... is ⩾ 1/2' is replaced by the garbled token \\unknown."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and reading order. The theorem, algorithm, remark and proof all appear. The only real defect is in the last paragraph of the proof. The inequality symbols ⩽ and ⩾ were not converted and appear as the literal token \\unknown. This happens in 'The estimate 1/2 ⩽ |F_q(m)|/q^m' and in 'is ⩾ 1/2'. Some of the subscript and superscript HTML markup is awkward, but it renders the same content, so I don't count it as an error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no meaningful differences. The intro paragraph, the Algorithm 2 header and its steps, the matrix paragraph, the displayed formulas, and Proposition 3.9 with items (i) and (ii) are all present and in page order. The extraction leaves out the algorithm line numbers, which is acceptable. It uses a hyphen in 'Petr-Berlekamp' where the page has an en dash, which is trivial. The page's 'F_q(m) × F_q(m)' typo is reproduced as it appears.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inequality symbol ⩾ in 'k=[F_{q^k}:F_q] ⩾ r > m/m_1' was rendered as the invalid command '\\unknown'."
+        }
+      ],
+      "analysis": "I compared the extraction with the page. The matrices, the polynomials, the example text and the proposition and proof all match. The one error is in the proof. The page shows k = [F_{q^k}:F_q] ⩾ r > m/m_1. The extraction has the invalid LaTeX command \\unknown in place of the ⩾ symbol. The extraction also has a stray escaped '\\>' in 'r\\>n/n_1', but this is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Lemma 3.12 statement has the garbled token '\\unknown' in place of ≤: 'm\\unknown[F_q(ψ(α)):F_q]deg(ψ)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Lemma 3.12 proof has '\\unknown' in place of ≤: 'deg(f)\\unknown deg(h)deg(ψ)'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Remark 3.15 has '\\unknown' in place of ≤ in 'k=ord(u_1(α))\\unknown q^m-1' and 'ℓ=ord(v_1(β))\\unknown q^n-1'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Remark 3.15 display has '\\unknown' in place of ≤ in 'lcm(k,ℓ)\\unknown kℓ'."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and reading order. All sections, the lemma, proposition, example, remark and final display are present. The only problem is that the ≤ symbol was not converted. It appears as the literal token \\unknown in the Lemma 3.12 statement, in its proof, and twice in Remark 3.15. These are garbled formulas.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, including the running header, the intro paragraph, the definition of N_q(m), section 4.1, Theorem 4.1 with items (i) to (iii), and the full proof. The text, formulas, order and references (for example \"(3)\" and \"[7, Theorem 2.3.2]\") all match the page. The section heading is a run-in heading on the page and appears as a separate heading in the extraction, which is acceptable. The stray italic markers around subscripts are cosmetic. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inequality symbols in the proof of Theorem 4.2 were rendered as the invalid LaTeX token \\unknown. These should be ≤ for dim(im(ψ)) ≤ k, and ≥ for dim(ker(ψ)) ≥ m−k and deg(ψ) ≥ q^{m−k}."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, formulas, theorem, proof and proposition in the correct order. The one real defect is in the proof of Theorem 4.2. The inequality symbols ≤ (in dim(im(ψ)) ≤ k) and ≥ (in dim(ker(ψ)) ≥ m−k and deg(ψ) ≥ q^{m−k}) were replaced by the invalid token \\unknown. The extraction also has some stray emphasis and subscript markup around F_q, which is cosmetic.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, section by section. The proof equations, Definition 4.4, the normality argument and the closing line all match. The extraction writes the field F_{q^{mn}} as \"F_<sub>q<sup>mn</sup></sub>_\", which is a markup artifact but still reads correctly. The sum limits in the proof also match the page, including the page's own i=1 lower limit. I found no missing or spurious content, and the reading order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The inequality symbols (≤ and ≥) are replaced by the invalid LaTeX macro \\unknown. This happens in Theorem 4.6 (ii) and (iii), in proof step (ii) (ν2(t) ≥ ν2(m)), and in the statements \"ν2(m) ≤ ν2(k)\" and \"ν2(n) ≤ ν2(ℓ)\"."
+        }
+      ],
+      "analysis": "The extraction follows the page's text, theorems, proofs and equation (4.2) in the correct order. The one fault is the inequality symbols. The page shows ≤ in Theorem 4.6 (ii) and (iii), in \"ν2(m) ≤ ν2(k)\" and in the proof's (iii). It shows ≥ in \"ν2(t) ≥ ν2(m)\". The extraction renders all of these as the literal token \\unknown, which is a garbled, unrenderable macro.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "issues": [],
+      "analysis": "I compared the remark text, the reference list (items 1–18) and the author affiliation and email block against the page. All of it is present and in the right order. The wording of the remark matches the page, including the citations and the staircase polynomial/binomial discussion. The extraction writes X^{mn}-1 with HTML superscript markup and a plain hyphen, which is acceptable. The remaining differences are minor: hyphens in place of en dashes in page ranges, and the running header is included. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 22,
+      "issues": [],
+      "analysis": "The page has a running header (page number 22 and the author names), followed by two address blocks. L. Krompholz, University of Rostock, Germany, with an email address. G. Kyureghyan, University of Rostock, Germany, with an email address. The extraction contains the header, both blocks, and both email addresses in the same order. The email addresses match the page. The header and the first address block are joined on one line, which is acceptable because running headers are optional. No content is missing or added.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 22,
+    "extracted": 22,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 10,
+    "flagged": 12,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,81 @@
+
+where $\mu_t^1, \mu_t^2 \in \calP([0,1])'$. We define $\cvfun_t:\R^t\to \R$ and $\cvfun_0$ analogously without the superscript $n$. 
+Note that 
+
+
+\begin{align*}
+\cvfun^n_t(Z^n_{\leq t})&=\sum_{s=1}^{t}X^n_s+V^n_t(X^n)=\phi^n_t(\cvfun^n_{t+1}(Z^n_{\leq t+1})), \; t\geq 1, 
+\quad \cvfun^n_0=V^n_0(X)=\phi^n_0(\cvfun^n_1(Z^n_{\leq 1})), \\
+\cvfun_t(Z_{\leq t})&=\sum_{s=1}^{t}X_s+V_t(X)=\phi_t(\cvfun_{t+1}(Z_{\leq t+1})), \; t\geq 1, 
+\quad \cvfun_0=V_0(X)=\phi_0(\cvfun_1(Z_{\leq 1})). 
+\end{align*}
+
+
+Therefore, the proof is complete once we show the convergence $\lim_{n\to\infty}\cvfun^n_0=\cvfun_0$. 
+
+The argument of the proof is backwards induction. We will show that for $t = T, \dots, 1$, 
+
+
+\begin{itemize}
+\item[{\bf UI($t$):}] $(\calL(\cvfun^n_t(Z^n_{\leq t}) \mid Z^n_{\leq s} = z^n_{\leq s}))_n$ is uniformly integrable for each $s = 1, \dots, t-1$ and $z^n_{\leq s} \to z_{\leq s}$,
+\item[{\bf CC($t$):}] $(\cvfun^n_t)_n$ is continuously convergent, i.e. $\cvfun^n_t(z^n_{\leq t}) \to \cvfun_t(z_{\leq t})$, whenever $z^n_{\leq t} \to z_{\leq t}$.
+\end{itemize}
+
+ {\bf UI($T$)} and {\bf CC($T$)} hold.
+
+For $s \in \{1, \dots, T-1\}$ and $z^n_{\leq s} \to z_{\leq s}$, {\bf UI($T$)} follows from \eqref{eq:condxnui} since norms on Euclidean spaces are equivalent and $|\cvfun^n_T(z^n_{\leq T})| = |\sum_{s=1}^T x^n_s| \leq \sum_{s=1}^T |x^n_s|$.   
+Moreover, 
+
+
+$$
+\cvfun^n_T(z^n_{\leq T}) = \sum_{s=1}^T x^n_s \to \sum_{s=1}^T x_s = \cvfun_T(z_{\leq T})
+$$
+
+
+whenever $z^n_{\leq T} \to z_{\leq T}$, yielding {\bf CC($T$)}.
+
+ {\bf UI($t+1$)}, {\bf CC($t+1$)} together imply {\bf UI($t$)}, {\bf CC($t$)}.
+
+Fix $s\in \{1,\dots,t-1\}$ and sequence $(z^n_{\leq s})_n$ with $z^n_{\leq s}\to z_{\leq s}$. 
+Let $\kappa^n_{s+1,t+1}(z^n_{\leq s},\cdot)$ and $\kappa_{s+1,t+1}(z_{\leq s},\cdot)$ be regular versions of the conditional distributions 
+
+
+$$
+\P((Z^n_{s+1},\dots,Z^n_{t+1})^{\trans} \in \cdot \mid Z^n_{\leq s} = z^n_{\leq s})
+\quad\text{and}\quad
+\P((Z_{s+1},\dots,Z_{t+1})^{\trans} \in \cdot \mid Z_{\leq s} = z_{\leq s}).
+$$
+
+  
+By assumption \eqref{eq:contconv}, $\kappa^n_{s+1,t+1}(z^n_{\leq s},\cdot)\weakly \kappa_{s+1,t+1}(z_{\leq s},\cdot)$. 
+Since $(\cvfun^n_{t+1}(z^n_{\leq s}, \cdot ))$ is continuously convergent by the induction assumption {\bf CC($t+1$)}, by the generalized continuous mapping theorem (\cite[Theorem 4.27, Exercise 27]{Kallenberg-02}), 
+
+
+$$
+\kappa^n_{s+1,t+1}(z^n_{\leq s}, \cdot) \circ (\cvfun^n_{t+1}(z^n_{\leq s}, \cdot))^{-1} \weakly \kappa_{s+1,t+1}(z_{\leq s}, \cdot) \circ (\cvfun_{t+1}(z_{\leq s}, \cdot))^{-1}, 
+$$
+
+
+i.e.
+
+
+\begin{align}\label{conv:Weak123}
+\calL(\cvfun^n_{t+1}(Z_{\leq t+1}^n) \mid Z^n_{\leq s} = z^n_{\leq s}) \weakly \calL(\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq s} = z_{\leq s}).
+\end{align}
+
+
+Lemma \ref{lem:gaussian_value} shows that the limiting distribution in \eqref{conv:Weak123} is Gaussian. 
+By Lemma \ref{lem:BoundRec}, there exists a constant $c > 0$, such that
+
+
+$$
+|\cvfun^n_t(z)| \leq c \E[|\cvfun^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z].
+$$
+
+
+Hence, it is sufficient to show uniform integrability of
+
+
+\begin{align}\label{eq:UI23}
+\Big(\calL\big(\E[|\cvfun^n_{t+1}(Z^{n}_{\leq t+1})| \mid Z^n_{\leq t}] \mid Z^n_{\leq s}=z^n_{\leq s}\big)\Big)_n.
+\end{align}

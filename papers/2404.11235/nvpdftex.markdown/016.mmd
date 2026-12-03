@@ -1,0 +1,36 @@
+where the conditional expectations \(\mathbb{E}\big[A_{k,s_{t+2}}\big|\bar{s}_{t+2},\mathcal{F}_t\big]\) for _k_=0_,_2_,...,p_ are calculated by equations (75) and (76) and the conditional expectations \(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}\big|\bar{s}_{t+2},\mathcal{F}_t\big]\) for _k_=0_,...,p_ are calculated equation (100). To illustrative purpose, we assume that \(s_{t+1},s_{t+2}\in\mathcal{A}_{\bar{s}_t}\cap\mathcal{A}_{\bar{s}_t^c}\) and positions of the regimes _s_<sub>_t_+1</sub> and _s_<sub>_t_+2</sub> in the regime vector \(\gamma\) are _k_<sub>1∗</sub> and _k_<sub>2∗</sub>, respectively, that is,
+
+\(k_{i*}=\{k\in\{1,\dots,r_\gamma\}|\gamma_k=s_{t+i},k=1,\dots,r_\gamma\}\) (102)
+
+for _i_=1_,_2. Then, we have that for _i_=1_,...,n_, _j_=1_,...,l_, and _k_=0,
+
+\(\big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\big)_{i,j}=-\sum_{\ell=1}^n\frac{\partial\varphi(Z_{\gamma_{k_{2*}}}|\gamma_{k_{2*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{2*}}})_{i,l+\ell}}\frac{\partial\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{\ell,j}},\) (103)
+
+for _s_<sub>_t_+1</sub>=_s_<sub>_t_+2</sub>, _i_=1_,...,n_, and _k_=1,
+
+\(\big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\big)_{i,i}\)<br>
+\(=-\sum_{\ell=1,\ell\neq i}^n\frac{\partial\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{i,l+\ell}}\frac{\partial\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{l+\ell,i}}-\frac{\partial^2\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{i,l+i}^2},\)(104)
+
+and for other cases (_i,j_=1_,...,n_ and _k_=1_,...,p_),
+
+\(\big(\mathbb{E}\big[A_{1,s_{t+2}}A_{k,s_{t+1}}|\bar{s}_{t+2},\mathcal{F}_t\big]\big)_{i,j}=-\sum_{\ell=1}^n\frac{\partial\varphi(Z_{\gamma_{k_{2*}}}|\gamma_{k_{2*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{2*}}})_{i,l+\ell}}\frac{\partial\varphi(Z_{\gamma_{k_{1*}}}|\gamma_{k_{1*}},\mathcal{F}_t)}{\partial(Z_{\gamma_{k_{1*}}})_{l+(k-1)p+\ell,j}}.\) (105)
+
+Because the exact calculation of forecast of the process of endogenous variables is complicated, we consider an approximation, which is used to calculate the forecast of the endogenous variables in Bańbura et al. (2010). For _u_=_t_+1_,...,T_, by the iterated expectation formula, conditional on the regime vector _s_, the exact forecast is given by the following equation
+
+\(\mathbb{E}\big[y_u\big|s,\mathcal{F}_t\big]=\mathbb{E}\big[\Pi_{s_u}\mathsf{Y}_u\big|s,\mathcal{F}_t\big]=\mathbb{E}\big[\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathsf{Y}_u\big|s,\mathcal{F}_t\big].\) (106)
+
+Bańbura et al. (2010) approximate the last expression by \(\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathbb{E}\big[\mathsf{Y}_u\big|s,\mathcal{F}_t\big].\) Consequently, the forecast is approximated by
+
+\(\mathbb{E}\big[y_u\big|s,\mathcal{F}_t\big]\approx\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathbb{E}\big[\mathsf{Y}_u\big|s,\mathcal{F}_t\big].\) (107)
+
+For _t_=_u_-1, the approximation becomes exact, namely,
+
+\(\mathbb{E}\big[y_u\big|s,\mathcal{F}_{u-1}\big]=\mathbb{E}\big[\Pi_{s_u}\big|s,\mathcal{F}_{u-1}\big]\mathsf{Y}_u.\) (108)
+
+However, for _u_=_t_+2_,...,T_, one should study the quality of the very simple approximation.
+
+## 3.1.3 Minnesota Prior
+
+In practice, one usually adopts Minnesota prior to estimating the parameters of the VAR(_p_) process. The first version of Minnesota prior was introduced by Litterman (1979). Also, Bańbura et al. (2010) used Minnesota prior for large Bayesian VAR and showed that the forecast of large Bayesian VAR is better than small Bayesian VAR. However, there are many different variants of the Minnesota prior, we consider a prior, which is included in Miranda-Agrippino and Ricco (2018). The idea of Minnesota prior is that it shrinks diagonal elements of the matrix _A_<sub>1</sub> toward \(\phi_i\) and off-diagonal elements of _A_<sub>1_,s<sub>t</sub>_</sub> and all elements of other matrices _A_<sub>0_,s<sub>t</sub>_</sub>_,A_<sub>2_,s<sub>t</sub>_</sub>_,...,A<sub>p,s<sub>t</sub></sub>_ toward 0, where \(\phi_i\) is 0 for a stationary variable _y<sub>i,t</sub>_ and 1 for a variable with unit root _y<sub>i,t</sub>_. For the prior, it is assumed that conditional on
+
+16

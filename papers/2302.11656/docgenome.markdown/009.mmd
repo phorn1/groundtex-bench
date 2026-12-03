@@ -1,0 +1,49 @@
+Among the plethora of dependent nonparametric processes \citep[see the recent review by][for a detailed description]{quintana2020dependent}, we focused on the Dependent Probit Stick-Breaking (DPSB) process for its success in applications, good theoretical properties, and ease of computation \citep{rodriguez2011nonparametric}. Consistently with this, we specify: 
+
+
+\begin{align}
+    V_{l}^{(t)}(x_i)  = \Phi(\alpha_{l}^{(t)}(x_i)), \quad 
+    \alpha_{l}^{(t)}(x_i) \sim \Norm( \beta_{0l}^{(t)} + x_i^T\beta_{l}^{(t)},1),
+    \label{eq:model4}
+\end{align}
+
+
+where $\Phi(\cdot)$ is the Probit function and $\{\alpha_{l}^{(t)}(x_i) \}_{l\geq 1}$  has Gaussian distributions with mean a linear combination of the $p$ covariates $x_i$.
+
+As commonly done, we assume the kernel $\mathcal{K}$ to be a Gaussian, so that model \eqref{eq:model1}--\eqref{eq:asdiscreteG} specifies to
+
+
+\begin{align}
+     \{Y_i | \x_i,t, S_{i}^{(t)}=l, \eta^{(t)}, \sigma^{(t)} \}\sim \Norm (\eta^{(t)}_{l},\sigma^{2(t)}_{l}).
+      \label{eq:model5} 
+      \end{align}
+
+
+where $\eta^{(t)}$ and $\sigma^{(t)}$ represent the infinite sequences $\{\eta_{l}^{(t)}\}_{l\geq 1}$ and $\{\sigma_{l}^{(t)}\}_{l\geq 1}$, respectively. 
+
+Prior elicitation is completed by assuming for the regression parameters  in \eqref{eq:model4} the conjugate priors
+
+
+\[
+\beta_{ql}^{(t)} \sim \Norm(\mu_\beta, \sigma^2_\beta),
+\]
+
+
+for $t=0,1$, $l\geq 1$,and  $q=0, 1, \dots,p$ and for the parameters $\eta_l^{(t)}$ and $\sigma_l^{(t)}$ in \eqref{eq:model5}
+
+
+\[
+ \eta_l^{(t)} \stackrel{iid}{\sim} \Norm(\mu_\eta,\sigma_\eta^2), \mbox{ and } \sigma_l^{(t)} \stackrel{iid}{\sim} \mbox{InvGamma}(\gamma_1,\gamma_2).
+\]
+
+
+where InvGamma($\gamma_1, \gamma_2$) represents the inverse-gamma distribution with shape parameter $\gamma_1 \in \mathbb{R}^+$ and scale parameter $\gamma_2 \in \mathbb{R}^+$, and mean equal to $\frac{\gamma_2}{\gamma_1-1}$ and variance $\frac{\gamma_2^2}{(\gamma_1-1)^2(\gamma_1-2)}$.
+
+Sampling from the posterior distribution is straightforward via Gibbs sampling. Details are reported in the Supplementary Material.
+
+\subsection{Groups Identification and Causal Effects Estimation}
+
+
+One of the advantages of BNP mixtures is their ability to cluster the observations. Consistently with our goal of defining heterogeneous causal effects, herein we discuss how to estimate mutually exclusive \textit{groups} of observations, each characterized by different GATEs.
+
+Consistently with the BNP literature, we call \textit{clusters} the sets defining the estimated partition for each treatment level $t\in \{0,1\}$. We then combine these clusters to estimate the \textit{groups} into which the observations are divided, and for each group, we calculate a different GATE. Note that we use the term \textit{cluster} differently from \textit{group}. The former refers to the sets defined for a specific $t$ as a byproduct of the infinite mixture model specification obtained through \citet{wade2018bayesian} procedure, while the latter refers to  the final groups for which we computed different GATE.

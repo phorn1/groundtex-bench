@@ -1,0 +1,37 @@
+### 3.1 Distributions
+
+For the regime vector $\bar{s}_t$ and regime $\alpha_k$, we define sets
+
+$$S_{t,\alpha_k}:=\big\{u\in\{1,\dots,t\}\big|s_u=\alpha_k,~u=1,\dots,t\big\},~~~k=1,\dots,r_{\alpha}.$$
+
+For $k=1,\dots,r_{\alpha}$, the set $S_{t,\alpha_k}$ consists of indexes of regimes in the regime vector $\bar{s}_t$ that equal the regime $\alpha_k$. Let us suppose that $q_{t,\alpha_k}:=|S_{t,\alpha_k}|$ is a number of regimes in the regime vector $\bar{s}_t$ that equal the regime $\alpha_k$ and elements of the set $S_{t,\alpha_k}$ are given by
+
+$$S_{t,\alpha_k}=\{k_{t,1},\dots,k_{t,q_{t,\alpha_k}}\},~~~k=1,\dots,r_{\alpha}.$$
+
+Further, we define indexes
+
+$$o_t:=\big\{k\in\{1,\dots,r_\alpha\}\big|s_t=\alpha_k,~k=1,\dots,r_\alpha\big\},~~~t=1,\dots,t.$$
+
+The index $o_t$ represents a position of the regime $s_t$ in the regime vector $\alpha$. Let $\pi_{\alpha}:=\big(\pi_{\alpha_1}',\dots,\pi_{\alpha_{r_{\alpha}}}'\big)'$ be an $([ndr_{\alpha}]\times1)$ random coefficient vector, whose sub–vectors are different and which corresponds to the regime vector $\bar{s}_t$, $y_{t,\alpha_k}:=\Big(y_{k_{t,1}}',\dots,y_{k_{t,q_{t,\alpha_k}}}'\Big)'$ be an $([nq_{t,\alpha_k}]\times1)$ vector of endogenous variables, corresponding to the regime $\alpha_k$, and $\mathsf{Y}_{t,\alpha_k}^\circ:=\big[\mathsf{Y}_{k_{t,1}}:\dots:\mathsf{Y}_{k_{t,q_{t,\alpha_k}}}\big]$ be a $(d\times q_{t,\alpha_k})$ matrix of exogenous and endogenous variables, corresponding to the regime $\alpha_k$. By using a $(t\times r_\alpha)$ matrix $D_{\alpha}:=[j_{o_1}:\dots:j_{o_t}]'$ one can revive the vector $\pi_{\bar{s}_t}:=\text{vec}(\Pi_{\bar{s}_t})$ from the vector $\pi_{\alpha}$, that is, $\pi_{\bar{s}_t}=(D_{\alpha}\otimes I_{nd})\pi_{\alpha}$, where $j_o$ is an $(r_\alpha\times1)$ unit vector, whose $o$–th element equals one and others zero.
+
+#### 3.1.1 Conditional Distributions
+
+It follows from equations (33) and (34) that distributions of the random vectors $\bar{\xi}_t$ and $\pi_{\alpha}$ are obtained by
+
+$$\bar{\xi}_t~|~\Sigma_{\alpha},\bar{s}_t,\mathcal{F}_0\sim\mathcal{N}\big(0,\Sigma_{\bar{s}_t}\big),$$
+
+and
+
+$$\pi_{\alpha}~|~\Sigma_{\alpha},\alpha,\mathcal{F}_0\sim\mathcal{N}\Big(\pi_{0,\alpha},\Sigma_{\pi_{\alpha}}\Big),$$
+
+respectively, where $\Sigma_{\bar{s}_t}:=\text{diag}\{\Sigma_{s_1},\dots,\Sigma_{s_t}\}$ is an ($[nt]\times[nt]$) block diagonal matrix, corresponding to the regime vector $\bar{s}_t$ and $\Sigma_{\alpha}:=\big[\Sigma_{\alpha_1}:\dots:\Sigma_{\alpha_{r_{\alpha}}}\big]'$ is an $([nr_{\alpha}]\times n)$ matrix, $\pi_{0,\alpha}:=\big(\pi_{0,\alpha_1}',\dots,\pi_{0,\alpha_{r_{\alpha}}}'\big)'$ is an $([ndr_{\alpha}]\times1)$ prior hyperparameter vector, and $\Sigma_{\pi_{\alpha}}:=\text{diag}\big\{\Lambda_{0,\alpha_1}\otimes\Sigma_{\alpha_1},\dots,\Lambda_{0,\alpha_{r_{\alpha}}}\otimes\Sigma_{\alpha_{r_{\alpha}}}\big\}$ is an $([ndr_{\alpha}]\times[ndr_{\alpha}])$ block diagonal matrix, all of which correspond to the duplication removed regime vector $\alpha$. A connection between the random matrices $\Sigma_{\bar{s}_t}$ and $\Sigma_{\alpha}$ is
+
+$$\Sigma_{\bar{s}_t}=\text{diag}\big\{\big((D_{\alpha}\otimes I_n)\Sigma_{\alpha}\big)_1,\dots,\big((D_{\alpha}\otimes I_n)\Sigma_{\alpha}\big)_t\big\},$$
+
+where the matrix $\big((D_{\alpha}\otimes I_n)\Sigma_{\alpha}\big)_j$ equals $j$–th block matrix of the matrix $(D_{\alpha}\otimes I_n)\Sigma_{\alpha}$. On the other hand, by following Battulga (2024b), a distribution of $([nT]\times1)$ the random vector $y=(y_1',\dots,y_T')'$ is given by
+
+$$y~\big|~\pi_{\hat{s}},\Sigma_{\hat{s}},s,\mathcal{F}_0\sim\mathcal{N}\Big(\Psi_s^{-1}\varphi_s,\Psi_s^{-1}\Sigma_s(\Psi_s^{-1})'\Big),$$
+
+where the matrix $\Psi_s$ and the vector $\delta_s$ are
+
+$$\Psi_s:=\begin{bmatrix} I_n & 0 & \dots& 0 & \dots& 0 & 0\\ -A_{1,s_2} & I_n & \dots& 0 & \dots& 0 & 0\\ \vdots& \vdots& \dots& \vdots& \dots& \vdots& \vdots\\ 0 & 0 & \dots& -A_{p-1,s_{T-1}} & \dots& I_n & 0\\ 0 & 0 & \dots& -A_{p,s_T} & \dots& -A_{1,s_T} & I_n \end{bmatrix}$$

@@ -1,0 +1,50 @@
+\section{Numerical Results}
+
+
+In this section, we present a simulation study of several systems, along with an application to a real data set. These analyses demonstrate the strong performance of the FA-LR-IS algorithm compared to the supervised learning methods mentioned above.
+
+\subsection{Simulations}
+
+
+To evaluate our procedure, we conducted a simulation study with systems based on different configurations. Many scientific fields involve static or dynamic systems composed of multiple components, which can be grouped into distinct, interacting blocks. We assume that the system’s structural logic can be represented using a block diagram. Figure \ref{fig:models} presents a graphical representation of the four cases analyzed in this section.  
+
+The data for each case have been generated as follows. We simulate 500 samples with size $n=125$. Let $p$ denote the number of components of the system, then $p=9, 10, 15, 25$  respectively, in our examples. The data consists of a matrix with $p+1$ columns. The first $p$ columns report the state of the components $X_{1},X_{2},\ldots,X_{p}$ where each $X_k \in [0,1]$, $k=1,\ldots,p$; while the $p+1$ column refers to the state of system $Y$, which takes value 1 if the system is in operation and 0 otherwise. Then the components are combined in blocks, denoted as $F_j$, for $j = 1, 2, 3$. for example, in System 1. We assume that $cor(X_k,X_{k'})=0.9$ if components $k$ and $k'$ are disposed in the same block $F$; and  $cor(X_k,X_{k'})=0$ otherwise. This point is considered in Figure \ref{fig:models}, where the blocks of dependent components have been highlighted using dashed lines.
+
+The state of the system is simulated considering a latent variable that is not directly observed and is assumed to be $Y\rightarrow N(\Phi(\textbf{X}),\sigma)$, with  $\textbf{X}=(X_{1},X_{2},\ldots,X_{p})$ being a particular configuration of the state vector. We fix $\sigma=0.2$ and finally, the information about the state of system $Y$ is simulated from a Binomial distribution with event probability given by $R(\textbf{x})=P(Y>y_{0})$, with $y_{0}=0.5$.
+
+The structure function of each model is given in the following.
+
+
+\begin{itemize}
+
+	\item{\bf  System 1.} We consider a series-parallel system with $p=9$ components, as shown in Figure \ref{fig:models} (top plot). The system is composed of three blocks connected in series. The first two blocks are arranged in parallel and have three and four components, respectively. The third block consists of two components in series. In this context, the structure function of the system is given by the following expression
+	$$
+	\phi(\textbf{x})=\min(\max(x_{1},\min(x_{2},x_{3})),\max(\min(x_{4},x_{5}),  \min(x_{6},x_{7})),\min(x_{8},x_{9})),
+	$$
+	where $x_{j}$ denotes the state of the $j$th component, $j=1,2,\ldots,9$. 
+
+	\item{\bf System 2.} We consider a series-parallel combination system with $p=10$ components, as displayed in Figure \ref{fig:models} (second plot). The system is composed of four parallel blocks connected in series. The first two blocks have two components each and the next two blocks have three components each. In this case, the structure function of the system is given by the following expression
+	$$
+	\phi(\textbf{x})=\min(\max(x_{1},x_{2}),\max(x_{3},x_{4}),
+	\max(x_{5},x_{6},x_{7}),\max(x_{8},x_{9},x_{10})),
+	$$
+
+	where $x_{j}$ denotes the state of the $j$th component, $j=1,2,\ldots,10$.
+
+	\item{\bf System 3.} We consider a bridge structure with $p=15$ components as displayed in the bottom plot of Figure \ref{fig:models} (third plot). A simple bridge structure has been modified introducing redundancy \cite{Sahoo14}. That is, each node has been replaced by a block consisting of three units connected in parallel.
+	\begin{equation*}
+		\phi(\textbf{x})=\max(\min({\bf x}_1,{\bf x}_4),\min({\bf x}_1,{\bf x}_3,{\bf x}_5),\min({\bf x}_2,{\bf x}_3,{\bf x}_4),\min({\bf x}_2,{\bf x}_5))
+	\end{equation*}
+	where ${\bf x}_{k}=\max(x_{3k-2},x_{3k-1},x_{3k})$ , for $k =1, \ldots, 5$, and $x_j$ denoting the state of the $j$th component, $j=1,2,\ldots,15$.
+
+	\item{\bf System 4.} We consider a bridge structure with $p=25$ components as displayed in the bottom plot of Figure \ref{fig:models} (bottom plot). A simple bridge structure has been modified introducing redundancy. That is, each node has been replaced by a block consisting of a bridge structure with five components.
+	\begin{equation*}
+		\phi(\textbf{x})=\max(\min({\bf x}_1,{\bf x}_4),\min({\bf x}_1,{\bf x}_3,{\bf x}_5),\min({\bf x}_2,{\bf x}_3,{\bf x}_4),\min({\bf x}_2,{\bf x}_5))
+	\end{equation*}
+	where 
+	\begin{eqnarray*}
+		&& {\bf x}_{j}=\max(\min(x_{5j-4},x_{5j-1}),\min(x_{5j-4},x_{5j-2},x_{5j}), \\
+		&& \hspace{2cm} \min(x_{5j-3},x_{5j-2},x_{5j-1}),\min(x_{5j-3},x_{5j})),
+	\end{eqnarray*}
+	for $j =1, \ldots, 5$, and $x_k$ denoting the state of the $k$th component, $k=1,2,\ldots,25$.
+\end{itemize}

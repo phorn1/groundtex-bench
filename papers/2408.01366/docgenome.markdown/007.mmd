@@ -1,0 +1,18 @@
+\caption{ An illustration of the task setup for peg insertion with keyway and pouring task. }
+
+\textbf{Peg Insertion with Keyway.} This task is an upgraded version of peg insertion, where the robot needs to align a peg with a key to the keyway on the base by rotating and then insert the peg fully. The alignment primarily relies on tactile feedback, as the camera cannot observe inside the hole. This task consists of three stages: 1) \textit{First Insertion}, where the robot aligns the peg with the hole and inserts it until the key collides with the base, 2) \textit{Rotating}, where the robot aligns the key with the keyway on the base by rotating the peg based on tactile feedback, and 3) \textit{Second Insertion}, where the robot further inserts the peg to the bottom. We use RGB, depth and touch modalities in this task.
+
+Fig.~\ref{fig:task} briefly shows the two tasks. See Appendix~\ref{supp:details} for a more detailed task setup for both tasks.
+
+\subsection{Physical Setup and Experimental Details}
+
+
+\textbf{Robot Setup and Data Collection.} We use a 6-DoF UFACTORY xArm 6 robotic arm equipped with a Robotiq 2F-140 gripper in all experiments.  For both tasks, we generate Cartesian space displacement commands at a policy frequency of 5 Hz.
+We use an Intel RealSense D435i camera to record visual data (RGB and depth) with a resolution of $640 \times 480$ at a frequency of 30Hz. We use a desktop microphone to record audio at a sampling rate of 44.1kHz. Tactile data are recorded by a GelSight~\cite{yuan2017gelsight} mini sensor with a resolution of $400 \times 300$ and a frequency of 15Hz.
+
+\textbf{Baselines.} We compare our method with three baselines in both tasks: 1) the concat model which directly concatenates all the uni-modal features~\cite{han2021learning,guzey2023dexterity,liang2020robust,fu2023safe}, 2) Du et al.~\cite{du2022play} that uses LSTM to fuse the uni-modal features and the additional proprioceptive information, and 3) MULSA~\cite{li2022see} which fuses the uni-modal features via self-attention. We also compare our method with two variants in each task: MS-Bot (w/o A/D) and MS-Bot (w/o T/R) where one modality in the task is removed (audio and touch for pouring while depth and RGB for peg insertion). 
+
+\subsection{How much improvement does stage-guided dynamic multi-sensory fusion provide?}
+
+
+To evaluate how much improvement MS-Bot brings compared to previous methods, we conduct comparative experiments on the two tasks. For each task (considering changing initial weight and target weight as two tasks), we collect 30 human demonstrations and use 20 of them as the training set, leaving the remaining 10 as the validation set. For both tasks, we conduct 10 real-world tests.

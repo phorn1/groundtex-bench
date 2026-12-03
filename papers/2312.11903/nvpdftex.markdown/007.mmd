@@ -1,0 +1,21 @@
+<graphics>
+
+Figure 5: Three-dimensional plots of data for (a) middle finger and elbow sensors in time-domain, raw data (b) trajectories build from three sensors, raw data, (c) middle finger and elbow sensors in time-domain, cleaned data and (d) trajectories build from three sensors, cleaned data
+
+spikes that breach the predetermined thresholds are automatically replaced with mean values of their neighbors. Signals that include longer periods of discontinuity are marked for manual investigation and deletion.
+
+Figure 5 shows 4 dynamic signs. Graphs 5 (a) and 5 (c) demonstrate data acquired by sensors on the elbow and middle finger across time before and after cleaning. In Figure 5 (b) and 5 (d) the trajectories built from signals obtained from three sensors is presented. Again, it is clearly seen that the cleaning procedure eliminates most of the spikes and that the gestures significantly differ from each other.
+
+Next, the data are combined to form the dataset fed for training the machine learning models for sign classification. Multiple models are designed to be tested and compared against each other, namely: LR, SVM, RF, DT and two KNN models.
+
+## 3 Experimental evaluation
+
+### 3.1 Experimental setup
+
+The device is worn by the user and remains on standby until the user begins to sign, then it starts the system starts recording the data. Each sign is split into 19 instances using three sensors, which add up to 57 scalar values per sign. Because of the small scale of the system, the models were created to take the whole sign data as input.
+
+A dataset of 1044 words and expressions (after data cleaning) is created using the device. The dataset is shuffled, then approximately 80% of this dataset (that is: 835 words and expressions)- is used for training the classifiers. The remaining samples are used for the performance test of the final classifiers.
+
+The machine learning models are done in python using _sklearn_ package and jupyter notebook in anaconda3. The classifiers’ hyperparameters were either left at their default values or modified
+
+7

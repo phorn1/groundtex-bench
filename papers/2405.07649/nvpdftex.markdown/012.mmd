@@ -1,0 +1,31 @@
+Using 12 in 13:
+
+\(\sum_{P2\cup P3\cup P4}u_{1i}=\sum_{P2\cup P3\cup P4}u_{2i}\frac{c_1}{c_2}\)
+
+Separating the terms, we get:
+
+\(\Longrightarrow\sum_{P2\cup P4}u_{1i}+\sum_{P3}u_{1i}=\sum_{P2\cup P4}u_{2i}\frac{c_1}{c_2}+\sum_{P3}u_{2i}\frac{c_1}{c_2}\)
+
+Using result 3. from lemma 3, we get:
+
+\(\sum_{P2\cup P4}u_{1i}=\sum_{P2\cup P4}u_{2i}\frac{c_1}{c_2}\)
+
+On simplifying, we have the result:
+
+\(\frac{\sum_{P2\cup P4}u_{1i}}{\sum_{P2\cup P4}u_{2i}}=\frac{c_1}{c_2}\) \(\text{(14)}\)
+
+Thus, the number of row indices for which the index doesn’t belong to _S_<sub>1_j_</sub> but belongs to _S_<sub>2_j_</sub> is equal to the number of row indices for which the index belongs to _S_<sub>1_j_</sub> but doesn’t belong to _S_<sub>2_j_</sub>. What does the index not belonging to _S_<sub>1_j_</sub> but belonging to _S_<sub>2_j_</sub> mean? It means that the corresponding entry in the **X<sub>1</sub>** matrix is non-zero for the column under consideration (i.e., it is 1) whilst the corresponding entries in the **X<sub>2</sub>** matrix are zero. Similarly, the index belonging to _S_<sub>1_j_</sub> but not belonging to _S_<sub>2_j_</sub> means that the corresponding entry in the **X<sub>2</sub>** matrix is non-zero for the column under consideration (i.e., it is 1) whilst the corresponding entries in the **X<sub>1</sub>** matrix are zero. Thus, the number of non-zero entries are the same in both matrices **X<sub>1</sub>** and **X<sub>2</sub>** for a given column (since the rest of the entries are either both 1 or both 0). Thus, the two matrices are only different due to permutation.<br>
+Now, we consider multiple columns. We know that every column of **X** has a permutation of 0’s and 1’s corresponding to the ground truth **u** vector. The corresponding column vector in **Y** is different for different columns. However, the ground truth **u** vector remains the same throughout. Thus, the **u** vector generated from one of the permutations will certainly match that generated in the previous columns. An error is caused when the same "incorrect" **u** vector is generated for every column.<br>
+Consider Equation 4. Say we know the ground truth **u** vector. From 4 , we have:
+
+\((c_2-c_{s2})^2-(c_1-c_{s1})^2=\frac{|P_2|+|P_4|}{4}-\sum_{P_2}\left(c_1-c_{s1}\right)u_{1i}+\sum_{P_4}\left(c_1-c_{s1}\right)u_{1i}\)
+
+Thus,
+
+\((c_2-c_{s2})=\pm\sqrt{(c_1-c_{s1})^2+(c_1-c_{s1})\left(\sum_{P_4}u_{1i}-\sum_{P_2}u_{1i}\right)+\frac{|P_2|+|P_4|}{4}}\) (15)
+
+For this value to always be defined, the term inside the square root must always be non-negative. Thus,
+
+\((c_1-c_{s1})^2+(c_1-c_{s1})\left(\sum_{P_4}u_{1i}-\sum_{P_2}u_{1i}\right)+\frac{|P_2|+|P_4|}{4}\ge 0\forall\mathbf{u}_\mathbf{1}\)
+
+12

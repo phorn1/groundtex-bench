@@ -1,0 +1,43 @@
+ {\em Cluster Specific Parameters.}
+Thanks to the latent variables $S_i^{(t)}$, that cluster the units by the value of their outcome for the treatment level $t$, we know for each cluster $l \in \{1,\dots, L\}$, the allocated units and we can update the values of the parameters from their posterior distributions:
+
+
+\begin{align*}
+    \eta_{1}^{(t)} & \sim  \Norm\left( V_1^{-1}\times \left(\frac{\sum_{\{i: S_{i}^{(t)}=1\}}y_i(t)}{\sigma_{1}^{(t)2}} +\frac{\mu_\eta}{\sigma^2_{\eta}} \right),V_1^{-1}\right);\\
+\eta_{l}^{(t)} & \sim \Norm\left(V_l^{-1}\times \left(\frac{ \sum_{\{i: S_{i}^{(t)}=l\}}y_i(t)}{\sigma_{l}^{(t)2}} +\frac{\mu_\eta}{\sigma^2_{\eta}} \right),V_l^{-1}\right)\iv_{\{\eta_{tl}>\eta_{t(l-1)}\}} , \mbox{ for } l=2,\dots,L;\\
+    \sigma_{l}^{(t)2} & \sim \mbox{InvGamma}\left(\gamma_1+ \frac{n_{l}^{(t)}}{2},\gamma_2+\frac{\sum_{\{i: S_{i}^{(t)}=l\}} (y_i(t)-\eta_{l}^{(t)})^2}{2}\right), \mbox{ for } l=1,\dots,L;
+\end{align*}
+
+
+where $V_l=n_{l}^{(t)}/\sigma_{l}^{(t)2} +1/\sigma^2_{\eta}$, $\iv_{\{\cdot\}}$ is the indicator variable introduced in $\eta_{l}^{(t)}$ distribution, to resolve the label switching problem in the MCMC chains, and $n_{l}^{(t)}$ is the number of units allocated in the $l$-th cluster.
+
+ {\em Augmentation Scheme.}
+In order to sample from $\{\alpha_{l}^{(t)}(\x)\}_{l=1}^L$ and the corresponding weights $\{ \omega_{l}^{(t)}(\x)\}_{l=1}^L$, we need a data augmentation scheme. The idea was developed by \citet{albert2001sequential} and borrowed by \citet{rodriguez2011nonparametric} to obtain exact Bayesian inference for binary regression and computationally easy to include it in the Gibbs sampling \citep{albert2001sequential}. We can impute the augmented variables $Z_{l}^{(t)}(x_i)$ by sampling from its full conditional distribution \citep{rodriguez2011nonparametric}:
+
+
+\[
+    Z_{l}^{(t)}(x_i)|S_{i}^{(t)},\alpha_{l}^{(t)}(\x_i) \sim \begin{cases}
+    \Norm(\alpha_{l}^{(t)}(\x_i),1)\iv_{\R^+} \mbox{ if } S_{i}^{(t)}=l,\\
+    \Norm(\alpha_{l}^{(t)}(\x_i),1)\iv_{\R^-} \mbox{ if } S_{i}^{(t)}<l.
+\end{cases}
+\]
+
+
+The mean, $\alpha_{l}^{(t)}(\x_i)$, of the previous normal distributions is obtained from:
+
+
+\[
+    \alpha_{l}^{(t)}(\x_i)=\phi\left(\frac{\omega_{il}^{(t)}(\x_i)}{\prod_{r<l}(1-\Phi(\x_i^T\beta_{l}^{(t)})}\right)= \phi\left(\frac{\omega_{ir}^{(t)}(\x_i)}{1-\sum_{r<l}\omega_{ir}^{(t)}(\x_i)}\right);
+\]
+
+
+where $\phi(\cdot)$ is the continuous density function of Gaussian distribution. 
+
+ {\em Confounder-Dependent Weights.}
+To conclude the for-loop, the $\{\beta_{ql}^{(t)}\}_{q=0}^p =(\beta_{0l}^{(t)},\beta_{l}^{(t)})$, for  $l=1,\dots,\max(S_{i}^{(t)},L-1)$, are updated for the posterior distribution:
+
+
+\begin{align*}
+    \beta_{0l}^{(t)} & \sim \Norm( (1/\sigma^2_{\beta}+n)^{-1}\times (\mu_\beta/\sigma_\beta^2 +1_n^T\Tilde{\bf Z}),(1/\sigma^2_{\beta}+n)^{-1}); \\
+    \beta_{l}^{(t)} & \sim \Norm_{p}( W^{-1}\times (\mu_\beta/\sigma_\beta^2 +(\Tilde{\X})^T\Tilde{\bf Z}),W^{-1});
+\end{align*}

@@ -1,0 +1,30 @@
+
+\\
+Yossi Bokor Bleile\textsuperscript{1,2*},
+Pooja Yadav\textsuperscript{3},
+Patrice Koehl\textsuperscript{4},
+Florian Rehfeldt\textsuperscript{3}
+\\
+
+
+
+\textbf{1} Institute of Science and Technology Austria, Klosterneuburg, Austria
+\\
+\textbf{2} School of Mathematics and Statistics, The University of Sydney, Sydney, NSW, Australia
+\\
+\textbf{3} Experimental Physics I, University of Bayreuth, Bayreuth, Germany
+\\
+\textbf{4} Department of Computer Science, University of California, Davis, California, America
+
+* \href{mailto:yossi.bokorbleile@ista.ac.at}{yossi.bokorbleile@ista.ac.at (YBB)}
+
+\section*{Abstract}
+
+
+    Quantifying cellular morphology is a common approach in life sciences to study regulatory mechanisms, cell fate, homeostasis, and pathologies. However, inherent heterogeneities within cell populations can render traditional automated microscopy image analysis methods unreliable or even impossible. This often leads to manual inspection and pseudo-quantitative evaluation of cell images, which is prone to user bias and not readily reproducible. To address these challenges, we developed a computational framework based on topological data analysis (TDA) to investigate and quantify cell morphology heterogeneity with two sample sets exemplifying common cases in cell biology: human adult mesenchymal stem cells, which are primary cells derived from a patient, and HeLa cells, an immortalised cell line.
+    Our approach is based on the characterisation of the shape of the cell by its contour and the position of its nucleus. We build a filtering of the edges defining the contour using a radial distance function initiated from the nucleus. This filtering is then used to construct a persistence diagram that serves as a signature of the cell shape. Two cells can then be compared by computing the Wasserstein distance between their persistence diagrams. Given a cell population, we then compute a distance matrix that includes all pairwise distances between its members. We analyse this distance matrix using hierarchical clustering with different linkage schemes and define a purity score that quantifies consistency between those different schemes, which can then be used to assess homogeneity within the cell population. We illustrate and validate our approach by identifying sub-populations in human mesenchymal stem cell populations, and analysing the heterogeneity of a population of HeLa cells.
+
+\section*{Author summary}
+
+
+    The fundamental units of life are cells, and understanding how they grow, divide, die, and change shape is of central importance in many areas of the life sciences. In this paper, we focus on how to define and compare the shape of cells. We identify the shape of a cell with its contour (i.e. location of its membrane) supplemented with the position of its nucleus. We use topological data analysis to define a signature of that shape, generated from its persistent homology, a mathematical construction that reflects the relative position of the nucleus with respect to segments of the contours. We compute the distance between two cells as the Wasserstein distance between their shape signatures. Using this distance, we analyse populations of cells to help identify members with unusual shapes (usually referred to as outliers) as well as sub-populations. We validate our approach to identify sub-populations within human mesenchymal stem cell populations that are known to be heterogeneous, and search for outliers in a population of HeLa cells.

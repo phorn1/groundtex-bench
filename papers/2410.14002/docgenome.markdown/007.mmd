@@ -1,0 +1,57 @@
+
+as differences between future response value $\tilde{y}_i$ and its corresponding conditional predictive mean $\mu(\bx_i,\bbeta, \tilde{\bb},\bgamma)$. Similar to~\eqref{eq:ssreslm}, we define the posterior predictive residual sum of squares as
+
+
+\[
+  \widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta|\by,\bX) =  \EE\left[ \sum_{i=1}^{n} \left( \tilde{e}_i(\bx_i, \bbeta, \tilde{\bb},\bgamma) - \frac{1}{n} \sum_{j=1}^{n} \tilde{e}_j(\bx_j, \bbeta, \tilde{\bb},\bgamma) \right)^2 \big| \by, \bX, \tilde{\bb}, \btheta \right].
+\]
+
+
+The quantity $\widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta|\by,\bX)$ captures the overall deviation of the future response values from their mean, providing insight into the variation in potential future responses based on the considered model and available data $\by$ and $\bX$. On the other hand, $\widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta|\by,\bX)$ measures the sum of squares of deviations for differences between future response values and their corresponding conditional means, representing the residual unexplained variations.
+
+Analogous to the decomposition~\eqref{eq:TSSdecomp}, $\widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta|\by,\bX)$ can be decomposed as (see~\autoref{sec:sstdecomp} for details)
+
+
+\begin{equation}\label{eq:bayessstdecomp}
+   \widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta|\by,\bX) =  \widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta|\by,\bX) +  \widetilde{\mathrm{ESS}}(\tilde{\bb}, \btheta),
+\end{equation}
+
+
+where, similar to~\eqref{eq:ssreg}, the explained sum of squares
+
+
+\begin{align*}
+  \widetilde{\mathrm{ESS}}(\tilde{\bb}, \btheta|\bX) &= \sum_{i=1}^{n} \left( \mu(\bx_i,\bbeta, \tilde{\bb}, \bgamma) - \frac{1}{n} \sum_{j=1}^{n} \mu(\bx_j,\bbeta, \tilde{\bb}, \bgamma) \right)^2
+\end{align*}
+
+
+captures variations in the conditional mean~\eqref{eq:condmean}. Unlike $\widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta|\by,\bX)$ and $\widetilde{\mathrm{RSS}}(\tilde{\bb}, \btheta|\by,\bX)$, $\widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta|\bX)$ does not depend on the observed response vector $\by$ and only represents variations explained by the considered model over different rows of the covariate matrix $\bX$. This decomposition means on average, the total variation in the potential future response vectors can be partitioned into two sources: variation due to the specified conditional mean~\eqref{eq:condmean} and residual unexplained variation.
+
+\subsection{New definition of Bayesian $R^2$}
+
+Building on the same idea and structure as the classical $R^2$ in \eqref{eq:classicalr2}, we define the Bayesian $R^{2}$ for GAMMs as
+the quantity
+
+
+\[
+  R^{2}_{\mathrm{Bayes}}(\tilde{\bb}, \btheta|\by,\bX) = \frac{ \widetilde{\mathrm{ESS}}(\tilde{\bb}, \btheta | \bX) }{\widetilde{\mathrm{TSS}}(\tilde{\bb}, \btheta|\by,\bX)}.
+\]
+
+
+This definition aligns with the Bayesian $R^{2}$ proposed by \cite{gelman2019r},
+
+
+\[
+  R^{2}_{\mathrm{Bayes}} = \frac{\varfit}{\varres + \varfit},
+\]
+
+
+where $\varfit =  \widetilde{\mathrm{ESS}}(\tilde{\bb}, \btheta|\bX) / (n-1)$,
+
+
+\[
+ \varres = \frac{1}{n} \sum_{i=1}^{n} \sigma^{2}(\bx_i, \bbeta, \bb, \bgamma, \bphi).
+\]
+
+
+and $\sigma^{2}(\bx_i, \bbeta, \bb, \bgamma, \bphi)$ is the conditional variance~\eqref{eq:condvar} (see~\autoref{sec:bayesRsq} for details).

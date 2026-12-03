@@ -1,0 +1,852 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            140.7,
+            157.2,
+            474.1,
+            225.4
+          ],
+          "content": [
+            "A Novel Approach to Ultrasound Beamforming using Synthetic Transmit Aperture with Low Complexity and High SNR for Medical Imaging"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            154.7,
+            235.9,
+            456.6,
+            362.3
+          ],
+          "content": [
+            "Thenmozhi Elango (Department of Electrical Engineering, Anna University, Chennai, Tamilnadu,India) Samiyuktha Kalalii (Department of Electrical Engineering, Indian Institute of Technology Hyderabad) P. Rajalakshmi (Department of Electrical Engineering, Indian Institute of Technology Hyderabad)"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            275.0,
+            369.1,
+            336.2,
+            386.0
+          ],
+          "content": [
+            "Aug 5, 2014"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            133.8,
+            409.2,
+            217.9,
+            429.7
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                133.8,
+                409.2,
+                217.9,
+                429.7
+              ],
+              "content": [
+                "1 Abstract"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            436.1,
+            480.8,
+            605.7
+          ],
+          "content": [
+            "This paper presents an architecture for Ultrasound Beamforming using Synthetic Transmit Aperture with Low Complexity and High SNR for medical imaging. Synthetic Transmit Aperture is a novel approach in ultrasound imaging system by which frame rate and image quality is increased significantly on less data-transfer and computational requirements. The real-time beamforming performance of Phased Array(PA) method is limited by high computation and cost. Thus STA method(data-transfer rate-8MB/frame) advances over the Phased Array Method(data-transfer rate-95MB/frame) with comparitively much higher frame rate and Signal to Noise Ratio(SNR. In this paper, we have implemented receive beamforming using Synthetic Transmit Aperture (STA) method for eight channels and have obtained the sample data for reconstruction of image. The experimental results are compared with the conventional phased array and linear array beamforming, where it can be observed that the reduction in memory requirement and high SNR."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            133.8,
+            619.4,
+            288.2,
+            639.9
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                133.8,
+                619.4,
+                288.2,
+                639.9
+              ],
+              "content": [
+                "2 INTRODUCTION"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            646.3,
+            480.8,
+            672.4
+          ],
+          "content": [
+            "Ultrasound imaging is a technique that has become much more prevalent than other medical imaging techniques since this technique is more accessible, less"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            123.5,
+            480.8,
+            197.4
+          ],
+          "content": [
+            "expensive, safe, simpler to use and produces images in real-time. However, images produced by an ultrasound imaging system, must be of sufficient quality to provide accurate clinical interpretation. The most commonly used image quality measures are spatial solution, image contrast and frame rate. In conventional ultrasound imaging system, when one transducer is used, the quality of images directly depends on the transducer acoustic field."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            195.3,
+            480.8,
+            281.1
+          ],
+          "content": [
+            "Also in conventional ultrasound imaging the image is acquired sequentially one image line at a time that puts a strict limit on the frame rate that is important in real-time imaging system. Thus the moving structures are not easily imaged and diagnosis may be impaired. This limitation will seriously halt the image reconstruction when going for portable devices. An alternative way to obtain an appropriate spatial resolution, without decreasing of the frame rate, is to use the Synthetic Transmit Aperture Technique [10]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            279.0,
+            480.8,
+            376.8
+          ],
+          "content": [
+            "The basic idea of the STA method is to combine information from missions close to each other. It provides the full dynamic focusing, both in transmit and receive modes, yielding the highest imaging quality [8]. In the STA method at each time one array element transmits a pulse and all elements receive the echo signals. The data acquired simultaneously from all directions over a number of emissions, and the full image can be reconstructed from these data. The advantage of this approach is that a full dynamic focusing can be applied to the transmission and the receiving, giving the highest quality of image [1]."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            185.3,
+            388.3,
+            425.9,
+            526.2
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            184.5,
+            536.9,
+            426.7,
+            551.0
+          ],
+          "content": [
+            "Figure 1: Architecture of STA ultrasound beamforming"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            560.3,
+            480.8,
+            670.1
+          ],
+          "content": [
+            "This is a contrast to the conventional beamforming, where only imaging along one line in receiving is used [6]. In the STA method every scan line is imaged as many times as the number of elements used. This will create an equal amount of low resolution images which are summed up to create one high resolution image.The performance of a system is directly proportional to the size of the active aperture, which translates into a large number of (primarily receive) channels. The cost of the system is also directly proportional to the number of channels. Ideally we would like to create a large imaging aperture without an increase in the number of processing channels for memory concerns."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            123.5,
+            480.8,
+            233.3
+          ],
+          "content": [
+            "Current systems increase the number of active elements in the beam former and better engineering makes it possible to increase the transducer center frequency for the same penetration depth, which lowers the frame rate, if the image quality has to be maintained.When comes for flow estimation the problem is still increased, since several pulse-echo lines have to be used per estimate and this correspondingly lowers the frame rate. Also, conventional beam forming methods suffer from impedance mismatch between the transducer and receiver circuit which results in low SNR. This can be overcome by exciting multi element sub aperture method."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            231.1,
+            480.8,
+            305.0
+          ],
+          "content": [
+            "A further problem in conventional imaging is the single transmit focus, so that the imaging is only optimally focused at one depth. The transmit focusing is thus synthesized by combining the low resolution images, and the focusing calculation makes the transmit focus dynamic for all points in the image. the focus is therefore, both dynamic in transmit and receive and the highest possible resolution for delay-sum beam forming is obtained everywhere in the image."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            302.9,
+            480.8,
+            388.7
+          ],
+          "content": [
+            "For single-element aperture, the transmit aperture is split into N subapertures. Each subaperture transmits a prefocused beam or non-focused beam and dynamically receives the echo signals. Therefore, Low Resolution Images(LRIs) is formed at each transmission, and the High Resolution Image(HRI) is formed by combining all LRIs when all the elements have transmitted. For N transmissions, there are N number of LRIs to form a HRI. Since the HRI of STA is formed by LRIs, the STA image is susceptible to motions [9]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            386.6,
+            480.8,
+            436.5
+          ],
+          "content": [
+            "The experiments conducted for an eight channel phased array transducer shows the time required to transmit a beam and receive the echoes through the focused organ is comparatively less. The number of sample data for image reconstruction is also greater when compared to the conventional beamforming."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            133.8,
+            450.3,
+            501.6,
+            488.7
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                133.8,
+                450.3,
+                496.2,
+                488.7
+              ],
+              "content": [
+                "3 PROPOSED ARCHITECTURE FOR STA AND MSTA"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            495.1,
+            480.8,
+            557.1
+          ],
+          "content": [
+            "The proposed architecture for Ultrasound Beamforming using Synthetic Transmit Aperture with Low Complexity and High SNR for medical imaging is shown in Fig. 1. From the architecture we infer that, with the selection of number of channels at transmit side, receive beamformingwith STA correspondingly generates the scan line sample data which is further required for image reconstruction."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            554.9,
+            480.8,
+            628.8
+          ],
+          "content": [
+            "We designed a reconfigurable low complex and high frame rate Synthetic transmit Aperture method for eight channels, which can be extended to any number of channels. The main idea of our invention is to reduce the memory requirement for producing the sample data when going for more transducer elements. Also, for portable ultrasound imaging systems it is of high priority to form a clear and excellent image quality for clinical interpretation."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            626.6,
+            480.8,
+            664.7
+          ],
+          "content": [
+            "The proposed architecture is designed at a frequency of 20 MHz clock, and an inbuilt delay circuit for the receive beamforming which includes the coarse and fine delays, selection lines to select the transducer element to activate the"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            123.5,
+            480.8,
+            173.5
+          ],
+          "content": [
+            "channel. Once the transmit beamforming circuit excites the pulses to form a ultrasound signal through a single element, the receiver circuit will be active to receive the echoes from all the channels of the transducer. Thus it provides a full length data construction for imaging."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            185.3,
+            184.6,
+            425.9,
+            298.6
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            189.5,
+            309.3,
+            421.8,
+            323.5
+          ],
+          "content": [
+            "Figure 2: STA method for single transducer elements"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            333.2,
+            480.8,
+            670.2
+          ],
+          "content": [
+            "The proposed architecture can be applicable for all the modes of ultrasound imaging which includes Amplitude mode (A - mode), Brightness mode (B - mode), Colour mode (C - mode) and motion mode (M- mode). Single Element STA ¯ : In the STA method focusing is performed by finding the geometric distance from the transmitting element to the imaging point and back to the receiving element. The structure of the synthetic aperture and geometric relation between the transmit and receive element combination is shown in Fig. 2. When a short pulse is transmitted by element m and the echo signal is received by element n, as shown in Fig. 2, a round-trip delay is T(m,n) = T(m) + T(n), where (m,n) is a transmit and receive combination [7]. Multi element STA : The major drawback of STA imaging is the low SNR. Since a single element is used at each transmission the SNR is very low compared to linear array imaging, which significantly limits its clinical application. To overcome this, a subaperture consisting of multiple grouped elements can be used to emulate a spherical wave, and hereby increase the SNR. This concept is called multielement synthetic transmit aperture imaging. Both groups show that by properly delaying the individual elements in the subaperture, good approximation to a spherical wave can be obtained along with a significant improvement in SNR [3]. Applications which involve large penetration depth, lateral resolution and high SNR (Signal to Noise Ratio) requires more than one element to generate the ultrasound signals [2]. This method of invention is called Multi element Synthetic Transmit Aperture (MSTA). In this method small number of elements are used to transmit a pulse but all array elements receive the echo signals. In practice, it is not very expensive to build a large transmit aperture, but it is very complex to form a large receive aperture. For a transmit pulse (from all transmit subaperture elements), the RF echoes for all receive elements are stored in memory [5]. When all RF echo signals have been acquired, the total RF sum is formed by coherently adding them. The multi-element STA method is pro"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            123.5,
+            480.8,
+            149.6
+          ],
+          "content": [
+            "posed to increase the system frame rate and the speed of the image acquisition is determined by the number of transmissions."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            185.3,
+            160.7,
+            425.9,
+            293.1
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            242.0,
+            303.8,
+            369.2,
+            317.9
+          ],
+          "content": [
+            "Figure 3: Multi element STA"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            327.7,
+            480.8,
+            449.4
+          ],
+          "content": [
+            "The geometrical locations of the transmit elements in a multi-element array system impacts the radiation pattern of that system, which in its turn impacts lateral resolution of the image, whereas the number of active transmit elements directly influences the transmitted energy and the SNR. These parameters define the ultrasound image quality. Therefore, the optimization of a multi-element STA imaging system can be formulated as an optimization problem of the location and the number of the transmit elements. The main optimization criterion in the multi-element STA method is the minimal width of the main-lobe combined with the minimum side-lobe level [11]. This optimization leads to increasing image penetration depth and high lateral resolution [4]."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            185.3,
+            460.9,
+            425.9,
+            567.4
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            159.7,
+            578.1,
+            451.6,
+            592.2
+          ],
+          "content": [
+            "Figure 4: Simulation results for STA Ultrasound for eight channels"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            601.6,
+            480.8,
+            675.5
+          ],
+          "content": [
+            "Depending upon the application and penetration depth to form a focal point, our design provides an accessibility for performing STA and MSTA through the selection elements. This correspondingly reduces the time taken to form frame rate for imaging, utilizing less memory resources. Near field and Far field applications such as cardio vascular applications requires high lateral resolution and penetration depths provides less accurate frame rates for image reconstruction."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            123.5,
+            393.7,
+            137.7
+          ],
+          "content": [
+            "This can be overcome with the MSTA method of invention."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            185.3,
+            146.9,
+            425.9,
+            341.4
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            165.3,
+            352.0,
+            446.0,
+            366.2
+          ],
+          "content": [
+            "Figure 5: Synthesized architecture for STA receive beamforming"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            133.8,
+            393.7,
+            366.8,
+            414.2
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                133.8,
+                393.7,
+                366.8,
+                414.2
+              ],
+              "content": [
+                "4 EXPERIMENTAL RESULTS"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            420.6,
+            480.8,
+            494.5
+          ],
+          "content": [
+            "The proposed dessign for Ultrasound beamforming with STA is developed using verilog HDL on Xilinx ISE 14.4 tool. Fig. 4 shows the simulation results for the proposed architecture designed for eight channels at a clock frequency of 20 MHz. Fig. 5 shows the synthesized RTL implementation generated through Xilinx ISE 14.4 tool. The obtained results show that the design can be easily configured into hardware for practical applications."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            133.8,
+            508.3,
+            266.1,
+            528.7
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                133.8,
+                508.3,
+                266.1,
+                528.7
+              ],
+              "content": [
+                "5 CONCLUSION"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            535.2,
+            480.8,
+            573.2
+          ],
+          "content": [
+            "In this paper we proposed the design of ultrasound beamforming with Synthetic transmit aperture method. The proposed architecture utilizes less memory with increased frame rate for medical imaging purposes."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            133.8,
+            118.5,
+            209.3,
+            139.0
+          ],
+          "level": "section",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                133.8,
+                118.5,
+                209.3,
+                139.0
+              ],
+              "content": [
+                "References"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            145.4,
+            481.0,
+            183.5
+          ],
+          "content": [
+            "[1] K.L. Gammelmark and J.A. Jensen.  Multielement synthetic transmit aperture imaging using temporal encoding.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                157.4,
+                477.5,
+                183.5
+              ],
+              "content": [
+                "IEEE Transactions on Medical Imaging"
+              ]
+            },
+            ", 22(4):552–563, Apr 2003."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            187.8,
+            480.8,
+            225.8
+          ],
+          "content": [
+            "[2] M.A. Hassan and Y.M. Kadah.  K3. synthetic transmit aperture medical ultrasound imaging.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                199.8,
+                473.9,
+                225.8
+              ],
+              "content": [
+                "Radio Science Conference (NRSC), 2012 29th National"
+              ]
+            },
+            ", pages 641–648, Apr 2012."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            230.2,
+            481.1,
+            292.1
+          ],
+          "content": [
+            "[3] J.A. Jensen, H. Holten-Lund, R.T. Nilsson, M. Hansen, U.D. Larsen, R.P. Domsten, B.G. Tomov, M.B. Stuart, S.I. Nikolov, M.J. Pihl, Yigang Du, J.H. Rasmussen, and M.F. Rasmussen.  Sarus: A synthetic aperture real-time ultrasound system.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                266.1,
+                477.5,
+                292.1
+              ],
+              "content": [
+                "IEEE Transactions on Ultrasonics, Ferroelectrics and Frequency Control"
+              ]
+            },
+            ", 60(9):1838–1852, Sep 2013."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            296.4,
+            481.0,
+            346.4
+          ],
+          "content": [
+            "[4] Jorgen Arendt Jensen, Svetoslav Ivanov Nikolov, Kim Lokke Gammelmark, and Morten Hogholm Pedersen.  Synthetic aperture ultrasound imaging.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                320.4,
+                477.5,
+                346.4
+              ],
+              "content": [
+                "Proceedings of Ultrasonics International (UI05) and World Congress on Ultrasonics (WCU"
+              ]
+            },
+            "), volume 44, pages e5–e15, Dec 2006."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            350.8,
+            481.1,
+            388.8
+          ],
+          "content": [
+            "[5] Yu jian Shi and Yong feng Ren.  The application of sta in high-speed data acquisition circuit.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                362.7,
+                477.5,
+                388.8
+              ],
+              "content": [
+                "Electronics and Optoelectronics (ICEOE), 2011 International Conference on"
+              ]
+            },
+            ", pages V4–1–V4–3, Jul 2011."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            393.1,
+            480.8,
+            443.1
+          ],
+          "content": [
+            "[6] M. Lewandowski, Z. Klimonda, P. Karwat, M. Seklewski, A. Nowicki, L. Bassi, and P. Tortoli.  Comparison of different schemes of synthetic transmit aperture using an ultrasound advanced open platform (ula-op). In ",
+            {
+              "label": "italic",
+              "bbox": [
+                166.7,
+                429.0,
+                350.9,
+                443.1
+              ],
+              "content": [
+                "Ultrasonics Symposium (IUS), 2010 IEEE"
+              ]
+            },
+            ", pages 1988–1991, Oct 2010."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            447.4,
+            480.8,
+            497.4
+          ],
+          "content": [
+            "[7] Georey R. Lockwood, James R. Talman, and Shelby S. Brunke.  Real-time 3-d ultrasound imaging using sparse synthetic aperture beamforming. ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                471.4,
+                474.7,
+                485.5
+              ],
+              "content": [
+                "IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control"
+              ]
+            },
+            ", 45(4):980–988, Jul 1998."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            501.8,
+            480.8,
+            539.8
+          ],
+          "content": [
+            "[8] S.I. Nikolov, J. Kortbek, and J.A. Jensen.  Practical applications of synthetic aperture imaging.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                284.7,
+                513.7,
+                474.7,
+                527.8
+              ],
+              "content": [
+                "Ultrasonics Symposium (IUS), 2010 IEEE"
+              ]
+            },
+            ", pages 350–358, Oct 2010."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            138.8,
+            544.1,
+            481.0,
+            582.1
+          ],
+          "content": [
+            "[9] S. M. Sakhaei, A. Mahloojifar, and H. Ghassemian.  Parallel beamformation methods to enhance ultrasound images.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                556.1,
+                477.5,
+                582.1
+              ],
+              "content": [
+                "Iranian Journal of Electrical & Electronic Engineering"
+              ]
+            },
+            ", 2(2), Apr 2006."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            586.5,
+            481.0,
+            624.5
+          ],
+          "content": [
+            "[10] Ihor Trots, Andrzej Nowicki, and Marcin Lewandowski.  Synthetic transmit aperture method in ultrasonic imaging.  In ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                598.5,
+                477.5,
+                624.5
+              ],
+              "content": [
+                "World Academy of Science, Engineering and Technology"
+              ]
+            },
+            ", 2010."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            133.8,
+            628.8,
+            481.1,
+            666.9
+          ],
+          "content": [
+            "[11] J.T. Ylitalo and Helmut Ermert.  Ultrasound synthetic aperture imaging: monostatic approach.  ",
+            {
+              "label": "italic",
+              "bbox": [
+                154.3,
+                640.8,
+                477.5,
+                666.9
+              ],
+              "content": [
+                "IEEE Transactions on Ultrasonics, Ferroelectrics and Frequency Control"
+              ]
+            },
+            ", 41(3):333–339, May 1994."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+$\mathcal{Y}\subset\mathbb{R} $ and
+
+$$\mathbf{x} _i = \left(x_{i,1}, \ldots, x_{i, m_1}, z_{i,1}, \ldots, z_{i,m_2}, u_{i,1}, \ldots, u_{m_3} \right)^{\mathsf{T} }$$
+
+is the vector of $m=m_1 + m_2 + m_3$ covariates (independent or explanatory variables). In this model, the conditional mean of the response variable is expressed as
+
+$$\mu(\mathbf{x} _i, \boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} ) = \mathbb{E} \left[ y_i | \mathbf{x} _i,\boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} \right] = g^{-1}\left( \eta(\mathbf{x} _i,\boldsymbol{\beta} ,\mathbf{b} , \boldsymbol{\gamma} ) \right),$$
+
+where $g:\mathbb{R} \to\mathbb{R} $ is a known link function, and
+
+$$\eta(\mathbf{x} _i,\boldsymbol{\beta} ,\mathbf{b} , \boldsymbol{\gamma} ) = \beta_0 + \sum_{j=1}^{m_1} \beta_{j} x_{i,j} + \sum_{j=1}^{m_2} b_j z_{i, j} + \sum_{j=1}^{m_3} \mathsf{f}_j(u_{i, j}, \boldsymbol{\gamma} _j)$$
+
+is a linear combination of fixed effects $\boldsymbol{\beta} =(\beta_0,\beta_1, \ldots,\beta_{m_1})$, random effects $\mathbf{b} =(b_1,\ldots,b_{m_2})$ and smooth functions $\mathsf{f}_1, \ldots, \mathsf{f}_{m_3}$. Here, each smooth function $\mathsf{f}_j(u, \boldsymbol{\gamma} _j)$ is assumed to be given by
+
+$$\mathsf{f}_j(u, \boldsymbol{\gamma} _j) = \sum_{l=1}^{k_j} \gamma_{j,l} h_{j,l}(u),$$
+
+where $h_{j,l}(u)$ are known spline basis functions chosen to have convenient properties, and $\gamma_{j,l}$ are unknown coefficients that need to be estimated. Often, the basis dimension $k_j$ is fixed at a sufficiently large size and the smoothness of $\mathsf{f}_j$ function is controlled by imposing a constraint on a *wiggliness* measure such as
+
+$$\Omega_j(\boldsymbol{\gamma} _j) = \boldsymbol{\gamma} _{j}^{\mathsf{T} } S_{j} \boldsymbol{\gamma} _{j},$$
+
+where $S_j$ is a semi-definite matrix of known constants (Wood, 2017).
+
+Moreover, the conditional distribution of the random effects $\mathbf{b} $ and the response vector $\mathbf{y} =(y_1,\ldots,y_n)^{\mathsf{T} }$ are given by
+
+$$\left\{ \begin{array}{l} \mathbf{b} | \mathbf{X} ,\boldsymbol{\psi} \, \sim\, q(\mathbf{b} |\mathbf{X} ,\boldsymbol{\psi} ) \vspace*{0.2cm} \\ \mathbf{y} | \mathbf{X} , \boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} , \boldsymbol{\phi} \, \sim\, \prod_{i=1}^{n} f(y_i|\mathbf{x} _i, \boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} , \boldsymbol{\phi} ) \end{array}\right.,$$
+
+where $\mathbf{X} =[\mathbf{x} _{1}^{\mathsf{T} },\ldots, \mathbf{x} _{n}^{\mathsf{T} }]^{\mathsf{T} }$ is the matrix of covariates, $q(\mathbf{b} |\mathbf{X} ,\boldsymbol{\psi} )$ is the probability density function of random effects with parameter vector $\boldsymbol{\psi} $, and $f(y|\mathbf{x} , \boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} , \boldsymbol{\phi} )$ denote the probability density (mass) function of a distribution belonging to the exponential family of distributions which depends on the coefficients $\boldsymbol{\beta} $, $\mathbf{b} $ and $\boldsymbol{\gamma} $ and possibly nuisance parameters $\boldsymbol{\phi} $. The conditional variance
+
+$$\sigma^{2}(\mathbf{x} _i,\boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} , \boldsymbol{\phi} ) = \mathbb{V}\mathrm{ar} [y_i|\mathbf{x} _i,\boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} , \boldsymbol{\phi} ] = V\left( \mu(\mathbf{x} _i, \boldsymbol{\beta} , \mathbf{b} , \boldsymbol{\gamma} ), \boldsymbol{\phi} \right)$$
+
+depends upon the conditional mean (1) through the variance function $V(\,\cdot\,, \boldsymbol{\phi} ):\mathbb{R} \to\mathbb{R} _{+}$ as well as upon extra parameters $\boldsymbol{\phi} $ (see McCulloch et al., 2008, Chapter 7). Table 1 provides examples of common distributions used for the response variable, along with their corresponding link and variance functions.

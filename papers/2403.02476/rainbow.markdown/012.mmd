@@ -1,0 +1,32 @@
+parameter \(\theta\). To extend our results beyond the linear SA setting, we make the following standard assumptions. 
+
+Assumption
+ _ There exist_ \(L,\sigma\geq 1\)_ s.t._ \(\|g(\theta_{1};X)-g(\theta_{2};X)\|\leq L\|\theta_{1}-\theta_{2}\|,\forall \theta_{1},\theta_{2}\in\mathbb{R}^{d}\)_,_ \(\forall X\in\mathcal{X}\)_,_ _and_ 
+
+\[\|g(\theta;X)\|\leq L\left(\|\theta\|+\sigma\right),\forall\theta\in\mathbb{R} ^{d},\forall X\in\mathcal{X}.\] (19)  
+
+**Assumption 3.** _ The equation_ \(\bar{g}(\theta)=0\)\(\bar{g}(\theta)=0\)_ has a solution_ \(\theta^{*}\)_, and_ \(\exists\beta>0\)_ s.t._ 
+
+\[\langle\theta-\theta^{*},\bar{g}(\theta)-\bar{g}(\theta^{*})\rangle\leq-\beta \|\theta-\theta^{*}\|^{2},\forall\theta\in\mathbb{R}^{d}.\] (20)  
+
+Assumption  2  tells us that \(g(\theta;X)\)is globally uniformly (w.r.t.
+ \(X\)) Lipschitz in the parameter \(\theta\). This assumption is met by TD- and Q-learning with linear function approximation [ 9 ,  10 ,  16 ], and is typical in the analysis of stochastic optimization [ 24 ]. Assumption  3  is referred to as the strong monotone property of the operator
+ \(\bar{g}(\theta)\)\(\bar{g}(\theta)\), and is directly responsible for exponentially fast
+ convergence (to \(\theta^{*}\)) of the steady-state version of ( 18 ). We note that this strong monotone property is satisfied by TD-learning with linear function approximation [ 9 ,  10 ], variants of Q-learning with linear function approximation [ 16 ], and strongly convex loss functions in the context of optimization. We have the following result. 
+
+**Theorem 4.** _ Let_ \(\bar{\beta}\triangleq\min\{\beta,1/\beta\},\)\(\bar{\beta}\triangleq\min\{\beta,1/\beta\},\)_ and_ \(B\triangleq 10\max\{\|\theta_{0}-\theta^{*}\|^{2},\sigma^{2}\}\)_. Suppose Assumptions_ _ and_ _ 3_ _hold. Then, there exists a universal constant_ \(C\geq 8\)_ such that for_ \(\alpha\leq\frac{\bar{\beta}}{C\tau L^{2}}\)_ , the iterates generated_ _by Eq._ _ satisfy_ \(d_{t}\leq B,\forall t\geq 0\)_, and_ \[d_{t+1}\leq(1-\alpha\beta)d_{t}+O(\alpha^{2}L^{2}\tau B),\]  _where_ \(d_{t}\triangleq\mathbb{E}[\|\theta_{t}-\theta^{*}\|^{2}]\)_, and_ \(\tau=\tau_{\alpha}\)_ is the mixing time as defined in Definition_ _ 1_ _._ 
+
+The proof of this result is identical to that of Theorems  1  and  2 , and the only additional work pertains to keeping track of how the Lipschitz parameter \(L\) propagates through the bounds. We omit repeating the same arguments here again. 
+
+**Main Takeaway.**  The main message conveyed by Theorem  4  is that the simple analysis recipe we outlined in Section  3  - involving our novel inductive argument - carries over seamlessly to a broad class of stochastic approximation algorithms that cover the linear  TD ( \(\lambda\)) family, variants of Q-learning, and smooth, strongly convex stochastic optimization under Markovian noise. In particular, Lipschitzness and some notion of contractivity of the underlying operator appear to be enough for our induction argument to go through. 
+
+\(\bullet\)** Stochastic Approximation with Perturbations.**  Motivated by the question of robustness of iterative RL algorithms to structured perturbations, let us consider the following _ inexact_  SA scheme shown below: 
+
+\[\theta_{t+1}=\theta_{t}+\alpha\tilde{g}_{t},\] (21)  
+
+where
+ \(\tilde{g}_{t}\)\(\tilde{g}_{t}\) is a perturbed version of \(g(\theta_{t};X_{t})\). To convey our key points, let us consider a specific
+ type of perturbation introduced by delays, where
+ \(\tilde{g}_{t}=g(\theta_{t-\tau_{t}};X_{t-\tau_{t}})\)\(\tilde{g}_{t}=g(\theta_{t-\tau_{t}};X_{t-\tau_{t}})\), and
+ \(0\leq\tau_{t}\leq t\) is a timevarying (potentially random) delay that is uniformly bounded, i.e., \(\tau_{t}\leq\tau_{\max},\forall t\geq 0\), where
+ \(\tau_{\max}\) is some positive integer. Such delays are usually unavoidable in the context of distributed/networked learning problems where information (e.g., models and model-differentials) gets exchanged over 

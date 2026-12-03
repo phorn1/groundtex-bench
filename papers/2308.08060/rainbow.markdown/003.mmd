@@ -1,0 +1,35 @@
+Parafac) decomposition which is a special case of Tucker decomposition (see [24] for details). The approximation can be concisely expressed as  \(\tilde{\mathcal{X}}=[[A^{(1)},~{}A^{(2)},\ldots,~{}A^{(N)}]].\) In this paper, we impose a non-negativity constraint on factors to improve their interpretability. The primary method for solving Eqn. (3.9) involves using the maximum likelihood estimation (MLE) approach, which entails minimizing the following error: 
+
+(24.1) \[\min_{A^{(1)},A^{(2)},\ldots,A^{(N)}}||\mathcal{X}-\tilde{\mathcal{X}}||_{F}.\]  
+
+Iterative algorithms such as multiplicative updates, alternating least, and gradient descent are commonly utilized for Eqn. (2.3) [1, 24, 41]. The MLE approach often assumes Gaussian noise [24, 41]. 
+
+## 3.  Bayesian tensor factorization and consensus aggregation 
+
+### Bayesian Poisson tensor factorization
+ 
+
+3.1. 
+
+.
+  Traditional tensor factorization methods using MLE are unstable when applied to zero-inflated count data [10]. Bayesian Poisson Tensor Factorization (BPTF) extends the Poisson Matrix Factorization method to higher dimensions and utilizes Bayesian inference to obtain a point estimate and offers benefits such as uncertainty quantification, realistic noise assumptions, and principled inclusion of prior information [17, 19, 37, 44]. This section presents a general framework for BPTF with Variational Inference (VI) for high-dimensional count data. Let \(\mathcal{X}\in\mathbb{R}^{I_{1}\times I_{2}\ldots\times I_{N}}\)be the observed count data drawn from the Poisson distribution . Let
+ \(I=i_{1}i_{2}\ldots i_{N}\in\overline{I}=\{i_{1}i_{2}\ldots i_{N}~{}:~{}1\leq i _{j}\leq I_{j},~{}1\leq j\leq N\}\), then 
+
+(27.1) \[X_{I}\approx Poisson(\lambda_{I})~{}~{}~{}\text{where}~{}\mathcal{X}_{I} \approx\tilde{\mathcal{X}}_{I}=\sum_{r=1}^{R}a^{(1)}_{i_{1}r}a^{(2)}_{i_{2}r} \ldots a^{(N)}_{i_{N}r}\approx\lambda_{I}.\]  
+
+BPTF uses Gamma priors to regularize the estimation of the latent factors [8, 46, 5]. The Gamma distribution, which is characterized by a shape parameter \(\alpha>0\)and a rate parameter
+ \(\alpha\beta>0\), is
+ employed as a sparsity-inducing prior [37, 17, 8]. Then for each \(a^{(k)}_{jr}\)in Eqn. (3.1), we have: 
+
+(31.1) \[a^{(k)}_{jr}\approx Gamma(\alpha,\alpha\beta^{(k)}),~{}1\leq k\leq N,\]  
+
+with the expectation \(E[a^{(k)}_{jr}]=\frac{1}{\beta^{(k)}}\) and \(Var[a^{(k)}_{jr}]=\frac{1}{\alpha{\beta^{(k)}}^{2}}\) . The posterior distribution given by \(P(A^{(1)},A^{(2)},\ldots,A^{(N)}|\mathcal{X},\mathcal{H})\)is intractable due to the inability to compute the evidence, given a
+ model hyperparameter set \(\mathcal{H}=\{\alpha,B^{(1)},B^{(2)},\ldots,B^{(N)}\}\). BPTF uses VI and assumes a vari-
+ ational family of distributions \(\mathcal{Q}_{V}=\mathcal{Q}(A^{(1)},A^{(2)},\ldots,A^{(N)};V^{(1)},\ldots,V^{( N)})\)which is indexed by a
+ set of variational parameters \(V^{(k)},1\leq k\leq N\) [5, 4]. We employ a fully-factorized mean-field approximation assuming that \(\mathcal{Q_{V}}(A^{(1)},A^{(2)},\ldots,A^{(N)})=\prod_{k=1}^{N}\mathcal{Q_{V}} (A^{(k)};V^{(k)}),\) where \(\mathcal{Q}(a^{(k)}_{jr};V^{(k)}_{jr})=Gamma(a^{(k)}_{jr};\gamma^{(k)}_{jr}, \delta^{(k)}_{jr}),1\leq k\leq N.\) The variational family \(Q\) used here is similar to the one employed in Bayesian Poisson Matrix Factorization [8, 16, 33]. BPTF fits variational parameters by minimizing the Kullback-Leibler (KL) divergence between the true posterior distribution and \(\mathcal{Q_{V}}\), which is equal to maximizing the evidence lower bound (ELBO) [5, 4, 17]: 
+
+(42.1) ELBO(V)=EQV[log(P(𝒳,A(1),A(2),…,A(N)|ℋ)]+H(QV).  
+
+where \(H(Q_{V})\)is the entropy for
+ \(Q_{V}.\) Coordinate ascent algorithms are commonly used to maximize the ELBO by iteratively optimizing each variational parameter while fixing the others until convergence, monitored by the relative change in the ELBO [4, 5]. From Eqn. (3.1), we have the total \(n=\sum_{I\in\overline{I}}\mathcal{X}_{I}\approx~{}Poisson(\Lambda)\)where
+ \(\Lambda=\sum_{I\in\overline{I}}\lambda_{I}.\) We can use the Poisson-Multinomial connection 

@@ -1,0 +1,5199 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            87.0,
+            47.7,
+            530.2,
+            93.9
+          ],
+          "content": [
+            "Integrating Quantum Algorithms Into Classical Frameworks: A Predictor-corrector Approach Using HHL"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            59.2,
+            105.8,
+            552.8,
+            206.3
+          ],
+          "content": [
+            "Omer Rathore",
+            {
+              "label": "formula",
+              "bbox": [
+                165.9,
+                109.0,
+                174.4,
+                116.5
+              ],
+              "text": "1∗",
+              "latex": "$^{1*}$"
+            },
+            ", Alastair Basden",
+            {
+              "label": "formula",
+              "bbox": [
+                263.6,
+                109.4,
+                267.9,
+                116.5
+              ],
+              "text": "1",
+              "latex": "$^{1}$"
+            },
+            ", Nicholas Chancellor",
+            {
+              "label": "formula",
+              "bbox": [
+                377.0,
+                109.4,
+                387.9,
+                116.5
+              ],
+              "text": "1,2",
+              "latex": "$^{1,2}$"
+            },
+            ", Halim Kusumaatmaja",
+            {
+              "label": "formula",
+              "bbox": [
+                508.4,
+                109.4,
+                519.2,
+                116.5
+              ],
+              "text": "1,3",
+              "latex": "$^{1,3}$"
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                93.9,
+                123.3,
+                98.1,
+                130.4
+              ],
+              "text": "1",
+              "latex": "$^{1}$"
+            },
+            " Department of Physics, Durham University, Durham DH1 3LE, United Kingdom ",
+            {
+              "label": "formula",
+              "bbox": [
+                59.2,
+                137.3,
+                63.5,
+                144.4
+              ],
+              "text": "2",
+              "latex": "$^{2}$"
+            },
+            " School of Computing, Newcastle University, Newcastle upon Tyne NE4 5TG, United Kingdom ",
+            {
+              "label": "formula",
+              "bbox": [
+                80.8,
+                151.2,
+                85.0,
+                158.3
+              ],
+              "text": "3",
+              "latex": "$^{3}$"
+            },
+            " Institute for Multiscale Thermofluids, School of Engineering, University of Edinburgh, Edinburgh EH9 3FD, United Kingdom omer.rathore@durham.ac.uk a.g.basden@durham.ac.uk, nicholas.chancellor@gmail.com, halim.kusumaatmaja@ed.ac.uk"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            287.0,
+            217.2,
+            325.0,
+            231.3
+          ],
+          "content": [
+            "Abstract"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            72.2,
+            236.1,
+            543.1,
+            405.7
+          ],
+          "content": [
+            "The application of quantum algorithms to classical problems is generally accompanied by significant bottlenecks when transferring data between quantum and classical states, often negating any intrinsic quantum advantage. Here we address this challenge for a well-known algorithm for linear systems of equations, originally proposed by Harrow, Hassidim and Lloyd (HHL), by adapting it into a predictor-corrector instead of a direct solver. Rather than seeking the solution at the next time step, the goal now becomes determining the change between time steps. This strategy enables the intelligent omission of computationally costly steps commonly found in many classical algorithms, while simultaneously mitigating the notorious readout problems associated with extracting solutions from a quantum state. Random or regularly performed skips instead lead to simulation failure. We demonstrate that our methodology secures a useful polynomial advantage over a conventional application of the HHL algorithm. The practicality and versatility of the approach are illustrated through applications in various fields such as smoothed particle hydrodynamics, plasma simulations, and reactive flow configurations. Moreover, the proposed algorithm is well suited to run asynchronously on future heterogeneous hardware infrastructures and can effectively leverage the synergistic strengths of classical as well as quantum compute resources."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            419.8,
+            127.3,
+            440.0
+          ],
+          "level": "section",
+          "content": [
+            "Introduction"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            454.8,
+            304.7,
+            646.4
+          ],
+          "content": [
+            "The genesis of quantum computing, envisioned over four decades ago as a means to simulate complex quantum problems [1], rapidly evolved with the subsequent introduction of a theoretical framework for what such a machine might entail [2]. This established the foundation for the field of quantum computing, driven by the desire to harness quantum mechanical phenomena such as superposition and entanglement, to surpass the capabilities of classical computing. Motivated by the potential of a quantum advantage, quantum computing has witnessed continuous growth and has now permeated into numerous fields that include biology [3], weather forecasting [4], engineering [5], finance [6] and drug discovery [7]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            648.0,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "Recent advances in quantum hardware [8, 9] have further complemented an already burgeoning interest in the field, fueled by seminal quantum algorithms, which best showcase quantum supremacy over classical approaches. Among these, Grover’s quantum search method [10] and Shor’s algorithm for factoring large numbers [11] stand out as pivotal milestones."
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            423.7,
+            565.2,
+            479.8
+          ],
+          "content": [
+            "Fundamentally, these algorithms rely on quantum phase estimation [12] and amplitude amplification [13], which together also form the core of an algorithm to solve linear systems of equations investigated here."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            481.6,
+            565.2,
+            686.8
+          ],
+          "content": [
+            "In 2009, Harrow, Hassidim, and Lloyd proposed a quantum algorithm [14], commonly referred to as HHL, that promised to solve systems of linear equations exponentially faster than classical methods. The HHL algorithm sparked widespread excitement within the scientific community, given the ubiquitous role of linear equations across numerous disciplines. For instance, archetypal mathematical operations like matrix inversion, integral to various computational tasks, can be recast as linear systems, making any potential for speedup profoundly useful. This potential is embodied by the plethora of applications that employ HHL, across domains such as chemical kinetics [15], regression studies [16], computational fluid dynamics [17] and quantum machine learning [18]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            688.7,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "Numerous studies have sought to improve the HHL algorithm directly, whether by introducing variable time amplitude amplification [19], bypassing the quantum phase estimation [20] or improved circuit"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            304.6,
+            172.9
+          ],
+          "content": [
+            "design [21, 22]. However, this paper adopts a different approach, focusing instead on the broader aspect of how the algorithm is applied. This ensures compatibility with HHL’s different variations and also retains sufficient generality to be relevant for other quantum algorithms. By critically examining the inherent limitations of the algorithm, this work proposes a paradigm shift: utilizing HHL as a predictor-corrector mechanism."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            171.9,
+            304.7,
+            322.9
+          ],
+          "content": [
+            "Our interest in adopting a predictor-corrector approach is motivated by the observation that linear system problems (LSPs) often constitute only a segment of the larger algorithm, yet are resolved at every time step. However, in numerous classical scenarios a LSP characterizes a facet of the underlying physics that remains relatively consistent or only varies slowly across time steps. Therefore, it is plausible to suggest that bypassing the resolution of this LSP would not significantly degrade the overall quality of the solution."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            321.9,
+            304.7,
+            527.0
+          ],
+          "content": [
+            "Thus, the pivotal question shifts from determining the solution at the subsequent time step to assessing how much the next solution deviates from the current one. If the solutions between time steps exhibit substantial differences, the LSP is directly solved using classical methods and a full solution is obtained. Conversely, if the solutions are sufficiently similar, the computationally intensive full classical solve can be circumvented. In doing so we best leverage the inherently quantum ability of HHL to sample from a population without explicit knowledge of the entire solution, resulting in a novel type of predictor-corrector. Moreover, such a speedup cannot be reliably reproduced by randomly or regularly skipping resolution of the LSP."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            526.1,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "This conceptual shift in how HHL is integrated into a larger algorithm is motivated by the fact that actually harnessing a quantum advantage in practice is very nuanced [23], particularly regarding caveats on matrix sparsity, conditioning, as well as the intricacies of data input and output. Without careful application, the potential exponential speedup of quantum computing can be easily squandered, and careful budgeting needs to be employed even for a polynomial advantage. This is in contrast to combinatorial optimisation and quantum chemistry applications, where classical runtimes are expected to scale exponentially, so keeping track of polynomial factors would not be crucial for demonstrating an exponential advantage. Chemistry applications seem like a natural setting for an exponential advantage,"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            565.2,
+            118.7
+          ],
+          "content": [
+            "given that many of the problems amount to simulating quantum systems [24]. Similarly, there is an informal consensus that NP-hard optimisation problems will retain their exponential scaling even in a quantum setting [25]."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            117.7,
+            565.2,
+            255.1
+          ],
+          "content": [
+            "Careful budgeting is especially crucial when integrating HHL within classical computational frameworks, where the necessary processes of encoding classical data into quantum states and subsequently extracting it post-computation result in critical bottlenecks. These steps introduce significant computational overheads, which not only diminish the overall efficiency but also render the prospect of obtaining a useful exponential advantage extremely difficult for practical configurations."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            254.2,
+            565.2,
+            594.8
+          ],
+          "content": [
+            "Of the bottlenecks associated with data transfer between classical and quantum realms, the exhaustive readout required to extract a full solution from quantum computations is particularly troublesome and severely limits the feasibility of achieving net speedups in real-world applications [23, 26, 27]. Our proposed predictor-corrector offers a novel framework for circumventing this obstacle and leveraging quantum potential in practice. This results in not just a methodological choice but a conceptual framework for integrating quantum algorithms into broader computational paradigms, thinking of the quantum computer as a specialised processor, which is called as part of a broader algorithm [28]. By demonstrating the potential to efficiently extract output from a quantum computation that is meaningful even in a classical context, our predictor-corrector secures a useful polynomial advantage over direct application of HHL. Highlighting the importance of budgeting for data transfers, our work further advocates for a re-imagined approach to applying quantum algorithms to complex challenges, emphasizing a more holistic integration with classical methods while potentially opening up new research avenues and fields of application."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            593.8,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "Next we present some relevant background for the HHL algorithm as well as incompressible smoothed particle hydrodynamics (ISPH) and other relevant classical methods that will be used to demonstrate the proposed predictor-corrector. Two forms of the latter, a hybrid and fully quantum predictor-corrector are proposed with their strengths and weaknesses evaluated. Despite the primary choice of smoothed particle hydrodynamics here, it is important to note that the methods remain completely general as highlighted with later applications to plasma"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            191.8,
+            64.5
+          ],
+          "content": [
+            "and reactive flow simulations."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            79.1,
+            103.5,
+            99.3
+          ],
+          "level": "section",
+          "content": [
+            "Methods"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            106.6,
+            229.5,
+            123.4
+          ],
+          "level": "subsection",
+          "content": [
+            "Solving systems of linear equations"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            128.3,
+            304.6,
+            157.4
+          ],
+          "content": [
+            "A Linear Systems Problem (LSP) with ",
+            {
+              "label": "formula",
+              "bbox": [
+                241.8,
+                133.1,
+                250.6,
+                142.8
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            " equations and ",
+            {
+              "label": "formula",
+              "bbox": [
+                71.6,
+                146.6,
+                80.4,
+                156.3
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            " unknowns is typically formulated as"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            155.4,
+            163.4,
+            301.0,
+            178.9
+          ],
+          "latex": "$$\\mathbf{Ax=b},$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            184.9,
+            304.7,
+            335.9
+          ],
+          "content": [
+            "with the ",
+            {
+              "label": "formula",
+              "bbox": [
+                94.3,
+                189.1,
+                126.5,
+                199.4
+              ],
+              "text": "N×N",
+              "latex": "$N\\times N$"
+            },
+            " matrix of coefficients ",
+            {
+              "label": "formula",
+              "bbox": [
+                234.9,
+                189.7,
+                244.4,
+                199.4
+              ],
+              "text": "A",
+              "latex": "$\\mathbf{A}$"
+            },
+            ", the known vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                83.9,
+                203.2,
+                90.9,
+                212.9
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b}$"
+            },
+            " and vector of unknown solutions ",
+            {
+              "label": "formula",
+              "bbox": [
+                257.5,
+                203.2,
+                264.1,
+                212.9
+              ],
+              "text": "x",
+              "latex": "$\\mathbf{x}$"
+            },
+            ". If the matrix is invertible, a set of solutions is readily obtained as ",
+            {
+              "label": "formula",
+              "bbox": [
+                99.6,
+                227.9,
+                149.2,
+                240.0
+              ],
+              "text": "x=A−1b",
+              "latex": "$\\mathbf{x=A^{-1}b}$"
+            },
+            ". Several classical methods for achieving this exist [29] and include direct methods such as Gaussian elimination or LU decomposition as well as Krylov methods such as the conjugate gradient approach [30]. In contrast to this, HHL addresses the quantum counterpart to Equation 1, where ",
+            {
+              "label": "formula",
+              "bbox": [
+                281.5,
+                298.1,
+                289.7,
+                307.7
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            " is now Hermitian and the vectors ",
+            {
+              "label": "formula",
+              "bbox": [
+                202.3,
+                311.0,
+                215.8,
+                321.3
+              ],
+              "text": "|x⟩",
+              "latex": "$|x \\rangle$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                222.5,
+                311.0,
+                234.5,
+                321.3
+              ],
+              "text": "|b⟩",
+              "latex": "$|b \\rangle$"
+            },
+            " are valid (i.e. subject to normalisation) quantum states,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            150.1,
+            342.0,
+            301.0,
+            357.4
+          ],
+          "latex": "$$A|x \\rangle=|b \\rangle.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            363.5,
+            304.7,
+            609.3
+          ],
+          "content": [
+            "In the context of this quantum LSP, HHL seeks the quantum state ",
+            {
+              "label": "formula",
+              "bbox": [
+                142.8,
+                381.1,
+                156.3,
+                391.4
+              ],
+              "text": "|x⟩",
+              "latex": "$|x \\rangle$"
+            },
+            ". The associated circuit and a more detailed explanation of the process is provided in Supplementary A. Briefly, HHL consists of five main components, namely state preparation, quantum phase estimation (QPE), controlled rotation, inverse quantum phase estimation (IQPE) and measurement. State preparation involves encoding the entries of ",
+            {
+              "label": "formula",
+              "bbox": [
+                100.7,
+                476.0,
+                112.7,
+                486.3
+              ],
+              "text": "|b⟩",
+              "latex": "$|b \\rangle$"
+            },
+            " into the quantum computer, followed by QPE to estimate the eigenvalues of ",
+            {
+              "label": "formula",
+              "bbox": [
+                251.1,
+                490.1,
+                259.3,
+                499.8
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            ". These eigenvalues are then inverted using controlled rotations where the angle is inversely proportional to the corresponding eigenvalue. This forms an efficient simulation of the effect of ",
+            {
+              "label": "formula",
+              "bbox": [
+                168.1,
+                542.0,
+                187.1,
+                554.0
+              ],
+              "text": "A−1",
+              "latex": "$A^{-1}$"
+            },
+            " on the quantum state without explicit evaluation of the matrix. IQPE is then needed to disentangle the system and measurement of the ancilla determines whether a particular run was successful."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            607.4,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "HHL scales as ",
+            {
+              "label": "formula",
+              "bbox": [
+                129.0,
+                607.4,
+                209.6,
+                622.8
+              ],
+              "text": "O(log(N)s2κ2/ϵ)",
+              "latex": "$\\mathcal{O}(\\text{log}(N)s^2\\kappa^2 /\\epsilon)$"
+            },
+            " for precision ",
+            {
+              "label": "formula",
+              "bbox": [
+                272.5,
+                612.1,
+                277.0,
+                621.8
+              ],
+              "text": "ϵ",
+              "latex": "$\\epsilon$"
+            },
+            ", matrix condition number ",
+            {
+              "label": "formula",
+              "bbox": [
+                156.8,
+                625.6,
+                163.1,
+                635.3
+              ],
+              "text": "κ",
+              "latex": "$\\kappa$"
+            },
+            " and matrix sparsity ",
+            {
+              "label": "formula",
+              "bbox": [
+                261.2,
+                625.6,
+                266.4,
+                635.3
+              ],
+              "text": "s",
+              "latex": "$s$"
+            },
+            ". Thus, it solves the system in logarithmic time with respect to problem size, exponentially faster than classical methods [14]. Moreover, later works exponentially improved the dependency on precision [20] and improvements have lead to the development of sparsity independent alternatives [31]. The methods proposed in this paper are readily compatible with the different variations and so no further distinctions are made"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            565.2,
+            78.1
+          ],
+          "content": [
+            "here. However, achieving this exponential advantage with HHL is contingent on the following caveats [23]:"
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            318.9,
+            83.6,
+            565.2,
+            180.4
+          ],
+          "content": [
+            "• The quantum computer must be able to apply unitary transformations of the form ",
+            {
+              "label": "formula",
+              "bbox": [
+                512.1,
+                101.3,
+                561.6,
+                111.6
+              ],
+              "text": "exp(−iAt)",
+              "latex": "$\\exp(-iAt)$"
+            },
+            " efficiently. This usually requires the matrix ",
+            {
+              "label": "formula",
+              "bbox": [
+                540.5,
+                115.5,
+                548.7,
+                125.1
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            " to be sparse and well conditioned. The requirement of this matrix being Hermitian is not limiting, as a non-Hermitian matrix can be readily padded into Hermitian form."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            318.9,
+            185.9,
+            565.2,
+            269.2
+          ],
+          "content": [
+            "• The quantum state, ",
+            {
+              "label": "formula",
+              "bbox": [
+                436.3,
+                190.1,
+                448.2,
+                200.4
+              ],
+              "text": "|b⟩",
+              "latex": "$|b \\rangle$"
+            },
+            ", needs to be prepared efficiently. This might involve encoding the entries of vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                401.0,
+                217.8,
+                407.9,
+                227.5
+              ],
+              "text": "b",
+              "latex": "$\\mathbf{b}$"
+            },
+            " into the amplitudes using quantum random access memory (QRAM), or directly constructing the state according to an explicit formula."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            318.9,
+            274.7,
+            561.6,
+            317.3
+          ],
+          "content": [
+            "• On successful completion of HHL, the final output is ",
+            {
+              "label": "formula",
+              "bbox": [
+                361.6,
+                292.4,
+                375.1,
+                302.7
+              ],
+              "text": "|x⟩",
+              "latex": "$|x \\rangle$"
+            },
+            " and it is assumed that meaningful post-processing can be done efficiently."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            322.8,
+            565.2,
+            636.4
+          ],
+          "content": [
+            "It is very challenging to satisfy all of these conditions for practical configurations of interest. Often, when actually including the budgeting for any associated complexities of state preparation and solution post-processing there is no longer any net exponential speedup to leverage. However, we endeavour to tackle some of these bottlenecks in the hopes of obtaining a useful polynomial advantage. The final caveat, addressed here, is particularly troublesome and commonly referred to as the readout problem, in that determining the vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                424.5,
+                462.4,
+                438.0,
+                472.7
+              ],
+              "text": "|x⟩",
+              "latex": "$|x \\rangle$"
+            },
+            " is not directly equivalent to determining its components ",
+            {
+              "label": "formula",
+              "bbox": [
+                467.2,
+                476.6,
+                476.3,
+                487.3
+              ],
+              "text": "xi",
+              "latex": "$x_i$"
+            },
+            ", which are commonly the desired result in classical frameworks. This is a consequence of the inherent quantum nature of Equation 2 that encodes a solution in an amplitude basis and is also a crux for many other quantum algorithms. HHL is thus fundamentally different to classical methods in that it facilitates effectively finding the state ",
+            {
+              "label": "formula",
+              "bbox": [
+                355.0,
+                570.8,
+                368.5,
+                581.1
+              ],
+              "text": "|x⟩",
+              "latex": "$|x \\rangle$"
+            },
+            ", but does not a priori guarantee effective readout of the complete solution. There is currently no available approach to extract the complete solution without annihilating any quantum speedup due to the need for repeated measurements."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            634.5,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "While using HHL to generate replicas of the state ",
+            {
+              "label": "formula",
+              "bbox": [
+                311.0,
+                652.1,
+                324.5,
+                662.4
+              ],
+              "text": "|x⟩",
+              "latex": "$|x \\rangle$"
+            },
+            " has been proven useful as a subroutine for other quantum algorithms [18, 32], applicability to classical problems remains challenging. Although it is feasible to obtain the expectation value of some operator ",
+            {
+              "label": "formula",
+              "bbox": [
+                311.0,
+                706.9,
+                321.6,
+                716.6
+              ],
+              "text": "M",
+              "latex": "$M$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                329.0,
+                706.3,
+                367.8,
+                716.6
+              ],
+              "text": "⟨x|M|x⟩",
+              "latex": "$\\langle x |M|x \\rangle$"
+            },
+            " efficiently, the practical utility of this remains unclear as in a classical context it is usually the complete solution that is the desired state."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            304.7,
+            308.4
+          ],
+          "content": [
+            "This study introduces a novel approach to tackle this challenge, by adapting the HHL algorithm into a predictor-corrector framework, designed to complement rather than supplant classical computational strategies. This approach leverages the algorithm’s capacity for sampling from a solution distribution without necessitating complete solution disclosure. In doing so, we refocus the efforts from just computing outputs via HHL to strategically employing these outputs in synergy with classical algorithms. This paradigm shift strives towards mitigating the readout problem and enhancing the practical utility of quantum algorithms in solving classical challenges. To circumvent the limitations of current quantum hardware, the desired quantum state is simulated, as detailed in Supplementary B. This approach is justified since the novelty of our work lies in how to utilize the quantum state once it is obtained, rather than in improving the generation of the state itself."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            325.7,
+            220.0,
+            342.5
+          ],
+          "level": "subsection",
+          "content": [
+            "A HHL based predictor-corrector"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            349.1,
+            304.7,
+            540.7
+          ],
+          "content": [
+            "The role of our predictor-corrector (PC) is to determine how different the solution to a LSP is at the next time step compared to the currently known value. If the difference is greater than some pre-determined rejection threshold, this time step requires an expensive, full classical solve. However, it will be demonstrated that for numerous applications of interest, it is possible to successfully bypass this solve and proceed to the next time step while retaining the previously computed solution as displayed in Figure 1a. To this end, two different approaches are proposed here, namely a hybrid predictor corrector (H-PC) as shown in Figure 1b and a fully quantum predictor-corrector (Q-PC) as illustrated in Figure 1c."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            539.6,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "In the H-PC scheme, assuming the full state is known at ",
+            {
+              "label": "formula",
+              "bbox": [
+                99.0,
+                556.0,
+                108.1,
+                567.6
+              ],
+              "text": "tn",
+              "latex": "$t^n$"
+            },
+            ", the H-PC consists of applying HHL to the LSP at ",
+            {
+              "label": "formula",
+              "bbox": [
+                104.8,
+                569.5,
+                124.7,
+                581.1
+              ],
+              "text": "tn+1",
+              "latex": "$t^{n+1}$"
+            },
+            " for a number of repetitions to obtain a sample distribution. A classical statistical test is then used to judge the likelihood of this sample distribution having the same underlying distribution as one based on the last known solution. Many classical tests exist for this and the simplest option of a Chi-squared test [33, 34] is used here, although this can be readily replaced with more optimised alternatives. The essence of this approach lies in its ability to infer whether the distribution at ",
+            {
+              "label": "formula",
+              "bbox": [
+                227.1,
+                691.5,
+                247.0,
+                703.1
+              ],
+              "text": "tn+1",
+              "latex": "$t^{n+1}$"
+            },
+            " has significantly diverged from the known distribution at ",
+            {
+              "label": "formula",
+              "bbox": [
+                288.4,
+                705.0,
+                297.5,
+                716.6
+              ],
+              "text": "tn",
+              "latex": "$t^{n}$"
+            },
+            ". The advantage of integrating the Chi-squared test is that it requires considerably fewer samples compared"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            565.2,
+            78.1
+          ],
+          "content": [
+            "to the quantity needed to explicitly solve the LSP using HHL."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            76.7,
+            565.2,
+            146.3
+          ],
+          "content": [
+            "Alternatively, the Q-PC stores solutions at ",
+            {
+              "label": "formula",
+              "bbox": [
+                530.7,
+                79.5,
+                539.8,
+                91.1
+              ],
+              "text": "tn",
+              "latex": "$t^n$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                311.0,
+                93.0,
+                330.9,
+                104.6
+              ],
+              "text": "tn+1",
+              "latex": "$t^{n+1}$"
+            },
+            " as quantum states. These are then used as the inputs for a quantum swap test [35, 36], after-which the ancilla bit is sampled to determine the probability of observing the ",
+            {
+              "label": "formula",
+              "bbox": [
+                391.1,
+                135.0,
+                403.8,
+                145.3
+              ],
+              "text": "|0⟩",
+              "latex": "$|0 \\rangle$"
+            },
+            " state, as described by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            373.0,
+            159.3,
+            561.6,
+            183.8
+          ],
+          "latex": "$$P(0)=\\frac{1}{2}+\\frac{1}{2}|\\left\\langle x^n | x^{n+1} \\right\\rangle|.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            186.8,
+            565.2,
+            378.4
+          ],
+          "content": [
+            "Thus, the probability is directly related to the degree of overlap as embodied by the inner product. This allows pre-determining a minimum probability, above which the degree of overlap is deemed sufficient to warrant skipping the full classical update. The elegance of this approach is that the sampling has been reduced to that of a single (ancilla) bit, independently of problem size, as opposed to sampling the full solution state space in the H-PC. This comes with the additional computational cost of executing a swap test and also requires storage of two independent quantum states in memory. However, this is not a significant drawback even in the context of near term hardware."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            377.0,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "Each predictor-corrector scheme offers user-defined parameters, allowing for preemptive adjustments to modulate the frequency of LSP bypasses (also referred to as skips). The H-PC approach includes determining the number of samples generated via HHL for the Chi-squared test, alongside a critical P-value. The sample count influences the reliability of the judgement, while the P-value establishes the confidence level for rejecting (or upholding) the null hypothesis. This P-value signifies the probability of encountering a test statistic as extreme as, or more so than, what the test data yielded, presuming the null hypothesis is valid. Typically, a high P-value aligns with the null hypothesis, indicating a high likelihood of observing such statistics, whereas a low value indicates a low likelihood, suggesting rejection of the null hypothesis. Thus, users can set a predefined critical threshold, beneath which the outcomes are considered significantly divergent to warrant the null hypothesis’s rejection. Given the null hypothesis postulates no statistical discrepancy between the sampled distribution and the expected distribution from the last known time step, rejecting it necessitates a full pressure update at the current time step. The mechanism for the Q-PC is straightforward, governed by a critical probability threshold. Beyond this threshold, the extent of overlap between states is deemed suffi"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            50.4,
+            52.6,
+            214.0,
+            219.8
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            125.8,
+            223.0,
+            138.6,
+            237.1
+          ],
+          "content": [
+            "(a)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            224.2,
+            50.4,
+            387.8,
+            219.8
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            299.4,
+            223.0,
+            312.6,
+            237.1
+          ],
+          "content": [
+            "(b)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            398.0,
+            50.4,
+            561.6,
+            219.8
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            473.7,
+            223.0,
+            485.9,
+            237.1
+          ],
+          "content": [
+            "(c)"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            249.0,
+            565.2,
+            318.6
+          ],
+          "content": [
+            "Figure 1: (a) Interface of the proposed predictor-corrector (PC) with the global algorithm. At each time step (separated by red dotted lines), the last known solution is fed into the PC to determine whether a full classical solve is needed at the current time step or if previous values for the solution can be carried forwards. The PC black box consists of either HHL and a classical statistical test for the hybrid PC (b) or HHL and a swap test for the quantum PC (c)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            336.8,
+            304.7,
+            379.4
+          ],
+          "content": [
+            "cient to forego the pressure update, with this critical probability determined by a Equation 3 once the user sets an acceptable inner product threshold."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            391.8,
+            297.1,
+            422.5
+          ],
+          "level": "subsection",
+          "content": [
+            "Incompressible Smoothed Particle Hydrodynamics"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            427.5,
+            304.7,
+            592.0
+          ],
+          "content": [
+            "ISPH is a popular particle based, Lagrangian flow solver with applications across a wide range of disciplines [37, 38]. For a more complete discussion, the interested reader is referred to the many excellent reviews on the topic [39, 40]. In the scope of this work, it will suffice to appreciate that at each time step a collection of equations are solved that compute particle accelerations, update velocities and subsequently advance particle positions in space as outlined in Supplementary C. Of particular importance is that in order to enforce incompressibility the following Poisson equation for pressure is solved,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            113.8,
+            601.7,
+            301.0,
+            629.9
+          ],
+          "latex": "$$\\nabla\\cdot\\left( \\frac{1}{\\rho} \\nabla P \\right)_i = \\frac{1}{\\Delta t} \\nabla\\cdot\\mathbf{u}_i^* ,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            634.5,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "with ",
+            {
+              "label": "formula",
+              "bbox": [
+                75.9,
+                639.2,
+                82.9,
+                648.9
+              ],
+              "text": "P",
+              "latex": "$P$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                92.0,
+                639.2,
+                97.6,
+                648.9
+              ],
+              "text": "ρ",
+              "latex": "$\\rho$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                123.8,
+                636.8,
+                135.1,
+                651.4
+              ],
+              "text": "u∗i",
+              "latex": "$\\bold{u}_i^*$"
+            },
+            " referring to pressure, density and intermediate particle velocity respectively. When discretised by the ISPH operator, Equation 4 becomes a linear system of equations. This LSP is traditionally solved at every time step to compute the pressure correction needed to provide a divergence free velocity field. The authors propose that for many flows of interest this pressure correction does not need to be"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            336.8,
+            565.2,
+            365.8
+          ],
+          "content": [
+            "evaluated at every time step and proceed to evaluate this claim using the novel PC."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            364.1,
+            565.2,
+            447.3
+          ],
+          "content": [
+            "Furthermore, SPH employs kernels with compact support (i.e. particles cannot influence particles that are far away). As a result, the matrix for this LSP is sparse and large. In addition, it forms a key bottleneck for classsical ISPH, making it an ideal candidate for the proposed PC strategy."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            311.0,
+            474.5,
+            389.1,
+            491.3
+          ],
+          "level": "subsection",
+          "content": [
+            "Other Methods"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            496.5,
+            565.2,
+            647.5
+          ],
+          "content": [
+            "The Vlasov-Poisson system of equations is fundamental for describing the evolution of particles in a self-consistent field, with applications spanning plasma physics [41], astrophysics [42], and nuclear dynamics [43]. In plasma physics, the Vlasov equation [44] captures the evolution of the plasma distribution function in multidimensional phase space. In the absence of strong magnetic fields, this is coupled with the Poisson equation which defines the relationship between the electrostatic potential (",
+            {
+              "label": "formula",
+              "bbox": [
+                490.5,
+                623.2,
+                498.4,
+                632.9
+              ],
+              "text": "Φ",
+              "latex": "$\\Phi$"
+            },
+            ") and charge density (",
+            {
+              "label": "formula",
+              "bbox": [
+                352.9,
+                636.8,
+                357.7,
+                646.4
+              ],
+              "text": "q",
+              "latex": "$q$"
+            },
+            "), as shown in Equation 5."
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            407.0,
+            656.6,
+            561.6,
+            682.2
+          ],
+          "latex": "$$\\nabla^2 \\cdot\\Phi= \\frac{q}{\\epsilon_o}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            688.5,
+            558.0,
+            717.5
+          ],
+          "content": [
+            "Discretisation of this Poisson equation results in another sparse LSP."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            715.8,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "Alternatively, in reactive flow simulations the Navier-Stokes are supplemented with an equation for"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            194.2,
+            64.5
+          ],
+          "content": [
+            "the reactive scalar of the form"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            85.9,
+            74.4,
+            301.0,
+            98.9
+          ],
+          "latex": "$$\\frac{\\partial Y_k}{\\partial t} + \\nabla\\cdot(\\mathbf{u} Y_k) = \\nabla\\cdot(D_k \\nabla Y_k) + R_k ,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            105.1,
+            304.7,
+            242.5
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                83.9,
+                109.8,
+                94.6,
+                120.7
+              ],
+              "text": "Yk",
+              "latex": "$Y_k$"
+            },
+            " represents the mass fraction of the ",
+            {
+              "label": "formula",
+              "bbox": [
+                281.1,
+                109.8,
+                286.7,
+                119.5
+              ],
+              "text": "k",
+              "latex": "$k$"
+            },
+            "-th species, with velocity ",
+            {
+              "label": "formula",
+              "bbox": [
+                161.8,
+                123.4,
+                168.7,
+                133.1
+              ],
+              "text": "u",
+              "latex": "$\\mathbf{u}$"
+            },
+            ", some diffusion coefficient ",
+            {
+              "label": "formula",
+              "bbox": [
+                50.4,
+                136.9,
+                63.8,
+                147.8
+              ],
+              "text": "Dk",
+              "latex": "$D_k$"
+            },
+            " and the reactive source term ",
+            {
+              "label": "formula",
+              "bbox": [
+                215.5,
+                136.9,
+                228.2,
+                147.8
+              ],
+              "text": "Rk",
+              "latex": "$R_k$"
+            },
+            ". The reactive source term for a particular species is a function of other species in the system and is generally solved as a separate system of ordinary differential equations (ODEs), prior to inclusion in the global transport equation. It is possible to linearise this set of ODEs into a LSP, as demonstrated by recent attempts to solve similar systems using HHL [15, 45]."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            241.4,
+            191.3,
+            261.6
+          ],
+          "level": "section",
+          "content": [
+            "Results and Discussion"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            270.3,
+            304.7,
+            448.3
+          ],
+          "content": [
+            "As an initial proof of concept, we first apply our predictor-corrector to the Taylor-Green Vortex (TGV), a canonical benchmark configuration for validating computational methods in the realm of classical fluid dynamics. Following this, we simulate the 2D dam break scenario, involving a vertical column of fluid initially at rest that is released to form waves, demonstrating the intelligent adaptability to complex flow dynamics of the proposed predictor-corrector. Finally, we explore other potential applications, in the realms of plasma physics and reactive flow simulation specifically, by addressing the two-stream instability and flame-vortex interaction cases respectively."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            462.7,
+            155.8,
+            479.5
+          ],
+          "level": "subsection",
+          "content": [
+            "Taylor-Green Vortex"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            485.1,
+            304.7,
+            649.6
+          ],
+          "content": [
+            "The TGV exemplifies a quintessential flow pattern consisting of a periodic array of counter-rotating vortices, with a typical flow profile depicted in Figure 2a. Despite its apparent simplicity, this fundamental flow can offer an idealised environment to study complex fluid dynamics such as vortex stretching and the eventual transition to turbulence. The following ISPH simulations consist of ",
+            {
+              "label": "formula",
+              "bbox": [
+                188.6,
+                582.8,
+                203.8,
+                594.4
+              ],
+              "text": "322",
+              "latex": "$32^2$"
+            },
+            " particles in two dimensions with a Reynolds number of ",
+            {
+              "label": "formula",
+              "bbox": [
+                230.2,
+                598.2,
+                246.5,
+                607.9
+              ],
+              "text": "100",
+              "latex": "$100$"
+            },
+            " in order to investigate any impact of skipping resolution of the Poisson equation, while still in the well understood laminar regime."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            648.0,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "Figure 2b showcases the exponential decay of velocity in the domain for the analytical (ANL), full classical solve (FCS) i.e. Poisson equation is solved directly at every step, as well as the quantum (Q-PC) and hybrid (H-PC) predictor-corrector simulations. Both the hybrid and quantum PCs skip updating pressure for approximately ",
+            {
+              "label": "formula",
+              "bbox": [
+                221.0,
+                733.4,
+                267.1,
+                743.7
+              ],
+              "text": "45−50%",
+              "latex": "$45-50\\%$"
+            },
+            " of the"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            565.2,
+            308.4
+          ],
+          "content": [
+            "time steps and still retain excellent agreement with the global solution. The resultant decay profiles are almost indistinguishable with analytical predictions. This validates the fundamental motivation behind the predictor-corrector framework, by demonstrating that it is indeed possible to skip the computationally expensive update of pressure. Moreover, this can be done for a substantial proportion of time steps, without excessive deterioration of the global solution. Although there is a noticeable dip in the early stages, this is true for the FCS as well and is thus not an artifact of the proposed method but rather of SPH itself. Moreover, at later times the PC simulations seem to agree with the predicted values better than when using a FCS at the same resolution, as illustrated in the focused inset. This suggests that for some configurations, repeated updates of the pressure correction term may be unnecessary and having an intelligent tool to detect this is very likely to be useful."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            307.9,
+            565.2,
+            580.8
+          ],
+          "content": [
+            "Having demonstrated the potential for accelerating the global algorithm by skipping resolution of the Poisson equation, we next explore the trade-offs involved. This exploration is visualized in Figure 3, which contrasts the requisite number of samples for obtaining a comprehensive solution via HHL against that required by the proposed PC strategies. As anticipated, aiming for a direct full solution (DFS) through HHL leads to sample size scaling steeply with problem size, as approximately ",
+            {
+              "label": "formula",
+              "bbox": [
+                467.5,
+                432.6,
+                488.3,
+                444.2
+              ],
+              "text": "N1.4",
+              "latex": "$N^{1.4}$"
+            },
+            ", although systematic deviations from linearity (in log-log scale) are visible, suggesting a more complicated dependency on problem size such as additional logarithmic factors for example. Once included in the overall cost budget, this would severely erode any exponential advantage intrinsically offered by HHL. Moreover, the high baseline cost at each problem size severely limits the range of problem sizes that can be investigated, especially in the context of near term quantum hardware."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            580.3,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "Conversely, the Hybrid Predictor-Corrector (H-PC) markedly reduces the scaling dependency, achieving a near-linear scaling (",
+            {
+              "label": "formula",
+              "bbox": [
+                462.5,
+                610.2,
+                483.2,
+                621.8
+              ],
+              "text": "N1.0",
+              "latex": "$N^{1.0}$"
+            },
+            "), while simultaneously reducing the baseline cost by multiple orders of magnitude. This is further consolidated by the Q-PC which achieves near constant scaling due to the measurements being applied to only a single ancilla qubit, independently of problem size. These finding underscore the core contribution of this work, demonstrating that by designing innovative applications for HHL, it is possible to provide meaningful output even in a classical framework, while still optimising global"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            57.0,
+            56.6,
+            255.4,
+            260.7
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            163.1,
+            263.8,
+            175.8,
+            277.9
+          ],
+          "content": [
+            "(a)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            285.6,
+            50.4,
+            561.6,
+            260.7
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            416.9,
+            263.8,
+            430.2,
+            277.9
+          ],
+          "content": [
+            "(b)"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            289.8,
+            565.2,
+            345.9
+          ],
+          "content": [
+            "Figure 2: (a) Snapshot of the domain for the Taylor-Green vortex (TGV), with vector arrows representing velocity to highlight the lattice of decaying vortices. (b) Decay profile of max velocity for the analytical (ANL), full classical solve (FCS), quantum predictor-corrector (Q-PC) and hybrid predictor-corrector (H-PC) solutions."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            178.2,
+            357.4,
+            433.8,
+            546.9
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            558.1,
+            565.2,
+            600.7
+          ],
+          "content": [
+            "Figure 3: Scaling of the required number of samples with problem size in order to measure the desired output. This includes when using HHL to obtain a direct full solution (DFS) i.e. each of the probability amplitudes, as well as requirements for the quantum/hybrid predictor-correctors (H-PC/Q-PC)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            618.8,
+            194.7,
+            634.3
+          ],
+          "content": [
+            "efficiency and practical utility."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            618.8,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "For determining the complete solution, the necessary number of samples was evaluated based on achieving an approximation of the true solution norm, as found by classical methods, within a ",
+            {
+              "label": "formula",
+              "bbox": [
+                270.4,
+                679.8,
+                285.0,
+                689.5
+              ],
+              "text": "5%",
+              "latex": "$5\\%$"
+            },
+            " error margin for a single time step. However, the H-PC necessitated a different criterion due to the distinct lack of a final discrete solution vector. This criterion was established as the requisite number of samples to identify a statistical divergence between two states, with a significance level (P-value) of less than 0.05. The comparison involved solution vectors separated by ten time steps, a decision heuristically motivated by the insight that such substantial intervals between pressure updates lead to simulation instability for the TGV. Thus, a proficient PC strategy should reliably discern statistical disparities and mandate a comprehensive pressure update for such a gap. For the Q-"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            57.0,
+            65.4,
+            312.1,
+            238.3
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            175.9,
+            241.4,
+            188.6,
+            255.5
+          ],
+          "content": [
+            "(a)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            311.1,
+            50.4,
+            561.6,
+            238.3
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            429.7,
+            241.4,
+            443.0,
+            255.5
+          ],
+          "content": [
+            "(b)"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            267.4,
+            565.2,
+            337.1
+          ],
+          "content": [
+            "Figure 4: (a) Heat map colorized to represent the number of skips for particular combinations of sample size and P-Value. Results were averaged across 25 repetitions for each configuration. (b) Approximate Pareto front when treating each simulation as a multi-objective optimisation problem, seeking to minimize error and maximise skips. Pareto inferior combinations are included in grey as candidates and an inset that ignores outliers is provided."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            354.6,
+            304.6,
+            424.3
+          ],
+          "content": [
+            "PC, taking each ancilla bit measurement as an independent Bernoulli trial and then approximating the Binomial distribution with a normal distribution, it is possible to rearrange the expression for margin of error into,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            136.8,
+            439.7,
+            301.0,
+            466.1
+          ],
+          "latex": "$$n=\\frac{Z^2 p(1-p)}{E^2},$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            470.8,
+            304.7,
+            554.0
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                82.2,
+                475.5,
+                88.8,
+                485.2
+              ],
+              "text": "n",
+              "latex": "$n$"
+            },
+            " is the required number of samples, ",
+            {
+              "label": "formula",
+              "bbox": [
+                263.0,
+                475.5,
+                270.4,
+                485.2
+              ],
+              "text": "Z",
+              "latex": "$Z$"
+            },
+            " refers to the Z-score for a particular confidence interval, ",
+            {
+              "label": "formula",
+              "bbox": [
+                285.4,
+                489.0,
+                290.8,
+                498.7
+              ],
+              "text": "p",
+              "latex": "$p$"
+            },
+            " is the probability of measuring ",
+            {
+              "label": "formula",
+              "bbox": [
+                186.2,
+                502.6,
+                191.6,
+                512.3
+              ],
+              "text": "0",
+              "latex": "$0$"
+            },
+            " for the ancilla and ",
+            {
+              "label": "formula",
+              "bbox": [
+                282.2,
+                502.6,
+                290.3,
+                512.3
+              ],
+              "text": "E",
+              "latex": "$E$"
+            },
+            " is the acceptable error margin. The worst case scenario of ",
+            {
+              "label": "formula",
+              "bbox": [
+                63.2,
+                529.7,
+                98.2,
+                539.4
+              ],
+              "text": "p=0.5",
+              "latex": "$p=0.5$"
+            },
+            " was then used in conjunction with a ",
+            {
+              "label": "formula",
+              "bbox": [
+                281.0,
+                529.7,
+                301.0,
+                539.4
+              ],
+              "text": "95%",
+              "latex": "$95\\%$"
+            },
+            " confidence interval and ",
+            {
+              "label": "formula",
+              "bbox": [
+                163.8,
+                543.2,
+                178.3,
+                552.9
+              ],
+              "text": "5%",
+              "latex": "$5\\%$"
+            },
+            " error margin."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            553.2,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "Figure 4a demonstrates how variations in user-defined parameters affect skip frequencies for the TGV, averaging results over 25 iterations for each setup. Notably, by definition setting a higher P-value threshold inherently increases the risk of erroneously dismissing the null hypothesis, this manifests as a lower frequency of skips. Consequently, the highest frequency of skips is typically observed for the lowest P-value. This can be accompanied with some degree of instability, where there is a small but non-zero chance of the simulation terminating early due to large oscillations, unless using a very large sample size. Similarly, as indicated by the collection of lower skips at the top of Figure 4a, increasing sample"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            354.6,
+            565.2,
+            397.2
+          ],
+          "content": [
+            "size generally decreases skips, likely due to a more representative sample improving the detection of statistical anomalies."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            399.7,
+            565.2,
+            591.3
+          ],
+          "content": [
+            "However, these trends are not strictly linear and may include some localised deviations. Adjusting parameters to increase skip frequency does not always produce a directly proportional rise in skips, likely due to the intricate interplay between the PC scheme and underlying fluid dynamics. For example, introducing a higher number of initial skips initially can result in increased flow fluctuations, which may subsequently require increased pressure recalculations. Nevertheless, precisely defining this correlation is not entirely relevant as the key insight here is that variations in skip count tend to be minor, suggesting that the method is resilient to changes in parameter settings."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            593.8,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "This is further demonstrated by exploring the problem state space and approximating the Pareto front as done in Figure 4b. This approach frames the task as a multi-objective optimization problem, aiming to maximize the number of skips while concurrently minimizing error. The tight clustering of points in the low error region close to the Pareto front suggest that large oscillations are rare. Indeed significantly large errors occur for only approximately 4 candidate solutions out of 1500 total simulations (i.e. 25 iterations each for 60 combinations of sam"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            304.7,
+            254.2
+          ],
+          "content": [
+            "ple size and P-value). Additionally, the focused inset highlights a significant advantage of the proposed PC algorithm, where a notably sharp increase in skips can be achieved initially with only a marginal elevation in error, as depicted by the steep initial slope of the Pareto curve. This trend, eventually approaches a limit beyond which further skips result in relatively larger errors, evidenced by the curve’s eventual plateau. However, an intelligent predictor-corrector allows users to navigate this Pareto front, leveraging the inherent trade-offs of the problem to optimize performance effectively. The Q-PC scheme was found to be similarly robust, and will be the preferred method of choice henceforth for subsequent examples due to the improved scaling characteristics."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            271.5,
+            108.9,
+            288.3
+          ],
+          "level": "subsection",
+          "content": [
+            "Dam Break"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            294.9,
+            304.7,
+            554.2
+          ],
+          "content": [
+            "Furthermore, the proposed PC is about more than just the quantity of skips, but also takes into account their intelligent allotment throughout the simulation. This is demonstrated here using a common real world application for SPH, known as the dam break problem, as illustrated in Figure 5. The configuration consists of a a vertically stacked column of fluid initially held at rest in tank. At the start of the simulation, the barrier restraining the fluid column is removed leading to its subsequent collapse, prior to wave formation and propagation through the domain. This is a commonly used benchmark in the SPH community due to how effectively it assesses a solver’s capability to accommodate free surface flows, boundary interactions and complex fluid interactions. Moreover, the scenario effectively tests the numerical stability of the method under rapid changes in fluid velocity and pressure, as well as its convergence towards a physically accurate solution."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            553.2,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "The simulations depicted in Figure 5 utilize a total of ",
+            {
+              "label": "formula",
+              "bbox": [
+                63.6,
+                571.4,
+                85.4,
+                581.1
+              ],
+              "text": "2278",
+              "latex": "$2278$"
+            },
+            " fluid particles and ",
+            {
+              "label": "formula",
+              "bbox": [
+                181.8,
+                571.4,
+                203.6,
+                581.1
+              ],
+              "text": "1660",
+              "latex": "$1660$"
+            },
+            " boundary particles, summing up to ",
+            {
+              "label": "formula",
+              "bbox": [
+                129.6,
+                585.0,
+                151.5,
+                594.7
+              ],
+              "text": "3938",
+              "latex": "$3938$"
+            },
+            " particles. These snapshots illustrate the temporal evolution of the fluid dynamics as modeled by both the FCS and Q-PC algorithms. It is readily apparent that the Q-PC algorithm proficiently captures the essential phenomenological behaviors of the flow. This includes the adept resolution of complex dynamics such as wave formation and propagation, along with the wave’s impact against the wall and its subsequent rebound. The slight variations in the positions of some individual particles between the simulations are of minimal concern, especially considering that particle shifting is a common"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            565.2,
+            118.7
+          ],
+          "content": [
+            "practice in classical SPH to enhance numerical stability. The primary focus lies in the overall accuracy of the flow dynamics captured by the simulations, which is done by averaging and not by the exact positions of individual particles."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            117.7,
+            565.2,
+            295.8
+          ],
+          "content": [
+            "The ability of the Q-PC algorithm to accurately model these critical aspects of the dam break problem are further demonstrated in Figure 5i, where despite only updating the pressure ",
+            {
+              "label": "formula",
+              "bbox": [
+                465.9,
+                163.1,
+                485.9,
+                172.8
+              ],
+              "text": "16%",
+              "latex": "$16\\%$"
+            },
+            " of the time, the wave front is excellently resolved throughout the simulation with minimal differences with the FCS. Note that although the experimental results have been included here for completeness, it is well known that SPH simulations tend to over-predict the edge position due to friction between the leading edge and bottom wall leading to lower velocities in experimental settings. Thus, the minimal deviation between Q-PC and FCS is well within acceptable bounds."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            294.8,
+            565.2,
+            418.7
+          ],
+          "content": [
+            "When the same number of skips are evenly distributed in the same configuration, this leads to simulation failure, triggered by the introduction of instabilities in the flow. This underlines a critical advantage of the proposed PC approach, not only does it permit bypassing the computationally intensive pressure solve, but it does so in a manner that takes into account the intrinsic dynamics of the problem at hand."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            417.7,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "This principle is further illustrated in Figure 5j, which depicts the distribution of skips between successive updates throughout the simulation, encompassing the approximately 350 updates in total. Initially, as the bulk of the fluid column remains static with only the leading edge beginning to detach, this phase is marked by a significant interval between updates, denoted by successive gaps in the high range of 10-14. This reflects the relative stability of the majority of the fluid during the early stages. As the wave starts to collapse, the frequency of necessary updates increases, particularly observed in the later stages where the number of skips between updates consistently falls within the 1-2 range. This adjustment corresponds to the wave’s impact and rebound against the wall, a phase where the entire domain experiences substantial and swift changes. Moreover, the presence of several points along the length of local peaks and troughs in the skip distribution illustrates a careful, incremental adjustment to the gap between updates, tailored to the fluid’s dynamic response. This approach avoids abrupt changes that could compromise simulation stability, reflecting a nuanced adaptation to flow dynamics."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 10,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            59.9,
+            53.6,
+            182.6,
+            176.0
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.1,
+            179.1,
+            134.0,
+            193.3
+          ],
+          "content": [
+            "(a) ",
+            {
+              "label": "formula",
+              "bbox": [
+                124.2,
+                183.5,
+                134.0,
+                193.2
+              ],
+              "text": "T1",
+              "latex": "$T_1$"
+            }
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            186.3,
+            53.6,
+            309.0,
+            176.0
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            234.2,
+            179.1,
+            260.6,
+            193.3
+          ],
+          "content": [
+            "(b) ",
+            {
+              "label": "formula",
+              "bbox": [
+                250.8,
+                183.5,
+                260.6,
+                193.2
+              ],
+              "text": "T2",
+              "latex": "$T_2$"
+            }
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            312.6,
+            52.4,
+            435.3,
+            176.0
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            361.0,
+            179.1,
+            386.3,
+            193.3
+          ],
+          "content": [
+            "(c) ",
+            {
+              "label": "formula",
+              "bbox": [
+                376.5,
+                183.5,
+                386.3,
+                193.2
+              ],
+              "text": "T3",
+              "latex": "$T_3$"
+            }
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            438.9,
+            50.4,
+            561.6,
+            176.0
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            486.8,
+            179.1,
+            513.2,
+            193.3
+          ],
+          "content": [
+            "(d) ",
+            {
+              "label": "formula",
+              "bbox": [
+                503.4,
+                183.5,
+                513.2,
+                193.2
+              ],
+              "text": "T4",
+              "latex": "$T_4$"
+            }
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            271.7,
+            205.2,
+            340.3,
+            220.6
+          ],
+          "content": [
+            "Figure 5: FCS"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            59.9,
+            223.7,
+            182.6,
+            346.1
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            116.1,
+            353.5,
+            125.9,
+            363.3
+          ],
+          "content": [
+            {
+              "label": "formula",
+              "bbox": [
+                116.1,
+                353.5,
+                125.9,
+                363.3
+              ],
+              "text": "T1",
+              "latex": "$T_1$"
+            }
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            186.3,
+            223.7,
+            309.0,
+            346.1
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            235.3,
+            349.2,
+            259.5,
+            363.3
+          ],
+          "content": [
+            "(f) ",
+            {
+              "label": "formula",
+              "bbox": [
+                249.7,
+                353.5,
+                259.5,
+                363.3
+              ],
+              "text": "T2",
+              "latex": "$T_2$"
+            }
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            312.6,
+            223.7,
+            435.3,
+            346.1
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            360.8,
+            349.2,
+            386.6,
+            363.3
+          ],
+          "content": [
+            "(g) ",
+            {
+              "label": "formula",
+              "bbox": [
+                376.8,
+                353.5,
+                386.6,
+                363.3
+              ],
+              "text": "T3",
+              "latex": "$T_3$"
+            }
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            438.9,
+            220.7,
+            561.6,
+            346.1
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            486.8,
+            349.2,
+            513.2,
+            363.3
+          ],
+          "content": [
+            "(h) ",
+            {
+              "label": "formula",
+              "bbox": [
+                503.4,
+                353.5,
+                513.2,
+                363.3
+              ],
+              "text": "T4",
+              "latex": "$T_4$"
+            }
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            268.4,
+            375.2,
+            343.6,
+            390.7
+          ],
+          "content": [
+            "Figure 5: Q-PC"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            53.7,
+            390.8,
+            304.2,
+            578.7
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            307.8,
+            407.3,
+            558.3,
+            578.7
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            427.7,
+            581.8,
+            438.5,
+            595.9
+          ],
+          "content": [
+            "(j)"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            607.8,
+            565.2,
+            704.6
+          ],
+          "content": [
+            "Figure 5: (a-d) Collapse of a water column in a tank simulated using a full classical solve (FCS) that resolves a pressure-Poisson equation at every time step. (e-h) Collapse of a water column in a tank using a quantum predictor-corrector (Q-PC) to resolve a pressure-Poisson equation for only ",
+            {
+              "label": "formula",
+              "bbox": [
+                454.9,
+                639.6,
+                474.9,
+                649.3
+              ],
+              "text": "16%",
+              "latex": "$16\\%$"
+            },
+            " of the time steps. (i) Temporal evolution of the leading wave edge in space following collapse of the water column. Results for a full classical solve (FCS), quantum predictor-corrector (Q-PC) and experiments [46](EXP) are included. (j) Variation in the number of successive skips of the pressure-Poisson equation between consecutive full pressure updates, as required by the Q-PC."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 11,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            304.7,
+            159.4
+          ],
+          "content": [
+            "The adaptive nature of skips within the PC framework, therefore, is not arbitrary but is intricately linked to the fluid dynamics being simulated. By aligning skips with the fluid’s behavior, the PC method not only enhances computational efficiency but also maintains the simulation’s stability and fidelity, especially during critical phases of large, dynamic changes."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            176.7,
+            148.3,
+            193.5
+          ],
+          "level": "subsection",
+          "content": [
+            "Other Applications"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            200.1,
+            304.7,
+            391.7
+          ],
+          "content": [
+            "Moreover, the proposed framework remains completely general, with a versatility that facilitates direct integration into a large host of other classical paradigms. This extends beyond just SPH, including other incompressible approximations like the incompressible Navier-Stokes simulations as well, which similarly aim to maintain divergence-free flow fields. Furthermore, the approach is not limited to pressure solutions alone. For example, in the domain of plasma physics, the PC methodology could exploit the disparity in timescales between the rapid kinetic dynamics governed by the Vlasov equation and the comparatively slower evolution of the electrostatic field as detailed by the Poisson equation."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            390.6,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "Potential application configurations include quasi-neutral plasma, characterized by small net charge densities spread across extensive spatial domains, leading to only a gradually varying electric field. Alternatively, situations with small Debye lengths could benefit from this approach. The Debye length is representative of the distance over which electric fields are screened in plasma. In systems where the Debye length is significantly smaller than the overall system size, electric field variations on scales surpassing the Debye length tend to occur at a slow pace. In such configurations, not enforcing field updates at every time step may suffice to capture the essential underlying dynamics. As an initial proof of concept, Figures 6a-6b illustrate the temporal evolution of the canonical two stream instability configuration, simulated using the ESVM [47] example suite. The interaction between two counter-flowing streams of particles and the background field is seen to manifest as the expected amplification of wave like instabilities. Figure 6c consolidates how despite skipping update of the Poisson equation approximately ",
+            {
+              "label": "formula",
+              "bbox": [
+                203.7,
+                679.8,
+                223.7,
+                689.5
+              ],
+              "text": "60%",
+              "latex": "$60\\%$"
+            },
+            " of the time, this had a negligible effect on the global solution. This is true even when the Poisson equation is solving for different physical mechanisms (electrostatics) as opposed to the other coupled equations (plasma distri-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            396.2,
+            64.5
+          ],
+          "content": [
+            "bution functions)."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            63.5,
+            565.2,
+            282.4
+          ],
+          "content": [
+            "As a second example, consider the linearisation of the reactive source term of Equation 6, as detailed in [15, 45]. This formulation leads to a distinct LSP at each grid point, representing the set of ODEs for the source term of each species. This contrasts with approaches like ISPH, where the LSP addresses a singular variable (e.g., pressure) across the entire domain. This distinction could allow the PC strategy to exploit differences in spatial scales, as opposed to the temporal scales, which have been the focus so far. In typical simulations of premixed combustion, the impact of ",
+            {
+              "label": "formula",
+              "bbox": [
+                382.6,
+                217.3,
+                395.3,
+                228.2
+              ],
+              "text": "Rk",
+              "latex": "$R_k$"
+            },
+            " is predominantly confined to the narrow reaction zone, a small fraction of the overall domain. Consequently, the PC methodology can assess whether significant changes at specific grid points warrant the computation of ",
+            {
+              "label": "formula",
+              "bbox": [
+                446.5,
+                271.5,
+                459.2,
+                282.4
+              ],
+              "text": "Rk",
+              "latex": "$R_k$"
+            },
+            " between time steps."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            281.3,
+            565.2,
+            445.8
+          ],
+          "content": [
+            "A archetypal configuration featuring two counter-rotating vortices interacting with a premixed hydrogen flame front, as simulated using CompReal [48], serves to illustrate this in Figure 6d. Only a tiny fraction of the computational domain, demarcated by values of progress variable between ",
+            {
+              "label": "formula",
+              "bbox": [
+                503.5,
+                353.1,
+                546.2,
+                363.4
+              ],
+              "text": "0.1−0.9",
+              "latex": "$0.1-0.9$"
+            },
+            ", is chemically active and contains strong gradients in the species. An intelligent predictor-corrector would ensure that the source term is only updated at every time step in this region and not elsewhere where the net impact would be insignificant due to negligibly slow chemical activity."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            444.8,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "Without considering the specifics of linearization techniques here, the demonstration highlights the potential of evaluating the inner product between successive solutions of ",
+            {
+              "label": "formula",
+              "bbox": [
+                400.6,
+                490.1,
+                408.9,
+                499.8
+              ],
+              "text": "R",
+              "latex": "$R$"
+            },
+            " to judiciously bypass the update of the overall transport equation at the majority of grid points. This is seen to have negligible effects on spatial mass fraction distributions as shown in Figure 6e. Moreover, as the vortex interacts with the flame front and induces local wrinkling, this causes an increase in the total flame surface area. The intelligent PC is able to accommodate this by dynamically increasing the proportion of updates to resolve the net increase in reaction zone in time as illustrated in Figure 6f. Given the inherent stiffness of ODEs, particularly when employing traditional Arrhenius expressions for reaction rates, calculating ",
+            {
+              "label": "formula",
+              "bbox": [
+                548.2,
+                652.7,
+                560.9,
+                663.6
+              ],
+              "text": "Rk",
+              "latex": "$R_k$"
+            },
+            " becomes notably resource-intensive. Furthermore, the complexity escalates with detailed chemical kinetics, where the number of species—and, by extension, the LSP size—can reach several hundreds or thousands. Hence, the ability to selectively omit this calculation for a substantial portion of the domain"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 12,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            53.0,
+            50.4,
+            221.7,
+            180.9
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            130.9,
+            184.1,
+            143.7,
+            198.2
+          ],
+          "content": [
+            "(a)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            221.7,
+            50.4,
+            390.3,
+            180.9
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            299.4,
+            184.1,
+            312.6,
+            198.2
+          ],
+          "content": [
+            "(b)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            390.3,
+            55.9,
+            559.0,
+            180.9
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            468.6,
+            184.1,
+            480.8,
+            198.2
+          ],
+          "content": [
+            "(c)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            50.4,
+            199.9,
+            306.0,
+            312.6
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            171.6,
+            315.7,
+            184.8,
+            329.8
+          ],
+          "content": [
+            "(d)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            306.0,
+            202.0,
+            433.8,
+            312.6
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            363.8,
+            315.7,
+            376.0,
+            329.8
+          ],
+          "content": [
+            "(e)"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            433.8,
+            202.0,
+            561.6,
+            312.6
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            492.2,
+            315.7,
+            503.2,
+            329.8
+          ],
+          "content": [
+            "(f)"
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            341.7,
+            565.2,
+            492.7
+          ],
+          "content": [
+            "Figure 6: The proposed predictor-corrector can also be applied to plasma (a-c) and reactive flow (d-f) simulations. (a-b) temporal evolution of the two stream instability configuration as viewed using the plasma electron distribution function in phase space. Initially, the distinct separation in velocity space (i.e. y-axis) described two counter-flowing streams of charged particles. Over time the velocity space merges into a complex wave like pattern due to instability growth. (c) Profiles of plasma electron kinetic energy (",
+            {
+              "label": "formula",
+              "bbox": [
+                528.2,
+                400.6,
+                542.8,
+                411.5
+              ],
+              "text": "UK",
+              "latex": "$U_K$"
+            },
+            ") as well as total electrostatic energy (",
+            {
+              "label": "formula",
+              "bbox": [
+                212.8,
+                414.2,
+                226.4,
+                425.0
+              ],
+              "text": "UE",
+              "latex": "$U_E$"
+            },
+            ") for the Q-PC and FCS. (d) Temporal evolution of a pair of counter-rotating vortices, as outlined in white iso-contours of vorticity, impacting on a flame front depicted using progress variable (0 in fresh region and 1 in burnt zone). (e) Profiles of hydrogen mass fraction projected along the y-axis for the Q-PC and FCS. (f) Temporal evolution of the ratio of skips to updates in the spatial domain, with an initial window where the flame was still responding to approximate initial conditions greyed out."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            508.2,
+            297.4,
+            550.8
+          ],
+          "content": [
+            "emerges as a critical advantage, underscoring the potential of our PC approach in enhancing computational efficiency in chemically reactive simulations."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            552.0,
+            123.1,
+            572.2
+          ],
+          "level": "section",
+          "content": [
+            "Conclusions"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            580.3,
+            304.7,
+            717.7
+          ],
+          "content": [
+            "Quantum algorithms such as HHL, herald a promising avenue for achieving exponential speedup in solving LSPs. This potential, however, hinges on effectively overcoming the readout problem, a significant hurdle that necessitates multiple samples to extract a comprehensive solution. This work introduces a novel adaptation of HHL into a predictor-corrector framework, effectively bypassing the readout challenge while delivering outputs that are compatible and meaningful within a classical context."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            715.8,
+            304.6,
+            744.8
+          ],
+          "content": [
+            "The H-PC approach not only surpasses the conventional application of HHL in terms of scalability but"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            508.2,
+            565.2,
+            726.9
+          ],
+          "content": [
+            "also establishes a foundation for the Q-PC strategy, which boasts scalability that is independent of problem size. This advancement does introduce the trade-off of requiring additional quantum memory capacity to simultaneously manage two states, as opposed to the single-state requirement of the H-PC. Nonetheless, both paradigms represent intelligent methods to leverage the inherent separation of scales characteristic of many classical problems, thereby enhancing overall computational efficiency. Moreover, the proposed PCs do so with an in-built adaptability that facilitates a dynamic response to changes in the underlying flow dynamics. This is true even for complex flows where attempting to randomly allocate the same number of LSP bypasses instead leads to simulation failure."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            321.9,
+            729.3,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "Furthermore, the strategies outlined herein serve"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 13,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            304.7,
+            227.1
+          ],
+          "content": [
+            "as an initial proof of concept, with the potential for refinement and expansion. For instance, within the context of ISPH, the methodology could evolve to base predictions on the rate of change and corrections on prior adjustments, diverging from the current practice of basing predictions on total change and corrections on new adjustments. Alternatively, a more nuanced metric than the Chi-squared test could be readily integrated into the H-PC. ISPH codes can potentially be dedicating ",
+            {
+              "label": "formula",
+              "bbox": [
+                175.7,
+                175.7,
+                195.7,
+                185.4
+              ],
+              "text": "47%",
+              "latex": "$47\\%$"
+            },
+            " of the total compute time purely to the pressure-Poisson subroutines [49], therefore being able to bypass this bottleneck is extremely valuable."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            226.1,
+            304.7,
+            363.5
+          ],
+          "content": [
+            "To the best of our knowledge, there is currently no existing classical paradigm that offers a similarly intelligent and effective predictor-corrector strategy. However, having demonstrated the viability of bypassing key steps in classical algorithms while preserving solution quality, it is hoped this work will result in future quantum-inspired algorithms that could also perform these tasks efficiently. Specifically, machine learning based classical alternatives could be a potentially rich direction for future work."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            362.6,
+            304.7,
+            608.3
+          ],
+          "content": [
+            "The potential for improvements through such modifications invites further investigation, underscoring the dynamic and evolving nature of the framework’s potential application. It is hoped that by demonstrating the generality of the approach across fields including fluid dynamics, plasma physics and chemical kinetics, this work will help inspire a wider engagement in the community with regards to how we actually apply quantum algorithms, in addition to designing them. In particular, it is envisaged that this work will highlight how important it is to carefully budget for data transfer costs when applying quantum algorithms to classical problems. In order to truly leverage a quantum advantage in practice there remains much work to be done regarding state preparation. Although for some cases this can be done efficiently [50, 21], in general this remains a key bottleneck."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            607.4,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "Moreover, in the broader context of quantum computing in the foreseeable future, there is a prevailing view that quantum computers are not destined to supplant classical computers entirely. Instead, the future likely holds a symbiotic coexistence, favouring the emergence of heterogeneous high-performance computing ecosystems that integrate both quantum and classical resources. Algorithms like the proposed PCs are exceptionally well-suited to thrive in such environments due to their intrinsically hybrid design,"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            565.2,
+            240.7
+          ],
+          "content": [
+            "as outlined in Supplementary D. For instance, the PC aspect could be offloaded to quantum computers, operating in parallel and asynchronously from the classical simulation that manages the remainder of the SPH equations. This would allow the classical simulation framework to advance without the need for pressure calculations by default, awaiting input from the quantum segment only when necessary and then subsequently calculating a pressure correction. Such an approach not only exemplifies the efficient division of labor between quantum and classical computing resources but also underscores the potential for quantum-enhanced algorithms to integrate into and enhance existing computational workflows."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            311.0,
+            246.2,
+            426.6,
+            266.4
+          ],
+          "level": "section",
+          "content": [
+            "Acknowledgements"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            275.8,
+            565.2,
+            508.0
+          ],
+          "content": [
+            "The authors would like to thank Dr Steven Lind at The University of Manchester for several insightful discussions. Similarly, the authors are grateful to Prof Vivien Kendon at University of Strathclyde for useful comments and discussion on this work, as well as the rest of the QEVEC/QuANDiE teams. The authors acknowledge funding through UKRI EPSRC projects (EP/W00772X/2 and EP/Y004515/1). This work used the DiRAC@Durham facility managed by the Institute for Computational Cosmology on behalf of the STFC DiRAC HPC Facility (www.dirac.ac.uk). The equipment was funded by BEIS capital funding via STFC capital grants ST/K00042X/1, ST/P002293/1, ST/R002371/1 and ST/S002502/1, Durham University and STFC operations grant ST/R000832/1. DiRAC is part of the National e-Infrastructure."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            311.0,
+            527.1,
+            375.6,
+            547.3
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            316.4,
+            556.7,
+            565.2,
+            599.3
+          ],
+          "content": [
+            "[1] Feynman, R. P.  Simulating physics with computers.  International Journal of Theoretical Physics 21 (1982)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            316.4,
+            609.1,
+            565.2,
+            678.8
+          ],
+          "content": [
+            "[2] Deutsch, D.  Quantum theory, the church–turing principle and the universal quantum computer. Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences 400, 97–117 (1985)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            316.4,
+            688.7,
+            558.0,
+            744.8
+          ],
+          "content": [
+            "[3] Outeiral, C. et al.  The prospects of quantum computing in computational molecular biology.  Wiley Interdisciplinary Reviews: Computational Molecular Science 11, e1481 (2021)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 14,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            49.1,
+            304.7,
+            105.2
+          ],
+          "content": [
+            "[4] Tennie, F. & Palmer, T.  Quantum computers for weather and climate prediction: The good, the bad, and the noisy.  Bulletin of the American Meteorological Society 104, E488–E500 (2023)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            112.1,
+            304.7,
+            154.7
+          ],
+          "content": [
+            "[5] National Academies of Sciences Engineering and Medicine and others.  Quantum computing: progress and prospects (2019)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            161.7,
+            297.4,
+            204.2
+          ],
+          "content": [
+            "[6] Orús, R., Mugel, S. & Lizaso, E.  Quantum computing for finance: Overview and prospects.  Reviews in Physics 4, 100028 (2019)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            211.2,
+            304.7,
+            267.3
+          ],
+          "content": [
+            "[7] Cao, Y., Romero, J. & Aspuru-Guzik, A.  Potential of quantum computing for drug discovery. IBM Journal of Research and Development 62, 6–1 (2018)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            274.3,
+            304.7,
+            343.9
+          ],
+          "content": [
+            "[8] Tacchino, F., Chiesa, A., Carretta, S. & Gerace, D.  Quantum computers as universal quantum simulators: state-of-the-art and perspectives. Advanced Quantum Technologies 3, 1900052 (2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            350.9,
+            304.7,
+            393.4
+          ],
+          "content": [
+            "[9] De Leon, N. P. et al.  Materials challenges and opportunities for quantum computing hardware. Science 372, eabb2823 (2021)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            400.4,
+            304.6,
+            456.5
+          ],
+          "content": [
+            "[10] Grover, L. K.  A fast quantum mechanical algorithm for database search.  In Proceedings of the twenty-eighth annual ACM symposium on Theory of computing, 212–219 (1996)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            463.5,
+            304.7,
+            519.6
+          ],
+          "content": [
+            "[11] Shor, P. W.  Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer.  SIAM review 41, 303–332 (1999)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            526.5,
+            304.6,
+            569.1
+          ],
+          "content": [
+            "[12] Kitaev, A. Y.  Quantum measurements and the abelian stabilizer problem.  arXiv preprint quant-ph/9511026 (1995)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            576.1,
+            304.7,
+            632.2
+          ],
+          "content": [
+            "[13] Brassard, G., Hoyer, P., Mosca, M. & Tapp, A.  Quantum amplitude amplification and estimation.  Contemporary Mathematics 305, 53–74 (2002)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            639.1,
+            304.6,
+            681.7
+          ],
+          "content": [
+            "[14] Harrow, A. W., Hassidim, A. & Lloyd, S.  Quantum algorithm for linear systems of equations. Physical review letters 103, 150502 (2009)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            688.7,
+            304.7,
+            744.8
+          ],
+          "content": [
+            "[15] Akiba, T., Morii, Y. & Maruta, K.  Carleman linearization approach for chemical kinetics integration toward quantum computation.  Scientific Reports 13, 3935 (2023)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            558.0,
+            78.1
+          ],
+          "content": [
+            "[16] Wang, G.  Quantum algorithm for linear regression.  Physical review A 96, 012335 (2017)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            88.6,
+            565.2,
+            131.2
+          ],
+          "content": [
+            "[17] Lapworth, L.  A hybrid quantum-classical cfd methodology with benchmark hhl solutions. arXiv preprint arXiv:2206.00419 (2022)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            141.8,
+            565.2,
+            197.9
+          ],
+          "content": [
+            "[18] Duan, B., Yuan, J., Yu, C.-H., Huang, J. & Hsieh, C.-Y.  A survey on hhl algorithm: From theory to application in quantum machine learning.  Physics Letters A 384, 126595 (2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            208.4,
+            565.2,
+            278.1
+          ],
+          "content": [
+            "[19] Ambainis, A.  Variable time amplitude amplification and quantum algorithms for linear algebra problems.  In STACS’12 (29th Symposium on Theoretical Aspects of Computer Science), vol. 14, 636–647 (LIPIcs, 2012)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            288.6,
+            565.2,
+            358.3
+          ],
+          "content": [
+            "[20] Childs, A. M., Kothari, R. & Somma, R. D. Quantum algorithm for systems of linear equations with exponentially improved dependence on precision.  SIAM Journal on Computing 46, 1920–1950 (2017)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            368.9,
+            565.2,
+            425.0
+          ],
+          "content": [
+            "[21] Zhang, M., Dong, L., Zeng, Y. & Cao, N.  Improved circuit implementation of the hhl algorithm and its simulations on qiskit.  Scientific Reports 12, 13287 (2022)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            435.5,
+            565.2,
+            491.6
+          ],
+          "content": [
+            "[22] Yalovetzky, R., Minssen, P., Herman, D. & Pistoia, M.  Hybrid hhl with dynamic quantum circuits on real hardware.  arXiv preprint arXiv:2110.15958 (2021)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            502.2,
+            565.2,
+            531.2
+          ],
+          "content": [
+            "[23] Aaronson, S.  Read the fine print.  Nature Physics 11, 291–293 (2015)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            541.8,
+            565.2,
+            597.9
+          ],
+          "content": [
+            "[24] Lee, S. et al.  Evaluating the evidence for exponential quantum advantage in ground-state quantum chemistry.  Nature Communications 14 (2023)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            608.4,
+            565.2,
+            678.1
+          ],
+          "content": [
+            "[25] Au-Yeung, R., Chancellor, N. & Halffmann, P. Np-hard but no longer hard to solve? using quantum computing to tackle optimization problems.  Frontiers in Quantum Science and Technology 2 (2023)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            688.7,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "[26] Pareek, P., Jayakumar, A., Coffrin, C. & Misra, S.  Demystifying quantum power flow: Unveiling the limits of practical quantum advantage.  arXiv preprint arXiv:2402.08617 (2024)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 15,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            304.7,
+            118.7
+          ],
+          "content": [
+            "[27] Jin, S., Liu, N. & Yu, Y.  Time complexity analysis of quantum difference methods for linear high dimensional and multiscale partial differential equations.  Journal of Computational Physics 471, 111641 (2022)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            124.5,
+            304.6,
+            180.6
+          ],
+          "content": [
+            "[28] Callison, A. & Chancellor, N.  Hybrid quantum-classical algorithms in the noisy intermediate-scale quantum era and beyond.  Phys. Rev. A 106, 010101 (2022)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            186.3,
+            304.7,
+            269.5
+          ],
+          "content": [
+            "[29] Saad, Y.  Iterative methods for linear systems of equations: A brief historical journey.  Contemporary Mathematics, edited by: Brenner, S., Shparlinski, I., Shu, C.-W., and Szyld, D., American Mathematical Society, Providence, Rhode Island 754, 197–215 (2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            275.2,
+            304.6,
+            317.8
+          ],
+          "content": [
+            "[30] Shewchuk, J. R. et al.  An introduction to the conjugate gradient method without the agonizing pain (1994)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            323.5,
+            304.7,
+            366.1
+          ],
+          "content": [
+            "[31] Wossnig, L., Zhao, Z. & Prakash, A.  Quantum linear system algorithm for dense matrices. Physical review letters 120, 050502 (2018)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            371.8,
+            304.7,
+            427.9
+          ],
+          "content": [
+            "[32] Guan, J., Wang, Q. & Ying, M.  An hhl-based algorithm for computing hitting probabilities of quantum random walks.  arXiv preprint arXiv:2009.03618 (2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            433.7,
+            297.4,
+            476.2
+          ],
+          "content": [
+            "[33] Stigler, S. M.  Statistics on the table: The history of statistical concepts and methods (Harvard University Press, 2002)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            481.9,
+            304.7,
+            538.1
+          ],
+          "content": [
+            "[34] Franke, T. M., Ho, T. & Christie, C. A.  The chi-square test: Often used and more often misinterpreted.  American journal of evaluation 33, 448–458 (2012)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            543.8,
+            304.7,
+            586.3
+          ],
+          "content": [
+            "[35] Montanaro, A. & de Wolf, R.  A survey of quantum property testing.  arXiv preprint arXiv:1310.2035 (2013)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            592.1,
+            304.7,
+            634.6
+          ],
+          "content": [
+            "[36] Buhrman, H., Cleve, R., Watrous, J. & De Wolf, R.  Quantum fingerprinting.  Physical review letters 87, 167902 (2001)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            640.4,
+            304.6,
+            696.5
+          ],
+          "content": [
+            "[37] Ellero, M., Serrano, M. & Espanol, P.  Incompressible smoothed particle hydrodynamics.  Journal of Computational Physics 226, 1731–1752 (2007)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            702.2,
+            297.4,
+            744.8
+          ],
+          "content": [
+            "[38] Morris, J. P.  Analysis of smoothed particle hydrodynamics with applications (Monash University Australia, 1996)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            49.1,
+            565.2,
+            118.7
+          ],
+          "content": [
+            "[39] Lind, S. J., Rogers, B. D. & Stansby, P. K.  Review of smoothed particle hydrodynamics: towards converged lagrangian flow modelling.  Proceedings of the royal society A 476, 20190801 (2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            126.6,
+            558.0,
+            169.1
+          ],
+          "content": [
+            "[40] Monaghan, J. J.  Smoothed particle hydrodynamics and its diverse applications.  Annual Review of Fluid Mechanics 44, 323–346 (2012)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            177.0,
+            565.2,
+            233.1
+          ],
+          "content": [
+            "[41] Han-Kwan, D. & Hauray, M.  Stability issues in the quasineutral limit of the one-dimensional vlasov–poisson equation.  Communications in mathematical physics 334, 1101–1152 (2015)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            240.9,
+            565.2,
+            297.0
+          ],
+          "content": [
+            "[42] Rein, G.  Collisionless kinetic equations from astrophysics–the vlasov–poisson system.  In Handbook of differential equations: evolutionary equations, vol. 3, 383–476 (Elsevier, 2007)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            304.9,
+            565.2,
+            361.0
+          ],
+          "content": [
+            "[43] Reinhard, P. & Suraud, E.  On dissipative features of the vlasov equation.: I. relaxation in vlasov dynamics.  Annals of Physics 239, 193–215 (1995)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            368.9,
+            565.2,
+            411.4
+          ],
+          "content": [
+            "[44] Feix, M. & Bertrand, P.  A universal model: the vlasov equation.  Transport Theory and Statistical Physics 34, 7–62 (2005)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            419.3,
+            565.2,
+            488.9
+          ],
+          "content": [
+            "[45] Becerra, A., Diaz-Ibarra, O. H., Kim, K., Debusschere, B. & Walker, E. A.  How a quantum computer could accurately solve a hydrogen-air combustion model.  Digital Discovery 1, 511–518 (2022)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            496.8,
+            565.2,
+            552.9
+          ],
+          "content": [
+            "[46] Koshizuka, S. & Oka, Y.  Moving-particle semi-implicit method for fragmentation of incompressible fluid.  Nuclear science and engineering 123, 421–434 (1996)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            560.7,
+            565.2,
+            603.3
+          ],
+          "content": [
+            "[47] Touati, M. J.  Esvm: an open-source finite volume electrostatic vlasov-maxwell code.  Journal of Open Source Software 6, 3618 (2021)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            611.1,
+            565.2,
+            667.3
+          ],
+          "content": [
+            "[48] Rathore, O. & Navarro-Martinez, S.  Flame dynamics modelling using artificially thickened models.  Flow, Turbulence and Combustion 111, 897–927 (2023)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            311.0,
+            675.1,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "[49] Guo, X., Rogers, B. D., Lind, S. & Stansby, P. K. New massively parallel scheme for incompressible smoothed particle hydrodynamics (isph) for highly nonlinear and distorted flow.  Computer Physics Communications 233, 16–28 (2018)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 16,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            304.6,
+            132.3
+          ],
+          "content": [
+            "[50] Holmes, A. & Matsuura, A. Y.  Efficient quantum circuits for accurate state preparation of smooth, differentiable functions.  In 2020 IEEE International Conference on Quantum Computing and Engineering (QCE), 169–179 (IEEE, 2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            139.3,
+            304.6,
+            195.4
+          ],
+          "content": [
+            "[51] Zaman, A., Morrell, H. J. & Wong, H. Y.  A step-by-step hhl algorithm walkthrough to enhance understanding of critical quantum computing concepts.  IEEE Access (2023)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 17,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            196.8,
+            78.1,
+            415.2,
+            102.4
+          ],
+          "content": [
+            "Supplementary Information For"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            87.0,
+            100.0,
+            530.2,
+            146.2
+          ],
+          "content": [
+            "Integrating Quantum Algorithms Into Classical Frameworks: A Predictor-corrector Approach Using HHL"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            92.3,
+            159.0,
+            519.2,
+            175.8
+          ],
+          "content": [
+            "Omer Rathore",
+            {
+              "label": "formula",
+              "bbox": [
+                165.9,
+                162.1,
+                174.4,
+                169.7
+              ],
+              "text": "1∗",
+              "latex": "$^{1*}$"
+            },
+            ", Alastair Basden",
+            {
+              "label": "formula",
+              "bbox": [
+                263.6,
+                162.6,
+                267.9,
+                169.7
+              ],
+              "text": "1",
+              "latex": "$^{1}$"
+            },
+            ", Nicholas Chancellor",
+            {
+              "label": "formula",
+              "bbox": [
+                377.0,
+                162.6,
+                387.9,
+                169.7
+              ],
+              "text": "1,2",
+              "latex": "$^{1,2}$"
+            },
+            ", Halim Kusumaatmaja",
+            {
+              "label": "formula",
+              "bbox": [
+                508.4,
+                162.6,
+                519.2,
+                169.7
+              ],
+              "text": "1,3",
+              "latex": "$^{1,3}$"
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.1,
+            173.7,
+            503.9,
+            189.2
+          ],
+          "content": [
+            {
+              "label": "formula",
+              "bbox": [
+                108.1,
+                176.5,
+                112.3,
+                183.6
+              ],
+              "text": "1",
+              "latex": "$^{1}$"
+            },
+            " Department of Physics, Durham University, Durham DH1 3LE, United Kingdom"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            75.8,
+            187.3,
+            536.2,
+            202.7
+          ],
+          "content": [
+            {
+              "label": "formula",
+              "bbox": [
+                75.8,
+                190.1,
+                80.1,
+                197.1
+              ],
+              "text": "2",
+              "latex": "$^{2}$"
+            },
+            " School of Computing, Newcastle University, Newcastle upon Tyne NE4 5TG, United Kingdom"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            95.8,
+            200.8,
+            516.2,
+            216.3
+          ],
+          "content": [
+            {
+              "label": "formula",
+              "bbox": [
+                95.8,
+                203.6,
+                100.1,
+                210.7
+              ],
+              "text": "3",
+              "latex": "$^{3}$"
+            },
+            " Institute for Multiscale Thermofluids, School of Engineering, University of Edinburgh,"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            213.1,
+            214.4,
+            398.9,
+            229.8
+          ],
+          "content": [
+            "Edinburgh EH9 3FD, United Kingdom"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            61.3,
+            249.7,
+            420.5,
+            265.2
+          ],
+          "content": [
+            "A brief summary of the supplementary material included here is as follows:"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            58.3,
+            269.8,
+            284.3,
+            285.3
+          ],
+          "content": [
+            "• Supplementary A - Overview of HHL circuit"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            58.3,
+            291.3,
+            370.1,
+            306.8
+          ],
+          "content": [
+            "• Supplementary B - Details on how HHL output was simulated"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            58.3,
+            312.9,
+            565.2,
+            341.9
+          ],
+          "content": [
+            "• Supplementary C - Mathematical background on incompressible smoothed particle hydrodynamics (ISPH)"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            58.3,
+            348.0,
+            529.0,
+            363.4
+          ],
+          "content": [
+            "• Supplementary D - Notes on asynchronous implementation of the proposed predictor-correctors"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            378.0,
+            157.7,
+            398.2
+          ],
+          "level": "section",
+          "content": [
+            "Supplementary A"
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            101.5,
+            418.9,
+            510.5,
+            567.3
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            578.5,
+            565.2,
+            648.2
+          ],
+          "content": [
+            "Figure 7: Summary circuit diagram for the HHL algorithm. The five main components are (a) State preparation, (b) Quantum phase estimation, (c) Controlled rotation, (d) Inverse quantum phase estimation and (e) Ancilla qubit measurement. Quantum phase estimation consists of Hadamard gates (H), controlled unitaries (U) and the inverse quantum Fourier transform (IQFT). Meanwhile, the input consists of three registers, referred to here as the ancilla, clock and input registers."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            656.5,
+            565.2,
+            685.6
+          ],
+          "content": [
+            "The goal of the HHL algorithm is to find the solution to a Quantum Linear System Problem (QLSP), which is given by:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            274.7,
+            697.2,
+            561.6,
+            712.7
+          ],
+          "latex": "$$|x \\rangle=A^{-1}|b \\rangle.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            715.8,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "By decomposing the matrix A into its eigenvalues ",
+            {
+              "label": "formula",
+              "bbox": [
+                289.1,
+                720.5,
+                298.4,
+                731.2
+              ],
+              "text": "λi",
+              "latex": "$\\lambda_i$"
+            },
+            " and eigenvectors ",
+            {
+              "label": "formula",
+              "bbox": [
+                383.6,
+                720.5,
+                392.8,
+                731.2
+              ],
+              "text": "ui",
+              "latex": "$u_i$"
+            },
+            ", as well as expressing ",
+            {
+              "label": "formula",
+              "bbox": [
+                498.5,
+                717.6,
+                504.4,
+                730.2
+              ],
+              "text": "⃗b",
+              "latex": "$\\Vec{b}$"
+            },
+            " in the basis formed by these eigenvectors, we can simplify Equation 8 to:"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 18,
+      "blocks": [
+        {
+          "label": "formula",
+          "bbox": [
+            237.3,
+            63.1,
+            561.6,
+            80.2
+          ],
+          "latex": "$$|x \\rangle=A^{-1}|b \\rangle=\\sum\\lambda_i^{-1}b_i|u_i \\rangle.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            84.9,
+            565.2,
+            113.9
+          ],
+          "content": [
+            "The HHL algorithm achieves this solution using the quantum circuit illustrated in Figure 7. This circuit involves three input registers: the ancilla, clock, and input registers. Together, they initially form the state:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            262.4,
+            126.2,
+            561.6,
+            141.7
+          ],
+          "latex": "$$\\Psi=|0 \\rangle^{\\otimes b}|0 \\rangle^{\\otimes n}|0 \\rangle.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            146.8,
+            565.2,
+            202.9
+          ],
+          "content": [
+            "The total number of qubits is composed of one ancilla qubit, ",
+            {
+              "label": "formula",
+              "bbox": [
+                343.8,
+                151.5,
+                350.3,
+                161.2
+              ],
+              "text": "n",
+              "latex": "$n$"
+            },
+            " clock qubits (which determine the precision for the phase estimation step), and the ",
+            {
+              "label": "formula",
+              "bbox": [
+                242.8,
+                165.1,
+                247.5,
+                174.8
+              ],
+              "text": "b",
+              "latex": "$b$"
+            },
+            " qubits required to encode the vector state ",
+            {
+              "label": "formula",
+              "bbox": [
+                456.5,
+                162.2,
+                462.4,
+                174.8
+              ],
+              "text": "⃗b",
+              "latex": "$\\Vec{b}$"
+            },
+            ". The first step is to rotate the components of the input register in order to encode ",
+            {
+              "label": "formula",
+              "bbox": [
+                349.1,
+                175.7,
+                355.0,
+                188.3
+              ],
+              "text": "⃗b",
+              "latex": "$\\Vec{b}$"
+            },
+            " into the amplitudes. Assuming this can be achieved via QRAM, the resultant state is:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            260.3,
+            215.2,
+            561.6,
+            230.7
+          ],
+          "latex": "$$\\Psi_a =|b \\rangle^{\\otimes b}|0 \\rangle^{\\otimes n}|0 \\rangle.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            61.3,
+            236.0,
+            527.1,
+            251.4
+          ],
+          "content": [
+            "Given a unitary operator with eigenstates ",
+            {
+              "label": "formula",
+              "bbox": [
+                264.6,
+                240.1,
+                280.1,
+                251.4
+              ],
+              "text": "|ζi⟩",
+              "latex": "$|\\zeta_i \\rangle$"
+            },
+            ", and eigenvalues ",
+            {
+              "label": "formula",
+              "bbox": [
+                364.4,
+                238.8,
+                380.0,
+                250.4
+              ],
+              "text": "eiϕi",
+              "latex": "$e^{i \\phi_i}$"
+            },
+            ", QPE facilitates the mapping,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            265.6,
+            261.0,
+            561.6,
+            277.4
+          ],
+          "latex": "$$|0 \\rangle|\\zeta_i \\rangle\\rightarrow|\\Tilde{\\phi}_i \\rangle|\\zeta_i \\rangle,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            286.0,
+            565.2,
+            315.0
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                82.5,
+                287.8,
+                91.9,
+                302.4
+              ],
+              "text": "˜ϕi",
+              "latex": "$\\Tilde{\\phi}_i$"
+            },
+            " is an approximation of the eigenvalue phase. This approximation is due to the binary nature of basis encoding, which limits precision based on the number of qubits in the clock register."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            313.2,
+            565.2,
+            355.8
+          ],
+          "content": [
+            "In HHL, the controlled unitary operation encodes the LSP matrix as its Hamiltonian (",
+            {
+              "label": "formula",
+              "bbox": [
+                485.3,
+                316.0,
+                528.3,
+                327.6
+              ],
+              "text": "U=eiAt",
+              "latex": "$U=e^{iAt}$"
+            },
+            "), such that the eigenvalues of the gate are proportional to the eigenvalues of ",
+            {
+              "label": "formula",
+              "bbox": [
+                394.4,
+                331.5,
+                402.6,
+                341.2
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            ". After QPE, the resultant state becomes:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            260.3,
+            368.1,
+            561.6,
+            383.7
+          ],
+          "latex": "$$\\Psi_b =|b \\rangle^{\\otimes b}|\\Tilde{\\lambda} \\rangle^{\\otimes n}|0 \\rangle,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            388.7,
+            565.2,
+            417.7
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                83.2,
+                390.5,
+                89.6,
+                403.1
+              ],
+              "text": "˜λ",
+              "latex": "$\\Tilde{\\lambda}$"
+            },
+            " is an approximation to a scaled version of the eigenvalues of the LSP matrix. Subsequently a controlled rotation is applied to the ancilla qubit, conditioned on the clock register, resulting in the state,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            204.6,
+            429.7,
+            561.6,
+            464.0
+          ],
+          "latex": "$$\\Psi_c =|b_i \\rangle^{\\otimes b}|\\Tilde{\\lambda_i} \\rangle^{\\otimes n} \\left( \\sqrt{1-\\frac{C^2}{\\Tilde{\\lambda}_i^2}}|0 \\rangle+\\frac{C}{\\Tilde{\\lambda}_i}|1 \\rangle\\right),$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            466.6,
+            558.0,
+            495.6
+          ],
+          "content": [
+            "with normalisation constant ",
+            {
+              "label": "formula",
+              "bbox": [
+                186.4,
+                471.3,
+                194.2,
+                481.0
+              ],
+              "text": "C",
+              "latex": "$C$"
+            },
+            ". To disentangle the input and clock registers, inverse QPE is applied, removing the now redundant information stored in the clock register. The state then becomes:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            218.9,
+            507.6,
+            561.6,
+            541.9
+          ],
+          "latex": "$$\\Psi_d =|b_i \\rangle^{\\otimes b} \\left( \\sqrt{1-\\frac{C^2}{\\Tilde{\\lambda}_i^2}}|0 \\rangle+\\frac{C}{\\Tilde{\\lambda}_i}|1 \\rangle\\right).$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            545.2,
+            558.0,
+            574.2
+          ],
+          "content": [
+            "Expressing ",
+            {
+              "label": "formula",
+              "bbox": [
+                117.0,
+                549.3,
+                129.0,
+                559.6
+              ],
+              "text": "|b⟩",
+              "latex": "$|b \\rangle$"
+            },
+            " in the eigenbasis of ",
+            {
+              "label": "formula",
+              "bbox": [
+                230.0,
+                549.9,
+                238.2,
+                559.6
+              ],
+              "text": "A",
+              "latex": "$A$"
+            },
+            " (i.e. ",
+            {
+              "label": "formula",
+              "bbox": [
+                267.0,
+                548.8,
+                333.6,
+                560.6
+              ],
+              "text": "|b⟩=∑︁bi|ui⟩",
+              "latex": "$|b \\rangle=\\sum b_i |u_i \\rangle$"
+            },
+            ", it is evident by only selecting the state corresponding to an ancilla bit measurement of 1, the final state is"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            265.8,
+            586.1,
+            561.6,
+            613.2
+          ],
+          "latex": "$$\\Psi_e =b_i|u_i \\rangle\\frac{C}{\\Tilde{\\lambda}_i}|1 \\rangle,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            615.1,
+            565.2,
+            644.1
+          ],
+          "content": [
+            "which corresponds to the desired solution as defined in Equation 9. For a more detailed walk-through the interested reader is refereed to relevant literature [51, ?]."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            660.1,
+            157.1,
+            680.3
+          ],
+          "level": "section",
+          "content": [
+            "Supplementary B"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            688.7,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "In this work, the predictor-corrector methods hinge on the ability to reproduce outputs from HHL. Unfortunately, the limitations of current quantum hardware preclude direct quantum simulation of the HHL circuit. Nevertheless, since our methods focus primarily on processing the output of HHL, simulating these outputs directly is a viable and justifiable approach."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 19,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            565.2,
+            118.7
+          ],
+          "content": [
+            "This simulation is done here by recognising that the completion of the HHL circuit results in a quantum state characterized by a superposition of probability amplitudes, each encoding components of the solution. By solving the system classically a priori, we can construct a probability distribution whose weights are directly proportional to these probability amplitudes squared. We then perform random sampling from this pre-computed distribution to simulate the outcomes of individual measurements on the HHL solution vector."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            61.3,
+            117.3,
+            561.6,
+            132.8
+          ],
+          "content": [
+            "For example, consider the simple case of two variables with an output state from HHL being described by,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            263.1,
+            146.4,
+            561.6,
+            161.8
+          ],
+          "latex": "$$\\Psi=a_1|0 \\rangle+a_2|1 \\rangle.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            168.1,
+            441.6,
+            183.6
+          ],
+          "content": [
+            "The probability amplitudes are in the same ratios as the solution of the LSP (",
+            {
+              "label": "formula",
+              "bbox": [
+                424.7,
+                172.8,
+                433.9,
+                183.6
+              ],
+              "text": "xi",
+              "latex": "$x_i$"
+            },
+            "),"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            285.3,
+            194.5,
+            561.6,
+            220.1
+          ],
+          "latex": "$$\\frac{a_1}{a_2}=\\frac{x_1}{x_2}.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            223.2,
+            565.2,
+            267.2
+          ],
+          "content": [
+            "Thus, we first calculate the solution components, ",
+            {
+              "label": "formula",
+              "bbox": [
+                291.0,
+                227.9,
+                300.1,
+                238.7
+              ],
+              "text": "xi",
+              "latex": "$x_i$"
+            },
+            ", using classical methods. This enables us to establish a probability distribution weighted according to ",
+            {
+              "label": "formula",
+              "bbox": [
+                285.5,
+                239.5,
+                296.0,
+                253.6
+              ],
+              "text": "x2i",
+              "latex": "$x_i^2$"
+            },
+            " . Sampling from this distribution effectively simulates measuring the quantum state, which probabilistically collapses to a basis state with probabilities ",
+            {
+              "label": "formula",
+              "bbox": [
+                516.5,
+                253.1,
+                526.5,
+                267.2
+              ],
+              "text": "a2i",
+              "latex": "$a_i^2$"
+            },
+            "."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            264.3,
+            565.2,
+            320.4
+          ],
+          "content": [
+            "One challenge with this approach is the inability to distinguish between positive and negative probability amplitudes since we are sampling from a distribution corresponding to probability amplitudes squared. This is addressed here by decomposing the initial LSP into two separate component LSP systems, each representing different scenarios of amplitude sign combinations. These are given by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            253.5,
+            334.0,
+            561.6,
+            349.5
+          ],
+          "latex": "$$A\\Vec{x}_1=\\Vec{b}_1, \\quad A\\Vec{x}_1=\\Vec{b}_2,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            355.8,
+            565.2,
+            384.8
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                81.9,
+                357.6,
+                92.1,
+                371.3
+              ],
+              "text": "⃗b1",
+              "latex": "$\\Vec{b}_1$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                118.6,
+                357.6,
+                128.8,
+                371.3
+              ],
+              "text": "⃗b2",
+              "latex": "$\\Vec{b}_2$"
+            },
+            " contain only the negative and positive components of the original ",
+            {
+              "label": "formula",
+              "bbox": [
+                461.6,
+                357.6,
+                467.5,
+                370.2
+              ],
+              "text": "⃗b",
+              "latex": "$\\Vec{b}$"
+            },
+            " vector as non-zero values. This ensures that components of ",
+            {
+              "label": "formula",
+              "bbox": [
+                246.0,
+                374.1,
+                256.9,
+                384.8
+              ],
+              "text": "⃗x1",
+              "latex": "$\\Vec{x}_1$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                281.8,
+                374.1,
+                292.8,
+                384.8
+              ],
+              "text": "⃗x2",
+              "latex": "$\\Vec{x}_2$"
+            },
+            " are always positive."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            402.7,
+            157.3,
+            422.8
+          ],
+          "level": "section",
+          "content": [
+            "Supplementary C"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            431.9,
+            565.2,
+            488.0
+          ],
+          "content": [
+            "Incompressible SPH (ISPH) is a particle based method that evolves the Navier-Stokes in Lagrangian form. To enforce incompressibility, a projection method [?] is commonly employed in order to ensure a divergence free velocity field. The algorithm first advects particles to an intermediate position (",
+            {
+              "label": "formula",
+              "bbox": [
+                457.7,
+                461.3,
+                468.5,
+                473.4
+              ],
+              "text": "x∗",
+              "latex": "$\\mathbf{x}^*$"
+            },
+            ") using the velocity at the current time step (",
+            {
+              "label": "formula",
+              "bbox": [
+                172.6,
+                475.3,
+                184.7,
+                486.9
+              ],
+              "text": "un",
+              "latex": "$\\mathbf{u}^n$"
+            },
+            "),"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            265.9,
+            487.5,
+            561.6,
+            504.1
+          ],
+          "latex": "$$\\mathbf{x}_i^*=\\mathbf{x}_i^n+\\mathbf{u}_i^n\\Delta t.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            509.3,
+            524.9,
+            524.7
+          ],
+          "content": [
+            "An intermediate velocity is then calculated at this position using the contribution of viscous forces,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            255.6,
+            535.3,
+            561.6,
+            551.8
+          ],
+          "latex": "$$\\mathbf{u}_i^*=\\mathbf{u}_i^n+\\nu\\nabla^2\\mathbf{u}_i^n\\Delta t .$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            561.2,
+            508.8,
+            576.7
+          ],
+          "content": [
+            "The pressure at the next time step is obtained by solving an implicit pressure-Poisson equation,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            235.9,
+            589.2,
+            561.6,
+            617.4
+          ],
+          "latex": "$$\\nabla\\cdot\\left( \\frac{1}{\\rho}\\nabla P^{n+1}\\right)_i=\\frac{1}{\\Delta t}\\nabla\\cdot\\mathbf{u}_i^*.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            624.7,
+            565.2,
+            653.7
+          ],
+          "content": [
+            "The velocity is then computed by projecting the intermediate velocity onto a divergence free space to ensure incomprehensibility,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            227.0,
+            655.3,
+            561.6,
+            680.7
+          ],
+          "latex": "$$\\mathbf{u}_i^{n+1}=\\mathbf{u}_i^*-\\left( \\frac{1}{\\rho}\\nabla P_i^{n+1} + g \\right) \\Delta t.$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            686.0,
+            435.9,
+            701.5
+          ],
+          "content": [
+            "Lastly, the particles are advected to their positions for the subsequent time step,"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            231.5,
+            713.6,
+            561.6,
+            740.8
+          ],
+          "latex": "$$\\mathbf{x}_i^{n+1}=\\mathbf{x}_i^n+\\left( \\frac{\\mathbf{u}_i^{n+1} +\\mathbf{u}_i^n}{2}\\right)\\Delta t .$$"
+        }
+      ]
+    },
+    {
+      "page_no": 20,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            49.1,
+            565.2,
+            91.6
+          ],
+          "content": [
+            "Of particular importance to this work is Equation 22, as when discretised it results in the LSP used as a target for our predictor-corrector. Central to discretisation in SPH is the integral approximation to a function over domain ",
+            {
+              "label": "formula",
+              "bbox": [
+                155.3,
+                80.9,
+                163.2,
+                90.6
+              ],
+              "text": "Ω",
+              "latex": "$\\Omega$"
+            },
+            " at location ",
+            {
+              "label": "formula",
+              "bbox": [
+                221.7,
+                80.9,
+                227.9,
+                90.6
+              ],
+              "text": "x",
+              "latex": "$x$"
+            },
+            ", as given by"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            230.0,
+            101.8,
+            561.6,
+            128.5
+          ],
+          "latex": "$$f(x) \\approx\\int_\\Omega f(x')W(x-x',h)dx',$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            134.4,
+            565.2,
+            190.5
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                83.4,
+                139.1,
+                93.7,
+                148.8
+              ],
+              "text": "W",
+              "latex": "$W$"
+            },
+            " is the weighting (i.e. kernel) function within a zone of influence around the point ",
+            {
+              "label": "formula",
+              "bbox": [
+                514.5,
+                139.1,
+                520.7,
+                148.8
+              ],
+              "text": "x",
+              "latex": "$x$"
+            },
+            ", that is determined by the smoothing length ",
+            {
+              "label": "formula",
+              "bbox": [
+                227.5,
+                152.7,
+                233.8,
+                162.4
+              ],
+              "text": "h",
+              "latex": "$h$"
+            },
+            ". The value of a function at a point is thus given by an interpolation over neighbouring particles, weighted by the kernel function. Kernels are designed to have compact support as controlled by the smoothing length."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            61.3,
+            188.6,
+            481.1,
+            204.1
+          ],
+          "content": [
+            "The discrete approximation of Equation 25 is the standard SPH summation of the form"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            224.6,
+            215.5,
+            561.6,
+            249.3
+          ],
+          "latex": "$$\\langle f(x)\\rangle= \\sum^N_j f(x_j)W(x-x_j,h)V_j,$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            257.9,
+            403.7,
+            273.3
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                81.9,
+                262.0,
+                90.4,
+                272.3
+              ],
+              "text": "⟨⟩",
+              "latex": "$\\langle\\rangle$"
+            },
+            " indicates an interpolated value. This can be further simplified to"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            254.3,
+            285.4,
+            561.6,
+            319.2
+          ],
+          "latex": "$$f(x_i)=\\sum_j^N \\frac{m_j}{\\rho_j}f_jW_{ij},$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            327.7,
+            565.2,
+            370.3
+          ],
+          "content": [
+            "where the volume ",
+            {
+              "label": "formula",
+              "bbox": [
+                138.3,
+                332.5,
+                148.1,
+                343.2
+              ],
+              "text": "Vj",
+              "latex": "$V_j$"
+            },
+            " is expressed in terms of mass and density, ",
+            {
+              "label": "formula",
+              "bbox": [
+                355.8,
+                331.8,
+                452.9,
+                343.2
+              ],
+              "text": "Wij=W(xi−xj,h)",
+              "latex": "$W_{ij}=W(x_i-x_j,h)$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                459.6,
+                332.5,
+                509.5,
+                343.2
+              ],
+              "text": "fj=f(xj)",
+              "latex": "$f_j=f(x_j)$"
+            },
+            " and the ",
+            {
+              "label": "formula",
+              "bbox": [
+                553.1,
+                331.8,
+                561.6,
+                342.1
+              ],
+              "text": "⟨⟩",
+              "latex": "$\\langle\\rangle$"
+            },
+            " has been dropped for convenience. Using this summation it is possible to arrive at the following expressions for gradient and Laplacian operators [39, ?],"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            232.1,
+            382.4,
+            561.6,
+            416.2
+          ],
+          "latex": "$$\\nabla\\phi_i=-\\sum_j^N V_j(\\phi_i-\\phi_j)\\nabla_iW_{ij},$$"
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            201.5,
+            429.8,
+            561.6,
+            463.6
+          ],
+          "latex": "$$(\\nabla\\cdot a \\nabla\\mathbf{b})_i=\\sum_j^N\\frac{m_j(a_i+a_j)x_{ij}\\cdot\\nabla_iW_{ij}}{\\rho_j(r_{ij}^2+\\eta^2)}\\mathbf{b}_{ij},$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            467.4,
+            565.2,
+            550.6
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                82.0,
+                472.1,
+                87.4,
+                481.8
+              ],
+              "text": "η",
+              "latex": "$\\eta$"
+            },
+            " is a small parameter used to avoid singularities. Substituting this expression for the laplacian into Equation 22 results in a LSP of the form ",
+            {
+              "label": "formula",
+              "bbox": [
+                249.4,
+                482.8,
+                286.6,
+                495.3
+              ],
+              "text": "A⃗P=⃗b",
+              "latex": "$\\mathbf{A}\\Vec{P}=\\Vec{b}$"
+            },
+            ", where the known vector ",
+            {
+              "label": "formula",
+              "bbox": [
+                409.6,
+                482.8,
+                415.5,
+                495.3
+              ],
+              "text": "⃗b",
+              "latex": "$\\Vec{b}$"
+            },
+            " contains the divergence of the velocity field and the matrix ",
+            {
+              "label": "formula",
+              "bbox": [
+                188.3,
+                499.2,
+                197.7,
+                508.9
+              ],
+              "text": "A",
+              "latex": "$\\mathbf{A}$"
+            },
+            " represents particle-particle interactions. Each row of this matrix correponds to a particular particle and each column for that row represents an interaction with a neighbour. As the particles keep on moving and their zone of influence changes, this matrix needs to be updated and solved again to ensure the correct pressure is being used for the projection in Equation 23."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            565.6,
+            157.9,
+            585.8
+          ],
+          "level": "section",
+          "content": [
+            "Supplementary D"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            593.8,
+            565.2,
+            744.8
+          ],
+          "content": [
+            "An advantage of our proposed predictor-corrector approach lies in its ability to operate asynchronously across heterogeneous hardware configurations. This effectiveness stems from utilizing the quantum processing unit (QPU) as a specialized tool designated solely for specific tasks, while the main body of the algorithm continues to execute on classical processing units (CPUs). In practice, this could involve resolving Equations 20-24 on the CPUs, without concurrently updating the pressure per Equation 22. Consequently, the classical portion of the algorithm operates under the assumption that a pressure update is not immediately necessary. However, at each time step, the necessary inputs are dispatched to the QPU, which then determines whether a pressure update is required. This decision is made in coordination with the CPUs, and the results are fed back at a subsequent time step. This division of labor between QPUs and CPUs, as illustrated in Figure 8, could potentially enhance the system’s efficiency by leveraging the unique capabilities of each type of processor."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 21,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            101.5,
+            50.4,
+            510.5,
+            146.4
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            157.6,
+            565.2,
+            240.8
+          ],
+          "content": [
+            "Figure 8: Illustration of asynchronous predictor-corrector framework. The CPU (blue) proceeds with the ISPH algorithm without updating pressure by default. At each time step, a QPU (red) asynchronously evaluates whether a pressure correction is needed or not and feeds forward the decision for the next time step to the CPU stack. This can then result in a subsequent recalculation of the pressure if needed, as indicated by the dotted arrows. As such, there is no need for the CPUs to wait on a decision from the predictor component of our predictor-corrector."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.4,
+            272.7,
+            565.2,
+            410.1
+          ],
+          "content": [
+            "As a preliminary demonstration, this asynchronous implementation was emulated using the Taylor-Green Vortex (TGV), where the decision regarding whether to skip or evaluate the LSP was made based on the known information at the previous time step. For example, the decision to skip at time ",
+            {
+              "label": "formula",
+              "bbox": [
+                486.1,
+                304.5,
+                495.2,
+                315.3
+              ],
+              "text": "tn",
+              "latex": "$t_n$"
+            },
+            " was made at ",
+            {
+              "label": "formula",
+              "bbox": [
+                50.4,
+                318.1,
+                70.3,
+                328.8
+              ],
+              "text": "tn−1",
+              "latex": "$t_{n-1}$"
+            },
+            " using the predicted distribution at ",
+            {
+              "label": "formula",
+              "bbox": [
+                242.0,
+                318.1,
+                261.9,
+                328.8
+              ],
+              "text": "tn−1",
+              "latex": "$t_{n-1}$"
+            },
+            " and the last known solution (e.g. at ",
+            {
+              "label": "formula",
+              "bbox": [
+                440.7,
+                318.1,
+                460.6,
+                328.8
+              ],
+              "text": "tn−2",
+              "latex": "$t_{n-2}$"
+            },
+            "). As a result of this, the CPU stack is aware whether to skip the LSP or not at the start of step ",
+            {
+              "label": "formula",
+              "bbox": [
+                421.3,
+                331.6,
+                430.4,
+                342.4
+              ],
+              "text": "tn",
+              "latex": "$t_n$"
+            },
+            " and does not need to wait for a decision. Figure 9 illustrates how there is still very good agreement with the predicted decay profiles. There are some small oscillations following the initial SPH kink as there is delay between determining the need for a pressure update and actually evaluating this update. However, this quickly self-corrects, resulting in excellent overall agreement. A more detailed investigation of parameter requirements or the effects of further staggering the process is left for future works."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            152.6,
+            435.5,
+            459.4,
+            669.1
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.4,
+            680.4,
+            565.2,
+            722.9
+          ],
+          "content": [
+            "Figure 9: Decay profiles for maximum velocity in the domain for the Taylor-Green Vortex. Results shown include those for the analytical (ANL), full classical solve (FCS) i.e. solving for pressure at every time step and asynchronous predictor-corrector (A-PC)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 22,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            50.4,
+            45.2,
+            115.0,
+            65.4
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            73.4,
+            565.2,
+            102.4
+          ],
+          "content": [
+            "[1] Zaman, A., Morrell, H. J. & Wong, H. Y. A Step-by-Step HHL Algorithm Walkthrough to Enhance Understanding of Critical Quantum Computing Concepts. IEEE Access (2023)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            109.5,
+            565.2,
+            138.5
+          ],
+          "content": [
+            "[2] Dervovic D. et al. Quantum linear systems algorithms: a primer, arXiv preprint arXiv:1802.08227 (2018)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            145.6,
+            565.2,
+            174.6
+          ],
+          "content": [
+            "[3] Cummins, S. J. & Rudman, M. An SPH projection method. Journal of Computational Physics, 152, 584–607 (1999)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            181.6,
+            565.2,
+            210.6
+          ],
+          "content": [
+            "[4] Lind, S. J., Rogers, B. D. & Stansby, P. K. Review of smoothed particle hydrodynamics: towards converged Lagrangian flow modelling. Proceedings of the Royal Society A, 476, 20190801 (2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.9,
+            217.7,
+            565.2,
+            246.7
+          ],
+          "content": [
+            "[5] Morris, J. P., Fox, P. J., & Zhu, Y. Modeling low Reynolds number incompressible flows using SPH. Journal of Computational Physics, 136, 214–226 (1997)."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+![](image)
+
+Figure 1: Human-centric video frame interpolation results. We propose human-aware auxiliary losses to improve interpolation accuracy at motion boundaries. From left to right: (a): Overlayed inputs, (b): Ground truth, (c): Interpolation results, (d): Interpolation results with our proposed human-aware loss terms.
+
+![](image)
+
+Figure 2: Visualization of human keypoints [78] and panoptic segmentation masks [10].
+
+ate frames are reserved as ground truths for training and evaluating VFI models. In total, our benchmark has 130K video clips and more than 1M video frames. Compared with existing datasets, as shown in Table 1, our proposed SportsSloMo benchmark is the largest one so far, with high resolution and focus on human-centric scenarios.
+
+While primarily designed for human-centric VFI in this paper, we believe SportsSloMo dataset may also have the potential to aid research in other tasks such as video super-resolution [6, 38], group activity recognition [67, 83, 81], and dynamic view synthesis [39, 17, 75]. By releasing this dataset to the entire community, we hope to encourage technical advancement in human-centric video frame interpolation and empower researchers to explore innovative applications in other adjacent fields.
+
+Benchmarking existing approaches. To facilitate development and evaluation of human-centric video frame interpolation methods, we re-train several state-of-the-art approaches [27, 36, 23, 25, 29, 28, 82] using their publicly released code on our SportsSloMo dataset. As the human bodies are highly deformable and occlusions are frequent in sports videos, the accuracy of all the methods decrease compared to their performance on other datasets. For instance, EBME [29] and EMA-VFI [82], two of the top-performing approaches on SportsSloMo, produce PSNR scores of 30.15 and 30.70, respectively - markedly lower than their scores of 36.19 and 36.64 on Viemo90K [79], as well as 30.64 and 30.94 on the hard split of the SNU-FILM [14] benchmarks. It highlights the difficulty of our benchmark and suggests significant challenges need to be addressed.
+
+Enhancing models for human-centric VFI. To improve the existing VFI models on our benchmark, we introduce human-aware priors to enhance the model training. Specifically, we propose loss terms based on human segmentation in the panoptic setting [10] and human keypoints estimation [78] as extra supervision for intermediate frame synthesis. Fig. 2 shows a visualization of detected human keypoints and segmentation masks in our dataset. Human segmentation masks help delineate human body boundaries, which are helpful for reducing ghost effects around the motion boundaries. At the same time, human keypoints estimation can also indicate where each body part is, enforcing coherent motion trajectories in the synthesized video frames. Specifically, we compare the output from pre-trained panoptic segmentation and keypoints detection models taking input as a synthesized and the ground-truth intermediate frame, respectively, and use the consistency as supervision. As shown in Fig. 1, by supervising with our proposed human-aware loss terms, we improve the interpolation quality at motion boundaries with less blurry results in scenarios with large motion and occlusion. Both of these human-aware loss terms are model agnostic and can be easily integrated into any video frame interpolation approach. Experimental results show that they can consistently improve the accuracy of seven existing approaches, leading to strong baselines on our benchmark.
+
+To sum up, this paper makes the following contributions:
+
+• We introduce SportsSloMo, a new benchmark dataset consisting of a large amount of slow-motion sports videos. To the best of our knowledge, this is the first high-resolution dataset tailored for human-centric video frame interpolation, supporting synthesis of multiple intermediate frames.
+
+• We benchmark state-of-the-art approaches on the new benchmark, highlighting the challenges of the human-centric video frame interpolation task.
+
+• We propose two human-aware loss terms, which take

@@ -1,0 +1,23 @@
+Let us now provide some intuition behind our analysis. Throughout, to present our arguments in a clean way, we will use the big-_O_ notation to suppress universal constants. We begin by defining a couple of objects for all \(t\ge 0\):
+
+\(d_t\unknown\mathbb{E}[\|\theta_t-\theta^*\|^2],e_t\unknown\mathbb{E}[\langle\theta_t-\theta^*,g_t(\theta_t)-\bar{g}(\theta_t)\rangle].\) (9)
+
+Now observe from the update rule (3) that
+
+\(\|\theta_{t+1}-\theta^*\|^2=\|\theta_t-\theta^*\|^2+2\alpha\langle\theta_t-\theta^*,g_t(\theta_t)\rangle+\alpha^2\|g_t(\theta_t)\|^2=\|\theta_t-\theta^*\|^2+2\alpha\langle\theta_t-\theta^*,\bar{g}(\theta_t)\rangle+\alpha^2\|g_t(\theta_t)\|^2+2\alpha\langle\theta_t-\theta^*,g_t(\theta_t)-\bar{g}(\theta_t)\rangle\le\left(1-2\alpha\omega(1-\gamma)+8\alpha^2\right)\|\theta_t-\theta^*\|^2+32\alpha^2\sigma^2+2\alpha\langle\theta_t-\theta^*,g_t(\theta_t)-\bar{g}(\theta_t)\rangle,\)
+
+where in the last step, we used Lemma 1 and Eq. (7). Taking expectations on both sides of the above display then yields:
+
+\(\boxed{d_{t+1}\le\underbrace{\left(1-2\alpha\omega(1-\gamma)+8\alpha^2\right)d_t}_{T_1}+\underbrace{32\alpha^2\sigma^2}_{T_2}+\underbrace{2\alpha e_t}_{T_3}.}\) (10)
+
+We are left to analyze the key recursion above. Notice that the right hand side of the above recursion features three terms: (i) the term _T_<sub>1</sub> captures the steady-state behavior of `TD`(0); (ii) the term _T_<sub>2</sub> is a noise variance term that typically shows up in the analysis of any noisy iterative algorithm (e.g., SGD); and (iii) the term _T_<sub>3</sub> captures the effect of Markovian sampling. In the absence of the third term, one can immediately see from Eq. (10) that with a suitably chosen step-size \(\alpha\), the iterates would converge linearly (in the mean-square sense) to a ball of radius \(O(\alpha\sigma^2)\) centered around the optimal parameter \(\theta^*\). Moreover, the proof would be near-identical to that of SGD. Intuitively, if we could thus show that \(T_3=O(\alpha^2\sigma^2)\), i.e., the same order as _T_<sub>2</sub>, we would be done. However, observe from Eq. (9) that _e<sub>t</sub>_ depends on the current iterate \(\theta_t\); as such, we cannot directly claim a uniform upper bound on _T_<sub>3</sub> in the absence of a projection step. For a moment, suppose we wish to overcome this difficulty via an inductive argument where we assume a uniform upper bound - say _B_ - on all the iterates up to time _t_. Our goal would then be to appeal to Eq. (10) to show that the same bound _B_ applies to the iterate at time _t_+1. Unfortunately, a naive inductive argument such as the one above would only tell us that _T_<sub>3</sub> is an \(O(\alpha)\) perturbation. The issue with this bound is that it is too loose: we wanted an \(O(\alpha^2)\) additive perturbation, but ended up with an \(O(\alpha)\) perturbation. The reason why we fell short of our desired outcome is because we did not exploit the additional structure in _e<sub>t</sub>_: the geometric mixing property in Definition 1 tells us that eventually, _e<sub>t</sub>_ should be "small". Thus, we need a finer inductive argument that leverages this fact.
+
+Our first step in providing such an argument is a result that simply states that for a step- size \(\alpha\) that scales inversely with the mixing time \(\tau\), the iterate sequence \(\{\theta_t\}\) will remain uniformly bounded for the first \(\tau\) time-steps. This result will serve as the base case of our subsequent induction argument.
+
+**Lemma 2.** _Suppose_ \(\alpha\le 1/(8\tau).\) _Define_ \(B\unknown 10max\{\|\theta_0-\theta^*\|^2,\sigma^2\}.\) _Then, we have:_
+
+\(\|\theta_k-\theta^*\|^2\le B,\forall k\in[\tau].\) (11)
+
+_Proof._ From the update rule (3), we have
+
+\(\|\theta_{t+1}-\theta^*\|\le\|\theta_t-\theta^*\|+\alpha\|g_t(\theta_t)\|\le(1+2\alpha)\|\theta_t-\theta^*\|+4\alpha\sigma,\) (12)

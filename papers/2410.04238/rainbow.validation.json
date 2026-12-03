@@ -1,0 +1,469 @@
+{
+  "markdown": "out/papers/2410.04238/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 5,
+    "spurious_content": 11,
+    "wrong_text": 18,
+    "wrong_structure": 19,
+    "reading_order": 14,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The 'Abstract' heading is duplicated. It appears as a bold line after '1 11' and again as a '##### Abstract' heading, but the page shows it once."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The 'Keywords:' label is placed before the abstract body, while the keyword list is placed after it. On the page they are on one line after the abstract, so the label is detached from its list and the order is wrong."
+        }
+      ],
+      "analysis": "The page shows '1 11' at the top, a bold 'Abstract' heading, the abstract paragraph, then 'Keywords:' followed by the keyword list on the same line. The abstract paragraph in the extraction matches the page. The extraction has two problems. First, it writes 'Abstract' twice: once as a bold line after '1 11' and again as an h5 heading. The page shows it only once. Second, it splits the keywords. 'Keywords:' is placed before the abstract, and the keyword list is placed after it, so the label is separated from its list. On the page they sit together after the abstract. The page number '1' at the bottom is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The top of the extraction has a garbled line mixing the page header '11.5 **1**' with misplaced sentence fragments ('dence intervals and rigorous proofs of uncertainty (3). ML employs algorithms to detect oration and hybrid approaches also show promise (6; 7; 1). For instance, (6) proposes a') before the heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'Machine learning' paragraph is broken mid-sentence. 'prioritize confi' is followed directly by 'patterns in data', and the missing 'dence intervals ... to detect' is displaced to the top."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'ML offers' paragraph is broken mid-word. 'Interdisciplinary collab' is followed directly by 'hybrid model combining...'. The missing 'oration and hybrid approaches also show promise (6; 7; 1). For instance, (6) proposes a' is displaced to the top."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'curse of dimensionality' passage has a stray space and underscore ('_ curse dimensionality_') and a spurious paragraph break before '(2).'. The italics are malformed."
+        }
+      ],
+      "analysis": "The extraction opens with a garbled line. It runs '11.5 **1**' into 'dence intervals and rigorous proofs...' and 'ML employs algorithms to detect oration and hybrid approaches...' before the Introduction heading. Text from later in the paragraphs is spliced into that line. Two paragraphs are also broken mid-sentence. In the 'Machine learning' paragraph, the text 'confi' is followed directly by 'patterns in data'. The text 'dence intervals ... detect' is misplaced. In the 'ML offers' paragraph, 'collab' is followed directly by 'hybrid model combining...'. The text 'oration and hybrid approaches ... proposes a' is misplaced. The words 'collab' and 'oration' are left split. The 'curse of dimensionality' passage has a stray space ('so called _ curse'), and '(2).' is separated onto its own paragraph. The remaining text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The sentence fragment 'and an application to a real dataset. Section 5 provides a brief discussion on the topic, and' is placed at the top of the page, before the first line. On the page it sits in the middle of the 'The paper is structured as follows' paragraph. As a result that paragraph is broken ('simulation study Section 6 concludes...')."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '2' of the heading 'Some ML methodologies' is detached and emitted as a stray bold '**2**' near the top of the page. The heading itself lacks its number."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The paragraph 'The paper is structured as follows' is truncated mid-sentence: 'both a simulation study Section 6 concludes with the conclusions' omits the text that was moved elsewhere."
+        }
+      ],
+      "analysis": "The body text matches the page except for the first paragraph's tail and the section heading. The page's third paragraph ends: 'Section 4 presents numerical results from both a simulation study and an application to a real dataset. Section 5 provides a brief discussion on the topic, and Section 6 concludes with the conclusions.' The extraction moves 'and an application to a real dataset. Section 5 provides a brief discussion on the topic, and' to the very start of the page, before 'to focus on a subset...'. The paragraph is left reading 'simulation study Section 6 concludes...'. A stray bold '**2**' follows that misplaced text. The heading appears as '## Some ML methodologies', and its number '2' is detached and misplaced as '**2**'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Section number \"2.1\" is detached from its heading and placed at the top of the page. The later heading reads \"### Artificial Neural Networks\" with no number."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Two empty bullet markers appear at the start of the extraction. They are not on the page."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The bullet items defining z_j and w_ij are rendered as plain paragraphs, not list items."
+        }
+      ],
+      "analysis": "The body text matches the page. The problems are at the start and in the heading. The extraction opens with \"**2.1** \" followed by two empty bullets. These come before the first paragraph, but on the page the heading \"2.1 Artificial Neural Networks\" appears mid-page, after the formalization paragraphs. The extraction splits the heading: the number \"2.1\" is orphaned at the top, and \"### Artificial Neural Networks\" appears later without its number. The two empty bullets are not on the page. The last two bullets (z and w definitions) are rendered as plain paragraphs, not list items. The equation and the other paragraphs are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Empty bullet markers at the top of the extraction, and the three real bullet items (x_i, b_j, n) are not attached to them. The bullet list is garbled."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The fragment 'details (15; 17).' appears as a bullet before the sentence it continues ('Then, an activation function ... for more'). The sentence is split and out of order."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The section number '**2.2**' is separated from its heading and placed before the bullet content. The heading later appears as '### K-Nearest Neighbors' without the number. The heading '2.2 K-Nearest Neighbors' is split and misplaced."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The ReLU and Sigmoid bullet items are rendered as plain indented lines instead of a list."
+        }
+      ],
+      "analysis": "The body text matches the page: the ANN activation, loss and KNN paragraphs are all there. The problems are at the start and in the heading. The extraction opens with several empty bullet markers. The three real bullets (x_i, b_j, n) are not attached to those markers and appear later as plain lines. The words 'details (15; 17).' sit in a bullet before the sentence they finish, which begins 'Then, an activation function g ... for more'. The section number '**2.2**' is detached from its title and placed early, before the bullet text. The title then appears much later as '### K-Nearest Neighbors' without the number. The ReLU and Sigmoid items are also not marked as bullets.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The 'model (22; 23; 24).' fragment is placed at the very start, before 'the system state...', and the 'The choice of the parameter K ... performance of the' sentence is separated from its ending. The reading order is scrambled."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '2.3' appears as a stray line at the top of the page. It should be part of the heading '2.3 Random Forest', which lacks the number."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The formula \\hat{Y}\\in Y is duplicated ('\\(\\hat{Y}\\in Y\\)\\(\\hat{Y}\\in Y\\)')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The extraction has whitespace artifacts: 'K-1of', and line breaks inside the paragraphs."
+        }
+      ],
+      "analysis": "The extraction places the text \"model (22; 23; 24).\" and the \"2.3\" heading number at the very start. On the page, the first line is \"the system state...\", then the paragraph \"The choice of the parameter K ... performance of the model (22; 23; 24).\" The \"2.3\" belongs to the heading \"Random Forest\" lower down. So the extraction scrambles the order. It also duplicates the formula \\(\\hat{Y}\\in Y\\) and splits the sentence \"The choice of the parameter K ... of the\" from its ending \"model (22; 23; 24).\" The \"### Random Forest\" heading lacks its number 2.3, which was moved to the top. The remaining text is accurate, apart from minor spacing artifacts such as \"K-1of\".",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The RF predictor formula appears twice in the extraction, but only once on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Empty list markers '1. 2. 3.' and a stray '**2.4**' appear at the start of the extraction. They are not at the top of the page. The list numbers belong to the Subset selection, Node splitting and Tree growth items, and the heading number belongs to '2.4 Evaluating the methods'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The three procedure items (Subset selection, Node splitting, Tree growth) are not marked as a numbered list. They appear as plain paragraphs, and the numbers 1–3 are detached at the top of the extraction."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '2.4' is split from its title 'Evaluating the methods'. The extraction has the number at the top and the title later as a '###' heading, which gives a heading with no number."
+        }
+      ],
+      "analysis": "The extraction has three problems. (1) It puts the '2.4' heading before the body text, but on the page the heading appears after the RF text. (2) The RF predictor formula is duplicated. (3) The list items are separated from the text and shown as empty numbers '1. 2. 3.' at the top. The heading text 'Evaluating the methods' appears later, after the RF text, so the '**2.4**' stub at the start is spurious and misplaced. Otherwise the text matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Three empty bullet markers appear at the top of the extraction, before the figure captions, where the page has no bullets."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The Sensitivity, Specificity and Accuracy items are not marked as a bulleted list. Their bullets were detached and placed at the top as empty bullets, and the items themselves are plain paragraphs."
+        }
+      ],
+      "analysis": "The figure captions, the three definitions, the formulas and the explanatory sentences all match the page. The problem is the three empty bullet markers ('•') at the very start of the extraction. On the page, each bullet belongs to the Sensitivity, Specificity and Accuracy items. In the extraction, those items have no bullet markers, so they appear as plain paragraphs. The stray bullets sit before the figures, where the page has no bullets.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The section number '3' is output as a stray bold line before the TPV bullet text and is missing from the heading, which should read '3 The FA-LR-IS Algorithm'. The number is out of order and detached from its heading."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The two list items (True Positive Value, F1-Score) are rendered as empty bullet markers followed by unbulleted paragraphs, so the list structure is broken."
+        }
+      ],
+      "analysis": "The body text, both formulas and the section content match the page. The problems are in the structure at the top of the extraction. It begins with two empty bullet markers ('• •'), and the bullet text that follows is not attached to them. The section number '3' appears as a stray bold '**3**' before the TPV text instead of being part of the heading. The heading is then '## The FA-LR-IS Algorithm' without its number, so '3' is out of reading order. The page shows '3  The FA-LR-IS Algorithm' as one heading after the two bullets.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Stray '3.1' heading and empty list markers (1., 2., (a)-(c), i.-v.) placed at the top, before the page text. They are spurious there and detach the numbering from its items. The heading 'Description' later lacks its number."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Inline math and display equation (1) are duplicated (e.g. \\hat{R}(\\bf{x}) repeated, equation (1) repeated twice, \\widehat{AUC} and \\widetilde{R} repeated), which is spurious content."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Step 1 is truncated: 'train (80% data, n_1 20% data, n_2)' is missing 'and test set' and the closing parenthesis after n_1."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Lists are flattened. The nested list structure (1, 2 with (a)-(c) and i-v) is not rendered as a list, and the items are not tied to their numbers."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifacts such as 'Y_{i}=1if' and 'otherwise' without a space, and 'leaveone-out-cross-validation' with the hyphen lost."
+        }
+      ],
+      "analysis": "The extraction has several problems against the page. It starts with a stray '**3.1**' heading and a block of empty list markers (1., 2., (a)–(c), i.–v.) before the body text. The first paragraph repeats \\hat{R}(\\bf{x}) and equation (1) twice, and each \\widehat{AUC} and several \\widetilde{R} expressions are also duplicated. The sentence 'The AUC value thus be used as an assesses...' matches the page wording. In step 1, the text 'train (80% data, n_1 20% data, n_2)' loses the words 'and test set', and the parenthesis is not closed. The list structure is flattened, so the numbers and letters are detached from their items. The '3.1 Description' heading is split into two parts and misplaced, since '3.1' sits at the top and the heading is later written as '### Description' without the number. Some spacing is also missing, as in '=1if'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The list marker '(d)' appears before the figure and caption. On the page it comes after the caption, at the start of the 'Let x_{0,train}...' paragraph. It is separated from its paragraph."
+        }
+      ],
+      "analysis": "The flowchart content can be omitted. The caption 'Figure 3: FA-LR-IS algorithm.' is present. The paragraph text and math match the page: x_{0,train}, z_{0,train} with Σ_0^{-1} Γ_train, the norm condition < h_CV, and 'the fitted model is given by'. The one fault is that the '(d)' label is placed before the figure and caption. On the page it is the item marker at the start of the paragraph below the caption. It is detached from its paragraph and out of order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Display equations and inline math are duplicated (e.g. the R-tilde train formula, R-hat* formula, beta formulas, b-hat definitions, R-hat_CV(x_i,train), R-tilde test formula)."
+        },
+        {
+          "kind": "reading_order",
+          "description": "List markers (e), (f), (30), (g), 1, 3., (a), (b), (c) are collected at the top, separate from their items, so the list structure and reading order are broken. The 'Working with test dataset' item is not shown as heading '3.'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text is truncated and split: 'Use the isotonization algo' is followed by a stray '+' and 'to isotonize', which drops 'rithm described in (30)'. 'as in' is followed by ')' and the reference (1) is missing."
+        }
+      ],
+      "analysis": "The extraction contains all of the page's content. However, every formula and many inline expressions are duplicated. The list labels (e), (f), (30), (g), 1, 3., (a), (b), (c) are grouped at the top, detached from their text. The phrases 'Use the isotonization algo' and 'as in' are cut off, and the references '(30)' and '(1)' are displaced to the top of the extraction or dropped. The formula content itself matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Display and inline formulas are duplicated in item (d): the R_CV* formula, the beta equations, \\widehat{\\beta}_{test}, \\widehat{b}_{-0}, and in (e) R_CV*(x_{i,test}) and R_CV(x_{i,test}). Each appears twice, fused together."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Item (e) is truncated at 'isotonization algo'. The rest, 'rithm described in', is missing and a stray '+' appears in its place. The reference '(30)' is detached and placed out of order at the top of the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference '(1)' in item (f) is missing, leaving a stray ')'. The text '(AUC)' is also broken."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The list markers (d), (e), (f) are separated from their item text and placed at the top of the page. A stray '1' appears. The section numbers '4' and '4.1' are detached from their heading titles."
+        }
+      ],
+      "analysis": "The page text is mostly present. The extraction has several defects. (1) The displayed formulas are duplicated: the R_CV* formula, the beta equations, and the inline math in items (d) and (e) each appear twice, with the second copy fused to the first. (2) Item (e) is cut off at 'isotonization algo' and the next words are missing. The page reads 'rithm described in (30) to isotonize', and the extraction has only a stray '+' and a separate '(30)'. (3) In item (f), the reference '(1)' is missing, as is the '(AUC)' parenthesis context. The extraction has 'as in' followed by a stray ')'. (4) The list markers (d), (e) and (f) are separated from their text and the numbering '1' is stray. (5) Other small errors include the heading '4' and '4.1' being split from their titles and 'Let' being placed on its own line.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Bullet headings 'System 1–4' are detached from their paragraphs and placed at the top with stray '4' characters, so the reading order is wrong. The intro paragraph and the 'structure function' sentence come after them."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Spurious '4' characters appear after each System heading. They are leftovers of 'Figure 4' references."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Text is missing from the descriptions: 'in Figure 4', 'in the bottom plot of Figure 4', and 'modified introducing redundancy'. For example, 'as shown' ends abruptly and 'has been' is left dangling."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The '(31)' citation is displaced to the top, next to the System 3 heading. On the page it sits within the System 3 text after 'redundancy'."
+        },
+        {
+          "kind": "other",
+          "description": "System 4's xj definition is written in plain Unicode instead of LaTeX. It also drops the line structure, but it is otherwise acceptable."
+        }
+      ],
+      "analysis": "The extraction scrambles the page's reading order and drops text. The four bullet headings are placed at the top, each followed by a stray '4' and one with '(31)'. The intro paragraph then comes after them, although on the page it comes before the list. The bullet text is also cut up. 'in Figure 4' is missing in several places: 'as shown [in Figure 4]', 'as displayed [in Figure 4]', 'in the bottom plot of Figure 4'. The 'modified introducing redundancy' phrase is cut off in System 3. In System 3 the '(31)' citation is moved to the top. The text 'The structure function of each model is given in the following' appears after the stray headings, and the stray '4' values are spurious. The System 4 formulas are present, though the second is in a different markup style.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The list items' text is truncated: the phrases 'in the R software, as described in (1)', 'as explained in Section 3.1', and 'ease of implementation, and computational efficiency, (20)' are missing or replaced by gaps in the sentences. 'the factanal function' is also cut."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The list markers 1.–4. and fragments such as 'factanal', '(1)', '3.1' and '(20)' appear as stray lines at the start, detached from their list items. The numbered list is not structured as a list."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The fragments 'factanal', '(1)', '3.1' and '(20)' are placed before the paragraph text instead of in their sentences, which contradicts the page's reading order."
+        }
+      ],
+      "analysis": "The extraction has the main paragraphs, but the list is broken. The list markers 1–4 appear as stray lines at the start. Several text fragments from the list items are missing: 'the', 'in the R software, as described in', 'as explained in Section 3.1', and 'ease of implementation, and computational efficiency, (20)'. 'factanal' is shown as '_ factanal_' at the top, detached from its sentence. The list structure is lost, with numbers separated from their items. Some of the stray fragments, such as '(1)', '3.1' and '(20)', sit at the top, out of reading order. The prose paragraphs are otherwise accurate.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The estimated reliability symbol \\widehat{R}_{S,j}^{\\bullet,m} is duplicated in the sentence after equation (2). The page shows it only once."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The test dataset definition is garbled as flattened Unicode ('χ2={𝐱jm,yjm;j=1,…,n2}'). The subscripts and superscripts (χ_2, x_j^m, y_j^m, n_2) are lost, so it reads as plain text rather than math."
+        }
+      ],
+      "analysis": "The three tables and their bold markings match the page, and the paragraphs and equation (2) are in the right order. Two problems are in the text. First, the notation for the estimated reliability is duplicated: '\\widehat{R}_{S,j}^{\\bullet,m}\\widehat{R}_{S,j}^{\\bullet,m}' appears where the page shows it once. Second, the test dataset definition is written as flattened Unicode ('χ2={𝐱jm,yjm;j=1,…,n2}') with the sub- and superscripts lost, whereas the page shows proper math with subscripts and superscripts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The numbered steps 1–4 are extracted as stray empty bold numbers at the top, and the step paragraphs have no numbering. The numbered list structure is lost."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section number '4.2' is separated from its heading and placed at the top of the page. The heading reads '### Real dataset: Water pump sensor data' without its number."
+        },
+        {
+          "kind": "reading_order",
+          "description": "'www.kaggle.com' is placed at the top of the page instead of inside the sentence 'sourced from the data platform www.kaggle.com, and a statistical analysis...'. The sentence is left with a gap."
+        }
+      ],
+      "analysis": "The body text, Table 4 and the 4.2 section text match the page. The structural problems are these. The step numbers 1–4 and the section number 4.2 are pulled out as empty bold lines at the top of the extraction. The four steps then appear as unnumbered paragraphs instead of a numbered list. The heading 'Real dataset: Water pump sensor data' loses its '4.2' number. The URL www.kaggle.com is also detached and placed at the top, leaving the sentence 'sourced from the data platform' with a gap. The '¡' characters match the page's rendering, so they are not flagged.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Orphaned list markers and stray fragments ('8', '_ psych_ (33)', '_ scree_', '_ fa_', '_ psych_', '1') are dumped at the start of the extraction, before the page's first paragraph, instead of sitting in their original positions."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The list structure is broken. Item markers (1., 2., (a)-(d), i.-iii., 3.) are detached from their items, so the nested lists are not reconstructed."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The text 'is shown in Figure 8' is missing from item i. Only a stray '.' remains after 'all variables'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'scree plot (Figure 9).' text is truncated to 'plot' followed by ').', and the reference '(33)' is displaced."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The classification item is garbled. The AUC-hat formula is duplicated, and the ', see (1).' reference is missing, leaving only a stray ').'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The R package and function names (psych, fa) are missing from the sentences where they belong, for example 'Using the R package , we determined' and 'We used the function from the package'."
+        }
+      ],
+      "analysis": "The extraction has the right body text but it is badly scrambled. A block of orphaned list markers (1., 2., (a), (b), i., ii., iii., (c), (d), 3., and so on) comes first, before any text. Stray fragments such as '8', '_ psych_ (33)', '_ scree_', '_ fa_', '_ psych_' and '1' are also placed there, ahead of the paragraph that opens the page. The list items later appear without their markers. Several phrases are cut off or missing: 'is shown in Figure 8' is gone, leaving a bare '.'. The 'psych (33)' and 'scree plot (Figure 9)' sentence is broken into pieces, and 'see (1)' is missing after AUC. The fa and psych names lose their italics and are scattered. The AUC formula is duplicated as '\\(\\widehat{AUC}\\)\\(\\widehat{AUC}\\)'. The sentences are otherwise present, but nested numbering is lost, and the stray leading fragments contradict the reading order.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The list item '4. Metrics: All previous steps...' is split into a separate '4. Metrics' line, a stray '**5**', and a fragment starting ': All previous steps...'. The paragraph is broken and the colon is detached."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The stray '**5**' near the top is not part of the item text. It is the section number of 'Discussion' misplaced, and it is spurious there."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading 'Discussion' has lost its section number '5'. The page shows '5 Discussion'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'Metrics' list item is marked up as a heading or separate block rather than as part of the list item paragraph."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Bold in the table header and best values is written with escaped asterisks (\\*\\*FA-LR\\*\\*, \\*\\*0.9971\\*\\*). These render as literal asterisks instead of bold."
+        }
+      ],
+      "analysis": "The body text and table values match the page. The start of the page is garbled. The page shows list item '4. Metrics: All previous steps...' as one paragraph. The extraction splits it into '4. Metrics', a stray '**5**', and ': All previous...'. The section heading '5 Discussion' lost its number, because the 5 was moved to the wrong place. In the table, bold is written as escaped asterisks (\\*\\*), which would render as literal asterisks instead of bold.",
+      "status": "judged"
+    },
+    {
+      "page_no": 20,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Section number '6' is separated from the heading 'Conclusions' and rendered as a separate bold line, so the heading 'Conclusions' is not marked up with its number."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The 'References' heading is rendered as a bullet list item ('* References') rather than as a heading."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Accented characters in reference [1] are garbled into spacing accent marks followed by a space: 'G´ amiz', 'Navas-G´ omez', 'Ca˜ nadas' instead of 'Gámiz', 'Gómez', 'Cañadas'."
+        }
+      ],
+      "analysis": "The body text of the Conclusions and all eight reference entries match the page in content and order. There are three defects. The section number '6' is split from the heading 'Conclusions' and placed on its own line in bold. The 'References' heading is rendered as a bullet list item ('* References') instead of a heading. In reference [1], the accented characters are broken into spacing accents with stray spaces ('G´ amiz', 'G´ omez', 'Ca˜ nadas'), where the page shows Gámiz, Gómez and Cañadas.",
+      "status": "judged"
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 25,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 26,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 26,
+    "extracted": 20,
+    "not_extracted": 6
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 20,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

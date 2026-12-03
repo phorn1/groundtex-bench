@@ -1,0 +1,79 @@
+We show in Fig.~\ref{fig:hosp_embedding}(a) the two-dimensional trajectory of the Hospital data from 6 AM to 8 PM on Tuesday using the spline tie-decay network. We show in Fig.~\ref{fig:hosp_embedding}(b) the corresponding trajectory using the exponential tie-decay network. Similar to the case of the Primary School data, the trajectory with the spline tie-decay network is continuous, smooth, and not too condensed, which contrasts with the case of the exponential tie-decay network. We obtain $g=88.41\%$ and $\theta=0.11$ for Fig.~\ref{fig:hosp_embedding}(a), and $g=87.90\%$ and $\theta=0.12$ for Fig.~\ref{fig:hosp_embedding}(b). These values assure that the embedding dimension of $\omega=2$ is adequate and that the results for the exponential kernel are consistent with our previous results~\cite{thongprayoon2023embedding}.
+
+We assessed the robustness of the present embedding method by varying the values of three parameters. We show in Table~\ref{table:parameter_sensitivity} the values of $g$ and $\theta$ when one increases or decreases $\alpha$, $h$, and/or $k$ five-fold. We find that the quality of embedding in terms of $g$ and $\theta$ changes little in response to the changes in these parameter values for both Primary School and Hospital data.
+
+\caption{Goodness of embedding for the Primary School and Hospital tie-decay networks for various parameter values. Note that we use $(\alpha, h, k)=(10^{-2}, 60, 1)$ in the other analyses in this section. For the Primary School data, we used the events from both days for the embedding.}
+
+\begin{tabular}{|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{1.2cm}|>{\centering\arraybackslash}m{1.2cm}|}
+        \hline
+        \multicolumn{3}{|c|}{Parameter} & \multicolumn{2}{c|}{Primary School} & \multicolumn{2}{c|}{Hospital} \\ 
+        \hline
+        $\alpha$ & $h$ & $k$ & $g$ & $\theta$ & $g$ & $\theta$ \\ 
+        \hline
+        $10^{-2}$ & $12$ & $1$ & $95.19\%$ & $0.05$ & $88.29\%$ & $0.12$ \\ 
+        \hline
+        $10^{-2}$ & $12$ & $5$ & $95.19\%$ & $0.05$ & $88.29\%$ & $0.12$ \\ 
+        \hline
+        $10^{-2}$ & $12$ & $0.2$ & $95.19\%$ & $0.05$ & $88.29\%$ & $0.12$ \\ 
+        \hline
+        $10^{-2}$ & $60$ & $1$ & $95.23\%$ & $0.05$ & $88.41\%$ & $0.11$ \\
+        \hline
+        $10^{-2}$ & $60$ & $5$ & $95.23\%$ & $0.05$ & $88.41\%$ & $0.11$ \\
+        \hline
+        $10^{-2}$ & $60$ & $0.2$ & $95.23\%$ & $0.05$ & $88.41\%$ & $0.11$ \\
+        \hline
+        $10^{-2}$ & $300$ & $1$ & $95.41\%$ & $0.05$ & $89.20\%$ & $0.11$ \\
+        \hline
+        $10^{-2}$ & $300$ & $5$ & $95.41\%$ & $0.05$ & $89.20\%$ & $0.11$ \\
+        \hline
+        $10^{-2}$ & $300$ & $0.2$ & $95.41\%$ & $0.05$ & $89.20\%$ & $0.11$ \\
+        \hline
+
+        $5\times 10^{-2}$ & $12$ & $1$ & $93.81\%$ & $0.07$ & $86.75\%$ & $0.13$ \\ 
+        \hline
+        $5\times 10^{-2}$ & $12$ & $5$ & $93.81\%$ & $0.07$ & $86.75\%$ & $0.13$ \\ 
+        \hline
+        $5\times 10^{-2}$ & $12$ & $0.2$ & $93.81\%$ & $0.07$ & $86.75\%$ & $0.13$ \\ 
+        \hline
+        $5\times 10^{-2}$ & $60$ & $1$ & $94.76\%$ & $0.06$ & $87.77\%$ & $0.12$ \\
+        \hline
+        $5\times 10^{-2}$ & $60$ & $5$ & $94.76\%$ & $0.06$ & $87.77\%$ & $0.12$ \\
+        \hline
+        $5\times 10^{-2}$ & $60$ & $0.2$ & $94.76\%$ & $0.06$ & $87.77\%$ & $0.12$ \\
+        \hline
+        $5\times 10^{-2}$ & $300$ & $1$ & $95.27\%$ & $0.05$ & $89.15\%$ & $0.11$ \\
+        \hline
+        $5\times 10^{-2}$ & $300$ & $5$ & $95.27\%$ & $0.05$ & $89.15\%$ & $0.11$ \\
+        \hline
+        $5\times 10^{-2}$ & $300$ & $0.2$ & $95.27\%$ & $0.05$ & $89.15\%$ & $0.11$ \\
+        \hline
+
+	$2\times 10^{-3}$ & $12$ & $1$ & $95.76\%$ & $0.05$ & $88.44\%$ & $0.12$ \\ 
+        \hline
+        $2\times 10^{-3}$ & $12$ & $5$ & $95.76\%$ & $0.05$ & $88.44\%$ & $0.12$ \\ 
+        \hline
+        $2\times 10^{-3}$ & $12$ & $0.2$ & $95.76\%$ & $0.05$ & $88.44\%$ & $0.12$ \\ 
+        \hline
+        $2\times 10^{-3}$ & $60$ & $1$ & $95.79\%$ & $0.05$ & $88.50\%$ & $0.12$ \\
+        \hline
+        $2\times 10^{-3}$ & $60$ & $5$ & $95.79\%$ & $0.05$ & $88.50\%$ & $0.12$ \\
+        \hline
+        $2\times 10^{-3}$ & $60$ & $0.2$ & $95.79\%$ & $0.05$ & $88.50\%$ & $0.12$ \\
+        \hline
+        $2\times 10^{-3}$ & $300$ & $1$ & $95.94\%$ & $0.05$ & $88.83\%$ & $0.12$ \\
+        \hline
+        $2\times 10^{-3}$ & $300$ & $5$ & $95.94\%$ & $0.05$ & $88.83\%$ & $0.12$ \\
+        \hline
+        $2\times 10^{-3}$ & $300$ & $0.2$ & $95.94\%$ & $0.05$ & $88.83\%$ & $0.12$ \\
+        \hline
+    \end{tabular}
+
+\subsection{Opinion dynamics\label{sub:opinion}}
+
+As a second demonstration of the spline tie-decay network, we analyze a deterministic opinion dynamics model in continuous time.
+
+\subsubsection{Model}
+
+Let $x_i(t) \in \mathbb{R}$ be the opinion of the $i$th node at time $t$, where $i\in\{1,\ldots, N\}$.
+We consider the Laplacian-driven deterministic opinion dynamics on temporal networks given by~\cite{mirzaev2013laplacian, sugishita2021opinion}
+

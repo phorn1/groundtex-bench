@@ -1,0 +1,359 @@
+{
+  "markdown": "out/papers/2311.00122/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 14,
+    "spurious_content": 4,
+    "wrong_text": 20,
+    "wrong_structure": 2,
+    "reading_order": 3,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The author name and affiliation are spliced into the middle of the footnote text ('taught by the author at the Srijan Sengupta North Carolina State University Annual Conference...'). This garbles the footnote and misplaces the author block, which should come right after the title."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The footnote text is merged into the title heading line instead of being separated from it, so the heading contains the long footnote."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number '1' is missing from the 'Introduction' heading."
+        }
+      ],
+      "analysis": "The abstract and introduction text match the page. The problems are in the title block and footnote. The author name and affiliation (Srijan Sengupta, North Carolina State University) appear in the middle of the footnote sentence, between 'taught by the author at the' and 'Annual Conference'. The page shows them under the title, before the abstract. The footnote text is also placed inside the title heading rather than kept separate. The section number '1' is missing from the 'Introduction' heading, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Leftover line-break hyphenation and split emphasis spans in 'anal-_ _ysis' (should be 'analysis') and 'com-_ _prehensible' (should be 'comprehensible')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifacts inside emphasis markers, e.g. '_ story_ ' and '_ com-', where the page shows plain italic 'story' and 'comprehensible'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Königsberg is garbled as 'K¨ onigsberg', with a spacing diaeresis and a space, in the body text and the subsection heading."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading numbers '2' and '2.1' are dropped from 'Past: key early developments' and 'The Seven Bridges of Königsberg'."
+        }
+      ],
+      "analysis": "The page text is all present and in the correct order, including the headings and the three body paragraphs. The extraction has several text artifacts. The line-break hyphenation in the italic quote is left in as 'anal-_ _ysis'. The same happens with 'com-_ _prehensible'. There are stray spaces inside the emphasis markers around 'story' and 'prehensible'. The umlaut in Königsberg is rendered as 'K¨ onigsberg' with a separate diaeresis character and a space, and this appears several times. The section numbers '2' and '2.1' are missing from the headings, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The adjacency matrix definition drops the words 'directly connected, and'. It reads 'if nodes i and j are 0 otherwise' instead of 'if nodes i and j are directly connected, and 0 otherwise'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spacing artifacts around inline math: '\\(k\\)between', '\\(1\\)if', '\\(0\\)otherwise', '\\lambda_{n}\\)are', and a stray line break inside the sentence."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section headings omit their numbers: '2.2 Sociograms' and '2.3 Spectral Graph Theory' appear without the numbers."
+        }
+      ],
+      "analysis": "The extraction matches the page text and reading order. Two differences stand out. The headings lack their section numbers (2.2, 2.3), which is minor. The adjacency matrix sentence is also damaged: the page reads 'if nodes i and j are directly connected, and 0 otherwise', but the extraction reads 'if nodes \\(i\\) and \\(j\\) are \\(0\\)otherwise'. The words 'directly connected, and' are missing, which garbles the definition. There are also small spacing artifacts around the math, such as '\\(k\\)between' and '\\(1\\)if'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page text and formulas in reading order. The headings appear as '####' without the section numbers 2.3.1 and 2.3.2. That is probably a numbering artifact and I am not flagging it. The Laplacian, edge expansion and Cheeger inequality formulas are correct. The page number is omitted, which is acceptable. The missing period after '[110, 94]' is also on the page. No substantive discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Garbled name text in the Erdős–Rényi sentence: 'Erd˝ os–R´ enyi' has split accents. 'Alfr´ enyi' loses 'ed R' from 'Alfréd Rényi'. 'Erd˝ os–R´ random graph model' loses 'enyi'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers '2.3.3' and '2.4' are missing from the headings."
+        }
+      ],
+      "analysis": "Most of the text matches the page. The differences are in the section headings and in the Erdős–Rényi sentence. The page shows the headings as '2.3.3 Co-spectral Graphs' and '2.4 Random graphs'. The extraction renders them as '#### Co-spectral Graphs' and '### Random graphs', so the section numbers are missing. The Erdős–Rényi sentence is garbled. The page reads 'Erdős–Rényi model which was independently introduced by Paul Erdős and Alfréd Rényi'. The extraction has 'Erd˝ os–R´ enyi', which splits the diacritics from their letters. It also has 'Alfr´ enyi', which drops 'ed R' from 'Alfréd Rényi'. The next sentence reads 'The Erd˝ os–R´ random graph model', which loses 'enyi' after 'R´'. Other differences are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading lacks the number \"3\" shown on the page (\"3 Present: Statistical Inference of Network Data\")."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\"core-periphery\" is extracted as \"coreperiphery\", dropping the hyphen of the compound word that the page breaks across a line."
+        }
+      ],
+      "analysis": "The extraction matches the page's content and reading order. The bullets, the paragraph, the section heading, the small-world bullet and all three formulas are present and correct. Three small differences: (1) the heading omits its section number \"3\"; (2) \"core-periphery\" is rendered as \"coreperiphery\", where the page splits it across a line break; (3) the final italic \"small-world\" is cut at the page end, which matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The name 'Erdős-Rényi' is garbled as 'Erd¨ os-Ren´ yi', with detached accent characters and spurious spaces, instead of 'Erdös-Renyí'."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order: the sigma formula, the two bullets, and the closing notation paragraph all appear. The wording matches the page, including its 'e,g,' typo. The one real defect is the name 'Erdős–Rényi', which is garbled with detached accent characters. Missing spaces before 'if' and 'otherwise' inside the math, and spaces inside the bold markers, are minor and render acceptably.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section number '3.1' missing from heading"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Erdős–Rényi garbled with broken accent characters and spaces ('Erd˝ os-R´ enyi')"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "SBM estimator formulas and \\hat{n}_r, \\hat{P}(i,j), and CL \\hat{P}(i,j) are duplicated (repeated expression twice)"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Words 'when' and 'and' omitted around the 'r=s' and 'r≠s' conditions in the SBM estimator text"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace/markup artifacts such as 'K\\)communities' and 'K\\)-by\\(K' that break the text"
+        }
+      ],
+      "analysis": "The extraction covers the figure caption, the section heading, and the three bullets (SBM, CL, RDPG). It has several problems. (1) Section number '3.1' is missing from the heading, which is marked '###'. (2) The Erdős–Rényi name is garbled with stray spaces ('Erd˝ os-R´ enyi') instead of proper accents. (3) The SBM estimator formulas are duplicated: each ω̂ expression appears twice back to back. The same happens to \\hat{n}_r, \\hat{P}(i,j) in the SBM bullet and \\hat{P}(i,j) in the CL bullet, which are repeated. (4) The words 'when' and 'and' are missing: the page reads 'when r=s, and ... when r≠s', but the extraction has only 'r=s,' and 'r≠s.' (5) Spacing artifacts appear, such as 'K\\)communities' and 'K\\)-by\\(K'. The 'K-by-K' phrase is broken.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Inline and display formulas are emitted twice in a row (ASE estimator, \\hat{P}=\\hat{X}\\hat{X}', \\hat{\\omega}_{rs}, \\hat{\\theta}_i, DCBM \\hat{P}(i,j), PABM \\hat{\\theta}_{ir}). The page shows each only once."
+        }
+      ],
+      "analysis": "The text matches the page in reading order and wording. The LSM, DCBM and PABM bullets, and the closing paragraph on ERGM and graphons, are all present. The extraction duplicates several formulas, though. The ASE estimator \\hat{X}=U_A S_A^{1/2} appears twice in a row. So do \\hat{P}=\\hat{X}\\hat{X}', \\hat{\\omega}_{rs}, \\hat{\\theta}_i, \\hat{P}(i,j) in the DCBM bullet, and \\hat{\\theta}_{ir} in the PABM bullet. The page shows each of these only once. The duplicates are spurious content, and some also leave spacing artifacts such as 'd\\)largest'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Text is dropped from the sentence about candidate assignments. \"comprising the K community labels where each label appears at least once. Let\" is missing, leaving the garbled \"comprising the K Π be the symmetric group\"."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The heading omits the section number \"3.2\"."
+        }
+      ],
+      "analysis": "The extraction matches the page apart from one omission. The sentence \"Any candidate assignment e = (e_1,...,e_n) is an n-vector comprising the K community labels where each label appears at least once.\" is truncated in the extraction, which reads \"comprising the \\(K\\)\\(\\Pi\\)be the symmetric\". The words \"community labels where each label appears at least once. Let\" are missing. The \"3.2\" section number is also missing from the heading, which is minor. The \"an ×K matrix\" wording matches the page, which also lacks the n. The rest of the text, the bullets and the formula are faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Text is missing from the Aarhus sentence. 'work, lunch, and Facebook) between' is omitted, so the parenthetical list is cut off after 'leisure,' and jumps to '61 researchers'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The symbol ĉ_i is duplicated ('\\(\\hat{c}_{i}\\)\\(\\hat{c}_{i}\\)'). The page shows it once."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '3.3' is missing from the heading 'Hypothesis testing'."
+        }
+      ],
+      "analysis": "Most of the extraction matches the page. There are three differences. (1) The Aarhus sentence is truncated: the page reads 'five pairwise interactions (coauthor, leisure, work, lunch, and Facebook) between 61 researchers [95]', but the extraction gives 'five pairwise interactions (coauthor, leisure, \\(61\\)researchers [95]'. 'work, lunch, and Facebook) between' is missing. (2) The extraction has a duplicated '\\(\\hat{c}_{i}\\)\\(\\hat{c}_{i}\\)'. The page shows ĉ_i only once. (3) The section heading '3.3 Hypothesis testing' is rendered as '### Hypothesis testing', so the number '3.3' is missing. Smaller issues: the extraction wraps the weak-consistency display formulas in inline-style fragments, which is acceptable. It also has some odd whitespace artifacts, such as 'n\\(by\\)'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Duplicated inline math: \\(\\hat{X}_{1}\\) and \\(\\hat{X}_{2}\\) each appear twice, and so do \\hat{X}_1\\hat{X}_1^T and \\hat{X}_2\\hat{X}_2^T."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The scaled matrix C~(i,j) formula is output twice as garbled plain Unicode text. The fraction and square root are lost, and the parentheses are unbalanced. It is not a proper display equation."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The name 'Erdös-Rényi' is rendered with broken accents ('Erd¨ os-Ren´ yi')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading number '3.4' is missing; the extraction has '### Model selection'."
+        }
+      ],
+      "analysis": "The page text matches the extraction in wording and order. There are three problems. The inline hat-X expressions are duplicated. The C-tilde formula appears twice as garbled Unicode text and is not set as a LaTeX display equation. The heading '3.4 Model selection' is missing its number. Citations, equations (1) and (2), and the final paragraph are otherwise present. The extraction also has some odd spacing and 'Erd¨ os-Ren´ yi' with broken accents.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The subject \"Lei [65]\" is missing from the start of the sentence \"Lei [65] developed a goodness-of-fit test for the stochastic block model.\" The extraction begins \"developed a goodness-of-fit test...\", so the sentence has no subject."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number \"3.5\" is missing from the heading \"Network monitoring and change detection\"."
+        }
+      ],
+      "analysis": "The extraction matches the page almost exactly. The one exception is in the second paragraph. The page reads \"Lei [65] developed a goodness-of-fit test...\", but the extraction starts that sentence with \"developed a goodness-of-fit test...\" and drops the subject \"Lei [65]\". The heading \"3.5\" also loses its section number; the extraction has \"### Network monitoring and change detection\" with no \"3.5\". The page number is optional. The \"_ dynamic networks_\" emphasis has odd spacing but is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Heading is missing its section number '4' (page shows '4 Future: emerging research directions')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Whitespace artifacts around the italic spans: '_ monitoring of data over a network_  [99]' has a space after the opening underscore and double spaces, which breaks the emphasis markup."
+        }
+      ],
+      "analysis": "The body text matches the page in content and order, including the odd stray quote before 'network change point' and the duplicated 'which are used for network monitoring' fragment, both of which are on the page. Two differences remain. The section heading on the page is '4 Future: emerging research directions', but the extraction drops the section number 4. The italic markup around 'monitoring of data over a network' has a stray space after the opening underscore ('_ monitoring ... network_  [99]'), plus extra double spaces, which is a whitespace artifact that breaks the emphasis.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Table 1 and its caption are inserted mid-sentence. The sentence 'package irlba. Other community detection algorithms ... are likely to fare much worse.' is split. The caption is also split, with 'fare much worse.' falling inside it ('on a server fare much worse. with Intel Xeon...'). This garbles both the paragraph and the caption."
+        },
+        {
+          "kind": "reading_order",
+          "description": "On the page the table and caption sit at the top, before the 'stems from...' paragraph. The extraction places them in the middle of the text instead."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number '4.1' is missing from the heading 'Scalable network inference'."
+        }
+      ],
+      "analysis": "The body text matches the page apart from the points below. The page has Table 1 and its caption at the top, before the paragraph that begins 'stems from'. The extraction instead puts the table in the middle of a sentence, after 'package irlba'. It then continues '. Other community detection algorithms... likely to', and the caption text is spliced into the sentence: 'likely to Table 1: Computational cost... on a server fare much worse. with Intel Xeon...'. This garbles both the body sentence and the caption. The heading is '4.1 Scalable network inference' on the page, but the extraction drops the '4.1' number. The table values are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Missing sentences about the first community in subnetwork 1 corresponding to any of the 10 communities in subnetwork 2, and similarly for other subnetworks. The extraction leaves a garbled fragment: '10 communities in 10! possible combinations', dropping 'This means that there are'."
+        }
+      ],
+      "analysis": "The extraction matches the page except for one omission. The page says: \"This is because community detection has an intrinsic non-identifiability issue [94, 98] for community labels. The first community in subnetwork 1 could correspond to any of the 10 communities in subnetwork 2, and similarly for the other subnetworks. This means that there are 10! possible combinations...\" The extraction garbles this to \"...for community labels. \\(10\\)communities in \\(10!\\)possible combinations to aggregate...\". The sentences \"The first community in subnetwork 1 could correspond to any of the\" and \"subnetwork 2, and similarly for the other subnetworks. This means that there are\" are missing, so the text is broken. The heading \"4.2 Hypothesis testing for network phenomena\" is rendered as a ### heading without its number, which is acceptable. The rest of the text and the math are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Erdős-Rényi is garbled with detached accent characters and spaces ('Erd˝ os-R´ enyi') instead of 'Erdős-Rényi'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The math expression is followed directly by 'nodes' with no space ('\\(2\\log_{1/p}(n)\\)nodes'), and the markup contains odd whitespace and brace artifacts."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The italic emphasis on 'anomalous' is malformed, with stray spaces inside the underscore markers ('_ anomalous_ '), so the emphasis is not clean."
+        }
+      ],
+      "analysis": "The extraction matches the page text. The figure caption is moved to the middle of the paragraph, which is acceptable for a float. The extraction has minor markup artifacts: the math \\(2\\log_{{1}/{p}}(n)\\)nodes has no space before 'nodes', and 'anomalous' is wrapped in underscores with stray spaces ('_ anomalous_ '). The page shows 'anomalous' in italics. The Erdős–Rényi accents are rendered as decomposed characters ('Erd˝ os-R´ enyi'), which garbles the name. The page number and the figure content are optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section number '5' is missing from the heading 'Discussion' (the page shows '5 Discussion')."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Emphasis markup '_ integration_' has a space after the opening underscore, a whitespace artifact that may break the italic rendering."
+        }
+      ],
+      "analysis": "The body text matches the page in content and order. The sigma formula and the citations are correct. Two small differences: the section heading on the page is '5 Discussion', but the extraction has '## Discussion' without the number 5. The emphasis markup for 'integration' is written as '_ integration_' with a stray space after the opening underscore, so it may not render as italics.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 25,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 25,
+    "extracted": 18,
+    "not_extracted": 7
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 17,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

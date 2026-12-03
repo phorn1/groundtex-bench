@@ -1,0 +1,17 @@
+To choose the parameter $K$ correctly, there are several alternatives, such as opting for an odd value of $K$, which would avoid possible ties in the proportions of membership in each class. The leave-one-out or $K$-fold cross-validation technique consists of dividing the data set into $K$ subsets, using $K-1$ of these to train the model and the remaining subset to evaluate performance. This process is repeated $K$ times and the model performance is averaged for different values of $K$. Another option is to try different values of $K$, apply the method to sample points whose classification is known and select the value of $K$ that minimizes the classification error. 
+
+Empirically, one can highlight the square root rule of the data set size, which suggests that $K$ should be approximately equal to the square root of the total size of the dataset. In KNN algorithms, the choice of the distance metric directly affects how the proximity between points in the feature space is calculated, which in turn influences classification decisions. The Euclidean distance is the most common metric; however, the Manhattan distance can also be used. Finally, we can mention the Minkowski distance, which generalizes the two previous ones and whose expression is given by 
+
+
+$$d({\bf x},{\bf x}_{i})=\left(\sum_{i=1}^{n}|{\bf x}-{\bf x}_{i}|^{q}\right)^{1/q}.$$
+
+
+When $q=2$, it is equivalent to the Euclidean distance, and when $q=1$, it is equivalent to the Manhattan distance.
+
+\subsection{Random Forest}
+
+
+Random Forest (RF) is a powerful ML technique that has been applied in the field of reliability engineering to improve failure prediction, risk assessment, and maintenance decision-making. Its ability to handle complex, high-dimensional data, as well as providing insight into the most relevant factors affecting system reliability, makes it a particularly valuable tool in real-world applications. Several scientific studies have explored the use of RF in reliability engineering; for example, to predict failures in semiconductor manufacturing equipment, demonstrating the high accuracy and robustness of the algorithm in handling complex operational data \cite{Cheng2013}, and to estimate product failures and warranty costs, highlighting the effectiveness of the model in analyzing warranty claims data and in projecting future costs based on historical failure data \cite{Tiwari2017}. 
+
+In the reliability domain, RF is based on the construction of multiple independent and uncorrelated decision trees \cite{Breiman2001}. Each tree is trained using a random portion of the training dataset and a random subset of component states at each split of the tree. This process, known as bagging or bootstrap aggregating, helps reduce model variance and prevent overfitting. Once all decision trees are trained, the RF algorithm makes predictions by combining the individual predictions from each tree. In classification problems, a majority voting strategy is used: the system state that receives the most votes among all trees is selected as the final prediction. The RF predictor is defined as the average of the predictions from $B$ independent decision trees, each trained on a randomly selected dataset:
+

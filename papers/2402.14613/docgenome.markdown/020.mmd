@@ -1,0 +1,63 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+
+Theorem~\ref{thm:linearized} thus yields a simple criterion when a $q$-polynomial defines a $\phi$-product that satisfies conjugate conjugation via Theorem~\ref{Lma:Coeff-Polys-Linear}.
+
+
+A challenge in the study of normal elements is to describe transformations preserving normality.
+In this subsection we study for which choices of $\phi$ the image $\phi(\alpha,\beta)$ of two normal elements is again normal.
+It is interesting to note that this is never the case for the
+sum of two normal elements as \cref{prop:normal_sum} shows, while the multiplication of two
+normal elements is always normal \cite[Theorem 2.3.3]{gao1993NormalBasesFinite}.
+The diamond product
+ $\alpha\diamond\beta=\alpha+\beta+d$ with $d\in\FF_q$ generalizes the field addition and  was introduced in \cite{brawley1987IrreduciblesComposedProduct}.
+
+
+	Let $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$ where $m,n>1$ and $\gcd(m,n)=1$. Then $\alpha+\beta+d$ is not normal over $\FF_q$ for all $d\in\FF_q$.
+
+
+
+	Starting with $d = 0$, let $s_k\in\FF_q$ for $k = 0,\dots,mn-1$ such that
+	
+
+\[0 = \sum_{k=0}^{mn-1} s_k (\alpha+\beta)^{q^k}
+	= \sum_{i=0}^{m-1}\sum_{j=0}^{n-1} s_{jm + i} \alpha^{q^i} + \sum_{j=0}^{n-1}\sum_{i=0}^{m-1} s_{in + j} \beta^{q^j}.\]
+
+
+	In particular, the above equation is satisfied if
+	
+
+\[ 0 = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1} s_{jm + i}\alpha^{q^i} \quad\text{ and }\quad 0 = \sum_{j=0}^{n-1}\sum_{i=0}^{m-1} s_{in + j} \beta^{q^j}. \]
+
+
+	This leads to the $m+n$ equations $\sum_{j=0}^{n-1} s_{jm + i} = 0$ for all $i$ and $\sum_{i=0}^{m-1} s_{in + j} = 0$ for all $j$. Since we have $mn$ unknowns $s_k$, there will always be a non-trivial solution.
+
+	Let $d\in\FF_q$ be arbitrary. Using the same $s_k$ as above we have
+	
+
+\begin{align*}
+		\sum_{k=0}^{mn-1}s_k(\alpha+\beta+d)^{q^k} &= d\sum_{k=0}^{mn-1}s_k + \sum_{k=0}^{mn-1}s_k(\alpha+\beta)^{q^k} \\
+		&= d\sum_{i=1}^{m-1}\sum_{j=0}^{n-1} s_{jm + i} + 0\\
+		&= 0.
+	\end{align*}
+
+We provide a simple criterion for the normality of the evaluations of $\phi$-products given by
+
+
+\begin{equation}\label{Equ:Staircase-Def-Repr}
+	\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^{q^i}Y^{q^j}.
+\end{equation}
+
+
+For this representation we introduce the so-called staircase-polynomials.
+
+
+	Given a $q$-linear $\phi$-product as in \eqref{Equ:Staircase-Def-Repr}, the staircase-polynomial $e\in\FF_q[X]$ is defined as
+	
+
+\[ e=\sum_{k = 1}^{mn-1} c_{k\text{ mod } m, k\text{ mod } n} X^k. \]

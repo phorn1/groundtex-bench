@@ -1,0 +1,45 @@
+_Proof._ Denote **_M_**<sub>_i,_-_j_</sub> for _i_=0_,_1_,_2 as the updated **_M_**_<sub>i</sub>_ when the _j_th design point is removed. The following shortcut formulas are used in constructing the initial design.
+
+\(\mathbf{M}_{i,-j}=\mathbf{M}_i+\left[\frac{\pi(\mathbf{x}_j,\unknown)(1-\pi(\mathbf{x}_j,\unknown))}{1-\pi(\mathbf{x}_j,\unknown)(1-\pi(\mathbf{x}_j,\unknown))v_0(\mathbf{x}_j)}\right]\mathbf{M}_i\mathbf{f}(\mathbf{x}_j)\mathbf{f}(\mathbf{x}_j)'\mathbf{M}_i,\text{for}i=0,1,2.\)
+
+**Proof of** \(\Delta(\mathbf{x},\mathbf{x}_i)\) **in** (32)**.**
+
+_Proof._ Denote **_F_**<sup>∗</sup> as the updated model matrix for updated design **_X_**<sup>∗</sup>, and \(\mathbf{W}_i^*\) for _i_=0_,_1_,_2 as the updated weight matrices accordingly. Let
+
+\(\mathbf{G}_0=[\sqrt{\pi(\mathbf{x},\unknown)(1-\pi(\mathbf{x},\unknown)}\mathbf{f}(\mathbf{x}),i\sqrt{\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown)}\mathbf{f}(\mathbf{x}_i)],\)
+
+where \(i=\sqrt{-1}\).
+
+\(det(\mathbf{F}^{*^\prime}\mathbf{W}_0^*\mathbf{F}^*)=det\left(\sum_{j\neq i}\pi(\mathbf{x}_j,\unknown)(1-\pi(\mathbf{x}_j,\unknown))\mathbf{f}(\mathbf{x}_j)\mathbf{f}(\mathbf{x}_j)'\right.\)<br>
+\(\left.-\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))\mathbf{f}(\mathbf{x}_i)\mathbf{f}(\mathbf{x}_i)'+\pi(\mathbf{x},\unknown)(1-\pi(\mathbf{x},\unknown))\mathbf{f}(\mathbf{x})\mathbf{f}(\mathbf{x})'\right)\)<br>
+\(=det(\mathbf{F}'\mathbf{W}_0\mathbf{F}+\mathbf{G}_0\mathbf{G}'_0)\)<br>
+\(=det(\mathbf{F}'\mathbf{W}_0\mathbf{F})det\left(\mathbf{I}_2+\mathbf{G}'_0\mathbf{M}_0\mathbf{G}_0\right).\)
+
+It can be computed that
+
+\(det\left(\mathbf{I}_2+\mathbf{G}'_0\mathbf{M}_0\mathbf{G}_0\right)=\Delta_0(\mathbf{x},\mathbf{x}_i),\)
+
+where \(\Delta_0(\mathbf{x},\mathbf{x}_i)\) is
+
+\(\Delta_0(\mathbf{x},\mathbf{x}_i)=\left[1+\pi(\mathbf{x},\unknown)(1-\pi(\mathbf{x},\unknown))v_0(\mathbf{x})\right]\left[1-\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))v_0(\mathbf{x}_i)\right]\)<br>
+\(+\pi(\mathbf{x},\unknown)(1-\pi(\mathbf{x},\unknown))\pi(\mathbf{x}_i,\unknown)(1-\pi(\mathbf{x}_i,\unknown))v_0(\mathbf{x},\mathbf{x}_i)^2.\)
+
+Similarly, define
+
+\(\mathbf{G}_1=[\sqrt{\pi(\mathbf{x},\eta)}\mathbf{f}(\mathbf{x}),i\sqrt{\pi(\mathbf{x}_i,\eta)}\mathbf{f}(\mathbf{x}_i)]\text{and}\)<br>
+\(\mathbf{G}_2=[\sqrt{(1-\pi(\mathbf{x},\unknown)}\mathbf{f}(\mathbf{x}),i\sqrt{(1-\pi(\mathbf{x}_i,\unknown)}\mathbf{f}(\mathbf{x}_i)].\)
+
+Following a similar derivation,
+
+\(det(\mathbf{F}^{*^\prime}\mathbf{W}_1^*\mathbf{F}^*+\rho\mathbf{R})=det(\mathbf{F}'\mathbf{W}_1\mathbf{F}+\rho\mathbf{R})\Delta_1(\mathbf{x},\mathbf{x}_i),\)<br>
+\(det(\mathbf{F}^{*^\prime}\mathbf{W}_2^*\mathbf{F}^*+\rho\mathbf{R})=det(\mathbf{F}'\mathbf{W}_2\mathbf{F}+\rho\mathbf{R})\Delta_2(\mathbf{x},\mathbf{x}_i),\)
+
+where \(\Delta_1(\mathbf{x},\mathbf{x}_i)\) and \(\Delta_2(\mathbf{x},\mathbf{x}_i)\) are
+
+\(\Delta_1(\mathbf{x},\mathbf{x}_i)=\left[1+\pi(\mathbf{x},\unknown)v_1(\mathbf{x})\right]\left[1-\pi(\mathbf{x}_i,\unknown)v_1(\mathbf{x}_i)\right]+\pi(\mathbf{x},\unknown)\pi(\mathbf{x}_i,\unknown)v_1(\mathbf{x},\mathbf{x}_i)^2,\)<br>
+\(\Delta_2(\mathbf{x},\mathbf{x}_i)=\left[1+(1-\pi(\mathbf{x},\unknown))v_2(\mathbf{x})\right]\left[1-(1-\pi(\mathbf{x}_i,\unknown))v_2(\mathbf{x}_i)\right]\)<br>
+\(+(1-\pi(\mathbf{x},\unknown))(1-\pi(\mathbf{x}_i,\unknown))v_2(\mathbf{x},\mathbf{x}_i)^2.\)
+
+Thus \(\Delta(\mathbf{x},\mathbf{x}_i)\) is computed as in (32).
+
+29

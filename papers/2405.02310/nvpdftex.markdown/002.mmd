@@ -1,0 +1,23 @@
+sea level has risen by 21 centimeters [4], and the predicted average increase in ocean levels is 2.3 meters for every one degree Celsius increase in average temperature [5]. The result, as noted by [3], is an inevitable rise in sea levels in the range of 5-11 meters over the next centuries. The bleakest scenarios assume a more than 10-meter rise in global average ocean levels by the year 2500 [6, 7]. More cautious scenarios described in [8, 9, 10] predict a 1-2 meter rise in average ocean levels by 2100. A recent paper [28] shows that the West Antarctic Ice Sheet encountered rapid melting 8000 years ago, which could cause an increase of the average ocean level up to 4 meters in 200 years.
+
+We focus on a hypothetical scenario where we assume that the Northern Sea and Atlantic Ocean levels rise by 6 meters and the Northern and Baltic Seas are protected by the NEED. This is the starting point of our consideration. At this moment, we assume a massive dam break. There may be several potential causes of such a scenario, including natural causes like an earthquake or asteroid strike, as well as material fatigue or design flaws. Another theoretically possible scenario is a terrorist attack against the dam.
+
+To perform our simulation, we employ the following tools:
+
+• A computational mesh is generated using a novel composition graph grammar model described in Section 2. The topography of the Earth and the seabed is based on the Global Multi-Resolution Topography Data Synthesis database [25].
+
+• A simulation that employs the wave equations summarized in Section 3 discretized in space using finite element method over the entire Earth mesh.
+
+• A time integration scheme which employs a high-order generalized \(\alpha\) method described in Section 4.
+
+The simulation of the NEED dam break using all the above tools is summarized in Section 5. In Section 6 we also discuss the parallel scalability of our implementation. The paper is concluded in Section 7.
+
+## 2 The first building block, a simple composition graph grammar model for breaking triangular elements in the mesh without generation of hanging nodes
+
+The first building block for our simulator is the composition graph grammar model. It models Rivara’s algorithm [20, 21] for breaking triangular elements in a way that does not generate hanging nodes. All the triangles of the mesh are represented by the composition graph grammar [13]. The way we break the triangular elements is described by some rules that transform the composition graph. These rules are defined following the idea of the composition graph grammar proposed by Ewa Grabska [14, 15]. The formal definition of the composition graph grammar can be found in [13].
+
+The Rivara longest-edge refinement algorithm is summarized in Figure 2. The main assumption of the Rivara algorithm is that we can only break the longest edges of elements. This prevents the creation of elongated elements that may cause numerical problems. We start with four triangular finite element meshes. We want to break the first triangle; see panel (a) in Figure 2. We mark its longest edge by the red dot; see panel (a) in Figure 2. The general condition says that _we can break the marked edge only if two neighboring triangles share it, and for both triangles, this edge is the longest. Another option is when this edge is located on the boundary._ This is not the case here since the second element has another longest edge. Thus, we mark the other longest edge of the second element, which we denote again by the red dot, see panel (a) in Figure 2. This procedure is repeated; see panel (b) in Figure 2 until we end up with the edge located on the side of the domain. This time it can be broken. We break the last element; see panel (b) in Figure 2. After this operation, the previous red dot is located on the edge that fulfills the breaking condition; see panel (c) in Figure 2. We can break this edge and the two adjacent elements; see panel (c) in Figure 2. The same happens to the second edge denoted by the red dot in panel (c) in Figure 2. We can break this edge. Finally, the first edge denoted by the red dot also fulfills the breaking condition; see panel (c) in Figure 2. We can break the two adjacent elements, including the first element that was our original target, see panel (c) in Figure 2.
+
+The composition graph grammars have been successfully used to model mesh refinements with triangular or rectangular elements [16, 17, 18, 19]. The definition of the Rivara algorithm by another kind of trans
+
+2

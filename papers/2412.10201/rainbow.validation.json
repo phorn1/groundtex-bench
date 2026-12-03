@@ -1,0 +1,166 @@
+{
+  "markdown": "out/papers/2412.10201/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 11,
+    "spurious_content": 0,
+    "wrong_text": 2,
+    "wrong_structure": 2,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The citation [15, 17] after 'It is known' in the first paragraph is missing from the extraction, which has a stray line break there instead."
+        }
+      ],
+      "analysis": "The extraction matches the page in order and content, with one omission. The page reads 'It is known [15, 17] that every expansive homeomorphism...', but the extraction reads 'It is known that every expansive homeomorphism...' and drops the citation [15, 17]. The title, authors, date, abstract, formula (1) and remaining text are faithful. The missing '1' in the 'Introduction' heading number is minor. Inline math is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference number is dropped in 'In Theorem  we show that f is nonstandard expansive...'. The page reads 'Theorem 4.1'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and content. The formulas, theorem, paragraphs, section heading and the V_n definitions all match the page. One discrepancy: the page says 'In Theorem 4.1 we show that f is nonstandard expansive...', but the extraction reads 'In Theorem  we show', so the reference number 4.1 is missing.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The proposition label and citation are missing. The page has 'Proposition 2.2 ([11, Theorem 1.9.2]).' and the extraction has only 'Proposition'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section number '3' is missing from the heading 'Applications of Nonstandard Analysis'."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers the body text and the three displayed formulas. There are two discrepancies. The proposition heading is cut off: the page reads 'Proposition 2.2 ([11, Theorem 1.9.2]).' but the extraction has only 'Proposition' followed by a line break. The section heading is also missing its number: the page shows '3 Applications of Nonstandard Analysis' and the extraction has '## Applications of Nonstandard Analysis'. The extraction also adds heavy LaTeX wrappers around the star notation, but these render the same as the page, so I don't count them.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. It covers Proposition 3.1 and its proof, the transitional sentence, Lemma 3.2 and its proof, and the final paragraph that ends mid-sentence with 'The following result'. The text, formulas and order all match the page. The star-notation macros are clumsy LaTeX, but they render as the page's left superscript stars. The page number is omitted, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference number is missing in 'by Theorem  there exist x', y' ∈ X'. The page reads 'by Theorem 2.1'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The reference number is missing in 'by Lemma , we can conclude'. The page reads 'by Lemma 3.2'."
+        }
+      ],
+      "analysis": "The extraction follows the page's text and reading order, including the formula φ, Remark 3.3, Theorem 3.4 and the proof. The figure is represented only by its caption, which is acceptable. Two cross-reference numbers visible on the page are missing: 'Theorem 2.1' appears as 'Theorem ' and 'Lemma 3.2' appears as 'Lemma '. The remaining differences are notational and acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Theorem 4.1's list items are merged into one run of text. The markers \"1)\" and \"3)\" are missing, and \"2)\" survives only as a fragment. The three statements are not marked up as a list."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference \"Figure 2\" is truncated to \"See Figure .\" in the extraction, so the number is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading is \"Nonstandard expansivity\" without its number \"4\"."
+        }
+      ],
+      "analysis": "The extraction matches the page text and its reading order. The section heading appears as a heading and the remark, definition, theorem and proof are all present. The theorem's list items are run together in the extraction. Item markers \"1)\" and \"3)\" are lost, and \"2)\" is only partly kept. The items are not marked up as a list. The \"Figure 2\" reference is cut to \"Figure \", with the number missing. The section number \"4\" is also missing from the heading. The LaTeX for the star notation is odd but renders acceptably.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The relations \"(fn)∗(fm(x))∼fn(x′), (fn)∗(fm(y))∼fn(y′)\" are plain text with the superscripts, star prefix and tilde relation lost. The result is garbled text and is inconsistent with the LaTeX used elsewhere."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The example number is missing. The page reads \"Example 4.2.\" and the extraction has only \"Example\"."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The commutative diagram (Σ^Z →σ Σ^Z, it arrows, I →T I) is output as disconnected LaTeX fragments containing \\ignorespaces. It is not a valid diagram, and the arrows and structure are lost."
+        }
+      ],
+      "analysis": "The figure caption, the \"The following subshift...\" paragraph, the definitions of T and x_k, and the itinerary sentence all match the page. Three problems remain. In the first paragraph, the two relations \"*(f^n)(f^m(x)) ~ f^n(x')\" and \"*(f^n)(f^m(y)) ~ f^n(y')\" are plain text with the superscripts, stars and tildes lost. The \"Example 4.2.\" label is cut to \"Example\", so the number is missing. The commutative diagram (Σ^Z, σ, it, I, T) is rendered as a string of garbled \\ignorespaces macros instead of a diagram or placeholder. The end-of-proof square is omitted, which is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The proof of Theorem 5.1 begins \"By [8] Theorem 2.2 we know...\". The extraction drops the citation and leaves only a stray '*' with blank lines."
+        },
+        {
+          "kind": "missing_content",
+          "description": "\"by Proposition 3.1\" is extracted as \"by Proposition ,\", so the reference number 3.1 is missing."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, definitions, theorem and proof, and its reading order is correct. It has two defects. In the proof of Theorem 5.1, the citation \"[8] Theorem 2.2\" is reduced to a stray '*' with the reference lost. \"By Proposition 3.1\" loses its number and reads \"by Proposition ,\". The many '*f' (nonstandard) notations are rendered with odd macros but are still recognizable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Reference number dropped: the page reads 'by Lemma 6.2', but the extraction has 'by Lemma ,' with no number."
+        }
+      ],
+      "analysis": "The extraction matches the page's text, formulas and reading order. The stars are encoded as raw LaTeX macros, which is acceptable notation. The mathematical content matches throughout: the lemma ending, the proof, Theorems 6.3 and 6.4 and their proofs. The only small difference is that the 'Lemma 6.2' reference appears as 'Lemma ' with the number dropped. That is a minor omission, so I report it as low-severity missing content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "The extraction matches the page text and formulas in order. These are the opening formula, the WLOG paragraph, the figure caption, the m' paragraph, the bi-Lipschitz formula and the transfer formula. The star notation is written in odd LaTeX, but it renders correctly. The page number is omitted, which is acceptable. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "The extraction matches the page. The figure caption, the displayed inequalities, the log derivation, the final bound on N, the text about h, the proof of Theorem 1.1 and both references are all present and in reading order. The star notation is written with an odd \\raisebox construct, but it renders as the star in the original. The figure's internal labels and the end-of-proof squares are omitted, and both omissions are optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 11,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

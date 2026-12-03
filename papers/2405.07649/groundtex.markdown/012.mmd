@@ -1,0 +1,27 @@
+Using $\ref{eq:13} \ $ in $\ \ref{eq:11}$:
+
+$$\begin{aligned}\sum_{P2 \cup P3 \cup P4} u_{1i} & = \sum_{P2 \cup P3 \cup P4} u_{2i} \frac{c_1}{c_2} \\\end{aligned}$$
+
+Separating the terms, we get:
+
+$$\begin{aligned}\implies\sum_{P2 \cup P4} u_{1i} + \sum_{P3} u_{1i} & = \sum_{P2 \cup P4} u_{2i}\frac{c_1}{c_2} + \sum_{P3} u_{2i} \frac{c_1}{c_2} \\\end{aligned}$$
+
+Using result 3. from lemma $\ref{lem:3}$, we get:
+
+$$\begin{aligned}\sum_{P2 \cup P4} u_{1i} & = \sum_{P2 \cup P4} u_{2i} \frac{c_1}{c_2}\end{aligned}$$
+
+On simplifying, we have the result:
+
+$$\begin{aligned} \frac{\sum_{P2 \cup P4} u_{1i}}{\sum_{P2 \cup P4} u_{2i}} & = \frac{c_1}{c_2} \end{aligned}$$
+
+Thus, the number of row indices for which the index doesn’t belong to $S_{1j}$ but belongs to $S_{2j}$ is equal to the number of row indices for which the index belongs to $S_{1j}$ but doesn’t belong to $S_{2j}$. What does the index not belonging to $S_{1j}$ but belonging to $S_{2j}$ mean? It means that the corresponding entry in the $\mathbf{X_1}$ matrix is non-zero for the column under consideration (i.e., it is 1) whilst the corresponding entries in the $\mathbf{X_2}$ matrix are zero. Similarly, the index belonging to $S_{1j}$ but not belonging to $S_{2j}$ means that the corresponding entry in the $\mathbf{X_2}$ matrix is non-zero for the column under consideration (i.e., it is 1) whilst the corresponding entries in the $\mathbf{X_1}$ matrix are zero. Thus, the number of non-zero entries are the same in both matrices $\mathbf{X_1}$ and $\mathbf{X_2}$ for a given column (since the rest of the entries are either both 1 or both 0). Thus, the two matrices are only different due to permutation. Now, we consider multiple columns. We know that every column of $\mathbf{X}$ has a permutation of 0’s and 1’s corresponding to the ground truth $\mathbf{u}$ vector. The corresponding column vector in $\mathbf{Y}$ is different for different columns. However, the ground truth $\mathbf{u}$ vector remains the same throughout. Thus, the $\mathbf{u}$ vector generated from one of the permutations will certainly match that generated in the previous columns. An error is caused when the same ”incorrect” $\mathbf{u}$ vector is generated for every column. Consider Equation $\ref{eq:3}$. Say we know the ground truth $\mathbf{u}$ vector. From $\ref{eq:3} \ $, we have:
+
+$$\begin{aligned}(c_2-c_{s2})^2 - (c_1-c_{s1})^2 & = \frac{\lvert P_2 \rvert+ \lvert P_4 \rvert}{4}- \sum_{P_2}\left(c_1-c_{s1}\right)u_{1i} + \sum_{P_4}\left(c_1-c_{s1}\right)u_{1i}\end{aligned}$$
+
+Thus,
+
+$$\begin{aligned} (c_2-c_{s2}) & = \pm\sqrt{(c_1-c_{s1})^2+(c_1-c_{s1})\left(\sum_{P_4}u_{1i} - \sum_{P_2}u_{1i}\right)+\frac{\lvert P_2 \rvert+ \lvert P_4 \rvert}{4}} \end{aligned}$$
+
+For this value to always be defined, the term inside the square root must always be non-negative. Thus,
+
+$$\begin{aligned}(c_1-c_{s1})^2+(c_1-c_{s1})\left(\sum_{P_4}u_{1i} - \sum_{P_2}u_{1i}\right)+\frac{\lvert P_2 \rvert+ \lvert P_4 \rvert}{4} \geq0 \ \forall\mathbf{u_1}\end{aligned}$$

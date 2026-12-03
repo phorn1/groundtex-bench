@@ -1,0 +1,31 @@
+[project]
+name = "groundtex-bench"
+version = "0.1.0"
+description = "Cross-pipeline benchmark for LaTeX ground-truth extraction quality"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.115.1",
+    "pillow>=11.0.0",
+    "playa-pdf>=1.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.1.0",
+    "ruff>=0.15.20",
+]
+
+[tool.mypy]
+files = [
+    "sample_papers.py",
+    "harvest_intersection.py",
+    "run_pipelines.py",
+    "judge.py",
+    "validation_reports.py",
+    "summarize_validations.py",
+]
+check_untyped_defs = true
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]

@@ -1,0 +1,350 @@
+{
+  "markdown": "out/papers/2311.00122/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 6,
+    "spurious_content": 2,
+    "wrong_text": 28,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "The title, author, affiliation, abstract, Introduction heading and body text all match the page. The footnote text is complete and is placed near the title it belongs to, which is acceptable. The abstract's line-break hyphens (Ex-amples, math-ematically, in-ferential) are correctly joined. The extraction truncates the quote at 'data,' exactly where the page ends. The title's footnote marker is an asterisk on the page but appears as '1' in the extraction. This is a trivial difference. I found no other discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Italic markup is broken at the start of the page. The opening fragment, italic on the page through 'format', has no opening marker, and a stray underscore appears in 'format_[16].'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Königsberg' is rendered as 'Konigsberg', dropping the umlaut, in the heading and in the body text."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The subsection heading is missing its number '2.1'."
+        }
+      ],
+      "analysis": "The body text matches the page and the reading order is correct. There are three discrepancies. (1) The page italicizes the opening fragment through 'format', but the extraction has no opening italic marker and leaves a stray closing underscore in 'format_[16].'. (2) The extraction writes 'Konigsberg' without the umlaut in the section heading and in the body text, where the page shows 'Königsberg'. (3) The subsection heading drops its '2.1' number, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The em dashes in 'cliques—groups with dense interconnections—and' are rendered as double hyphens '--'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers 2.2 and 2.3 are missing from the headings 'Sociograms' and 'Spectral Graph Theory'."
+        }
+      ],
+      "analysis": "The page text matches the extraction almost word for word. Differences: the headings are numbered 2.2 and 2.3 on the page, but the extraction omits the numbers. The page shows an em dash in 'cliques—groups ... interconnections—and', and the extraction has 'cliques--groups', a double hyphen. The remaining text, math and reading order are faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation reads [22, 108] in the extraction, but the page shows [21, 108]."
+        }
+      ],
+      "analysis": "The extraction matches the page in structure, order, and nearly all text. One difference is in the citation: the page reads [21, 108], and the extraction reads [22, 108]. The formulas, headings, and the rest of the paragraphs match. The missing period after [110, 94] is present on the page as well, so it is not an extraction error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "Section heading \"2.4 Random graphs\" lost its number \"2.4\" and is marked as a lower-level heading (###) than the numbered 2.3.3 subsection, which is inconsistent."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Diacritics are lost in names: \"Erdos-Renyi\", \"Erdos\", \"Renyi\", \"Alfred\" appear where the page has \"Erdős–Rényi\", \"Erdős\", \"Rényi\" and \"Alfréd\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The final bullet is missing its closing period after \"log(n)\"."
+        }
+      ],
+      "analysis": "The extraction matches the page text and order. Differences: the heading \"2.4 Random graphs\" is rendered as an unnumbered \"###\" heading, so the number 2.4 is missing. Diacritics are dropped in \"Erdős–Rényi\", \"Erdos\", \"Alfréd Rényi\" (written as \"Erdos-Renyi\", \"Alfred Renyi\"). The final bullet ends with \"log(n)\" and is missing the closing period. Math is otherwise fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation number changed: the page shows [113, 85, 7, 14] but the extraction has [113, 87, 7, 14]."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray '.' appears at the start of the extraction and is not on the page."
+        }
+      ],
+      "analysis": "The extraction matches the page in structure and reading order. The one difference is a citation: the page reads [113, 85, 7, 14], but the extraction has [113, 87, 7, 14]. The leading '.' is a stray character, but it is minor. The bold lead-in 'The small-world property:' and the italics are correct. The formulas are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers are altered: scientific collaboration is cited as [87] but the page shows [85]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Community detection citation reads [85, 11, 119] but the page shows [87, 10, 119]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The 'e.g.' citation for assortative community structure reads [e.g., 85] but the page shows [e.g., 87]."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with a heading 'Statistical models and parameter estimation' and the sentence start 'Starting from the classical Erdos-Renyi (ER)'. Neither appears on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The accents in 'Erdős-Rényi' are lost and the name is written 'Erdos-Renyi'."
+        }
+      ],
+      "analysis": "The body text matches the page except for several citation numbers, lost diacritics, and an extra heading at the end. The page reads: small-world sentence cites [8], [85], [41]; community detection cites [87, 10, 119]; CP structure cites 'e.g., 87'. The extraction instead has [87] for scientific collaboration, [85, 11, 119] for community detection, and 'e.g., 85' for the CP comparison. 'Erdős-Rényi' is rendered 'Erdos-Renyi', dropping the accents. The extraction ends with a heading 'Statistical models and parameter estimation' and the start of a sentence, neither of which appears on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Section heading '3.1 Statistical models and parameter estimation' is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The start of the intro sentence 'Starting from the classical Erdős-Rényi (ER)' is missing, so the extraction begins mid-sentence at 'model, where'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption is placed at the end of the extraction. On the page the figure and caption are at the top, before the heading and text."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Chung-Lu degree-parameter citation is [21] in the extraction but [22] on the page."
+        }
+      ],
+      "analysis": "The extraction omits the section heading '3.1 Statistical models and parameter estimation' and the start of the first sentence ('Starting from the classical Erdős-Rényi (ER)'). It begins mid-sentence at 'model, where'. The Figure 1 caption appears at the end, but on the page the figure and caption are at the top, before the heading. The Chung-Lu citation reads [21] in the extraction but [22] on the page. The rest of the text and formulas match.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The DCBM probability formula is wrong. The page shows θ_i ω_{c_i c_j} θ_j, one ω with subscript c_i c_j. The extraction gives ω_{c_i} ω_{c_j}, which splits it into a product of two ω terms."
+        }
+      ],
+      "analysis": "The extraction matches the page in order and content, with one exception. In the DCBM bullet, the page shows P(i,j) = θ_i ω_{c_i c_j} θ_j, a single ω with a double subscript. The extraction writes θ_iω_{c_i}ω_{c_j}θ_j, which has two separate ω factors. The ASE, LSM and PABM text and formulas, the ERGM and graphon paragraph, and the citations all match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation list in the first paragraph reads [94, 66, 97]. The page shows [94, 67, 97].",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation reads [11, 4, 125, 98]. The page shows [10, 4, 125, 98].",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "BASC is attributed to [65]. The page shows [66].",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "MedSC is described as \"proposed in [66]\". The page shows [67].",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text reads \"[66] and [75] considered two somewhat different...\". The page shows [67] and [75].",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading omits the section number \"3.2\" shown on the page.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction follows the page's structure and reading order, and the formula is correct. The page's odd \"an ×K matrix\" is reproduced as it appears. Several citation numbers differ from the page. The section number \"3.2\" is missing from the heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation numbers are wrong. The page shows [67, 66], but the extraction gives [66, 65]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section number \"3.3\" is missing from the heading \"Hypothesis testing\"."
+        }
+      ],
+      "analysis": "The extraction matches the page almost everywhere. One citation differs. The page reads \"[67, 66]\" after \"Med-SC is consistent under the DCBM\", and the extraction has \"[66, 65]\". The section heading is \"3.3 Hypothesis testing\", and the extraction drops the number, which is a minor omission. All other text and formulas agree.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The heading number '3.4' is missing. The page shows '3.4 Model selection' and the extraction has only 'Model selection'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "'Erdös-Renýi' is rendered as 'Erdos-Renyi', so the diacritics shown on the page are lost.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text, equations (1) and (2), the scaled-matrix formula and the citations all match the page, and the reading order is correct. There are two small discrepancies. The section heading on the page is '3.4 Model selection', but the extraction gives '### Model selection' without the number. The page also spells the name 'Erdös-Renyi' with diacritics, and the extraction has 'Erdos-Renyi'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation number wrong: page shows \"Lei [65]\", extraction has \"Lei [67]\".",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citation number wrong: page shows \"Bickel and Sarkar [11]\", extraction has \"[10]\".",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The heading's section number \"3.5\" is missing from \"Network monitoring and change detection\".",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text matches the page except for two citation numbers and the heading number. The page says Lei [65], but the extraction says [67]. The page says Bickel and Sarkar [11], but the extraction says [10]. The page heading is \"3.5 Network monitoring and change detection\". The extraction drops the \"3.5\" section number. Reading order and the remaining content are correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation order is altered. The page reads [115, 116, 123, 124, 56], but the extraction has [115, 116, 124, 123, 56]."
+        }
+      ],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches almost everywhere, including the odd stray fragment 'which are used for network monitoring.' and the stray opening quote before 'network change point', which both appear on the page. The heading, the italics and the final paragraph are also correct. The one discrepancy is a citation list. The page reads '[115, 116, 123, 124, 56]', but the extraction has '[115, 116, 124, 123, 56]', with 123 and 124 swapped.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The section heading number '4.1' is missing from the heading 'Scalable network inference'.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body text, citations, math and table values match the page. The heading on the page is numbered '4.1 Scalable network inference', but the extraction gives only 'Scalable network inference' and drops the number. The table is at the top of the page and the extraction puts it at the end. That is acceptable for a float, so I did not report it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The section heading number '4.2' is omitted. The page shows '4.2 Hypothesis testing for network phenomena', but the extraction has only 'Hypothesis testing for network phenomena'."
+        }
+      ],
+      "analysis": "The body text matches the page: the matrix partition paragraph, the community-detection example (10!, 20 subnetworks, m=50,000), the related-work paragraph (SONNET, [83], [19]) and the future-research paragraph. Math is rendered correctly and the order is correct. The one discrepancy is the section heading. The page shows '4.2 Hypothesis testing for network phenomena', but the extraction gives only 'Hypothesis testing for network phenomena' and drops the section number. The page number and the final partial sentence are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The diacritics are dropped from the name: 'Erdos-Renyi' appears where the page has 'Erdős-Rényi'."
+        }
+      ],
+      "analysis": "The body text matches the page closely. The paragraph that continues from the previous page, the clique discussion, the math expression 2 log_{1/p}(n), the citations, the 10000 networks, 0.8, 0.1 and 87% figures, and the closing sentence all appear. The figure caption is included. The figure sits at the top of the page but its caption comes last in the extraction, which is acceptable for a float. The one discrepancy is that the extraction writes 'Erdos-Renyi', while the page has 'Erdős-Rényi' with diacritics.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches the page, including the citations, the formula for sigma, the italicized terms, and the heading '5 Discussion'. Nothing is missing, added, or out of order. The page number is optional and was omitted.",
+      "status": "judged"
+    },
+    {
+      "page_no": 19,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 20,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 21,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 22,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 23,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 24,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 25,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 25,
+    "extracted": 18,
+    "not_extracted": 7
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 16,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

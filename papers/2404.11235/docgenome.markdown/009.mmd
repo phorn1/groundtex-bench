@@ -1,0 +1,56 @@
+
+First, since $(\pi_{\alpha_1},\Sigma_{\alpha_1}),\dots,(\pi_{r_{\alpha}},\Sigma_{r_{\alpha}})$ are independent for given regime vector $\bar{s}_t$ and initial information $\mathcal{F}_0$, observe that conditional density functions of the random vectors $y$ and $\pi_{\hat{s}}$ and random matrix $\Sigma_{\hat{s}}$ are given by
+
+
+\begin{eqnarray}\label{08048}
+&&f(\bar{y}_t|\pi_{\alpha},\Sigma_{\alpha},\bar{s}_t,\mathcal{F}_0)=\frac{1}{(2\pi)^{nt/2}}\prod_{k=1}^{r_{\alpha}}|\Sigma_{\alpha_k}|^{-q_{t,\alpha_k}/2}\\
+&&\times\exp\bigg\{-\frac{1}{2}\sum_{k=1}^{r_{\alpha}}\Big(y_{t,\alpha_k}-\big((\mathsf{Y}_{t,\alpha_k}^\circ)'\otimes I_{n}\big)\pi_{\alpha_k}\Big)'\big(I_{q_{t,\alpha_k}}\otimes \Sigma_{\alpha_k}^{-1}\big)\Big(y_{t,\alpha_k}-\big((\mathsf{Y}_{t,\alpha_k}^\circ)'\otimes I_{n}\big)\pi_{\alpha_k}\Big)\bigg\},\nonumber
+\end{eqnarray}
+
+\begin{eqnarray}\label{08049}
+f(\pi_{\alpha}|\Sigma_{\alpha},\bar{s}_t,\mathcal{F}_0)&=&\frac{1}{(2\pi)^{nr_{\alpha}d/2}\prod_{k=1}^{r_\alpha}|\Lambda_{0,\alpha_k}|^{n/2}}\prod_{k=1}^{r_{\alpha}}|\Sigma_{\alpha_k}|^{-d/2}\\
+&\times&\exp\bigg\{-\frac{1}{2}\sum_{k=1}^{r_{\alpha}}\big(\pi_{\alpha_k}-\pi_{0,\alpha_k}\big)'\big(\Lambda_{0,\alpha_k}^{-1}\otimes \Sigma_{\alpha_k}^{-1}\big)\big(\pi_{\alpha_k}-\pi_{0,\alpha_k}\big)\bigg\},\nonumber
+\end{eqnarray}
+
+
+and
+
+
+\begin{equation}\label{08050}
+f(\Sigma_{\alpha}|\bar{s}_t,\mathcal{F}_0)=\prod_{k=1}^{r_{\alpha}}\frac{|V_{0,\alpha_k}|^{\nu_{0,\alpha_k}/2}}{\Gamma_{n}(\nu_{0,\alpha_k}/2)2^{n\nu_{0,\alpha_k}/2}}|\Sigma_{\alpha_k}|^{-(\nu_{0,\alpha_k}+n+1)/2}\exp\bigg\{-\frac{1}{2}\text{tr}\Big(V_{0,\alpha_k}\Sigma_{\alpha_k}^{-1}\Big)\bigg\},
+\end{equation}
+
+ 
+respectively. Consequently, by the completing square method, a joint conditional density function of the random vectors $y$ and $\pi_{\hat{s}}$ is
+
+
+\begin{eqnarray}\label{08051}
+&&f(\bar{y}_t,\pi_{\alpha}|\Sigma_{\alpha},\bar{s}_t,\mathcal{F}_0)\nonumber\\
+&&= c_1\prod_{k=1}^{r_{\alpha}}|\Sigma_{\alpha_k}|^{-(q_{t,\alpha_k}+d)/2}\exp\bigg\{-\frac{1}{2}\sum_{k=1}^{r_{\alpha}}\Big(\pi_{\alpha_k}-A_{\alpha_k}b_{\alpha_k}\Big)'A_{\alpha_k}^{-1}\Big(\pi_{\alpha_k}-A_{\alpha_k}b_{\alpha_k}\Big)\bigg\}\\
+&&\times\exp\bigg\{-\frac{1}{2}\sum_{k=1}^{r_{\alpha}}\Big(y_{t,\alpha_k}'\big(I_{q_{t,\alpha_k}}\otimes \Sigma_{\alpha_k}^{-1}\big)y_{t,\alpha_k}+\pi_{0,\alpha_k}'\big(\Lambda_{0,\alpha_k}^{-1}\otimes \Sigma_{\alpha_k}^{-1}\big)\pi_{0,\alpha_k}-b_{\alpha_k}'A_{\alpha_k}b_{\alpha_k}\Big)\bigg\},\nonumber
+\end{eqnarray}
+
+
+where normalizing coefficient equals
+
+
+\begin{equation}\label{08052}
+c_1:=\frac{1}{(2\pi)^{n(t+r_{\alpha}d)/2}\prod_{k=1}^{r_{\alpha}}|\Lambda_{0,\alpha_k}|^{n/2}}.
+\end{equation}
+
+
+If we integrate from the above joint density function with respect to the vector $\pi_{\alpha}$, then an integral, corresponding to the first exponential is proportional to $\prod_{k=1}^{r_{\alpha}}|A_{\alpha_k}|^{1/2}=\prod_{k=1}^{r_{\alpha}}|(\mathsf{Y}_{t,\alpha_k}\mathsf{Y}_{t,\alpha_k}'+\Lambda_{0,\alpha_k}^{-1})|^{-n/2} |\Sigma_{\alpha_k}|^{d/2}$. Therefore, we have that
+
+
+\begin{eqnarray}\label{08053}
+&&f(\bar{y}_t|\Sigma_{\alpha},\bar{s}_t,\mathcal{F}_0)= c_2\prod_{k=1}^{r_{\alpha}}|\Sigma_{\alpha_k}|^{-q_{t,\alpha_k}/2}\nonumber\\
+&&\times\exp\bigg\{-\frac{1}{2}\sum_{k=1}^{r_{\alpha}}\Big(y_{t,\alpha_k}'\big(I_{q_{t,\alpha_k}}\otimes \Sigma_{\alpha_k}^{-1}\big)y_{t,\alpha_k}+\pi_{0,\alpha_k}'\big(\Lambda_{0,\alpha_k}^{-1}\otimes \Sigma_{\alpha_k}^{-1}\big)\pi_{0,\alpha_k}-b_{\alpha_k}'A_{\alpha_k}b_{\alpha_k}\Big)\bigg\},
+\end{eqnarray}
+
+
+where the normalizing coefficient equals
+
+
+\begin{equation}\label{08054}
+c_2:=\frac{1}{(2\pi)^{nt/2}\prod_{k=1}^{r_{\alpha}}|\Lambda_{0,\alpha_k}|^{n/2}|\Lambda_{0,\alpha_k|t}|^{n/2}}.
+\end{equation}

@@ -1,0 +1,48 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+
+	Assume that Eq. \eqref{Equ:Lma32-Implication} holds. Let $k\in\NN$ such that $\FF_q(u_1(\alpha),\dots,u_r(\alpha)) = \FF_{q^k}$. We claim that $k = m$. Note that, by construction, $\FF_{q^k}$ is a subfield of $\FF_{q^m}$. Therefore, we have $k \leqslant m$. For $\beta\in\FFA_q(n)$ the following equation holds:
+	
+
+\begin{align*}
+		\phi(\alpha,\beta)-\phi(\alpha^{q^k},\beta)
+		&= \sum_{s=1}^r\left(u_s(\alpha)-u_s(\alpha^{q^k})\right)v_s(\beta) \\
+		&= \sum_{s=1}^r\left(u_s(\alpha)-u_s(\alpha)^{q^k}\right)v_s(\beta)\\
+		&= 0,
+	\end{align*}
+
+
+    where we use that $u_s\in\FF_q[X]$ and $u_s(\alpha)\in\FF_{q^k}$.
+	From Eq. \eqref{Equ:Lma32-Implication} it follows that $\alpha = \alpha^{q^k}$. This implies $m\mid k$ because $\alpha\in\FFA_q(m)$. Together with $k\leqslant m$ we arrive at $k = m$.
+
+	To prove the converse, take $k\in\ZZ$ such that $\phi(\alpha,\beta) = \phi(\alpha^{q^k},\beta)$. Without loss of generality we may assume $k>0$. From \Cref{Lma:Coeff-Polys} it follows that
+	
+
+\[u_s(\alpha) = u_s(\alpha)^{q^k} \text{ for all } s = 1,\dots,r.\]
+
+
+	Therefore, $u_s(\alpha)\in\FF_{q^k}$ for all indices $s$. Now the assumption implies
+	
+
+\[ \FF_{q^m} = \FF_q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)) \subseteq \FF_{q^k}. \]
+
+
+	In particular, $\FF_{q^m}$ is a subfield of $\FF_{q^k}$, so $m\mid k$. Since $\alpha\in\FFA_q(m)$, we arrive at $\alpha = \alpha^{q^k}$.
+
+
+\begin{enumerate}
+		\item Notice that \Cref{Lma:Coeff-Polys,Lma:Main-Lemma} do not put any restriction on the degrees of the coefficient polynomials $u_s(X)$ and $v_s(Y)$ nor on the value of $\gcd(m,n)$. These lemmas both play an important role in the following sections where we impose different additional conditions.
+		\item The implication \eqref{Equ:Lma32-Implication} shows that the value of $\phi(\alpha,\beta)$ is different from $\phi(\alpha^{q^k},\beta)$ for $k = 1,\dots,m-1$. Indeed, applying \Cref{Lma:Main-Lemma} to $\alpha^q,\dots,\alpha^{q^{m-1}}$ and noticing that $u_s(\alpha)^{q^k}$ belongs to the same field extension as $u_s(\alpha)$ shows that the values
+		\[ \phi(\alpha,\beta),~\phi(\alpha^q,\beta),\dots,\phi(\alpha^{q^{m-1}},\beta) \]
+		are pairwise distinct.
+	\end{enumerate}
+
+
+With the help of \Cref{Lma:Main-Lemma}, we now show a characterization of conjugate cancellation on $\Gap_n\times\Gbp_m$ for a special kind of $\phi$-products. We assume that the degrees of the extension fields satisfy $\gcd(m,n) = 1$, and the partial degrees of $\phi$ satisfy $\deg_X(\phi) < m$ and $\deg_Y(\phi) < n$.
+
+This type of $\phi$-product is of particular importance, as for every choice of monic irreducible polynomials $f,g,h\in\FF_q[X]$ with $\deg(f) = m$, $\deg(g) = n$, and $\deg(h) = mn$, there exists a $\phi$-product satisfying $\deg_X(\phi) < m$, $\deg_Y(\phi) < n$ and conjugate cancellation on the roots of $f,g$ such that $f\diamond_\phi g = h$. Indeed, let $\alpha$ be a root of $f$ and $\beta$ be a root of $g$. It is easy to see that the elements $\alpha^i\beta^j$ for $0\leq i\leq m-1$ and $0\leq j\leq n-1$ form a basis of $\FF_{q^{mn}}$ over $\FF_q$. Letting $\gamma$ be a root of $h$, there is a unique representation $\gamma = \sum_{ij}c_{ij}\alpha^i\beta^j$ with $c_{ij}\in\FF_q$. Define $\phi(X,Y) = \sum_{ij}c_{ij}X^iY^j$ for which $\phi(\alpha,\beta) = \gamma$ holds. Note that $\phi$ satisfies conjugate cancellation on $\alpha$ and $\beta$ by \Cref{Thm:General-Brawley-Carlitz}.

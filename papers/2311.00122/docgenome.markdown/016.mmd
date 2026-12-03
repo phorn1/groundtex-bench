@@ -1,0 +1,67 @@
+As another example, consider a large-scale network with a million nodes belonging to 10 communities (or latent groups), and suppose we are interested in estimating the community membership of each node by using spectral clustering.
+Suppose we partition this network into 20 subnetworks (each with $m=50,000$ nodes) and carry out spectral clustering on each subnetwork, in parallel.
+For each subnetwork, we have now estimated the community membership for the nodes in that subnetwork.
+However, this does not accomplish our goal of estimating the community membership of all nodes in the original network.
+This is because community detection has an intrinsic non-identifiability issue \cite{rohe2011spectral,senguptapabm} for community labels.
+The first community in subnetwork 1 could correspond to any of the $10$ communities in subnetwork 2, and similarly for the other subnetworks.
+This means that there are $10!$ possible combinations to aggregate the community memberships across the first two subnetworks, and there is no way to know which combination is correct.
+
+In related work, \cite{amini2013} developed a pseudo-likelihood approach to address the computational challenge of computing the likelihood under the SBM, and recently this strategy was improved by \cite{wang2021fast}.
+Two recent preprints \citep{wu2020distributed,zhang2022distributed} have also studied this problem under the blockmodel framework.
+A notable recent contribution is
+\cite{mukherjee2021two}, where the authors proposed two scalable methods for community detection based on a divide-and-conquer strategy.
+In particular, the methods proposed by \cite{mukherjee2021two} apply to a broad range of community detection methods and models.
+In \citep{chakrabarty2023sonnet}, the authors proposed another general-purpose subsampling based divide-and-conquer algorithm, SONNET, for community detection in large networks. The
+algorithm splits the original network into multiple subnetworks with a common
+overlap, and carries out detection algorithm for each subnetwork. The results
+from individual subnetworks are aggregated using a label matching method to
+get the final community labels.
+
+So far, work on scalable network inference has been mostly focused on community detection. 
+An important direction of future research is to develop scalable methods for other inference problems, such as parameter estimation, hypothesis testing, model selection, and network monitoring.
+Furthermore, most existing methods work on a specific model or method, which makes them less automatic for practitioners as they have to use different algorithms for each inference task/method/model.
+Developing generalizable techniques that can be used for various models and inference tasks is an important research direction.
+
+\subsection{Hypothesis testing for network phenomena}
+
+While some aspects of network data (e.g., community structure) have been extensively studied in the statistics literature, many other aspects, often of similar or greater relevance to network science, have received less attention from the statistics research community.
+In the absence of formal statistical frameworks, heuristic metrics are used in quantifying the strength of these properties. 
+     These metrics are often compared to simplistic benchmark models such as the homogeneous Erd{ő}s-R{é}nyi (ER) model.
+For example, a given network is deemed to exhibit small-world property or community structure if the metric exceeds benchmarks based on the ER model.
+This has led to an undesirable situation where existing methods have little consideration of the uncertainty and statistical significance of the metric being used.
+
+    Consider the anomalous clique detection problem, where
+we want to determine whether a given network contains an {anomalous} clique.
+A clique is a fully connected subgraph where all node pairs are connected (Fig. \ref{fig:clique_eg}).
+Note that cliques can form randomly, e.g., a network generated from the ER model contains a clique with $2 \log_{{1}/{p}}(n)$ nodes almost surely \citep{bollobas1976cliques}.
+The goal here is to detect \textit{anomalous} cliques that are very unlikely to appear randomly.
+ This is 
+a famously well-studied problem 
+under the homogeneous ER model
+\citep{alon1998finding,deshpande2015finding}.
+However, the existing methods are based on the premise that
+in order to determine whether a clique is anomalous, we only need to consider the size of the clique.
+While this premise is true for the ER model, it does not carry over to even the simplest inhomogeneous models.
+To illustrate this, 
+10000 networks were generated from a toy SBM (Fig. \ref{fig:clique_eg}, top left) with two communities (red and blue) of 25 nodes each,
+where intra-community edges and inter-community edges
+appear with a probability of 0.8 and 0.1, respectively.
+None of these graphs contained a  10-node ``mixed'' clique consisting of five red nodes and five blue nodes (Fig. \ref{fig:clique_eg}, top right), but 87\% of them contained at 
+     \begin{figure}
+\centering
+\centering
+	\includegraphics[height=0.15\textheight]{sbm.png}
+	\hspace{1ex}
+	\includegraphics[height=0.15\textheight]{clique3.jpeg}\\
+	\vspace{1ex}
+	\includegraphics[height=0.15\textheight]{clique2.jpeg}
+	\hspace{2ex}
+	\includegraphics[height=0.15\textheight]{clique1.jpeg}
+	\caption{SBM (top left) with two communities and 50 nodes. All cliques have 10 nodes, but the ``mixed'' clique (top right) is anomalous while the ``pure'' cliques (bottom) are very likely to appear randomly.
+ \label{fig:clique_eg}}
+\end{figure}
+ least one 10-node ``pure'' clique consisting entirely of red nodes or blue nodes (Fig. \ref{fig:clique_eg}, bottom).
+A 10-node mixed clique is, therefore, highly anomalous for this benchmark model, but a 10-node pure clique is not. 
+Even in this simple model, it is impossible to determine whether a clique is anomalous by only looking at its size.
+ Thus, the very premise of the existing methodology
+fails to generalize to statistical models beyond the ER model.

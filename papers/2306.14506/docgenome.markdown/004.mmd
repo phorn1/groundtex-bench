@@ -1,0 +1,45 @@
+\begin{enumerate}
+    \item If $\ES_\alpha(X)\le0$, then $\E_\probq\left(X\right)\ge0$ for every $\Q \in \cP_\alpha$. 
+    \item If $\ES_\alpha(X) > 0$, then $\E_\probq\left(X\right)<0$ for some $\Q \in \cP_\alpha$.
+\end{enumerate}
+
+. Let $X$ be a discrete random variable taking the values $x_1 < \cdots < x_N$ with probabilities $p_1, \ldots, p_N > 0$. For $\Q \in \cP_\alpha$ set $q_k :=  \Q(X = x_k)$ and note that $\sum_{k=1}^Nq_k=1$. Let $K=\min\{h\in\{1,\dots,N\} \,; \ \sum_{k =1}^h p_k \geq \alpha\}$. Then 
+
+
+\begin{align}
+\label{eq:pf:prop:key inequality:ES ineq}
+\ES_\alpha(X) = \frac{1}{\alpha} \left(\sum_{k =1}^{K-1} -x_k p_k - x_K \bigg(\alpha - \sum_{k=1}^{K-1} p_k \bigg)\right)=  \sum_{k =1}^{K-1} (x_K - x_k) \frac{p_k}{\alpha} - x_K,
+\end{align}
+
+\begin{align}
+\label{eq:pf:prop:key inequality:EQ eq}
+\E_\probq(X) = \sum_{k=1}^Nx_kq_k = 
+\sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K + \sum_{k =K+1}^N (x_k - x_K) q_k.
+\end{align}
+
+(a) Suppose that $\ES_\alpha(X)\le0$ and take $\Q \in \cP_\alpha$. As $x_K-x_k>0$ and $q_k \leq \frac{p_k}{\alpha}$ for every $k\in\{1,\dots,K-1\}$ and $x_k-x_K>0$ for every $k\in\{K+1,\dots,N\}$, \eqref{eq:pf:prop:key inequality:ES ineq} and \eqref{eq:pf:prop:key inequality:EQ eq} give
+
+
+\[
+\E_\probq(X) \ge \E_\probq(X)+\sum_{k =K+1}^N -(x_k - x_K) q_k = \sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K \ge -\ES_\alpha(X) \ge 0.
+\]
+
+(b) Suppose that $\ES_\alpha(X)>0$. We always find $\Q \in \cP_\alpha$ such that $q_k = \frac{1}{\alpha} p_k$ for $k \in \{1, \ldots, K-1\}$ and $q_k = 0$ for $k \in \{K+1, \ldots, N\}$. Then, \eqref{eq:pf:prop:key inequality:EQ eq} together with \eqref{eq:pf:prop:key inequality:ES ineq} give
+
+
+\begin{equation*}
+\E_\probq(X) = \sum_{k =1}^{K-1} -(x_K - x_k) q_k + x_K = \sum_{k =1}^{K-1} -(x_K - x_k) \frac{p_k}{\alpha} + x_K = - \ES_\alpha(X) < 0.
+\end{equation*}
+
+. Let $X\in L^\infty$. Below we use the elementary fact that $X$ can be approximated uniformly from above by discrete random variables.
+
+(a) Suppose that $\ES_\alpha(X)\le0$ but assume there is $\probq \in \cP_\alpha$ with $\E_\probq(X) < 0$. Then, we find a discrete random variable $X'$ satisfying $X-\frac{\E_\probq(X)}{2} \geq  X' \geq X$. This yields $\E_\probq(X') \leq \frac{\E_\probq(X)}{2} < 0$ and $\ES_\alpha(X') \leq \ES_\alpha(X) \leq 0$ by monotonicity of $\ES_\alpha$, which contradicts point (a) in Step 1.
+
+(b) If $\ES_\alpha(X)>0$, then there exists a discrete random variable $X'$ with $X+\frac{\ES_\alpha(X)}{2} \geq  X' \geq X$. As a result, $\ES_\alpha(X') \geq \frac{\ES_\alpha(X)}{2} > 0$ by monotonicity and cash invariance of $\ES_\alpha$. It follows from point (b) in Step 1 that $\E_\probq(X) \leq \E_\probq(X')< 0$ for some $\probq \in \cP_\alpha$.
+
+. Let $X\in L^1$ and for all $m,n\in\N$ define $X_{m,n}:=\max\{\min\{X,m\},-n\}\in L^\infty$. It follows from dominated convergence that $\E_\probp(|X-X_{m,n}|)\to0$. As for every $\probq\in\cP_\alpha$, we have $\frac{\diff \Q}{\diff P}\le\frac{1}{\alpha}$ $\probp$-a.s., this gives $\E_\probq(|X-X_{m,n}|)\to0$. Below we additionally use that, by Proposition~\ref{prop:ES}(e), there exists $k\in\N$ such that $\ES_\alpha(\min\{X,m\})=\ES_\alpha(X)$ for every $m\in\N$ with $m\ge k$.
+
+(a) Assume that $\ES_\alpha(X)\le0$ and take any $\probq\in\cP_\alpha$. For all $m,n\in\N$ with $m\ge k$ we have $\ES_\alpha(X_{m,n})\le\ES_\alpha(\min\{X,m\})=\ES_\alpha(X)\le0$ by monotonicity of $\ES_\alpha$, whence $\E_\probq(X_{m,n})\ge0$ by (a) in Step 2. This yields $\E_\probq(X)\ge0$ as well.
+
+(b) Suppose that $\ES_\alpha(X)>0$ and take any $\varepsilon\in(0,\ES_\alpha(X))$. Note that, for every $m\in\N$, we have $X_{m,n}+\varepsilon\downarrow \min\{X,m\}+\varepsilon$, which implies $\ES_\alpha(X_{m,n}+\varepsilon)\to\ES_\alpha(\min\{X,m\}+\varepsilon)$ by Proposition~\ref{prop:ES}(d). In particular, for every $m\in\N$ with $m\ge k$, we have $\ES_\alpha(X_{m,n}+\varepsilon)\to\ES_\alpha(X+\varepsilon)>0$ by cash invariance of $\ES_\alpha$. Hence, we can take $m,n\in\N$ large enough to obtain both $\ES_\alpha(X_{m,n}+\varepsilon)>0$ and $\E_\probp(|X-X_{m,n}|)<\alpha\varepsilon$. By (b) in Step 2, we find $\probq\in\cP_\alpha$ such that $\E_\probq(X_{m,n}+\varepsilon)<0$. It remains to observe that
+

@@ -1,0 +1,35 @@
+![](image)
+
+(a)
+
+![](image)
+
+(b)
+
+![](image)
+
+(c)
+
+Figure 1: (a) Interface of the proposed predictor-corrector (PC) with the global algorithm. At each time step (separated by red dotted lines), the last known solution is fed into the PC to determine whether a full classical solve is needed at the current time step or if previous values for the solution can be carried forwards. The PC black box consists of either HHL and a classical statistical test for the hybrid PC (b) or HHL and a swap test for the quantum PC (c).
+
+cient to forego the pressure update, with this critical probability determined by a Equation 3 once the user sets an acceptable inner product threshold.
+
+### Incompressible Smoothed Particle Hydrodynamics
+
+ISPH is a popular particle based, Lagrangian flow solver with applications across a wide range of disciplines [37, 38]. For a more complete discussion, the interested reader is referred to the many excellent reviews on the topic [39, 40]. In the scope of this work, it will suffice to appreciate that at each time step a collection of equations are solved that compute particle accelerations, update velocities and subsequently advance particle positions in space as outlined in Supplementary C. Of particular importance is that in order to enforce incompressibility the following Poisson equation for pressure is solved,
+
+$$\nabla\cdot\left( \frac{1}{\rho} \nabla P \right)_i = \frac{1}{\Delta t} \nabla\cdot\mathbf{u}_i^* ,$$
+
+with $P$, $\rho$ and $\bold{u}_i^*$ referring to pressure, density and intermediate particle velocity respectively. When discretised by the ISPH operator, Equation 4 becomes a linear system of equations. This LSP is traditionally solved at every time step to compute the pressure correction needed to provide a divergence free velocity field. The authors propose that for many flows of interest this pressure correction does not need to be evaluated at every time step and proceed to evaluate this claim using the novel PC.
+
+Furthermore, SPH employs kernels with compact support (i.e. particles cannot influence particles that are far away). As a result, the matrix for this LSP is sparse and large. In addition, it forms a key bottleneck for classsical ISPH, making it an ideal candidate for the proposed PC strategy.
+
+### Other Methods
+
+The Vlasov-Poisson system of equations is fundamental for describing the evolution of particles in a self-consistent field, with applications spanning plasma physics [41], astrophysics [42], and nuclear dynamics [43]. In plasma physics, the Vlasov equation [44] captures the evolution of the plasma distribution function in multidimensional phase space. In the absence of strong magnetic fields, this is coupled with the Poisson equation which defines the relationship between the electrostatic potential ($\Phi$) and charge density ($q$), as shown in Equation 5.
+
+$$\nabla^2 \cdot\Phi= \frac{q}{\epsilon_o}.$$
+
+Discretisation of this Poisson equation results in another sparse LSP.
+
+Alternatively, in reactive flow simulations the Navier-Stokes are supplemented with an equation for

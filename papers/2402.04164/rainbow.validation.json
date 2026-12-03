@@ -1,0 +1,215 @@
+{
+  "markdown": "out/papers/2402.04164/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 7,
+    "spurious_content": 5,
+    "wrong_text": 15,
+    "wrong_structure": 0,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The equation tags are wrong. The norm equation is tagged (7) but the page shows (1). The equation for (i*∘i)_a is tagged (8) but the page shows (2). The definition of B_b and E_b is tagged (9) but the page shows (3).",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The text and formulas match the page, including the heading, the definitions, the eigenfunction argument, the eigenvalue chain and the final paragraph. The one difference is the equation numbering. The page numbers the displayed equations (1), (2) and (3). The extraction labels them (7), (8) and (9). The references to Problem (9), Theorem 6.1 and condition (13) are correct, because they appear that way on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The reference number '(1)' is missing from 'by (1) and by direct computation'. The extraction leaves an empty 'by ( )'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "\\bar{\\Omega} is duplicated in 'a>0 on \\bar{\\Omega}\\bar{\\Omega}'. The page shows it once.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text, formulas and reading order, with two exceptions. In the first paragraph, the page reads 'by (1) and by direct computation', but the extraction has 'by (' followed by a blank and ')', so the reference number 1 is missing. In section 2, the extraction has 'a>0 on \\(\\bar{\\Omega}\\)\\(\\bar{\\Omega}\\)', which repeats \\bar{\\Omega}. The page shows it once. The page's typos ('if f', 'λ^q') are reproduced as printed. The omitted page number is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Garbled text: 'the set I of the b 0 j such that' should read 'the set I of the b near 0 such that'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Missing words 'are independent as functions on' in 'showing that {φiφj} ... Ω, ends the proof'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Lemma 3.1 omits the hypothesis 'with a(x) a C^1 function'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "'We know that τ and t are Ω' omits 'independent functions on'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "'By Lemma 3.1 Ω. If' omits 'the an eigenvalue vanish at most on a zero measure set on'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation tag is (10) in the extraction but (4) on the page; this also conflicts with the later reference to (4)."
+        }
+      ],
+      "analysis": "Compared the extraction with the page. The extraction has several defects. (1) 'the set I of the b 0 j such that' garbles 'the set I of the b near 0 such that'. (2) In the sentence 'At this point showing that {φiφj} ... Ω, ends the proof', the words 'are independent as functions on' are missing. (3) Lemma 3.1 omits 'with a(x) a C^1 function'. (4) 'We know that τ and t are Ω' omits 'independent functions on'. (5) 'So also τ^2 and τt, τt are t^2 are' is garbled on the page too, so I'm not counting it. (6) 'By Lemma 3.1 Ω. If' omits 'the an eigenvalue vanish at most on a zero measure set on'. (7) The equation tag is (10) in the extraction but (4) on the page. (8) Spurious text appears: 'b\\mapsto\\gamma_{ij}(b)' and the 'for some' wording are minor. The first paragraph's set formula looks mostly fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Sentence in the first paragraph is garbled: 'are independent as functions on' is missing, leaving '\\varphi_1\\varphi_2 \\Omega and we'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The definition ũ(ξ):=u(ξ+ψ(ξ)) is duplicated in the second paragraph.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation (5) is output as raw Unicode characters with invisible-operator artifacts rather than proper math markup, and it is labelled (11) instead of (5).",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation (6) is labelled (12) instead of (6).",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "'ũ,ṽ ∈ H_0^s(Ω)' is duplicated after 'Here', and again before the final display.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The final display B_s^ψ(T_ψ ũ, ṽ)=∫ũṽJ_ψ is duplicated.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction has several problems when compared with the page. (1) The first paragraph drops the words 'are independent as functions on' and the phrase ends up as '\\varphi_1\\varphi_2 \\Omega and we', which is garbled. (2) The definition of ũ(ξ) := u(ξ+ψ(ξ)) appears twice in the second paragraph. (3) The statement 'ũ,ṽ ∈ H_0^s(Ω)' is duplicated. (4) The final 'B_s^ψ(T_ψ ũ, ṽ)=∫ũṽJ_ψ' display is duplicated. (5) Equation (5) is given as raw garbled Unicode text instead of LaTeX, and its number is (11) instead of (5). (6) Equation (6) is numbered (12). (7) The reference '(2)' is kept as it is on the page. (8) The 'ũ(ξ)' definition is embedded awkwardly. The heading 'Proof of Theorem 5.2' is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first displayed equation is tagged (13), but the page shows (7). This also makes the later reference 'by (7)' inconsistent."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "In Remark 4.1 the math expressions are duplicated (e.g. '\\bar{\\varphi}\\bar{\\varphi}', '\\frac{\\bar{\\varphi}}{\\delta^{s}}=0\\frac{\\bar{\\varphi}}{\\delta^{s}}=0', '\\bar{\\varphi}\\equiv 0\\bar{\\varphi}\\equiv 0'). The page shows each expression once."
+        }
+      ],
+      "analysis": "The extraction matches the page text and the reference list. It has two discrepancies. The first displayed equation is numbered (13), but the page numbers it (7), and the next line of the page refers back to 'by (7)'. In Remark 4.1 the symbols \\bar{\\varphi} and \\frac{\\bar{\\varphi}}{\\delta^{s}} are each repeated twice, a duplication artifact that the page does not show. The page says 'then φ̄≡0 on Ω, by an application of the unique continuation principle, that φ̄≡0 on Ω', and the extraction keeps this redundant wording. Otherwise the formulas, remark and references are faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The abstract is garbled and fragmented. Footnote text ('curvatura su variet\\` a a bordo e legami...') is spliced into it. Pieces such as 'small per\\(\\Omega\\)all the eigenvalues are', '\\(2\\)in' and 'C^1(\\Omega)' are broken. Text is missing, including 'of the coefficient of the equation or of the domain' and 'the coefficients which preserve the multiplicity is a smooth manifold of codimension 2'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The funding footnote is truncated after 'Problemi di doppia' and its remainder is displaced into the abstract. The footnote is also placed in the author block instead of at the page bottom."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The equation number is shown as (1), but the page shows (8)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The '2020 Mathematics Subject Classification. 35J60, 58C15.' footnote is missing."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Reference [10] appears at the end of the extraction, but on the page it is at the top, before the affiliations and title."
+        }
+      ],
+      "analysis": "The page has the reference [10] at the top, then the author affiliations, title, author, abstract, Introduction, equation (8), and the footnotes (MSC, key words, funding). The extraction has several problems. The abstract is scrambled and interleaved with the footnote text: the funding footnote is cut at 'Problemi di doppia' and its end 'curvatura su variet...' lands in the abstract. The abstract also has fragments such as 'small per\\(\\Omega\\)all', and it loses 'of the coefficient of the equation or of the domain', 'perturbations ... coefficients which preserve the multiplicity is a smooth manifold of codimension'. The equation is numbered (1) where the page shows (8). The 2020 Mathematics Subject Classification line is missing. Reference [10] is placed at the end, although on the page it comes first. The affiliation markup '([)' and the placement of the affiliations are rendered oddly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation tags are wrong. Problems (9) and (10) are tagged (2) and (3), and the functional (11) is tagged (4)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The footnote is inserted mid-sentence with a duplicated marker ('1 1'). Its text is split and garbled ('interesting ., suggestion'), so it does not read 'for their interesting suggestion'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The accent in 'Schrödinger' is rendered as the artifact 'Schr¨ odinger', with a stray space."
+        }
+      ],
+      "analysis": "The extraction follows the page text and the order of the content. Two things differ. The equation tags are wrong: the page numbers the two problems (9) and (10) and the functional (11), but the extraction shows (2), (3) and (4). The footnote is also garbled. It is spliced into the middle of the sentence as 'eigenvalues 1 1 This question ... interesting ., suggestion'. The footnote text is split, a stray '.,' appears, and the marker is duplicated. The 'Schr¨ odinger' spacing is a minor accent artifact. The theorem and the formulas otherwise match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation tag for the functionals in Theorem 5.2 is (5) in the extraction, but the page shows (12)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Equation tag for the functionals in Theorem 6.1 is (6) in the extraction, but the page shows (13)."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "\\bar{\\lambda} is duplicated as '\\bar{\\lambda}\\bar{\\lambda}' in the Section 6 intro (twice) and in Theorem 6.1. The page shows a single λ̄ each time."
+        }
+      ],
+      "analysis": "The text, theorems and structure match the page in order. The discrepancies are in the equation numbers and some duplicated symbols. The page numbers the functionals in Theorem 5.2 as (12), and the extraction shows (5). The page numbers the functionals in Theorem 6.1 as (13), and the extraction shows (6). The extraction also repeats \\bar{\\lambda} as '\\bar{\\lambda}\\bar{\\lambda}' three times, in the Section 6 intro and in Theorem 6.1's eigenspace sentence, though the page shows each once. The doubled 'Let Let' is on the page itself, so it is faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The visible text 'DL' on its own line after the final paragraph is not in the extraction."
+        }
+      ],
+      "analysis": "The extraction matches the page's theorem text, the displayed formulas and the closing paragraph. The page also has a separate line 'DL' after the paragraph, which the extraction leaves out. 'DL' is probably a leftover draft marker, but it is visible text on the page. The running header and page number are optional, so leaving them out is fine.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 9,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

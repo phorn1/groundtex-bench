@@ -1,0 +1,33 @@
+4 ROBUST BAYESIAN TENSOR FACTORIZATION WITH ZERO-INFLATED POISSON MODEL AND CONSENSUS AGGREGATION
+
+using this auxiliary distribution [5, 37, 8, 26]:
+
+\(\gamma_{jr}^{(k)}=\alpha+\sum_{i_1i_2\dots i_N\in\overline{I}i_k=j}\mathcal{X}_{i_1i_2\dots i_n}\frac{\mathbb{G}_{Q_V}\big[\prod_{s=1}^Na_{i_sr}^{(s)}\big]}{\sum_{t=1}^R\mathbb{G}_{Q_V}\big[\prod_{s=1}^Na_{i_st}^{(s)}\big]},\)(3.4)
+
+\(\delta_{jr}^{(k)}=\alpha\beta^{(k)}+\sum_{i_1i_2\dots i_N\in\overline{I}}E_{Q_V}\big[\prod_{1\le s\neq k\le N}a_{i_sr}^{(s)}\big],\)(3.5)
+
+where _E<sub>Q<sub>V</sub></sub>_[_._] and G_<sub>Q<sub>V</sub></sub>_=_exp_(_E<sub>Q<sub>V</sub></sub>_[_log_(_._)]) denote arithmetic and geometric expectations. Since _Q<sub>V</sub>_ is fully factorized, the expectations in Equations (3.4) and (3.5) can be expressed as a product of individual expectations [5]. Specifically, for \(a_{i_sr}^{(s)},\)
+
+(3.6) \(E_{Q_V}[a_{i_sr}^{(s)}]=\frac{\gamma_{i_sr}^{(s)}}{\delta_{i_sr}^{(s)}}\text{and}\mathbb{G}_{Q_V}[a_{i_sr}^{(s)}]=\frac{exp(\Psi(\gamma_{i_sr}^{(s)}))}{\delta_{i_sr}^{(s)}},\)
+
+where \(\Psi\) is the digamma function (logarithmic derivative of the gamma function). An empirical Bayes approach can be used to update the hyperparameters \(\beta^{(k)},1\le k\le N\), in conjunction with the variational parameters [8, 5]:
+
+(3.7) \(\beta^{(k)}=\big(\sum_{j=1}^{I_j}\sum_{r=1}^R\mathbb{E}_{Q_V}[a_{jr}^{(k)}]\big)^{-1}.\)
+
+The variational inference algorithm for BPTF is fully specified by the set of update equations Equations (3.4), (3.5), and (3.7).
+
+## 3.2. Zero-inflated Poisson tensor factorization (ZIPTF).
+
+Poisson models may not always be sufficient to model count data with excess zeros, and zero-inflated models can often provide a better fit [27, 39]. The Zero-Inflated Poisson (ZIP) model assumes that the counts in the tensor X can be modeled as a mixture of a point mass at zero and a Poisson distribution with parameter \(\lambda\). Let X be a count data in \(\mathbb{R}^{I_1\times I_2\dots\times I_N}.\) We define the index set <o>_I_</o> as the collection of all possible indices, i.e., \(\overline{I}=\{i_1i_2\dots i_N:1\le i_j\le I_j,1\le j\le N\}.\) We say X has Zero-inflated Poisson (ZIP) distribution if for every \(I\in\overline{I}:\)
+
+(3.8) \(P(\mathcal{X}_I=x_I)=p_I\mathbb{1}_{x_I=0}+(1-p_I)\frac{e^{-\lambda}\lambda^{x_I}}{x_I!},\)
+
+where the outcome variable _x<sub>I</sub>_ has non-negative integer values, \(\lambda_I\) is the expected Poisson count, and _p<sub>I</sub>_ is the _probability of extra zeros_ [27]. As an abbreviation, we write it as \(\mathcal{X}_I\sim ZIP(\lambda_I,p_I).\) The ZIP can be considered as the _product_ of a Poisson random variable \(\mathcal{Y}_I\sim Poisson(\lambda_I)\) and an independent Bernoulli variable \(\Phi_I\sim Bernoulli(p_I)\) [11]. The Bernoulli variable \(\Phi_I\) takes the value of 1 when X_<sub>I</sub>_ is equal to 0, due to the Bernoulli component, and takes the value of 0 otherwise.
+
+We consider the low rank \(R\ge 1\) decomposition of the zero-inflated count tensor X:
+
+(3.9) \(\mathcal{X}\approx\sum_{r=1}^Ra_r^{(1)}\otimes a_r^{(2)}\otimes\cdots\otimes a_r^{(N)}.\)
+
+Hence, for _I_=_i_<sub>1</sub>_i_<sub>2</sub>_...i<sub>N</sub>_, the reconstruction \(\sum_{r=1}^Ra_{i_1r}^{(1)}a_{i_2r}^{(2)}\dots a_{iNr}^{(N)}\) can be interpreted as the mean of the distribution from which the observed count X_<sub>I</sub>_ is assumed to be sampled. Then we have:
+
+(3.10) \(\mathcal{X}_I\sim ZIP(\lambda_I=\sum_{r=1}^Ra_{i_1r}^{(1)}a_{i_2r}^{(2)}\dots a_{iNr}^{(N)},p_I).\)

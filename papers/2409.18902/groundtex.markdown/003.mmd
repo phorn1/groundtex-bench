@@ -1,0 +1,37 @@
+## 2 Preliminaries
+
+### 2.1 Graph notations
+
+A directed graph (digraph for short) is *weakly connected* if the undirected graph obtained by forgetting the orientations is connected.
+
+A digraph is *strongly connected* if there is a directed path from $u$ to $v$, as well as from $v$ to $u$, for any pair of vertices $u$ and $v$.
+
+A *cut* of a digraph is a set of edges $C^*$ so that there is a partition $V_0\sqcup V_1$ of the vertices such that $C^*$ contains exactly the edges going between $V_0$ and $V_1$. In this case, we call $V_0$ and $V_1$ the *shores* of the cut. A cut is *elementary* if it is minimal for inclusion among cuts, that is, if its shores induce weakly connected subgraphs. The cut is called *directed* if either each edge points from $V_0$ to $V_1$ or each edge points from $V_1$ to $V_0$.
+
+An edge that forms a one-element cut is called a *bridge*. A set of edges is called a *directed join*, or *dijoin* for short, if it contains at least one edge from each directed cut.
+
+A *spanning tree* $T$ of a digraph $D$ is a subgraph whose underlying undirected graph is a tree that spans all vertices. (In particular, the orientation does not play a role in the definition.) We will identify spanning trees with their edge sets, e.g., write $e\in T$ if the edge $e$ is in the spanning tree $T$. We denote the set of spanning trees of the digraph $D$ by $\mathrm{SpT} (D)$.
+
+### 2.2 Definition of the $h^*$-polynomial
+
+Let $Q\subset\mathbb{R}^n$ be a $d$-dimensional lattice polytope (that is, its vertices are in $\mathbb{Z}^n$). The $h^*$-*polynomial* (also commonly called the $h^*$-*vector*) of $Q$ is the polynomial $\sum_{i=0}^d h^*_i t^i$ defined by Ehrhart’s identity
+
+$$\sum_{i=0}^d h^*_i t^i = (1-t)^{d+1} \mathrm{Ehr} _Q(t), \quad\text{where}\quad\mathrm{Ehr} _Q(t)=\sum_{k=0}^\infty|(k\cdot Q)\cap\mathbb{Z} ^n|\,t^k$$
+
+is the so called *Ehrhart series* of $Q$. We note that $h^*_0=1$ whenever $d\ge0$, i.e., whenever $Q$ is non-empty.
+
+Intuitively, the $h^*$-polynomial can be thought of as a refinement of volume. Indeed, $h^*(1)$ (that is, the sum of the coefficients) is equal to the normalized volume of the polytope, where by normalized we mean that the volume of a $d$-dimensional unimodular simplex is $1$.
+
+### 2.3 The extended root polytope
+
+Here, we gather results on the dimension and facets of extended root polytopes. Before citing these, let us remark that we can make some simplifying assumptions on our digraph.
+
+**Claim 2.1**. *If $e$ is a loop edge, or $e=\overrightarrow{th}$ and there is at least one more edge $f=\overrightarrow{th}$, then* ${\tilde{\mathcal{Q}}} _D={\tilde{\mathcal{Q}}} _{D-e}$.
+
+*Proof*. If $e$ is a loop then $\mathbf{x}_e=\mathbf{0}$. Hence both if $e$ is a loop and if $e$ has parallel copies, ${\tilde{\mathcal{Q}}} _{D-e}$ has the same generators as ${\tilde{\mathcal{Q}}} _{D}$.
+
+Thus we may assume that $D$ is loopless and does not have any parallel edges. The next statement shows us that we may also suppose that $D$ is weakly connected.
+
+Finally, we give the statement on the dimension of ${\tilde{\mathcal{Q}}} _D$, and the description of the facets.
+
+**Proposition 2.2**. [9, 14] *For a weakly connected digraph $D$, we have $\dim({\tilde{\mathcal{Q}}} _D)=|V|-1$. More generally $\dim({\tilde{\mathcal{Q}}} _D)=|V(D)|-c(D)$, where $c(D)$ is the number of weakly connected components of* $D$.

@@ -1,0 +1,27 @@
+<graphics>
+
+Figure 5: **Illustration of our proposed human-aware loss terms,** consisting of losses about human segmentation in the panoptic setting and keypoint detection.
+
+ball, skating, basketball, running, volleyball, etc. Fig. 4 shows the proportion of different sports categories. Visualizations of randomly sampled video frames are available in Fig. 3. We refer the readers to the supplementary material for more results.
+
+As shown in Table 1, compared with existing datasets, not only our dataset is tailored for human-centric scenarios, but also surpasses others in terms of scale, resolution, and frame rate. Fig. 3 demonstrates the histogram of flow magnitude of all pixels and mean flow magnitude of all images in our dataset (calculated using GMFlow [76]), with a comparison with the widely-used SNU-FILM [14] dataset (which has the same spatial resolution as ours) and the recently introduced X4k1000FPS [64] dataset. As can be seen, our SportsSloMo benchmark contains more large- displacement motion compared to the SNU-FILM dataset. For instance, for the avarege flow magnitude on the image- level (Fig. 3(c)), our dataset has way more images, whose mean flow magnitude is greater than 20 pixels. And we can also observe that both our SportsSloMo and X4K1000FPS datasets contain large motions.
+
+We split our proposed SportsSloMo dataset into _train_ and _test_, containing 115,421 and 16,043 video clips, respectively. For each sports category, videos are split into _train_ and _test without intersection_, so that the test videos are completely unseen during training.
+
+## 4 . Human-aware Video Frame Interpolation
+
+### 4.1 . Overview
+
+Given two input frames _I_<sub>0</sub> and _I_<sub>1</sub>, the goal of VFI is to synthesize the intermediate frame _I<sub>t</sub>_ at an intermediate time step \(t\in(0,1)\). A VFI method needs to find the pixel-wise correspondences between _I_<sub>0</sub> and _I_<sub>1</sub> and adaptively fuse corresponding pixels to synthesize each pixel in _I<sub>t</sub>_. Flow-based approaches, such as SuperSloMo [27] and EBME [29], usually explicitly model the correspondences as optical flow, whereas flow-agnostic methods, such as AdaCof [36], use learned kernels to process the visual correspondence implicitly.
+
+To supervise the network training, the reconstruction error of the intermediate frame is used as the loss. For instance, in [29], the weighted sum of the Charbonnier loss [7] _L<sub>char</sub>_ and census loss [46] _L<sub>cen</sub>_ between the ground truth intermediate frame _I<sub>t</sub>_ and synthesized frame \(\hat{I}_t\) are adopted
+
+\(L_{basic}=L_{char}(I_t-\hat{I}_t)+\lambda_{cen}\cdot L_{cen}(I_t,\hat{I}_t),\) (1)
+
+where \(L_{char}(x)=(x^2+\epsilon^2)^\alpha,\alpha=0.5,\epsilon=10^{-6}\).
+
+Such reconstruction loss, however, may not provide enough supervision for human-centric VFI due to the challenges of highly deformable human motion and frequent occlusion. To address these challenges, we propose to incorporate _L<sub>seg</sub>_ and _L<sub>kpt</sub>_ into the network supervision based on human segmentation in the panoptic setting and keypoint detection, respectively, enforcing the model to produce high-quality synthesis results over human boundaries and along the keypoint trajectories. The final loss is
+
+\(L=L_{basic}+\lambda_{seg}L_{seg}+\lambda_{kpt}L_{kpt}.\)(2)
+
+It is worth noting that our proposed human-aware loss terms are flexible, which can be plugged into other flow-based (_e.g_., SuperSloMo [27] and EBME [29]) or flow-agnostic VFI models (_e.g_., AdaCoF [36]), as shown in Section 5.

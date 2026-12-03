@@ -1,0 +1,34 @@
+## A Appendix
+
+### A.1 Proof of Theorem 1
+
+_Proof._ On trying all possible combinations of binary vectors for the columns of **X**, we are effectively checking all cases. If the equations are consistent, the **u** vector obtained from the first column of **X** will match with the **u** vector obtained from the second column of **X**. To identify the **u** vector, we need to solve the n simultaneous equations
+
+\(\mathbf{Y}_\mathbf{ij}=\sum_{k=1}^n\mathbf{H}_\mathbf{ik}\mathbf{X}_\mathbf{kj}\forall i\in[n]\)
+
+Using the definition for \(\mathbf{H}(\mathbf{H}_\mathbf{ij}=\delta_{ij}-2u_iu_j)\), we get
+
+\(\mathbf{Y}_\mathbf{ij}=\sum_{k=1}^n\left(\delta_{ik}-2u_iu_k\right)\mathbf{X}_\mathbf{kj}\forall i\in[n]\) (2)
+
+Here, \(\delta_{ik}\) is the Kronecker delta function- its is 1 for _i_=_k_ and 0 otherwise. For any "guess" of the first column of **X**, we can solve the above _n_ equations to get the **u** vector. We will get 2_<sup>n</sup>_ such **u** vectors for the first and the second column. If any of the **u** vectors obtained from the first column of **X** match with that of a **u** vector obtained from the second column of **X**, then we have found the correct **u** vector. Our goal is to show that there will be atmost one vector **u** that works for both columns of **X**. We prove this by contradiction. Assume that (**X<sub>1</sub>**_,_**u<sub>1</sub>**) and (**X<sub>2</sub>**_,_**u<sub>2</sub>**) satisfy (2) (let the corresponding Householder matrices be (**H<sub>1</sub>** and **H<sub>2</sub>**) respectively). Define the sets (of non-supports) _S<sub>lj</sub>_=:{_k_:**X**_<sub>lkj</sub>_=0} for \(j,l\in\{1,2\}\): this is the location of zeroes in the _j<sup>th</sup>_ column of the _l<sup>th</sup>_ solution. From (2), we have \(\sum_{k\notin S_{1j}}(\delta_{ik}-2u_{1i}u_{1k})=\sum_{k\notin S_{2j}}(\delta_{ik}-2u_{2i}u_{2k})\). Define \(c_{lj}=\sum_{i\in S_{lj}}u_{li}\) for \(l,j\in\{1,2\}\) as the sum of the entries in the _l<sup>th</sup>_ solution for **u** at locations where the corresponding coefficient matrix is zero in the _j<sup>th</sup>_ column. Likewise, let \(c_l=\sum u_{li}\) be the sum of all entries in the _l<sup>th</sup>_ solution for **u**. (Thus, define _c_<sub>_s_1</sub>=_c_<sub>1_j_</sub> and _c_<sub>_s_2</sub>=_c_<sub>2_j_</sub>).
+
+**Lemma 2.** _Following the notation from the previous paragraph, in case there are two solutions to_ (2)_, we can obtain the second solution from the first as_
+
+\(u_{2i}=\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}i\notin S_{1j},i\notin S_{2j}\)<br>
+\(u_{2i}=\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}-\frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right)i\notin S_{1j},i\in S_{2j}\)<br>
+\(u_{2i}=\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}i\in S_{1j},i\in S_{2j}\)<br>
+\(u_{2i}=\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}+\frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right)i\in S_{1j},i\notin S_{2j}\)
+
+_Proof._ Now, we have 4 cases:
+
+1. \(i\notin S_{1j}\) and \(i\notin S_{2j}\)
+
+2. \(i\notin S_{1j}\) and \(i\in S_{2j}\)
+
+3. \(i\in S_{1j}\) and \(i\in S_{2j}\)
+
+4. \(i\in S_{1j}\) and \(i\notin S_{2j}\)
+
+Define the 4 sets as _P_<sub>1</sub>_,P_<sub>2</sub>_,P_<sub>3</sub>_,P_<sub>4</sub> respectively. We will now show that the _u_<sub>2_i_</sub>’s can be expressed in terms of the _u_<sub>1_i_</sub>’s for each case. Here, \(i\in[n]\) indictaes the _i<sup>th</sup>_ entry of the **u** vector, corresponding to the _i<sup>th</sup>_ row of
+
+7

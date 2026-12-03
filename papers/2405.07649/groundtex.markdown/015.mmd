@@ -1,0 +1,25 @@
+$$\begin{aligned}\mathbf{X_{1p}} & = \begin{bmatrix} \frac{2\sqrt2}{3} \\ \frac{1}{3} \end{bmatrix}\end{aligned}$$
+
+$$\begin{aligned}\mathbf{X_{2p}} & = \begin{bmatrix} 1 \\ 0 \end{bmatrix}\end{aligned}$$
+
+Thus, the solution is not unique upto sign and permutation. Note that even for Theorem 1, multiple $\mathbf{H}, \mathbf{X}$ pairs could give the same $\mathbf{Y}$ for a given column. However, we rely on the fact that entries of the column vectors of $\mathbf{X}$ are constrained to be 0 or 1 only. This would ensure that upto permutation, only $O(n)$ such possibilities existed. However, without such a restriction here, infinite solutions are possible and thus recovery is not possible.
+
+### A.3 Proof of Lemma 1
+
+*Proof*. Consider the matrices $\mathbf{Y} \in\mathbf{R^{n \times p}}$, $\mathbf{V} \in\mathbf{R^{n \times n}}$, $\mathbf{X} \in\mathbf{R^{n \times p}}$, such that $\mathbf{Y}=\mathbf{V}\mathbf{X}$
+
+$$\begin{aligned}\mathbf{Y_{ij}} & =\sum_{k=1}^{n} \mathbf{V_{ik}} \mathbf{X_{kj}} \\ \mathbb{E}[ \mathbf{X_{ij}} ] & = \theta\end{aligned}$$
+
+$$\begin{aligned}\mathbf{Y^TY=(VX)^T(VX)} & = \mathbf{X^TV^TVX} = \mathbf{X^TX}\end{aligned}$$
+
+$$\begin{aligned}trace(\mathbf{Y^TY}) & = \sum_{i=1}^{n}\sum_{j=1}^{p} \mathbf{Y_{ij}}^2 = \sum_{i=1}^{n}\sum_{j=1}^{p} \mathbf{X_{ij}}^2 \\ \mathbb{E}(trace(\mathbf{Y^TY})) & = \sum_{i=1}^{n}\sum_{j=1}^{p} \mathbb{E}[\mathbf{X_{ij}}^2] \\ & = \sum_{i=1}^{n}\sum_{j=1}^{p} \theta\\ & = np\theta\\\end{aligned}$$
+
+We set the expected value of the above sum of products as the actual value of the above sum of products, and prove these values are close to each other, by using Hoeffding’s inequality [24].
+
+Define new random variables $Z_m$ as $\mathbf{X_{ij}}^2/{np}$ for $m=1,2,...,np$. Note that for Bernoulli random variables, $\mathbf{X_{ij}}^2=\mathbf{X_{ij}}$. Since the $\mathbf{X_{ij}}$ are independent, the $Z_m$ are also independent. Thus, we can apply Hoeffding’s inequality to the sum of these random variables. Define $S = \sum_{m=1}^{np} Z_m$. Given each $Z_m$ is bounded as follows: $a_m \leq Z_m \leq b_m$: from Hoeffding’s inequality, we have:
+
+$$\begin{aligned}\mathbb{P} \left[\lvert S -\mathbb{E}[S] > t \rvert\right] \leq2exp\left(-2t^2 / \sum_{m=1}^{np} (a_m-b_m)^2\right)\end{aligned}$$
+
+Here, $a_m=0$ and $b_m=1/{np}$. Thus, $\sum_{m=1}^{np} (a_m-b_m)^2 = \sum_{m=1}^{np} 1/{np}^2 = 1/{np}$. Finally, according to Hoeffding’s inequality, :
+
+$$\mathbb{P}\left[ \left\lvert\frac{\sum_{i=1}^{n}\sum_{j=1}^{p} \mathbf{Y_{ij}}^2} {(n)(p)} - \theta\right\rvert> t \right] \leq2 \exp\left(-2t^2 \ (n)(p) \right)$$

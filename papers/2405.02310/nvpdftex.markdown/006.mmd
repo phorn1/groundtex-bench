@@ -1,0 +1,27 @@
+<graphics>
+
+Figure 6: Breaking of two neighboring elements.
+
+<graphics>
+
+Figure 7: Production _GT_4, breaking of boundary edge.
+
+to the following wave equation:
+
+\(\frac{\partial^2u}{\partial t^2}-\nabla\left(g(u-h_b)\nabla u\right)=0\text{in}\Omega.\) (1)
+
+In this formula, the unknown scalar field _u_ represents the water level, thus, _u_-_h<sub>b</sub>_ is the water depth relative to the seabed denoted by the _h<sub>b</sub>_. The acceleration due to gravity is denoted by \(g=9.81\frac{m}{s^2}\). The computations are performed on the model of the whole Earth, where the North Pole and South Pole are modeled as the zero Neumann baoundary conditions. Here, we have assumed that the wave speed is the shallow water wave celerity, i.e., _c_<sup>2</sup>=_g_(_u_-_h<sub>b</sub>_). Note that (1) is the standard representation of the nonlinear wave equation in _x,y,z_ coordinates. As the computational domain of consideration, we include the entire Earth. In our graph grammar-based mesh generation procedure, described in Section 2, we produce finite element meshes that are defined using spherical coordinates with a fixed radius _R_. Hence, classical longitude- latitude coordinates \((\lambda,\psi)\). The reference water level corresponds to the sphere. The wave equation seeks a water level \((\lambda,\psi)\rightarrow u(\lambda,\psi)\in\mathcal{R}\). The sea floor is defined by \((\lambda,\psi)\rightarrow h_b(\lambda,\psi)\in\mathcal{R}\). The three-dimensional mesh obtained by the graph-grammar model approximates the bathymetry, topography, and coastline based on the data provided by [25]. The generated computational mesh for the whole Earth is presented in Figures 10-12.
+
+To accomplish this, we use standard transformations to this reference frame using the following transformations to a longitude-latitude coordinate system, i.e.,
+
+\(x=(\lambda-\lambda_0)R\text{cos}\phi_0,y=R\phi.\) (2)
+
+Here \((\lambda_0,\phi_0)\) are coordinates of a reference point. Using the chain rule, we can perform a substitution and coordinate shift such that:
+
+\(\nabla\left(g(u-h_b)\nabla u\right)=\nabla\{g(u-h_b)(R\text{cos}\phi_0)^{-1}\frac{\partial u}{\partial\lambda},g(u-h_b)R^{-1}\frac{\partial u}{\partial\phi}\}^\text{T},\) (3)
+
+Thus:
+
+\(\frac{\partial^2u}{\partial t^2}-R^2\left(\frac{1}{\text{cos}^2\phi_0}\frac{\partial}{\partial\lambda}\{g(u-h_b)\frac{\partial u}{\partial\lambda}\}\right)-R^2\frac{\partial}{\partial\phi}\left(g(u-h_b)\frac{\partial u}{\partial\phi}\right)=0\text{in}\Omega.\) (4)
+
+6

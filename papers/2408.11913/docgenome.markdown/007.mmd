@@ -1,0 +1,82 @@
+
+where we used Eqs~\eqref{eq:first_poly_coeff_solv}, \eqref{eq:second_poly_coeff_solv}, and \eqref{eq:parameter_k}. Using Eqs.~\eqref{eq:mean} and \eqref{eq:second_order_mean}, we obtain
+
+
+\begin{align}
+\sigma^2 &= \langle\tau^2\rangle - \mu^2\notag\\
+&= \frac{\alpha^6 h^6 + 14\alpha^5 h^5 + 99\alpha^4 h^4 + 480\alpha^3 h^3 + 1680\alpha^2 h^2 + 3600\alpha h + 3600}{25\alpha^2\left(\alpha^4 h^4 + 12\alpha^3 h^3 + 60\alpha^2 h^2 + 144\alpha h + 144\right)}.
+\label{eq:variance}
+\end{align}
+
+
+Because we have imposed $\mathcal{A} = 1$, by setting the values of $\mu$ and $\sigma^2$, one obtains the values of $\alpha, h$, and $k$.
+
+Next, we derive some mathematical properties of $\mu$ and $\sigma$.
+
+
+
+For a fixed value $\mu$, it holds true that $\sigma$ monotonically decreases as a function of $x \equiv \alpha h \in (0,\infty)$. In particular, we have $\displaystyle\lim_{x\to 0}\sigma = \mu$ and $\displaystyle\lim_{x\to\infty}\sigma=\frac{\mu}{3}$.
+
+
+
+Substitution of $x=\alpha h$ in Eq.~\eqref{eq:mean} yields
+
+
+\begin{equation}
+\mu = \frac{3\left(x^3 + 7x^2 + 20x + 20\right)}{5\alpha\left(x^2 + 6x + 12\right)}.
+\end{equation}
+
+
+Therefore,
+
+
+\begin{equation}
+\alpha^2 = \frac{9\left(x^3 + 7x^2 + 20x + 20\right)^2}{25\mu^2\left(x^2 + 6x + 12\right)^2}.
+\label{eq:alpha_sq_mean}
+\end{equation}
+
+
+Similarly, Eq.~\eqref{eq:variance} implies
+
+
+\begin{equation}
+\sigma^2 = \frac{x^6 + 14x^5 + 99x^4 + 480x^3 + 1680x^2 + 3600x + 3600}{25\alpha^2\left(x^4 + 12x^3 + 60x^2 + 144x + 144\right)},
+\label{eq:var_polynomial_alpha}
+\end{equation}
+
+
+Substitution of Eq.~\eqref{eq:alpha_sq_mean} in Eq.~\eqref{eq:var_polynomial_alpha} yields
+
+
+\begin{equation}
+\sigma^2 = \frac{\mu^2(x^6 + 14x^5 + 99x^4 + 480x^3 + 1680x^2 + 3600x + 3600)}{9(x^6 + 14x^5 + 89x^4 + 320x^3 + 680x^2 + 800x + 400)}.
+\label{eq:var_polynomial}
+\end{equation}
+
+
+Therefore, we obtain $\displaystyle\lim_{x\to 0}\sigma =  \mu$ and $\displaystyle\lim_{x\to\infty}\sigma = \frac{ \mu}{3}$.
+
+Furthermore, Eq.~\eqref{eq:var_polynomial} yields
+
+
+\begin{equation}
+\frac{\text{d}\sigma^2}{\text{d}x} = \frac{-20\mu^2(x^6 + 24x^5 + 236x^4 + 1200x^3 + 3420x^2 + 5280x + 3600)}{9(x^9 + 21x^8 + 207x^7 + 1243x^6 + 4980x^5 + 13740x^4 + 26000x^3 + 32400x^2 + 24000x + 8000)}.
+\label{eq:derivative_var}
+\end{equation}
+
+
+Because $\frac{\text{d}\sigma^2}{\text{d}x} < 0$ for all $x>0$, we conclude that $\sigma^2$ monotonically decreases as $x$ increases, and so does $\sigma$.
+
+
+
+Given a fixed value of $\sigma$, similar to Theorem~\ref{thm:std_polynomial}, one uses Eqs.~\eqref{eq:mean} and \eqref{eq:variance} to obtain
+
+
+\begin{equation}
+\mu = 3\sigma\sqrt{\frac{x^6 + 14x^5 + 89x^4 + 320x^3 + 680x^2 + 800x + 400}{x^6 + 14x^5 + 99x^4 + 480x^3 + 1680x^2 + 3600x + 3600}}.
+\label{eq:mean_polynomial_thm}
+\end{equation}
+
+
+Because we have shown that the right-hand side of Eq.~\eqref{eq:var_polynomial} monotonically decreases in $x$, we find that $\mu$ monotonically increases in $x$ when $\sigma$ is fixed. Moreover, we have $\displaystyle\lim_{x\to 0}\mu = \sigma$ and $\displaystyle\lim_{x\to\infty}\mu = 3\sigma$.
+

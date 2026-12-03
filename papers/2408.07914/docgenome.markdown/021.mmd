@@ -1,0 +1,19 @@
+\begin{align*}
+R_{(n)} &= \left\{\begin{array}{ll} \infty, & n \in \{d_0, d_0+1\} \\ \sigma^2\Big(1 +\frac{d_0}{n-d_0-1}\Big), & n \ge d_0+2\end{array}\right . .
+\end{align*}
+
+\begin{align} \label{eq:thm4.2}
+R_{(n)} &= \sigma^2 + \E\|\{(\XX^T\XX + \WW^T\WW)^{-1}\XX^T\XX -\II_{d_0} \} \be_0\|^2  \nonumber\\
+&\qquad + \sigma^2\E\trace\{\XX^T\XX(\XX^T\XX + \WW^T\WW)^{-2}\}.  
+\end{align}
+
+  The proof is given in the Supplementary material. As $d=d_0$, there is no decomposition of the test error (\ref{eq:thm4.2}) corresponding to that of (\ref{eq:thm4.1}).
+
+\subsection{The effect of including noise on the test error}
+
+We saw empirically in Figures \ref{BoxPlts} and  \ref{BoxPltsRowNoise}
+and theoretically in Section \ref{subsec:estimators} that adding noise to the training data shrinks the estimators to zero as $d$ or $n \rightarrow \infty$. This means that, as shown in Figure \ref{DDcurvesWS}, the test errors should converge as $d$ or $n \rightarrow \infty$ to the test error of the null model with $d=n=0$. That is, both ends of the test error should equal the same value $\E(y^{'2}) = \|\be_0\|^2 + \sigma^2$.  This has also been observed by \cite{muthukumar2020harmless} and, in a different setup, by \cite{hastie2022surprises} but it has not been proved to occur.  That these asymptotes hold under sequence I follows immediately from Theorem \ref{thrm_seq1}.  It is much more challenging to prove that they hold under sequence II (because there is no analytic form for the test error under sequence II).  We now prove that this occurs in Theorem \ref{thrm_asmpt_test}; the proof is given in the Supplementary Material.
+
+$$
+R^{(d)} = \sigma^2  + \|\be_0\|^2 +O(d^{-1}).
+$$

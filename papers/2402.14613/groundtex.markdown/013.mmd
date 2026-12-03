@@ -1,0 +1,25 @@
+### 3.3 Algorithmic verification of conjugate cancellation
+
+We now give an algorithm that verifies conjugate cancellation. We use the arithmetic in $R = \mathbb{F} _q[X]/(f)$ for a polynomial $f\in\mathbb{F} _q[X]$. Let $\mathsf{M}(m)$ be the number of operations in $\mathbb{F} _q$ required to multiply two polynomials in $\mathbb{F} _q[X]$ with degree less than $m$. For instance, classical multiplication requires $\mathsf{M}(m) = \operatorname{\mathcal{O}} (m^2)$ operations. Faster algorithms only require $\mathsf{M}(m) = \operatorname{\mathcal{O}} (m\log(m)\log(\log(m)))$ operations (see e.g., [18, Ch. 8.3]). Multiplication in $R$ can be implemented using $\operatorname{\mathcal{O}} (\mathsf{M}(m))$ operations as well.
+
+To test conjugate cancellation, we use the criteria given by Theorem 3.4 or Theorem 3.6. Let $u_1,\dots,u_r\in\mathbb{F} _q[X]$ be polynomials of degree less than $m$, and let $\alpha$ be the root of a monic irreducible polynomial $f\in\mathbb{F} _q[X]$ of degree $m$. The goal is to verify $\mathbb{F} _q(u_1(\alpha),\dots, u_r(\alpha)) = \mathbb{F} _{q^m}$. Since $u_s(\alpha)\in\mathbb{F} _{q^m}$ for $s=1,\dots,r$, we only need to check that $u_s(\alpha)$ does not belong to any subfield of $\mathbb{F} _{q^m}$ of the form $\mathbb{F} _{q^d}$, where $d\mid m$. Notice that any such subfield is contained in a subfield $\mathbb{F} _{q^{m/p}}$, where $p$ is a prime divisor of $m$. Thus, $\mathbb{F} _q(u_1(\alpha),\dots, u_r(\alpha)) = \mathbb{F} _{q^m}$ holds if and only if for every prime divisor $p$ of $m$ there exists an $s$ such that $u_s(\alpha)\notin\mathbb{F} _{q^{m/p}}$ or, equivalently, $u_s(\alpha) \neq u_s(\alpha)^{q^{m/p}}$.
+
+**Algorithm 1** Verify degree of field extension **Require**: $m,r\in\mathbb{N} $, monic irreducible polynomial $f\in\mathbb{F} _q[X]$ with $\deg(f) = m$, polynomials $u_1,\dots,u_r\in\mathbb{F} _q[X]$ with $\deg(u_s) < m$ for all $s = 1,\dots,r$. **Ensure**: $\mathbb{F} _q(u_1(\alpha),\dots,u_r(\alpha)) = \mathbb{F} _{q^m}$, where $\alpha\in\mathbb{F} _{q^m}$ is a root of $f$. 1: Obtain the set of distinct prime factors $M = \{p_1,\dots,p_k\}$ of $m$. 2: Let $R = \mathbb{F} _q[X]/(f)$ and $\xi= X + (f)\in R$. Compute $\xi^{q^{m/p_1}},\dots,\xi^{q^{m/p_k}}$ using the square and multiply algorithm. 3: **for $s = 1,\dots,r$ do** 4:  Use Horner’s scheme to evaluate $u_s(\xi^{q^{m/p}})$ for all $p\in M$. 5:  If $u_s(\xi^{q^{m/p}}) \neq u_s(\xi)$, remove $p$ from $M$. 6:  If $M = \emptyset$ **return** True. 7: **end for** 8: **return** False
+
+**Remark 3.7**.
+
+(i) If Algorithm 1 is called multiple times on the same polynomial $f\in\mathbb{F} _q[X]$, then the values $\xi^{q^{m/p_1}},\dots,\xi^{q^{m/p_k}}$ can be reused.
+
+(ii) The evaluation of $u_s(\xi)$ comes at no additional cost as $u_s\in\mathbb{F} _q[X]$ is the canonical representation of $u_s(\xi)$ in $R$.
+
+(iii) If $M$ becomes empty in the execution of Algorithm 1, we can prematurely terminate the for-loop.
+
+**Proposition 3.8**. *Algorithm 1 is correct and requires the following number of operations*.
+
+(*i) The cost for the pre-computation in step 2 is $\operatorname{\mathcal{O}} (m\log(m)\log(q)\mathsf{M}(m))$ operations in* $\mathbb{F} _q$.
+
+(*ii) Not considering the cost for the pre-computation, the cost for the algorithm is $\operatorname{\mathcal{O}} (rm\log(m)\mathsf{M}(m))$ operations in* $\mathbb{F} _q$.
+
+(*iii) Assuming that the inputs $u_1,\dots,u_r$ are independent and identically uniformly distributed, the average case only needs $\operatorname{\mathcal{O}} (m\log(m)\mathsf{M}(m))$ operations*.
+
+*Proof*. The correctness is clear form the discussion preceding Algorithm 1.

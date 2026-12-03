@@ -1,0 +1,37 @@
+## 4 Diamond products from linearized polynomials
+
+In this section we investigate diamond products arising from polynomials $\phi\in\mathbb{F} _q[X,Y]$ of the form
+
+$$\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^{q^i}Y^{q^j},$$
+
+i.e., $\phi$ is bilinear over $\mathbb{F} _q$. We can apply the same methods, i.e., Lemmas 3.1 and 3.2 for this case as well. The difference in the approach here is that instead of polynomial bases of the form $\{1,\alpha,\dots,\alpha^{m-1}\}$, we need to use *normal bases*. An element $\alpha\in\mathbb{F} _{q^m}$ is called normal over $\mathbb{F} _q$, if the conjugates $\alpha,\alpha^q,\dots,\alpha^{q^{m-1}}$ are linearly independent over $\mathbb{F} _q$. Define
+
+$$\mathcal{N}_q(m) := \{\alpha\in\mathbb{F} _{q^m}:\alpha\text{ is normal over } \mathbb{F} _q\}.$$
+
+It is well known that $\mathcal{N}_q(m) \neq\emptyset$ for any choice of $q,m$. Obviously, $\mathcal{N}_q(m)$ is a Frobenius invariant set, and the inclusion $\mathcal{N}_q(m) \subseteq\mathcal{F} _q(m)$ holds. Additionally, recall that we call $u\in\mathbb{F} _q[X]$ a $q$-polynomial if it has the form $u(X) = \sum_i c_i X^{q^i}$.
+
+### 4.1 Equivalent and sufficient criteria for conjugate cancellation
+
+We give an analog of Theorem 3.4 for the case of bilinear $\phi$-products. Note that compared to Theorem 3.4, we can choose much larger degrees. The proof of the theorem is essentially identical to Theorem 3.4, with polynomial bases exchanged for normal bases.
+
+**Theorem 4.1**. *Let $m,n > 1$ be coprime and let $\phi\in\mathbb{F} _q[X,Y]$ be bilinear over $\mathbb{F} _q$ with a representation*
+
+$$\phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y),$$
+
+*where the $q$-polynomials $u_s\in\mathbb{F} _q[X],~v_s\in\mathbb{F} _q[Y]$ are linearly independent over $\mathbb{F} _q$ with $\deg(u_s) < q^m$ and $\deg(v_s)<q^n$ for all $s$. The following are equivalent*
+
+(*i) The $\phi$-product satisfies conjugate cancellation on* $\mathcal N_q(m)\times\mathcal N_q(n)$.
+
+(*ii) There exist $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$ with $\mathbb{F} _q(u_1(\alpha),\dots,u_r(\alpha)) = \mathbb{F} _{q^{m}}$ and* $\mathbb{F} _q(v_1(\beta),\dots,v_r(\beta)) = \mathbb{F} _{q^{n}}$.
+
+(*iii) For all $(\alpha,\beta)\in\mathcal{N}_q(m)\times\mathcal{N}_q(n)$ we have $\mathbb{F} _q(u_1(\alpha),\dots,u_r(\alpha)) = \mathbb{F} _{q^{m}}$ and* $\mathbb{F} _q(v_1(\beta),\dots,v_r(\beta)) = \mathbb{F} _{q^{n}}$.
+
+*Proof*. Let $\beta\in\mathcal{N}_q(n)$. Since $\gcd(m,n) = 1$, it follows from [7, Theorem 2.3.2] that the elements $\{\beta,\beta^q,\beta^{q^2},\dots,\beta^{q^{n-1}}\}$ also form a normal basis of $\mathbb{F} _{(q^m)^n}$ over $\mathbb{F} _{q^m}$. Hence, $\beta\in\mathcal{N}_{q^m}(n)$ and the inclusion $\mathcal{N}_q(n)\subseteq\mathcal{N}_{q^m}(n)$ holds.
+
+Let $c_s\in\mathbb{F} _{q^m}$ such that
+
+$$0 = \sum_{s=1}^r c_sv_s(\beta) = \left(\sum_{s=1}^r c_sv_s\right)(\beta).$$
+
+This equation describes a linear combination of $\beta,\beta^q,\dots,\beta^{q^{n-1}}$. It follows from $\beta\in\mathcal{N}_{q^m}(n)$ that $\sum_{s=1}^r c_sv_s = 0$. Using the same argument as in the proof of Theorem 3.4, the linear independence of $v_1,\dots,v_r$ over $\mathbb{F} _q$ yields $c_1,\dots,c_r = 0$. The equivalence of (i) and (ii) now follows by an identical argument on $u_1,\dots,u_r$ and the application of Lemma 3.2.
+
+The implication (iii)$\implies$ (ii) is obvious. Thus, it remains to show (ii)$\implies$ (iii). Let $\gamma\in\mathcal{N}_q(m)$ be an arbitrary normal element. Let $c_0,\dots,c_{n-1}\in\mathbb{F} _q$ such

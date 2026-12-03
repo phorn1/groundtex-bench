@@ -1,0 +1,31 @@
+Observe that by choosing $\alpha$ in the manner above, one meets the requirement on the step-size in Eq. (15) of Theorem 1 to ensure boundedness of the iterates. Now let us study how the choice of $\alpha$ above affects the bound in Eq. (27). Consider Case 1 first. Direct substitution of $\alpha$ into the bound, and simplification using $\ln(\lambda) \geq1$ yields:
+
+$$\left(\sum_{t=0}^T w_t s_t \right) \leq O\left( \frac{\tau B}{ \omega^2 (1-\gamma)^2 (T+1)}\right) + {O}\left( \frac{\tau B \ln(\lambda) }{ \omega^2 (1-\gamma)^2 (T+1)}\right) = \tilde{O}\left( \frac{\tau B}{ \omega^2 (1-\gamma)^2 (T+1)}\right),$$
+
+where we used the definition of $A$. Proceeding similarly, for Case 2, we have:
+
+$$\left(\sum_{t=0}^T w_t s_t \right) \leq C_1 \exp{ \left(-\frac{\omega^2 (1-\gamma)^2 (T+1)}{2C\tau}\right)} + \tilde{O}\left(\frac{ \tau B}{\omega^2 (1-\gamma)^2 (T+1)} \right),$$
+
+where
+
+$$C_1 = {O}\left( \frac{B\tau}{\omega^3 (1-\gamma)^3}\right).$$
+
+To arrive at the above bound, we used the fact that $\alpha< \frac{\ln(\lambda)}{A (T+1)}$ to bound $T_2$. Combining the bounds from Cases 1 and 2, and applying Jensen’s inequality, we arrive at Eq. (16).
+
+## References
+
+[1] Richard S Sutton.  Learning to predict by the methods of temporal differences.  *Machine learning*, 3(1):9–44, 1988.
+
+[2] John N Tsitsiklis and Benjamin Van Roy.  An analysis of temporal-difference learning with function approximation.  In *IEEE Transactions on Automatic Control*, 1997.
+
+[3] Vivek S Borkar.  *Stochastic approximation: a dynamical systems viewpoint*, volume 48. Springer, 2009.
+
+[4] Vivek S Borkar and Sean P Meyn.  The ODE method for convergence of stochastic approximation and reinforcement learning.  *SIAM Journal on Control and Optimization*, 38(2):447–469, 2000.
+
+[5] Nathaniel Korda and Prashanth La.  On TD(0) with function approximation: Concentration bounds and a centered variant with exponential convergence.  In *Int. conf. on machine learning*, pages 626–634. PMLR, 2015.
+
+[6] C Narayanan and Csaba Szepesvári.  Finite time bounds for temporal difference learning with function approximation: Problems with some “state-of-the-art” results.  Technical report, Technical report, 2017.
+
+[7] Chandrashekar Lakshminarayanan and Csaba Szepesvári.  Linear stochastic approximation: Constant step-size and iterate averaging.  *arXiv:1709.04073*, 2017.
+
+[8] Gal Dalal, Balázs Szörényi, Gugan Thoppe, and Shie Mannor.  Finite sample analyses for TD (0) with function approximation.  In *Proceedings of the AAAI Conference on Artificial Intelligence*, volume 32, 2018.

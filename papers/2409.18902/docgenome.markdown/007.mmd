@@ -1,0 +1,31 @@
+\begin{abstract}
+We study the extended root polytope associated to a directed graph. We show that under the operations of deletion and contraction of an edge of the digraph, none of the coefficients of the $h^*$-polynomial of its associated lattice polytope will increase.
+\end{abstract}
+
+Recall how the cycles of $D/e$ look like: If $e\in C$ for a cycle, then $C-e$ is a cycle of $D/e$. If $e\notin C$ for a cycle, then it might happen that $C$ is still a cycle in $D/e$ (if the cycle does not contain both endpoints of $e$), or it might be that  $C$ becomes two cycles $C_1$ and $C_2$ glued at a vertex (if both endpoints of $e$ are on the cycle). However, in this case $C_1\cup e$ and $C_2\cup e$ are also cycles of $D$, and we get $C_1$ and $C_2$ from them by the first method. Hence we can say that the cycles of $D/e$ are either also cycles in $D$, or of the form $C-e$ where $e\in C$ is a cycle of $D$.
+
+Knowing this, it is quite natural to define the circuit signature $\sigma/e$: If $e\in C$ for a cycle $C$ of $D$, then let $(\sigma/e)(C-e)=\sigma(C)|_{E-e}$, by which we mean that $((\sigma/e)(C-e))^+=(\sigma(C))^+\cap (E-e)$ and $((\sigma/e)(C-e))^-=(\sigma(C))^-\cap (E-e)$. If $e\notin C$ where $C$ is a cycle of both $D$ and $D/e$, then let $(\sigma/e)(C)=\sigma(C)$.
+By the above remark, this way we have assigned exactly one signed cycle to each underlying cycle.
+
+The following statement was proved in \cite{consistency_matroids}, but we repeat the proof since it is very short.
+
+
+Take an arbitrary nonnegative linear combination of vectors of signed circuits 
+
+$$\sum_{i=1}^s a_i \chi_{(\sigma/e)(C_i)},$$
+
+ summing to zero. Recall that for each $(\sigma/e)(C_i)$, there is a unique signed circuit $\sigma(C'_i)$ such that $\chi_{\sigma(C'_i)}|_{E - e} = \chi_{(\sigma/e)(C_i)}$.
+Now consider $\sum_{i=1}^s a_i \chi_{\sigma(C'_i)}$, which must be everywhere zero except possibly over $e$.
+But as this sum is  
+still a circulation,
+our assumption that $e$ is not a loop implies that the value on $e$ is also $0$, which in turn implies that the $a_i$'s are zeros.
+
+
+
+As we have mentioned earlier, acyclic circuit signatures can be used to construct dissections of extended root polytopes. This is explained in \cite[Corollary 2.6]{LiPostnikov} 
+for the case where the generating vectors of the root polytope lie in an affine subspace. Let us give here a construction for the general case. We choose to give the proofs, but we note that one could also reduce the general case to the affine case.
+
+Let us define the following subset of spanning trees based on a circuit signature.
+
+
+It follows from \cite[Corollary 2.6]{LiPostnikov} that if $D$ is a digraph where the two arcs of each cyclce have equal cardinality, and $\sigma$ is an acyclic circuit signature, then $\tree(D,\sigma)$ is a dissecting tree set of $D$. For general graphs, one needs to be more careful, as the following example shows. 

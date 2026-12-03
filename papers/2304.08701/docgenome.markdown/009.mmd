@@ -1,0 +1,71 @@
+
+where $D(s,\bm b)$ is the distribution with parameters $(s,\bm b)$.
+Here $s$ is a scalar factor and $\bm b\in (0, 1)^n$ is the marginal mean of $\bm z$ as shown in \cite{diaconis1979conjugate}.
+The value of $\bm b$ can be interpreted as a prior prediction (or guess) for $\mathbb{E}(\bm Z)$.
+Based on the priors for $(\bm \beta^{(1)}, \bm \beta^{(2)}, \bm \eta)$ we can derive the posteriors as follows.
+
+
+
+For priors $\bm \beta^{(i)}\sim N(\bm 0, \tau^2\bm R_i)$\change{,} $i=1,2$ \change{,} and $\bm \eta\sim D(s, \bm b)$,
+the posterior distributions of $\bm \beta^{(1)}$, $\bm \beta^{(2)}$ and $\bm \eta$ are independent of each other with the following forms.
+
+
+\begin{align}
+\bm \beta^{(i)}|\bm y, \bm z, \mu_0, \sigma^2, \bm X \sim  N &\left(\bm H_{i}^{-1}\bm F'\bm V_i(\bm y-\mu_0{\bf 1}), \sigma^2 \bm H_{i}^{-1} \right), \qquad \textrm{for } i=1, 2. \\
+\bm \eta|\bm z, \bm X\sim D&\left(1+s, \frac{\bm z+s\bm b}{1+s}\right),
+\end{align}
+
+
+where $\bm H_{i} = \bm F'\bm V_i\bm F+ \rho \bm R_i^{-1}$ with $\rho = \frac{\sigma^2}{\tau^2}$.
+
+
+
+The proof of Proposition \ref{prop:post} can be derived following the standard Bayesian framework, thus is omitted.
+To derive the Bayesian $D$-optimal design criterion, we take the posterior distributions in Proposition \ref{prop:post} to \eqref{eq:gen_crit} and set $\psi(\cdot)=\log(\cdot)$.
+The derivation is very similar to that in \eqref{eq:noninfo_Dopt_exact}, and thus we obtain the exact design criterion as
+
+
+\begin{align}
+\label{eq:conju_Dopt_exact}
+\Psi(\bm X|\mu_0,\sigma^2)&=\mathbb{E}_{\bm z,\bm \eta}\left\{ \log(p(\bm\eta|\bm z, \bm X))\right\}\\\nonumber
+&+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_{\bm \eta}\mathbb{E}_{\bm z|\bm \eta}\left\{\log\det(\bm F'\bm V_i\bm F+\rho\bm R_i^{-1})\right\}+\textrm{constant}.
+\end{align}
+
+
+As the integration of $\mathbb{E}_{\bm z, \bm \eta}\left\{ \log(p(\bm\eta|\bm z, \bm X))\right\}$ is not tractable, we adopt the same normal approximation of the posterior distribution $p(\bm \eta|\bm z, \bm X)$ as in \eqref{eq:noninfo-approx1}.
+A straightforward calculation leads to getting Fisher information matrix $\bm I(\bm \eta|\bm X)=(1+s)\bm F' \bm W_0 \bm F$.
+Thus we have
+
+
+\begin{equation}
+\label{eq:conju-approx1}
+\mathbb{E}_{\bm z,\bm \eta}\left\{ \log(p(\bm\eta|\bm z, \bm X))\right\}\approx \mathbb{E}_{\bm \eta}\{\log \det (\bm F'\bm W_0\bm F)\}+\textrm{constant}.
+\end{equation}
+
+
+Disregarding the constant, we can approximate the exact $\Psi(\bm X|\mu_0, \sigma^2)$ by
+
+
+\[
+\Psi(\bm X|\mu_0, \sigma^2)\approx \mathbb{E}_{\bm \eta}\{\log\det(\bm F'\bm W_0\bm F)\}+\frac{1}{2}\sum_{i=1}^2\mathbb{E}_{\bm \eta}\mathbb{E}_{\bm z|\bm \eta}\left\{\log\det(\bm F'\bm V_i\bm F+\rho\bm R_i^{-1})\right\},
+\]
+
+
+The following Theorem \ref{thm:info-d-criterion} gives an upper bound of the approximated criterion $\Psi(\bm X|\mu_0,\sigma^2)$ to avoid the integration with respect to $\bm z$, which plays the same role as Theorem \ref{the:noninfo-d-criterion}.
+
+
+
+Assume that the prior distributions of $\bm \beta^{(i)}$ are $\bm \beta^{(i)}\sim N(\bm 0, \tau^2\bm R_i)$ for $i=1,2$ and $\bm \eta$ has either the conjugate prior $\bm \eta\sim D(s, \bm b)$ or the noninformative prior $p(\bm \eta)\propto 1$.
+If $\bm F'\bm W_0\bm F$  is nonsingular, an upper bound of the approximated $\Psi(\bm X|\mu_0, \sigma^2)$ is
+
+
+\begin{equation}\label{eq:lower2}
+Q(\bm X)=\mathbb{E}_{\bm\eta}\left(\log\det(\bm F'\bm W_0\bm F)+\frac{1}{2}\sum_{i=1}^2\log \det(\bm F'\bm W_i\bm F+\rho \bm R_i^{-1})\right).
+\end{equation}
+
+
+For the same argument as in Section \ref{sec:noninformative}, we use the upper bound in \eqref{eq:lower2} as the optimal design criterion.
+
+
+
+The derivation of $\Psi(\bm X|\mu_0, \sigma^2)$ and $Q(\bm X)$ only needs $\bm F'\bm W_0\bm F$ to be nonsingular, which requires $m\geq q$ and $\bm \eta$ to be finitely bounded as in Section \ref{sec:noninformative}.

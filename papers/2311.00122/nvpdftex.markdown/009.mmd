@@ -1,0 +1,17 @@
+spectral embedding (ASE) provides consistent estimates of the latent positions as the number of vertices grows [103]. The ASE estimator is given by
+
+\(\hat{X}=U_AS_A^{1/2},\) where _S<sub>A</sub>_ is the diagonal matrix of the _d_ largest eigenvalues of \((A'A)^{1/2}\) and _U<sub>A</sub>_ is the _n_-by-_d_ matrix whose columns consist of the corresponding eigenvectors [103]. We estimate _P_ as \(\hat{P}=\hat{X}\hat{X}'.\)
+
+• **Latent Space Model (LSM):** In the LSM, each vertex is associated with a latent position in a Euclidean space. Edge probabilities are determined by _l_<sub>2</sub> distances between latent positions of the nodes, given by
+
+\(\text{logit}(P(i,j))=\alpha-|z_i-z_j|\) for \(1\le i<j\le n\), where \(z_i\in\mathbb{R}^d\) is the latent position of the _i<sup>th</sup>_ and \(\alpha\) is a parameter that controls overall sparsity. For LSMs, consistency of parameter estimation is generally guaranteed when the latent positions are identifiable and when certain regularity conditions regarding the distribution of latent positions and the link function are satisfied [44]. One can estimate _P_ by using the maximum likelihood estimation strategy described in [47] as implemented in the R package _latentnet_ [60].
+
+• **Degree Corrected Blockmodel (DCBM):** Under the DCBM with _K_ communities, \(P(i,j)=\theta_i\omega_{c_i}\omega_{c_j}\theta_j,\) where \(\omega\) is a _K_-by-_K_ symmetric matrix of community-community interaction probabilities, and \(\{c_i\}_{i=1}^n\) are the communities of the nodes, and \(\{\theta_i\}_{i=1}^n\) are degree parameters [54]. Several community detection methods [93, 97, 125, 34] can be used for estimating the communities \(\{\hat{c}_i\}_{i=1}^n\). The remaining parameters are estimated as \(\hat{\omega}_{rs}=\sum_{i,j:\hat{c}_i,\hat{c}_j=r}A(i,j)\), and \(\hat{\theta}_i=\frac{d_i}{\delta_r},\) where \(\delta_r=\sum_{i:\hat{c}_i=r}d_i\) is the degree of the estimated _r<sup>th</sup>_ community. We estimate _P_ as \(\hat{P}(i,j)=\hat{\theta}_i\hat{\omega}_{\hat{c}_i\hat{c}_j}\hat{\theta}_j.\)
+
+• **Popularity Adjusted Blockmodel (PABM):** Under the PABM with _K_ communities,
+
+\(P(i,j)=\theta_{ic_j}\theta_{jc_i},\) where \(\theta_{ir}\) represents the popularity of the _i<sup>th</sup>_ node in the _r<sup>th</sup>_ community, and \(\{c_i\}_{i=1}^n\) are the node communities [98]. One can use the extreme points method of [64] or the sparse subspace clustering of [89] to estimate communities, and estimate the popularity parameters as \(\hat{\theta}_{ir}=\frac{\sum_{j:\hat{c}_j=r}A(i,j)}{\sqrt{\sum_{i,j:\hat{c}_i,\hat{c}_j=r}A(i,j)}}.\)
+
+Furthermore, the exponential random graph models (ERGM) [96] were proposed to describe a network through a set of network statistics. There has also been substantial work on _graphons_ [17], which are symmetric measurable functions that represent every convergent limit of a network sequence.
+
+9

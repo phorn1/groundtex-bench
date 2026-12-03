@@ -1,0 +1,89 @@
+{
+  "markdown": "out/papers/2309.14159/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 3,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "I compared the page image with the extraction. The title, authors, affiliations, email, abstract, conference details, speaker note and copyright text all match the page. The abstract wording is faithful. The graphics placeholders stand in for the logos, which is acceptable. I found no missing, spurious or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page section by section. The header, the Introduction paragraphs, the Section 2 text, Table 1 with its caption, and the Section 3 text all match the page. The table values and the reading order are correct. The wording matches, including the page's own 'and, it is classified' and 'mon-itored', which the extraction joins as 'monitored'. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphenation artifact: \"Fermi- LAT\" has a space that should not be there; the page shows \"Fermi-LAT\" broken across lines."
+        }
+      ],
+      "analysis": "The extraction matches the page. The header, the opening paragraph, both figure captions, the section heading 4.2 and the body paragraph are all present and in order. The math is rendered adequately. \"Fermi- LAT\" has a stray space where the page breaks the line at the hyphen in \"Fermi-LAT\". This is minor. The page number is included. The \"\\mathrm{c}\\mathrm{m}\" LaTeX is ugly but renders correctly.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text in order: the opening paragraph, the joint-fit paragraph, the Figure 3 caption, the Conclusions heading and its three paragraphs, and the page number. The numbers agree, including the spectral indices, f0 = (1.25±0.08)×10^-8, Γ = -2.28±0.02 and the 112/61 hours. The formatting is only slightly off: the extraction writes \"E_0_=_10GeV\" with odd italic markup, and the unit macros render oddly, but the content is the same. The graphic is replaced by a placeholder, which is acceptable. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "A whitespace artifact from the line break splits the grant ID: 'PID2019- 105510GB-C31' appears where the page has 'PID2019-105510GB-C31'."
+        }
+      ],
+      "analysis": "The extraction matches the page's header, the continuation paragraph, the section heading, both acknowledgment paragraphs and the page number, in the right order. The page's own typos, such as 'was also been', are kept as printed. One small difference: the grant ID 'PID2019-105510GB-C31' is split across a line break on the page after 'PID2019-'. The extraction renders it as 'PID2019- 105510GB-C31', with a stray space.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared each of the 13 references with the page. Authors, titles, journals, volumes, pages and years all match. The page's typos are kept as they appear: 'Journey', 'Wilson1' and 'fromHubble'. The heading, running header and page number are present, and the order is correct. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In reference [23], 'Ground-based' is extracted as 'Ground- based'. The line-break hyphenation left a spurious space inside the compound word."
+        }
+      ],
+      "analysis": "The page is a reference list ([14]–[25]) with a running header and page number 8. The extraction has all twelve entries in order, and the header and page number are present. Authors, titles, journals, volumes, pages and years match the page. One discrepancy: in [23] the page shows 'Ground-based', broken across a line after 'Ground-'. The extraction renders it as 'Ground- based', which adds a stray space at the line-break hyphen. The line-break hyphen in 'Inter-national' in [24] was correctly joined.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 7,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 4,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

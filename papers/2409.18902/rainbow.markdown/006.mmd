@@ -1,0 +1,48 @@
+TAM ´ AS K ´ ALM ´ AN AND LILLA T  
+
+´ OTHM ´ ER ´ ESZ 
+
+from each other by switching the roles of \(C^{+}\)and \(C^{-}\). We call \(C^{+}\)and \(C^{-}\)the two _ arcs_  of \(\overrightarrow{C}\)\(\overrightarrow{C}\) . The _ vector_  of a signed cycle \(\overrightarrow{C}\)\(\overrightarrow{C}\) is the vector \(\chi_{\overrightarrow{C}}\in\mathbb{Z}^{E}\), where the coordinate of \(\chi_{\overrightarrow{C}}\)corresponding to \(e\)\(+1\)if
+ \(e\in C^{+}\), \(-1\)if
+ \(e\in C^{-}\)\(0\)if
+ \(e\notin C\). 
+
+A _ circuit signature_ \(\sigma\) is a collection of signed cycles such that for each cycle \(C\), \(\sigma\) contains exactly one of the signed cycles supported on \(C\). By a slight abuse of notation, we denote by \(\sigma(C)\)the signed cycle in
+ \(\sigma\) supported on \(C\). 
+
+A circuit signature \(\sigma\) is called _ acyclic_  if for any non-empty set of cycles \(C_{1},\dots,C_{s}\)and nonnegative coefficients \(a_{1},\dots,a_{s}\), we have \(\sum_{i=1}^{s}a_{i}\cdot\chi_{\sigma(C_{i})}\neq\mathbf{0}\). 
+
+Let \(w\colon E\to\mathbb{R}\) be a weight function. We call \(w\) generic if we have \(\sum_{f\in C^{+}}w(f)\neq\sum_{f\in C^{-}}w(f)\)for each signed cycle of
+ \(D\). 
+
+We can associate a circuit signature
+ \({\rm cir}^{w}\)to a generic weight function \(w\) in the following way: 
+
+**Definition 4.1.**  For a generic weight function \(w\colon E\to\mathbb{R}\), let
+ \({\rm cir}^{w}\)be the following circuit signature: Put a signed cycle \(\overrightarrow{C}=C^{+}\sqcup C^{-}\)\(\overrightarrow{C}=C^{+}\sqcup C^{-}\)into the signature if and only if \(\sum_{f\in C^{+}}w(f)>\sum_{f\in C^{-}}w(f)\).
+ 
+
+It is easy to see that such a signature is acyclic, since the vector \(\sum_{i=1}^{s}a_{i}\chi_{\sigma(C_{i})}\)for \(a_{i}>0\)always has a positive scalar product with
+ \(w\in\mathbb{R}^{E}\). In fact, it is a consequence of Farkas’ lemma that all acyclic signatures arise this way. 
+
+**Proposition 4.2.**  [1, Lemma 2.3.1] _ A signature_ \(\sigma\)_ is acyclic if and only if_ \(\sigma={\rm cir}^{w}\)_for some generic weight function_ \(w\)_._ 
+
+Let us also recall a way to construct an acyclic circuit signature of \(D/e\) based on an acyclic circuit signature of \(D\). 
+
+Recall how the cycles of \(D/e\) look like: If \(e\in C\) for a cycle, then \(C-e\) is a cycle of \(D/e\). If \(e\notin C\) for a cycle, then it might happen that \(C\) is still a cycle in \(D/e\)(if the cycle does not contain both endpoints of \(e\)), or it might be that \(C\) becomes two cycles \(C_{1}\) and \(C_{2}\) glued at a vertex (if both endpoints of \(e\) are on the cycle). However, in this case \(C_{1}\cup e\) and \(C_{2}\cup e\) are also cycles of \(D\), and we get \(C_{1}\) and \(C_{2}\)from them by the first method. Hence we can say that the cycles of \(D/e\) are either also cycles in \(D\), or of the form \(C-e\) where \(e\in C\) is a cycle of \(D\). 
+
+Knowing this, it is quite natural to define the circuit signature \(\sigma/e\): If \(e\in C\)for a cycle \(C\) of \(D\), then let
+ \((\sigma/e)(C-e)=\sigma(C)|_{E-e}\), by which we mean that \(((\sigma/e)(C-e))^{+}=(\sigma(C))^{+}\cap(E-e)\)and
+ \(((\sigma/e)(C-e))^{-}=(\sigma(C))^{-}\cap(E-e)\). If
+ \(e\notin C\) where \(C\) is a cycle of both \(D\) and \(D/e\), then let
+ \((\sigma/e)(C)=\sigma(C)\). By the
+ above remark, this way we have assigned exactly one signed cycle to each underlying cycle. 
+
+The following statement was proved in [4], but we repeat the proof since it is very short. 
+
+**Proposition 4.3.**  [4, Lemma 5.8] _ If_ \(\sigma\)_ is an acyclic circuit signature of_ \(D\)_, and_ \(e\)_is a non-loop edge, then_ \(\sigma/e\)_ is an acyclic circuit signature of_ \(D/e\)_._ 
+
+_Proof._  Take an arbitrary nonnegative linear combination of vectors of signed circuits \[\sum_{i=1}^{s}a_{i}\chi_{(\sigma/e)(C_{i})},\]  summing to zero. Recall that for each
+ \((\sigma/e)(C_{i})\), there is a unique signed circuit
+ \(\sigma(C^{\prime}_{i})\)such that
+ \(\chi_{\sigma(C^{\prime}_{i})}|_{E-e}=\chi_{(\sigma/e)(C_{i})}\). Now consider \(\sum_{i=1}^{s}a_{i}\chi_{\sigma(C^{\prime}_{i})}\), which must 

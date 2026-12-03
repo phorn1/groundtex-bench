@@ -1,0 +1,29 @@
+# FACTORIZATION AND IRREDUCIBILITY OF COMPOSED PRODUCTS
+
+LUKAS KÖLSCH, LUCAS KROMPHOLZ, AND GOHAR KYUREGHYAN
+
+Abstract. Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987. Composed products yield a method to construct irreducible polynomials of large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees m and n is again irreducible if and only if m and n are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation. This completes the characterization of irreducible composed products, considered in several previous papers. More generally, we give precise criteria when a diamond product satisfies conjugate cancellation. For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+
+### 1. Introduction
+
+Polynomials over the finite field F_<sub>q</sub>_ are fundamental objects in theoretical aspects and in variety of applications of finite fields. Explicit constructions of irreducible polynomials and the study of factorization of large families of polynomials are research problems with high impact on the theory and applications of finite fields, see [14, Chapter 3] for a concise overview.
+
+Brawley and Carlitz [4] introduced composed products as a root-based method to construct irreducible polynomials over F_<sub>q</sub>_ of large degrees from irreducible polynomials of small degrees. The construction uses so-called _diamond products_, which are binary operations \(\diamond:G\times G\rightarrow G\), satisfying
+
+\((\alpha\diamond\beta)^q=\alpha^q\diamond\beta^q\)
+
+for all \(\alpha,\beta\in G\). Here, _G_ is a subset of an algebraic closure <o>F</o>_<sub>q</sub>_ which is invariant under the Frobenius automorphism \(\sigma:x\rightarrow x^q\), i.e., \(\alpha^q\in G\) for all \(\alpha\in G\). Given a diamond product, the composed product1 of two monic polynomials \(f,g\in\mathbb{F}_q[X]\) is defined as
+
+\(f\diamond g=\prod_\alpha\prod_\beta(X-\alpha\diamond\beta)\)
+
+where \(\alpha\) and \(\beta\) range over the roots of _f_ and _g_, respectively.
+
+It is shown in [4] that if \((G,\diamond)\) forms a group, then the composed product \(f\diamond g\) is irreducible if and only if _f_ and _g_ are irreducible and have coprime degrees. Furthermore, it was observed in [4] that the same property holds if \((G,\diamond)\) is a semigroup satisfying the cancellation rule. However, all diamond products that form cancellation semigroups are already groups. The authors of [15] noticed that
+
+_Date_: October 24, 2026.
+
+2020 _Mathematics Subject Classification._ 11T06, 12E20.
+
+1Note the difference from the usual notion of composition, i.e., \((f\circ g)(x)=f(g(x))\).
+
+1

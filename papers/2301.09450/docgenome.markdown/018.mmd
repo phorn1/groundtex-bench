@@ -1,0 +1,90 @@
+
+which implies 
+
+
+\begin{align}\label{conv:Weak12345}
+\calL((\cvfun^n_{t+1}(Z^n_{\leq t+1}))^2 \mid Z^n_{\leq s} = z^n_{\leq s}) \weakly \calL((\cvfun_{t+1}(Z_{\leq t+1}))^2 \mid Z_{\leq s} = z_{\leq s}).
+\end{align}
+
+
+Lemma \ref{lem:gaussian_value} shows that the limiting distribution in \eqref{conv:Weak1234} is Gaussian. We can bound
+
+
+\begin{align*}
+\cvfun^n_t(z)^2 &\leq 2\E[|\cvfun^n_{t+1}(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z]^2 + 2c_t^2\E[|\cvfun^n_{t+1}(Z^n_{\leq t+1})|^2 \mid Z^n_{\leq t} = z] \\
+&\leq (2+2c_t^2)\E[|\cvfun^n_{t+1}(Z^n_{\leq t+1})|^2 \mid Z^n_{\leq t} = z].
+\end{align*}
+
+
+Therefore, 
+
+
+\begin{align*}
+\E[|\cvfun^n_t(Z^n_{\leq t})|^2 \, \mid Z^n_{\leq s} = z^n_{\leq s}]
+&\leq (2+2c_t^2)\E[\E[|\cvfun^n_{t+1}(Z^n_{\leq t+1})|^2 \, \mid Z^n_{\leq t}]\mid Z^n_{\leq s} = z^n_{\leq s}]\\
+&=(2+2c_t^2)\E[|\cvfun^n_{t+1}(Z^n_{\leq t+1})|^2 \, \mid Z^n_{\leq s} = z^n_{\leq s}].
+\end{align*}
+
+
+Hence, it is sufficient to show uniform integrability of
+
+
+\begin{align}\label{eq:UI234}
+\Big(\calL\big(\E[|\cvfun^n_{t+1}(Z^n_{\leq t+1})|^2 \mid Z^n_{\leq t}] \mid Z^n_{\leq s}=z^n_{\leq s}\big)\Big)_n.
+\end{align}
+
+
+Setting $\widetilde{W}^{n}=\E[|\cvfun^n_{t+1}(Z^n_{\leq t+1})|^2 \mid Z^n_{\leq t}]$ and $W^{n}=|\cvfun^n_{t+1}(Z^n_{\leq t+1})|^2$, this follows from Lemma \ref{lem:TowerUI} together with \eqref{conv:Weak12345} and {\bf UI($t+1$)}. Hence, {\bf UI($t$)} holds.
+
+We proceed by showing {\bf CC($t$)}. Let $z^n_{\leq t} \to z_{\leq t}$. We need to show convergence of
+
+
+\begin{align*}
+\cvfun^n_t(z^n_{\leq t})  
+&= \E[\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t}] \\  
+& \quad + c_t \left(\E[(\cvfun^n_{t+1}(Z^n_{\leq t+1}))^2 \mid Z^n_{\leq t} = z^n_{\leq t}] - \E[\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t}]^2 \right)^{1/2}.
+\end{align*}
+
+
+Indeed, by \eqref{conv:Weak1234} and \eqref{conv:Weak12345},
+
+
+\begin{align*}
+&\calL(\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t}  = z^n_{\leq t}) \weakly \calL(\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t}), \\
+&\calL((\cvfun^n_{t+1}(Z^n_{\leq t+1}))^2 \mid Z^n_{\leq t}  = z^n_{\leq t}) \weakly \calL((\cvfun_{t+1}(Z_{\leq t+1}))^2 \mid Z_{\leq t} = z_{\leq t}),
+\end{align*}
+
+
+and by \cite[Lemma 4.11]{Kallenberg-02} applied to {\bf UI($t+1$)}, it follows that
+
+
+$$
+\E[\cvfun^n_{t+1}(Z^n_{\leq t+1}) \mid Z^n_{\leq t} = z^n_{\leq t}] \to \E[\cvfun_{t+1}(Z_{\leq t+1}) \mid Z_{\leq t} = z_{\leq t}]
+$$
+
+
+and
+
+
+$$
+\E[(\cvfun^n_{t+1}(Z^n_{\leq t+1}))^2 \mid Z^n_{\leq t} = z^n_{\leq t}] \to \E[(\cvfun_{t+1}(Z_{\leq t+1}))^2 \mid Z_{\leq t} = z_{\leq t}],
+$$
+
+
+yielding {\bf CC($t$)} which completes the proof of the induction step.
+
+As a result of the induction, 
+
+
+$$
+\calL(\cvfun^n_1(Z^n_1)) \weakly \calL(\cvfun_1(Z_1))
+$$
+
+
+and $(\cvfun^n_1(Z^n_1))_n, ((\cvfun^n_1(Z^n_1))^2)_n$ are uniformly integrable. Therefore,
+
+
+\begin{align*}
+\cvfun^n_0 &= \E[\cvfun^n_{1}(Z^n_1)] + c_0\left(\E[(\cvfun^n_{1}(Z^n_1))^2] - \E[\cvfun^n_1(Z^n_1)]^2 \right)^{1/2} \\
+ &\to \E[\cvfun_{1}(Z_1)] + c_0\left(\E[(\cvfun_{1}(Z_1))^2] - \E[\cvfun_1(Z_1)]^2 \right)^{1/2} = \cvfun_0.
+\end{align*}

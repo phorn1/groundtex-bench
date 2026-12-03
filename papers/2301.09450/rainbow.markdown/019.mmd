@@ -1,0 +1,43 @@
+Lemma
+ _ Let_ \(c\in\mathbb{R}^{T}_{+}\)_satisfy_ \(\sum_{t=1}^{T}c_{t}=1\)_ and_ \(c_{t+1}\leq c_{t}\)_ for every_ \(t\)_. Then_ \(c\)_ solves_ 
+
+\[\max_{d\in\mathcal{D}_{c,T}}\sum_{t=1}^{T}d_{t}^{1/2},\quad \mathcal{D}_{c,T}=\bigg{\{}d\in\mathbb{R}^{T}_{+}:\sum_{t=1}^{T}d_{t}=1,\sum_{ s=1}^{t}d_{s}\geq\sum_{s=1}^{t}c_{s}\text{ for }t=1,\dots,T\bigg{\}}.\] (45)  
+
+_Proof._  Since \(\mathcal{D}_{c,T}\) is a convex set and the objective function is concave, we have a convex optimization problem. Consequently, it is sufficient to verify that \(c\in\mathcal{D}_{c,T}\) is a local optimum. By assumption either \(c_{1}=1\)and
+ \(c_{t}=0\)for
+ \(t\geq 2\)or there exists
+ \(t_{0}\in\{2,\dots,T\}\)such that \(c_{1}\geq\dots\geq c_{t_{0}}>0\)and
+ \(c_{t_{0}+1}=\dots=c_{T}=0\). The first case has the trivial
+ maximizer \(d_{1}=1\)and
+ \(d_{t}=0\)for
+ \(t\geq 2\).
+ Hence, it is sufficient to consider only the second case for a fixed \(c\) and \(t_{0}\in\{2,\dots,T\}\). In this case, (45) is equivalent to, with \(c=(c_{1},\dots,c_{t_{0}})\),
+ 
+
+\[\max_{d\in\mathcal{D}_{c}}\sum_{t=1}^{t_{0}}d_{t}^{1/2},\quad \mathcal{D}_{c}=\bigg{\{}d\in\mathbb{R}^{t_{0}}_{+}:\sum_{t=1}^{t_{0}}d_{t}=1, \sum_{s=1}^{t}d_{s}\geq\sum_{s=1}^{t}c_{s}\text{ for }t=1,\dots,t_{0}\bigg{\}}.\] (46)  
+
+Since \(\mathcal{D}_{c}\) is a convex set and the objective function is concave, we have a convex optimization problem. Consequently, it is sufficient to verify that \(c\in\mathcal{D}_{c}\) is a local optimum. Let 
+
+\[\mathcal{X}=\bigg{\{}x\in\mathbb{R}^{t_{0}}:\sum_{t=1}^{t_{0}}x_{ t}=0,\sum_{s=1}^{t}x_{s}\geq 0\text{ for }t=1,\dots,t_{0}\bigg{\}}\]  
+
+and note that \(\mathcal{D}_{c}\subset c+\mathcal{X}\). Consider the set of vectors \(\{b_{1},\dots,b_{t_{0}-1}\}\subset\mathbb{R}^{t_{0}}\)given by 
+
+\[b_{i,i}=1,\;b_{i,i+1}=-1,\;b_{i,j}=0\text{ for }j\notin\{i,i+1\}.\]  
+
+We claim that \(\mathcal{X}=\textrm{span}_{+}\{b_{1},\dots,b_{t_{0}-1}\}\), where 
+
+\[\textrm{span}_{+}\{b_{1},\dots,b_{t_{0}-1}\}=\bigg{\{}\sum_{k=1}^ {t_{0}-1}\lambda_{k}b_{k}:\lambda_{1},\dots,\lambda_{t_{0}-1}\geq 0\bigg{\}}.\]  
+
+To show that
+ \(\textrm{span}_{+}\{b_{1},\dots,b_{t_{0}-1}\}\subseteq\mathcal{X}\) it is sufficient to note that 
+
+\[\sum_{s=1}^{t_{0}}\sum_{k=1}^{t_{0}-1}\lambda_{k}b_{k,s}=\sum_{k= 1}^{t_{0}-1}\lambda_{k}\sum_{s=1}^{t_{0}}b_{k,s}=0,\] \[\sum_{s=1}^{t}\sum_{k=1}^{t_{0}-1}\lambda_{k}b_{k,s}=\sum_{k=1}^{ t_{0}-1}\lambda_{k}\sum_{s=1}^{t}b_{k,s}=\lambda_{t}\geq 0.\]  
+
+We now show that \(\mathcal{X}\subseteq\textrm{span}_{+}\{b_{1},\dots,b_{t_{0}-1}\}\). Take \(x\in\mathcal{X}\) and set \(\lambda_{1}=x_{1}\) (noting that \(x_{1}\geq 0\)) and
+ \(\lambda_{k}=\lambda_{k-1}+x_{k}\) for \(k\geq 2\). Hence,
+ \(\lambda_{k}\geq 0\)for every
+ \(k\) and \(\sum_{k=1}^{t_{0}-1}\lambda_{k}b_{k}=x\). 
+
+Let \(g(d)=\sum_{t=1}^{t_{0}}d_{t}^{1/2}\)and note that \(g\) is well defined and concave on \(\mathcal{D}_{c}\), and has a well defined gradient at \(c\): 
+
+\[\nabla g(c)^{{\mathrm{T}}}=\frac{1}{2}(c_{1}^{-1/2},\dots,c_{t_{0 }}^{-1/2}).\]  

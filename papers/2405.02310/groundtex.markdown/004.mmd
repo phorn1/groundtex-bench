@@ -1,0 +1,17 @@
+• Production (graph transformation) $GT1$ (Figure 3) which marks for refinement the longest edge of an element that should be refined (element for which the refinement criteria ($RC$) is fulfilled). If an element has more than one longest edge, the boundary edge will be chosen. The value of the attribute $BR$ for the longest edge is set to $1$.
+
+• Production (graph transformation) $GT2$ (Figure 4) which propagates the refinement - marks for refinement of the longest edge of the neighboring element. If the neighboring element has more than one longest edge, the boundary edge will be chosen. The value of the attribute $BR$ for the longest edge is set to $1$.
+
+• Production (graph transformation) $GT3$ (Figure 5), which propagates the refinement in the case when the neighboring element’s longest edge is the common edge and performs refinement of both elements to the longest common edge. This production replaces the CP-graph representing two big neighboring elements with a CP-graph representing four smaller elements. Figure 6 presents changes in the two-element mesh when we perform refinement (graph transformation $GT3$). The function $Calculate1(C1,C2,C3)$ and $Calculate2(C1,C2,C3)$ calculate the coordinates of vertices of the newly created first and second small triangle, respectively, on the base of coordinates of vertices of the big triangle. The function $CalculateDistance(C1,C2,C3)$ calculates the length of the newly created common edge.
+
+• Production (graph transformation) $GT4$, presented in Figure 7, performs refinement of the longest edge, which is the boundary edge. This production replaces the CP-graph representing one big boundary element with a boundary edge marked for refinement by a CP-graph representing two smaller elements. The function $Calculate1(C1,C2,C3)$ and $Calculate2(C1,C2,C3)$ calculate the coordinates of vertices of the newly created first and second small triangle, respectively, on the base of coordinates of vertices of the big triangle.
+
+![](image)
+
+Figure 2: Rivara algorithm of refinement, step by step.
+
+Figure 8 presents derivation modeling the process of Rivara refinement algorithm as presented in Figure 9.
+
+## 3 The second building block modeling the dam break with the wave equations
+
+The second building block for our simulations are the wave equations. A comprehensive review of modeling tsunami waves is described in  [26]. Seawater flow is often modeled using shallow water theory and leads to a

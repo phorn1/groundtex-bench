@@ -1,0 +1,229 @@
+{
+  "markdown": "out/papers/2403.02476/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 11,
+    "spurious_content": 9,
+    "wrong_text": 2,
+    "wrong_structure": 1,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title 'A Simple Finite-Time Analysis of TD Learning with Linear Function Approximation' is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The author line 'Aritra Mitra *' is missing from the extraction."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote 'A. Mitra is with the Department of Electrical and Computer Engineering, North Carolina State University. Email: amitra2@ncsu.edu.' is missing from the extraction."
+        }
+      ],
+      "analysis": "The abstract and introduction text match the page. Citations appear as \\cite in the extraction and as [?] on the page, which is acceptable. The page also has a title ('A Simple Finite-Time Analysis of TD Learning with Linear Function Approximation'), an author line ('Aritra Mitra *'), and a footnote with affiliation and email. The extraction omits all three.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. The page's Motivation paragraph stops at 'the scope of our', but the extraction goes on through 'inductive proof technique extends well beyond TD(0)... beyond what we cover in this note.' This is the rest of the paragraph from the following page."
+        }
+      ],
+      "analysis": "The extraction matches the page through the Related Work and Our Contribution paragraphs and the start of the Motivation paragraph, with citations and references rendered as LaTeX commands. The page ends mid-sentence at 'Second, as we discuss in Section , the scope of our'. The extraction continues well past that point, from 'inductive proof technique extends well beyond...' through 'beyond what we cover in this note.' That text is not on this page and appears to come from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text that is not on this page: the 'Motivation and Applications.' heading, 'One might ask: Why care about this new proof technique?', 'Here are our reasons. First, each new analysis of TD learning...', and 'Second, as we discuss in Section, the scope of our'. This is content from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The footnote 'Later in Section ..., we will comment on how our developments also aid the problem of finding the optimal policy.' is duplicated. It appears once inline after 'where for any V in R^n,' and again before equation (2). The page has it only once, at the bottom."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph with 'inductive proof technique extends well beyond TD(0)...'. The extraction begins earlier, with the heading 'Motivation and Applications.', the question 'Why care about this new proof technique?', and the 'First...' and 'Second, as we discuss in Section..., the scope of our' sentences. None of that text is on this page; it belongs to the previous page. The rest of the paragraph and Section 2 match the page. The footnote text appears twice in the extraction: once inline after 'where for any V in R^n,' and once again before equation (2). The page shows it only once, at the bottom. Equations and emphasis are otherwise fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Assumption 1.' heading/label before the statement 'The Markov chain induced by the policy μ is aperiodic and irreducible.' is missing from the extraction. The statement appears as an unlabeled plain paragraph."
+        }
+      ],
+      "analysis": "The extraction matches the page text and equations in reading order. The one gap is the 'Assumption 1.' label. The page shows it as a bold run-in heading before 'The Markov chain induced by the policy μ is aperiodic and irreducible.' The extraction gives the assumption sentence as a bare paragraph with no label. The later reference to 'Assumption 1' therefore has nothing to point to. The page's italic styling of the assumption statement is also not reproduced, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The labels \"Definition 1.\" and \"Lemma 1.\" that head the definition and lemma are missing from the extraction. Only the bodies appear, with no marker that they are a definition or a lemma.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page text and reading order. It keeps LaTeX cross-reference commands (\\cref, \\eqref, \\mc, \\section) unrendered. The \"Definition 1\" and \"Lemma 1\" labels are not in the extraction. The statement bodies are present, but their headings are missing. Equation numbers are omitted, which is acceptable. The remaining text, formulas and equations are accurate.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "The extraction matches the page text, equations (8)–(10), the derivation display, and the closing paragraphs in reading order. It keeps the LaTeX source references (\\eqref, \\cite) in place of rendered numbers, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Lemma 2.' and 'Lemma 3.' labels that introduce the two lemma statements are missing, as are the 'Proof.' labels that begin each proof. The statements and proofs therefore blend into the surrounding text."
+        }
+      ],
+      "analysis": "The mathematical content of the extraction matches the page: equations (11)–(14), the iterated inequality chain, and the connecting prose all agree. However, the page's lemma headers 'Lemma 2.' and 'Lemma 3.' and the 'Proof.' labels are absent. As a result the lemma statements run straight into the surrounding text and the proofs have no visible start. The proof-end squares are also omitted, but that is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Cross-references are left as unresolved LaTeX label keys (Lemma~\\ref{lemma:driftbnd}, \\eqref{eqn:nrmbnd}, \\eqref{eqn:nrmbnd2}, \\eqref{eqn:Lipschitz}). The page shows 'Lemma 3', '(7),(8)' and '(5)'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Lemma 4.' heading label and the 'Proof.' marker are missing. The lemma statement and the start of the proof run on with no label."
+        }
+      ],
+      "analysis": "The math and the proof steps match the page: the decomposition T1 to T4, the bounds on T1 and T3, and the chain of inequalities for E[T2]. Reading order is preserved. Two things differ. The extraction drops the 'Lemma 4.' label and the 'Proof.' marker. It also leaves the cross-references as raw LaTeX, such as Lemma~\\ref{lemma:driftbnd}, \\eqref{eqn:nrmbnd}, \\eqref{eqn:nrmbnd2} and \\eqref{eqn:Lipschitz}. The page shows these as 'Lemma 3', '(7),(8)' and '(5)'. The raw label keys are not the visible text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The labels \"Theorem 1.\", \"Theorem 2.\", \"Proof.\" and \"Remark 1.\" are missing. The theorem statements, proofs and remark appear as bare paragraphs, so the structure is lost."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Cross-references appear as raw, unresolved LaTeX (Definition~\\ref{def:mix}, Lemma~\\ref{lemma:base}, Eq.~\\eqref{eqn:main_recursion}, Theorem~\\ref{thm:ind_main}). The page shows resolved numbers such as Definition 1, Lemma 2, Eq. (10) and Theorem 1. The equation number (15) is also absent."
+        }
+      ],
+      "analysis": "The body text and equations match the page: the recursion, the step-size condition, the induction proof, and the Theorem 2 proof and remarks. The extraction uses unresolved LaTeX \\ref commands where the page shows numbers (Definition 1, Lemma 2, Lemma 4, Eq. (10), Eq. (15), Theorem 1/2). However, it drops the structural labels the page shows: \"Theorem 1.\", \"Theorem 2.\", \"Proof.\" and \"Remark 1.\". Equation number (15) is also not shown, and the QED boxes are omitted, though these are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark 2.' and 'Theorem 3.' headings that introduce the remark and the theorem are missing. As a result, the theorem statement is not marked as a theorem."
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order closely. The step-size remark, the averaging paragraph, Eq. (16), the C_1 expression, the follow-up paragraph and the three-step list all match the page. Citations and equation references appear as LaTeX commands, which is acceptable. The one discrepancy is that the bold-italic headings 'Remark 2.' and 'Theorem 3.' are visible on the page but absent from the extraction. The theorem statement begins with a stray brace group, '{Define ...', with no 'Theorem 3' label, and the remark also lacks its label.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'parameter $\\theta$. To extend our results beyond the linear SA setting, we make the following standard assumptions.' The page ends at 'is affine in the', so this text comes from the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page through the paragraph beginning 'where {α_t} is the learning-rate...'. Its final sentence, however, runs past the end of the page. The page stops mid-sentence at 'is affine in the'. The extraction continues with 'parameter θ. To extend our results beyond the linear SA setting, we make the following standard assumptions.' That text is not on this page. Citations and references appear as LaTeX commands and the visible text is otherwise faithful, including equations (17) and (18) and the section heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page: 'where {α_t} is the learning-rate (step-size) sequence. Algorithms within the TD(λ) family are instances of linear SA... where g(θ;X_t) is affine in θ.' The page opens with 'parameter θ. To extend our results beyond the linear SA setting...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page with 'with i.i.d. data. However, there is little to no work ... Lemma 3 from srikant2019finite ... several other iterates from the past.' The page ends at 'in the context of optimization'. This text comes from the next page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Assumption 2.', 'Assumption 3.' and 'Theorem 4.' labels are missing. The assumption and theorem statements appear as plain unlabeled text, and the original sentence fragment 'parameter θ.' that starts the page is not reproduced."
+        }
+      ],
+      "analysis": "The middle of the extraction matches the page: Assumptions 2 and 3, Eqs. 19–21, Theorem 4, the proof remark, the Main Takeaway and the perturbation paragraph. The edges do not match. The page begins mid-sentence with 'parameter θ. To extend our results...', but the extraction begins with different text about the learning-rate sequence and TD(λ) being linear SA, none of which is on this page. The extraction also continues past where the page ends. The page's last line is '...extensively studied in the context of optimization', but the extraction adds 'with i.i.d. data. However, there is little to no work... Lemma 3 from srikant2019finite... several other iterates from the past.' That text belongs to the next page. Smaller points: the 'Assumption 2.' and 'Assumption 3.' labels and the 'Theorem 4.' label are not in the extraction. The Eq. 19 and Eq. 20 environments are rendered without numbers, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph fragment ('where $\\tilde{g}_t$ is a perturbed version… studied in the context of optimization') that is not on this page. It belongs to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "List items 4 (step-size design, mixing time estimation) and 5 (multi-agent setting) appear in the extraction but not on the page, which ends after item 3."
+        }
+      ],
+      "analysis": "The page opens mid-paragraph with 'with i.i.d. data.' and ends at conclusion list item 3. The extraction adds a large block of text before that point, starting at 'where g̃_t is a perturbed version…' and running to '…optimization'. That text is not on this page. It also adds list items 4 and 5, which are not on the page either. The content from 'with i.i.d. data' through item 3 matches the page. Citations and cross-references appear as raw LaTeX commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Items 1, 2 and 3 of the list (tianNN, two-time-scale, delays/compression) are not on this page. They appear to come from the previous page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Lemma 5.' label before the statement 'Given any x ∈ R^n, the following is true' is missing. The statement is shown as plain text, not as a lemma. The later 'second inequality follows from Lemma 5' reference then has no visible target."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The list numbering would be 1–5, but the page shows only items 4 and 5, numbered 4 and 5."
+        }
+      ],
+      "analysis": "The page starts with list item 4 (step-size design), then item 5, then Section A 'Omitted Proofs' and the proof of Lemma 1. The extraction begins with items 1, 2 and 3, which are not on this page. They come from the previous page. Because of this, the enumerate list would number the items 1–5, but the page shows 4 and 5. The proof text and equations match the page. The page labels the quoted result 'Lemma 5.' in bold, with the statement in italics. The extraction drops that label and the statement's italic emphasis. Its later reference to Lemma~\\ref{lemma:roytsit} therefore has no visible target on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "I compared the extraction with the page line by line. The text, equations (25)–(27), the (*), (**) and (***) bounds, and the Bernoulli's inequality remark all match the page. The page shows no '+' at the start of the second line of the display, and the extraction has none either. The cross-references are written as \\ref commands (Lemma 1, Theorem 3, Eq. (9) and so on), which is acceptable. I found no missing or spurious content and no ordering problems.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [],
+      "analysis": "The extraction matches the page's text and equations in order: the definition of lambda, Cases 1 and 2, the Case 1 and Case 2 bounds, C_1, and the closing paragraph. Citations and equation references appear as LaTeX commands (\\cite, \\eqref, \\ref). That is acceptable, because the page renders them as [?] and numbers. I found no missing or spurious content and no ordering problems.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 16,
+    "extracted": 16,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 13,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,25 @@
+event arrival and that the edge weight exponentially decays over time in the absence of events [14]. This assumption is reminiscent of the Hawkes process, which is a self-exciting point process model [15–19], with the time-dependent edge weight corresponding to the event rate of the non-homogeneous Poisson process generating event sequences. The tie-decay networks have been used for the PageRank centrality [14, 20], opinion dynamics modeling [21], diffusion dynamics [22], epidemic dynamics [23], and network embedding [24, 25].
+
+There are limitations of the current tie-decay network model. First, the tie-decay network model gives rise to discontinuity of edge weights upon event arrivals. In contrast, some temporal network analyses assume the continuity of edge weights in time such as adaptive network dynamics [26, 27]. Second, there are situations in which the effect of discrete events does not instantly come in action such as epidemiological dynamics [28–30], social dynamics [31, 32], and neuronal dynamics [33–35].
+
+To alleviate these limitations, we extend the tie-decay network model by allowing the edge weight (i.e., tie strength) to increase with a delay in response to a contact event on the edge and to avoid instantaneous jumps in the edge weight. Specifically, we continuously and gradually increase the edge weight, which is assumed to exponentially decay at large delay. To realize this property, we graft a cubic spline polynomial and an exponential tail to represent the effect of a single contact event on the edge weight over time. This combination allows us to maintain a concise and memory- and time-efficient updating rule for the edge weight owing to the exponential tail part, while resolving the two aforementioned problems thanks to the spline part. We also provide some mathematical properties of the proposed tie-decay network model and numerically demonstrate the method with network embedding, an opinion spreading dynamics model, and an epidemic dynamics model.
+
+## 2 Tie-decay network models
+
+In this section, we introduce the tie-decay network and propose its extension using cubic spline polynomials.
+
+### 2.1 Exponential tie-decay network
+
+We first explain the original tie-decay network model, in which the edge weight exponentially decays over time in the absence of external input [14]. Consider an edge $(i, j)$ between the $i$th and $j$th nodes in the given network with $N$ nodes. We assume that input data are a sequence of time-stamped contact events on any edge. We represent such a sequence on edge $(i, j)$ by $\{ \tilde{t}_1, \tilde{t}_2, \ldots\}$, where $0\le\tilde{t}_1 \le\tilde{t}_2 \le\cdots$, and $\tilde{t}_{\ell}$ is the time of the $\ell$th event on edge $(i, j)$; we do not indicate the edge index in $\tilde{t}_{\ell}$ for simplifying the notation. We denote the $N\times N$ time-dependent weighted adjacency matrix of the tie-decay network by $B(t)=[b_{ij}(t)]$, where $b_{ij}(t)$ represents the weight of the edge $(i,j)$ at time $t$ ($\ge0$). We set
+
+$$b_{ij}(t) = \sum_{\ell; \tilde{t}_\ell\le t} e^{-\alpha(t-\tilde{t}_\ell)}H(t-\tilde{t}_\ell),$$
+
+where $H$ denotes the Heaviside step function [14]. Equation (1) indicates that $b_{ij}(t)$ increases by $1$ when an event occurs on $(i,j)$ and decays exponentially in time at rate $\alpha$ $(>0)$. We refer to this original tie-decay network model as the exponential tie-decay network. We show in Fig. 1(a) an example time course of $b_{ij}(t)$.
+
+The exponential decay in Eq. (1) results in a convenient updating rule for matrix $B(t)$ upon arrivals of time-stamped events at arbitrary edges and times. To elaborate, we consider a sequence of times $0\le t_1 < t_2 < \cdots< t_n$, where $t_\ell$ is the $\ell$th time at which least one event occurs between any pair of nodes in the network, and $n$ is the number of unique times at which any event occurs in the given data. Then, we obtain
+
+$$B(t) = \sum_{\ell; t_\ell\le t} e^{-\alpha(t-t_\ell)}A_\ell,$$
+
+where $A_\ell$ is the adjacency matrix of the input network at time $t_\ell$. In other words, the $(i, j)$ entry of $A_{\ell}$ is equal to the number of events occurring on $(i, j)$ at time $t_{\ell}$. Equation (2) yields
+
+$$B(t_{\ell+1}) = e^{-\alpha(t_{\ell+1}-t_\ell)}B(t_\ell) + A_{\ell+1},$$

@@ -1,0 +1,37 @@
+Consequently if we integrate equation (26) by $\bar{s}_t^c$ and divide $f(\bar{y}_t,\bar{s}_t|\mathcal{F}_0)$, we get equation (17). Thus, conditional on $\bar{s}_t$ and $\mathcal{F}_0$, $\bar{y}_t$ and $\mathsf{P}$ are independent. Also, it follows from equation (26) that
+
+$$\begin{aligned}f(\bar{s}_t^c,\mathsf{P}|\bar{s}_t,\mathcal{F}_t)=f(s,\mathsf{P}|\mathcal{F}_0)\big/f(\bar{s}_t|\mathcal{F}_0).\end{aligned}$$
+
+By dividing the above equation by equation (17), we obtain equation (18). To prove equation (19), let us consider a conditional density function $f(\Pi_{\hat{s}},\Gamma_{\hat{s}},\mathsf{P}|s,\mathcal{F}_t)$. Equation (20) can be written by
+
+$$f(\bar{y}_t,\Pi_{\hat{s}},\Gamma_{\hat{s}},s,\mathsf{P}|\mathcal{F}_0)=f(\bar{y}_t,\Pi_{\hat{s}},\Gamma_{\hat{s}}|s,\mathcal{F}_0)f(s,\mathsf{P}|\mathcal{F}_0).$$
+
+On the other hand, by the conditional probability formula, it holds
+
+$$f(\bar{y}_t,\Pi_{\hat{s}},\Gamma_{\hat{s}},s,\mathsf{P}|\mathcal{F}_0)=f(\bar{y}_t,\Pi_{\hat{s}},\Gamma_{\hat{s}}|s,\mathsf{P},\mathcal{F}_0)f(s,\mathsf{P}|\mathcal{F}_0).$$
+
+Therefore, one conclude that conditional on $s$ and $\mathcal{F}_0$, the random matrix $(\bar{y}_t,\Pi_{\hat{s}},\Gamma_{\hat{s}})$ and transition probability matrix $\mathsf{P}$ are independent. Thus, equation (19) holds. That completes the proof.
+
+It should be noted that according to the Markov property (4), it follows from equation (18) that the assumption for a Markov chain in the book of Hamilton (1994) always holds, namely,
+
+$$\begin{aligned}f(s_{t+1}|\bar{s}_t,\mathsf{P},\mathcal{F}_t)=f(s_{t+1}|s_t,\mathsf{P},\mathcal{F}_0).\end{aligned}$$
+
+## 3 Special Case of Bayesian MS–VAR($p$) process
+
+In this section, we consider a special case of the Bayesian MS–VAR($p$) process. The Bayesian MS–VAR($p$) process can be written by the following equation
+
+$$y_t=\Pi_{s_t}\mathsf{Y}_{t}+\xi_t=(\mathsf{Y}_{t}'\otimes I_n)\pi_{s_t}+\xi_t, ~~~t=1,\dots,T,$$
+
+where $\otimes$ is the Kronecker product of two matrices and $\pi_{s_t}:=\text{vec}(\Pi_{s_t})$ is an $(nd\times1)$ vectorization of the random coefficient matrix $\Pi_{s_t}$. Now we define distributions of the random coefficient vector $\pi_{s_t}$ and covariance matrix $\Sigma_{s_t}$. We assume that conditional on the regime $s_t$ and initial information $\mathcal{F}_0$, a distribution of the random covariance matrix $\Sigma_{s_t}$ is given by
+
+$$\Sigma_{s_t}~|~s_t,\mathcal{F}_0\sim\mathcal{IW}(\nu_{0,s_t},V_{0,s_t})$$
+
+where the notation $\mathcal{IW}$ denotes the Inverse–Wishart distribution, $\nu_{0,s_t}>n-1$ is a degrees of freedom and $V_{0,s_t}$ is a positive definite scale matrix and both are prior hyperparameters, corresponding to the regime $s_t$. Consequently, a distribution of the residual vector $\xi_t$ equals
+
+$$\xi_t~|~\Sigma_{s_t},s_t,\mathcal{F}_0\sim\mathcal{N}\Big(0,\Sigma_{s_t}\Big),$$
+
+where $\mathcal{N}$ denotes the normal distribution. Also, we assume that conditional on the covariance matrix $\Sigma_{s_t}$, regime $s_t$, and initial information $\mathcal{F}_0$, a distribution of the random coefficient vector $\pi_{s_t}$ is given by
+
+$$\pi_{s_t}~|~\Sigma_{s_t},s_t,\mathcal{F}_0\sim\mathcal{N}\Big(\pi_{0,s_t},\Lambda_{0,s_t}\otimes\Sigma_{s_t}\Big),$$
+
+where $\pi_{0,s_t}$ is an $(nd\times1)$ prior hyperparameter vector at regime $s_t$ and $\Lambda_{0,s_t}$ is a symmetric positive definite $(d\times d)$ prior hyperparameter matrix at regime $s_t$.

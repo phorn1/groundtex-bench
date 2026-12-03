@@ -1,0 +1,19 @@
+Figure 2: Overview of the approach. Initially, we sample two independent source domain images \(\mathbf{x}_{s,1}\) and \(\mathbf{x}_{s,2}\)along with one target domain image \(\mathbf{x}_{u}\). This target domain image is then fed into two perturbation streams, in which independent augmentations are applied to the target image, denoted as \(\tilde{\mathbf{x}}_{u,1}\)\(\tilde{\mathbf{x}}_{u,1}\) and \(\tilde{\mathbf{x}}_{u,2}\)\(\tilde{\mathbf{x}}_{u,2}\). In total five samples are concatenated and fed into the depth estimation model \(f(\cdot)\). Afterwards, the predictions are chunked back into their initial shapes. The loss on the supervised domain is computed by enforcing consistency between the sum of predictions and the sum of the two ground truth samples. Finally, the unsupervised loss is calculated by enforcing consistency between generated perturbations. Yellow and blue colors correspond to the supervised source and the unsupervised target domain, respectively. 
+
+### P ERTURBATION CONSISTENCY 
+
+We seek to minimise the differences between predictions on augmented versions of the same input image. Due to the unsupervised domain adaptation setting where no depth annotation for the target domain is available, we rely on enforcing consistency between multi-stream perturbed image predictions in the target domain. For each input sample, we apply the RandAugment ( Cubuk et al. ,  2019 ) algorithm to generate multiple perturbed views, or ”streams”, of the data. Each augmentation chain is applied independently to a target sample \(\mathbf{x}_{u}\) to produce uniquely transformed versions of the input. In total, we generate two augmented versions of the image, in addition to the initial unlabelled target domain image \(\mathbf{x}_{u}\): 
+
+\[\tilde{\mathbf{x}}_{u,1}=RA_{Depth,1}(\mathbf{x}_{u}),\] (2)  \[\tilde{\mathbf{x}}_{u,1}=RA_{Depth,1}(\mathbf{x}_{u}),\] (2)  
+
+\[\tilde{\mathbf{x}}_{u,2}=RA_{Depth,2}(\mathbf{x}_{u}),\] (3)  \[\tilde{\mathbf{x}}_{u,2}=RA_{Depth,2}(\mathbf{x}_{u}),\] (3)  
+
+where \(RA_{Depth,1}\) and \(RA_{Depth,2}\) represent independent RandAugment operations. The multi-stream perturbed images \(\tilde{\mathbf{x}}_{u,1}\)\(\tilde{\mathbf{x}}_{u,1}\) and \(\tilde{\mathbf{x}}_{u,2}\)\(\tilde{\mathbf{x}}_{u,2}\) along with an initial sample \(\mathbf{x}_{u}\) are then fed through the depth estimation model \(f(\cdot)\) to obtain three predicted depth maps. All three depth predictions should be consistent; therefore, we compute the \(\mathcal{L}_{1}\) loss between the predicted depth maps to enforce consistency: 
+
+\[\mathcal{L}_{cons}^{u}=\sum_{i=1}^{N}\lVert f(\mathbf{x}_{u,i})-f (\tilde{\mathbf{x}}_{u,1,i})\rVert_{1}+\lVert f(\mathbf{x}_{u,i})-f(\tilde{ \mathbf{x}}_{u,2,i})\rVert_{1},\]  
+
+where \(N\) is the batch size. We empirically observed that two augmented versions of each unlabelled sample provided the best trade-off between boosting performance via view redundancy and managing memory costs. Moreover, prior work on semi-supervised learning has shown that generating multiple perturbed views of unlabelled data strengthens consistency regularisation ( Berthelot et al. ,  2019 ;  Caron et al. ,  2020 ). 
+
+### P AIRWISE LOSS 
+
+While the unsupervised perturbation consistency adapts the model to the target domain without source supervision, there is no way to directly assess the quality and accuracy of pseudo-labels \(f(\mathbf{x}_{u}),f(\tilde{\mathbf{x}}_{u,1})\) and \(f(\tilde{\mathbf{x}}_{u,2})\). Errors can accumulate during training as the network learns potentially incorrect target predictions. For that reason, we regularise the training process, leveraging a pairwise loss \(\mathcal{L}^{s}_{\Sigma}\)in the source domain \(D_{S}\). Specifically, for each source domain 

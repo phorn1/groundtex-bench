@@ -1,0 +1,27 @@
+<graphics>
+
+Figure 1: Left: Histograms of \(R_\mathrm{Bayes}^2\) for the three models fitted to the simulated data: the model with only the fixed effect (`fit0`), the model with both fixed and random effects (`fit1`), and the model with fixed effects, random effects, and a smooth term (`fit2`). Right: The true smooth term (dashed line) compared to the estimated smooth term in the fitted model `fit2`.
+
+We fit three models to the simulated data using the model-fitting functions from the `rstanarm` package in `R`: a model with only the fixed effect (`fit0`), a model with both fixed and random effects (`fit1`), and a model including the fixed and random effects and the smooth term (`fit2`).
+
+`library("rstanarm")`
+
+`fit0 \<- stan\_glm(y ~ x1, data=dat, family=neg\_binomial\_2)`
+
+`fit1 \<- stan\_glmer(y ~ x1 + (1|z1), data=dat, family=neg\_binomial\_2)`
+
+`fit2 \<- stan\_gamm4(y ~ x1 + s(u1), random= ~ (1|z1),`
+
+`data = dat, family=neg\_binomial\_2)`
+
+Histograms of \(R_\mathrm{Bayes}^2\) for the fitted models, along with a comparison between the true smooth term (dashed line) and the estimated smooth term f<sub>1</sub>(_u_) from the third model, are shown in Figure 1. Despite some minor discrepancies, the estimated smooth term closely matches the true f<sub>1</sub>(_u_).
+
+Figure 1 shows that the three fitted models explain approximately 10%, 35%, and 60% of the variation in the posterior predictions, respectively. The partial Bayesian _R_<sup>2</sup> can be used to assess how much of the unexplained variation in the model `fit0` is due to the exclusion of random effects and the smooth term.
+
+`mean(bayes\_R2\_partial(fit2, term="x1"))`
+
+`[1] 0.5641814`
+
+The partial Bayesian _R_<sup>2</sup> indicates that around 55% of the unexplained variation in the `fit0` model is attributable to the exclusion of random effects and the smooth term.
+
+10

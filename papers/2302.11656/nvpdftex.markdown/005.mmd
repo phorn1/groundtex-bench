@@ -1,0 +1,19 @@
+and the mortality rate for Medicare enrollees (Wu et al., 2020) in Texas at the ZIP code level. In Section 5, we conclude the paper with a discussion and avenues for future work. The code for the simulations and the application can be found at `https://github.com/dafzorzetto/HTEBayes`.
+
+## 2 Confounder-Dependent Mixture Model
+
+### 2.1 Setup, Definitions, and Assumptions
+
+Let _i_ be the study unit, with \(i\in\{1,\dots,n\}\), and \(T_i\in\{0,1\}\) be the binary treatment with observed value _t<sub>i</sub>_. According to the Rubin Causal Model (Rubin, 1974), the potential outcomes for unit _i_ are defined as \(\{Y_i(0),Y_i(1)\}\in\mathbb{R}^2\), for _i_=1_,...,n_. Specifically, _Y<sub>i</sub>_(0) is the outcome when the unit _i_ is assigned to the control group, while _Y<sub>i</sub>_(1) is the outcome when it is assigned to the treatment group.
+
+In practice, however, for _i_=1_,...,n_, we observe only \(y_i\in\mathbb{R}\), that is the realization of the random variable _Y<sub>i</sub>_ defined as
+
+\(Y_i:=(1-T_i)\cdot Y_i(0)+T_i\cdot Y_i(1).\)
+
+Conversely, we can not observe the realization \(y_i^{mis}\in\mathbb{R}\) of the random variable \(Y_i^{mis}\) defined as \(Y_i^{mis}:=T_i\cdot Y_i(0)+(1-T_i)\cdot Y_i(1)\).
+
+Additionally, we define \(x_i\subseteq\mathcal{X}\) the _p_-dimensional vector of subject-specific background characteristics, covariates, and potential confounders--also called pre-treatment variables. Each vector _x<sub>i</sub>_ can contain both categorical and continuous variables. The tuple (_y<sub>i</sub>,t<sub>i</sub>,x<sub>i</sub>_) for _i_=1_,...,n_ therefore represents the observed quantities.
+
+Our goal is to estimate the causal effect of the treatment on the outcome on the basis of the potential outcome and the observed covariates _x_. To do so, it is necessary to specify causal effects of interest and the assumptions needed to identify these estimands from real-world data. In particular, the causal effects are defined as functions of the two potential outcomes. While it is possible to
+
+5

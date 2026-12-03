@@ -1,0 +1,66 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+
+for some coefficients $c_{ij}\in\FF_q$, and coefficient polynomials $\chi_i\in\FF_q[Y]$ and $\psi_j\in\FF_q[X]$ defined in the obvious way. All three of them are instances of \Cref{Equ:Diam-Prod-Repr}. For example, we obtain the last one by letting $r = n$, $v_s(Y) = Y^{s-1}$, and $u_s(X) = \sum_{i=0}^{m-1} c_{i,s-1}X^i$ for $s = 1,\dots,n$.
+
+The main advantage that comes with \Cref{Equ:Diam-Prod-Repr} is that the coefficient polynomials can be chosen flexibly. Ultimately, this leads to the applicability of our methods to other classes of polynomials, e.g., $\phi(X,Y) = \sum_{i=0}^{m-1}\sum_{j=0}^{n-1}c_{ij}X^{q^i}Y^{q^j}$, which are the subject of \Cref{Sec:Normal}.
+
+We now consider the following question: When does the $\phi$-product of a given $\phi\in\FF_q[X,Y]$ satisfy conjugate cancellation on $\Gap_m\times\Gbp_n$? In other words, we need to check if for every $k$ with $\gcd(m,n)\mid k$ it holds that
+
+
+\begin{align}
+	\phi(\alpha,\beta) = \phi(\alpha^{q^k},\beta) &\implies \alpha = \alpha^{q^k}, \label{Equ:CC-Phi-Prod-a}\\
+	\phi(\alpha,\beta) = \phi(\alpha,\beta^{q^k}) &\implies \beta = \beta^{q^k} \label{Equ:CC-Phi-Prod-b}
+\end{align}
+
+
+where $(\alpha,\beta)\in \Gap_m\times\Gbp_n$. In some of the later proofs we consider only  \Cref{Equ:CC-Phi-Prod-a}. We refer to this as the right-sided conjugate cancellation, as we cancel out the argument on the right-hand side. It is clear from the symmetry in the representation \Cref{Equ:Diam-Prod-Repr} that analogous statements can be proven for \Cref{Equ:CC-Phi-Prod-b} as well by switching the roles of $u_s$ and $v_s$.
+
+The following \namecref{Lma:Coeff-Polys} generalizes \cite[Lemma 8]{munemasa2016NoteBrawleyCarlitzTheorem}.
+
+
+	Let  $m,n>1$, $~k\geq 1$, $\beta \in \FFA_q(n)$ and $\phi\in\FF_q[X,Y]$ have a representation
+	
+
+\[ \phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y). \]
+
+
+	Further, let $\{v_s(\beta) \mid s=1,\dots,r\}$ be linearly independent over $\FF_{q^m}$ and $\alpha\in\FFA_q(m)$. Then  $\phi(\alpha^{q^k},\beta) = \phi(\alpha,\beta)$ if and only if $u_s(\alpha) \in \FF_{q^k}$ for every $s = 1,\dots,r$.
+
+
+
+	Assuming that $\phi(\alpha^{q^k},\beta) = \phi(\alpha,\beta)$, simple calculation shows
+	
+
+\begin{align*}
+		0 &= \phi(\alpha^{q^k},\beta) - \phi(\alpha,\beta)\\
+		&= \sum_{s=1}^r \left(u_s(\alpha)-u_s(\alpha^{q^k})\right) v_s(\beta)\\
+		&= \sum_{s=1}^r \left(u_s(\alpha)-u_s(\alpha)^{q^k}\right) v_s(\beta),
+	\end{align*}
+
+
+ 	where we use that $u_s\in\FF_q[X]$ and hence $u_s(\alpha) \in \FF_{q^m}$.
+	Because of the linear independence of the elements $v_s(\beta)$ over $\FF_{q^m}$, we must have $u_s(\alpha) = u_s(\alpha)^{q^k}$ for all $s = 1,\dots,r$. The converse is obvious.
+
+
+
+	Let  $m,n>1$ and $\phi\in\FF_q[X,Y]$ have a representation 
+
+\[ \phi(X,Y) = \sum_{s=1}^r u_s(X)v_s(Y). \]
+
+
+    Further, let $\beta\in\FFA_q(n)$ such that $\{v_s(\beta) \mid s=1,\dots,r\}$ are linearly independent over $\FF_{q^m}$ and $\alpha\in\FFA_q(m)$. Then  the implication
+	
+
+\begin{equation}\label{Equ:Lma32-Implication}
+		\phi(\alpha,\beta) = \phi(\alpha^{q^k},\beta)\implies \alpha = \alpha^{q^k}
+	\end{equation}
+
+
+	holds for every $k\in\ZZ$ if and only if $\FF_q(u_1(\alpha),u_2(\alpha),\dots,u_r(\alpha)) = \FF_{q^m}$.
+

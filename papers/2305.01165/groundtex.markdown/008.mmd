@@ -1,0 +1,13 @@
+![](image)
+
+Fig. 5: Comparison of different reconstructed methods. (a) The high-resolution image of human lips. (b) The image reconstructed by Bicubic algorithm. (c)-(f) The results reconstructed by the super-resolution model trained with (c) COCO dataset; (d) mouse back PAA images; (e) real human lips PAA images; (f) forged human lips PAA images. (g) PSNR and SSIM of different reconstructions, and the mean scores are marked with larger circles; The lower-right chart shows PSNR and SSIM of results from different reconstruction methods, where different datasets are marked with different colors. Scale bar: 0.50mm.
+
+Additionally, the forged PAA dataset, comprising over 10,000 images after screening, is much larger than the authentic PAA dataset with only 202 images. It is worth noting that the PSNR and SSIM metrics in the table in Fig. 5 are lower than those shown in Fig. 4(g)-(h) due to the uncontrollable variations in sampling conditions for the two datasets, such as differences in laser intensity, spot diameter, and sampling interval.
+
+Our experiment confirms the proposed method’s capability to reconstruct images of organs, particularly in the senarios where the training dataset is insufficient. In clinical settings, PAA imaging may expose organs to high laser energy, potentially causing damage. However, our proposed method can enhance the resolution of deep organ images yet minimizes the laser exposure.
+
+### 3.4 Evaluation on PAA image sequence with video-frame rate
+
+Dynamic monitoring in vivo needs high-resolution PAA images at a reasonably fast imaging speed, which is infeasible by traditional MEMS-based PAA methods. We future reconstruct PAA images over time to demonstrate the coherence of adjacent frames, which is the key for dynamic monitoring. To accelerate the sampling process, we directly record the maximum projection images of the organ. The high-resolution PAA images is accelerated from $\frac{1}{180}$ frames per second to $\frac{1}{4}$ frames per second.
+
+To obtain low-resolution PAA images in a video-frame-rate, we perform a spatial downsample of the original video comprising 33 frames, using a downsample ratio of 1/4, which corresponds to the magnification of our super-resolution model. Subsequently, we utilize the aforementioned methods to reconstruct the dynamic monitoring video. As shown in Fig. 6, the green squares highlight the differences among the ground truths, the results of the super-resolution model trained with mouse brain dataset, and the forged human lips dataset, where the results of the

@@ -1,0 +1,165 @@
+{
+  "markdown": "out/papers/2404.00179/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 8,
+    "wrong_text": 7,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The paragraph starting 'In addition, field boundary delineation presents several unique challenges and opportunities...' and ending '...In remote sensing' is entirely missing. It fills the right column below the figure caption."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citations are rewritten in narrative style, e.g. 'Bush and House (1993); Cotter et al. (2010)'. The page uses parenthetical style, e.g. '(Bush and House 1993; Cotter et al. 2010)', '(Sadeh et al. 2019)', '(Nakalembe and Kerner 2022)'."
+        }
+      ],
+      "analysis": "The title, authors, abstract, affiliations, the first Introduction paragraph and the Figure 1 caption are present and read correctly. The right column's text is only partly covered. Its first lines, 'solutions by end-users ... food security', are joined to the first paragraph, which is fine. The whole paragraph that begins 'In addition, field boundary delineation presents several unique challenges...' is missing, and it runs to 'In remote sensing' at the bottom of the page. The citations are also rendered as 'Bush and House (1993); Cotter et al. (2010)', 'Sadeh et al. (2019)' and 'Nakalembe and Kerner (2022)'. The page shows parenthetical citations such as '(Bush and House 1993; Cotter et al. 2010)'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: 'In addition, field boundary delineation presents ... While image datasets include only the red, green, and blue color channels, remote sensing image datasets typically provide four ... wavelengths in the electromagnetic spectrum...'. The page starts at 'image datasets, labels are often noisy...'. This text comes from page 1."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with content that is not on this page: the continuation 'boundary.', the paragraph 'Most prior approaches assume...', the '## Methods' heading, the '### Multi-region transfer learning' subsection, and the paragraph starting 'In most transfer learning approaches...'. The page ends at 'distance to the closest'. This text comes from the next page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The citation formats differ from the page. The page shows 'Wang, Waldner, and Lobell 2022', 'Meyer, Lemarchand, and Sidiropoulos 2020', 'North, Pairman, and Belliss 2018', 'Badrinarayanan, Kendall, and Cipolla 2017' and 'Chan and Vese 2001'. The extraction instead shows 'Wang et al. (2022)', 'Meyer et al. (2020)', 'North et al. (2018)', 'Badrinarayanan et al. (2017)' and 'Chan and Vese (2001)'."
+        }
+      ],
+      "analysis": "The page is page 2 of the PDF. It starts mid-paragraph at 'image datasets, labels are often noisy...' and ends mid-sentence at '...distance to the closest'. The extraction does not match that span. It opens with a long passage ('In addition, field boundary delineation presents...' through 'While image datasets include only the red, green, and blue...') that belongs to page 1. It also ends with content that is not on this page: the end of the Waldner sentence ('boundary.'), the 'Most prior approaches...' paragraph, the 'Methods' heading, and the 'Multi-region transfer learning' subsection. The middle section matches the page text. The in-text citations are also rendered differently from the page. The page shows 'Wang, Waldner, and Lobell 2022', 'Meyer, Lemarchand, and Sidiropoulos 2020', 'North, Pairman, and Belliss 2018' and 'Badrinarayanan, Kendall, and Cipolla 2017'. The extraction shows 'Wang et al. (2022)' and similar forms.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The entire left column below the figure is missing. It contains \"boundary.\", the paragraph \"Most prior approaches assume...\", the \"Methods\" heading, the \"Multi-region transfer learning\" subheading, and the paragraph \"In most transfer learning approaches...\". The extraction opens mid-sentence with \"constructing both a fine-tuning dataset...\", which continues from that missing text."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The \"Instance labels\" run-in bold heading is not marked as a heading or emphasis, so it merges into the paragraph."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The \"Experiments\" heading is correctly marked, but the \"Methods\" section heading is absent. The extraction also ends at \"territo\" without the continuation \"boundary.\", which is in the left column and was moved."
+        }
+      ],
+      "analysis": "The extraction starts with the right column's text (\"constructing both a fine-tuning dataset...\") and skips the whole left column below Figure 2. That omitted text includes the stray word \"boundary.\", the paragraph \"Most prior approaches assume...\", the \"Methods\" heading, the \"Multi-region transfer learning\" subheading, and the paragraph \"In most transfer learning approaches...\". The first extracted sentence is therefore cut off from its beginning, which sits in the omitted left column (\"...not sufficient labeled samples available for\"). The right column and the Figure 2 caption are otherwise faithful. The \"Instance labels\" run-in heading is rendered as a plain paragraph start, and the text ends at \"territo\", which matches the page's hyphenated line break. The Methods and Experiments headings are also not marked as headings, though the Experiments heading is present.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The text matches: the numbers, bounding-box coordinates, dataset descriptions, satellite data section, seasonal composite details, partition percentages and the Evaluation metrics heading are all present. The page's typo 'acqusition' is reproduced as written. The citation parentheses are rendered slightly differently, which is minor. The Figure 3 caption is placed at the end, which is acceptable for a float. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Run-in paragraph headings are merged with the following text without a space or emphasis (e.g. 'accuracyThe pixel-wise', 'unionIntersection over union', 'IoUIn downstream', 'FranceWe conducted'), producing wrongly merged words."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: left column, then right column, ending at 'The goal of this'. The table appears at the end instead of the top of the page. A float may move like that, so it is acceptable. The equations (1) and (2) are correct. The body text matches the page and I found no missing or added text. The table values match the page. The one problem is the run-in bold headings (e.g. 'Pixel-wise F1 score and overall accuracy', 'Mean intersection over union', 'Precision at 0.95 IoU', 'France'). They are glued to the following sentence with no space and no bold, for example 'accuracyThe' and 'unionIntersection'. That is a whitespace artifact.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Run-in headings are merged with the following text without a space: 'South AfricaWe', 'KenyaThe', 'BaselinesFor'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The parentheses around the citation are missing: 'method Watkins and Van Niekerk (2019)' where the page has 'method (Watkins and Van Niekerk 2019)'."
+        }
+      ],
+      "analysis": "The extraction follows the page text closely, and the left column, the right column and the figure caption are in a sensible order. The figure caption is placed at the end, which is acceptable for a float. Two kinds of discrepancy remain. The run-in bold headings are glued to the following text: 'South AfricaWe', 'KenyaThe' and 'BaselinesFor'. The page also shows 'Canny + watershed method (Watkins and Van Niekerk 2019)' with the citation in parentheses, but the extraction drops the parentheses.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph ('partially-labeled images in that dataset. Though only some fields...') that is not visible on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A '## Discussion' heading is included, but the page has no such heading."
+        }
+      ],
+      "analysis": "The page shows only Table 2 and its caption and footnotes. The table values, bold markings, row labels and caption in the extraction match the page. The extraction also starts with a paragraph ('partially-labeled images in that dataset...') and a '## Discussion' heading. Neither appears on this page, so both are spurious.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Reference entries include 'Cited by: ...' back-reference lists that are not on the page (Aung, Badrinarayanan, Bush, Chan, Cotter, Estes, ASP, Garnot, Gorelick, Kerner)."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "'External Links: Link' and 'External Links: Document, Link' were added to the ASP and Gorelick references; these are not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference formatting is garbled: missing spaces ('(2020)Farm', 'Intelligence39 (12)', 'Processing10 (2)', 'Sciences43'), and 'pp.' was added where the page has none."
+        }
+      ],
+      "analysis": "The body text (end of Results, Discussion, Conclusion, Acknowledgments) matches the page in content and order. The reference entries add text the page does not show. Each of the first nine entries (Aung through Kerner) ends with a 'Cited by: ...' back-reference list. The ASP and Gorelick entries also carry 'External Links: Link' or 'External Links: Document, Link'. None of this appears on the page. The Meyer entry is the only one without a 'Cited by' list. The reference formatting is also garbled: author-year spacing is lost, as in '(2020)Farm', 'Intelligence39 (12)' and 'Processing10 (2)', and the page's 'pp.' prefixes and 'Vol:' formatting are altered. The page itself has no 'pp.' for most entries and prints the year after the authors.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Spurious 'Cited by: ...' backlink text appears at the start and at the end of every entry. It is not on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Spurious 'External Links: Link' text appears in the Planet and PlantVillage entries. It is not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference formatting does not match the page. Author names are reordered and punctuation changed, for example 'C. Nakalembe and H. Kerner (2022)Applications' instead of 'Nakalembe, C.; and Kerner, H. 2022.'. The space after the year is missing, and the journal and volume run together, as in 'Sensing12 (1)' and 'Environment231'."
+        }
+      ],
+      "analysis": "The page shows only a reference list, from Nakalembe & Kerner through Yosinski et al. The extraction keeps the same entries in the same order, and the bibliographic text matches. It adds material the page does not show. It starts with a stray 'Cited by: Introduction, Related work.' line. Every entry ends with a 'Cited by: ...' backlink. The Planet and PlantVillage entries also include 'External Links: Link'. None of these appear on the page. Author formatting also differs slightly: the extraction uses 'C. Nakalembe and H. Kerner (2022)' where the page shows 'Nakalembe, C.; and Kerner, H. 2022.' Some spaces are also missing, as in '(2022)Applications'. These are minor.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 9,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

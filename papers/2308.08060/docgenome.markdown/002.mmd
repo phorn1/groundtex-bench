@@ -1,0 +1,35 @@
+In addition to modeling the distribution of data and noise appropriately, another issue to be addressed is the inherent randomness  of tensor factorization algorithms.~This leads to varying results for multiple runs and negatively impacts the interpretability and reproducibility \cite{Kolda, Bro}. In this paper, we propose a novel approach for stable tensor factorization which is robust for high-dimensional sparse count data with excess zeros~(Section \ref{section-BPT}). We claim three \textbf{main contributions}:
+
+
+\begin{itemize}
+\item We propose a novel factorization approach for high-dimensional sparse count data with excess zeros, namely {\it Zero Inflated Poisson Tensor Factorization (ZIPTF)}, which utilizes the Bayesian ZIP model (Section \ref{section-BPT}).
+\item To address the discussed randomness issue, we develop a meta-analysis method that generalizes consensus matrix factorization \cite{consensus-nmf} and incorporates novel  techniques to improve the stability and interpretability of the factorization results (Section \ref{Section-consensus}, Figure \ref{fig:consensus}). We specifically focus on its integration with ZIPTF, namely {\it Consensus-ZIPTF (C-ZIPTF)}. Nonetheless, our method is generalizable to other factorization approaches.
+\item We provide an extensive evaluation on three different datasets:~(1)~synthetic zero-inflated count tensors with increasing probability $\Phi$ of excess zeros (Section \ref{section:synthetic_tensor});~(2)~synthetic multi-sample single-cell RNA sequencing (scRNA-seq) data (Section \ref{section:simulated});~(3)~real scRNA-seq dataset of immune cells stimulated with interferon beta (Section \ref{section:single-cell}).
+We compare ZIPTF and C-ZIPTF against baseline matrix and tensor factorization methods. Our results indicate that ZIPTF outperforms the baselines in terms of reconstruction accuracy for zero-inflated data. Specifically, for $\Phi=0.8$, ZIPTF achieves an average explained variance of 0.92, compared to a maximum of 0.38 achieved by the baseline models. Additionally, C-ZIPTF significantly improves the consistency and accuracy of the factorization results. Finally, both ZIPTF and C-ZIPTF successfully capture biologically meaningful gene expression programs (GEPs) and result in factors with higher Pearson correlations to known GEPs.
+\end{itemize}
+
+\section{Tensor preliminaries}
+
+
+This section presents the foundational concepts and notations for tensors, with most of the notation borrowed from \cite{Kolda}.  
+We denote the $(i_1, i_2, \ldots, i_N)$-th entry of an $N$- way  tensor $\mathcal{X} \in \mathbb{R}^{I_1 \times I_2 \times \ldots \times I_N}$ as $\mathcal{X}_{i_1i_2\ldots i_N}$. The Frobenius norm of a tensor is similar to the matrix Frobenius norm:
+
+
+\begin{equation}
+     \|\mathcal{X}\|_{F}= \sqrt{\sum_ {i_1=1}^{I_1}\sum_{i_2=1}^{I_2}\ldots \sum_{i_N=1}^{I_N}\mathcal{X}_{i_1i_2\ldots i_N}^2}.
+\end{equation}
+
+ 
+An $N$-way tensor $\mathcal{Y}$ is called a rank-1 tensor if it can be written as outer product of $N$ vectors, i.e, 
+$\mathcal{Y}=u^{(1)}\otimes u^{(2)} \otimes \ldots \otimes u^{(N)}$ with $\mathcal{Y}{i_1i_2\ldots i_N}= u{i_1}^{(1)}u_{i_2}^{(2)}\ldots u_{i_N}^{(N)}$.
+A rank $R\geq 1$ approximation to the tensor $\mathcal{X} \in \mathbb{R}^{I_1 \times I_2 \ldots \times I_N}$ can given as:
+
+
+\begin{equation}\label{decomp-cp}
+    \mathcal{X} = \mathcal{\tilde{X}} + \mathcal{E}~\text{where}~ \mathcal{\tilde{X}}= \sum_{r=1}^{R} a^{(1)}_{r}\otimes a^{(2)}_{r} \otimes \dots \otimes a^{(N)}_{r},
+\end{equation}
+
+
+$A^{(i)}=[a^{(i)}_{1}  \ldots a^{(i)}_{R} ] \in \mathbb{R}^{I_i \times R}, 1\leq i \leq N$ is the \textit{factor matrix} along the $i-$th mode, and $\mathcal{E} \in \mathbb{R}^{I_1 \times I_2   \ldots \times I_N}$.  The factorization given in Eqn. \eqref{decomp-cp} is often referred to as the CP (Candecomp / Parafac) decomposition which is a special case of Tucker decomposition (see \cite{Kolda} for details). The approximation can be concisely expressed as $\tilde{\mathcal{X}}=[[A^{(1)},~A^{(2)},\ldots,~A^{(N)}]] .$
+In this paper, we impose a non-negativity constraint on factors to improve their interpretability. The primary method for solving  Eqn. \eqref{decomp-cp} involves using the maximum likelihood estimation (MLE) approach, which entails minimizing the following error:
+

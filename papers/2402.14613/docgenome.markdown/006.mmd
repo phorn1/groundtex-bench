@@ -1,0 +1,68 @@
+\begin{abstract}
+Brawley and Carlitz introduced diamond products of elements of finite fields and associated composed products of polynomials in 1987.
+Composed products yield a method to construct irreducible polynomials of  large composite degrees from irreducible polynomials of lower degrees. We show that the composed product of two irreducible polynomials of degrees $m$ and $n$ is again irreducible if and only if $m$ and $n$ are coprime and the involved diamond product satisfies a special cancellation property, the so-called conjugate cancellation.  This completes the characterization of irreducible composed products, considered in several previous papers.
+More generally, we give precise criteria when a diamond product satisfies conjugate cancellation.
+For diamond products defined via bivariate polynomials, we prove simple criteria that characterize when conjugate cancellation holds. We also provide efficient algorithms to check these criteria. We achieve stronger results as well as more efficient algorithms in the case that the polynomials are bilinear. Lastly, we consider possible constructions of normal elements using composed products and the methods we developed.
+\end{abstract}
+
+
+In order for the composed product of the minimal polynomials of $\alpha \in \FFA_q(m)$ and $\beta \in\FFA_q(n)$
+to be irreducible, it is necessary that $\gcd(m,n)=1$, since $\alpha \diamond \beta \in \FF_{q^{\lcm(n,m)}}$. The results from
+\cite{brawley1987IrreduciblesComposedProduct,munemasa2016NoteBrawleyCarlitzTheorem, irimagzi2023DiamondProductsEnsuring, krompholz} show that conjugate cancellation is a sufficient condition
+for constructing irreducible
+polynomials using diamond products. \cref{th:g_values} implies that
+it is a necessary condition as well:
+
+
+	Let $\gcd(m,n)=1$. Then a diamond product satisfies conjugate cancellation for $\alpha \in \FFA_q(m)$ and $\beta\in\FFA_q(n)$ if and only
+	$\alpha \diamond \beta \in \FFA_q(mn)$.
+
+
+
+	The statement is a direct consequence of \cref{th:g_values}, since in this case only one orbit exists and $r=mn$ satisfies
+	$\lcm(r,m) = \lcm(r,n)=\lcm(m,n)$.
+
+
+In the following theorem we summarize the obtained results in the case $\gcd(n,m)=1$, leading
+to constructions of irreducible polynomials.
+
+
+	Let $m,n\in\NN$ and let $\diamond:\Ga\times\Gb\rightarrow\FFC_q$ be a diamond product. Then the following statements are equivalent:
+	
+
+\begin{enumerate}
+		\item The element $\alpha\diamond\beta$ belongs to $\FFA_q(mn)$ for any $\alpha\in\Gap_m$ and $\beta\in\Gbp_n$.
+		\item The polynomial $f\diamond g$ is irreducible over $\FF_q$ for any
+		irreducible $f,g\in\FF_q[X]$ with their  zeros belonging to $\Gap_m$ and $\Gbp_n$, resp.
+		\item $\gcd(m,n) = 1$ and $\diamond$ satisfies conjugate cancellation on $\Gap_m\times\Gbp_n$.
+	\end{enumerate}
+
+Next we present some observations on the factorization of irreducible composed products over  intermediate fields.
+These results are motivated by the following lemma.
+
+\cite{kyuregyan2011IrreducibleCompositionsPolynomials}
+	A polynomial $f\in\FF_q[X]$ of degree $m = dk$ is irreducible over $\FF_q$ if and only if there is a monic irreducible polynomial $f_0(X) = X^d + \sum_{j=0}^{d-1} v_jX^j$ over $\FF_{q^k}$ such that $\FF_q(v_0,\dots,v_{d-1}) = \FF_{q^k}$ and
+	
+
+\begin{equation}\label{eq:g_fact_inf}
+	f(X) = \prod_{\mu=0}^{k-1}f_0^{(\mu)}(X) \in \FF_{q^k}[X],
+	\end{equation}
+
+
+	where $f_0^{(\mu)}$ is defined as
+	
+
+\[f_0^{(\mu)}=X^d + \sum_{j=0}^{d-1} v_j^{q^\mu}X^j. \]
+
+Observe, that the factorization \cref{eq:g_fact_inf} is clearly unique and if $\alpha \in  \FF_{q^m}$ is a zero of $f_0$, then
+
+
+\[f_0 = \prod_{j=0}^{d-1}(X-\alpha^{q^{kj}}) \in \FF_{q^m}[X],\]
+
+
+that is, the zeros of $f_0$ are the conjugates of $\alpha$ over $\FF_{q^k}$. Consequently, the zeroes
+of $f_0^{(\mu)}$ are the conjugates of $\alpha^{q^{\mu}}$ over $\FF_{q^k}$ for every $0\leq \mu \leq k-1$.
+Further, note that any irreducible factor of $f$ in $\FF_{q^k}[X]$ has degree $d$. The opposite is also true,
+any polynomial of degree $d$ dividing $f$ in $\FF_{q^k}[X]$ is irreducible.
+
+It was already observed in \cite{brawley1987IrreduciblesComposedProduct} that if $f\in\FF_q[X]$ is monic and reducible, i.e., $f = f_1\cdot f_2$ with $f_1,f_2\in\FF_q$, the composed product with the monic polynomial $g\in\FF_q[X]$ satisfies $f\diamond g = (f_1\diamond g)\cdot(f_2\diamond g)$. Using the lemma above, we can extend this idea to factorization over intermediate fields.

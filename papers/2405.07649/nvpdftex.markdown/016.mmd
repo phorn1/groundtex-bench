@@ -1,0 +1,44 @@
+## A.4 Proof of Theorem 3
+
+_Proof._ Consider the matrices \(\mathbf{Y}\in\mathbf{R}^{\mathbf{n}\times\mathbf{p}}\), \(\mathbf{H}\in\mathbf{R}^{\mathbf{n}\times\mathbf{n}}\), \(\mathbf{X}\in\mathbf{R}^{\mathbf{n}\times\mathbf{p}}\), such that **Y**=**HX**
+
+\(\mathbf{Y}_\mathbf{ij}=\sum_{k=1}^n\mathbf{H}_\mathbf{ik}\mathbf{X}_\mathbf{kj}\)<br>
+\(=\sum_{k=1}^n(\delta_{ik}-2u_iu_k)\mathbf{X}_\mathbf{kj}\)
+
+Note that
+
+\(\sum_{i=1}^n\sum_{j=1}^p\mathbb{E}(\mathbf{Y}_\mathbf{ij})=\sum_{i=1}^n\sum_{j=1}^p\sum_{k=1}^n\mathbb{E}((\delta_{ik}-2u_iu_k)\mathbf{X}_\mathbf{kj})\)<br>
+\(=\sum_{i=1}^n\sum_{k=1}^np\theta(\delta_{ik}-2u_iu_k)\)<br>
+\(=p\theta\sum_{i=1}^n(1-2u_ic)\)<br>
+\(=p\theta(n-2c^2)\)
+
+where \(c=\sum_{i=1}^nu_i\). Now, define
+
+\(k_i=\frac{-1}{2}\left(\frac{\sum_{j=1}^p(\mathbf{Y})_\mathbf{ij}}{p\theta}-1\right)=u_i\left(\sum_{z=1}^nu_z\right),\)
+
+From this, we can take the ratio of terms to get
+
+\(\frac{k_z}{k_i}=\frac{u_z\left(\sum_{z=1}^nu_z\right)}{u_i\left(\sum_{z=1}^nu_z\right)}=\frac{u_z}{u_i}\)
+
+Thus, we have
+
+\(k_i=u_i\left(\sum_{z=1}^nu_i\frac{k_z}{k_i}\right)\)
+
+. Thus,
+
+\(k_i^2=u_i^2\left(\sum_{z=1}^nk_z\right)\)
+
+which gives
+
+\(u_i=\frac{k_i}{\sqrt{\sum_{z=1}^nk_z}}\)
+
+For each _u_<sub>1_i_</sub>, we take the sign of each _u_<sub>1_i_</sub> to be the same as that of _k<sub>i</sub>_. The computational complexity involved in the calculation of **u** is _O_(_np_). We get the desired result by applying Hoeffding’s inequality, once for the calculation of _c_ and once for the calculation of the _u<sub>i</sub>_’s.<br>
+Note that we find the variation from \(c/\sqrt{n}\) and use this in finding a bound for the overall error. Hoeffding’s Inequality for _c_ calculation: Define _Z<sub>m</sub>_ as \(((-1/2)(Y_{ij}-\theta)/np\theta)\) for _m_=1_,_2_,...,np_. This can be written as
+
+\(Z_m=\frac{-1}{2}\left(\frac{\left(\sum_{k=1}^n(\delta_{ik}-2u_iu_k)\mathbf{X}_\mathbf{kj}\right)-\theta}{np\theta}\right)\)
+
+Define \(S=\sum_{m=1}^{np}Z_m\)
+
+\(\mathbb{E}[S]=\mathbb{E}\left[\sum_{m=1}^{np}Z_m\right]=\frac{c^2}{n}=\left(\frac{c}{\sqrt{n}}\right)^2\)
+
+16

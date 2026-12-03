@@ -1,0 +1,1514 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            138.5,
+            77.5,
+            473.5,
+            121.7
+          ],
+          "content": [
+            "A Dual Process VLA: Efficient Robotic Manipulation Leveraging VLM"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            193.5,
+            139.4,
+            420.5,
+            186.6
+          ],
+          "content": [
+            "ByungOk Han, Jaehong Kim, and Jinhyeok Jang ",
+            {
+              "label": "footnote_mark",
+              "bbox": [
+                416.4,
+                141.8,
+                420.5,
+                148.4
+              ],
+              "content": [
+                "∗"
+              ]
+            },
+            " ETRI Republic of Korea {byungok.han, jhkim504, jjh6297}@etri.re.kr"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            143.9,
+            219.6,
+            471.5,
+            389.1
+          ],
+          "content": [
+            "Abstract: Vision-Language-Action (VLA) models are receiving increasing attention for their ability to enable robots to perform complex tasks by integrating visual context with linguistic commands. However, achieving efficient real-time performance remains challenging due to the high computational demands of existing models. To overcome this, we propose Dual Process VLA (DP-VLA), a hierarchical framework inspired by dual-process theory. DP-VLA utilizes a Large System 2 Model (L-Sys2) for complex reasoning and decision-making, while a Small System 1 Model (S-Sys1) handles real-time motor control and sensory processing. By leveraging Vision-Language Models (VLMs), the L-Sys2 operates at low frequencies, reducing computational overhead, while the S-Sys1 ensures fast and accurate task execution. Experimental results on the RoboCasa dataset demonstrate that DP-VLA achieves faster inference and higher task success rates, providing a scalable solution for advanced robotic applications."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            143.9,
+            397.5,
+            456.0,
+            411.6
+          ],
+          "content": [
+            "Keywords: Vision Language Action, Robot Manipulation, Dual Process"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            423.4,
+            189.9,
+            440.3
+          ],
+          "level": "section",
+          "content": [
+            "1 Introduction"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            449.7,
+            507.3,
+            595.3
+          ],
+          "content": [
+            "Vision-Language-Action (VLA) models are designed to enable robots to generate actions based on a user’s task instruction by following three key steps: (1) interpreting the task instruction, (2) analyzing the current visual information in relation to the task, and (3) predicting the necessary actions for execution. By combining vision and language inputs, VLA models allow robots to perform complex tasks using both visual context and linguistic commands. Recently, Large Language Models (LLMs) [1, 2, 3] and Vision-Language Models (VLMs) [4, 5, 6] have reported high capabilities to general understanding. VLA models have leveraged VLMs to enhance a robot’s perception capabilities, showing promising results in their ability to interpret and execute complex tasks. By this, recent VLA have demonstrated accurate action generation across various tasks, utilizing diverse robot hardware in real-world environments such as RT-2 [7], RoboFlamingo [8], OpenVLA [9], LLaRA [10], and LLARVA [11]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            598.6,
+            507.3,
+            696.4
+          ],
+          "content": [
+            "One of the key factors enabling this advancement is the availability of large robot datasets, which are essential for training VLAs with VLMs that require vast amounts of data to generate appropriate actions effectively. The Open-X-Embodiment (OXE) dataset [12], which features data collected from various robot platforms by multiple research groups in real-world environments and formatted in a standardized manner, has been fully released, making a significant contribution to advancements in the field. The OXE dataset was created using data from 22 different robots, collected in collaboration with 21 institutions, and demonstrates 527 distinct skills. Similarly, the DROID dataset [13], using the Franka Emika"
+          ]
+        },
+        {
+          "label": "footnote",
+          "bbox": [
+            119.8,
+            701.8,
+            215.1,
+            714.5
+          ],
+          "content": [
+            "∗Corresponding author."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            731.6,
+            383.9,
+            744.3
+          ],
+          "content": [
+            "8th Conference on Robot Learning (CoRL 2024), Munich, Germany."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            132.7
+          ],
+          "content": [
+            "Panda robot, provides extensive robot trajectories across a range of tasks and environments. The DROID dataset consists of 76,000 demonstration trajectories, or 350 hours of interaction data, collected across 564 scenes and 86 tasks. In addition, with advancements in rendering technology, simulation-based robot datasets, such as Calvin [14] and RoboCasa [15], have also been made available to the research community."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            136.0,
+            507.3,
+            269.7
+          ],
+          "content": [
+            "Despite recent advancements in VLA models based on large robot datasets, VLA methods using VLMs still encounter significant challenges in real-time applications due to high computational demands. This leads to slow inference, causing unnatural and discontinuous motions in robots that require fast action prediction. For example, RT-2 [7] demonstrated that their 55B model operates at 1 to 3 Hz, while the 5B model runs at around 5 Hz under experimental conditions. Similarly, OpenVLA [9] achieves a processing speed of 6 Hz on a commercially available GPU. On the other hand, BC Transformer [16] and ALOHA [17] operate at high speeds (around 50Hz), but they lack general reasoning capabilities. As a result, their performance declines in unseen environments. Moreover, VLA models still require fine-tuning to adapt to specific environments and robot hardware, which imposes a computational burden, consuming significant GPU memory and time during training."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            273.0,
+            507.3,
+            418.6
+          ],
+          "content": [
+            "In this paper, we propose Dual Process VLA (DP-VLA), a hierarchical framework inspired by Dual-process Theory [18, 19] to enhance robotic action prediction by separating tasks into two subsystems: Large System 2 Model (L-Sys2) and Small System 1 Model (S-Sys1). The L-Sys2, acting as the high-level decision-maker, processes complex reasoning and task planning based on visual and language inputs, while the S-Sys1 focuses on real-time motor control using diverse continuous sensory inputs. Our contributions are as follows: (1) Efficient robot manipulation—the framework ensures precise and responsive manipulation with improvements in both speed and accuracy; (2) Scalable design—it allows seamless upgrades to advanced VLMs without requiring modifications to the overall system; and (3) Experimental validation—through our experiments, we demonstrate the effectiveness of our DP-VLA in the RoboCasa simulation environment, achieving superior performance compared to previous VLA approaches."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            442.0,
+            181.8,
+            458.8
+          ],
+          "level": "section",
+          "content": [
+            "2 Motivation"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            465.2,
+            507.3,
+            503.2
+          ],
+          "content": [
+            "Our solution draws inspiration from human cognitive psychology. According to the literature about Dual-process Theory [18, 19], there are two distinct modes of thinking: System 1 and System 2."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            506.5,
+            507.3,
+            544.6
+          ],
+          "content": [
+            "System 1: This mode is fast, automatic, and intuitive. It relies on heuristics (mental shortcuts) to make quick decisions with little conscious effort. While it is prone to biases, System 1 is highly efficient for routine tasks and rapid responses."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            547.9,
+            507.3,
+            597.9
+          ],
+          "content": [
+            "System 2: This mode represents a slower, more deliberate, and analytical mode of thinking. It involves conscious thought, careful evaluation, and logical reasoning, making it suitable for complex decision-making, problem-solving, and overriding instinctive responses generated by System 1."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            601.2,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "System 1 is primarily associated with more primitive and automatic brain structures, such as the limbic system, whereas System 2 is linked to the prefrontal cortex, which is responsible for higher-order reasoning and conscious control. This concept has often been adapted in AI research to enhance efficiency or accelerate processing. For instance, Qi et al. [20] implemented a separation where Vision Transformer (ViT) acted as System 1 and a VLM served as System 2, aiming to improve continual learning. Similarly, Yoshua Bengio proposed System 2-like processes in AI, suggesting a mechanism to distinguish rapid, unconscious (System 1) processing from more deliberative (System 2) approaches. This separation enables AI systems to handle frequent and routine tasks with efficiency, while reserving complex reasoning for specialized processing [21]."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            108.0,
+            72.0,
+            504.0,
+            315.0
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            298.6,
+            507.1,
+            352.3
+          ],
+          "content": [
+            "Figure 1: Our Dual Process framework integrates the concepts of System 2 and System 1. The Large System 2 Model (L-Sys2) extracts latent features that encode both reasoning information related to user instructions and environmental context. These high-level representations guide the Small System 1 Model (S-Sys1) in generating fine-grained actions in real-time, leveraging various observations and the robot’s states."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            368.4,
+            507.3,
+            526.0
+          ],
+          "content": [
+            "Leveraging the concept of dual process theory, we designed our approach to divide the overall function into two sub-functions: simple tasks, such as action generation, and complex tasks, like reasoning. Specifically, we utilize a VLM to serve as System 2, which is processed at a low frequency to handle reasoning and complex decision-making. In parallel, we employ a small robot policy to function as the short-term planning and motor control module, adapting the determined intention to the diverse sensory inputs. This modular design not only reduces redundant computations but also enables smoother and more natural robotic actions, thereby addressing the limitations of previous VLA approaches, which often suffer from slow processing times and discontinuous actions. By scheduling the intention module (System 2) to run less frequently over multiple time steps, we achieve improved computational efficiency without sacrificing performance. This hierarchical separation ensures that the simple, frequent tasks are managed efficiently, while the more complex and infrequent operations receive the necessary computational focus."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            537.7,
+            269.5,
+            554.5
+          ],
+          "level": "section",
+          "content": [
+            "3 Method: Dual Process VLA"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            563.8,
+            507.3,
+            625.7
+          ],
+          "content": [
+            "From the perspective of robotic actions, we have structured the models into System 1 and System 2 to improve the prediction of both logical and immediate actions as illustrated in Figure 1. The L-Sys2 is responsible for more complex, logical decision-making processes, while the S-Sys1 is designed to handle immediate responses. We designed separate L-Sys2 and S-Sys1 models for accurate action inference for several key reasons."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            126.2,
+            633.1,
+            507.3,
+            683.0
+          ],
+          "content": [
+            "(1) Model size and real-time inference: Modern VLA models, including VLMs ranging from 7B to over 50B parameters, are too large for real-time inference. These models require substantial computational resources, making on-device inference impractical."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            126.2,
+            684.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "(2) Data requirements: Large VLA models require vast amounts of data—such as trajectories from diverse environments and robots—to achieve precise action predictions. Training these models on extensive data is challenging and often demands"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            143.9,
+            70.7,
+            507.3,
+            96.8
+          ],
+          "content": [
+            "expensive hardware, particularly GPUs, which increases complexity and resource consumption."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            126.2,
+            99.9,
+            507.3,
+            173.8
+          ],
+          "content": [
+            "(3) Fine control: The separation of L-Sys2 and S-Sys1 allows for flexible, precise control. The S-Sys1 can process diverse observations and robot states, incorporating detailed inputs such as gripper images and multiple camera views, enabling accurate control. This approach reduces the computational burden, as VLMs are sensitive to the number of input tokens, which can grow significantly with an increasing number of images or larger image sizes, making it resource-intensive to process."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            126.2,
+            177.0,
+            507.3,
+            215.0
+          ],
+          "content": [
+            "(4) Model adaptability: A major advantage of this separation is the rapid progress in VLMs. By isolating the L-Sys2, we can easily upgrade to newer models, immediately leveraging their advanced capabilities without altering the rest of the system."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            222.9,
+            507.3,
+            296.8
+          ],
+          "content": [
+            "Based on these reasons, we propsoe a flexible framework that leverages the advanced environment understanding capabilities of rapidly evolving VLMs, utilizing pre-trained models. This framework also incorporates robot policies that are relatively easy to train, ensuring fast and accurate action inference. This approach effectively balances the strengths of pre-trained VLMs with the efficiency of a simplified robot policy, providing a robust solution for real-time action prediction."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            308.2,
+            228.6,
+            322.4
+          ],
+          "level": "subsection",
+          "content": [
+            "3.1 Large System 2 Model"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            329.7,
+            507.3,
+            523.1
+          ],
+          "content": [
+            "The L-Sys2 receives both the visual input containing a comprehensive view of the environment and the user’s language instructions. It utilizes a large model, including an LLM, to generate latent features that contain logical and analytical information regarding the movements that should be made within the environment. The L-Sys2 is designed to operate when the environment changes completely, requiring the robot to adapt. In this paper, we apply it specifically when the instructions given to the robot are newly updated (see Figure 1). We assume that the visual information remains largely consistent from the receipt of new instructions to the completion of their execution. The L-Sys2 can be instantiated as a VLM, such as LLaVA [5], GPT-4v [4], or CLIP [22], for interpreting images and text, or as a VLA model, such as OpenVLA [9], Octo [23], or RT-2 [7], for extracting actions. In other words, this can be achieved by interpreting visual and textual information to extract latent features. In our framework, a VLM or a VLA model is represented by a function ",
+            {
+              "label": "formula",
+              "bbox": [
+                464.0,
+                465.5,
+                472.3,
+                475.3
+              ],
+              "text": "fℓ",
+              "latex": "$f_{\\ell}$"
+            },
+            ", which takes as input both visual information ",
+            {
+              "label": "formula",
+              "bbox": [
+                282.9,
+                477.5,
+                290.8,
+                487.2
+              ],
+              "text": "vt",
+              "latex": "$v_t$"
+            },
+            " and language instruction ",
+            {
+              "label": "formula",
+              "bbox": [
+                409.0,
+                477.5,
+                415.9,
+                487.2
+              ],
+              "text": "ℓi",
+              "latex": "$\\ell_i$"
+            },
+            ". For latent feature extraction as visual context information, we simply use the first image ",
+            {
+              "label": "formula",
+              "bbox": [
+                421.2,
+                489.4,
+                430.0,
+                499.2
+              ],
+              "text": "v0",
+              "latex": "$v_0$"
+            },
+            " in a sequence of ",
+            {
+              "label": "formula",
+              "bbox": [
+                108.0,
+                501.4,
+                114.0,
+                510.2
+              ],
+              "text": "n",
+              "latex": "$n$"
+            },
+            " continuous images ",
+            {
+              "label": "formula",
+              "bbox": [
+                199.8,
+                501.4,
+                205.8,
+                510.2
+              ],
+              "text": "v",
+              "latex": "$\\mathbf{v}$"
+            },
+            " from one arbitrary robot camera view, chosen by the user when the task changes as follows:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            261.0,
+            522.9,
+            504.0,
+            537.0
+          ],
+          "latex": "$$\\mathbf{v} = \\{v_0, v_1, ... , v_{n-1}\\}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            546.3,
+            292.3,
+            560.4
+          ],
+          "content": [
+            "The latent feature ",
+            {
+              "label": "formula",
+              "bbox": [
+                190.5,
+                550.6,
+                198.1,
+                560.4
+              ],
+              "text": "zi",
+              "latex": "$\\mathbf{z_i}$"
+            },
+            " is then computed as:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            276.5,
+            577.7,
+            504.0,
+            591.8
+          ],
+          "latex": "$$\\mathbf{z_i} = f_{\\ell}(v_0, \\ell_i)$$"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            603.7,
+            228.4,
+            617.8
+          ],
+          "level": "subsection",
+          "content": [
+            "3.2 Small System 1 Model"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            625.1,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "The L-Sys2 occasionally provides a latent feature when there are significant changes in the environment or the user’s commands, which acts as a language condition for the S-Sys1. In contrast, the S-Sys1 continuously receives diverse sensory inputs from the environment and processes them in a real-time manner to predict the robot’s actions. Once the instruction is updated, the L-Sys2 generates a latent feature, which the S-Sys1, a robot policy, encodes along with the robot’s observations and states. Specifically, the inputs to the S-Sys1 can be configured in various ways using the robot’s observations and states, independently of the L-Sys2’s inputs. As long as the instruction remains unchanged, the S-Sys1 encodes the"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            96.8
+          ],
+          "content": [
+            "robot’s dynamic inputs together with the fixed latent feature ",
+            {
+              "label": "formula",
+              "bbox": [
+                375.7,
+                75.0,
+                383.3,
+                84.8
+              ],
+              "text": "zi",
+              "latex": "$\\mathbf{z_i}$"
+            },
+            " generated by the L-Sys2 to perform action inference at time ",
+            {
+              "label": "formula",
+              "bbox": [
+                252.3,
+                87.0,
+                255.9,
+                95.9
+              ],
+              "text": "t",
+              "latex": "$t$"
+            },
+            " as:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            217.4,
+            123.9,
+            504.0,
+            138.0
+          ],
+          "latex": "$$\\mathbf{a}_t = f_s(\\mathbf{o}_t, \\mathbf{s}_t, \\mathbf{z_i} ), \\quad\\quad t=0, 1, ..., (n-1)$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            151.6,
+            503.5,
+            177.7
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                137.7,
+                155.9,
+                146.3,
+                165.7
+              ],
+              "text": "at",
+              "latex": "$\\mathbf{a}_t$"
+            },
+            " represents the robot’s actions at time ",
+            {
+              "label": "formula",
+              "bbox": [
+                322.6,
+                155.9,
+                326.2,
+                164.8
+              ],
+              "text": "t",
+              "latex": "$t$"
+            },
+            " as determined by a robot policy ",
+            {
+              "label": "formula",
+              "bbox": [
+                478.4,
+                155.9,
+                487.1,
+                165.7
+              ],
+              "text": "fs",
+              "latex": "$f_s$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                494.8,
+                155.9,
+                503.5,
+                165.7
+              ],
+              "text": "ot",
+              "latex": "$\\mathbf{o}_t$"
+            },
+            " represents robot’s observations, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                267.5,
+                167.9,
+                275.0,
+                177.6
+              ],
+              "text": "st",
+              "latex": "$\\mathbf{s}_t$"
+            },
+            " represents robot’s states."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            197.8,
+            190.1,
+            214.6
+          ],
+          "level": "section",
+          "content": [
+            "4 Experiments"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            229.0,
+            507.3,
+            302.9
+          ],
+          "content": [
+            "In this section, we demonstrate the effectiveness of the proposed method by employing OpenVLA [9] for L-Sys2 and BC-Transformer [16] for S-Sys1. We describe the experimental setup, followed by a quantitative comparison between our DP-VLA method and existing techniques, including L-Sys2-only and S-Sys1-only action prediction. Furthermore, we conduct experiments based on the latent features of the L-Sys2 to identify which features contribute most effectively to performance."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            321.4,
+            215.2,
+            335.5
+          ],
+          "level": "subsection",
+          "content": [
+            "4.1 Experiment Details"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            345.6,
+            507.3,
+            455.4
+          ],
+          "content": [
+            "We conducted experiments on the RoboCasa dataset [15], utilizing OpenVLA for L-Sys2 and BC-Transformer for S-Sys1 to learn standard seven-dimensional robot actions (six for end-effector and one for gripper command). OpenVLA, initialized with publicly available pretrained weights, was fine-tuned on the RoboCasa dataset to adapt to the target environment and tasks. In contrast, BC-Transformer was trained from scratch, with the language encoder utilizing pretrained CLIP [22]. Our DP-VLA approach utilized both pre-trained and fine-tuned versions of OpenVLA for L-Sys2. For S-Sys1, BC-Transformer was trained from scratch using the latent features extracted from both versions of the L-Sys2, which served as language-conditioning signals."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            458.7,
+            507.3,
+            544.6
+          ],
+          "content": [
+            "RoboCasa dataset [15]: the dataset consists of robot manipulation data extracted from the MuJoCo simulation environment by using a Franka Emika Panda, with a primary focus on kitchen scenarios as shown in Figure 2. For our experiments, we used the Generated-3000 dataset provided by RoboCasa, containing 72,000 episodes automatically generated via the MimicGen [24] algorithm based on human demonstrations. The tasks we employed comprise 24 atomic tasks, including actions such as pick-and-place (PnP), open, and close, which are frequently performed in kitchen environments as described in Table 1."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            547.9,
+            507.3,
+            681.5
+          ],
+          "content": [
+            "Hyper-parameters: since OpenVLA can only process a single image as input, we set its observation image to the “robot0_agentview_left_image” type provided by RoboCasa. In contrast, BC-Transformer was configured to utilize three types of images: “robot0_agentview_left_image,” “robot0_agentview_right_image,” and “robot0_eye_in_hand_image.” Additionally, the robot’s state information was incorporated, including “robot0_base_to_eef_pos,” “robot0_base_to_eef_quat,” “robot0_base_pos,” “robot0_base_quat,” and “robot0_gripper_qpos” for BC Transformer. We utilized ResNet18 to encode each image observation, where the size of all images is 128 by 128. Latent features were extracted as 4,096-dimensional vectors and further encoded through an MLP layer. L1 and L2 loss functions were utilized during training with a batch size of 128, and all experiments were conducted a RTX 6000 Ada GPU."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            684.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "Evaluation environment: We followed RoboCasa’s evaluation protocol by rolling out the trained models. The evaluation focuses on testing the models in environments with unseen kitchen styles and on unseen object instances."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            108.0,
+            72.0,
+            504.0,
+            151.1
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            154.7,
+            507.1,
+            178.5
+          ],
+          "content": [
+            "Figure 2: RoboCasa simulation environment. A Franka Emika Panda robot was used for training and evaluation across diverse kitchen settings."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            200.6,
+            279.3,
+            214.7
+          ],
+          "level": "subsection",
+          "content": [
+            "4.2 Comparisons with Other Methods"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            223.2,
+            507.3,
+            273.2
+          ],
+          "content": [
+            "To evaluate our approach by comparing it to prior methods, we assessed two key aspects in the RoboCasa simulation environment: task success rate and inference speed, both of which are crucial for practical robot control. This analysis allows us to assess the practical usefulness of our approach."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            286.5,
+            218.4,
+            300.6
+          ],
+          "level": "subsubsection",
+          "content": [
+            "4.2.1 Task Success Rate"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            307.8,
+            507.3,
+            477.4
+          ],
+          "content": [
+            "As an initial validation, we compared DP-VLA with prior works, such as fine-tuned OpenVLA and BC-Transformer (BC-xfmr), in terms of task success rate and inference time under the RoboCasa evaluation protocol. We trained our DP-VLA on the Generated-3000 dataset with a batch size of 128 for 350,000 iterations, using latent features from the OpenVLA-pt model (pre-trained). As shown in Table 1, the proposed method outperforms previous approaches in task success rate. The overall performance of OpenVLA-ft (fine-tuned version on the Generated-3000 dataset in the RoboCasa dataset) remains considerably low, despite increasing the action token accuracy to over 97% during training. We hypothesize that OpenVLA, which has been pretrained with the OXE [12] dataset focusing on real-world environments, may exhibit limited performance in simulation environments due to its specialization in real-world contexts. Specifically, the OpenVLA-ft frequently struggles with the PnP variants. In comparison to tasks like “CloseDrawer” or “TurnOffSinkFaucet,” PnP tasks require much more precise motions to accurately pick objects. This implies OpenVLA focuses on overall motion rather than fine-grained precision."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            480.7,
+            507.3,
+            602.4
+          ],
+          "content": [
+            "BC-Transformer, on the other hand, achieves a higher success rate than OpenVLA by focusing more on detailed motions. However, it often fails at seemingly simple tasks, such as opening and closing doors, except for “CloseSingleDoor.” This indicates that BC-Transformer struggles to differentiate between the detailed meanings of single/double doors or open/close actions. In contrast, our DP-VLA achieves a higher success rate than BC-Transformer and maintains consistent performance across diverse tasks. The latent features extracted from the L-Sys2 provide a general understanding of task objectives, while the S-Sys1 module refines this with precise control over detailed motions. By leveraging the complementary strengths of prior approaches, our method demonstrates robust effectiveness across a wide variety of tasks."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            615.7,
+            206.8,
+            629.8
+          ],
+          "level": "subsubsection",
+          "content": [
+            "4.2.2 Inference Speed"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            637.0,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "Another key advantage of our approach is the high inference speed it achieves. By primarily executing the S-Sys1 and only occasionally computing the L-Sys2, our method overcomes the slow inference limitation of OpenVLA. As shown in Table 2, our DP-VLA achieves an impressive inference time of 0.03 seconds, closely matching the speed of BC-Transformer, while demonstrating 20.4% better performance. Notably, it is significantly faster than OpenVLA, demonstrating that our method accelerates inference while simultaneously improving task success rates."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            74.8,
+            507.3,
+            110.7
+          ],
+          "content": [
+            "Table 1: Performance comparison of task success rates with other methods based on the RoboCasa evaluation protocol. OpenVLA-ft is a model fine-tuned on the RoboCasa dataset. BC-xfmr refers to a BC-Transformer model trained from scratch on the same dataset."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            116.1,
+            109.0,
+            498.8,
+            393.0
+          ],
+          "latex": "\\begin{tabular}{ll|cc|c}\n\\toprule\n\\textbf{Category} & \\textbf{Task} & OpenVLA-ft \\cite{kim2024openvla}  & BC-xfmr \\cite{robocasa2024} & \\textbf{DP-VLA(ours)} \\\\\n\\midrule\n\\multirow{8}{*}{Pick and Place} & PnPCabToCounter & 0.00 & 0.18 & 0.10 \\\\\n & PnPCounterToCab & 0.00 & 0.28 & 0.32 \\\\\n & PnPCounterToMicrowave & 0.00 & 0.18 & 0.24 \\\\\n & PnPCounterToSink & 0.02 & 0.44 & 0.30 \\\\\n & PnPCounterToStove & 0.00 & 0.06 & 0.22 \\\\\n & PnPMicrowaveToCounter & 0.00 & 0.08 & 0.18 \\\\\n & PnPSinkToCounter & 0.00 & 0.42 & 0.56 \\\\\n & PnPStoveToCounter & 0.00 & 0.28 & 0.62 \\\\\n\\midrule\n\\multirow{4}{*}{Open/Close Doors} & OpenSingleDoor & 0.00 & 0.50 & 0.42 \\\\\n & OpenDoubleDoor & 0.00 & 0.48 & 0.80 \\\\\n & CloseDoubleDoor & 0.02 & 0.46 & 0.84 \\\\\n & CloseSingleDoor & 0.24 & 0.94 & 1.00 \\\\\n\\midrule\n\\multirow{2}{*}{Open/Close Drawers} & OpenDrawer & 0.00 & 0.74 & 0.66 \\\\\n & CloseDrawer & 0.72 & 0.96 & 1.00 \\\\\n\\midrule\n\\multirow{2}{*}{Twisting Knobs} & TurnOnStove & 0.06 & 0.46 & 0.64 \\\\\n & TurnOffStove & 0.06 & 0.24 & 0.16 \\\\\n\\midrule\n\\multirow{3}{*}{Turning Levers} & TurnOnSinkFaucet & 0.10 & 0.34 & 0.56 \\\\\n & TurnOffSinkFaucet & 0.56 & 0.72 & 0.72 \\\\\n & TurnSinkSpout & 0.36 & 0.96 & 0.90 \\\\\n\\midrule\n\\multirow{3}{*}{Pressing Buttons} & CoffeePressButton & 0.00 & 0.74 & 0.86 \\\\\n & TurnOnMicrowave & 0.08 & 0.90 & 0.84 \\\\\n & TurnOffMicrowave & 0.02 & 0.60 & 0.86 \\\\\n\\midrule\n\\multirow{2}{*}{Insertion} & CoffeeServeMug & 0.12 & 0.34 & 0.64 \\\\\n & CoffeeSetupMug & 0.00 & 0.12 & 0.30 \\\\\n\\midrule\n\\multicolumn{2}{c|}{\\textbf{Avg. Task Success Rate}} & 0.098 & 0.476 & \\textbf{0.573} \\\\\n\\bottomrule\n\\end{tabular}",
+          "html": "<table><tr><th>Category</th><th>Task</th><th>OpenVLA-ft [9]</th><th>BC-xfmr [15]</th><th>DP-VLA(ours)</th></tr><tr><td rowspan=\"8\">Pick and Place</td><td>PnPCabToCounter</td><td>0.00</td><td>0.18</td><td>0.10</td></tr><tr><td>PnPCounterToCab</td><td>0.00</td><td>0.28</td><td>0.32</td></tr><tr><td>PnPCounterToMicrowave</td><td>0.00</td><td>0.18</td><td>0.24</td></tr><tr><td>PnPCounterToSink</td><td>0.02</td><td>0.44</td><td>0.30</td></tr><tr><td>PnPCounterToStove</td><td>0.00</td><td>0.06</td><td>0.22</td></tr><tr><td>PnPMicrowaveToCounter</td><td>0.00</td><td>0.08</td><td>0.18</td></tr><tr><td>PnPSinkToCounter</td><td>0.00</td><td>0.42</td><td>0.56</td></tr><tr><td>PnPStoveToCounter</td><td>0.00</td><td>0.28</td><td>0.62</td></tr><tr><td rowspan=\"4\">Open/Close Doors</td><td>OpenSingleDoor</td><td>0.00</td><td>0.50</td><td>0.42</td></tr><tr><td>OpenDoubleDoor</td><td>0.00</td><td>0.48</td><td>0.80</td></tr><tr><td>CloseDoubleDoor</td><td>0.02</td><td>0.46</td><td>0.84</td></tr><tr><td>CloseSingleDoor</td><td>0.24</td><td>0.94</td><td>1.00</td></tr><tr><td rowspan=\"2\">Open/Close Drawers</td><td>OpenDrawer</td><td>0.00</td><td>0.74</td><td>0.66</td></tr><tr><td>CloseDrawer</td><td>0.72</td><td>0.96</td><td>1.00</td></tr><tr><td rowspan=\"2\">Twisting Knobs</td><td>TurnOnStove</td><td>0.06</td><td>0.46</td><td>0.64</td></tr><tr><td>TurnOffStove</td><td>0.06</td><td>0.24</td><td>0.16</td></tr><tr><td rowspan=\"3\">Turning Levers</td><td>TurnOnSinkFaucet</td><td>0.10</td><td>0.34</td><td>0.56</td></tr><tr><td>TurnOffSinkFaucet</td><td>0.56</td><td>0.72</td><td>0.72</td></tr><tr><td>TurnSinkSpout</td><td>0.36</td><td>0.96</td><td>0.90</td></tr><tr><td rowspan=\"3\">Pressing Buttons</td><td>CoffeePressButton</td><td>0.00</td><td>0.74</td><td>0.86</td></tr><tr><td>TurnOnMicrowave</td><td>0.08</td><td>0.90</td><td>0.84</td></tr><tr><td>TurnOffMicrowave</td><td>0.02</td><td>0.60</td><td>0.86</td></tr><tr><td rowspan=\"2\">Insertion</td><td>CoffeeServeMug</td><td>0.12</td><td>0.34</td><td>0.64</td></tr><tr><td>CoffeeSetupMug</td><td>0.00</td><td>0.12</td><td>0.30</td></tr><tr><td colspan=\"2\">Avg. Task Success Rate</td><td>0.098</td><td>0.476</td><td>0.573</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            417.6,
+            507.3,
+            464.5
+          ],
+          "content": [
+            "Table 2: Performance comparison of average inference time with other methods. The average time refers to the mean inference time measured from 1st to 50th frame of an episode. BC-xfmr encodes the clip language encoder only at the initial frame of the episode, and similarly, our DP-VLA performs L-Sys2 encoding only at the initial frame."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            134.8,
+            464.6,
+            477.2,
+            494.7
+          ],
+          "latex": "\\begin{tabular}{lcc|c}\n\\toprule\n & OpenVLA-ft \\cite{kim2024openvla} & BC-xfmr \\cite{robocasa2024} & \\textbf{DP-VLA (ours)}\\\\\n\\midrule\n\\textbf{Avg. Inference Time} (sec) & 0.253 & \\textbf{0.022} & 0.030 \\\\\n\\bottomrule\n\\end{tabular}",
+          "html": "<table><tr><th></th><th>OpenVLA-ft [9]</th><th>BC-xfmr [15]</th><th>DP-VLA (ours)</th></tr><tr><td>Avg. Inference Time (sec)</td><td>0.253</td><td>0.022</td><td>0.030</td></tr></table>"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            523.6,
+            197.7,
+            537.7
+          ],
+          "level": "subsection",
+          "content": [
+            "4.3 Ablation Study"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            547.6,
+            507.3,
+            585.7
+          ],
+          "content": [
+            "Additionally, our method was evaluated through two ablation studies: the first investigates the selection of latent feature types, while the second examines the necessity of tuning the L-Sys2 model."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            602.3,
+            321.7,
+            616.4
+          ],
+          "level": "subsubsection",
+          "content": [
+            "4.3.1 Comparisons across Latent Feature Types"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            625.1,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "As an ablation study, we analyzed which representation from OpenVLA works best for dual-processing. In our design, selecting the appropriate latent features from OpenVLA to transfer to S-Sys1 is crucial. These features must include an understanding of the given commands from text inputs as well as information about the rough trajectory needed to accomplish the task. To verify this, we evaluated four types of latent features extracted from OpenVLA. For this experiment, we trained each S-Sys1 model on the Generated-3000 dataset with a batch size of 128 for 200,000 iterations, using latent features from the OpenVLA-ft model (fine-tuned)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            131.1,
+            70.7,
+            507.3,
+            96.8
+          ],
+          "content": [
+            "1. Mean feature of input text prompt: an averaged feature of the latent features from the input text sequence."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            131.1,
+            98.3,
+            507.3,
+            124.4
+          ],
+          "content": [
+            "2. Intermediate feature at the end of input text prompt: a latent feature corresponding to the last token in the input text sequence."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            131.1,
+            125.9,
+            507.3,
+            151.9
+          ],
+          "content": [
+            "3. Intermediate feature at the start of action decoding: a latent feature corresponding to the x-axis movement represented by the first output token."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            131.1,
+            153.4,
+            507.3,
+            179.5
+          ],
+          "content": [
+            "4. Intermediate feature at the end of action decoding: a latent feature preceding the gripper motion prediction."
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            181.1,
+            507.3,
+            217.1
+          ],
+          "content": [
+            "Table 3: Comparison across feature types: mean feature of input text prompt, feature at the end of input text prompt, feature at the start of action decoding, and feature at the end of action decoding."
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            117.1,
+            217.2,
+            498.2,
+            261.8
+          ],
+          "latex": "\\begin{tabular}{l|c|c|c|c}\n\\toprule\n & \\multicolumn{2}{c|}{\\textbf{Prefill Stage}} & \\multicolumn{2}{c}{\\textbf{Decoding Stage}} \\\\\n% & \\multicolumn{4}{c|}{\\textbf{Latent Feature Type}} \\\\\n\\cmidrule(r){2-3} \\cmidrule(r){4-5}\n & Mean-of-Text & End-of-Text & Start-of-Action & End-of-Action \\\\\n\\midrule\n\\textbf{Avg. Task Success Rate} & 0.533 & 0.490 & \\textbf{0.543} & 0.520 \\\\\n\\bottomrule\n\\end{tabular}",
+          "html": "<table><tr><th></th><th colspan=\"2\">Prefill Stage</th><th colspan=\"2\">Decoding Stage</th></tr><tr><td></td><td>Mean-of-Text</td><td>End-of-Text</td><td>Start-of-Action</td><td>End-of-Action</td></tr><tr><td>Avg. Task Success Rate</td><td>0.533</td><td>0.490</td><td>0.543</td><td>0.520</td></tr></table>"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            274.6,
+            507.3,
+            360.4
+          ],
+          "content": [
+            "As shown in Table 3, the latent features from the decoding stage slightly outperform those from the prefill stage. In typical VLMs, the next token is predicted during both stages, but the predictions from the prefill stage have only an indirect effect on the final output. In contrast, predictions made during the decoding stage are critical, as they directly influence the final outputs. As a result, the prefill stage features are generally unused, making the output-stage features more practically relevant. This distinction suggests that the decoding stage features are likely to contain more task-relevant, motion-related information."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            368.9,
+            341.5,
+            383.0
+          ],
+          "level": "subsubsection",
+          "content": [
+            "4.3.2 Analysis about the Effectiveness of Finetuning"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            388.4,
+            507.3,
+            462.3
+          ],
+          "content": [
+            "We compared the contributions of the pretrained and finetuned OpenVLA as L-Sys2. It is well known that the pretrained OpenVLA captures general knowledge about robot manipulation. In this analysis, we compared the performance of general knowledge (from the pretrained model) and task-specific knowledge (from the finetuned model) in their roles as L-Sys2. For this experiment, we trained each S-Sys1 model on the Generated-3000 dataset with a batch size of 128 for 300,000 iterations, using latent features of the End-of-Text type."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            465.7,
+            507.3,
+            527.6
+          ],
+          "content": [
+            "Interestingly, DP-VLA utilizing latent features from the pre-trained OpenVLA outperformed the one based on features from the fine-tuned OpenVLA as described in Table 4. This observation indicates that fine-tuning may have diminished OpenVLA’s general understanding of tasks, potentially sacrificing some of its broader task knowledge. Thus, fine-tuning only the S-Sys1 is sufficient, highlighting the efficiency of the training process."
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            108.0,
+            535.8,
+            507.3,
+            560.9
+          ],
+          "content": [
+            "Table 4: Performance comparison based on latent features extracted from the pre-trained OpenVLA (OpenVLA-pt) and the fine-tuned OpenVLA (OpenVLA-ft)"
+          ]
+        },
+        {
+          "label": "table",
+          "bbox": [
+            179.6,
+            561.5,
+            432.4,
+            607.2
+          ],
+          "latex": "\\begin{tabular}{l|c|c}\n\\toprule\n & \\multicolumn{2}{c}{\\textbf{Large System 2 Model}} \\\\\\cmidrule(r){2-3}\n &  OpenVLA-pt & OpenVLA-ft \\\\\n\\midrule\n\\textbf{Average Task Success Rate} & \\textbf{0.556} & 0.512 \\\\\n\\bottomrule\n\\end{tabular}",
+          "html": "<table><tr><th></th><th colspan=\"2\">Large System 2 Model</th></tr><tr><td></td><td>OpenVLA-pt</td><td>OpenVLA-ft</td></tr><tr><td>Average Task Success Rate</td><td>0.556</td><td>0.512</td></tr></table>"
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            623.2,
+            191.3,
+            640.0
+          ],
+          "level": "section",
+          "content": [
+            "5 Future Work"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            649.0,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "In this paper, we divide the entire VLA process into two sub-processes: the S-Sys1 and L-Sys2, inspired by the dual-process theory of human cognition. However, we believe that this approach can be further optimized for VLA tasks through a more precise, adaptive design. A key consideration is designing a dynamic scheduling mechanism for L-Sys2, where its execution frequency adapts to task requirements by introducing a supervisory module that determines when L-Sys2 is necessary, allowing it to skip complex reasoning during simpler"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            204.4
+          ],
+          "content": [
+            "tasks and adjust its involvement based on task or environment complexity. Additionally, the L-Sys2 can be decomposed into multiple levels, each operating at different frequencies depending on the level of reasoning or decision-making required. By refining the design and scheduling of these processes, VLA models can achieve greater efficiency and faster inference times. We also plan to further our research on robotic manipulation by investigating advanced architectures and learning strategies for DP-VLA. Furthermore, we will experiment with various VLMs to leverage latent features that can further extend the model’s capabilities. For example, these features can be utilized for long-horizon task planning or improving contextual understanding through Chain of Thought reasoning. Building on these improvements, we aim to extend this work by developing a more precise and adaptive framework, optimizing the balance between computational efficiency and task performance."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            216.1,
+            181.8,
+            232.9
+          ],
+          "level": "section",
+          "content": [
+            "6 Conclusion"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            242.2,
+            507.3,
+            423.7
+          ],
+          "content": [
+            "In this work, we have introduced Dual Process VLA, inspired by the dual-process theory from human cognitive psychology. This approach involves partitioning the VLA process into two distinct modules: L-Sys2, which processes complex reasoning and high-level decision-making tasks less frequently, and S-Sys1, which manages routine, frequent tasks such as sensory processing, intermediate action prediction, and motor control. By scheduling L-Sys2 operations less frequently while S-Sys1 operates continuously, we achieve both computational efficiency and smooth, natural robotic actions. Our experimental results demonstrate that the proposed dual-process VLA framework effectively reduces redundant computations and overcomes the limitations of prior VLA models, such as high computational burden and discontinuous actions. This hierarchical separation provides a flexible, efficient approach for real-time action prediction, enhancing both the responsiveness and overall performance of robots in diverse environments. We believe that Dual Process VLA represents a significant step toward more efficient and natural robotic behavior in complex tasks involving vision, language, and action. This approach has the potential to contribute to a future where humans and robots coexist seamlessly."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 10,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            70.7,
+            185.5,
+            84.9
+          ],
+          "level": "subsubsection",
+          "content": [
+            "Acknowledgments"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            90.5,
+            507.3,
+            128.6
+          ],
+          "content": [
+            "This work was partly supported by Electronics and Telecommunications Research Institute (ETRI) grant funded by the Korean government foundation (24ZB1200, Research of Human-centered Autonomous Intelligence System Original Technology)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            108.0,
+            140.8,
+            161.9,
+            157.6
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            161.7,
+            507.3,
+            199.7
+          ],
+          "content": [
+            "[1] H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux, T. Lacroix, B. Rozière, N. Goyal, E. Hambro, F. Azhar, et al.  Llama: Open and efficient foundation language models.  arXiv preprint arXiv:2302.13971, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            206.6,
+            507.3,
+            256.8
+          ],
+          "content": [
+            "[2] W.-L. Chiang, Z. Li, Z. Lin, Y. Sheng, Z. Wu, H. Zhang, L. Zheng, S. Zhuang, Y. Zhuang, J. E. Gonzalez, I. Stoica, and E. P. Xing.  Vicuna: An open-source chatbot impressing gpt-4 with 90%* chatgpt quality, March 2023.  URL https://lmsys.org/blog/2023-03-30-vicuna/."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            263.4,
+            507.3,
+            301.4
+          ],
+          "content": [
+            "[3] A. Q. Jiang, A. Sablayrolles, A. Mensch, C. Bamford, D. S. Chaplot, D. d. l. Casas, F. Bressand, G. Lengyel, G. Lample, L. Saulnier, et al.  Mistral 7b.  arXiv preprint arXiv:2310.06825, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            308.2,
+            495.5,
+            322.6
+          ],
+          "content": [
+            "[4] OpenAI.  Gpt-4 technical report, 2024.  URL https://arxiv.org/abs/2303.08774."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            329.1,
+            487.5,
+            343.2
+          ],
+          "content": [
+            "[5] H. Liu, C. Li, Q. Wu, and Y. J. Lee.  Visual instruction tuning.  In NeurIPS, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            350.1,
+            507.3,
+            388.1
+          ],
+          "content": [
+            "[6] J.-B. Alayrac, J. Donahue, P. Luc, A. Miech, I. Barr, Y. Hasson, K. Lenc, A. Mensch, K. Millican, M. Reynolds, et al.  Flamingo: a visual language model for few-shot learning.  Advances in neural information processing systems, 35:23716–23736, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            394.9,
+            507.3,
+            432.9
+          ],
+          "content": [
+            "[7] A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, X. Chen, K. Choromanski, T. Ding, D. Driess, A. Dubey, C. Finn, et al.  Rt-2: Vision-language-action models transfer web knowledge to robotic control.  arXiv preprint arXiv:2307.15818, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            439.7,
+            507.3,
+            477.8
+          ],
+          "content": [
+            "[8] X. Li, M. Liu, H. Zhang, C. Yu, J. Xu, H. Wu, C. Cheang, Y. Jing, W. Zhang, H. Liu, H. Li, and T. Kong.  Vision-language foundation models as effective robot imitators. arXiv preprint arXiv:2311.01378, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            113.0,
+            484.6,
+            507.3,
+            522.6
+          ],
+          "content": [
+            "[9] M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi, et al.  Openvla: An open-source vision-language-action model.  arXiv preprint arXiv:2406.09246, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            529.4,
+            507.3,
+            567.4
+          ],
+          "content": [
+            "[10] X. Li, C. Mata, J. Park, K. Kahatapitiya, Y. S. Jang, J. Shang, K. Ranasinghe, R. Burgert, M. Cai, Y. J. Lee, et al.  Llara: Supercharging robot learning data for vision-language policy.  arXiv preprint arXiv:2406.20095, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            574.3,
+            507.3,
+            612.3
+          ],
+          "content": [
+            "[11] D. Niu, Y. Sharma, G. Biamby, J. Quenum, Y. Bai, B. Shi, T. Darrell, and R. Herzig. Llarva: Vision-action instruction tuning enhances robot learning.  arXiv preprint arXiv:2406.11815, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            619.1,
+            507.3,
+            657.1
+          ],
+          "content": [
+            "[12] O. et al.  Open x-embodiment: Robotic learning datasets and rt-x models : Open x-embodiment collaboration0.  In 2024 IEEE International Conference on Robotics and Automation (ICRA), pages 6892–6903, 2024. doi:10.1109/ICRA57147.2024.10611477."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            663.9,
+            473.1,
+            678.0
+          ],
+          "content": [
+            "[13] A. K. et al.  Droid: A large-scale in-the-wild robot manipulation dataset.  2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            684.9,
+            507.3,
+            722.9
+          ],
+          "content": [
+            "[14] O. Mees, L. Hermann, E. Rosete-Beas, and W. Burgard.  Calvin: A benchmark for language-conditioned policy learning for long-horizon robot manipulation tasks.  IEEE Robotics and Automation Letters (RA-L), 7(3):7327–7334, 2022."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 11,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            70.7,
+            507.3,
+            108.8
+          ],
+          "content": [
+            "[15] S. Nasiriany, A. Maddukuri, L. Zhang, A. Parikh, A. Lo, A. Joshi, A. Mandlekar, and Y. Zhu.  Robocasa: Large-scale simulation of everyday tasks for generalist robots.  In Robotics: Science and Systems (RSS), 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            114.6,
+            507.3,
+            164.6
+          ],
+          "content": [
+            "[16] A. Mandlekar, D. Xu, J. Wong, S. Nasiriany, C. Wang, R. Kulkarni, L. Fei-Fei, S. Savarese, Y. Zhu, and R. Martín-Martín.  What matters in learning from offline human demonstrations for robot manipulation.  In Conference on Robot Learning, pages 1678–1690. PMLR, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            170.4,
+            507.3,
+            196.4
+          ],
+          "content": [
+            "[17] Z. Fu, T. Z. Zhao, and C. Finn.  Mobile aloha: Learning bimanual mobile manipulation with low-cost whole-body teleoperation.  arXiv preprint arXiv:2401.02117, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            202.2,
+            449.4,
+            216.4
+          ],
+          "content": [
+            "[18] D. Kahneman.  Thinking, fast and slow.  Farrar, Straus and Giroux, 2011."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            222.2,
+            507.3,
+            248.2
+          ],
+          "content": [
+            "[19] J. S. B. Evans.  Dual-processing accounts of reasoning, judgment, and social cognition. Annu. Rev. Psychol., 59(1):255–278, 2008."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            254.0,
+            507.3,
+            292.1
+          ],
+          "content": [
+            "[20] B. Qi, X. Chen, J. Gao, D. Li, J. Liu, L. Wu, and B. Zhou.  Interactive continual learning: Fast and slow thinking.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 12882–12892, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            297.9,
+            459.2,
+            312.0
+          ],
+          "content": [
+            "[21] Y. Bengio.  The consciousness prior.  arXiv preprint arXiv:1709.08568, 2017."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            317.8,
+            507.3,
+            392.0
+          ],
+          "content": [
+            "[22] A. Radford, J. W. Kim, C. Hallacy, A. Ramesh, G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin, J. Clark, G. Krueger, and I. Sutskever.  Learning transferable visual models from natural language supervision.  In M. Meila and T. Zhang, editors, Proceedings of the 38th International Conference on Machine Learning, volume 139 of Proceedings of Machine Learning Research, pages 8748–8763. PMLR, 18–24 Jul 2021. URL https://proceedings.mlr.press/v139/radford21a.html."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            397.5,
+            507.3,
+            447.5
+          ],
+          "content": [
+            "[23] Octo Model Team, D. Ghosh, H. Walke, K. Pertsch, K. Black, O. Mees, S. Dasari, J. Hejna, C. Xu, J. Luo, T. Kreiman, Y. Tan, L. Y. Chen, P. Sanketi, Q. Vuong, T. Xiao, D. Sadigh, C. Finn, and S. Levine.  Octo: An open-source generalist robot policy.  In Proceedings of Robotics: Science and Systems, Delft, Netherlands, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            108.0,
+            453.3,
+            507.3,
+            491.3
+          ],
+          "content": [
+            "[24] A. Mandlekar, S. Nasiriany, B. Wen, I. Akinola, Y. Narang, L. Fan, Y. Zhu, and D. Fox.  Mimicgen: A data generation system for scalable robot learning using human demonstrations.  In 7th Annual Conference on Robot Learning, 2023."
+          ]
+        }
+      ]
+    }
+  ]
+}

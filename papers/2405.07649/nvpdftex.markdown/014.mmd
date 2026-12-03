@@ -1,0 +1,56 @@
+0. But this is not possible. Therefore, the only way of getting an identical **u<sub>2</sub>** vector is if the ground truth **X** column vector for the first and second column are identical. But this is a contradiction, since we assume them to be different. Thus, we will be able to recover the ground truth **u<sub>1</sub>** vector uniquely, by using only 2 columns.
+
+## A.2 Proof of Theorem 2
+
+_Proof._ We use a proof by counter-example here. We will show that there exists a pair of matrices, (**H<sub>1</sub>**_,_**X<sub>1</sub>**) and another pair (**H<sub>2</sub>**_,_**X<sub>2</sub>**), such that **H<sub>1</sub>X<sub>1</sub>**=**H<sub>2</sub>X<sub>2</sub>**. Consider the householder vectors
+
+\(\mathbf{u}_\mathbf{1}=\left[\begin{array}{ c }
+\sqrt{\frac{1}{3}} \\
+\sqrt{\frac{2}{3}}
+\end{array}\right]\)<br>
+\(\mathbf{u}_\mathbf{2}=\left[\begin{array}{ c }
+\frac{1}{\sqrt{2}} \\
+\frac{1}{\sqrt{2}}
+\end{array}\right]\)
+
+The corresponding householder matrices are
+
+\(\mathbf{H}_\mathbf{1}=\left[\begin{array}{ c c }
+\frac{1}{3} & \frac{-2\sqrt{2}}{3} \\
+\frac{-2\sqrt{2}}{3} & \frac{-1}{3}
+\end{array}\right]\)<br>
+\(\mathbf{H}_\mathbf{2}=\left[\begin{array}{ c c }
+0 & -1 \\
+-1 & 0
+\end{array}\right]\)
+
+Consider the _p<sup>th</sup>_ column vector of **X<sub>1</sub>** and **X<sub>2</sub>** as
+
+\(\mathbf{X}_\mathbf{1p}=\left[\begin{array}{ c }
+x_{11p} \\
+x_{12p}
+\end{array}\right]\)<br>
+\(\mathbf{X}_\mathbf{2p}=\left[\begin{array}{ c }
+x_{21p} \\
+x_{22p}
+\end{array}\right]\)
+
+Thus, the corresponding column vectors of the **Y** matrices are
+
+\(\mathbf{Y}_\mathbf{1p}=\left[\begin{array}{ c }
+\frac{x_{11p}-2\sqrt{2}x_{12p}}{3} \\
+\frac{-x_{12p}-2\sqrt{2}x_{11p}}{3}
+\end{array}\right]\)<br>
+\(\mathbf{Y}_\mathbf{2p}=\left[\begin{array}{ c }
+-x_{22p} \\
+-x_{21p}
+\end{array}\right]\)
+
+We need **Y<sub>1p</sub>**=**Y<sub>2p</sub>**. Thus, we need
+
+\(\frac{x_{11p}-2\sqrt{2}x_{12p}}{3}=-x_{22p}\)<br>
+\(\frac{-x_{12p}-2\sqrt{2}x_{11p}}{3}=-x_{21p}\)
+
+This can be done for every column _p_. For example, a satisfying assignment would be:
+
+14

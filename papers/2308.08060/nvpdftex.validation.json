@@ -1,0 +1,177 @@
+{
+  "markdown": "out/papers/2308.08060/nvpdftex.markdown",
+  "source_pdf": "nvpdftex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 10,
+    "wrong_structure": 3,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [],
+      "analysis": "The extraction matches the page. The title, authors, affiliations, abstract, introduction, footnotes and page number are all present and in order. The abstract and intro text are accurate. The extraction renders em dashes as '--' in 'BPTF)--a', but the page shows an em dash, which is trivial. The stray '.' after the abstract is on the page too. The URL with the escaped underscore is fine. I found no substantive issues.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page from top to bottom. The running header, the closing paragraph of the introduction, and the three contribution bullets match the page. The numbers (0.92, 0.38, Φ=0.8) and the citations are correct. The Section 2 heading and its text match. Equations 2.1 and 2.2 are rendered correctly. The page's own odd notation, such as 'Yi1i2...iN = ui1(1)...', is reproduced as it appears, and 'can given' is a typo on the page itself. I found no missing, spurious, or misordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Words are broken by stray spaces at line breaks: 'vari ational', 'ap proximation' and 'em ployed' should be 'variational', 'approximation' and 'employed'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in bold subsection title '3.1. Bayesian Poisson tensor factorization.' is rendered as a separate '###' heading. On the page it is inline with the paragraph that follows."
+        }
+      ],
+      "analysis": "The extraction follows the page's content and reading order, and the equations match. Two things differ. Some words are split by stray spaces, which look like line-break artifacts: 'vari ational', 'ap proximation' and 'em ployed'. Subsection 3.1 is a run-in bold heading, with its text continuing on the same line, but the extraction renders it as a separate '###' heading.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "I compared the extraction with the page, covering equations 3.4 to 3.10 and all the prose. Everything on the page appears in the extraction, in the same order. The equations match, including the sum indices, the geometric and arithmetic expectations, the digamma expression, the beta update, the ZIP probability mass function and the decomposition. The citations are also intact. The only difference is that the page shows the 3.2 heading as a bold run-in heading, with the paragraph continuing on the same line. The extraction renders it as a separate ## heading. That is a reasonable representation and not a real error.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Equation (3.15) contains a spurious '\\unknown' command, which is a garbled rendering of the small stray mark after dZ on the page."
+        }
+      ],
+      "analysis": "The extraction matches the page's text and equations (3.11)–(3.18) in the right order. The run-in section heading, citations, and the ELBO sentence are all present. One defect: equation (3.15) ends with the token \\unknown. The page shows only a small stray tick mark there, so this is a garbled artifact. The extraction also writes the variance as \\beta^{(k)}^2, a double superscript that renders badly. That is a minor notation problem and I did not count it as an issue.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found it faithful. The running header and the Figure 1 caption match. Equations 3.19–3.21 are correct. The three body paragraphs match the page. The Section 3.4 heading and its paragraphs match, and the order is correct. The extraction replaces the figure with a placeholder, which is acceptable. The only oddity is bracket placement in Eq. 3.20, and the extraction matches the page's own bracketing there.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Circled step numbers (①-⑤) are garbled into a digit, a `<br>` and a separate '○' (and '\\-5'), which adds spurious line breaks and splits single glyphs, e.g. 'Step 1<br>\n○'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The overlined matrix symbols A^(k) and A^(k)_C are written with nonstandard `<o>` and `<sup>` tags and mixed emphasis markers instead of proper math. The overline and subscript are mangled."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in bold heading '4.1. Synthetic tensor experiment.' is made a separate ### heading, while on the page it is inline with the paragraph text."
+        }
+      ],
+      "analysis": "The text content matches the page: the paragraphs, equations (3.22) and (3.23), the Experiments section and the start of 4.1 are all present and in order. The problems are in markup. Each circled step number (①–⑤) is rendered as a digit, then `<br>`, then a separate ○, as in \"1<br>\n○ \\-5<br>\n○\". The page shows single glyphs, so this garbles the text and adds stray line breaks. The aggregated-matrix symbols are wrapped in odd `<o>` and `<sup>` tags instead of plain math, for example `<o>_A_<sup>(_k_)</sup></o>`. The run-in heading \"4.1. Synthetic tensor experiment.\" is split into a separate ### heading. The page has it as bold text inside the paragraph, so this is a minor structural deviation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. The running header, the Figure 2 caption (including the original's 'ZIPT' and 'C-ZIPT' wording) and the body paragraphs match the page. The 'Zero-inflated Poisson model results in higher explained variance' lead-in, the numbers (20 trials, 10×20×300, rank 9, 0.974, CI values, 0.338, 2.4×) and the citations all match. The extraction ends at the same point as the page, with 'other'. Figure panels are represented by a graphics placeholder, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Line-break hyphen artifact: 'Zero- Inflated Poisson' has a space after the hyphen. The page shows 'Zero-Inflated' broken across lines."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The run-in heading '4.2. Synthetic single-cell RNA-Seq data analysis.' is marked up as a separate '##' heading. On the page it is a bold run-in heading inside the paragraph, with the text following on the same line."
+        }
+      ],
+      "analysis": "The extraction follows the page text in order and is essentially complete. It includes the opening paragraph, both bolded run-in paragraphs, equation 4.1, section 4.2 and the final partial sentence. Two small deviations remain. First, 'Zero- Inflated' keeps a stray space where the page breaks the line after the hyphen. Second, the '4.2. Synthetic single-cell RNA-Seq data analysis.' heading is a run-in heading on the page, with the paragraph text continuing on the same line, but the extraction turns it into a standalone '##' heading. The equation's 'max' is written without a backslash, so it may render as italic instead of the upright operator. This is minor and I did not list it.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Garbled number in \"(log2FC =0_._75)\". The page shows \"log2FC = 0.75\"; the stray underscores are artifacts."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The Figure 3 caption is split by a paragraph break before \"of simulated differentially expressed genes.\", although it is one continuous paragraph on the page."
+        }
+      ],
+      "analysis": "The extraction matches the page text almost word for word: the header, the Figure 3 caption, the paragraphs on the evaluation method, and Section 4.3. I found two defects. The first is a garbled math/text fragment: \"log2FC =0_._75\" should read \"log2FC = 0.75\". The second is minor. The caption is split by a blank line before \"of simulated differentially expressed genes.\", so one paragraph becomes two. Nothing is missing, and nothing appears that isn't on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Spurious space after the hyphen at a line break: 'condition- specific' should be 'condition-specific'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Spurious space after the hyphen at a line break in the Conclusion: 'C- ZIPTF' should be 'C-ZIPTF'."
+        }
+      ],
+      "analysis": "The extraction matches the page text in order and content: the header, the Figure 4 caption, both body paragraphs, and the Conclusion heading and paragraph. The figure is replaced by a placeholder, which is acceptable. The only problems are whitespace artifacts where a line broke at a hyphen. The page shows 'condition-specific' and 'C-ZIPTF', but the extraction has 'condition- specific' and 'C- ZIPTF'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [],
+      "analysis": "The extraction contains the running header, a graphics placeholder, the Figure 5 caption and the body paragraph. The caption text matches the page. The caption is split by a blank line after 'The last column provides the', which is a minor whitespace artifact and probably a page-layout line break. The body paragraph matches the page and ends with 'In future work, we', as the page does. The figure's internal content may be omitted. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "URLs contain spurious whitespace from line breaks (e.g. 'https:// github.com', 'generated/ sklearn.decomposition', 'modules/ generated', 'cNMF/ tree/master'). They also have literal backslash escapes inside code spans ('scbtf\\_experiments', 'non\\_negative_factorization'). The page shows neither.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction matches the page's text, order, numbers, citations and section structure. The only differences are in how the URLs are rendered. Inside code spans, some underscores are escaped with backslashes (`scbtf\\_experiments`, `non\\_negative`). Line-break spaces were also kept inside the URLs (`https:// github.com`, `generated/ sklearn`, `modules/ generated`, `cNMF/ tree`). Neither appears on the page. The run-in headings 6.1 to 6.3 are rendered as separate headings, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [],
+      "analysis": "I compared all 27 references and the running header against the page image. The text, italics, URLs, numbers and order all match the page. The page's typos, such as 'N.D, N.D', 'Frolovand', 'poison' and 'Linear Algebra Appl.(1984)', are kept as they appear. The spaces inside the URLs in [13], [21] and [25] come from line breaks on the page. I found no missing, extra or reordered content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [],
+      "analysis": "I compared all entries [28]–[46] with the page. The author lists, titles, italics, venues, years, page ranges and URLs match the page. The page's line-break artifacts are reproduced in the extraction: the [37] URL has a space after \"278341410.\", and the [44] URL has a space after \"doi.org/\". The [44] URL also has an escaped underscore (`\\_`), which is harmless markup. The only other differences are trivial hyphen/en-dash variations, such as \"1-35\" for \"1–35\". The running header and page number are present. No content is missing or spurious, and the reading order is correct.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 15,
+    "extracted": 15,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 8,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

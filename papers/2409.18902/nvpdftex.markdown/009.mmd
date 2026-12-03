@@ -1,0 +1,43 @@
+GRAPH MINORS, EHRHART THEORY, AND A MONOTONICITY PROPERTY 9
+
+_Proof of Theorem 1.2._ By Claim 2.1 we can suppose that _D_ does not have any loops and parallel edges.
+
+We will use Theorem 3.4 and the dissecting tree sets discussed in Section 4 to compare the _h_<sup>∗</sup>-polynomials of \(\tilde{\mathcal{Q}}_D\) and \(\tilde{\mathcal{Q}}_{D/e}\).
+
+First, let’s have a formula for \(h_D^*\). To use Theorem 3.4, we need to specify an ordering of the edges of _D_, and we need to fix a dissecting tree set for _D_.
+
+Let us choose an ordering of the edges of _D_ such that _e_ is the minimal element in the ordering. Let \(\pi:E\rightarrow\{1,\dots,|E|\}\) be the position of each edge in the ordering, that is, if the ordering is \(e<e_2<\cdots<e_{|E|}\), then \(\pi(e)=1\), and for \(i\ge 2\), \(\pi(e_i)=i\).
+
+Let’s turn to the dissection. To choose a dissection (more precisely, a triangu lation) of \(\tilde{\mathcal{Q}}_G\), we will also use \(\pi\). More precisely, we define the following weight function on _E_: For \(f\in E\), let \(w(f)=1-2^{-\pi(f)-1}\). Notice that _w_ is generic. Moreover, notice that for any \(F\subseteq E\), \(|F|-\frac{1}{2}\le\sum_{f\in F}w(f)\le|F|\).
+
+Take \(\sigma=\mathrm{cir}^w\) as in Definition 4.1, and let \(\mathcal{T}:=\mathrm{tree}(D,\sigma)\).
+
+**Claim 5.1.** \(\sigma\) _is an acyclic long arc positive circuit signature._
+
+_Proof._ Acyclicity follows from Proposition 4.2. For long-arc positivity, notice that if we have a signed cycle \(\overrightarrow{C}\) with |_C_<sup>-</sup>|_\>_|_C_<sup>+</sup>|, then
+
+\(w(C^-)=|C^-|-(\sum_{e\in C^-}2^{-\pi(e)-1})>|C^+|-(\sum_{e\in C^+}2^{-\pi(e)-1})=w(C^+),\)
+
+whence \(\overrightarrow{C}\) is not in cir_<sup>w</sup>_. □
+
+Thus, by Proposition 4.6, T is a dissecting tree set for _D_. By Theorem 3.4, we have the following formula for \(h_D^*\):
+
+\(h_D^*(x)=\sum_{T\in\mathcal{T}}x^{e_\pi(T)},\)
+
+where \(e_\pi(T)\) is the external semipassivity of _T_ with respect to \(\pi\).
+
+For further arguments, let us note what the fundamental cycles of a tree \(T\in\mathcal{T}\) look like:
+
+\(\text{(5.1)For}f\notin T\text{, either the arc of}C(T,f)\text{containing}f\text{has more edges than the}\)<br>
+\(\text{arc opposite to}f\text{, or the two arcs contain the same number of edges,}\)<br>
+\(\text{and the minimal edge according to}\pi\text{is along the arc opposite to}f\text{.}\)
+
+This is true, because the terms \(-2^{-\pi(g)-1}\) in _w_(_g_) are negligible compared to the term 1, hence if the number of edges on the two arcs is different, then the arc with more edges will be the one with higher weight. However, if the two arcs have equal number of edges, then the terms \(-2^{-\pi(g)-1}\) decide with arc has larger weight. This term is the smallest for the edge with smallest \(\pi(g)\) value, and the rest of the edges cannot compensate for this value, hence the arc containing the edge with the smallest \(\pi\)-value has the smaller weight.
+
+Now let us turn to _D/e_. As our edge ordering, we will use the restriction \(\pi'\) of \(\pi\) to _E_(_D/e_)=_E_\\{_e_}.
+
+For the dissecting tree set, we also take a construction closely related to T . Let
+
+\(\mathcal{T}'=\{T'\in\mathrm{SpT}(D/e)|T'\cup e\in\mathcal{T}\}.\)
+
+We will show that \(\mathcal{T}'\) is a dissecting tree set for \(D'\). For this, we show that it arises as \(\mathrm{tree}(D/e,\tau)\) for some acyclic, long arc positive circuit signature \(\tau\) of _D/e_.

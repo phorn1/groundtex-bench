@@ -1,0 +1,29 @@
+formative rules called the hypergraph grammar, has already been described in [30]. There are the following differences between the previous model described in [30] and the new model presented in this paper:
+
+• The previous model employs the hypergraph grammar model, while the new model uses the composition graph grammar model.
+
+• The previous model needs six hypergraph grammar productions presented in Figures 5-10 in [30], while the new model needs only four composition graph grammar productions presented in Figures 3-7.
+
+• The six productions from the hypergraph grammar model described in [30], presented in Figures 5-10 there, have complex left-hand sides, which are very costly to implement. The subgraphs of the left-hand sides of these productions need to be identified as subgraphs of the big hypergraph representing the entire computational mesh there. They consist of triangular elements with between 3 to 5 vertices and several hyperedges. The four productions of our new composition graph model presented in Figures 3-7 have only one or two vertices, so their identification is straightforward.
+
+Summing up, our new model presented in Figure 3-7 is simpler and cheaper to implement than our previous model described in [30].
+
+The Rivara algorithm has also been expressed by graph-grammar in [23]. There are the following differences between [23] and this paper:
+
+• In [23], the graph-grammar-based mesh generation has been performed in the spherical system of coordinates, but the PDE has been formulated in the Cartesian system of coordinates, and the simulation was performed only on small part of the domain. In our new paper, the PDEs are formulated in the spherical system of coordinates, and the simulation is performed on the entire mesh.
+
+• The graph grammar model presented in [23] expressed the Rivara algorithm by two productions, with four connected vertices and six connected vertices on the left-hand sides. These left-hand sides of the productions are still expensive to identify. In this new paper, we introduce graph-grammar productions that have only one or two vertices on the left-hand sides, and they are easy to identify to execute graph grammar productions.
+
+• The computations performed in [23] were sequential, while the computations presented in this paper are parallel.
+
+Let us now introduce the new composition graph grammar model for breaking two-dimensional triangular elements without the creation of the hanging nodes. Figure 1 presents an exemplary two-element mesh and the corresponding CP-graph. A node represents a triangular element. Each node has label _T_ and attributes _C_1_,C_2_,C_3 the coordinates of the triangle vertices. Each node has three bonds representing the edges of a triangle. Each edge has three attributes: attribute _L_ - the length of the edge; attribute _B_, which equals 1 if the edge is boundary edge and "0" in the other case; and attribute _BR_, which equals 1 if the edge should be broken and "0" in the other case.
+
+<graphics>
+
+Figure 1: An exemplary two-element mesh and the corresponding CP-graph.
+
+The graph grammar modeling the longest edge Rivara algorithm consists of four productions:
+
+• Production (graph transformation) _GT_1 (Figure 3) which marks for refinement the longest edge of an element that should be refined (element for which the refinement criteria (_RC_) is fulfilled). If an
+
+3

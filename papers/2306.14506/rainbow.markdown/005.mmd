@@ -1,0 +1,36 @@
+(b) Suppose that
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X)>0\)and take any
+ \(\varepsilon\in(0,\mathop{\rm ES}\nolimits_{\alpha}(X))\). Note that, for every
+ \(m\in\mathbb{N}\), we have \(X_{m,n}+\varepsilon\downarrow\min\{X,m\}+\varepsilon\), which implies
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X_{m,n}+\varepsilon)\to\mathop{\rm ES} \nolimits_{\alpha}(\min\{X,m\}+\varepsilon)\)by
+ Proposition 1(d). In particular, for every \(m\in\mathbb{N}\) with \(m\geq k\), we have
+ \(\mathop{\rm ES}\nolimits_{\alpha}(X_{m,n}+\varepsilon)\to\mathop{\rm ES} \nolimits_{\alpha}(X+\varepsilon)>0\)by cash invariance of
+ \(\mathop{\rm ES}\nolimits_{\alpha}\). Hence, we can take \(m,n\in\mathbb{N}\) large enough to obtain both \(\mathop{\rm ES}\nolimits_{\alpha}(X_{m,n}+\varepsilon)>0\)and
+ \(E_{P}(|X-X_{m,n}|)<\alpha\varepsilon\). By (b) in Step 2, we find \(Q\in\mathcal{P}_{\alpha}\) such that \(E_{Q}(X_{m,n}+\varepsilon)<0\). It remains to observe that
+ \[E_{Q}(X)\leq E_{Q}(|X-X_{m,n}|)+E_{Q}(X_{m,n})\leq\frac{1}{\alpha}E_{P}(|X-X_{ m,n}|)-\varepsilon<0.\]  
+
+The preceding result delivers at once the desired representation of Expected Shortfall. 
+
+**Theorem 3.** _ Let_ \(\alpha\in(0,1)\)_. For every_ \(X\in L^{1}\)_the following representation holds:_ 
+
+\[\mathop{\rm ES}\nolimits_{\alpha}(X)=\sup_{Q\in\mathcal{P}_{\alpha}}E_{Q}\left (-X\right).\  
+
+_In particular,_ \(\mathop{\rm ES}\nolimits_{\alpha}\)_ is subadditive, i.e., for all_ \(X,Y\in L^{1}\)_,_ \[\mathop{\rm ES}\nolimits_{\alpha}(X+Y)\leq\mathop{\rm ES}\nolimits_{\alpha}(X) +\mathop{\rm ES}\nolimits_{\alpha}(Y).\]  
+
+_Proof._  Let \(X\in L^{1}\). For \(m\in\mathbb{R}\), by cash invariance of
+ \(\mathop{\rm ES}\nolimits_{\alpha}\) and Proposition 2(a) and (b), 
+
+\[\mathop{\rm ES}\nolimits_{\alpha}(X)\leq m \;\;\Rightarrow\;\;\ \mathop{\rm ES}\nolimits_{\alpha}(X+m)\leq 0 \;\;\Rightarrow\;\;\inf_{Q\in\mathcal{P}_{\alpha}}E_{Q}(X+m)\geq 0\;\; \Rightarrow\;\;\sup_{Q\in\mathcal{P}_{\alpha}}E_{Q}(-X)\leq m,\] \[\mathop{\rm ES}\nolimits_{\alpha}(X)>m \;\;\Rightarrow\;\;\ \mathop{\rm ES}\nolimits_{\alpha}(X+m)>0\;\; \Rightarrow\;\;\inf_{Q\in\mathcal{P}_{\alpha}}E_{Q}(X+m)<0\;\;\Rightarrow\;\; \sup_{Q\in\mathcal{P}_{\alpha}}E_{Q}(-X)>m.\]  
+
+Combining the inequalities above yields (2.3). Finally, subadditivity follows directly from the the right-hand side of (2.3) and subadditivity of the supremum. 
+
+**Remark 4.**  We have opted to divide the proof of Proposition 2 into three steps to enhance versatility. If the interest is only on the dual representation of Expected Shortfall on a finite probability space or on a general probability space for bounded random variables, then one has to read only up to the end of Step 1 or Step 2, respectively. The proof of Theorem 3 is identical in these cases. 
+
+## Some properties of quantile functions 
+
+Fix a probability space
+ \((\Omega,{\mathcal{F}},P)\).
+ For a random variable \(X\in L^{1}\)we define the cumulative probability at \(x\in\mathbb{R}\) by \(F_{X}(x):=P(X\leq x)\)and the upper quantile at level
+ \(\alpha\in(0,1)\)by
+ \[q^{+}_{\alpha}(X):=\inf\{x\in\mathbb{R}\,;\ F_{X}(x)>\alpha\}.\]  For a sequence
+ \((X_{n})\subset L^{1}\)we write \(X_{n}\downarrow X\) whenever \(X_{n}\geq X_{n+1}\) for every \(n\in\mathbb{N}\) and \(X_{n}\to X\)\(P\)-a.s.. Moreover, we set \(X^{+}:=\max\{X,0\}\) and \(X^{-}:=\max\{-X,0\}\). The next lemma collects some basic properties of quantile functions. We include a proof for completeness. 

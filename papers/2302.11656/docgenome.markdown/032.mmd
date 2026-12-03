@@ -1,0 +1,19 @@
+\section{Additional simulation study results}
+
+
+The proposed method not only produces accurate ATE estimates but also excels in estimating the GATEs. The following boxplots report the estimated GATEs for each group in the seven simulated scenarios. The medians of each GATE are in close agreement with the true values, as evident from the close alignment with the horizontal dashed lines, demonstrating the model's capability to distinguish between different groups and estimate the corresponding GATEs with high precision.
+
+\section{Sensitivity analysis}
+
+Using a plain Dirichlet process, the total mass parameter determines the expected prior number of groups in the data: a prior influence that frequently carries over to the posterior distribution. The BNP literature addresses this issue by focusing on two solutions: i) perform sensitivity analyses checking the results obtained with different values of this parameter and ii) change the prior structure by resorting to the more flexible Pitman-Yor process or simply placing a hyperprior on the total mass parameter. All that said, in our settings, we do not have a total mass parameter, as our stick-breaking construction (which is directly connected to the number of groups) is that of a probit stick-breaking process where the weights depend, in a probit regression framework, by regression parameters  $\beta_{ql}^{(t)}$ which, in turn, have prior distribution 
+
+
+\[
+\beta_{ql}^{(t)} \sim \mathcal{N}(0, \sigma^2_\beta),
+\]
+
+
+for $t=0,1$, $l\geq 1$,and  $q=0, 1, \dots,p$.
+Despite we are already in case ii), i.e. where the stick-breaking process does not depend on a prior parameter but on a parameter that is assigned an additional layer of hyperpriors, we studied the effect of the scale parameter $\sigma^2_\beta$ repeating the experiments for $\sigma^2_\beta \in (1,20,100)$.
+
+The results, reported in Figure \ref{fig:SA_boxplot_r1} and Table \ref{table:ARI_SA_r1} below show no significative difference among the settings.

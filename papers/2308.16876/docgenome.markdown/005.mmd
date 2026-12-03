@@ -1,0 +1,41 @@
+\caption{\textbf{Distribution of different sports categories} in our SportsSloMo benchmark.}
+
+\textbf{Flow-based approaches} currently serve as a promising direction in VFI. Generally speaking, flow-based method takes a paradigm of a two-stages pipeline: (1) flow estimation, and (2) frame synthesis. They first estimate optical flow between input frames, and then synthesize intermediate frames using image warping \cite{jaderberg2015spatial}. As a representative work, SuperSlomo \cite{jiang2018superslomo} by Jiang \textit{et al.} adopted a skip-connected U-Net to estimate bi-directional optical flows under the assumption of linear motion. Quadratic \cite{xu2019quadratic} and cubic \cite{chi2020all,tulyakov2022time} trajectory assumptions have also been made to approximate intermediate motion. Recent work has explored various techniques to improve intermediate flow estimation and interpolation accuracy, including forward-warping via softmax splatting \cite{niklaus2020softmax,hu2022manytomany}, voxel flow \cite{liu2017video}, cycle consistency loss\cite{reda2019unsupervised, liu2019deep}, task-oriented flow distillation loss \cite{kong2022ifrnet}, Gram matrix loss \cite{reda2022film}, implicit neural function \cite{chen2022videoinr}, occlusion mask \cite{bao2019memc}, anchor points alignment \cite{sim2021xvfi}, privileged distillation \cite{huang2022real}, and pyramid recurrent flow estimation \cite{jin2023unified}. Considering additional information like contextual maps \cite{niklaus2018context}, depth maps \cite{bao2019depth} and auxiliary visual information from event cameras \cite{tulyakov2021time,he2022timereplayer,chen2023revisiting} can also further improve interpolation accuracy. Park \textit{et al.} employed symmetric bilateral motion field estimation, and further improved intermediate motion estimation accuracy through asymmetric bilateral motion field \cite{park2021asymmetric}. Lu \textit{et al.} \cite{lu2022video} leveraged Transformer architecture \cite{vaswani2017attention} to model long-term dependency. Jin \textit{et al.} \cite{jin2023enhanced} proposed a novel bi-directional motion estimator in a pyramid structure. Zhang \textit{et al.} \cite{zhang2023extracting} proposed a novel feature extraction strategy to combine motion and appearance information via a hybrid CNN and Transformer architecture.
+
+In a nutshell, although previous methods have proposed successful designs to handle complex motion and occlusion, none of them is carefully designed for human-centric scenes. As discussed in Sec. \ref{1}, human-centric VFI is confronted with various challenges including dynamic pose variation, complex human motion patterns and occlusion in crowded scenes. Additionally, accurately synthesizing fine details such as facial expressions and hand gestures can be challenging. To this end, we propose to consider human-aware loss terms through incorporating extra supervision to both human keypoints detection and segmentation in the panoptic setting. 
+
+\section{SportsSloMo Benchmark \label{3}}
+
+
+A myriad of benchmark datasets for video frame interpolation are available, including Middlebury \cite{baker2011database}, GoPro \cite{nah2017deep}, UCF101 \cite{soomro2012ucf101}, DAVIS \cite{perazzi2016benchmark}, Adobe240fps \cite{su2017deep}, Vimeo90K \cite{xue2019video}, SNU-FILM \cite{choi2020channel} and X4K1000FPS \cite{sim2021xvfi}. 
+But none of these them focuses on human-centric VFI, \eg, in sports scenes. 
+This limits the study of VFI methods targeted for human-centric applications such as enhanced entertainment experiences, commercial deployment, etc. 
+
+To bridge this gap and to foster future research, we propose \textbf{SportsSloMo}, a challenging dataset consisting of high-resolution ($\geq$ 720p) sports videos crawled from YouTube under the Common Creative License. 
+Careful curation has been taken to remove the unwanted content in the videos, including advertisement, transition frames, changes of shot, flashing lights, and non-slow-motion content.
+Specifically, we first conduct human detection on all the videos by utilizing Yolov3 \cite{redmon2018yolov3} and remove video frames without detected humans. 
+Second, we remove frames with flashing lights by setting a threshold about the brightness change between consecutive frames (large brightness change indicates the existence of a flashing light).  
+Third, we use RAFT \cite{teed2020raft} to measure motion magnitude and set a threshold to discard non-slow-motion video segments. 
+Finally, we carefully curate the the extracted clips manually to keep only high-quality self-consistent videos.
+With such semi-automatic curation, we end up having a set of short slow-motion clips of 9 frames, where each frame has a spatial resolution of at least 1280 $\times$ 720.
+The first and last frames are used as input for a VFI method and the 7 intermediate frames as ground truths for model training and evaluation, approximately corresponding to converting a video of 30-fps (frames per second) to 240-fps.
+
+In total, we collect 131,464 video clips and 1.2M individual video frames from 259 raw YouTube videos, which covers 22 various sports categories in our dataset with different content and motion patterns, including hockey, baseball, skating, basketball, running, volleyball, etc.
+Fig.~\ref{fig:pie} shows the proportion of different sports categories. 
+Visualizations of randomly sampled video frames are available in Fig.~\ref{fig:dataset}.
+We refer the readers to the supplementary material for more results.
+
+As shown in Table~\ref{tab:dataset_statistics}, compared with existing datasets, not only our dataset is tailored for human-centric scenarios, but also surpasses others in terms of scale, resolution, and frame rate.
+Fig. \ref{fig:dataset} demonstrates the histogram of flow magnitude of all pixels and mean flow magnitude of all images in our dataset (calculated using GMFlow \cite{xu2022gmflow}), with a comparison with the widely-used SNU-FILM~\cite{choi2020channel} dataset (which has the same spatial resolution as ours) and the recently introduced X4k1000FPS \cite{sim2021xvfi} dataset. 
+As can be seen, our SportsSloMo benchmark contains more large-displacement motion compared to the SNU-FILM dataset. For instance, for the avarege flow magnitude on the image-level (Fig.~\ref{fig:dataset}(c)), our dataset has way more images, whose mean flow magnitude is greater than 20 pixels. And we can also observe that both our SportsSloMo and X4K1000FPS datasets contain large motions.
+
+We split our proposed SportsSloMo dataset into \emph{train} and \emph{test}, containing 115,421 and 16,043 video clips, respectively. 
+For each sports category, videos are split into \emph{train} and \emph{test} \emph{without intersection}, so that the test videos are completely unseen during training. 
+
+\section{Human-aware Video Frame Interpolation}
+
+\subsection{Overview}
+
+Given two input frames $I_0$ and $I_1$, the goal of VFI is to synthesize the intermediate frame $I_t$ at an intermediate time step $t \in (0,1)$. 
+A VFI method needs to find the pixel-wise correspondences between $I_0$ and $I_1$ and adaptively fuse corresponding pixels to synthesize each pixel in $I_t$.
+Flow-based approaches, such as SuperSloMo~\cite{jiang2018superslomo} and EBME~\cite{jin2023enhanced}, usually explicitly model the correspondences as optical flow, whereas flow-agnostic methods, such as AdaCof~\cite{lee2020adacof}, use learned kernels to process the visual correspondence implicitly.

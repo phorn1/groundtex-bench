@@ -1,0 +1,36 @@
+## Examples 
+
+In this section, we use two examples to demonstrate the proposed Bayesian \(D\)-optimal design and the construction method. For both examples, we set \(r=1/3\)(equivalently
+ \(\zeta=1/2\)) as explained in
+ Section  4.3 . Since there are few existing works on experimental design for continuous and binary responses, we compare the proposed method with three alternative designs: the optimal designs for the quantitative-only response, the optimal design for the binary-only response, and the naively combined design method as mentioned in Example 1. 
+
+### Artificial Example 
+
+In this artificial experiment, there are three 2-level factors \(x_{1}\sim x_{3}\), one 3-level categorical factor \(x_{4}\), and one 3-level quantitative factor \(x_{5}\). The underlying model assumed is the complete quadratic model and \(\bm{f}(\bm{x})\)contains
+ \(q=22\)model effects including the intercept and the following model
+ effects. 
+
+First order effects: \[x_{1},x_{2},x_{3},x_{4,1},x_{4,2},x_{5,l},\] Second order effects: \[x_{1}x_{2},x_{1}x_{3},x_{1}x_{4,1},x_{1}x_{4,2},x_{1}x_{5,l},x_{ 2}x_{3},x_{2}x_{4,1},x_{2}x_{4,2},\] \[x_{2}x_{5,l},x_{3}x_{4,1},x_{3}x_{4,2},x_{3}x_{5,l},x_{4,1}x_{5, l},x_{4,2}x_{5,l},{\color[rgb]{0,0,0}x_{5,\text{quad}}}.\]  First order effects: \[x_{1},x_{2},x_{3},x_{4,1},x_{4,2},x_{5,l},\] Second order effects: \[x_{1}x_{2},x_{1}x_{3},x_{1}x_{4,1},x_{1}x_{4,2},x_{1}x_{5,l},x_{ 2}x_{3},x_{2}x_{4,1},x_{2}x_{4,2},\] \[x_{2}x_{5,l},x_{3}x_{4,1},x_{3}x_{4,2},x_{3}x_{5,l},x_{4,1}x_{5, l},x_{4,2}x_{5,l},{\color[rgb]{0,0,0}x_{5,\text{quad}}}.\]  
+
+Here for the 3-level factors \(x_{4}\) and \(x_{5}\), the effects \(x_{4,1}\) (1st comparison) and \(x_{5,l}\) (linear effect) have values \(\left\{-\sqrt{\frac{3}{2}},0,\sqrt{\frac{3}{2}}\right\}\), and \(x_{4,2}\) (2nd comparison) and _ x_ 5 _,_ quad  (quadratic effect) have values \(\left\{-\sqrt{\frac{1}{2}},\sqrt{2},\sqrt{\frac{1}{2}}\right\}\). For the 2-level factors, the effects \(x_{i}\)\(i=1,2,3\)have the same values as the
+ design settings \(\{-1,1\}\). We consider independent uniform distribution for each \(\eta_{i}\). Specifically, \(\eta_{i}\sim\textrm{Uniform}[-1,1]\)for the intercept and the first order effects and Uniform
+ \([-0.5,0.5]\)for the
+ second order effects. The ranges of \(\eta_{i}\)’s satisfy the effect hierarchy principle. 
+
+Table 1: An example of \(\bm{\eta}\) value for the local \(D\)-optimal design. 
+
+        Effect        $\eta$          Effect          $\eta$        Effect       $\eta$         Effect        $\eta$
+  ------------------ --------- --------------------- --------- ---------------- --------- ------------------ ---------
+      Intercept       -0.0153         $x_{1}$         -0.6067      $x_{2}$       0.7212      $x_{1}x_{2}$     0.0080
+       $x_{3}$        -0.1682      $x_{1}x_{3}$       0.0010     $x_{2}x_{3}$    0.1349       $x_{4,1}$       0.0283
+    $x_{1}x_{4,1}$    0.0594      $x_{2}x_{4,1}$      -0.1719   $x_{3}x_{4,1}$   0.1492       $x_{4,2}$       -0.1468
+    $x_{1}x_{4,2}$    0.0553      $x_{2}x_{4,2}$      -0.0634   $x_{3}x_{4,2}$   -0.2629      $x_{5,l}$       -0.0660
+    $x_{1}x_{5,l}$    -0.1054     $x_{2}x_{5,l}$      -0.0857   $x_{3}x_{5,l}$   -0.0807   $x_{4,1}x_{5,l}$   -0.1198
+   $x_{4,2}x_{5,l}$   -0.0292   $x_{5,\text{quad}}$   -0.1336                                                
+
+
+We set the experimental run size to be \(n=66\). Table
+  1  illustrates the values of a randomly chosen \(\bm{\eta}\). Using Algorithm  2  with this \(\bm{\eta}\), we construct the proposed local \(D\)-optimal designs for QQ model \(D_{QQ}\) for \(\rho=0\)and
+ \(\rho=0.3\), respectively. For comparison, we also generate three alternative
+ designs via R package _ AlgDesign_  developed by  Wheeler  ( 2014 ). Specifically, they are (i) the 66-run classic \(D\)-optimal design for linear regression model, denoted as \(D_{L}\), (ii) the 66-run local \(D\)-optimal design for logistic regression model given the \(\bm{\eta}\), denoted as \(D_{G}\), (iii) and the naively combined \(44\)-run local
+ \(D\)-optimal design for logistic regression model and 22-run \(D\)-optimal design for the linear regression model, denoted as \(D_{C}\). The details of these designs can be found in Table A1  in Appendix. 

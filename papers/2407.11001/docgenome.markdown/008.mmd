@@ -1,0 +1,24 @@
+Nowadays, a widely applied solution is to take advantage of foundation models \cite{bommasani2021opportunities} that are pre-trained separately to formulate DEs and an R/S subsystem. Then, by \textit{freezing} these components, a GeM is trained. As a result, we distinguish two steps:
+
+
+\begin{enumerate}
+    \item \textbf{Pre-training}: In the initial stage, data encoders and/or other subsystems (e.g., an R/S subsystem) are trained involving large volumes of data. The goal of this stage is to train general patterns in data, e.g., grammar and co-occurrences of words, a specific programming language, and a representation of images.
+    \item \textbf{Fine-tuning}: Pre-trained models are later kept frozen and are used for processing data for a GeM. Alternatively, they can be further specialized on another dataset for a downstream task. For instance, an LLM can be trained on specific data, e.g., legal data to generate legal documents or a new programming language. However, the LLM can be also fine-tuned to carry out other tasks like text summarization, Q\&A, text classification, sentiment analysis, etc. Eventually, once all subsystems are trained, the GeM is trained with frozen DEs and an R/S module.
+\end{enumerate}
+
+
+An example of a learning system with GenAISys is depicted in Figure \ref{fig:genaisys_learning}. Note that the states of the dotted subsystems and the dashed subsystems are different.
+
+These two steps are quite general and fully depend on a given task at hand. For instance, the first Generative Pretrained Transformers (GPTs) \cite{radford2018improving} were pre-trained using the negative log-likelihood or they were initialized by training with the masked loss like in Bidirectional Encoder Representations from Transformers (BERT) \cite{devlin2018bert}. Eventually, GPTs were fine-tuned with the negative log-likelihood loss. It is also possible to combine various losses to better reflect the tasks at hand. This idea was utilized in pre-training LLMs for various problems at once \cite{dong2019unified} or for pre-training an LLM for molecules \cite{izdebski2023novo}.
+
+The problem with fine-tuning DEs and/or GeMs lies in their size. Ideally, fine-tuning should be quick and cheap but it is hard to achieve if we deal with models with billions of weights. A possible solution is to use one of the techniques known as Parameter-Efficient Fine-Tuning methods (PEFT) \cite{peft} like Low-Rank Adaptation (LoRA) \cite{hu2021lora}. The general idea lies in adding low-rank matrices to frozen pre-trained weights and fine-tuning only these low-rank matrices. As a result, after applying LoRA, the additional overhead is at a level of $1-5\%$ of the original number of weights. 
+
+\subsection{Examples of GenAISys}
+
+Following the general scheme for GenAISys in Figure \ref{fig:genaisys_complex}, we can indicate how currently used Generative AI approaches fit this scheme. We focus on Large Vision Models and a specific LLM-based solution for reliable text generation. There are other examples and we present an arbitrary subset of those, however, we believe they properly present the ideas presented in this paper.
+
+\subsubsection{RAGs}
+
+ The main drawback of decoder-based LLMs is hallucinating when a prompt takes the model away from its "comfort zone" (i.e., from regions where training data lie in the representation space). This could be fixed to some degree with proper fine-tuning, however, LLMs tend to make up or skip some facts. Since their responses are typically very colorful with distinctive and unusual wording, human beings can miss some deficiencies and false statements. In many applications, there is no place for fake news or, in general, outcomes cannot be untrustworthy. For instance, in health-related situations like medicine, drug discovery, or manufacturing (e.g., diagnostics), there is no space for made-up facts. Therefore, even though generative LLMs are so popular, they do not pose a possible solution due to their high risk of hallucinating. 
+
+A huge breakthrough, especially in real-life applications, came with Retrieval Augmented Generations (RAGs) \cite{lewis2020retrieval}. The idea is based on utilizing two LLMs (an encoder-LLM and a decoder-LLM) and a database of texts (facts). The encoder-LLM is used in two ways: (i) for embedding all texts in the database, and (ii) for embedding an incoming query. For a new query, the closest documents are picked based on the distance between the embedding of the query and the embeddings of the documents in the database. Eventually, the closest documents, together with the query, are passed to the decoder-LLM to generate an outcome. Since the outcome is based on the decoder-LLM and real documents, there is a much lower chance of hallucinations. Moreover, with a bit of tweaking around, the RAG could rely heavily on facts provided during the retrieval stage. 

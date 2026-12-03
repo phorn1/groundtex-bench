@@ -1,0 +1,151 @@
+{
+  "markdown": "out/papers/2312.13694/rainbow.markdown",
+  "source_pdf": "rainbow.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 7,
+    "spurious_content": 0,
+    "wrong_text": 6,
+    "wrong_structure": 0,
+    "reading_order": 3,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Citation list in the left column is truncated and garbled: '2018; Btoush and Hammad 2015; Omar, Hanna, and Mc' is missing, and a fragment 'evitt 2004; Hettiarachchi...' starts a new paragraph."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Right column text after '(Btoush and Ham' skips 'mad 2015; Ahmed et al. 2021; Omar, Hanna, and McKevitt' and jumps to '2004)', so the citation is broken."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Footnote 1 text is spliced into the body paragraph mid-sentence ('data entries 1 1 A data entry ... in the datasets ... pubcorresponding ER model. licly available'). This splits the word 'publicly' and interleaves the footnote with the body text."
+        }
+      ],
+      "analysis": "The title, authors, abstract and most of the body match the page. The extraction has defects in the Introduction. In the left column, the citation list is cut off after 'Kashmira and Sumathipala'. The text '2018; Btoush and Hammad 2015; Omar, Hanna, and Mc' is missing, and the fragment 'evitt 2004; ...' follows it. In the right column, the paragraph on deep-learning NL2ERM models breaks after '(Btoush and Ham'. The text 'mad 2015; Ahmed et al. 2021; Omar, Hanna, and McKevitt' is missing, and the paragraph resumes at '2004). First, ...'. The footnote text 'A data entry in NL2ERM includes some NL utterances and the corresponding ER model.' is spliced into the middle of that paragraph. It produces the garbled 'data entries 1 1 A data entry ... in the datasets' and 'pubcorresponding ER model. licly available', which breaks the words 'publicly' and the sentence. The footnote should be placed after the paragraph or at the end of the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The first bullet is truncated. The page reads 'We propose a novel data transformation algorithm to transform the data of text-to-SQL into the data of NL2ERM.' The extraction keeps only 'transform the data of text-to-SQL into the data of NL2ERM.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The second bullet is truncated. The page begins 'We apply our data transformation algorithm on Spider', and the extraction begins at '(one of the most popular...'. The bullet also lacks 'to pro-duce a dataset' phrasing in the right place, so it reads as a fragment."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The third bullet is truncated. The page reads 'The experimental results show that our dataset can help train deep-learning-based models on NL2ERM.' The extraction keeps only 'train deep-learning-based models on NL2ERM.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation 'Gomez, Segami, and Delaune 1999;' is missing from '(Tjoa and Berger 1994; Gomez, Segami, and Delaune 1999; Omar, Hanna, and Mc Kevitt 2006; Chen 1983)'."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 1 caption is merged into the middle of a body paragraph, which breaks the sentence 'columns (corresponding to attributes) ... that appear in the NL utterances'. The caption should be a separate block."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order, but it has several errors. All three contribution bullets are truncated and lose their opening words. The citation list in the Related Work paragraph is missing one reference. The Figure 1 caption is spliced into the middle of a body paragraph, between 'We can automatically get the tables ... columns (corresponding to attributes)' and 'that appear in the NL utterances'. The page shows the caption separately, above the text column. The 'Entity' and 'Attribute' italics are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The citation is truncated and split. The page reads \"(Collobert et al. 2011; Huang, Xu, and Yu 2015; Lample et al. 2016)\", but the extraction has \"(Col\", a paragraph break, then \"2016)\". The text between \"Col\" and \"2016)\" is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A leftover line-break hyphen splits the word in \"relation ta-_ _bles_\" instead of \"relation tables\"."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order and covers all paragraphs and headings. There are two defects. In the IE paragraph, the citation \"(Collobert et al. 2011; Huang, Xu, and Yu 2015; Lample et al. 2016)\" is truncated to \"(Col\", then a paragraph break, then \"2016)\". In the last paragraph, the line-break hyphenation of \"relation tables\" is left in as \"relation ta-_ _bles_\". The other differences, such as the math formatting of tuples and the italics for relation table, are acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The Figure 3 caption has \"many-tomany\" where the page has \"many-to-many\". The line-break join dropped a hyphen."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Stray spaces appear inside the emphasis markers, for example \"_ Teacher_ \", \"_ relation tables_ \" and \"_ Table_ / _Column_ \". The page shows no such spaces."
+        }
+      ],
+      "analysis": "The extraction follows the page's reading order: the Figure 2 caption, the Figure 3 caption, the leftover sentence from the previous page, the Schema Linking section in the left column, the right column, and the Generating Final ER Model heading. The body text matches the page. One error is in the Figure 3 caption. The page reads \"many-to-many\", broken across lines as \"many-to-/many\", but the extraction has \"many-tomany\" with a dropped hyphen. There are also stray spaces inside the emphasis markers, such as \"_ Teacher_ \" and \"_ relation tables_ \". These are minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Hyphens lost at line breaks, merging hyphenated words: 'crossdomain' (page: cross-domain), 'state-of-theart' (page: state-of-the-art), 'entityentity' (page: entity-entity)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Sub-captions of Figure 4 are omitted: '(a) Some <NL utterance, SQL query> pairs. The tokens with the label Table or Column are underlined in yellow and blue. The relationships are labeled as arrows.' and '(b) The database queried by the SQLs in (a); our algorithm transform it into an ER model.'"
+        }
+      ],
+      "analysis": "The extraction follows the page text and reading order closely. Headings, bullets and the figure caption are all present. Three line-break hyphens were dropped, which merged hyphenated words: 'cross-domain', 'state-of-the-art' and 'entity-entity'. The sub-captions (a) and (b) of Figure 4 are missing. They are the captions under the two graphic parts.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "In the Scenario-ER paragraph, the page's hyphenated word 'rule-based' appears as 'rulebased', so the hyphen was lost at the line break.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The table, caption, equation, headings and all paragraphs match the page, and the order is correct (left column, then right column). One discrepancy: in the Scenario-ER paragraph the page shows 'rule-based', split across a line break, but the extraction has 'rulebased'. The 'corresonding' typo is present on the page too, so it is faithful. The italic relation types are rendered acceptably.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 5 caption is placed after the Dataset Evaluation heading and paragraph. On the page it comes before the 'Dataset Evaluation' heading, right after Table 4."
+        }
+      ],
+      "analysis": "Tables 2, 3 and 4 and their captions match the page values. The Dataset Evaluation, Example Case, Conclusion and Limitation text is faithful. The one problem is ordering. On the page, the Figure 5 caption sits at the bottom of the left column, before the 'Dataset Evaluation' heading. The extraction puts the caption after the Dataset Evaluation paragraph, between that section and 'Example Case'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 9,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 9,
+    "extracted": 7,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

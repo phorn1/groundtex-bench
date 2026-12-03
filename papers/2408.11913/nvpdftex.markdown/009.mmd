@@ -1,0 +1,59 @@
+We first provide a brief review on the classical MDS. Consider a set of _n_ objects _S_={_x_<sub>1</sub>_,...,x<sub>n</sub>_} in a metric space (_X,d_), where _d_ is a distance measure. To embed _S_ into \(\mathbb{R}^\omega\) using the classical MDS, we compute the squared distance matrix \(\Delta=[\Delta_{\ell\ell^\prime}]\), where \(\Delta_{\ell\ell^\prime}=d^2(x_\ell,x_{\ell^\prime})\). Next, we calculate the double mean-centered dot product matrix \(D=-\frac{1}{2}H_n\Delta H_n\), where \(H_n=I_n-\frac{1}{n}J_n\), _I<sub>n</sub>_ is the \(n\times n\) identity matrix, and _J<sub>n</sub>_ is \(n\times n\) matrix whose all entries are 1. The embedding coordinate of \(x_\ell\) is given by the \(\ell\)th column of the following \(\omega\times n\) matrix:
+
+\(L_\omega=\left[\begin{array}{ c }
+\sqrt{\lambda_1}v_1^\top \\
+\vdots \\
+\sqrt{\lambda_\omega}v_\omega^\top
+\end{array}\right],\) (32)
+
+where \(\lambda_\ell\) is the \(\ell\)th largest (positive) eigenvalue of _D_, vector \(v_\ell\) is the \(\ell^2\)-normalized right eigenvector associated with \(\lambda_\ell\), and \(^\top\) represents the transposition.
+
+The LMDS works by applying the MDS to a subset of the entire data set called landmarks. With the assistance of the landmarks, the LMDS efficiently determines the embedding coordinates of the other arbitrary points. We use _S_ as the set of landmarks and run the MDS on _S_ using Eq. (32). For an arbitrary point \(x\in X\backslash S\), its embedding coordinate, \(\psi(x)\in\mathbb{R}^\omega\), is given by
+
+\(\psi(x)=-\frac{1}{2}L'_\omega\left(\delta_x-\delta_\mu\right),\) (33)
+
+where
+
+\(L'_\omega=\left[\begin{array}{ c }
+\frac{1}{\sqrt{\lambda_1}}v_1^\top \\
+\vdots \\
+\frac{1}{\sqrt{\lambda_\omega}}v_\omega^\top
+\end{array}\right]\in\mathbb{R}^{\omega\times n},\) (34)
+
+\(\delta_x=\left[\begin{array}{ c }
+d^2(x,x_1) \\
+\vdots \\
+d^2(x,x_n)
+\end{array}\right],\) (35)
+
+and
+
+\(\delta_\mu=\frac{1}{n}\sum_{\ell=1}^n\left[\begin{array}{ c }
+d^2(x_1,x_\ell) \\
+\vdots \\
+d^2(x_n,x_\ell)
+\end{array}\right].\) (36)
+
+## 3.2.2 Network embedding by landmark multidimensional scaling
+
+In this section, we explain a method to embed tie-decay networks into \(\mathbb{R}^\omega\) using LMDS, which we previously proposed [24]. The main idea is to use the tie-decay network at each time \(t_\ell\) as a landmark. Recall that \(t_\ell\) is the \(\ell\)th time at which an event occurs in the entire network. The method proceeds as follows. First, we use {_B_(_t_<sub>1</sub>)_,...,B_(_t<sub>n</sub>_)} as the set of landmarks for the LMDS to embed _B_(_t_) for \(t\unknown\in\{t_1,\dots,t_n\}\). Using Eq. (33), we obtain
+
+\(\psi(B(t))=-\frac{1}{2}L'_\omega\left(\delta_B(t)-\delta_\mu\right),\) (37)
+
+where
+
+\(\delta_B=\left[\begin{array}{ c }
+d^2(B(t),B(t_1)) \\
+\vdots \\
+d^2(B(t),B(t_n))
+\end{array}\right]\) (38)
+
+and
+
+\(\delta_\mu=\frac{1}{n}\sum_{\ell=1}^n\left[\begin{array}{ c }
+d^2(B(t_1),B(t_\ell)) \\
+\vdots \\
+d^2(B(t_n),B(t_\ell))
+\end{array}\right].\) (39)
+
+9

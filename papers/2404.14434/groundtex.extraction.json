@@ -1,0 +1,1040 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            85.3,
+            100.8,
+            509.9,
+            120.9
+          ],
+          "content": [
+            "DeeperHistReg: Robust Whole Slide Images Registration Framework"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            56.1,
+            141.3,
+            589.6,
+            241.8
+          ],
+          "content": [
+            "Marek Wodzinski",
+            {
+              "label": "formula",
+              "bbox": [
+                214.1,
+                144.5,
+                231.5,
+                152.0
+              ],
+              "text": "1,2,∗",
+              "latex": "$^{1,2,*}$"
+            },
+            ", Niccolò Marini",
+            {
+              "label": "formula",
+              "bbox": [
+                314.5,
+                144.9,
+                318.8,
+                152.0
+              ],
+              "text": "1",
+              "latex": "$^{1}$"
+            },
+            ", Manfredo Atzori",
+            {
+              "label": "formula",
+              "bbox": [
+                411.0,
+                144.9,
+                421.8,
+                152.0
+              ],
+              "text": "1,3",
+              "latex": "$^{1,3}$"
+            },
+            ", Henning Müller",
+            {
+              "label": "formula",
+              "bbox": [
+                509.4,
+                144.9,
+                520.2,
+                152.0
+              ],
+              "text": "1,4",
+              "latex": "$^{1,4}$"
+            },
+            " ",
+            {
+              "label": "formula",
+              "bbox": [
+                56.1,
+                172.8,
+                60.3,
+                179.9
+              ],
+              "text": "1",
+              "latex": "$^{1}$"
+            },
+            "Information Systems Institute, University of Applied Sciences Western Switzerland, Sierre, Switzerland ",
+            {
+              "label": "formula",
+              "bbox": [
+                87.7,
+                186.8,
+                92.0,
+                193.8
+              ],
+              "text": "2",
+              "latex": "$^{2}$"
+            },
+            "Department of Measurement and Electronics, AGH University of Kraków, Krakow, Poland ",
+            {
+              "label": "formula",
+              "bbox": [
+                153.7,
+                200.7,
+                157.9,
+                207.8
+              ],
+              "text": "3",
+              "latex": "$^{3}$"
+            },
+            "Department of Neuroscience, University of Padova, Padova, Italy ",
+            {
+              "label": "formula",
+              "bbox": [
+                167.1,
+                214.7,
+                171.4,
+                221.7
+              ],
+              "text": "4",
+              "latex": "$^{4}$"
+            },
+            "Medical Faculty, University of Geneva, Geneva, Switzerland ",
+            {
+              "label": "formula",
+              "bbox": [
+                219.9,
+                228.2,
+                224.1,
+                235.7
+              ],
+              "text": "∗",
+              "latex": "$^{*}$"
+            },
+            "Correspondence: wodzinski@agh.edu.pl"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            293.9,
+            289.7,
+            439.5
+          ],
+          "content": [
+            "DeeperHistReg is a software framework dedicated to registering whole slide images (WSIs) acquired using multiple stains. It allows one to perform the preprocessing, initial alignment, and nonrigid registration of WSIs acquired using multiple stains (e.g. hematoxylin & eosin, immunochemistry). The framework implements several state-of-the-art registration algorithms and provides an interface to operate on arbitrary resolution of the WSIs (up to 200k x 200k). The framework is extensible and new algorithms can be easily integrated by other researchers. The framework is available both as a PyPI package and as a Docker container."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            438.0,
+            289.7,
+            464.1
+          ],
+          "content": [
+            "Index terms:  Digital Pathology, WSI Registration, Image Registration, Whole Slide Images"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            489.6,
+            208.5,
+            506.4
+          ],
+          "level": "section",
+          "content": [
+            "1 Motivation and significance"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            519.8,
+            289.7,
+            689.3
+          ],
+          "content": [
+            "The automatic and robust registration of whole slide images (WSIs) is an important task in the digital pathology pipeline 1. There are three major applications of WSI registration: (i) to fuse information from slides acquired using hematoxylin & eosin (H&E) and immunochemistry (IHC) stainings, (ii) to perform 3-D tissue reconstruction using the consecutive slides, (iii) to transfer annotations from one annotated slide to the remaining slides of a given tissue [2]. All these applications are important from the perspective of diagnostic quality, as well as the appropriate use of resources. The importance of the task led researchers around the world to organize open scientific challenges dedicated to WSI registration, e.g. ANHIR [2] and ACROBAT [11]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            687.8,
+            283.0,
+            713.9
+          ],
+          "content": [
+            "There are numerous scientific contributions addressing the WSI registration [4, 7, 3, 9, 5, 1, 15, 14]. Nev-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            269.3,
+            548.4,
+            474.7
+          ],
+          "content": [
+            "ertheless, their main limitation is related to the source code availability, quality, reproducibility, and practicality, with the exception of the VALIS software that is fully operational [3]. Most of the researchers do not share the source code. Moreover, even if the source code is released, the convenient interface to perform the registration and save the results using the resolution and format desired by pathologists is unavailable. Based on the experience from our scientific contributions [15, 14, 13], the interest of other researchers in having ready-to-use WSI registration is significant. To date, more than 80 researchers worldwide requested the pretrained models and support with running the aforementioned methods. Therefore, we decided to release an updated, ready-to-use software library that allows one to perform fully automatic and robust WSI registration."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            473.0,
+            548.4,
+            594.8
+          ],
+          "content": [
+            "Contribution:  The released software package enables one to automatically register any OpenSlide-compatible WSIs and save them in pyramid TIFF. We support both initial affine alignment, as well as detailed nonrigid registration. The library does not require any dedicated fine-tuning to a particular dataset and contains state-of-the-art algorithms that took high places in the ANHIR and ACROBAT competitions. We plan to maintain support and implement additional functionalities if requested by the library users."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            607.8,
+            430.5,
+            624.6
+          ],
+          "level": "section",
+          "content": [
+            "2 Software description"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            637.5,
+            490.5,
+            651.6
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                641.1,
+                490.5,
+                651.0
+              ],
+              "content": [
+                "2.1 Overview & Software capabilities"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            663.9,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "The software aims to provide a convenient interface to load a pair of WSIs, perform the registration, and save the transformed moving image aligned to the fixed image. Optionally, it is possible to save the calcu"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            92.6,
+            72.0,
+            502.6,
+            229.6
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.6,
+            240.3,
+            544.6,
+            254.4
+          ],
+          "content": [
+            "Figure 1: Overview of the WSI registration. The goal is to align the input images to the same geometrical space."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            272.2,
+            289.7,
+            334.2
+          ],
+          "content": [
+            "lated displacement field together with the parameters required to transform the annotations: (i) landmarks, (ii) shapes, (iii) segmentation masks. Examples of how to use the library to transfer the annotations are available in the associated repository."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            332.8,
+            289.7,
+            406.7
+          ],
+          "content": [
+            "The user configures the pipeline using a JSON file with the desired registration steps and algorithms. The configuration file should contain parameters required by the desired preprocessing, initial alignment, and nonrigid registration methods. Several pre-defined configurations are available in the method repository."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            419.9,
+            176.1,
+            434.0
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                50.1,
+                423.5,
+                176.1,
+                433.4
+              ],
+              "content": [
+                "2.2 Software architecture"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            447.1,
+            289.7,
+            497.1
+          ],
+          "content": [
+            "The software consists of three main modules: (i) an input/output (IO) module, (ii) a registration module, and (iii) a deformation module. The software structure and the processing pipeline are shown in Figure 2."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            495.7,
+            289.7,
+            605.5
+          ],
+          "content": [
+            "The IO module provides an interface to conveniently load and save a pair of WSIs at any chosen pyramid level. The module is based on PyVips [8] and is able to load any OpenSlide-compatible format. The transformed WSIs are saved to pyramidal TIFF. Thanks to PyVips, it is possible to load and save WSIs at arbitrary resolution (verified up to 200k x 200k). The IO module also implements basic operations like padding to the same shape and resampling by a chosen factor."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            604.1,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "The registration module consists of several submodules: (i) the preprocessing module, (ii) the initial alignment module, (iii) the deformable registration module. The preprocessing module is responsible for initial intensity correction and conversion to the representation desired by the following registration methods. The task of the initial alignment module is to automatically calculate the initial linear transformation (rigid, affine, or projective). The task is considerably difficult for con-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            272.2,
+            548.4,
+            334.2
+          ],
+          "content": [
+            "secutive WSI acquired using multiple stains because no assumptions about the initial orientation can be made. The deformable module calculates the final nonrigid transformation that can be based on e.g. B-Splines or dense displacement fields."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            332.0,
+            548.4,
+            477.6
+          ],
+          "content": [
+            "The deformation module is based on the PyVips library. It converts the calculated displacement field to a PyVips Image and applies patch-based warping to the WSI. The warping is performed iteratively with a pre-defined patch size that makes it possible to transform WSI at any desired resolution. As a result, it is possible to efficiently transform high-resolution images using the displacement field calculated by the registration module. Moreover, the deformation module allows one to transform the associated segmentation masks or landmarks to make the software library useful for annotation transfer."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            488.5,
+            429.7,
+            502.6
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                492.1,
+                429.7,
+                502.0
+              ],
+              "content": [
+                "2.3 Availability & Usage"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            513.4,
+            548.4,
+            623.2
+          ],
+          "content": [
+            "The source code is available on GitHub with the CC-BY-SA license [12], with the exception of several, optional, deep learning models with different licenses (described in the repository). The instructions on how to install and use the library are available in the repository. The library is available for installation in the PyPI package index. Moreover, a Docker container that contains all the required dependencies is downloadable directly from the GitHub repository."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            634.7,
+            432.8,
+            651.5
+          ],
+          "level": "section",
+          "content": [
+            "3 Illustrative examples"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            662.9,
+            398.9,
+            677.0
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                666.6,
+                398.9,
+                676.4
+              ],
+              "content": [
+                "3.1 Preprocessing"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            687.8,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "The library can be used for WSI preprocessing, e.g. by initial resampling, padding, and converting"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            67.4,
+            72.0,
+            527.8,
+            296.6
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            188.8,
+            307.3,
+            406.4,
+            321.4
+          ],
+          "content": [
+            "Figure 2: The DeeperHistReg processing pipeline."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            113.4,
+            332.6,
+            481.9,
+            486.1
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            496.8,
+            548.4,
+            522.9
+          ],
+          "content": [
+            "Figure 3: Visualization of WSIs preproccesing using slides from the ACROBAT dataset. The images are initially resampled, padded and converted to grayscale."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            540.7,
+            289.7,
+            590.7
+          ],
+          "content": [
+            "to grayscale (required by the majority of the objective functions used for image registration). An example of WSIs from the ACROBAT dataset [2] before and after the preprocessing is presented in Figure 3."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            608.3,
+            164.0,
+            622.4
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                50.1,
+                612.0,
+                164.0,
+                621.8
+              ],
+              "content": [
+                "3.2 Affine Registration"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            640.0,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "The library is useful for performing the initial affine registration of WSIs. The affine registration may be useful for e.g. 3-D reconstruction from numerous consecutive slices. Exemplary results of the initial alignment using WSIs from the ANHIR dataset [10] are presented in Figure 4."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            540.7,
+            436.1,
+            554.8
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                308.9,
+                544.4,
+                436.1,
+                554.2
+              ],
+              "content": [
+                "3.3 Nonrigid Registration"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            616.1,
+            548.4,
+            713.9
+          ],
+          "content": [
+            "The nonrigid registration is especially important for registering highly deformed consecutive or restained slices. A potential use-case of such registration is to perform annotation transfer or pre-register two or more stains to improve deep learning-based classification of segmentation methods. Exemplary results of the deformable registration using restained WSIs from the HyReCo dataset [6] are presented in Figure 5."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            105.2,
+            72.0,
+            490.0,
+            180.7
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            191.4,
+            548.4,
+            217.4
+          ],
+          "content": [
+            "Figure 4: Exemplary WSI initial alignment result using images from the ANHIR dataset. The images are initially aligned to the same geometrical space, to be further improved by the nonrigid registration."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            235.2,
+            178.6,
+            249.4
+          ],
+          "level": "subsection",
+          "content": [
+            {
+              "label": "bold",
+              "bbox": [
+                50.1,
+                238.9,
+                178.6,
+                248.8
+              ],
+              "content": [
+                "3.4 Computational details"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            261.1,
+            289.7,
+            406.8
+          ],
+          "content": [
+            "The computational time required to run the registration depends on the configuration and the WSIs resolution. For example, the full registration of a 40k x 40k ACROBAT slides takes about: (i) 40 seconds for the registration, (ii) 20 seconds for the final warping. On the other hand, the registration of restained HyReCo slide (100k x 100k) requires about: (i) 2 minutes for the registration, (ii) 6 minutes for the final warping (at the highest resolution level), using NVIDIA A6000 and Intel Xeon Gold 5518 with 16 cores. The registration and warping times are among the most effective ones and are widely acceptable in the field of digital pathology."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            419.3,
+            188.0,
+            436.1
+          ],
+          "level": "section",
+          "content": [
+            "4 Impact and conclusions"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            448.4,
+            289.7,
+            570.1
+          ],
+          "content": [
+            "The DeeperHistReg may have a significant impact on the field of digital pathology. Automatic, robust, and efficient registration of WSIs and other microscopy images is beneficial for several applications: (i) content-based image retrieval, (ii) annotation transfer, (iii) 3-D reconstruction of consecutive slides, (iv) improving multimodal classification/segmentation algorithms. All these applications are important for AI-based digital pathology and may lead to breakthroughs in cancer diagnosis."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            50.1,
+            568.3,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "The algorithms available in the DeeperHistReg library are among best-performing ones worldwide, both from qualitative and quantitative points of view. The methods were on the podium of the IEEE ISBI ANHIR challenge and won the ACROBAT challenge organized during the MICCAI 2023 conference. Considering the huge interest from the scientific community in the WSI registration - the ANHIR challenge article has already almost 100 citations and we got more than 80 requests for releasing the DeepHistReg pretrained weights - releasing the library will have a significant impact on the field."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            235.2,
+            548.4,
+            345.0
+          ],
+          "content": [
+            "The future updates of DeeperHistReg will include direct support for the BioFormats library to make it useful for various other microscopy images. Moreover, additional nonrigid registration methods, based on the most recent advances in deep learning, will be introduced to the library to make the results as accurate as possible. Finally, we plan to release another library dedicated to WSI 3-D reconstruction, built on top of the DeeperHistReg source code."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            359.2,
+            405.2,
+            376.1
+          ],
+          "level": "section",
+          "content": [
+            "Acknowledgements"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            390.1,
+            548.4,
+            559.6
+          ],
+          "content": [
+            "This project has received funding from the Innovative Medicines Initiative 2 Joint Undertaking under grant agreement No 945358. This Joint Undertaking receives support from the European Union’s Horizon 2020 research and innovation program and EFPIA, Belgium (www.imi.europe.eu). The research reflects only the author’s view and the Joint Undertaking is not responsible for any use that may be made of the information it contains. Additionally, the research was supported in part by PLGrid Infrastructure. We gratefully acknowledge Poland’s high-performance computing infrastructure PLGrid (HPC Centers: ACK Cyfronet AGH) for providing computer facilities and support within computational grant no. PLG/2023/016239."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            573.9,
+            480.1,
+            590.7
+          ],
+          "level": "section",
+          "content": [
+            "Declaration of competing interest"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            604.7,
+            548.4,
+            654.7
+          ],
+          "content": [
+            "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            308.9,
+            668.9,
+            393.9,
+            685.7
+          ],
+          "level": "section",
+          "content": [
+            "Data availability"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            320.8,
+            699.8,
+            524.4,
+            713.9
+          ],
+          "content": [
+            "All data used in the article is openly available."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            138.0,
+            79.6,
+            457.2,
+            667.4
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            50.1,
+            678.1,
+            548.4,
+            704.2
+          ],
+          "content": [
+            "Figure 5: Exemplary results of the deformable registration at various magnification levels using a re-stained H&E and PHH3 slides from the HyReCo database. Please note the spatial agreement even at the cell level."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            50.1,
+            68.5,
+            104.0,
+            85.3
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            97.8,
+            289.7,
+            147.8
+          ],
+          "content": [
+            "[1] R. Awan, S. E. A. Raza, J. Lotz, N. Weiss, and N. Rajpoot.  Deep feature based cross-slide registration.  Computerized Medical Imaging and Graphics, 104:102162, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            155.1,
+            289.7,
+            229.0
+          ],
+          "content": [
+            "[2] J. Borovec, J. Kybic, I. Arganda-Carreras, D. V. Sorokin, G. Bueno, A. V. Khvostikov, S. Bakas, I. Eric, C. Chang, S. Heldmann, et al.  ANHIR: automatic non-rigid histological image registration challenge.  IEEE transactions on medical imaging, 39(10):3042–3052, 2020."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            236.3,
+            289.7,
+            310.2
+          ],
+          "content": [
+            "[3] C. D. Gatenbee, A.-M. Baker, S. Prabhakaran, O. Swinyard, R. J. Slebos, G. Mandal, E. Mulholland, N. Andor, A. Marusyk, S. Leedham, et al. Virtual alignment of pathology image series for multi-gigapixel whole slide images.  Nature communications, 14(1):4502, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            317.6,
+            289.7,
+            367.5
+          ],
+          "content": [
+            "[4] J. Lotz et al.  Patch-based nonlinear image registration for gigapixel whole slide images. IEEE Transactions on Biomedical Engineering, 63(9):1812–1819, 2015."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            374.9,
+            289.7,
+            424.8
+          ],
+          "content": [
+            "[5] J. Lotz, N. Weiss, J. van der Laak, and S. Heldmann.  Comparison of consecutive and re-stained sections for image registration in histopathology. arXiv preprint arXiv:2106.13150, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            432.2,
+            289.7,
+            470.2
+          ],
+          "content": [
+            "[6] J. Lotz, N. Weiss, J. van der Laak, and S. Heldmann.  Hyreco - hybrid re-stained and consecutive histological serial sections.  IEEE Data Port, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            477.5,
+            289.7,
+            551.4
+          ],
+          "content": [
+            "[7] C. Marzahl, F. Wilm, L. Tharun, S. Perner, C. A. Bertram, C. Kröger, J. Voigt, R. Klopfleisch, A. Maier, M. Aubreville, et al.  Robust quad-tree based registration on whole slide images.  In MICCAI Workshop on Computational Pathology, pages 181–190. PMLR, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            558.8,
+            286.4,
+            584.8
+          ],
+          "content": [
+            "[8] PyVips.  PyVips Library. https://www.libvips.org/, 2023.  [Online; accessed 14-December-2023]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            55.1,
+            592.2,
+            289.7,
+            713.9
+          ],
+          "content": [
+            "[9] L. Solorzano, G. M. Almeida, B. Mesquita, D. Martins, C. Oliveira, and C. Wählby.  Whole slide image registration for the study of tumor heterogeneity.  In Computational Pathology and Ophthalmic Medical Image Analysis: First International Workshop, COMPAY 2018, and 5th International Workshop, OMIA 2018, Held in Conjunction with MICCAI 2018, Granada, Spain, September 16-20, 2018, Proceedings 5, pages 95–102. Springer, 2018."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            70.7,
+            548.4,
+            156.6
+          ],
+          "content": [
+            "[10] P. Weitz, M. Valkonen, L. Solorzano, C. Carr, K. Kartasalo, C. Boissin, S. Koivukoski, A. Kuusela, D. Rasic, Y. Feng, et al.  ACROBAT - a multi-stain breast cancer histological whole-slide-image data set from routine diagnostics for computational pathology.  arXiv preprint arXiv:2211.13621, 2022."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            162.4,
+            548.4,
+            236.3
+          ],
+          "content": [
+            "[11] P. Weitz, M. Valkonen, L. Solorzano, C. Carr, K. Kartasalo, C. Boissin, S. Koivukoski, A. Kuusela, D. Rasic, Y. Feng, et al.  The ACROBAT 2022 Challenge: Automatic Registration Of Breast Cancer Tissue.  arXiv preprint arXiv:2305.18033, 2023."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            242.1,
+            545.1,
+            280.1
+          ],
+          "content": [
+            "[12] M. Wodzinski.  DeeperHistReg Library. https://github.com/MWod/DeeperHistReg/, 2023.  [Online; accessed 14-December-2023]."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            285.9,
+            548.4,
+            359.8
+          ],
+          "content": [
+            "[13] M. Wodzinski, N. Marini, M. Atzori, and H. Müller.  RegWSI: Whole Slide Image Registration using Combined Deep Feature- and Intensity-Based Methods: Winner of the ACROBAT 2023 Challenge.  Computer Methods and Programs in Biomedicine, 2024."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            365.6,
+            548.4,
+            427.6
+          ],
+          "content": [
+            "[14] M. Wodzinski and H. Müller.  DeepHistReg: Unsupervised deep learning registration framework for differently stained histology samples.  Computer Methods and Programs in Biomedicine, 198:105799, 2021."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            308.9,
+            433.4,
+            548.4,
+            495.3
+          ],
+          "content": [
+            "[15] M. Wodzinski and A. Skalski.  Multistep, automatic and nonrigid image registration method for histology samples acquired using multiple stains. Physics in Medicine & Biology, 66(2):025006, 2021."
+          ]
+        }
+      ]
+    }
+  ]
+}

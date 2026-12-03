@@ -1,0 +1,60 @@
+To construct a large-scale fine-grained annotated dataset with reasonable cost, our insight is that the existing data of text-to-SQL \cite{rat_sql, irnet} can be transformed into the data of NL2ERM.
+A data entry of text-to-SQL includes three parts: an NL utterance, a SQL query, and a corresponding database.
+Note that as a well-studied task, text-to-SQL has many datasets \cite{yu-etal-2018-spider, wikisql, unimer_benchmark}. For example, the Spider dataset~\cite{yu-etal-2018-spider} contains 200 databases and 10181 $<$NL utterance, SQL query$>$ pairs, and the wikisql dataset~\cite{wikisql} contains 24241 databases and 87726 $<$NL utterance, SQL query$>$ pairs. 
+
+There is a correspondence between the data entry of text-to-SQL and NL2ERM.
+We illustrate this correspondence in Figure \ref{fig:intro}.
+First, a  database can be transformed into an ER model because there is a high correlation between them \cite{Database2ERM}.
+The tables, columns, and foreign keys in the database typically correspond to the entities, attributes, and entity-entity relationships in the ER model.
+Second, the NL utterances in text-to-SQL data can be used as the input of NL2ERM because these NL utterances contain information about the database/ER model.
+Third, the SQL queries correspond to fine-grained annotations in NL2ERM. We can automatically get the tables (corresponding to entities) and columns (corresponding to attributes) that appear in the NL utterances, so that we can obtain the annotation on which entities/attributes appear in the NL utterances.
+
+
+\caption{An overview of the correspondence between the data of text-to-SQL and the data of NL2ERM.}
+
+Based on this insight, in this paper, we propose a novel \dataaugmentation{} algorithm to transform the existing data of text-to-SQL into the data of NL2ERM in three steps.
+The input to our algorithm is a database and the corresponding $<$NL utterance, SQL query$>$ pairs.
+First, we transform the database into a raw ER model.
+Second, we apply schema linking between NL utterances and corresponding SQL queries, and generate token-level annotations based on the raw ER model and the schema linking results.
+Third, we prune the entities and attributes that do not appear in NL utterances of the raw ER model to get the final ER model based on the schema linking results.
+
+We apply the \dataaugmentation{} algorithm on Spider \cite{yu-etal-2018-spider}, one of the most popular text-to-SQL datasets, to obtain a large-scale NL2ERM dataset, which contains 160 ER models, each corresponding to 50 sentences on average. We split this dataset into a training dataset (containing 140 data entries) and a test dataset (containing 20 data entries) according to the split of Spider. 
+
+Because the type of NL utterances in text-to-SQL is  question, we also collect some data entries with different NL types (software requirement and scenario description) as a supplement to the test dataset. 
+The final test dataset consists of three parts according to the types of NL utterances: the  question part, requirement part, and scenario part.
+
+Because NL2ERM can be seen as a special information extraction (IE) task, we train two state-of-the-art IE models, UIE \cite{uie} and REBEL \cite{rebel}, on our dataset.
+An IE model can extract entities with different entity types and the relationships between entities from the given NL utterances.
+To apply IE models on NL2ERM, we treat both entities and attributes in NL2ERM as entities in IE with entity types \textit{Entity} and \textit{Attribute}, respectively.
+We also treat the entity-entity relationship and entity-attribute relationship in NL2ERM as two relationships in IE.
+
+We conduct experiments on training and evaluating the IE models on our datasets.
+The experimental results show that the two deep-learning-based IE models achieve high performance and outperform existing baselines.
+
+In summary, this paper makes the following main contributions:
+
+
+\begin{itemize}
+    \item We propose a novel \dataaugmentation{} algorithm to transform the data of text-to-SQL into the data of NL2ERM.
+    \item We apply our \dataaugmentation{} algorithm on Spider (one of the most popular text-to-SQL datasets), and collect some data entries with different NL types to produce a dataset, which is the first large-scale fine-grained dataset for NL2ERM, to the best of our knowledge.
+    \item The experimental results show that our dataset can help train deep-learning-based models on NL2ERM.
+\end{itemize}
+
+\section{Related Work}
+
+
+In this section, we first introduce previous work in NL2ERM, and then discuss the relationship and differences between NL2ERM and information extraction (IE).
+
+ \textbf{NL2ERM}. 
+Most research efforts in this field of NL2ERM propose rule-based approaches  \cite{EER, GOME_ERM, Omar_ERM, chen_ERM}. 
+For example, ER-converter \cite{heuristic-based} is a rule-based approach to generate ER models from NL utterances.
+ER-converter is not an automatic approach, and human intervention is needed.
+\citet{Generating-ER-Diagrams} propose a rule-based approach named ER generator, which improves the rules in ER-converter by including  multiple new rules.
+\citet{Scenario-based} propose a rule-based approach that generates ER models from NL  utterances and translates NL utterances into SQL.
+\citet{Novel-Natural-Language} propose an  approach named ER-Gen, which utilizes multiple NLP techniques such as sentence segmentation and POS tagging.
+Although these approaches include  different heuristic rules to extract ER models from NL utterances, these rules are too rigid and cannot be generalized well to various linguistic ways of describing the same requirement.
+\citet{machine-learning} propose a machine-learning model that uses four types of classifier: Random Forest, Naive Bayes, Decision Table, and SMO. 
+But this machine learning model can process only software descriptions and cannot extract relationships.
+
+\includegraphics[width=0.5\textwidth]{intro.png}
+

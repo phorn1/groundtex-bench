@@ -1,0 +1,66 @@
+It follows from equations \eqref{08045} and \eqref{08046} that sub coefficient vectors and sub covariance matrices are conditional independent. Note that the conditional independence is consistent with the assumption \eqref{08010}. From equations \eqref{08045} and \eqref{08046} one deduces that for $k=1,\dots,r_{\alpha}$, the conditional density functions of the coefficient vector $\pi_{\alpha_k}$ and the covariance matrix $\Sigma_{\alpha_k}$ are given by
+
+
+\begin{eqnarray}\label{08067}
+f(\pi_{\alpha_k}|\Sigma_{\alpha_k},\alpha_k,\mathcal{F}_t)= \frac{1}{(2\pi)^{nd/2}|A_{\alpha_k}|^{1/2}} \exp\bigg\{-\frac{1}{2}\Big(\pi_{\alpha_k}-A_{\alpha_k}b_{\alpha_k}\Big)'A_{\alpha_k}^{-1}\Big(\pi_{\alpha_k}-A_{\alpha_k}b_{\alpha_k}\Big)\bigg\}
+\end{eqnarray}
+
+
+and
+
+
+\begin{eqnarray}\label{08068}
+f(\Sigma_{\alpha_k}|\alpha_k,\mathcal{F}_t)&=&\frac{\big|\bar{B}_{t,\alpha_k}+V_{0,\alpha_k}\big|^{(\nu_{0,\alpha_k}+q_{t,\alpha_k})/2}}{\Gamma_{n}\big((\nu_{0,\alpha_k}+q_{t,\alpha_k})/2\big)2^{n(\nu_{0,\alpha_k}+q_{t,\alpha_k})/2}}|\Sigma_{\alpha_k}|^{-(\nu_{0,\alpha_k}+q_{t,\alpha_k}+n+1)/2}\nonumber\\
+&\times&\exp\bigg\{-\frac{1}{2}\mathrm{tr}\Big(\big(\bar{B}_{t,\alpha_k}+V_{0,\alpha_k}\big)\Sigma_{\alpha_k}^{-1}\Big)\bigg\},
+\end{eqnarray}
+
+
+respectively. Thus, the conditional distribution functions of the coefficient vector $\pi_{\alpha_k}$ and the covariance matrix $\Sigma_{\alpha_k}$ are multivariate normal and inverse Wishart, respectively. Also, it follows from equation \eqref{08047} that the conditional density function of the random coefficient matrix $\pi_\beta^\circ$ equals products of matrix variate student $t$ density functions. The conditional density function of the random matrix $\pi_\beta^\circ$ can be used to impulse response analysis. Because marginal density functions of the random coefficient matrix $\pi_\beta^\circ$ are the matrix variate student $t$, their means are given by
+
+
+\begin{equation}\label{08069}
+\mathbb{E}\big[\pi_{\gamma_k}^\circ\big|\gamma_k,\mathcal{F}_t\big]=C_{t,\gamma_k},~~~k=1,\dots,r_\gamma
+\end{equation}
+
+
+and
+
+
+\begin{equation}\label{08070}
+\mathbb{E}\big[\pi_{\delta_k}^\circ\big|\delta_k,\mathcal{F}_0\big]=\pi_{0,\delta_k},~~~k=1,\dots,r_\delta.
+\end{equation}
+
+Because, according to equation \eqref{08044}, density function \eqref{08043} has a form of the matrix variate student $t$ distribution, we refer to the density function as a conditional matrix variate student $t$ density function. Furthermore, it follows from equation \eqref{08009} and \eqref{08043} that conditional on the regime vector $s$ and information $\mathcal{F}_t$, a density function of future values of the vector of endogenous variables is given by the following equation
+
+
+\begin{eqnarray}\label{08071}
+f(\bar{y}_t^c|s,\mathcal{F}_t)&=&\frac{1}{\pi^{n(T-t)/2}}\prod_{k=1}^{r_{\alpha}}\frac{|\Lambda_{0,\alpha_k|t}|^{n/2}\Gamma_{n}\big((\nu_{0,\alpha_k}+q_{T,\alpha_k})/2\big)|\bar{B}_{t,\alpha_k}+V_{0,\alpha_k}|^{(\nu_{0,\alpha_k}+q_{t,\alpha_k})/2}}{|\Lambda_{0,\alpha_k|T}|^{n/2}\Gamma_{n}((\nu_{0,\alpha_k}+q_{t,\alpha_k}/2)\big|\bar{B}_{T,\alpha_k}+V_{0,\alpha_k}\big|^{(\nu_{0,\alpha_k}+q_{T,\alpha_k})/2}}\nonumber\\
+&\times&\prod_{\ell=1}^{r_{\delta}}\frac{|\Lambda_{0,\delta_\ell}^{-1}|^{n/2}\Gamma_{n}\big((\nu_{0,\delta_\ell}+q_{T,\delta_\ell})/2\big)|V_{0,\delta_\ell}|^{\nu_{0,\delta_\ell}/2}}{|\Lambda_{0,\delta_\ell|T}|^{n/2}\Gamma_{n}(\nu_{0,\delta_\ell}/2)\big|\bar{B}_{T,\delta_\ell}+V_{0,\delta_\ell}\big|^{(\nu_{0,\delta_\ell}+q_{T,\delta_\ell})/2}}.
+\end{eqnarray}
+
+
+Let us consider the following matrix
+
+
+\begin{equation}\label{08160}
+\Theta_{t,\alpha_k}:=\Lambda_{0,\alpha_k}-\Lambda_{0,\alpha_k}\mathsf{Y}_{t,\alpha_k}^\circ\Phi_{t,\alpha_k}(\mathsf{Y}_{t,\alpha_k}^\circ)'\Lambda_{0,\alpha_k}.
+\end{equation}
+
+
+Since $\Phi_{t,\alpha_k}=I_{q_{t,\alpha_k}}-(\mathsf{Y}_{t,\alpha_k}^\circ)'\Lambda_{0,\alpha_k|t}^{-1}\mathsf{Y}_{t,\alpha_k}^\circ$, we have that
+
+
+\begin{equation}\label{08161}
+\Theta_{t,\alpha_k}=\Lambda_{0,\alpha_k}-\Lambda_{0,\alpha_k}\mathsf{Y}_{t,\alpha_k}^\circ(\mathsf{Y}_{t,\alpha_k}^\circ)'\Lambda_{0,\alpha_k}+\Lambda_{0,\alpha_k}\mathsf{Y}_{t,\alpha_k}^\circ(\mathsf{Y}_{t,\alpha_k}^\circ)'\Lambda_{0,\alpha_k|t}^{-1}\mathsf{Y}_{t,\alpha_k}^\circ(\mathsf{Y}_{t,\alpha_k}^\circ)'\Lambda_{0,\alpha_k}.
+\end{equation}
+
+
+If we substitute the matrix $\mathsf{Y}_{t,\alpha_k}^\circ(\mathsf{Y}_{t,\alpha_k}^\circ)'=\Lambda_{0,\alpha_k|t}-\Lambda_{0,\alpha_k}^{-1}$ into the above equation, one obtains $\Theta_{t,\alpha_k}=\Lambda_{0,\alpha_k|t}^{-1}$. Consequently, by the formula of partitioned matrix's inverse (e.g., see \citeA{Lutkepohl05}) it can be shown that the matrix $\bar{B}_{T,\alpha_k}+V_{0,\alpha_k}$ equals
+
+
+\begin{eqnarray}\label{08162}
+\bar{B}_{T,\alpha_k}+V_{0,\alpha_k}&=&\bar{B}_{t,\alpha_k}+V_{0,\alpha_k}\nonumber\\
+&+&\big(y_{t,\alpha_k}^*-\pi_{0,\alpha_k}^\circ\mathsf{Y}_{t,\alpha_k}^*-(y_{t,\alpha_k}^\circ-\pi_{0,\alpha_k}^\circ\mathsf{Y}_{t,\alpha_k}^\circ)\Phi_{t,\alpha_k}(\mathsf{Y}_{t,\alpha_k}^\circ)'\Lambda_{0,\alpha_k}\mathsf{Y}_{t,\alpha_k}^*\big)\nonumber\\
+&\times& (I_{q_{t,\alpha}^*}+\mathsf{Y}_{t,\alpha_k}^*\Lambda_{0,\alpha_k|t}^{-1} \mathsf{Y}_{t,\alpha_k}^*)^{-1}\nonumber\\
+&\times&\big(y_{t,\alpha_k}^*-\pi_{0,\alpha_k}^\circ\mathsf{Y}_{t,\alpha_k}^*-(y_{t,\alpha_k}^\circ-\pi_{0,\alpha_k}^\circ\mathsf{Y}_{t,\alpha_k}^\circ)\Phi_{t,\alpha_k}(\mathsf{Y}_{t,\alpha_k}^\circ)'\Lambda_{0,\alpha_k}\mathsf{Y}_{t,\alpha_k}^*\big)',
+\end{eqnarray}

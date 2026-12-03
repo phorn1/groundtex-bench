@@ -1,0 +1,36 @@
+\caption{(a) Interface of the proposed predictor-corrector (PC) with the global algorithm. At each time step (separated by red dotted lines), the last known solution is fed into the PC to determine whether a full classical solve is needed at the current time step or if  previous values for the solution can be carried forwards. The PC black box consists of either HHL and a classical statistical test for the hybrid PC (b) or HHL and a swap test for the quantum PC (c). }
+
+\subsection*{A HHL based predictor-corrector}
+
+
+The role of our predictor-corrector (PC) is to determine how different the solution to a LSP is at the next time step compared to the currently known value. If the difference is greater than some pre-determined rejection threshold, this time step requires an expensive, full classical solve. However, it will be demonstrated that for numerous applications of interest, it is possible to successfully bypass this solve and proceed to the next time step while retaining the previously computed solution as displayed in Figure \ref{g:1}.
+To this end, two different approaches are proposed here, namely a hybrid predictor corrector (H-PC) as shown in Figure \ref{g:2} and a fully quantum predictor-corrector (Q-PC) as illustrated in Figure \ref{g:3}. 
+
+In the H-PC scheme, assuming the full state is known at $t^n$, the H-PC consists of applying HHL to the LSP at $t^{n+1}$ for a number of repetitions to obtain a sample distribution. A classical statistical test is then used to judge the likelihood of this sample distribution having the same underlying distribution as one based on the last known solution. Many classical tests exist for this and the simplest option of a Chi-squared test \rev{\cite{stigler2002statistics,franke2012chi}} is used here, although this can be readily replaced with more optimised alternatives. 
+The essence of this approach lies in its ability to infer whether the distribution at $t^{n+1}$ has significantly diverged from the known distribution at $t^{n}$. The advantage of integrating the Chi-squared test is that it requires considerably fewer samples compared to the quantity needed to explicitly solve the LSP using HHL. 
+
+Alternatively, the Q-PC stores solutions at $t^n$ and $t^{n+1}$ as quantum states.
+These are then used as the inputs for a quantum swap test \rev{\cite{montanaro2013survey,buhrman2001quantum}}, after-which the ancilla bit is sampled to determine the probability of observing the $\ket{0}$ state, as described by  
+
+\begin{equation}\label{e:3}
+    P(0)=\frac{1}{2}+\frac{1}{2}|\innerprod{x^n}{x^{n+1}}|.
+\end{equation}
+
+Thus, the probability is directly related to the degree of overlap as embodied by the inner product. 
+This allows pre-determining a minimum probability, above which the degree of overlap is deemed sufficient to warrant skipping the full classical update. 
+The elegance of this approach is that the sampling has been reduced to that of a single (ancilla) bit, independently of problem size, as opposed to sampling the full solution state space in the H-PC. 
+This comes with the additional computational cost of executing a swap test and also requires storage of two independent quantum states in memory. \rev{However, this is not a significant drawback even in the context of near term hardware.}
+
+Each predictor-corrector scheme offers user-defined parameters, allowing for preemptive adjustments to modulate the frequency of \rev{LSP} bypasses (also referred to as \emph{skips}).
+The H-PC approach includes determining the number of samples generated via HHL for the Chi-squared test, alongside a critical P-value. The sample count influences the reliability of the judgement, while the P-value establishes the confidence level for rejecting (or upholding) the null hypothesis. This P-value signifies the probability of encountering a test statistic as extreme as, or more so than, what the test data yielded, presuming the null hypothesis is valid. Typically, a high P-value aligns with the null hypothesis, indicating a high likelihood of observing such statistics, whereas a low value indicates a low likelihood, suggesting rejection of the null hypothesis. Thus, users can set a predefined critical threshold, beneath which the outcomes are considered significantly divergent to warrant the null hypothesis's rejection.
+Given the null hypothesis postulates no statistical discrepancy between the sampled distribution and the expected distribution from the last known time step, rejecting it necessitates a full pressure update at the current time step.
+The mechanism for the Q-PC is straightforward, governed by a critical probability threshold. Beyond this threshold, the extent of overlap between states is deemed sufficient to forego the pressure update, with this critical probability determined by a Equation \ref{e:3} once the user sets an acceptable inner product threshold.
+
+\includegraphics[width=\textwidth,height=5.9cm]{figs/m0.png}
+
+
+\includegraphics[width=\textwidth]{figs/m2.png}
+
+
+\includegraphics[width=\textwidth]{figs/m3.png}
+

@@ -1,0 +1,33 @@
+If the SUTVA and strong the ignorability assumption hold, the statistical estimand of CATE \eqref{eq:cate} can be expressed as
+
+
+\begin{eqnarray}\label{eq:decomposition}
+    \tau(x) &=& \E[Y_i(1) \mid X_i=x] - \E[Y_i(0) \mid X_i=x] \notag \\
+    &=& \E[Y_i \mid X_i=x, T_i=1] - \E[Y_i \mid X_i=x, T_i=0];
+\end{eqnarray}
+
+
+and consequently also the statistical estimand of GATE \eqref{eq:gate} can be defined as:
+
+
+\begin{eqnarray}
+    \tau_g &=& \E[Y_i(1) \mid G_i = g] - \E[Y_i(0) \mid G_i = g] \notag \\
+    &=& \E[Y_i \mid G_i = g, T_i=1] - \E[Y_i \mid G_i = g, T_i=0]. 
+\end{eqnarray}
+
+
+Notably, this framework can be easily extended to contexts where the treatment variable is a discrete variable with $m>2$ possible different treatments.
+
+\subsection{Bayesian Nonparametric Model Specification}
+
+The estimation of the causal effects can be seen as a missing data problem where, for each subject, we observe just one of the potential outcomes while the other potential outcome is always missing. Likewise, \cite{rubin1974estimating} refers to the missing potential outcomes as counterfactual outcomes. From \eqref{eq:decomposition}, we know that under strong ignorability---that is, under a sufficiently rich collection of control variables---treatment effect estimation reduces to the estimation of the conditional expectations of $\E[Y_i \mid X_i=x, T_i=1]$ and $ \E[Y_i \mid X_i=x, T_i=0]$. Provided the excellent predictive performance of Bayesian methodologies, BNP models have been widely used for this task \citep{sivaganesan2017subgroup, hill2011bayesian,roy2018bayesian,hahn2020bayesian, oganisian2021bayesian}.
+
+Here we propose a Bayesian nonparametric (BNP) approach for the expectation of the conditional outcomes. In particular, we exploit a dependent nonparametric mixture prior---inspired by the Dependent Dirichlet process (DDP) \citep{mac2000dependent, quintana2020dependent}. Formally, we assume for each $i=1,\dots,n$:
+
+
+\begin{align}
+      \{Y_i \mid \x_i,t \} &\sim f^{(t)}( \cdot \mid \x_i), \notag \\ 
+       f^{(t)}(\cdot \mid \x_i) &=\int_\Psi{\mathcal K}(\cdot; \psi) dG_{\x_i}^{(t)}(\psi), 
+      \label{eq:model1} \\
+    G_{\x_i}^{(t)} &\sim \Pi_{ x_i}^{(t)}, \notag
+\end{align}

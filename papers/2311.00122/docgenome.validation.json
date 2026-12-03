@@ -1,0 +1,307 @@
+{
+  "markdown": "out/papers/2311.00122/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 30,
+    "wrong_text": 3,
+    "wrong_structure": 1,
+    "reading_order": 2,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The page title 'Statistical Network Analysis: Past, Present, and Future *', the author 'Srijan Sengupta' and the affiliation 'North Carolina State University' are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote at the bottom of the page is missing. It begins '*This invited article is intended as a book chapter for the volume “Frontiers of Statistics and Data Science”...' and ends '...June 6-10, 2023, at Golden, Colorado.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The page ends mid-quote at 'the study of data,'. The extraction goes on with 'involving anything from its collection, preparation, ... concerned with data of a peculiar format ... Fittingly, network data inference...'. None of that text is on this page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations appear as raw LaTeX \\citep{...} commands with keys such as bassett2017small. The page shows unresolved references as '[? ]'. The \\begin{abstract} and \\section LaTeX markup is acceptable."
+        }
+      ],
+      "analysis": "The abstract and the first two Introduction paragraphs match the page. The extraction leaves out the title, author name, affiliation and the bottom footnote. It also continues the quotation past where the page ends, and it uses raw LaTeX citation commands where the page shows unresolved '[? ]' markers.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with text that is not on this page (it is on the previous page): 'Statistical network analysis is a key pillar of network science. Quoting from the founding editorial of the journal Network Science: \"Statistics is often defined as the study of data, ...'. The page begins at 'involving anything from its collection...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page (it is on the next page): the continuation of the Euler's theorem sentence ('if and only if every vertex has an even degree') and the whole Hierholzer sentence. The page ends at 'returns to the'."
+        }
+      ],
+      "analysis": "The page starts mid-quotation at 'involving anything from its collection...' and ends mid-sentence at 'returns to the'. The extraction covers more than this page. It begins with text from the previous page: the opening sentence 'Statistical network analysis is a key pillar...', the 'Quoting from the founding editorial...' line, and the start of the quote 'Statistics is often defined as the study of data,'. It ends with text from the next page: the rest of the Euler's theorem sentence and the Hierholzer sentence. The middle of the extraction matches the page. Citations show as '[? ]' on the page but appear as \\citep keys in the extraction, which is acceptable. The \\section and \\subsection LaTeX markup is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with the sentence 'He further proposed a theorem, now known as Euler's theorem... returns to the starting vertex)'. It is not on this page; only 'starting vertex) if and only if...' is visible."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'and the second smallest eigenvalue of the graph Laplacian matrix', the sentence 'Consider a graph G whose set of vertices...', and 'The Laplacian matrix, denoted by L, is defined as'. The page ends at 'edge expansion of a graph'."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'starting vertex) if and only if every vertex has an even degree.' The extraction begins earlier, with 'He further proposed a theorem, now known as Euler's theorem... (a cycle that visits every edge exactly once and returns to the', which belongs to the previous page. The extraction ends with text that the page does not show. The page ends at 'edge expansion of a graph'. The extraction continues with 'and the second smallest eigenvalue of the graph Laplacian matrix', then the 'Consider a graph G...' sentence and 'The Laplacian matrix, denoted by L, is defined as'. The rest of the body text matches the page. Citations appear as \\citep commands where the page shows '[? ]', which is acceptable. The section headings are present in LaTeX form, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a sentence fragment, 'Cheeger's inequality characterizes the relationship between the edge expansion of a graph', that is not on this page. The page starts at 'and the second smallest eigenvalue...'."
+        }
+      ],
+      "analysis": "The page begins mid-sentence with 'and the second smallest eigenvalue of the graph Laplacian matrix [? ?].' The extraction instead opens with 'Cheeger's inequality characterizes the relationship between the edge expansion of a graph', which is not on this page. It probably comes from the previous page. The rest of the text matches the page: the formulas, the Fiedler vector paragraph, the Epidemic Threshold section, and the final equation. The citations appear as \\citep commands where the page shows '[? ?]', which is acceptable. The heading is written as \\subsubsection without the '2.3.2' number, which is also acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text and reading order. The citations are rendered as LaTeX \\citep commands, and the page shows them as [? ? ]. That is acceptable. The headings are written as \\subsubsection and \\subsection, which is fine. The page repeats the sentence about two graphs being co-spectral, and the extraction keeps the repetition. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page, which stops at '(Figure'. It includes the rest of the Community Structure bullet ('\\ref{fig:comm_cp}, left). The vertices in the same groups...'), the full Core-periphery structure bullet, and the figure environment with its caption. None of this text is on the page."
+        }
+      ],
+      "analysis": "The page runs from the section heading through the small-world bullet, with its formulas, and into the Community Structure bullet. It ends mid-sentence at '(Figure'. Everything up to that point matches the extraction: the heading, the intro paragraph, the small-world definitions, the three formulas and the sigma coefficient. The extraction does not stop there. It carries on with the rest of the community-structure bullet, the whole Core-periphery bullet, and a figure with its caption. None of that is visible on this page; it comes from the following page. The citations appear as LaTeX \\citep commands where the page shows '[? ]', which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The small-world property bullet, including the clustering coefficient, path length and sigma formulas, is not on this page. It belongs to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The beginning of the Community Structure bullet is not on this page. The page starts mid-sentence with '1, left).'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The figure images and caption are repeated. There is a stray \\caption outside the figure environment, and two further duplicate includegraphics lines at the end. The page has only one figure."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure sits at the top of the page, before the text. In the extraction it comes after the core-periphery paragraph, and the leading text is the wrong content."
+        }
+      ],
+      "analysis": "The page shows Figure 1 at the top, then the tail of the Community Structure bullet (starting at '1, left).'), the Core-periphery bullet, and a closing paragraph on mathematical notation. The extraction also includes the whole small-world property bullet, with its formulas, and the start of the Community Structure bullet. None of that is on this page; it comes from the previous page. The figure and caption are repeated: the figure appears once inside the list, once as a stray caption, and twice more as loose images at the end. The page puts the figure first, before the text, but the extraction places it after the core-periphery bullet. The core-periphery text and the notation paragraph are otherwise faithful.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the LSM continuation after the formula (\"for 1≤i<j≤n, where z_i ∈ R^d ...\", the consistency statement, and the latentnet estimation sentence). None of this is on page 8, which ends at the logit formula."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the entire DCBM bullet (definition, community detection methods, estimators). It is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the entire PABM bullet (definition, extreme points method, estimator for θ_ir). It is not on this page."
+        }
+      ],
+      "analysis": "The page ends after the LSM display formula logit(P(i,j)) = α − |z_i − z_j|. The extraction matches the page through that formula. It then continues with text that is not on this page: the rest of the LSM bullet (\"for 1≤i<j≤n...\", the consistency discussion, latentnet), the full Degree Corrected Blockmodel bullet, and the full Popularity Adjusted Blockmodel bullet. This content most likely comes from the next page. The page's citations render as \"[? ]\", while the extraction has citation commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the SBM, Chung-Lu and RDPG bullets and the start of the LSM bullet (up to the logit formula). None of this is on the page, which starts at 'for 1≤i<j≤n'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with the BASC and MedSC bullets. They are not on this page, which ends after the Spectral clustering bullet."
+        }
+      ],
+      "analysis": "The page begins mid-LSM, at 'for 1≤i<j≤n'. It then covers DCBM, PABM, the ERGM/graphon paragraph, section 3.2 and the Spectral clustering bullet, and ends there. The extraction includes all of this. It also adds the full SBM, Chung-Lu and RDPG bullets, and the first part of the LSM bullet (including the logit formula), all of which come before the page's first line. At the end it adds the BASC and MedSC bullets, which are not on this page. The DCBM, PABM, ERGM, community detection and spectral clustering text otherwise matches the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a 'Spectral clustering' bullet (computing K orthonormal eigenvectors, K-means on rows, rohe2011spectral) that is not on this page. It also has the garbled phrase 'an $\\times K$ matrix'."
+        }
+      ],
+      "analysis": "The page starts with the BASC bullet. The extraction opens with a 'Spectral clustering' bullet that does not appear on this page; it was probably on the previous page. That bullet also contains the garbled text 'an $\\times K$ matrix'. The rest matches the page: the BASC and MedSC bullets, the notation paragraph, the error-rate formula, the weak and strong consistency definitions, and the closing paragraph. Citations appear as \\citep keys in place of the page's '[? ]' placeholders, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [],
+      "analysis": "The extraction matches the page. The heading, all paragraphs, and the numbered equation (1) are present and in the right order. The wording of each paragraph matches the page. The page shows unresolved citations as \"[? ]\", and the extraction uses citation commands in their place. The seven citations in the long list agree with the seven \"?\" marks on the page. The math is rendered correctly. I found no missing or spurious content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page. It adds the rest of the ma2021determining sentence ('to estimate the number of communities in degree-corrected stochastic block models.'), the hu2020corrected CBIC sentence, and the cerqueira2023consistent sentence. The visible page ends at 'developed a pseudo likelihood ratio statistic'."
+        }
+      ],
+      "analysis": "The extraction matches the page through the Model selection section. This includes the T_eig formula, the open-problems paragraph, the \\subsection heading, and the methods paragraph up to 'developed a pseudo likelihood ratio statistic'. The page ends at that point. The extraction continues with 'to estimate the number of communities in degree-corrected stochastic block models', the hu2020corrected sentence on CBIC, and the cerqueira2023consistent sentence. None of this appears on page 12, and it presumably belongs to the next page. The citations appear as \\cite commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text that is not on this page: the sentences about Le & Levina, Lei, Bickel and the first half of the Ma et al. sentence. These appear to come from the previous page. The page begins at 'to estimate the number of communities in degree-corrected stochastic block models.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text that is not on this page: 'the monitoring of network data and monitoring of data over a network...' and the two sentences that follow. The page ends at 'it is important to distinguish between'. These sentences are from the next page."
+        }
+      ],
+      "analysis": "The page opens mid-sentence at 'to estimate the number of communities in degree-corrected stochastic block models.' The extraction starts earlier, with Le, Lei, Bickel and the first half of the Ma sentence, none of which is on this page. At the bottom, the page ends at 'it is important to distinguish between'. The extraction continues past that point with the 'monitoring of network data' and 'monitoring of data over a network' sentences, which are not on the page. The middle content (the cross-validation paragraph, the 3.5 heading, the dynamic networks paragraph and the Phase I/II paragraph) matches the page. The heading is given as a LaTeX \\subsection, which is acceptable. Citations appear as \\citet and \\citep commands where the page shows '?' placeholders, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with several paragraphs that do not appear on this page: the statistical process monitoring text, Phase I/II, and change point detection, through 'distinguish between'. They belong to the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the last visible line of the page. It includes the Table memcomp description, the (i)-(iii) list, the memory and runtime observations, and the irlba remark. None of this is on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "A stray backtick appears in the extraction before 'network change point detection'."
+        }
+      ],
+      "analysis": "The page starts mid-sentence at 'monitoring of network data and monitoring of data over a network [? ]'. It ends after 'We generated networks from the SBM with (n,K) = (100000, 20) and (150000, 30).' The extraction begins with several paragraphs that are not on this page (the Phase I/II monitoring text and the change point detection text, up to 'On a related note, it is important to distinguish between'). It also continues past the end of the page with the table description, the memory and runtime observations, and the irlba remark. The middle of the extraction matches the page, including the odd '. which are used for network monitoring.' fragment. There is also a stray backtick before 'network change point detection' in the leading text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph that is not on this page ('How serious is this problem? ... We generated networks from the SBM with (n,K)=(100000,20) and (150000,30).'). It appears to be content from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'there is no way to know which combination is correct.', which is not on this page. The page ends at '...across the first two subnetworks, and'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The words 'divide-and-conquer' are missing from 'Classical strategies such as subsampling [...] and divide-and-conquer [...]'. The extraction leaves a dangling 'and' followed by empty lines."
+        }
+      ],
+      "analysis": "The page opens with the table and its caption. The text then starts at 'In Table 1, we report...'. The extraction begins with a paragraph that is not on this page: 'How serious is this problem? ... We generated networks from the SBM with (n,K)=...'. It also ends with 'there is no way to know which combination is correct.', but the page text stops at 'combinations to aggregate the community memberships across the first two subnetworks, and'. The extraction drops the phrase 'divide-and-conquer' from the sentence 'Classical strategies such as subsampling [..] and divide-and-conquer [..]', leaving a dangling 'and' with blank lines. The table and caption values match the page. The table appears before the text on the page, whereas the extraction places it after the first paragraph. Because the extraction also adds the leading paragraph, this is a minor ordering difference.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a full paragraph (large-scale network with a million nodes, spectral clustering, 20 subnetworks, 10! combinations) that is not on page 16. Only its last fragment, 'there is no way to know which combination is correct.', appears on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the figure environment (includegraphics commands and caption about the SBM and cliques) that is not on this page. The figure is on the next page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last line ('top right),') with text from the next page: 'least one 10-node pure clique ... Thus, the very premise of the existing methodology fails to generalize...'."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The section heading is given as the raw LaTeX \\subsection{Hypothesis testing for network phenomena}. The page shows a rendered heading '4.2 Hypothesis testing for network phenomena', so the numbering is lost and the markup is not rendered."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations and figure references appear as raw LaTeX (\\cite{...}, \\ref{fig:clique_eg}) instead of what the page shows ('[? ]', 'Fig. 2')."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'there is no way to know which combination is correct.' and ends with 'top right),'. The extraction adds a long block that is not on this page: the whole preceding paragraph about the million-node network, spectral clustering and 20 subnetworks. It also adds content from the next page: the figure environment with its caption, and the tail 'but 87% of them contained at least one 10-node pure clique ... fails to generalize to statistical models beyond the ER model.' The middle of the extraction, the related-work paragraph, the future-research paragraph, the hypothesis-testing section and the clique paragraph, matches the page. However, the section heading is raw LaTeX (\\subsection{...}) rather than a rendered heading, and the page's 4.2 numbering is missing. The extraction also contains raw \\cite commands and a figure environment spliced into the middle of a sentence.",
+      "status": "judged"
+    },
+    {
+      "page_no": 17,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction starts with a large block of text from the previous page ('Consider the anomalous clique detection problem ... 87% of them contained at') that is not on this page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the end of the page ('Any network with C sufficiently larger ... lovekar2021testing ... core-periphery structures, small-world property, etc.'). This text is not on the page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The figure caption is duplicated as a stray \\caption block, and four stray fragments 'fails to generalize to statistical models beyond the ER model.}}' are repeated at the end."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure environment is raw LaTeX source with includegraphics commands. It is placed mid-sentence, before 'least one 10-node pure clique', rather than at the top of the page before the text."
+        }
+      ],
+      "analysis": "The page shows Figure 2 at the top, then text starting 'but 87% of them contained...' and ending at 'hard-coded'. The extraction begins with a long block of text from the previous page, from 'Consider the anomalous clique detection problem' to 'contained at'. It puts the figure and its caption in the middle of a sentence. It repeats the caption a second time. It continues past the page's last line with content that is not on this page: 'benchmark.' through 'core-periphery structures...', including the Lovekar paragraph. It ends with four stray repeated 'fails to generalize to statistical models beyond the ER model.}}' fragments. It also leaves raw LaTeX figure code, such as includegraphics, in the output.",
+      "status": "judged"
+    },
+    {
+      "page_no": 18,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a block of text that is not on this page. It runs from 'The generalizability bottleneck affects several other areas...' through 'uses the simplistic ER model as a hard-coded benchmark.' and includes the small-world coefficient formula. The visible page starts mid-sentence at 'benchmark. Any network with C...'."
+        }
+      ],
+      "analysis": "The page begins mid-paragraph with 'benchmark. Any network with C sufficiently larger...', followed by the '5 Discussion' section and two paragraphs. The extraction instead begins with several sentences that are not on this page. These are 'The generalizability bottleneck...', the definition of sigma, the shortcomings, and so on, up to 'benchmark'. The rest of the extraction matches the page. That covers the 'Any network...' sentence, the Lovekar sentence, the Discussion heading and both Discussion paragraphs. The extraction renders the citation as \\citet{lovekar2021testing}, while the page shows '?'. This is a citation artifact and acceptable. The Discussion heading is written as \\section{Discussion}, which is acceptable as a heading, though it lacks the number 5. The page number is optional.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 18,
+    "extracted": 18,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 16,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

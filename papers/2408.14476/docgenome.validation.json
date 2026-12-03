@@ -1,0 +1,227 @@
+{
+  "markdown": "out/papers/2408.14476/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 7,
+    "spurious_content": 13,
+    "wrong_text": 5,
+    "wrong_structure": 1,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on the page. The Introduction on the page stops at 'higher paid strata', but the extraction continues with 'of society, see e.g. [Sadka], [Seade]. Several suggestions were made... A different line of research... [KolMal] and [Vasin]...'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The authors (Kolokoltsov, Dranov, Piskun), the Vega Institute Foundation support line and the date are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnotes with the authors' affiliations and email addresses are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Key words:' label before the keyword list is missing."
+        }
+      ],
+      "analysis": "The title and abstract match the page. The extraction omits the author line, the funding note, the date and the three author-affiliation footnotes. The 'Key words:' label is also missing, so the keywords appear as an unlabelled line. The page's Introduction ends mid-sentence at 'Often it even assigned minimal tax rates to the higher paid strata'. The extraction continues past that point with 'of society, see e.g. Sadka, Seade', 'Several suggestions...' and 'A different line of research...'. None of that text is on this page. The citations are rendered as \\cite{} keys instead of the numbers [5], [9] and so on, which is a minor point.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction starts with text from the previous page, from 'The Nobel-price winning Mirrlees' theory...' to 'Often it even assigned minimal tax rates to the higher paid strata'. The page itself begins at 'of society, see e.g. [6], [8]'."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'of society, see e.g. [6], [8]. Several suggestions were made...'. The extraction begins much earlier. It includes the text from 'The Nobel-price winning Mirrlees' theory...' through 'Often it even assigned minimal tax rates to the higher paid strata', which is not on this page and belongs to page 1. From 'of society' onward, the extraction matches the page. This covers the rest of the introduction, the Section 2 heading, the standard-approach paragraphs and the displayed utility formula. Citations appear as \\cite keys, and the page's blank section references appear as \\ref commands, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The 'Theorem 2.1.' heading and theorem environment are missing. The statement 'The maximum of (1) over the parameter set ... so with no tax at all.' appears as an ordinary paragraph, not as a labeled theorem."
+        }
+      ],
+      "analysis": "The equations and body text match the page: eqs. (1)–(4), the piecewise tax function, and the proof's case formulas for u_1, u_2 and l_1m, l_2m. The exception is the theorem statement. On the page it is headed 'Theorem 2.1.' and set in italics. In the extraction the heading is gone and the statement is plain text with no theorem environment. The extraction also opens a proof environment but never closes it, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with 'under the constraint \\int ... t(n l_max(n)) f(n) dn = 0.', which does not appear on the page. The page stops after the U formula.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference \\eqref{eqtaxonekink} is left unresolved, where the page shows '(3)'. The citation \\cite{Bogachev} is also unresolved, where the page shows '[2]'.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "The lemma header 'Lemma 2.1.' is rendered as \\begin{lemma} with a \\label and no number. The page shows the number 2.1.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The lemma, the n_1, n_2, n_3 definitions and the formulas all match the page. The page ends after the formula for U. The extraction goes on to add 'under the constraint \\int_0^\\infty t(n l_max(n)) f(n) dn = 0.', which is not on this page. The extraction is also raw LaTeX source. It uses undefined macros (\\be, \\al), unresolved references (\\eqref{eqtaxonekink}, \\cite{Bogachev}), and \\begin{lemma} in place of the rendered 'Lemma 2.1.'. The page shows '(3)', '[2]' and the numbered label, so these are not faithful to the visible text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a 'Recall that we are analysing the optimization problem...' paragraph and the definition of U. This text is not on page 5, which starts at 'under the constraint'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with the rest of the ∂U/∂β1 formula, the sentence 'which again both are positive, because the first terms vanish.' and the conclusion 'Therefore, the maximum is realised on β2=β1=1.' The page cuts off after the first line of the ∂U/∂β1 expression, so none of this is visible on it."
+        }
+      ],
+      "analysis": "The page begins at 'under the constraint' and ends partway through the ∂U/∂β1 formula in the β1≥β2 case. The extraction's middle section matches the page: the constraint, equations (5) and (6), the U expressions and the derivatives. It also adds content at both ends that the page doesn't show. At the start it adds a 'Recall that we are analysing the optimization problem...' paragraph and the definition of U. At the end it adds the continuation '+∫_0^{n_1}(1-β1)n^2 f(n)dn', 'which again both are positive, because the first terms vanish.' and 'Therefore, the maximum is realised on β2=β1=1.' These appear to come from the next page or the previous one.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with content from the previous page: 'And then' and the ∂U/∂β2 and ∂U/∂β1 formulas. None of this is on the page, which begins at '+∫_0^{n1}(1-β1)n²f(n)dn,'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with text from the next page: 'under a given level of σ_u. These two problems usually lead to ... efficient frontier.' The page ends at 'another of maximising U'."
+        }
+      ],
+      "analysis": "The page begins with the tail of a displayed formula, '+ ∫_0^{n1}(1-β1)n²f(n)dn,', followed by 'which again both are positive...' and the end of the proof. After that come Section 3 and its text and equations (7) and (8). The page ends mid-sentence at 'and another of maximising U'. The extraction starts with 'And then' and the ∂U/∂β2 and ∂U/∂β1 formulas, which are on the previous page. It also ends with 'under a given level of σ_u. These two problems ... efficient frontier.', which is on the next page. The middle part matches the page: the Section 3 text, the u_max and t_max formulas, the α formula, and equation (7). It also matches for equation (8) and the surrounding text. The extraction also drops the equation numbers, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with text from the previous page ('As is the standard approach in a two-criteria optimisation... one of minimising σ_u under a given level of U, and another of maximising U'). This is not visible on this page, which starts at 'under a given level of σ_u.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Remark 1.' label is missing. The last paragraph is a remark on the page, with the label in bold and the text in italics, but the extraction presents it as ordinary text."
+        }
+      ],
+      "analysis": "The extraction mostly matches the page text and equations (9), (10) and the later formulas, in the right order. Differences: (1) It begins with text that is not on this page. The page starts at 'under a given level of σ_u. These two problems...', so the first sentence and the start of the second ('As is the standard approach... maximising U') belong to the previous page. (2) The final paragraph is labelled 'Remark 1.' on the page, but the extraction drops the label and presents it as plain text. (3) It uses raw LaTeX source macros (\\si, \\be, \\eqref{varlin}) instead of rendered symbols and equation numbers. The page shows (8) and (7), and the extraction gives labels. I treat this as a notation choice, not an error, though the macros are undefined.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction's final sentence continues past the page's last visible words ('according'). The text 'to Remark 1, the optimum will be identified by directly locating the maximum value across the entire grid.' does not appear on this page."
+        }
+      ],
+      "analysis": "The page's math and text match the extraction: the variance and U formulas for both cases, the Lagrange function, the uniform distribution assumption, and the grid description. The page's last line ends mid-sentence with 'Rather than finding the tangent to the graph, according'. The extraction continues past that point with 'to Remark 1, the optimum will be identified by directly locating the maximum value across the entire grid.' That continuation is not on this page; it appears to come from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a sentence fragment from the previous page ('The issue remains unchanged from the previous paragraph. The objective is to maximise the value of V = U - cσ_u. Rather than finding the tangent to the graph, according to'). The page starts at 'to Remark 1,'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction ends with a stray LaTeX fragment '\\end{figure}}}' that has no counterpart on the page."
+        }
+      ],
+      "analysis": "The table values, captions, paragraphs and section heading match the page. The extraction opens with text that is not on this page: 'The issue remains unchanged... maximise V = U - cσ_u. Rather than finding the tangent to the graph, according to'. The page starts at 'to Remark 1,' so that text belongs to the previous page. The extraction also ends with a stray '\\end{figure}}}' fragment that is not page content. The figure is replaced by a caption only, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with 'In this section we will consider the model with the linear taxation (\\ref{eqtaxlin}) and the following', which is not on this page. The page begins at 'utility function:'."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Formulas rely on undefined custom macros (\\be, \\al, \\II, \\III, \\del, \\sig, \\E, \\si, \\I). The page's actual content is therefore not represented, for example the indicator 1_{[α/(Aβ),+∞)}, α/β, and α/(βs) in eqs 13–14, where \\sig stands in for α/(βs). Equation 13 therefore does not show F_1(A, α/(βs))."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The cross-references (\\ref{eqtaxlin}), (\\ref{eqtaxdist}), (\\ref{sig(be)}), (\\ref{common form}) are left as unresolved raw LaTeX. The page shows the numbers (2), (14), (13)."
+        }
+      ],
+      "analysis": "The page starts mid-sentence with 'utility function:'. The extraction begins with an extra clause, 'In this section we will consider the model with the linear taxation (\\ref{eqtaxlin}) and the following', which is not on this page. The rest follows the page in order: equations 11–15 and the surrounding text. However, the formulas use undefined custom macros (\\be, \\al, \\II, \\III, \\del, \\sig, \\I_X, \\E, \\si) and unresolved \\ref labels. These are not valid standard LaTeX and do not show the page's actual content. For example, the page shows α/(βs) in eqs 13 and 14 and 1_{[α/(Aβ),+∞)} for the indicator. The extraction also leaves out the explicit equation numbers, but this is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Broken LaTeX macros '\\si_{u}(\\be)' appear instead of σ_u(β). The text is garbled and will not render."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The captions 'Figure 2: U(β)' and 'Figure 3: σ_u(β)' are missing."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Raw \\includegraphics commands with file names (2.png, 3.png) appear as content. They are not on the page, and both are placed after the text, not in their positions between the paragraphs."
+        }
+      ],
+      "analysis": "The page text is mostly present. Problems: the extraction writes \\si_{u}(\\be) with undefined macros instead of σ_u(β). It includes raw \\includegraphics LaTeX placeholders for the figures. The figure captions (Figure 2: U(β), Figure 3: σ_u(β)) are missing. The figures also sit at the end instead of in their page positions, but placeholders are acceptable. The ordering is otherwise fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The figure is placed at the end of the extraction, but on the page it sits above the text. This contradicts the page's reading order."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The caption 'Figure 4: σ_u(β)' is missing."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The text uses undefined macros (\\be, \\si_u) instead of β and σ_u, and has a stray '\\\\' line break. These would not render properly."
+        }
+      ],
+      "analysis": "The page shows the figure at the top, then the caption 'Figure 4: σ_u(β)', then two paragraphs and a formula. The extraction has the paragraphs and the formula but puts the figure at the end, after the text. It also omits the caption. It uses non-standard macros (\\be, \\si), which would not render, and a stray '\\\\'. The figure's position is a reading-order problem, since the figure comes first on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 13,
+    "extracted": 12,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 12,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

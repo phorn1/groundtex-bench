@@ -1,0 +1,15 @@
+To further demonstrate the effectiveness of our approach in indoor scenes, we present qualitative evaluations on the NYUv2~\citep{nyu_depth} eigen test set~\citep{eigen_depth_2014} in Fig.~\ref{fig:qualnyu}. Similar to the outdoor KITTI results, our method preserves fine-scale structural details that prior methods often overlook.
+
+For example, as shown in the first row of Fig.~\ref{fig:qualnyu}, our predicted depth maps are able to sharply identify objects like toilet seats with thin structures. Additionally, Fig.~\ref{fig:qualnyu} shows that our approach accurately infers the scene layout while also capturing small objects such as a desk lamp against complex indoor backgrounds.
+
+
+Empirically, we found a ratio parameter $r=2$ performed best across indoor and outdoor scenes. With a batch size $N$ of 12, the concatenated inputs contain $N_{concat}=42$ images as:
+
+
+\begin{equation}
+    \label{eq:pairlossbs}N_{concat}=\underbrace{3\times N\times\frac{1}{r}}_{[x_u,\tilde{x}_{u,1},\tilde{x}_{u,2}] \in D_T}+\underbrace{2\times N\times r}_{[x_{s,1},x_{s,2}] \in D_S}\bigg|_{r=2,b=12}
+\end{equation}
+
+For KITTI resized to 640x192, this requires 35GB of GPU memory. With NYUv2 at 256x192, memory usage is 20GB.
+
+Higher resolutions increase memory cost due to redundant feature representations. We also tested varying $N$, but larger batches exceed GPU limits whereas smaller $N$ weakened the overall regularisation effect. Given hardware constraints, the above configuration provides the optimal trade-off between batch size, memory requirements, and regularisation effect during our refinement approach. 

@@ -1,0 +1,81 @@
+{
+  "markdown": "out/papers/2309.14159/groundtex.markdown",
+  "source_pdf": "groundtex.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 0,
+    "spurious_content": 0,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Author superscripts are garbled with leaked LaTeX internals ('$^{\\tl_use:N \\l_superscript_tl }$') instead of the affiliation labels a,* / b / c / a / b / c / a.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, abstract, affiliations, email, and conference info match the page. The author line has garbled superscripts: each should be a, b, or c (with a,* for Molero), but the extraction shows the LaTeX macro leak '\\tl_use:N \\l_superscript_tl' instead. The affiliation labels are rendered in unicode italic letters, which is fine. The copyright footer is optional. The 'Speaker' footnote is present. Otherwise complete.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text, headings, and Table 1. The body text, section headings, table values and caption all match the page. The running header and page number are omitted, which is allowed. Small details such as the degree symbols, the 10^9 exponent and the 'H.E.S.S' spelling also match. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text, table, headings and the final formula line. The paragraphs match the page. The table values match. The headings '4 Results' and '4.1 Light Curves' are correct. The table caption is present. The last line's flux value and units match the page. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page text: the opening paragraph, both figure captions, the section heading 4.2 and the closing paragraph. The order is correct. The two figures are represented by placeholders, which is acceptable. The running header and page number are omitted, which is optional. The text has no visible garbling. The page splits 'VER-ITAS' with a line-break hyphen, and the extraction joins it correctly as 'VERITAS'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [],
+      "analysis": "The extraction matches the page text, including the numbers, the figure caption and the Conclusions heading. The paragraphs are in the right order. The only differences are the omitted running header and page number, which are optional. The extraction keeps the page's 'repectively' typo, which is faithful to the source.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [],
+      "analysis": "I compared the extraction with the page paragraph by paragraph. The three concluding paragraphs, the heading '6 Acknowledgments' and both acknowledgment paragraphs match the page. This includes the grant numbers, the 'also been supported' wording, and the power-law index -2.28 ± 0.02. Hyphenated line breaks are correctly joined. The running header and page number are omitted, which is allowed. The order is correct. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared all 13 references on the page with the extraction. Authors, titles, journal names, volumes, pages and years match. The page's own typos are kept as they appear: 'Journey', 'Wilson1', 'fromHubble' and the missing space before the comma in ref [5]. The heading is present. The running header and page number are omitted, which is allowed. The γ in ref [5] is rendered as LaTeX, and '&' in A&A is escaped as `$\\&$`, which is acceptable. No missing or spurious content, and the order is correct.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [],
+      "analysis": "I compared references [14]–[25] on the page with the extraction. The text, authors, titles, journals, volumes, pages and years all match. Reading order is correct, and the extraction correctly joins the words that wrap across lines, such as 'telescopes', 'Ground-based' and 'International'. The running header and page number are omitted, which is allowed. The only deviation is a small emphasis slip in [23] and [24], where the italic markup closes just before the final parenthesis. This is cosmetic and not worth reporting.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "extracted": 8,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 7,
+    "flagged": 1,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

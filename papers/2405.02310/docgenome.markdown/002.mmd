@@ -1,0 +1,25 @@
+The water depth at the dam sites reaches 110 meters at its deepest points. Technical details of the construction of the NEED dam are under consideration, but nevertheless, preliminary estimates have put the cost of building such a dam at an expense of 250-500 billion euros. Despite such an extreme cost, the project is being considered very seriously since the Arctic glaciers are melting \cite{NEED2}. 
+Since 1880, the average sea level has risen by 21 centimeters \cite{Church}, and the predicted average increase in ocean levels is 2.3 meters for every one degree Celsius increase in average temperature \cite{Levermann}. 
+The result, as noted by \cite{NEED4}, is an inevitable rise in sea levels in the range of 5-11 meters over the next centuries. 
+The bleakest scenarios assume a more than 10-meter rise in global average ocean levels by the year 2500 \cite{DeConto,Edwards}. 
+More cautious scenarios described in \cite{Jevrejeva,Kopp,Bars} predict a 1-2 meter rise in average ocean levels by 2100.
+A recent paper \cite{Arctic} shows that the West Antarctic Ice Sheet encountered rapid melting 8000 years ago, which could cause an increase of the average ocean level up to 4 meters in 200 years. 
+
+We focus on a hypothetical scenario where we assume that the Northern Sea and Atlantic Ocean levels rise by 6 meters and the Northern and Baltic Seas are protected by the NEED. This is the starting point of our consideration. At this moment, we assume a massive dam break. There may be several potential causes of such a scenario, including natural causes like an earthquake or asteroid strike, as well as material fatigue or design flaws. Another theoretically possible scenario is a terrorist attack against the dam. 
+
+To perform our simulation, we employ the following tools:
+
+
+\begin{itemize}
+\item A computational mesh is generated using a novel composition graph grammar model described in Section \ref{sec:CPgraph}. The topography of the Earth and the seabed is based on the Global Multi-Resolution Topography Data Synthesis database \cite{GMRT}.
+\item A simulation that employs the wave equations summarized in Section \ref{sec:wave} discretized in space using finite element method over the entire Earth mesh.
+\item A time integration scheme which employs a high-order generalized $\alpha$ method described in Section \ref{sec:genalpha}.
+\end{itemize}
+
+
+The simulation of the NEED dam break using all the above tools is summarized in Section
+\ref{sec:break}.
+In Section \ref{sec:parallel} we also discuss the parallel scalability of our implementation. The paper is concluded in Section 
+\ref{sec:conclusions}.
+
+\section{{The first building block, a simple composition graph grammar model for breaking triangular elements in the mesh without generation of hanging nodes}}

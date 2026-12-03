@@ -1,0 +1,36 @@
+**Theorem 1.**<br>
+_There exists an integer_ \(n\ge 1\) _and two odd functions_ \(F,G:\mathbb{R}^n\rightarrow\mathbb{R}\) _such that :_<br>
+\(\Phi_{F,G}(i)/i>\frac{2}{\pi}ln(1+\sqrt{2})\)_._
+
+H. König has shown that _n_ must be _\>_1 ; a proof of this is given in section 6 of [3].<br>
+In [3], the authors choose _n_=2 ; \(F(\vec{X})=G(\vec{X})=X_0+\epsilon H_5(X_1)\) where _H<sub>n</sub>_(_x_) is the Hermite polynomial of degree _n_ ; we have _H_<sub>5</sub>(_x_)=_x_<sup>5</sup>-10_x_<sup>3</sup>+15_x_ ; \(\epsilon\) is a positive real which decreases to 0.<br>
+Here we take _n_=3 with :<br>
+\(F(\vec{X})=X_1cos(\epsilon H_2(X_0))+X_2sin(\epsilon H_2(X_0))\) and \(G(\vec{Y})=Y_1cos(\epsilon H_2(Y_0))-Y_2sin(\epsilon H_2(Y_0))\). where \(\epsilon\) is a _fixed_ positive real and _H_<sub>2</sub>(_x_)=_x_<sup>2</sup>-1.<br>
+Applying the well known formula \(\mathbb{E}(\text{sign}(X)\text{sign}(Y))=\frac{2}{\pi}\text{Arcsin}(\mathbb{E}(XY))\), we get :
+
+\(\mathbb{E}\left[\text{sign}(F(\vec{X}))\text{sign}(G(\vec{Y}))\right]=\frac{2}{\pi}\mathbb{E}\left[\text{Arcsin}\left(tcos(\epsilon(X_0^2+Y_0^2-2))\right)\right]\)
+
+or else :
+
+\(\Phi_{F,G}(t)=\frac{2}{\pi}\int_{\mathbb{R}^2}\text{Arcsin}\left(tcos(\epsilon(x^2+y^2-2))\right)e^{-\frac{x^2+y^2-2txy}{2(1-t^2)}}\frac{dxdy}{2\pi\sqrt{1-t^2}}\)
+
+Let _t_=_i_ and \(\eta=2\epsilon\) :
+
+\(\Phi_{F,G}(i)/i=\frac{2}{\pi}\int_{\mathbb{R}^2}\text{Argsh}\left(cos(\epsilon(x^2+y^2-2))\right)e^{-\frac{x^2+y^2}{4}}cos\left(\frac{xy}{2}\right)\frac{dxdy}{2\pi\sqrt{2}}\)<br>
+\(=\frac{2}{\pi}\int_0^\infty\int_{-\pi}^\pi\text{Argsh}\left(cos(\epsilon(r^2-2))\right)e^{-\frac{r^2}{4}}cos\left(\frac{r^2sin2\theta}{4}\right)\frac{rdrd\theta}{2\pi\sqrt{2}}\)<br>
+\(=\frac{2}{\pi}\int_0^\infty\int_0^\pi\text{Argsh}\left(cos(\eta(2\rho-1))\right)e^{-\rho} cos\left(\rho sin\theta\right)\frac{\sqrt{2}}{\pi}d\rho d\theta\)
+
+This integral is not difficult to compute with a suitable software, which also gives a good value for \(\eta\) ; with \(\eta=0.228\) we find \(0.56161447>\frac{2}{\pi}ln(1+\sqrt{2})=0.56109985\dots\square\) Here are the details of the calculations in Mathematica and Maxima :
+
+_Computation in Mathematica_<br>
+`e = 0.228; 2\*(Sqrt[2]/Pi^2)\*NIntegrate[ArcSinh[Cos[e\*(2r-1)]]<br>
+\*Exp[-r]\*Cos[r\*Sin[t]],{r,0,Infinity},{t,0,Pi}]<br>
+0.561614475916681`
+
+_Computations in Maxima_<br>
+`e:0.228$ float((2\*sqrt(2)/(%pi)^2)\*romberg(romberg((%e^(-r)\*cos(r\*sin(t)) \*asinh(cos(e\*(2\*r-1)))),r,0,100),t,0,%pi));<br>
+0.5616147985832746<br>
+e:0.228$ float(2\*sqrt(2)/(%pi)^2)\*quad\_qag(romberg((%e^(-r)\*cos(r\*sin(t)) \*asinh(cos(e\*(2\*r-1)))),r,0,100),t,0,%pi,3);<br>
+[0.561614489984486,5.087584361677373\*10^-10,8.883967107886724,0]`
+
+2

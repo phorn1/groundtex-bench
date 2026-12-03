@@ -1,0 +1,17 @@
+<table><tr><th>Fusion Module</th><th>Policy Network</th><th>Success Rate</th></tr><tr><td>Concat</td><td>MLP</td><td>7/15</td></tr><tr><td>Concat</td><td>Diffusion Policy [68]</td><td>11/15</td></tr><tr><td>Stage-guided Dynamic Fusion</td><td>MLP</td><td>13/15</td></tr><tr><td>Stage-guided Dynamic Fusion</td><td>Diffusion Policy [68]</td><td>13/15</td></tr></table>
+
+Table 4: Comparison of performance with Concat and Diffusion Policy baselines on the peg insertion with keyway task.
+
+<table><tr><th>Method</th><th>Success Rate</th></tr><tr><td>Concat</td><td>7/15</td></tr><tr><td>MULSA</td><td>11/15</td></tr><tr><td>Concat + Stage Auxiliary Task</td><td>9/15</td></tr><tr><td>MULSA + Stage Auxiliary Task</td><td>11/15</td></tr><tr><td>MULSA + Observation Context</td><td>11/15</td></tr><tr><td>MS-Bot</td><td>13/15</td></tr></table>
+
+Table 5: Comparison of performance with stage-aware and context-aware baselines on the peg insertion with keyway task. We introduced stage prediction auxiliary tasks and multi-sensory observation context into the Concat and MULSA baselines for a more comprehensive comparison.
+
+helping the model understand stages and allocate modality weights, as it reduces focus on the more important current observations and significantly increases GPU memory usage. In contrast, our MS-Bot leverages a long action history as context to enhance its understanding of task stages. This approach simplifies processing for the model and offers finer granularity, effectively guiding dynamic multi-sensor fusion.
+
+## H Comparison under the Multi-Camera Setting
+
+<table><tr><th>Method</th><th>Success Rate</th></tr><tr><td>Concat</td><td>9/15</td></tr><tr><td>MULSA</td><td>12/15</td></tr><tr><td>MS-Bot</td><td>14/15</td></tr></table>
+
+Table 6: Comparison under the setting of multiple cameras on the peg insertion with keyway task.
+
+In robotic manipulation, a common setup involves using multiple cameras to capture visual information from different views. By treating visual images from different views as distinct modalities, our MS-Bot is also able to handle multi-camera observations. To verify this capability, we conduct a comparison with baseline methods on the peg insert with keyway task under the setting with multiple cameras. Specifically, we place another camera on the side of the base, so that the lines connecting these two cameras to the base roughly form a right angle. We replace the depth observation from the first camera with the RGB observation from the second camera, as the RGB observations from these two cameras already provide sufficient spatial information for this task. The results in Tab. 6 show that in the multi-camera setup, our MS-Bot method still outperforms the baselines. This demonstrates that our proposed stage-guided dynamic fusion can also be applied to fuse features from multiple cameras.

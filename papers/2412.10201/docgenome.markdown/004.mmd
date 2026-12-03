@@ -1,0 +1,69 @@
+
+To prove the direct part suppose that 
+$\lim\limits _{n \rightarrow + \infty} \dist (f^n(x), f^n(y))= 0$. Then, for any $\varepsilon \in \mathbb{R}$ with $\varepsilon > 0$, there exists $n_{\varepsilon} \in \mathbb{Z}^{+}$ such that the following formula holds:
+
+
+$$(\forall m \in \mathbb{Z}^{+})(m \geq n_{\varepsilon} \rightarrow \dist (f^m(x),f^m(y)) < \varepsilon).$$
+
+
+By the Transfer Principle we have that the following formula is also true:
+
+
+$$(\forall m \in \aster \mathbb{Z}^{+})(m \geq n_{\varepsilon} \rightarrow \aster \dist (\aster f^m(x), \aster f^m(y)) < \varepsilon).$$
+
+
+If $m$ is an infinitely positive integer, then $m > n_{\varepsilon}$ for any $\varepsilon$, thus $\aster \dist (\aster f^m(x), \aster f^m(y)) < \varepsilon$ holds for any $\varepsilon$, implying $\aster f^m(x) \sim \aster f^m(y)$.
+
+To prove the converse suppose $\lim\limits _{n \rightarrow + \infty} \dist (f^n(x), f^n(y)) \neq 0$. 
+Then, there exists $\varepsilon \in \mathbb{R}$ with $\varepsilon > 0$ 
+such that for every $n \in \mathbb{N}$, the following holds:
+
+
+$$(\exists m \in \mathbb{Z}^{+})((m \geq n) \wedge \dist (f^m(x),f^m(y)) > \varepsilon).$$
+
+
+Then, taking a function $\psi : \mathbb{Z}^{+} \rightarrow \mathbb{Z}^{+}$ we have
+
+
+$$(\forall n \in \mathbb{Z}^{+})(\psi(n) > n) \wedge (\dist (f^{\psi(n)}(x), f^{\psi(n)}(y)) > \varepsilon).$$
+
+
+By the Transfer Principle we obtain:
+
+
+$$(\forall n \in \aster \mathbb{Z}^{+}) (\aster \psi(n) > n) \wedge (\aster \dist (\aster f^{{^*}\psi(n)}(x), \aster f^{{^*}\psi(n)}(y)) > \varepsilon).$$
+
+
+If $m$ is an infinitely positive integer then $\aster \psi(m)$ is also an infinitely positive integer. Since $\dist (f^{\psi(n)}(x), f^{\psi(n)}(y)) > \varepsilon$ it follows that $f^m(x) \not\sim f^m(y)$. 
+
+
+The next result characterizes asymptoticity for expansive homeomorphisms and is well known. 
+We give a nonstandard proof.
+
+ 
+Suppose that $f$ is an expansive homeomorphism.
+If $x, y \in X$ and  
+ there exists an expansivity constant $\delta$ such that for every $n \in \Z^{+}$, 
+$\dist (f^n(x), f^n(y)) \leq \delta$, then $x$ and $y$ are asymptotic.
+
+
+
+Applying the Transfer Principle to the formula
+$(\forall n \in \Z^{+})(\dist (f^n(x), f^n(y)) \leq \delta)$ 
+we have
+
+
+$$(\forall n \in \aster \Z^{+})(\aster \dist (\aster f^n(x), \aster f^n(y)) \leq \delta).$$
+
+
+Arguing by contradiction and applying Proposition \ref{proasint} we can 
+take an infinitely positive integer $N$ such that $\aster f^N(x) \not \sim \aster f^N(y)$. 
+Therefore, there exists a positive standard real number $r$ such that $r < \aster \dist (\aster f^N(x), \aster f^N(y))$.
+By the compactness criterion of Robinson, there exist $x', y' \in X$ such that $\aster f^N(x) \sim x'$ and $\aster f^N(y) \sim y'$. 
+By continuity, for every $n \in \Z$, we have $\aster f^{N+n}(x) \sim f^n(x')$ and $\aster f^{N+n}(y) \sim f^n(y')$. 
+Therefore, $r < \dist (f^n(x), f^n(y)) \leq \delta$, which contradicts the expansivity hypothesis. 
+
+
+Suppose that $x,y\in \aster X$, $x\neq y$ and $x\sim y$. 
+By continuity, for any standard integer $n\in\Z$ we have 
+$\aster f^n(x)\sim\aster f^n(y)$. That is, $\aster\dist(\aster f^n(x),\aster f^n(y))$ is infinitesimal for all $n\in\Z$, even if $f$ is expansive. The following result shows that the expansiveness of the dynamics $(X, f)$ essentially extends to the dynamics $(\aster X, \aster f)$.

@@ -1,0 +1,151 @@
+{
+  "markdown": "out/papers/2308.16876/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 3,
+    "spurious_content": 11,
+    "wrong_text": 0,
+    "wrong_structure": 0,
+    "reading_order": 0,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Author block is missing: Jiaben Chen (UC San Diego, jic088@ucsd.edu) and Huaizu Jiang (Northeastern University, h.jiang@northeastern.edu)."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The footnote 'Work mainly done when Jiaben Chen was an intern at Northeastern University.' (attached to the asterisk on the author name) is missing."
+        }
+      ],
+      "analysis": "The title, abstract, and introduction text match the page in wording and order. The extraction leaves out the author block (names, affiliations, emails) between the title and the abstract. It also leaves out the footnote at the bottom left ('Work mainly done when Jiaben Chen was an intern at Northeastern University.'). The LaTeX cite commands stand in for the '[?]' references, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction completes the first contribution bullet with text that is not on the page. The page ends at '...human-centric video frame'; the extraction adds 'interpolation, supporting synthesis of multiple intermediate frames.'"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction adds two further bullets ('We benchmark state-of-the-art approaches...' and 'We propose two human-aware loss terms...'). Neither appears on this page; both belong to the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page for the Figure 1 caption, the paragraph on other tasks, the Figure 2 caption, the benchmarking paragraph, and the 'Enhancing models' paragraph. Citations appear as \\cite keys where the page shows [?], which is acceptable, and 'Viemo90K' matches the page's own typo. The page breaks off mid-bullet at 'resolution dataset tailored for human-centric video frame'. The extraction instead completes the first bullet with 'interpolation, supporting synthesis of multiple intermediate frames.' It then adds two more bullets (benchmarking, and the two human-aware loss terms). None of that text is on this page; it belongs to the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The first bullet is reproduced in full ('We introduce SportsSloMo, a new benchmark dataset ... tailored for human-centric video frame interpolation...'). The page shows only its tail, 'interpolation, supporting synthesis of multiple intermediate frames.', so the earlier part is from the previous page."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The flow-based paragraph continues past the page's last line ('...improve intermediate flow estimation'). The extraction adds 'and interpolation accuracy, including forward-warping ... Zhang et al. ... hybrid CNN and Transformer architecture.', which is from the next page."
+        }
+      ],
+      "analysis": "The table, the bullets, Section 2.1 and the start of 2.2 match the page. Two problems remain. The page opens with the tail of a bullet, 'interpolation, supporting synthesis of multiple intermediate frames.', but the extraction prints the whole bullet, including text from the previous page. The page's last line is '...improve intermediate flow estimation', where the left column ends and the right column's flow-based paragraph is cut off. The extraction keeps going past that point with text from the next page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins the paragraph with text that is not on this page: 'Flow-based approaches currently serve as a promising direction... including' and the SuperSlomo, quadratic and cubic trajectory sentences. The page text starts mid-sentence at 'and interpolation accuracy'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues past the page's last visible words ('Jin et al. [?] proposed') with 'a novel bi-directional motion estimator in a pyramid structure.' and the whole Zhang et al. sentence. Neither appears on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The caption omits the 'Figure 3:' label."
+        }
+      ],
+      "analysis": "The page has a figure placeholder with the Figure 3 caption. Below it are two columns of text that begin mid-sentence at 'and interpolation accuracy, including forward-warping via softmax splatting' and end at 'Jin et al. [?] proposed'. The extraction includes the caption. It also includes the opening of the paragraph, from 'Flow-based approaches currently serve...' through '...pyramid recurrent flow estimation', which is not on this page. It also continues past the page's last words with 'a novel bi-directional motion estimator...' and the whole Zhang et al. sentence. The citations appear as resolved keys rather than '[?]', which is acceptable. Within the body text on the page, the middle portion matches. The 'Figure 3:' label is dropped from the caption, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes a large block of text that is not on this page: the start of the 'Flow-based approaches' paragraph through 'Jin et al. ... proposed'. It comes from the previous page. The page begins at 'a novel bi-directional motion estimator in a pyramid structure.' The Jin et al. sentence is also reproduced in full, although the page shows only its tail."
+        }
+      ],
+      "analysis": "The page starts mid-paragraph with 'a novel bi-directional motion estimator in a pyramid structure. Zhang et al. ...'. The extraction instead begins the 'Flow-based approaches' paragraph from its first sentence. It includes SuperSlomo, softmax splatting, Park et al., Lu et al. and the first part of the Jin et al. sentence. None of that text appears on this page, because it belongs to the previous page. The rest of the extraction matches the page: the Figure 4 caption, the 'In a nutshell' paragraph, Section 3, the dataset text, the split paragraph, and Section 4.1. The citations appear as LaTeX \\cite commands where the page shows [?], which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text that is not on this page. After 'from the ground-truth intermediate' it continues with 'frame $I_t$. During training, the panoptic segmentation results ... We follow the loss function of Mask2Former and use the binary cross-entropy loss ... dice loss ... for the human segmentation loss'. This is from the next page."
+        }
+      ],
+      "analysis": "The extraction matches the page up to the bottom of the right column, which ends mid-sentence at 'from the ground-truth intermediate'. It then continues with text that does not appear on this page. That text starts at 'frame $I_t$.' and runs through 'During training, the panoptic segmentation results...', 'Ideally...', 'By comparing their difference...' and 'We follow the loss function of Mask2Former... dice loss'. Everything before that point is faithful, including the caption, Eq. 1, Eq. 2, the heading and the body paragraphs. Unresolved citations show as '[?]' on the page, and the extraction's cite keys are an acceptable stand-in. The heading's '4.2' number is omitted, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with the sentence 'Specifically, we adopt ... Mask2Former ... from the ground-truth intermediate frame I_t.', which is not on this page. The page starts at 'frame I_t. During training...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction continues after 'For VFI methods that can only synthesize' with text from the next page: 'the middle frame like AdaCoF..., we randomly generate triplets...' and 'During evaluation, arbitrary-time-supported VFI methods...'. None of this is on the page."
+        }
+      ],
+      "analysis": "The extraction does not match the page boundaries. The page starts mid-sentence at 'frame I_t. During training...'. The extraction instead starts with 'Specifically, we adopt state-of-the-art Mask2Former ... from the ground-truth intermediate frame I_t.', which is on the previous page. The page ends mid-sentence at 'For VFI methods that can only synthesize'. The extraction continues past that with 'the middle frame like AdaCoF ... randomly generate triplets ...' and the 'During evaluation, ...' sentence, which belong to the next page. The rest follows the page, including the equations, the 4.3 heading, the 5 Experiments and 5.1 Setup headings, and the figure caption, which may sit mid-text. The image placeholder is optional.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes text from the previous page that is not on this page: the paragraph 'During training, we randomly sample a frame... EMA-VFI', and the opening 'For VFI methods that can only synthesize' of the next sentence. The page starts at 'the middle frame like AdaCoF'."
+        }
+      ],
+      "analysis": "The page shows a figure placeholder with its caption, then two columns of text. The left column begins mid-sentence at 'the middle frame like AdaCoF [?], we randomly generate triplets...'. The extraction adds text that is not on this page: the whole paragraph 'During training, we randomly sample a frame ... EMA-VFI', plus the start of the next sentence 'For VFI methods that can only synthesize'. That text belongs to the previous page. The remainder of the extraction matches the page: the heading 5.2, the benchmarking paragraph, the numbers 30.15, 30.70, 36.19, 36.64, 30.64 and 30.94, and the 'interms' typo. Citations appear as [?] on the page and as cite keys in the extraction, which is acceptable. The table reference is rendered as 'Table 2' on the page. The extraction omits the figure placeholder, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [],
+      "analysis": "I compared the extraction with the page and found no discrepancies. Table 2 and Table 3 values, the bold marking, and the captions all match. The body text of 5.3, 5.4 and 5.5 matches, including the numbers (1.6%, 1.1%, 7.4%, 5.6%, 29.77 vs. 30.18, 30.15 vs. 29.85). The ablation paragraph is split by Table 3 on the page, and the extraction places the whole paragraph before the table, which is an acceptable float move. Section headings are present as subsections, and the citations and references appear as LaTeX commands in place of the page's [?] markers.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [],
+      "analysis": "The extraction matches the page. The closing paragraph of the previous section, the Conclusion section, and the Acknowledgement section all appear in the correct order, and the text is accurate. The page shows the heading as '6. Conclusion'. The extraction writes \\section{Conclusion}, which LaTeX numbers automatically, so that is acceptable. Line-break hyphens are correctly removed, and the bold SportsSloMo and the ≥ symbol are handled correctly. I found no missing, spurious, or garbled content.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 10,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 2,
+    "flagged": 8,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,41 @@
+benchmark and suggests significant challenges need to be addressed. We provide more details in the supplementary material. 
+
+### 5.3. Enhanced Human-aware VFI 
+
+Table  2  also demonstrates the effectiveness of our proposed human-aware losses. Specifically, we incorporate the proposed human segmentation and keypoint losses into each of the VFI models. As can be seen, they consistently improve the performance of every single VFI method for all three evaluation metrics. Specifically, in terms of PSNR, our proposed human-aware losses lead to improvement of 1.6% and 1.1% for SuperSloMo [ 27 ] and EBME [ 29 ], respectively. In terms of IE, the improvement for these two methods are 7.4% and 5.6%, respectively. Qualitatively, we can see from Fig.  6  and Fig.  7 , our proposed human-aware loss terms can improve interpolation results for the highly deformable arms of the athletes and the background under occlusions. 
+
+### 5.4. Ablation Study 
+
+In this section, we present ablation study on SuperSloMo [ 27 ] and EBME [ 29 ] to analyze the design choices of our proposed human-aware losses in Table  3 . As can be seen, both human segmentation and keypoint detection losses can successfully improve the performance of SuperSloMo and EBME. This justifies our motivation to leverage human-aware priors to improve the human-centric VFI. By combining these two losses, the largest performance gain 
+
+Table 3: can be obtained for both methods. Furthermore, from Fig. ** Effectiveness of different auxiliary loss terms.**  6 , 
+
+  ------------ -------------- ---------- ---------------- ---------------- ----------------
+     Model      segmentation   keypoint   PSNR$\uparrow$   SSIM$\uparrow$   IE$\downarrow$
+                    loss         loss                                      
+   SuperSloMo        ✗            ✗           29.77            0.910             9.14
+                     ✓            ✗           30.19            0.916             8.56
+                     ✗            ✓           30.22            0.916             8.49
+                     ✓            ✓       \*\*30.24\*\*    \*\*0.917\*\*     \*\*8.46\*\*
+      EBME           ✗            ✗           30.15            0.941             4.66
+                     ✓            ✗           30.26            0.942             4.61
+                     ✗            ✓           30.34            0.943             4.46
+                     ✓            ✓       \*\*30.48\*\*    \*\*0.944\*\*     \*\*4.40\*\*
+  ------------ -------------- ---------- ---------------- ---------------- ----------------
+we can clearly see that better interpolation results can be obtained around the elbow and hand. 
+
+### 5.5. Limitations and Discussions 
+
+While we have introduced human-aware loss terms to handle challenging human-centric scenarios in our proposed dataset, there still remains noteworthy limitations for future exploration. 
+
+First of all, for human-centric scenes, the presence of large, complex, and highly deformable human motions and occlusion by crowds make finding correspondences of humans ( _i.e_ ., optical flow) between input frames a challenging task. Recent studies [ 25 ,  35 ] have demonstrated the effectiveness of knowledge distillation [ 22 ] to improve the intermediate optical flow estimation. 
+
+We also explored this loss to incorporate extra supervision for flow-based VFI methods ( _e.g_ ., SuperSloMo [ 27 ], EBME [ 29 ]). Specifically, we use the optical flow results obtained from state-of-the-art model GMFlow [ 76 ], which is pre-trained on the optical flow benchmarks [ 16 ,  45 ,  5 ], as the teacher network to perform flow distillation. We found, however, mixed results on our SportsSloMo benchmark. While it indeed improves the performance for SuperSlomo [ 27 ] (PSNR: 29.77 _ vs._ 30.18), it hurts the performance for EBME [ 29 ] (PSNR: 30.15 _ vs._ 29.85). We also fine-tune the GMFlow model on the human flow dataset [ 59 ], consisting of synthetic human figures overlaied on top of real world images as background. However, we observed significant domain gap between the synthetic training images and real-world test images, which lead to poor optical flow estimation results. How to improve human-centric optical flow to improve VFI is still a challenging problem. 
+
+Second, we only utilize 2D cues of human bodies in our proposed loss terms to enhance VFI. Recently, there has been significant advance made in 3D human body reconstruction from videos, for instance, [ 18 ,  80 ,  58 ,  34 ], considering both the spatial and temporal information. By lifting 2D videos into the 3D space, occlusions may be better solved. More advanced loss terms involving 3D human reconstruction is worth exploring. We leave this as future work to explore. 
+
+Finally, in the SportsSloMo dataset, various sports involve fast-moving balls and sports equipment. In this paper, we only consider human boundary and body parts for motion estimation. Fast-moving objects, however, in these scenarios are also challenging for VFI. More effort is needed for such a problem. 
+
+## 6. Conclusion 
+
+In this paper, we introduced a new benchmark, ** SportsS-** **loMo** , focusing on human-centric video frame interpolation. Our benchmark contains 130K video clips and more than 1M video frames obtained from high-resolution ( \(\geq\)720p) slow-motion sports videos crawled from YouTube with careful curation. Due to the complex, highly deformation human motion and frequent occlusion, this benchmark imposes significant challenges to existing VFI models. To enhance their accuracy, we introduce human-aware loss terms to improve existing methods, where the supervision of human segmentation and keypoints detection are 

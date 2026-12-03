@@ -1,0 +1,24 @@
+\caption{Root-mean-squared errors obtained using Algorithm S2. We used $d=d_0=15$ and varied $n_0$, the number of observations from the model in the training, in subplots as (a) and (d) $n_0=5$, (b) and (e) $n_0=15$, and (c) and (f) $n_0=25$. In subplots (a), (b), and (c), we have a weak signal-to-noise ratio ($\boldsymbol{\beta}_0=\boldsymbol{\beta}/\|\boldsymbol{\beta}\|$), while in subplots (d), (e), and (f), we have a strong signal-to-noise ratio ($\boldsymbol{\beta}_0=\boldsymbol{\beta}$). The vertical grey and black lines mark $n_0$ and $d_0$, respectively, and the horizontal black line marks the error of the null model with $\hat{\boldsymbol{\beta}}_{(n)}=\mathbf{0}$.
+}
+
+We find that OLS/minimum norm OLS estimation performs regularization in the presence of noise. However, the amount of noise present in real data may not provide optimal regularization, resulting in undershrinkage or overshrinkage. Undershrinkage could be addressed by generating and adding artificial noise, but it seems easier to control the shrinkage by using explicit regularization as in ridge regression. If there is overshrinkage through too much noise in the model, then ridge regression with $\lambda > 0$ increases the shrinkage and makes prediction worse.  On the other hand, ridge regression with a negative $\lambda$ can reduce the shrinkage due to noise and, as shown by \cite{kobak2020optimal} in a particular scenario, the optimal $\lambda$ can be zero or negative. We contend that this phenomenon is not limited to such specific cases and can manifest in many situations when noise is present in the data.  Figure \ref{NegLambdaIdentityCov} illustrates that the optimal value of $\lambda$ can be negative when there are large numbers of noise observations.
+
+It has been established numerically in the literature that more than two descents can occur in particular settings \citep{nakkiran2020optimal,liang2020multiple}. For independent predictors, we found that multiple descents occur when the predictors are not on the same scale and that multiple descents can be reduced by ensuring that all predictors are on the same scale; however, double descent remains inevitable. This is shown numerically in Figure S1 in the Supplementary Material. 
+
+\includegraphics[width=5cm, height=6cm, keepaspectratio]{Fig_d015n05.png}
+
+
+\includegraphics[width=5cm, height=6cm, keepaspectratio]{Fig_d015n05.png}
+
+
+\includegraphics[width=5cm, height=6cm, keepaspectratio]{Fig_d015n05.png}
+
+
+\includegraphics[width=5cm, height=6cm, keepaspectratio]{Fig_StrongSig_d015n05.png}
+
+
+\includegraphics[width=5cm, height=6cm, keepaspectratio]{Fig_StrongSig_d015n05.png}
+
+
+\includegraphics[width=5cm, height=6cm, keepaspectratio]{Fig_StrongSig_d015n05.png}
+

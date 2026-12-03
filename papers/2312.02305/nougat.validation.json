@@ -1,0 +1,129 @@
+{
+  "markdown": "out/papers/2312.02305/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 2,
+    "spurious_content": 1,
+    "wrong_text": 7,
+    "wrong_structure": 0,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Affiliation 1 (Research and Development Department, DTS SpA, National Aeronautical Company of Chile) is missing. The corresponding author line with the email vmhidalgo@ieee.org is also missing.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "Spurious 'Bib_ref.bib' text after the abstract does not appear on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations are shown as raw bib keys (EEG_VR, VEP_alterations, VEP_Myopia, VEP_dark_adaptation) instead of the rendered citations (Tauscher et al., 2019; DeVoe et al., 1968; Yang et al., 2018; Ridder & Nusinowitz, 2006).",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Author names lose their accents (Víctor, Andrés) and the affiliation superscript markers and 'and' are dropped.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The title, abstract and introduction text match the page. Differences: (1) The author names lack accents (Víctor, Andrés) and the affiliation superscripts. (2) Affiliation 1 (Research and Development Department, DTS SpA, National Aeronautical Company of Chile) is missing. (3) The corresponding author line and email are missing. (4) The extraction adds a spurious 'Bib_ref.bib' string after the abstract. (5) Citations appear as raw bib keys (EEG_VR, VEP_alterations, etc.) rather than the rendered 'Tauscher et al., 2019' and similar.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Accents are lost in the committee name. The page reads \"Comité de Ética\", but the extraction reads \"Comite de Etica\"."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The whole figure caption is marked bold. On the page only the first sentence (\"Figure 1: Mixed reality flight simulator MUPUN-X.\") is bold, and the rest is plain italic."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Figure 1 and its caption sit at the top of the page, before the \"2 Methods\" heading. The extraction puts the caption at the very end, after the body text."
+        }
+      ],
+      "analysis": "The body text matches the page almost word for word. This covers the subject details, the experiment description, the numbers, the hardware list and the second paragraph. There are three differences. First, the committee name on the page is \"Comité de Ética\", with accents, but the extraction has \"Comite de Etica\". Second, the page shows only the first caption sentence in bold italic, and the rest of the caption is plain italic. The extraction wraps the whole caption in bold. Third, the figure sits at the top of the page, before the \"2 Methods\" heading. The extraction puts the caption after all the body text. The extraction also drops the section numbers 2.1 and 2.2 from the subheadings, which is minor.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Section heading 'Analysis' lacks its number '2.3', and it is marked as ### while 'Results' is ##."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations are garbled. 'VEP2004,RefVEP' stands in for '(American Clinical Neurophysiology Society, 2006; Odom et al., 2004)'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The citation '(Davison & Hinkley, 1997)' at the end of the resampling sentence is missing."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption comes after the Results text, but on the page the figure and caption are at the top, before section 2.3."
+        }
+      ],
+      "analysis": "The page has Figure 2 and its caption at the top, then section 2.3 Analysis, then section 3 Results. In the extraction, the heading is '### Analysis', so the '2.3' number is missing. The citations are garbled: the page has '(American Clinical Neurophysiology Society, 2006; Odom et al., 2004)', and the extraction has 'VEP2004,RefVEP'. The extraction also drops '(Davison & Hinkley, 1997)' after the resampling sentence. The figure caption is placed at the end, after the Results text, but on the page it comes first, before section 2.3. That is a reading order error. The caption text is otherwise present, and the figure image is not shown, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The body paragraph is placed before the Figure 3 caption. On the page the figure and caption come first, and the paragraph follows below them."
+        }
+      ],
+      "analysis": "The paragraph text and the Figure 3 caption match the page. The caption wording is accurate, including the dotted/dashed line descriptions and the condition labels. On the page, the figure and its caption sit at the top and the body paragraph comes below them. The extraction gives the paragraph first and the caption second, which reverses the page order. The figure itself is only a graphic, so omitting it is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Both citations \"(DeVoe et al., 1968)\" are replaced by the garbled token \"VEP_alterations\". The first is after \"external flashes\" and the second after \"slightly larger latency\".",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "Figure 4 and its caption sit above the Discussion heading on the page. The extraction places the caption after the Discussion text.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The extraction's Discussion text matches the page except for two citations. On the page, the figure and its caption come first and the Discussion section follows. The extraction puts the caption at the end, after the Discussion. The two citations, \"(DeVoe et al., 1968)\", appear in the extraction as the placeholder token \"VEP_alterations\". The caption text itself is accurate.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    }
+  ],
+  "coverage": {
+    "total": 6,
+    "extracted": 5,
+    "not_extracted": 1
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 5,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

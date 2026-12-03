@@ -1,0 +1,75 @@
+
+For all $t$, let $V_t(X)$ and $V^n_t(X^n)$ be given by \eqref{eq:VtVal} and \eqref{eq:VntVal} with $\phi_t$ and $\phi^n_t$ given by either 
+\eqref{eq:phiCoCnoLL} and 
+
+
+\begin{align}\label{eq:phiCoCnoLL_n}
+\phi^n_t(Y)=\frac{1}{1+\eta_t}\E[Y\mid \calF^n_t]+\frac{\eta_t}{1+\eta_t}\rho(-Y\mid \calF^n_t), \quad \eta_t \in \R_+,
+\end{align}
+
+
+or by \eqref{eq:phiCoCLL} and 
+
+
+\begin{align}\label{eq:phiCoCLL_n}
+\phi^n_t(Y)=\rho(-Y\mid \calF^n_t)-\frac{1}{1+\eta_t}\E\Big[\big(\rho(-Y\mid\calF^n_t)-Y\big)^{+}\mid \calF^n_t\Big], \quad \eta_t \in \R_+,
+\end{align}
+
+
+or by \eqref{eq:phiPULL} and 
+
+
+\begin{align}\label{eq:phiPULL_n}
+\phi^n_t(Y)=\rho(-Y\mid \calF^n_t)-\E\Big[\big((\rho(-Y\mid\calF^n_t)-Y)^{+}\big)^{\beta_t}\mid\calF^n_t\Big]^{1/\beta_t}, \quad \beta_t\in (0,1],
+\end{align}
+
+ 
+where $\calF_t=\sigma((X,Y)_{\leq t})$ and $\calF^n_t=\sigma((X^n,Y^n)_{\leq t})$, and where $\rho(-Y\mid \calF_t)$ and $\rho(-Y\mid \calF^n_t)$ are of the form \eqref{eq:quantriskmeas}. 
+Then $\lim_{n\to\infty}V^n_0(X^n)=V_0(X)$, where 
+
+
+\begin{align}\label{eq:V0expression}
+V_0(X)=\E\bigg[\sum_{t=1}^T X_t\bigg]+\sum_{t=1}^T\phi_{t-1}(\varepsilon_t)\bigg(\Var\bigg(\sum_{u=t}^TX_u\mid (X,Y)_{\leq t-1}\bigg)
+-\Var\bigg(\sum_{u=t}^TX_u\mid (X,Y)_{\leq t}\bigg)\bigg)^{1/2},
+\end{align}
+
+
+where $\varepsilon_t$ is standard normally distributed and independent of $\calF_{t-1}$. 
+
+
+
+Notice that the conditional variances in \eqref{eq:V0expression} are nonrandom since the (joint) distribution of $(X,Y)$ is Gaussian. 
+Notice also $\calF_t=\sigma((X,Y)_{\leq t})$ generates the natural filtration of $X$ if $Y$ is chosen as nonrandom (a degenerate Gaussian process). We emphasize that if the $\eta_t$ in \eqref{eq:phiCoCnoLL} and \eqref{eq:phiCoCLL} do not depend on $t$, and similarly if the $\beta_t$ in \eqref{eq:phiPULL_n} do not depend on $t$, then $\phi_{t-1}(\varepsilon_t)=\phi_0(\varepsilon_1)$ in \eqref{eq:V0expression} does not depend on $t$. 
+
+
+
+Joint weak convergence $\calL(X^n,Y^n)\weakly \calL(X,Y)$ as $n\to\infty$ does not imply conditional weak convergence such as the convergence in \eqref{eq:contconv}. A counterexample as well as sufficient conditions for conditional weak convergence are presented in \cite{Sweeting-89}. 
+
+
+
+For $\varepsilon$ is standard normally distributed and independent of $\calF_{t-1}$, 
+
+
+\begin{align*}
+\VaR_{u}(\varepsilon \mid \calF_{t-1}) = \Phi^{-1}(1-u), \quad \AVaR_{u}(\varepsilon \mid \calF_{t-1}) = \frac{1}{u}\phi\left(\Phi^{-1}(1-u)\right),
+\end{align*}
+
+
+where $\phi$ and $\Phi$ here denote the standard normal density and distribution function, respectively. Hence, with $\rho_0(\varepsilon)$ denoting either $\VaR_{u}(\varepsilon \mid \calF_{t-1})$ or $\AVaR_{u}(\varepsilon \mid \calF_{t-1})$ with values above that do not depend on $t$, we get 
+
+
+$$
+\phi_{t-1}(\varepsilon) = \frac{\eta_{t-1}}{1 + \eta_{t-1}} \rho_0(\varepsilon)
+$$
+
+
+in the case of \eqref{eq:phiCoCnoLL}, and 
+
+
+\begin{align*}
+\phi_{t-1}(\varepsilon) = \rho_0(\varepsilon) - \frac{1}{1 + \eta_{t-1}}\Big(\rho_0(\varepsilon)\Phi(\rho_0(\varepsilon)) + \phi(\rho_0(\varepsilon)) \Big)\leq \frac{\eta_{t-1}}{1 + \eta_{t-1}} \rho_0(\varepsilon) 
+\end{align*}
+
+
+in the case of \eqref{eq:phiCoCLL}. In case of \eqref{eq:phiPULL}, the expectation $\E[((\rho_0(\varepsilon)-\varepsilon)^+)^{\beta_{t-1}}]$ has to be computed numerically in order to compute $\phi_{t-1}(\varepsilon)$.   
+

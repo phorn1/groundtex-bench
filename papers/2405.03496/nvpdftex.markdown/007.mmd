@@ -1,0 +1,40 @@
+where
+
+\(H^{0,1}:(z,p)\in\mathbb{R}_+^*\times\mathbb{R}\mapsto sup_\delta f^{0,1}(z,\delta)(\delta-p)=sup_\delta\frac{1}{1+e^{a^{0,1}(z)+b^{0,1}(z)\delta}}(\delta-p)\)
+
+and
+
+\(H^{1,0}:(z,p)\in\mathbb{R}_+^*\times\mathbb{R}\mapsto sup_\delta f^{1,0}(z,\delta)(\delta-p)=sup_\delta\frac{1}{1+e^{a^{1,0}(z)+b^{1,0}(z)\delta}}(\delta-p).\)
+
+Using the same ideas as in [20], we see that for \(i\neq j\in\{0,1\}\), the supremum in the definition of _H<sup>i,j</sup>_(_z,p_) is reached at a unique \(\bar{\delta}^{i,j}(z,p)\) given by
+
+\(\bar{\delta}^{i,j}(z,p)=(f^{i,j})^{-1}\left(z,-\partial_pH^{i,j}(z,p)\right)\)
+
+where for all _z_, (_f<sup>i,j</sup>_)<sup>-1</sup>(_z,._) denotes the inverse function of _f<sup>i,j</sup>_(_z,._). Moreover, the markups that maximize our modified objective function are obtained in the following form
+
+\(\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t-},\nu_t)-\theta(t,Y_{t-}-z,\nu_t)}{z}\right)\)(5)
+
+and
+
+\(\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t-},\nu_t)-\theta(t,Y_{t-}+z,\nu_t)}{z}\right).\)(6)
+
+## 3.2.2 Discussion and numerical methods
+
+Under Heston-Bates dynamics for the price, computing the optimal markups primarily involves solving the partial integro-differential equation (4) to derive the value function \(\theta\), which depends on time and two state variables: the spread to Hodl _y_ and the instantaneous variance \(\nu\). Then, one can substitute the current value of _y_ and an estimate of the current value of \(\nu\) (which is not directly observable) into Eqs. (5) and (6) to determine the optimal markups.
+
+However, the value function \(\theta\) cannot be determined in closed form and must instead be approximated numerically. This approximation can be achieved using a finite difference scheme on a rectangular grid, employing classical numerical methods such as operator splitting, discrete approximation of the integral terms, and an implicit scheme for the differential terms. It is therefore feasible to base a market making strategy on the numerical resolution of Eq. (4). However, when \(|\rho|\) is close to 1, the use of an isotropic 9-point stencil is recommended to handle the high correlation scenarios more effectively.
+
+Another possibility consists in using a quadratic Hamiltonian approximation as suggested in [7] to reduce the dimensionality of the problem. We can indeed approximate the Hamiltonian functions _H_<sup>0_,_1</sup> and _H_<sup>1_,_0</sup> by quadratic functions:
+
+\(\check{H}^{0,1}:(z,p)\mapsto\alpha_0^{0,1}(z)+\alpha_1^{0,1}(z)p+\frac{1}{2}\alpha_2^{0,1}(z)p^2\text{and}\check{H}^{1,0}:(z,p)\mapsto\alpha_0^{1,0}(z)+\alpha_1^{1,0}(z)p+\frac{1}{2}\alpha_2^{1,0}(z)p^2.\)
+
+A natural choice for the functions \(\check{H}^{0,1}\) and \(\check{H}^{1,0}\) derives from Taylor expansions around _p_=0.
+
+We then denote by \(\check{\theta}\) the approximation of \(\theta\) associated with the functions \(\check{H}^{0,1}\) and \(\check{H}^{1,0}\), i.e. \(\check{\theta}\) solves
+
+\(\left\{\begin{array}{ c }
+0=\partial_t\check{\theta}(t,y,\nu)+\mu y\left(1+\partial_y\check{\theta}(t,y,\nu)\right)-\frac{\gamma}{2}\left(\nu+\bar{\lambda}\bar{\eta}^2\right)y^2+\frac{1}{2}\nu y^2\partial_{yy}^2\check{\theta}(t,y,\nu) \\
+\check{\theta}(T,y,\nu)=0.
+\end{array}\right.\) (7)
+
+7

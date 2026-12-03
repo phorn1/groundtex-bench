@@ -1,0 +1,36 @@
+Assuming that the price process is a geometric Brownian motion with drift, i.e. \(dS_t=\mu S_tdt+\sigma S_tdW_t\), \(Y_t=(q_t^1-q_0^1)S_t\) has the dynamics
+
+\(dY_t=\mu Y_tdt+\sigma Y_tdW_t+\int_{z\in\mathbb{R}_+^*}z\left(J^{1,0}(dt,dz)-J^{0,1}(dt,dz)\right)\)
+
+and we see therefore that \((Y_t,\lambda_t^{0,1},\lambda_t^{1,0})_{t\in\mathbb{R}_+}\) is Markovian as above.
+
+The stochastic optimal control problems (2) writes (35) as above but the nature of the value function and the Hamilton-Jacobi-Bellman are different. For a given \(\gamma\), the value function is a function \(\theta:[0,T]\times\mathbb{R}\times\{\lambda_1,\dots,\lambda_p\}\times\{\lambda_1,\dots,\lambda_p\}\rightarrow\mathbb{R}\) and the associated Hamilton-Jacobi-Bellman equation is
+
+\(\left\{\begin{array}{ c }
+0=\partial_t\theta(t,y,\lambda_{j^{0,1}},\lambda_{j^{1,0}})+\mu y\left(1+\partial_y\theta(t,y,\lambda_{j^{0,1}},\lambda_{j^{1,0}})\right)-\frac{\gamma}{2}\sigma^2y^2+\frac{1}{2}\sigma^2y^2\partial_{yy}^2\theta(t,y,\lambda_{j^{0,1}},\lambda_{j^{1,0}}) \\
+\theta(T,y,\lambda_{j^{0,1}},\lambda_{j^{1,0}})=0,
+\end{array}\right.\) (39)
+
+for all \(\lambda_{j^{0,1}},\lambda_{j^{1,0}}\in\{\lambda_1,\dots,\lambda_p\}\), where _H_<sup>0_,_1</sup> and _H_<sup>1_,_0</sup> are defined as in Section 3.
+
+Using the same ideas as in [20] and with the same notations as above, we find that the markups that maximize our modified objective function are
+
+\(\delta^{0,1*}(t,z)=\bar{\delta}^{0,1}\left(z,\frac{\theta(t,Y_{t-},\lambda_{t-}^{0,1},\lambda_{t-}^{1,0})-\theta(t,Y_{t-}-z,\lambda_{t-}^{0,1},\lambda_{t-}^{1,0})}{z}\right)\)(40)
+
+and
+
+\(\delta^{1,0*}(t,z)=\bar{\delta}^{1,0}\left(z,\frac{\theta(t,Y_{t-},\lambda_{t-}^{0,1},\lambda_{t-}^{1,0})-\theta(t,Y_{t-}+z,\lambda_{t-}^{0,1},\lambda_{t-}^{1,0})}{z}\right).\)(41)
+
+## 4.3.2 Discussion and numerical methods
+
+Under the above dynamics for the intensities, computing the optimal markups primarily involves solving the partial integro-differential equations (39) to derive the value function \(\theta\), which depends on time and three state variables: the spread to Hodl _y_, and the two intensities \(\lambda^{0,1}\) and \(\lambda^{1,0}\). While this setup may appear similar to the liquidity model based on Hawkes processes, here the significant difference is that the two intensities take a very limited number of values, _p_ each. Notably, there are no partial derivative terms with respect to the intensities. Consequently, Eq. (39) should be regarded as a system of partial integro-differential equations in two dimensions: time and the spread to Hodl (_y_). This simplification effectively removes the issue of high dimensionality, and one could even consider extending the price model using those discussed in Section 3.
+
+Once \(\theta\) is computed using for instance operator splitting and an implicit scheme on a set of _p_<sup>2</sup> rectangular grids, one can plug the current value of _y_ and an estimate<sup>16</sup> of the current value of \((\lambda^{0,1},\lambda^{1,0})\) in Eqs. (37) and (38) to get the optimal markups.
+
+Interestingly, the quadratic Hamiltonian approximation technique works very well here and it leads to a system of ODEs when prices are log-normal (we would obtain PDEs with the price models of Section 3). Let us indeed define \(\check{\theta}\) as the approximation of \(\theta\) associated with the functions
+
+\(\check{H}^{0,1}:p\mapsto\alpha_0^{0,1}+\alpha_1^{0,1}p+\frac{1}{2}\alpha_2^{0,1}p^2\text{and}\check{H}^{1,0}:p\mapsto\alpha_0^{1,0}+\alpha_1^{1,0}p+\frac{1}{2}\alpha_2^{1,0}p^2.\)
+
+<sup>16</sup>See [9] for estimation techniques.
+
+18

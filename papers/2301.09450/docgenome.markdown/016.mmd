@@ -1,0 +1,84 @@
+
+First note that
+
+
+\begin{align*}
+\E\Bigl[\widetilde{W}^nI\{\widetilde{W}^n \geq r\}\mid Z^n_{\leq s} \Bigr] 
+& =\E\Bigl[\E[W^n \mid Z^n_{\leq t}]I\{\widetilde{W}^n \geq r\}\mid Z^n_{\leq s} \Bigr] \\
+& =\E\Bigl[\E[W^n I\{\widetilde{W}^n \geq r\} \mid Z^n_{\leq t}]\mid Z^n_{\leq s}\Bigr]\\
+& =\E\Bigl[W^n I\{\widetilde{W}^n \geq r\} \mid Z^n_{\leq s}\Bigr],
+\end{align*}
+
+
+i.e. $\E[\widetilde{W}^{n}I\{\widetilde{W}^{n} \geq r\}\mid Z^n_{\leq s}=z^n_{\leq s}]=\E[W^{n} I\{\widetilde{W}^{n} \geq r\} \mid Z^n_{\leq s}=z^n_{\leq s}]$. 
+For each $\gamma_r > 0$, 
+
+
+\begin{align}\label{bound:23}
+&\E[W^{n}I\{\widetilde{W}^{n} \geq r\}\mid Z^n_{\leq s}=z^n_{\leq s}]  \nonumber \\
+&\quad= \E[W^{n}I\{\widetilde{W}^{n} \geq r\} I\{W^n \leq \gamma_r\}\mid Z^n_{\leq s}=z^n_{\leq s}] \nonumber \\
+&\quad\quad + \E[W^{n}I\{\widetilde{W}^{n} \geq r\} I\{W^n > \gamma_r\}\mid Z^n_{\leq s}=z^n_{\leq s}] \nonumber \\
+&\quad \leq \gamma_{r}\P(\widetilde{W}^{n} \geq r \mid Z^n_{\leq s}=z^n_{\leq s}) +\E[W^{n}I\{W^{n}>\gamma_{r}\}\mid Z^n_{\leq s}=z^n_{\leq s}].
+\end{align}
+
+
+By \eqref{eq:wczTUI} and \eqref{eq:uizTUI}, 
+
+
+$$
+\E[\widetilde{W}^{n}I\{\widetilde{W}^{n} \geq r\}\mid Z^n_{\leq s}=z^n_{\leq s}] < \infty \quad\text{for all } n\in\N,
+$$
+
+
+and similarly with $W^{n}$ instead of $\widetilde{W}^{n}$. 
+Therefore, uniform integrability of $\big(\calL(\widetilde{W}^n \mid Z^n_{\leq s} = z^n_{\leq s}) \big)_{n\in\N}$ is equivalent to (cf.~\cite{Kallenberg-02} p.~67) 
+
+
+\begin{align*}
+\lim_{r\to\infty}\limsup_{n\to\infty}\E[\widetilde{W}^{n}I\{\widetilde{W}^n\geq r\}\mid Z^n_{\leq s}=z^n_{\leq s}]=0 
+\end{align*}
+
+
+which follows if we show that there exists $\gamma_{r}$ such that $\lim_{r \to \infty}\limsup_{n\to\infty}[\eqref{bound:23}]=0$.  
+By the uniform integrability assumption \eqref{eq:uizTUI} and the finiteness of all the terms, 
+
+
+\begin{align*}
+\lim_{r\to\infty}\limsup_{n\to\infty}\E[W^{n}I\{W^{n}>\gamma_{r}\}\mid Z^n_{\leq s}=z^n_{\leq s}]=0. 
+\end{align*}
+
+
+Therefore, it only remains to show that 
+
+
+$$
+\lim_{r \to \infty}\limsup_{n\to\infty}\gamma_{r}\P(\widetilde{W}^n \geq r \mid Z^n_{\leq s} = z^n_{\leq s})=0
+$$
+
+ 
+for some sequence $\gamma_{r}\to\infty$. By Markov's inequality,
+
+
+\begin{align*}
+\P(\widetilde{W}^n \geq r \mid Z^n_{\leq s} = z^n_{\leq s})
+&\leq \frac{ \E[\widetilde{W}^n \mid Z^n_{\leq s} = z^n_{\leq s}]}{r} \\
+&= \frac{\E[W^n \mid Z^n_{\leq s} = z^n_{\leq s}]}{r} \\
+&\to \frac{\E[W \mid Z_{\leq s} = z_{\leq s}]}{r}, 
+\end{align*}
+
+
+where the convergence in the last step follows from Lemma 4.11 in \cite{Kallenberg-02}, using \eqref{eq:wczTUI} and \eqref{eq:uizTUI}.   Letting e.g.~$\gamma_r = \sqrt{r}$, the first term in \eqref{bound:23} can therefore be made arbitrarily small by choosing $r$ sufficiently large.
+
+
+
+If $\crfun^n_t,\cvfun^n_t$ are given by \eqref{eq:ConvRisk3}, \eqref{eq:ConvUtility3} and \eqref{eq:ConvRU3}, then exists $c\in (0,\infty)$ such that 
+
+
+\begin{align*} 
+|\cvfun^n_{0}| \leq c \E[|\cvfun_{1}^n(Z^n_{1})|] \quad \text{and} \quad 
+|\cvfun^n_{t}(z)| \leq c \E[|\cvfun_{t+1}^n(Z^n_{\leq t+1})| \mid Z^n_{\leq t} = z]
+\end{align*}
+
+
+for any $z\in\supp(\calL(Z^{n}_{\leq t}))$. 
+

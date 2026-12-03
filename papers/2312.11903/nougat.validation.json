@@ -1,0 +1,168 @@
+{
+  "markdown": "out/papers/2312.11903/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 5,
+    "spurious_content": 5,
+    "wrong_text": 4,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The date line 'October 21, 2026', shown below the affiliations and above the abstract, is missing from the extraction."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The subsection heading is extracted as 'Addressing the problem' without its number '1.1'."
+        }
+      ],
+      "analysis": "The title, authors, affiliations, abstract, keywords, Introduction heading, subsection heading, body paragraph and figure caption all match the page. The one omission is the date line 'October 21, 2026', which appears between the affiliation and the abstract and is not in the extraction. The subsection number '1.1' is also dropped from 'Addressing the problem'. That is a minor numbering loss. The figure content is a graphic, so a placeholder or omission is fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The heading is missing its section number. The page shows '1.2 Related Work', but the extraction has only 'Related Work'."
+        }
+      ],
+      "analysis": "The body text, both list items, the numbers and the citations all match the page. The only discrepancy is the section heading. The page shows '1.2 Related Work', but the extraction has '### Related Work' with the section number left out. The page's own typos ('scentences', '.Examples') are reproduced as printed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [],
+      "analysis": "The extraction matches the page text word for word. This includes the page's own typo 'sensorsto'. All 16 table rows match in citation, dataset size, data type, method, system size and accuracy. The table is a float that sits at the top of the page, and the extraction places it at the end. That is an acceptable float move. The caption is kept. No missing or spurious content found.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page text: the Flow of Sequence paragraph, the two numbered concepts, all six constraint bullets, the Language Setup paragraph, the Hardware Setup paragraph and the closing Figure 2 sentence. Reading order is correct. Heading levels are plausible, and the section numbers are omitted, which is acceptable. I found no missing, spurious or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 6,
+      "status": "not_extracted",
+      "issues": []
+    },
+    {
+      "page_no": 7,
+      "issues": [],
+      "analysis": "I compared the extraction with the page text. The paragraphs, the headings \"3 Experimental evaluation\" and \"3.1 Experimental setup\", and the numbers (19 instances, 57 values, 1044 words, 835 for training) all match the page. The page's \"then it starts the system starts recording\" is reproduced as written. The figure sits at the top of the page, and the extraction places its caption at the end. Floats may move, so this is acceptable. The final sentence is cut off at \"modified\" on the page too. I found no discrepancies.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "List item 1 is truncated mid-word ('rando') and the rest of the line, 'm_state=0)', is lost."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The extraction omits the rest of the page after the truncated list item. This includes list items 2-4 (KNN Model 1, KNN Model 2, DT), section 3.2 Evaluation criteria with its bullets and paragraph, section 3.3 Experimental results, section 4 Discussion, section 4.1 Results indications, and the final paragraph."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The table with its caption appears at the end of the extraction, but on the page it is at the top, before the 'slightly based on...' paragraph. The caption is also placed after the table instead of above it."
+        }
+      ],
+      "analysis": "The extraction stops partway through the page. It has the first line of the intro paragraph and a truncated list item 1 ('rando'). The table is included, but it comes after the text, while the page shows it at the top. The table caption is also placed after the table. Everything after list item 1 is missing: list items 2-4, section 3.2 with its bullets, section 3.3, section 4, and section 4.1 with its paragraphs. The table values match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains body text that is not on this page: the end of the hyperparameter paragraph, the numbered RF/KNN/DT list, the 'Evaluation criteria' section and bullets, the 'Experimental results' section, the '4 Discussion' heading and 'Results indications' paragraphs. The page contains only the figure and its caption.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows only Figure 6, a 3x2 grid of confusion matrices, with its caption and the page number 9. The extraction ends with the correct caption. Before it, it includes a large amount of body text that is not on this page. That text covers the hyperparameter list, the evaluation criteria, the experimental results, a Table 3 reference, and the '4 Discussion' section. It looks like content from a different page, such as the text of page 8 or 10.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The first paragraph is cut off mid-word at 'This ki'. The remainder is missing: 'nd of simplicity contributed to minimizing errors... size of a data batch passed for evaluation.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Section 4.2 'Scaling up expectations' is missing, including its intro sentence and the RF, SVM, KNN, LR and DT bullets."
+        },
+        {
+          "kind": "missing_content",
+          "description": "Section 4.3 'Future work directions' is missing, including its intro line and four bullets."
+        }
+      ],
+      "analysis": "The extraction contains only the first part of the first paragraph. It ends mid-sentence at 'This ki'. The rest of that paragraph is missing. So are section 4.2 with its five bullets (RF, SVM, KNN, LR, DT) and section 4.3 with its four bullets. The page number is optional. The text that is present is accurate, but the last word is truncated.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The page's content is entirely missing: the 5 Conclusions section, the Contribution section, the Acknowledgement section, and the References list [1]-[11]."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains text not on this page: the 'proven to be efficient...' paragraph, 'Scaling up expectations' with its RF/SVM/KNN/LR/DT bullets, and 'Future work directions'. This appears to come from a different page."
+        }
+      ],
+      "analysis": "The page image shows page 11, which contains: the Conclusions section, Contribution, Acknowledgement, and References [1]-[11]. The extraction instead contains text from a different page. It covers the end of a Discussion paragraph, 'Scaling up expectations', and 'Future work directions'. None of the visible page content (Conclusions, Contribution, Acknowledgement, References) appears in the extraction. All of the extracted content is absent from the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the '5 Conclusions' section (two paragraphs plus a closing paragraph), which is not on this page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the 'Contribution' and 'Acknowledgement' sections, which are not on this page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "spurious_content",
+          "description": "References [1]–[11] are in the extraction but are not on this page. The page starts at [12].",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows only references [12]–[18] and the page number 12. The extraction also includes the Conclusions, Contribution and Acknowledgement sections and references [1]–[11]. None of that content is on this page. References [12]–[18] are present and match the page text.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "extracted": 10,
+    "not_extracted": 2
+  },
+  "judgment_counts": {
+    "clean": 3,
+    "flagged": 7,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

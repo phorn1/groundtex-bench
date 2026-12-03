@@ -1,0 +1,55 @@
+Each predictor-corrector scheme offers user-defined parameters, allowing for preemptive adjustments to modulate the frequency of \rev{LSP} bypasses (also referred to as \emph{skips}).
+The H-PC approach includes determining the number of samples generated via HHL for the Chi-squared test, alongside a critical P-value. The sample count influences the reliability of the judgement, while the P-value establishes the confidence level for rejecting (or upholding) the null hypothesis. This P-value signifies the probability of encountering a test statistic as extreme as, or more so than, what the test data yielded, presuming the null hypothesis is valid. Typically, a high P-value aligns with the null hypothesis, indicating a high likelihood of observing such statistics, whereas a low value indicates a low likelihood, suggesting rejection of the null hypothesis. Thus, users can set a predefined critical threshold, beneath which the outcomes are considered significantly divergent to warrant the null hypothesis's rejection.
+Given the null hypothesis postulates no statistical discrepancy between the sampled distribution and the expected distribution from the last known time step, rejecting it necessitates a full pressure update at the current time step.
+The mechanism for the Q-PC is straightforward, governed by a critical probability threshold. Beyond this threshold, the extent of overlap between states is deemed sufficient to forego the pressure update, with this critical probability determined by a Equation \ref{e:3} once the user sets an acceptable inner product threshold.
+
+\subsection*{Incompressible Smoothed Particle Hydrodynamics}
+
+
+ISPH is a popular particle based, Lagrangian flow solver with applications across a wide range of disciplines \cite{ellero2007incompressible,morris1996analysis}. 
+For a more complete discussion, the interested reader is referred to the many excellent reviews on the topic \cite{lind2020review,monaghan2012smoothed}. 
+In the scope of this work, it will suffice to appreciate that at each time step a collection of equations are solved that compute particle accelerations, update velocities and subsequently advance particle positions in space as outlined in Supplementary C. 
+
+
+\begin{equation}\label{e:99}
+    \nabla \cdot \left( \frac{1}{\rho} \nabla P \right)_i = \frac{1}{\Delta t} \nabla \cdot \mathbf{u}_i^* ,
+\end{equation}
+
+  
+This LSP is traditionally solved at every time step to compute the pressure correction needed to provide a divergence free velocity field. 
+The authors propose that for many flows of interest this pressure correction does not need to be evaluated at every time step and proceed to evaluate this claim using the novel PC. 
+
+Furthermore, SPH employs kernels with compact support (i.e. particles cannot influence particles that are far away). As a result, the matrix for this LSP is sparse and large. In addition, it forms a key bottleneck for classsical ISPH, making it an ideal candidate for the proposed PC strategy. 
+
+
+The Vlasov-Poisson system of equations is fundamental for describing the evolution of particles in a self-consistent field, with applications spanning plasma physics \cite{han2015stability}, astrophysics \cite{rein2007collisionless}, and nuclear dynamics \cite{reinhard1995dissipative}. In plasma physics, the Vlasov equation \cite{feix2005universal} captures the evolution of the plasma distribution function in multidimensional phase space. In the absence of strong magnetic fields, this is coupled with the Poisson equation which defines the relationship between the electrostatic potential ($\Phi$) and charge density ($q$), as shown in Equation \ref{e:5}. 
+
+
+\begin{equation} \label{e:5}
+    \nabla^2 \cdot \Phi = \frac{q}{\epsilon_o}.
+\end{equation}
+
+
+Discretisation of this Poisson equation results in another sparse LSP. 
+
+Alternatively, in reactive flow simulations the Navier-Stokes are supplemented with an equation for the reactive scalar of the form 
+
+
+\begin{equation}\label{e:6}
+\frac{\partial Y_k}{\partial t} + \nabla \cdot (\mathbf{u} Y_k) = \nabla \cdot (D_k \nabla Y_k) + R_k ,
+\end{equation}
+
+
+where $Y_k$ represents the mass fraction of the $k$-th species, with velocity $\mathbf{u}$, some diffusion coefficient $D_k$ and the reactive source term $R_k$. 
+The reactive source term for a particular species is a function of other species in the system and is generally solved as a separate system of ordinary differential equations (ODEs), prior to inclusion in the global transport equation. 
+It is possible to linearise this set of ODEs into a LSP, as demonstrated by recent attempts to solve similar systems using HHL \cite{akiba2023carleman,becerra2022quantum}. 
+
+\section*{Results and Discussion}
+
+As an initial proof of concept, we first apply our predictor-corrector to the Taylor-Green Vortex (TGV), a canonical benchmark configuration for validating computational methods in the realm of classical fluid dynamics. Following this, we simulate the 2D dam break scenario, involving a vertical column of fluid initially at rest that is released to form waves, demonstrating the intelligent adaptability to complex flow dynamics of the proposed predictor-corrector. Finally, we explore other potential applications, in the realms of plasma physics and reactive flow simulation specifically, by addressing the two-stream instability and flame-vortex interaction cases respectively.
+
+\subsection*{Taylor-Green Vortex}
+
+
+The TGV exemplifies a quintessential flow pattern consisting of a periodic array of counter-rotating vortices, with a typical flow profile depicted in Figure \ref{p:1}. Despite its apparent simplicity, this fundamental flow can offer an idealised environment to study complex fluid dynamics such as vortex stretching and the eventual transition to turbulence. 
+The following ISPH simulations consist of $32^2$ particles in two dimensions with a Reynolds number of $100$ in order to investigate any impact of skipping resolution of the Poisson equation, while still in the well understood laminar regime. 

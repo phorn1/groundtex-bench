@@ -1,0 +1,58 @@
+\caption{Time courses of the edge weight in tie-decay networks. (a) Exponential tie-decay. (b) Spline tie-decay. The vertical ticks under each plotting box represent the times of input events on the edge (i.e., $\tilde{t}_1=1, \tilde{t}_2=5$, and $\tilde{t}_3=7$). We set $\alpha=0.7$ in both (a) and (b). In (b), we set $h=2$ and $k=1$. 
+     }
+
+\subsection{A different parameterization of the spline tie-decay network}
+
+The spline tie-decay network has three parameters, $\alpha$, $h$, and $k$.
+In this section, we relate them to three parameters that intuitively characterize $\phi(t)$ in a different manner, i.e.,
+the area under the curve, $\mathcal{A}$, the mean response delay time, $\mu$, and the variance of the response delay time, $\sigma^2$. Note that $\mathcal{A}$ represents the total impact of an event on the edge weight over time.
+
+We obtain
+
+
+\begin{equation}
+\mathcal{A} = \int_0^{\infty} \phi(t) \text{d}t = \int_{0}^{h} (rt^3 + st^2) \text{d}t + \int_{h}^{\infty} ke^{-\alpha(t-h)} \text{d}t = \frac{rh^4}{4} + \frac{sh^3}{3}+ \frac{k}{\alpha}.
+\label{eq:calc_auc}
+\end{equation}
+
+
+Substitution of Eqs.~\eqref{eq:first_poly_coeff_solv} and \eqref{eq:second_poly_coeff_solv} into Eq.~\eqref{eq:calc_auc} gives
+
+
+\begin{equation}
+\mathcal{A} = \frac{\alpha h^2k}{12} + \frac{hk}{2} + \frac{k}{\alpha}.
+\label{eq:auc}
+\end{equation}
+
+Now, we impose $\mathcal{A} = 1$ as normalization, which allows us to regard $\phi(t)$ as a probability density function encoding the likelihood of the response delay time since the input event. By exploiting this interpretation, we calculate $k$, $\mu \equiv \langle \tau \rangle$, and $\langle\tau^2\rangle$ in terms of $\alpha$ and $h$,
+where $\tau$ denotes the response delay time and $\langle\cdot\rangle$ represents the expectation with respect to $\phi$. First, 
+Eq.~\eqref{eq:auc} combined with $\mathcal{A} = 1$ leads to
+
+
+\begin{equation}
+k = \frac{12\alpha}{\alpha^2 h^2 + 6\alpha h + 12}.
+\label{eq:parameter_k}
+\end{equation}
+
+
+Second, we obtain
+
+
+\begin{align}
+\mu = \int_{0}^{\infty} \tau\phi(\tau) \text{d}\tau &= \int_{0}^{h} \tau (r\tau^3 + s\tau^2) \text{d}\tau + \int_{h}^{\infty} \tau ke^{-\alpha(\tau-h)} \text{d}\tau \notag\\
+&= \frac{3\left(\alpha^3 h^3 + 7\alpha^2 h^2 + 20\alpha h + 20\right)}{5\alpha\left(\alpha^2 h^2 + 6\alpha h + 12\right)}
+\label{eq:mean}
+\end{align}
+
+
+and
+
+
+\begin{align}
+\langle\tau^2\rangle = \int_{0}^{\infty} \tau^2\phi(\tau) \text{d}\tau &= \int_{0}^{h} \tau^2(r\tau^3 + s\tau^2) \text{d}\tau + \int_{h}^{\infty} \tau^2ke^{-\alpha(\tau-h)} \text{d}\tau \notag\\
+&= \frac{2(\alpha^4 h^4 + 8\alpha^3 h^3 + 30\alpha^2 h^2 + 60\alpha h + 60)}{5\alpha^2\left(\alpha^2 h^2 + 6\alpha h + 12\right)},
+\label{eq:second_order_mean}
+\end{align}
+
+     \includegraphics[width=1\textwidth]{tie_decay_spline_compare.png}
+

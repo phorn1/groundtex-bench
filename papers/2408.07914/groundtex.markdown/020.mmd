@@ -1,0 +1,15 @@
+*remaining $d_0-d$ elements as ${\mbox{\boldmath$\beta$}} _0 = [{\mbox{\boldmath$\beta$}} _{0}^{(d)T}, \tilde{\mbox{\boldmath$\beta$}} _{0}^{(d)T}]^T$; if $d \ge d_0$, ${\mbox{\boldmath$\beta$}} _{0}^{(d)} = {\mbox{\boldmath$\beta$}} _0$ and $\tilde{\mbox{\boldmath$\beta$}} _{0}^{(d)}$ is replaced by zero. Then, for $d \le n_0-2$, the estimator is OLS and the test error is*
+
+$$\begin{aligned}R^{(d)}&= (\|\tilde{\mbox{\boldmath$\beta$}} _{0}^{(d)}\|^2 + \sigma^2)\Big(1 + \frac{d}{n_0-1-d}\Big),\end{aligned}$$
+
+*for $d\in\{n_0-1,n_0,n_0+1\}$, the test error is infinite, and for $d \ge n_0+2$, the estimator is minimum norm OLS and the test error is*
+
+$$\begin{aligned}R^{(d)} &= (\|\tilde{\mbox{\boldmath$\beta$}} _{0}^{(d)}\|^2 + \sigma^2)\Big(1 + \frac{n_0}{d-1-n_0}\Big) + \|{\mbox{\boldmath$\beta$}} _{0}^{(d)}\|^2\Big(1 - \frac{n_0}{d}\Big).\end{aligned}$$
+
+One insight that is not obvious from the form of Theorem 3.1 is that for $d > \max(n_0,d_0)$, the test error $R^{(d)}$ in (1) can be written as the sum of $\sigma^2 + \operatorname{E} \|\{{\boldsymbol{X}} ^T({\boldsymbol{X}} {\boldsymbol{X}} ^T+{\boldsymbol{Z}} {\boldsymbol{Z}} ^T)^{-1}{\boldsymbol{X}} -{\boldsymbol{I}} _{d_0}\}{\mbox{\boldmath$\beta$}} _0\|^2 + \sigma^2\operatorname{E} \operatorname{trace} \{{\boldsymbol{X}} {\boldsymbol{X}} ^T({\boldsymbol{X}} {\boldsymbol{X}} ^T+{\boldsymbol{Z}} {\boldsymbol{Z}} ^T)^{-2}\}$, the test error due to the first $d_0$ components of $\hat{{\mbox{\boldmath$\beta$}} }^{(d)}$, and $\operatorname{E} \|{\boldsymbol{Z}} ^T({\boldsymbol{X}} {\boldsymbol{X}} ^T+{\boldsymbol{Z}} {\boldsymbol{Z}} ^T)^{-1}{\boldsymbol{X}} {\mbox{\boldmath$\beta$}} _0 \|^2 + \sigma^2\operatorname{E} \operatorname{trace} \{{\boldsymbol{Z}} ({\boldsymbol{X}} {\boldsymbol{X}} ^T+{\boldsymbol{Z}} {\boldsymbol{Z}} ^T)^{-2}\}$, the test error due to the last $d-d_0$ components of $\hat{{\mbox{\boldmath$\beta$}} }^{(d)}$, respectively. See the Supplementary material for details. We do not have analytic expressions for these component terms. Nonetheless, they are important because they show that the estimated coefficients of the noise predictors contribute to the test error so these predictors need not be beneficial or even harmless.
+
+The test error under sequence II is more complicated to work with than that under sequence I because analytic expressions are not available once we augment the data with noise observations ($n > n_0$). Nonetheless, we obtain the following theorem.
+
+**Theorem 3.2**. *Suppose the training set is constructed as in sequence II. For $n <\min(n_0,d_0)$, the estimator is minimum norm OLS and the test error is*
+
+$$\begin{aligned}R_{(n)}&= \left\{\begin{array}{ll}\|{\mbox{\boldmath$\beta$}} _{0}\|^2\Big(1-\frac{n}{d_0}\Big) + \sigma^2\Big(1+\frac{n}{d_0-1-n}\Big), & n \le d_0-2 \\\infty, & n \in\{d_0-1, d_0\}\end{array} \right. .\end{aligned}$$

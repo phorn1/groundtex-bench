@@ -1,0 +1,31 @@
+where we used the choice of the step-size in Eq. (15). To proceed, we note that for any $\theta\in\mathbb{R}^K$, $\Vert\hat{V}_{\theta} - \hat{V}_{\theta^*} \Vert^2_D =(\theta-\theta^*)^{\top} \Sigma(\theta-\theta^*) \leq\Vert\theta-\theta^* \Vert^2$, since $\Sigma$ is positive definite with largest eigenvalue less than 1. Defining $s_t \triangleq\mathbb{E}[ \Vert\hat{V}_{\theta_t} - \hat{V}_{\theta^*} \Vert^2_D],$ recalling that $A = 0.5 \omega(1-\gamma)$, and using Eq. (25) in tandem with Theorem 2, we then have
+
+$$d_{t+1} \leq\begin{cases} (1-\alpha A)d_t -\alpha A s_t + c\alpha B, & t \in[\tau-1]\\ (1-\alpha A)d_t -\alpha A s_t + c\alpha^2 \tau B, & t\geq\tau, \end{cases}$$
+
+where $c$ is some universal constant. Let us define a sequence of weights as $\bar{w}_t \triangleq(1-\alpha A)^{-(t+1)}, \forall t \geq0$, and set $W_T=\sum_{t=0}^{T} \bar{w}_t.$ Using (26), we then have
+
+$$\begin{aligned} A \left( \sum_{t=0}^T \frac{\bar{w}_t s_t}{W_T} \right) &\leq\underbrace{\frac{1}{\alpha W_T} \sum_{t=0}^{T} \left(\bar{w}_t (1-\alpha A) d_t - \bar{w}_t d_{t+1} \right)}_{(*)} \\ & \hspace{3mm} \underbrace{\frac{c B}{W_T} \sum_{t=0}^{\tau-1} \bar{w}_t}_{(**)} + \underbrace{\frac{c \alpha\tau B}{W_T} \sum_{t=\tau}^{T} \bar{w}_t}_{(***)}. \end{aligned}$$
+
+We now bound each term above. For $(*)$, we use $w_t (1-\alpha A) = w_{t-1}$ to obtain a telescoping sum, yielding
+
+$$(*) \leq\frac{(1-\alpha A) \bar{w}_0 d_0}{\alpha W_T} \leq\frac{d_0}{\alpha} \left(1-\alpha A\right)^{T+1},$$
+
+where in the last step, we used $W_T \geq\bar{w}_T \geq(1-\alpha A)^{-(T+1)}.$ Next, it is easy to see that $(***) \leq c \alpha\tau B.$ Finally, we have
+
+$$(**) \leq\frac{c B}{\alpha A W_T} (1-\alpha A)^{-\tau} \leq\frac{2 c B}{\alpha A} (1-\alpha A)^{T+1}.$$
+
+Here, we used that for $\alpha$ satisfying Eq. (15), it holds that $\alpha A \tau\leq1/2.$ Thus, from Bernoulli’s inequality, we have $(1-\alpha A)^{\tau} \geq(1- \alpha A \tau) \geq1/2.$ Combining the bounds above, using $d_0 \leq B$, $A \leq1$, and setting $w_t = \bar{w}_t/W_T,$ we have
+
+$$\left(\sum_{t=0}^T w_t s_t \right) \leq\frac{3c B}{\alpha A^2} \exp\left(-\alpha A (T+1) \right) + \frac{c \alpha\tau B}{A}.$$
+
+The rest of the proof involves tuning $\alpha$ carefully as in the proof of Lemma 25 in [12]. We provide details for completeness. Let us define
+
+$$\lambda\triangleq\max\{\exp(1), A (T+1)^2/\tau\}.$$
+
+Now we consider two cases. **Case 1**: If
+
+$$\frac{\ln(\lambda)}{A (T+1)} \leq\frac{\omega(1-\gamma)}{C \tau}, \hspace{1mm} \textrm{set} \hspace{1mm} \alpha= \frac{\ln(\lambda)}{A (T+1)}.$$
+
+Here, $C$ is as in Eq. (15). **Case 2**: If
+
+$$\frac{\omega(1-\gamma)}{C \tau} < \frac{\ln(\lambda)}{A (T+1)}, \hspace{1mm} \textrm{set} \hspace{1mm} \alpha= \frac{\omega(1-\gamma)}{C \tau}.$$

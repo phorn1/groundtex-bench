@@ -1,0 +1,75 @@
+
+which is a non-homogeneous 1st order linear differential equation that can be expressed as $\dot{p}(t) = a(t) p + b(t)$, where $a(t) = -(\kappa V(t) + \varepsilon_p)$ and $b(t) = \kappa V(t)$. General solution for this linear differential equation may be written as
+
+
+\begin{equation}
+    p(t) = p_0 \exp\left(\int_{0}^{t} a(s) ds\right) + \int_{0}^{t} b(r) \exp\left(\int_{r}^{t} a(s) ds \right) dr,
+\end{equation}
+
+
+and, plugging the values of $a(t)$ and $b(t)$, we obtain:
+
+
+\begin{equation}
+    p(t) = p_0 \exp\left(-\varepsilon_p t - \kappa \int_{0}^{t} V(s) ds \right) + \kappa \exp(-\varepsilon_p t) \int_{0}^{t} V(r) \exp\left(\varepsilon_p r - \kappa \int_{r}^{t} V(s) ds \right) dr.
+\end{equation}
+
+
+Defining
+
+
+\begin{equation}\label{w(t)}
+    w(t) = p_0 \exp\left(-\kappa \int_{0}^{t} V(s) ds\right) + \kappa \int_{0}^{t} V(r) \exp\left(\varepsilon_p r - \kappa \int_{r}^{t} V(s) ds \right) dr,
+\end{equation}
+
+
+we can rewrite $p(t)$ as
+
+
+\begin{equation}
+    p(t) = \exp\left(-\varepsilon_p t\right) w(t).
+\end{equation}
+
+
+Since $p(t)$ is $T$-periodic, we have $p(0) = p(T)$ where $p(0) = p_0$ and $p(T) = \exp(-\varepsilon_p T) w(T)$. Then,
+
+
+\begin{equation*}
+    p_0 = e^{-\varepsilon_p T} w(T) \Longleftrightarrow w(T) = p_0 e^{\varepsilon_p T}.
+\end{equation*}
+
+
+Introducing the expression of $w(t)$ given by equation \eqref{w(t)} in the last equality and rearranging terms, we obtain:
+
+
+\begin{equation}
+    p_0 \left(e^{\varepsilon_p T} - \exp\left(-\kappa \int_{0}^{T} V(s) ds\right)\right) = \kappa \int_{0}^{T} V(r) \exp\left(\varepsilon_p r - \kappa \int_{r}^{T} V(s) ds \right) dr.
+\end{equation}
+
+
+We now consider two cases:
+
+
+\begin{itemize}
+    \item Consider
+    \begin{equation}
+        e^{\varepsilon_p T} - \exp\left(-\kappa \int_{0}^{T} V(s) ds\right) \neq 0.
+    \end{equation}
+    Then $p_0$ has the following expression:
+    \begin{equation}
+        p_0 = \frac{\kappa}{e^{\varepsilon_p T} - \exp\left(-\kappa \int_{0}^{T} V(s) ds\right)} \int_{0}^{T} V(r) \exp\left(\varepsilon_p r - \kappa \int_{r}^{T} V(s) ds \right) dr.
+    \end{equation}
+    This equation uniquely determines the initial value $p(0) = p_0$ that makes $p(t)$ to be $T$-periodic but there exist infinitely many possible values for $p_0$ on the periodic solution. Therefore, we have a contradiction. 
+    \item Consider now 
+    \begin{equation}
+        e^{\varepsilon_p T} - \exp\left(-\kappa \int_{0}^{T} V(s) ds\right) = 0.
+    \end{equation}
+    Therefore,
+    \begin{equation}
+        \frac{1}{T} \int_{0}^{T} V(s) ds = -\frac{\varepsilon_p}{\kappa},
+    \end{equation}
+    which provides an expression for the mean value of function $V(t)$ in the interval $[0,T]$. However, by hypothesis we are considering initial conditions in $\mathcal{U}$ and, since this domain is positively invariant, $V(t)$ is a positive function within it. Therefore, its mean value can not be negative.
+\end{itemize}
+
+
+Both cases lead to contradictions and, therefore, $p(t)$ can not be periodic. Since there is a component in solution $(V(t), S(t), D(t), p(t))$ which is not $T$-periodic, solution can not be $T$-periodic.

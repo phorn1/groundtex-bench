@@ -1,0 +1,31 @@
+$\mathbf{X}$. This leads to the following equality constraints:
+
+$$\begin{aligned}\sum_{i \notin S_{1j}} \left(\delta_{ik}-2u_{1i}u_{1k}\right) & = \sum_{i \notin S_{2j}} \left(\delta_{ik}-2u_{2i}u_{2k}\right) \\ \sum_{i \notin S_{1j}} \left(\delta_{ik}-2u_{1i}u_{1k}\right) & = \sum_{i \in S_{2j}} \left(\delta_{ik}-2u_{2i}u_{2k}\right) \\ \sum_{i \in S_{1j}} \left(\delta_{ik}-2u_{1i}u_{1k}\right) & = \sum_{i \in S_{2j}} \left(\delta_{ik}-2u_{2i}u_{2k}\right) \\ \sum_{i \in S_{1j}} \left(\delta_{ik}-2u_{1i}u_{1k}\right) & = \sum_{i \notin S_{2j}} \left(\delta_{ik}-2u_{2i}u_{2k}\right)\end{aligned}$$
+
+(Note that the summations are over $k$). These can be simplified as:
+
+$$\begin{aligned}1-2u_{1i}(c_1-c_{s1}) & = 1-2u_{2i}(c_2-c_{s2}) \ \ \ i \notin S_{1j} \ and \ i \notin S_{2j} \\ 1-2u_{1i}(c_1-c_{s1}) & = -2u_{2i}(c_2-c_{s2}) \ \ \ i \notin S_{1j} \ and \ i \in S_{2j} \\ -2u_{1i}(c_1-c_{s1}) & = -2u_{2i}(c_2-c_{s2}) \ \ \ i \in S_{1j} \ and \ i \in S_{2j} \\ -2u_{1i}(c_1-c_{s1}) & = 1-2u_{2i}(c_2-c_{s2}) \ \ \ i \in S_{1j} \ and \ i \notin S_{2j}\end{aligned}$$
+
+On rearranging the terms, we get the required result. We assume that we do not divide by 0 in any case.
+
+**Lemma 3**. *Following the notation above*,
+
+*1*. $\lvert P_2 \rvert= \lvert P_4 \rvert$,
+
+*2*. $(c_2-c_{s2})/(c_1-c_{s1}) = c_1/c_2$
+
+*3. $u_{1i}/u_{2i} = c_1/c_2$ for* $i\in P_1\cup P_3$
+
+*4*. $\sum_{i \in P_2 \cup P_4} u_{1i}/\sum_{i \in P_2 \cup P_4} u_{2i} = c_1/c_2$
+
+*Proof*. First, we use the fact that any solution to $\mathbf{u}$ must be unit norm.
+
+$$\begin{aligned} \sum_{i=1}^{n} u_{2i}^2 & = 1 \\ \end{aligned}$$
+
+Substituting the equations from lemma 2 into (3), we get
+
+$$\begin{aligned}\sum_{i \notin S_{1j} \ and \ i \notin S_{2j}} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}\right)^2 + \sum_{i \notin S_{1j} \ and \ i \in S_{2j}} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i} - \frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right)\right)^2 + \\ \sum_{i \in S_{1j} \ and \ i \in S_{2j}} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i}\right)^2 + \sum_{i \in S_{1j} \ and \ i \notin S_{2j}} \left(\frac{c_1-c_{s1}}{c_2-c_{s2}}u_{1i} + \frac{1}{2}\left(\frac{1}{c_2-c_{s2}}\right)\right)^2 & = 1 \\\end{aligned}$$
+
+On grouping the terms appropriately, we get
+
+$$\begin{aligned}\left(\frac{c_1-c_{s1}}{c_2-c_{s2}}\right)^2 \left(\sum_{P_1 \cup P_2 \cup P_3 \cup P_4} u_{1i}^2\right) + \sum_{P_2 \cup P_4}\frac{1}{4}\left(\frac{1}{c_2-c_{s2}} \right)^2 - \\ \sum_{P_2}\left(\frac{c_1-c_{s1}}{(c_2-c_{s2})^2}\right)u_{1i} + \sum_{P_4}\left(\frac{c_1-c_{s1}}{(c_2-c_{s2})^2}\right)u_{1i} & = 1\end{aligned}$$

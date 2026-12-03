@@ -1,0 +1,19 @@
+### Experiment Details 
+
+We conducted experiments on the RoboCasa dataset [ 15 ], utilizing OpenVLA for L-Sys2 and BCTransformer for S-Sys1 to learn standard seven-dimensional robot actions (six for end-effector and one for gripper command). OpenVLA, initialized with publicly available pretrained weights, was fine-tuned on the RoboCasa dataset to adapt to the target environment and tasks. In contrast, BCTransformer was trained from scratch, with the language encoder utilizing pretrained CLIP [ 22 ]. Our DP-VLA approach utilized both pre-trained and fine-tuned versions of OpenVLA for L-Sys2. For S-Sys1, BC-Transformer was trained from scratch using the latent features extracted from both versions of the L-Sys2, which served as language-conditioning signals. 
+
+**RoboCasa dataset [** **15** **]:**  the dataset consists of robot manipulation data extracted from the MuJoCo simulation environment by using a Franka Emika Panda, with a primary focus on kitchen scenarios as shown in Figure  2 . For our experiments, we used the Generated-3000 dataset provided by RoboCasa, containing 72,000 episodes automatically generated via the MimicGen [ 24 ] algorithm based on human demonstrations. The tasks we employed comprise 24 atomic tasks, including actions such as pick-and-place (PnP), open, and close, which are frequently performed in kitchen environments as described in Table  1 . 
+
+**Hyper-parameters:**  since OpenVLA can only process a single image as input, we set its observation image to the “robot0 agentview left image” type provided by RoboCasa. In contrast, BC-Transformer was configured to utilize three types of images: “robot0 agentview left image,” “robot0 agentview right image,” and “robot0 eye in hand image.” Additionally, the robot’s state information was incorporated, including “robot0 base to eef pos,” “robot0 base to eef quat,” “robot0 base pos,” “robot0 base quat,” and “robot0 gripper qpos” for BC Transformer. We utilized ResNet18 to encode each image observation, where the size of all images is 128 by 128. Latent features were extracted as 4,096-dimensional vectors and further encoded through an MLP layer. L1 and L2 loss functions were utilized during training with a batch size of 128, and all experiments were conducted a RTX 6000 Ada GPU. 
+
+**Evaluation environment:**  We followed RoboCasa’s evaluation protocol by rolling out the trained models. The evaluation focuses on testing the models in environments with unseen kitchen styles and on unseen object instances. 
+
+Figure 2:  RoboCasa simulation environment. A Franka Emika Panda robot was used for training and evaluation across diverse kitchen settings. 
+
+### Comparisons with Other Methods 
+
+To evaluate our approach by comparing it to prior methods, we assessed two key aspects in the RoboCasa simulation environment: task success rate and inference speed, both of which are crucial for practical robot control. This analysis allows us to assess the practical usefulness of our approach. 
+
+#### Task Success Rate 
+
+As an initial validation, we compared DP-VLA with prior works, such as fine-tuned OpenVLA and BC-Transformer (BC-xfmr), in terms of task success rate and inference time under the RoboCasa evaluation protocol. We trained our DP-VLA on the Generated-3000 dataset with a batch size of 128 for 350,000 iterations, using latent features from the OpenVLA-pt model (pre-trained). As shown 

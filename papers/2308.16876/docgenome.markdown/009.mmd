@@ -1,0 +1,88 @@
+\caption{\textbf{Quantitative results of different approaches on the SportsSloMo dataset.}
+    As can be seen, our proposed human-aware loss (HL) terms consistently improve all VFI models' performance. 
+    }
+
+\begin{tabular}{c|c|c|c|c}
+    \toprule
+     Method & Venue & PSNR$\uparrow$ & SSIM$\uparrow$ & IE$\downarrow$ \\
+    \midrule
+     SuperSlomo \cite{jiang2018superslomo} & CVPR 2018 & 29.77 & 0.910 & 9.14\\
+     SuperSloMo + HL & - & \textbf{30.24} & \textbf{0.917} & \textbf{8.46} \\
+    \midrule
+      AdaCoF \cite{lee2020adacof} & CVPR 2020  & 28.79 & 0.926 & 5.84\\
+      AdaCoF + HL & -  & \textbf{28.94} & 0.926 & \textbf{5.72}\\
+    \midrule
+     M2MVFI \cite{hu2022manytomany} & CVPR 2022 & 29.03 & 0.935 & 5.16\\
+     M2MVFI + HL & - & \textbf{29.29} & \textbf{0.936} & \textbf{5.07} \\
+    \midrule
+     RIFE \cite{huang2022real} & ECCV 2022 & 29.69 & 0.931 & 5.25\\
+     RIFE + HL & - & \textbf{29.87} & \textbf{0.933} & \textbf{5.16} \\
+    \midrule
+     EBME \cite{jin2023enhanced} & WACV 2023 & 30.15 & 0.941 & 4.66\\
+     EBME + HL & - & \textbf{30.48} & \textbf{0.944} & \textbf{4.40}\\
+    \midrule
+     UPR-Net \cite{jin2023unified} & CVPR 2023 & 30.25 & 0.945 & 4.56\\
+     UPR-Net + HL & - & \textbf{30.50} & 0.945 & \textbf{4.38} \\
+     \midrule
+     EMA-VFI \cite{zhang2023extracting} & CVPR 2023 & 30.70 & 0.949 & 4.28\\
+     EMA-VFI + HL & - & \textbf{30.75} & \textbf{0.952} & \textbf{4.19} \\
+    \bottomrule
+    \end{tabular}
+
+ \subsection{Enhanced Human-aware VFI}
+ Table \ref{tab:sports_quantitative} also demonstrates the effectiveness of our proposed human-aware losses. 
+ Specifically, we incorporate the proposed human segmentation and keypoint losses into each of the VFI models.
+ As can be seen, they consistently improve the performance of every single VFI method for all three evaluation metrics.
+ Specifically, in terms of PSNR, our proposed human-aware losses lead to improvement of 1.6\% and 1.1\% for SuperSloMo~\cite{jiang2018superslomo} and EBME~\cite{jin2023enhanced}, respectively.
+ In terms of IE, the improvement for these two methods are 7.4\% and 5.6\%, respectively.
+ Qualitatively, we can see from Fig.~\ref{fig:addi} and Fig.~\ref{fig:finalquali}, our proposed human-aware loss terms can improve interpolation results for the highly deformable arms of the athletes and the background under occlusions.
+
+\subsection{Ablation Study}
+
+
+In this section, we present ablation study on SuperSloMo~\cite{jiang2018superslomo} and EBME \cite{jin2023enhanced} to analyze the design choices of our proposed human-aware losses in Table~\ref{tab:ablation}.
+As can be seen, both human segmentation and keypoint detection losses can successfully improve the performance of SuperSloMo and EBME. 
+This justifies our motivation to leverage human-aware priors to improve the human-centric VFI. 
+By combining these two losses, the largest performance gain can be obtained for both methods.
+Furthermore, from Fig.~\ref{fig:addi}, we can clearly see that better interpolation results can be obtained around the elbow and hand. 
+
+\caption{\textbf{Effectiveness of different auxiliary loss terms.}}
+
+\begin{tabular}{c|c|c|c|c|c}
+    \toprule
+         \multirow{2}{*}{Model} & segmentation & keypoint & \multirow{2}{*}{PSNR$\uparrow$} & \multirow{2}{*}{SSIM$\uparrow$} & \multirow{2}{*}{IE$\downarrow$} \\
+     & loss & loss & & & \\
+     \midrule
+     \multirow{4}{*}{SuperSloMo} & \xmark & \xmark & 29.77 & 0.910 & 9.14\\
+      & \cmark & \xmark & 30.19 & 0.916 & 8.56\\ 
+     & \xmark & \cmark & 30.22 & 0.916 & 8.49\\
+     & \cmark & \cmark & \textbf{30.24} & \textbf{0.917} & \textbf{8.46} \\
+     \midrule
+     \multirow{4}{*}{EBME} & \xmark & \xmark & 30.15 & 0.941 & 4.66\\
+      & \cmark & \xmark & 30.26 & 0.942 & 4.61\\
+     & \xmark & \cmark & 30.34 & 0.943 & 4.46\\
+     & \cmark & \cmark & \textbf{30.48} & \textbf{0.944} & \textbf{4.40}\\
+    \bottomrule
+    \end{tabular}
+
+\subsection{Limitations and Discussions}
+
+
+While we have introduced human-aware loss terms to handle challenging human-centric scenarios in our proposed dataset, there still remains noteworthy limitations for future exploration.
+
+First of all, for human-centric scenes, the presence of large, complex, and highly deformable human motions and occlusion by crowds make finding correspondences of humans (\ie, optical flow) between input frames a challenging task. 
+Recent studies \cite{huang2022real, kong2022ifrnet} have demonstrated the effectiveness of knowledge distillation \cite{hinton2015distilling} to improve the intermediate optical flow estimation. 
+
+We also explored this loss to incorporate extra supervision for flow-based VFI methods (\eg, SuperSloMo~\cite{jiang2018superslomo}, EBME~\cite{jin2023enhanced}).
+Specifically, we use the optical flow results obtained from state-of-the-art model GMFlow \cite{xu2022gmflow}, which is pre-trained on the optical flow benchmarks~\cite{Dosovitskiy:2015Flownet,mayer2016a,Butler:ECCV:2012}, as the teacher network to perform flow distillation. 
+We found, however, mixed results on our SportsSloMo benchmark.
+While it indeed improves the performance for SuperSlomo~\cite{jiang2018superslomo} (PSNR: 29.77 \emph{vs.} 30.18), it hurts the performance for EBME~\cite{jin2023enhanced} (PSNR: 30.15 \emph{vs.} 29.85). 
+We also fine-tune the GMFlow model on the human flow dataset~\cite{ranjan2020learning}, consisting of synthetic human figures overlaied on top of real world images as background.
+However, we observed significant domain gap between the synthetic training images and real-world test images, which lead to poor optical flow estimation results. 
+How to improve human-centric optical flow to improve VFI is still a challenging problem.
+
+Second, we only utilize 2D cues of human bodies in our proposed loss terms to enhance VFI.
+Recently, there has been significant advance made in 3D human body reconstruction from videos, for instance, \cite{goel2023humans,ye2023slahmr,rajasegaran2023benefits,Kocabas_PARE_2021}, considering both the spatial and temporal information.
+By lifting 2D videos into the 3D space, occlusions may be better solved. 
+More advanced loss terms involving 3D human reconstruction is worth exploring. 
+We leave this as future work to explore.

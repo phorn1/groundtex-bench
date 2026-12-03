@@ -1,0 +1,16 @@
+\begin{align} \label{eq:thm4.1}
+R^{(d)} &= (\|\tilde\be_{0}^{(d)}\|^2 + \sigma^2)\Big(1 + \frac{n_0}{d-1-n_0}\Big) + \|\be_{0}^{(d)}\|^2\Big(1 - \frac{n_0}{d}\Big).\end{align}
+
+ One insight that is not obvious from the form of Theorem \ref{thrm_seq1} is that for $d > \max(n_0,d_0)$, the test error $R^{(d)}$ in (\ref{eq:thm4.1}) can be written as the sum of $ \sigma^2 + \E\|\{\XX^T(\XX\XX^T+\ZZ\ZZ^T)^{-1}\XX -\II_{d_0}\}\be_0\|^2 + \sigma^2\E\trace\{\XX\XX^T(\XX\XX^T+\ZZ\ZZ^T)^{-2}\}$, the test error due to the first $d_0$ components of $\hat{\be}^{(d)}$, and $\E\|\ZZ^T(\XX\XX^T+\ZZ\ZZ^T)^{-1}\XX \be_0 \|^2 + \sigma^2\E\trace\{\ZZ(\XX\XX^T+\ZZ\ZZ^T)^{-2}\}$, the test error due to the last $d-d_0$ components of $\hat{\be}^{(d)}$, respectively.  See the Supplementary material for details.  We do not have analytic expressions for these component terms.  Nonetheless, they are important because they show that the estimated coefficients of the noise predictors contribute to the test error so these predictors need not be beneficial or even harmless.
+
+The test error under sequence II is more complicated to work with than that under sequence I because analytic expressions are not available once we augment the data with noise observations ($n > n_0$).  Nonetheless, we obtain the following theorem.
+
+
+\begin{align*}
+R_{(n)}&= \left\{\begin{array}{ll}\|\be_{0}\|^2\Big(1-\frac{n}{d_0}\Big) + \sigma^2\Big(1+\frac{n}{d_0-1-n}\Big),  & n \le d_0-2 \\\infty, & n \in \{d_0-1, d_0\}\end{array} \right. .
+\end{align*}
+
+\begin{align*}
+R_{(n)}& = \sigma^2 + \E\|(\XX^T\bA^{11}\XX + \WW^T\bA^{21}\XX - \II_{d_0})\be_0\|^2\\
+&+ \sigma^2\E\trace\{\bA^{11}\XX\XX^T\bA^{11} + (\bA^{21})^T\WW\XX^T\bA^{11} + \bA^{11}\XX\WW^T\bA^{21} + (\bA^{21})^T\WW\WW^T\bA^{21}\}.
+\end{align*}

@@ -1,0 +1,226 @@
+{
+  "markdown": "out/papers/2410.15549/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 4,
+    "spurious_content": 3,
+    "wrong_text": 18,
+    "wrong_structure": 1,
+    "reading_order": 4,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers in the Introduction are wrong. The extraction has LLMs [24, 4, 9], VLMs [21, 14, 1], RT-2 [3], RoboFlamingo [13], OpenVLA [11], LLaRA [12], LLARVA [19], OXE [6] and DROID [5]. The page has [1,2,3], [4,5,6], [7], [8], [9], [10], [11], [12] and [13]."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Keywords:' label before the keyword line is missing. The line appears as bare text."
+        }
+      ],
+      "analysis": "The title, authors, abstract and body text match the page. The citation numbers in the Introduction do not match the page. The page cites LLMs [1,2,3], VLMs [4,5,6], RT-2 [7], RoboFlamingo [8], OpenVLA [9], LLaRA [10], LLARVA [11], OXE [12] and DROID [13]. The extraction instead has [24,4,9], [21,14,1], [3], [13], [11], [12], [19], [6] and [5]. The 'Keywords:' label is dropped, so the keyword line appears as bare text. The author footnote marker is also dropped, but that is minor. The page footer is omitted, which is acceptable.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers do not match the page. Calvin [17] and RoboCasa [18] should be [14] and [15]. RT-2 [3] should be [7]. OpenVLA [11] should be [9]. ALOHA [8] should be [17]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Dual-process Theory citations are given as [10, 7] in both places. The page shows [18, 19]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Qi et al. [22] should be [20]. The final citation [2] should be [21]."
+        }
+      ],
+      "analysis": "The text and structure match the page: paragraphs, the heading, bold and italic emphasis, and the reading order are all correct. Every citation number except BC Transformer [16] is wrong. The extraction gives Calvin [17] and RoboCasa [18], but the page shows [14] and [15]. RT-2 is [3] instead of [7], OpenVLA [11] instead of [9], and ALOHA [8] instead of [17]. Dual-process Theory is [10, 7] in both places instead of [18, 19]. Qi et al. is [22] instead of [20], and the final citation is [2] instead of [21].",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_structure",
+          "description": "The numbered list (1)-(4) is rendered as an unordered bullet list, so the numbering is lost."
+        }
+      ],
+      "analysis": "The extraction text matches the page: the opening paragraph, the Section 3 heading, the intro paragraph, the four list items and the Figure 1 caption. The page shows the list items numbered (1) to (4), but the extraction renders them as unordered bullets, which loses the numbering. The em dashes in item 2 became '--', which is minor. The figure and caption sit at the top of the page, and the extraction puts the caption at the end. That is acceptable for a float. Figure content is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers in Section 3.1 are wrong. The page has LLaVA [5], GPT-4v [4], CLIP [22], OpenVLA [9], Octo [23] and RT-2 [7]. The extraction has [14], [21], [23], [11], [20] and [3]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The OpenVLA citation in Section 4 is [11] in the extraction. The page shows [9]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The subsection heading numbers '3.1' and '3.2' are missing. The extraction has 'Large System 2 Model' and 'Small System 1 Model' without them."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The final sentence ends without its period after 'performance'."
+        }
+      ],
+      "analysis": "The text, equations and reading order match the page. The extraction keeps the page's own typo 'propsoe', which is correct. It differs in the citation numbers and in the section numbering. The page shows LLaVA [5], GPT-4v [4], CLIP [22], OpenVLA [9], Octo [23] and RT-2 [7]. The extraction gives [14], [21], [23], [11], [20] and [3]. In Section 4 the page cites OpenVLA as [9], but the extraction says [11]. The subsection headings '3.1 Large System 2 Model' and '3.2 Small System 1 Model' lose their numbers. The last sentence also lacks its final period.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers are wrong: RoboCasa is cited as [18] in two places, where the page shows [15]. CLIP is cited as [23], where the page shows [22]. MimicGen is cited as [15], where the page shows [24]."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "A stray '.' appears at the start of the extraction and is not on the page."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The headings 'Experiment Details' and 'Comparisons with Other Methods' lack their section numbers 4.1 and 4.2."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption is placed at the end of the page. On the page it sits between the Evaluation environment paragraph and section 4.2, so it comes before the 4.2 content."
+        }
+      ],
+      "analysis": "The body text matches the page except for three citation numbers. The extraction gives RoboCasa as [18] (page: [15]), CLIP as [23] (page: [22]) and MimicGen as [15] (page: [24]). There is also a stray leading '.' at the start. The section headings '4.1' and '4.2' lose their numbers, while '4.2.1' keeps its number. Figure 2's caption sits at the very end, but on the page it comes after the Evaluation environment paragraph and before section 4.2.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Table header citation for OpenVLA-ft is [11] in the extraction, but the page shows [9]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Table header citation for BC-xfmr is [18] in the extraction, but the page shows [15]."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The OXE dataset citation in the paragraph is [6] in the extraction, but the page shows [12]."
+        }
+      ],
+      "analysis": "The prose matches the page. The table values and structure also match. The table is placed at the end of the extraction instead of the top of the page. It is a float, so I treat that as acceptable. The citation numbers differ from the page. The page shows OpenVLA-ft [9], BC-xfmr [15] and OXE [12]. The extraction has [11], [18] and [6].",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Citation numbers in Table 2 header are wrong: extraction has OpenVLA-ft [11] and BC-xfmr [18], while the page shows [9] and [15]."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Table 3 is placed before Table 2 at the end of the page, but on the page Table 2 comes first (right after the opening paragraph) and Table 3 follows the list. The order of the floats is reversed."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The section heading '4.3 Ablation Study' lost its section number and is rendered as '### Ablation Study'."
+        }
+      ],
+      "analysis": "The body text, headings, list items and table values match the page. Differences: (1) Table 2's citation numbers are [11] and [18] in the extraction, but the page shows [9] and [15]. (2) The heading 'Ablation Study' drops its '4.3' number, which is minor. (3) The tables are moved to the end of the page. Table 3 comes before Table 2, but on the page Table 2 sits near the top and Table 3 below the list. Floats may move, but the swapped order is a small reading-order deviation.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "Table 4 and its caption are placed at the end of the page, after the Conclusion. On the page they sit between the 'Interestingly, DP-VLA...' paragraph and the '5 Future Work' heading. The table is moved across two sections. The caption is also placed after the table, though the page shows it above."
+        }
+      ],
+      "analysis": "The body text of the first paragraph, the Future Work section and the Conclusion matches the page word for word. The headings are correct, and the hyphenated line breaks are properly joined. The table values (0.556 in bold, 0.512) are correct. The problem is placement. On the page, Table 4 and its caption sit between the 'Interestingly...' paragraph and the '5 Future Work' heading. The extraction moves them to the very end, after the Conclusion. That skips past two full sections, which is more than a float moving to the end of its own paragraph. The caption also appears below the table in the extraction, but above it on the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction contains references not on the page: Bengio consciousness prior, Evans dual-processing, Fu Mobile ALOHA, Kahneman Thinking fast and slow, Mandlekar MimicGen, and Mandlekar offline human demonstrations. Also contains spurious 'Cited by: SS..' annotations.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "Missing references from the page: Touvron Llama [1], OpenAI GPT-4 technical report [4], and Niu LLaRVA [11].",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "Reference numbering and order differ from the page. The page numbers Llama as [1], Vicuna as [2], and so on, while the extraction numbers Flamingo as [1] and orders entries alphabetically. Authors and years are placed in a different format.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Acknowledgments' heading is missing. The acknowledgment text appears without its heading.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Reference text is garbled: missing spaces ('systems35', 'Psychol.59'), and the Vicuna entry carries 'External Links: Link' instead of the URL.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows an Acknowledgments section followed by References [1]-[14]. These are Touvron/Llama, Vicuna, Mistral, GPT-4, Visual instruction tuning, Flamingo, RT-2, Vision-language foundation models, OpenVLA, LLaRA, LLaRVA, Open X-embodiment, DROID, and CALVIN. The extraction uses a different reference list with different numbering and \"Cited by\" annotations. It includes entries that are not on the page: Bengio, Evans, Fu Mobile Aloha, Kahneman, MimicGen, and Mandlekar. It omits Llama, GPT-4, and LLaRVA. The order differs, and the entries are alphabetized. The \"Acknowledgments\" heading is also missing. The extraction looks like it was taken from a different version of the document, such as hyperlinked text, and not from the visible page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains references not on the page: LLARVA, GPT-4 technical report, and Touvron et al. Llama. The 'Cited by' backlinks and 'External Links' text are also not on the page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The page's references Mandlekar et al. (What matters), Fu et al. (Mobile aloha), Kahneman, Evans, Bengio and Mandlekar et al. (Mimicgen) are missing from the extraction.",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference numbers are wrong: the page numbers them [15]-[24], but the extraction labels RoboCasa [18], Octo [20], Qi [22] and Radford [23].",
+          "mark": "legit"
+        },
+        {
+          "kind": "wrong_text",
+          "description": "The reference text differs from the page. The Radford date is rendered as '2021-18-24 Jul'. The Octo author list differs ('Y. L. Tan' versus 'Y. Tan'). The Qi entry gives 2024 for the year, as the page does, but without its original format. The Octo entry has the wrong year placement.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page shows references [15]-[24]: Nasiriany (RoboCasa), Mandlekar (What matters), Fu (Mobile aloha), Kahneman, Evans, Qi, Bengio, Radford, Octo, Mimicgen. The extraction is a different list. It has [18] RoboCasa, [19] LLARVA, [20] Octo, [21] GPT-4, [22] Qi, [23] Radford, [24] Touvron. It also adds \"Cited by\" backlinks that are not on the page. It omits the page's [16], [17], [18] Kahneman, [19] Evans, [21] Bengio and [24] Mimicgen. It includes LLARVA, GPT-4 and Llama, which are not on the page. The numbering is wrong, and details such as page numbers and the Octo author list differ from the page.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 10,
+    "extracted": 10,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 0,
+    "flagged": 10,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

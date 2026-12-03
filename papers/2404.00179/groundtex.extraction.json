@@ -1,0 +1,2145 @@
+{
+  "source_pdf": "groundtex.pdf",
+  "pages": [
+    {
+      "page_no": 1,
+      "blocks": [
+        {
+          "label": "title",
+          "bbox": [
+            65.6,
+            92.9,
+            551.1,
+            129.1
+          ],
+          "content": [
+            "Multi-Region Transfer Learning for Segmentation of Crop Field Boundaries in Satellite Images with Limited Labels"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            172.2,
+            139.8,
+            439.3,
+            156.6
+          ],
+          "content": [
+            "Hannah Kerner",
+            {
+              "label": "superscript",
+              "bbox": [
+                255.1,
+                140.0,
+                259.4,
+                151.2
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            ", Saketh Sundar",
+            {
+              "label": "superscript",
+              "bbox": [
+                341.8,
+                140.0,
+                346.0,
+                151.2
+              ],
+              "content": [
+                "2"
+              ]
+            },
+            ", Manthan Satish",
+            {
+              "label": "superscript",
+              "bbox": [
+                435.1,
+                140.0,
+                439.3,
+                151.2
+              ],
+              "content": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            111.4,
+            158.3,
+            500.6,
+            172.6
+          ],
+          "content": [
+            {
+              "label": "superscript",
+              "bbox": [
+                111.4,
+                158.3,
+                115.3,
+                168.2
+              ],
+              "content": [
+                "1"
+              ]
+            },
+            "School of Computing and Augmented Intelligence, Arizona State University, Tempe, AZ"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            201.7,
+            169.2,
+            410.3,
+            183.6
+          ],
+          "content": [
+            {
+              "label": "superscript",
+              "bbox": [
+                201.7,
+                169.2,
+                205.7,
+                179.1
+              ],
+              "content": [
+                "2"
+              ]
+            },
+            "River Hill High School, Clarksville, MD, 21029"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            64.0,
+            232.5,
+            285.6,
+            494.3
+          ],
+          "content": [
+            "The goal of field boundary delineation is to predict the polygonal boundaries and interiors of individual crop fields in overhead remotely sensed images (e.g., from satellites or drones). Automatic delineation of field boundaries is a necessary task for many real-world use cases in agriculture, such as estimating cultivated area in a region or predicting end-of-season yield in a field. Field boundary delineation can be framed as an instance segmentation problem, but presents unique research challenges compared to traditional computer vision datasets used for instance segmentation. The practical applicability of previous work is also limited by the assumption that a sufficiently-large labeled dataset is available where field boundary delineation models will be applied, which is not the reality for most regions (especially under-resourced regions such as Sub-Saharan Africa). We present an approach for segmentation of crop field boundaries in satellite images in regions lacking labeled data that uses multi-region transfer learning to adapt model weights for the target region. We show that our approach outperforms existing methods and that multi-region transfer learning substantially boosts performance for multiple model architectures. Our implementation and datasets are publicly available to enable use of the approach by end-users and serve as a benchmark for future work."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            141.2,
+            505.2,
+            205.3,
+            522.0
+          ],
+          "level": "section",
+          "content": [
+            "Introduction"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            521.2,
+            295.8,
+            677.8
+          ],
+          "content": [
+            "The goal of field boundary delineation is to predict the polygonal boundaries and constituent areas of individual crop fields in overhead remotely sensed images (e.g., from satellites or drones). This can be categorized as a sub-problem within the more general task of instance segmentation in computer vision in which the goal is to detect and delineate the extent of individual occurrences of objects of interest in an image. Field boundary delineation is an interesting task for studying segmentation in an applied scenario. It is a relevant task for many real-world use cases including estimation of cultivated area, guiding sampling strategies for ground-based surveys (Bush and House 1993; Cotter et al. 2010), and field-scale estimates of quantities such as crop yield,"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            681.9,
+            289.4,
+            704.6
+          ],
+          "content": [
+            "Copyright © 2023, Association for the Advancement of Artificial Intelligence (www.aaai.org). All rights reserved."
+          ]
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            319.5,
+            216.0,
+            558.0,
+            340.8
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            319.5,
+            350.5,
+            561.3,
+            441.3
+          ],
+          "content": [
+            "Figure 1: Comparison between instance segmentation of crop fields in satellite remote sensing images (top) and example image from COCO dataset (bottom). In the top row, ",
+            {
+              "label": "formula",
+              "bbox": [
+                380.3,
+                387.7,
+                387.9,
+                397.5
+              ],
+              "text": "t0",
+              "latex": "$t_0$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                395.8,
+                387.7,
+                403.4,
+                397.5
+              ],
+              "text": "t1",
+              "latex": "$t_1$"
+            },
+            ", and ",
+            {
+              "label": "formula",
+              "bbox": [
+                432.1,
+                387.7,
+                440.6,
+                397.5
+              ],
+              "text": "tn",
+              "latex": "$t_n$"
+            },
+            " represent satellite images acquired at different dates during the year. Top image shows field boundary instances in transparent white and bottom image shows object instance (person) in transparent yellow."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            460.1,
+            561.3,
+            518.1
+          ],
+          "content": [
+            "sowing date, or nutrient deficiency (Sadeh et al. 2019). Thus there is high potential for adoption of effective solutions by end-users and real world impact in global agriculture and food security (Nakalembe and Kerner 2022)."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            515.4,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "In addition, field boundary delineation presents several unique challenges and opportunities that are not present in the instance segmentation tasks and datasets commonly studied in computer vision (Figure 1). These challenges can stimulate novel research investigations on foundational and applied topics. One important difference is that the temporal dimension is important for identifying field instances, but most prior work on segmentation does not consider time series of images. Field boundaries are sometimes only clear when inspecting how an image changes over time (e.g., the cycle of a growing season), thus the temporal dimension is an important component of the input. Satellite time series are also different from video datasets since objects are positionally static in satellite images (Garnot and Landrieu 2021). While image datasets include only the red, green, and blue color channels, remote sensing im"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 2,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            52.7,
+            295.8,
+            143.6
+          ],
+          "content": [
+            "age datasets typically provide four (red, green, blue, and near-infrared) or more spectral channels that capture near-infrared, shortwave infrared, thermal, radar, or other wavelengths in the electromagnetic spectrum. These channels can be equally or more important as the visible channels for segmentation. In remote sensing image datasets, labels are often noisy, sparsely distributed geographically, and images only partially labeled."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            141.2,
+            295.8,
+            319.7
+          ],
+          "content": [
+            "Another important difference is that field boundary delineation typically aims to detect just one class of interest: crop fields. The number and density of field instances present in each image is high compared to traditional image datasets and the size of instances in the image is small (e.g., see Figure 1). There is high variance within this single class in the spatial, spectral, and temporal dimensions due to the variety of crops types grown, field shapes, field sizes, farming practices, and climate and weather patterns observed globally. At the same time, there is low inter-class variance between crop fields and other objects in the non-crop regions of remote sensing images such as forest stands or land parcels. Distribution shift is an omnipresent challenge due to the substantial differences in how crop fields may appear between different regions, climates, and seasons."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            317.4,
+            295.8,
+            452.0
+          ],
+          "content": [
+            "There are also some unique opportunities presented by remote sensing datasets. Unlabeled data that is known to include the class of interest are relatively easy to acquire compared to traditional computer vision datasets. Since the geographic regions supporting crop cultivation are generally known, datasets of images containing crop fields but lacking instance labels are straightforward to construct for a specific region and time period of interest. This presents an opportunity for developing new methods using semi-supervised, self-supervised, or unsupervised approaches for segmentation using remote sensing images."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            449.7,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "Most recent studies on field boundary delineation have proposed modified architectures for semantic (rather than instance) segmentation such as U-Nets, which are followed by post-processing steps to isolate individual field instances (Wang, Waldner, and Lobell 2022; Aung et al. 2020; Waldner and Diakogiannis 2020; Persello et al. 2019). Instance segmentation methods like Mask R-CNN have also been adapted (Meyer, Lemarchand, and Sidiropoulos 2020). However, the practical applicability of most previous work is limited by the assumption that a sufficiently-large labeled dataset is available where field boundary delineation models will be implemented, which is not the reality for most regions (especially under-resourced regions such as Sub-Saharan Africa) (Nakalembe and Kerner 2022). In this study, we present an approach for segmentation of crop field boundaries in satellite images in regions lacking labeled data that uses multi-region transfer learning to adapt model weights for the target region. We additionally provide open datasets and code to stimulate future work on research challenges motivated by the task of field boundary delineation which have been under-studied thus far in segmentation research."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            404.8,
+            50.5,
+            472.7,
+            67.3
+          ],
+          "level": "section",
+          "content": [
+            "Related work"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            66.1,
+            561.3,
+            398.0
+          ],
+          "content": [
+            "Field boundary delineation can be framed as an instance segmentation task in which the goal is to detect and delineate each instance of a crop field that is present in one or more satellite images. Many solutions proposed for this task use traditional unsupervised segmentation algorithms that involve detection of edges or contours and followed by grouping operations (e.g., Yan and Roy (2014); North, Pairman, and Belliss (2018); Thomas et al. (2020); Estes et al. (2021)). For example, Yan and Roy (2014) used the variational region-based geometric active contour (VRGAC) algorithm (Chan and Vese 2001) to detect candidate field instances in a crop probability map that were further refined using a series of grouping and filtering operations. One limitation of this method is that it requires a crop probability map, which can be difficult to obtain particularly in label-limited regions like Sub-Saharan Africa. Estes et al. (2021) used a multi-step segmentation algorithm to segment candidate field instances in a satellite image, merge the candidate fields with the binary crop classification result from the same satellite image, and refine the polygons by removing holes and smoothing boundaries. While this class of methods has advantages of being transparent, interpretable, and mostly unsupervised, limitations include inconsistent performance across the diverse appearances of crop fields found globally and that some require additional data sources (e.g., a crop probability or classification map) that do not exist and can be difficult to obtain for many regions."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            394.9,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "More recent studies have proposed deep learning solutions with the goal of learning more robust spatial and temporal features for segmenting field instances compared to traditional approaches. While many solutions have been proposed for semantic, instance, and panoptic segmentation in the computer vision literature, there are several key differences between traditional computer vision datasets used in these studies and the agricultural satellite datasets used for field boundary segmentation, as discussed in Introduction and in Garnot and Landrieu (2021). Prior studies have sought to fill these gaps with specialized architectures or augmentations to existing methods that improve performance on field boundary segmentation in satellite images. Persello et al. (2019) used a fully-convolutional network based on SegNet (Badrinarayanan, Kendall, and Cipolla 2017) to detect field contours which were refined in a series of grouping operations. Aung et al. (2020) proposed a spatio-temporal U-net to learn temporal patterns useful for detecting individual field instances from satellite images acquired at multiple times of the year; we used this architecture as the starting point for our proposed method. Garnot and Landrieu (2021) proposed a panoptic segmentation approach that introduced convolutional temporal attention for segmenting field instances in a long sequence of satellite images (38-61 timesteps), which enabled the model to learn richer temporal features than could be learned from only one"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 3,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            52.7,
+            295.8,
+            209.3
+          ],
+          "content": [
+            "or a few timesteps. Garnot and Landrieu (2021) also detected instances directly rather than performing semantic segmentation followed by additional steps to extract individual instances. Meyer, Lemarchand, and Sidiropoulos (2020) also detected instances directly but unlike Garnot and Landrieu (2021) did not use multi-temporal images; they modified Mask R-CNN to detect a larger number and larger range of sizes of candidate objects in the region proposal stage. Waldner and Diakogiannis (2020) proposed a multi-task learning solution that improved semantic segmentation performance by simultaneously predicting three related outputs—the extent of fields, field boundaries, and distance to the closest boundary."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            206.7,
+            295.8,
+            407.1
+          ],
+          "content": [
+            "Most prior approaches assume that a sufficiently-large labeled dataset is available for training a model for field boundary segmentation in a region of interest, but this is rarely a reality as discussed in the introduction. To address the limitation of limited labeled data in some regions, Wang, Waldner, and Lobell (2022) proposed to use transfer learning to pre-train a model on a large dataset from one region and fine-tune it using partial labels from a label-limited region with weak supervision. Wang, Waldner, and Lobell (2022) is the most similar to our study, but there key differences in our proposed solution. Our solution employs multi-region transfer learning wherein no labels are available for the target (test) region, makes use of coarser-resolution images that are freely available but in which field boundaries are more difficult to detect, and does not assume that a binary crop mask is available for masking out non-crop pixels prior to segmentation."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            151.1,
+            415.1,
+            195.4,
+            431.9
+          ],
+          "level": "section",
+          "content": [
+            "Methods"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            433.0,
+            195.4,
+            448.4
+          ],
+          "level": "subsection",
+          "content": [
+            "Multi-region transfer learning"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            449.7,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "In most transfer learning approaches, a model is pre-trained using a large dataset that may or may not be directly related to the target task (such as ImageNet (Yosinski et al. 2014)). The model is then fine-tuned by freezing the shallow layers and further training the deeper layers of the network using a smaller labeled dataset from the target task which is drawn from the same distribution as the target or test dataset. We will refer to these datasets as ",
+            {
+              "label": "formula",
+              "bbox": [
+                163.7,
+                541.1,
+                175.8,
+                551.4
+              ],
+              "text": "Dp",
+              "latex": "$\\mathcal{D}_p$"
+            },
+            " (the pre-training dataset), ",
+            {
+              "label": "formula",
+              "bbox": [
+                54.0,
+                552.1,
+                65.8,
+                562.4
+              ],
+              "text": "Df",
+              "latex": "$\\mathcal{D}_f$"
+            },
+            " (the fine-tuning dataset), and ",
+            {
+              "label": "formula",
+              "bbox": [
+                200.7,
+                552.1,
+                211.7,
+                562.4
+              ],
+              "text": "Dt",
+              "latex": "$\\mathcal{D}_t$"
+            },
+            " (the target or test dataset). A common challenge in real-world scenarios is that there are not sufficient labeled samples available for constructing both a fine-tuning dataset and a test dataset, since few or no labels may be available for the target task. For field boundary delineation and other tasks using remote sensing or geospatial data, there are commonly geographic and socioeconomic stratifications in label availability—for example, large labeled datasets tend to be available for high-income countries, medium-sized datasets in medium income countries, and small or no labeled datasets available in low-income countries. This means that some countries are not able to benefit from machine learning and satellite technologies that"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "picture",
+          "bbox": [
+            319.5,
+            54.0,
+            558.0,
+            284.9
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            319.5,
+            294.6,
+            561.3,
+            330.6
+          ],
+          "content": [
+            "Figure 2: Illustration of multi-region transfer learning approach. Model architecture adapted from (Aung et al. 2020)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            351.1,
+            561.3,
+            518.7
+          ],
+          "content": [
+            "could help with agricultural monitoring and mitigating food security, among other things. We aim to propose a solution for this label-limited scenario using an approach we term multi-region transfer learning (Figure 2). In multi-region transfer learning, we pre-train a model using a large labeled dataset available from one region (",
+            {
+              "label": "formula",
+              "bbox": [
+                354.0,
+                420.7,
+                366.1,
+                431.0
+              ],
+              "text": "Dp",
+              "latex": "$\\mathcal{D}_p$"
+            },
+            "), then fine-tune the model using a smaller dataset available from another region (",
+            {
+              "label": "formula",
+              "bbox": [
+                486.4,
+                431.6,
+                498.2,
+                441.9
+              ],
+              "text": "Df",
+              "latex": "$\\mathcal{D}_f$"
+            },
+            "). Finally, the model is evaluated using a small dataset of labels available for the target region (",
+            {
+              "label": "formula",
+              "bbox": [
+                434.9,
+                453.5,
+                445.8,
+                463.8
+              ],
+              "text": "Dt",
+              "latex": "$\\mathcal{D}_t$"
+            },
+            "). The fine-tuning dataset ",
+            {
+              "label": "formula",
+              "bbox": [
+                319.5,
+                464.5,
+                331.3,
+                474.8
+              ],
+              "text": "Df",
+              "latex": "$\\mathcal{D}_f$"
+            },
+            " should share some similarities in object appearance with both the pre-training and target datasets (e.g., similar agricultural practices or growing seasons), and thus can be thought of as a “bridge” between the very different pre-training and target datasets."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            527.6,
+            409.6,
+            543.0
+          ],
+          "level": "subsection",
+          "content": [
+            "Model architecture"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            545.9,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "Multi-region transfer learning can be implemented using any model architecture. We used the Spatio-Temporal U-net (ST-U-net) architecture proposed by Aung et al. (2020) as the starting point for this study. This consists of an encoder-decoder architecture with an additional ",
+            {
+              "label": "formula",
+              "bbox": [
+                381.3,
+                604.5,
+                404.0,
+                613.9
+              ],
+              "text": "1×1",
+              "latex": "$1\\times1$"
+            },
+            " convolution layer following the input layer to reduce the dimension of the multi-timestep and/or multi-spectral input (",
+            {
+              "label": "formula",
+              "bbox": [
+                449.1,
+                625.5,
+                526.9,
+                637.0
+              ],
+              "text": "X∈RN×N×M×T",
+              "latex": "$\\bm{X} \\in\\mathbb{R}^{N\\times N\\times M\\times T}$"
+            },
+            " where ",
+            {
+              "label": "formula",
+              "bbox": [
+                319.5,
+                638.6,
+                350.4,
+                648.0
+              ],
+              "text": "N×N",
+              "latex": "$N\\times N$"
+            },
+            " is the image size in pixels, ",
+            {
+              "label": "formula",
+              "bbox": [
+                480.2,
+                639.2,
+                489.9,
+                648.0
+              ],
+              "text": "M",
+              "latex": "$M$"
+            },
+            " is the number bands, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                368.6,
+                650.1,
+                374.5,
+                659.0
+              ],
+              "text": "T",
+              "latex": "$T$"
+            },
+            " is the number of timesteps) to three bands to match the input dimension of common backbone architectures (",
+            {
+              "label": "formula",
+              "bbox": [
+                372.6,
+                670.5,
+                432.7,
+                682.0
+              ],
+              "text": "X∈RN×N×3",
+              "latex": "$\\bm{X} \\in\\mathbb{R}^{N\\times N\\times3}$"
+            },
+            "). We used a ResNet-50 backbone while Aung et al. (2020) used a ResNet-34. The model is trained to predict two outputs: a field border"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 4,
+      "blocks": [
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            52.7,
+            295.8,
+            121.6
+          ],
+          "content": [
+            "mask and interior mask. In the border mask, the pixels on the borders of field instances make up the positive class while in the interior mask, the pixels inside the boundaries of the field instances make up the positive class. In both masks, non-field pixels are in the negative class."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            141.1,
+            127.8,
+            205.4,
+            144.6
+          ],
+          "level": "section",
+          "content": [
+            "Experiments"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            143.9,
+            95.2,
+            159.3
+          ],
+          "level": "subsection",
+          "content": [
+            "Datasets"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            158.8,
+            295.8,
+            260.6
+          ],
+          "content": [
+            "We constructed field boundary datasets for three different geographic regions corresponding to the pre-training (",
+            {
+              "label": "formula",
+              "bbox": [
+                100.4,
+                184.5,
+                112.5,
+                194.8
+              ],
+              "text": "Dp",
+              "latex": "$\\mathcal{D}_p$"
+            },
+            "), fine-tuning (",
+            {
+              "label": "formula",
+              "bbox": [
+                186.9,
+                184.5,
+                198.7,
+                194.8
+              ],
+              "text": "Df",
+              "latex": "$\\mathcal{D}_f$"
+            },
+            "), and target (",
+            {
+              "label": "formula",
+              "bbox": [
+                277.2,
+                184.5,
+                288.1,
+                194.8
+              ],
+              "text": "Dt",
+              "latex": "$\\mathcal{D}_t$"
+            },
+            ") datasets described in Methods. Field boundaries from France, South Africa, and Kenya constitute ",
+            {
+              "label": "formula",
+              "bbox": [
+                256.4,
+                206.4,
+                268.5,
+                216.7
+              ],
+              "text": "Dp",
+              "latex": "$\\mathcal{D}_p$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                276.6,
+                206.4,
+                288.5,
+                216.7
+              ],
+              "text": "Df",
+              "latex": "$\\mathcal{D}_f$"
+            },
+            ", and ",
+            {
+              "label": "formula",
+              "bbox": [
+                74.3,
+                217.4,
+                85.2,
+                227.7
+              ],
+              "text": "Dt",
+              "latex": "$\\mathcal{D}_t$"
+            },
+            " respectively. We chose these regions based on the size and quality of publicly-available field boundary datasets as well as their geographic and socio-economic distribution."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            263.4,
+            120.8,
+            277.5
+          ],
+          "level": "subsubsection",
+          "content": [
+            "Instance labels"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            263.4,
+            295.8,
+            409.0
+          ],
+          "content": [
+            "We constructed the France dataset from the Registre Parcellaire Graphique, which provides geo-referenced field boundaries for all of France and its territories on an annual basis under an Open License (France Services and Payment Agency (ASP) 2019). This dataset contains nearly 10 million field instances in each year and is available from years 2010 to present. We used only the 2019 dataset and sub-sampled the full dataset to include only the field instances in a dense agricultural region with an area of 17,557 km",
+            {
+              "label": "formula",
+              "bbox": [
+                99.8,
+                375.7,
+                103.8,
+                381.9
+              ],
+              "text": "2",
+              "latex": "$^2$"
+            },
+            " in western France (bounding box coordinates in EPSG:4326 are: ",
+            {
+              "label": "formula",
+              "bbox": [
+                172.0,
+                387.7,
+                248.4,
+                398.0
+              ],
+              "text": "xmin=−0.8900",
+              "latex": "$x_{min}=-0.8900$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                54.0,
+                388.2,
+                292.5,
+                408.0
+              ],
+              "text": "xmax=0.7673",
+              "latex": "$x_{max}=0.7673$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                87.8,
+                399.2,
+                153.9,
+                409.0
+              ],
+              "text": "ymin=46.0972",
+              "latex": "$y_{min}=46.0972$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                160.0,
+                399.2,
+                227.2,
+                409.0
+              ],
+              "text": "ymax=47.3300",
+              "latex": "$y_{max}=47.3300$"
+            },
+            ")."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            405.8,
+            295.8,
+            551.5
+          ],
+          "content": [
+            "For the South Africa dataset, we used the geo-referenced field boundary labels available from Radiant Earth MLHub (Planet, Radiant Earth Foundation, Western Cape Department of Agriculture, and German Aerospace Center (DLR) 2021). This dataset contains field boundaries in the Western Cape region provided by the Western Cape Ministry of Agriculture under a CC BY-NC-SA 4.0 license. The labels were created by manually annotating polygons on aerial images acquired in 2016. A total of 4,151 field labels are provided in the training set. The labels span an area of ",
+            {
+              "label": "formula",
+              "bbox": [
+                220.3,
+                519.7,
+                235.3,
+                528.6
+              ],
+              "text": "543",
+              "latex": "$543$"
+            },
+            " km",
+            {
+              "label": "formula",
+              "bbox": [
+                251.1,
+                518.2,
+                255.1,
+                524.4
+              ],
+              "text": "2",
+              "latex": "$^2$"
+            },
+            " (bounding box coordinates in EPSG:4326 are ",
+            {
+              "label": "formula",
+              "bbox": [
+                222.8,
+                530.7,
+                289.7,
+                540.5
+              ],
+              "text": "xmin=20.5231",
+              "latex": "$x_{min}=20.5231$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                54.0,
+                541.7,
+                122.0,
+                551.4
+              ],
+              "text": "xmax=20.7896",
+              "latex": "$x_{max}=20.7896$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                128.1,
+                541.1,
+                202.0,
+                551.4
+              ],
+              "text": "ymin=−34.2004",
+              "latex": "$y_{min}=-34.2004$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                208.1,
+                541.1,
+                283.1,
+                551.4
+              ],
+              "text": "ymax=−34.0009",
+              "latex": "$y_{max}=-34.0009$"
+            },
+            ")."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            548.3,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "For the Kenya dataset, we used a dataset of geo-referenced field boundary labels provided by PlantVillage available on Radiant Earth MLHub under a CC-BY-SA-4.0 license (PlantVillage 2019). These labels were collected during a field survey in 2019; data collectors manually annotated the field boundary labels while they were physically visiting each field using a mobile app in which they could also view their current location on a satellite basemap. The dataset contains 319 total field instances. The labels span an area of ",
+            {
+              "label": "formula",
+              "bbox": [
+                66.3,
+                662.2,
+                81.2,
+                671.1
+              ],
+              "text": "242",
+              "latex": "$242$"
+            },
+            " km",
+            {
+              "label": "formula",
+              "bbox": [
+                99.0,
+                660.7,
+                103.0,
+                666.9
+              ],
+              "text": "2",
+              "latex": "$^2$"
+            },
+            " (bounding box coordinates in EPSG:4326 are ",
+            {
+              "label": "formula",
+              "bbox": [
+                71.5,
+                673.2,
+                141.2,
+                682.9
+              ],
+              "text": "xmin=34.1644",
+              "latex": "$x_{min}=34.1644$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                148.1,
+                673.2,
+                218.9,
+                682.9
+              ],
+              "text": "xmax=34.3209",
+              "latex": "$x_{max}=34.3209$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                225.8,
+                673.2,
+                289.7,
+                682.9
+              ],
+              "text": "ymin=0.4676",
+              "latex": "$y_{min}=0.4676$"
+            },
+            ", ",
+            {
+              "label": "formula",
+              "bbox": [
+                54.0,
+                684.1,
+                120.1,
+                693.9
+              ],
+              "text": "ymax=0.5933",
+              "latex": "$y_{max}=0.5933$"
+            },
+            "). Unlike the France and South Africa datasets, in which all field instances are labeled in the"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            52.7,
+            561.3,
+            88.8
+          ],
+          "content": [
+            "region covered by the dataset, the field labels in the Kenya dataset are sparsely distributed across the region. We used the Kenya dataset as a test dataset only."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            97.1,
+            378.1,
+            111.3
+          ],
+          "level": "subsubsection",
+          "content": [
+            "Satellite data"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            97.1,
+            561.3,
+            407.1
+          ],
+          "content": [
+            "The field boundary labels described in the previous section are polygons defined by geographic coordinates (latitude, longitude). To create label and input data pairs for machine learning models, one must create a dataset of satellite images covering those geographic coordinates. These image examples can be extracted from a variety of available satellite data sources. We chose to use the Sentinel-2 and PlanetScope image datasets provided by the European Space Agency (ESA) and private company Planet, Inc. respectively. Sentinel-2 data are freely available to the public while PlanetScope data must be obtained through a paid license. Sentinel-2 acquires images with ground resolution of 10 to 60 meters per pixel (i.e., each pixel represents an area between ",
+            {
+              "label": "formula",
+              "bbox": [
+                420.5,
+                254.3,
+                453.4,
+                263.7
+              ],
+              "text": "10×10",
+              "latex": "$10\\times10$"
+            },
+            " m",
+            {
+              "label": "formula",
+              "bbox": [
+                465.6,
+                253.3,
+                469.6,
+                259.5
+              ],
+              "text": "2",
+              "latex": "$^2$"
+            },
+            " and ",
+            {
+              "label": "formula",
+              "bbox": [
+                494.0,
+                254.3,
+                526.9,
+                263.7
+              ],
+              "text": "60×60",
+              "latex": "$60\\times60$"
+            },
+            " m",
+            {
+              "label": "formula",
+              "bbox": [
+                539.1,
+                253.3,
+                543.1,
+                259.5
+              ],
+              "text": "2",
+              "latex": "$^2$"
+            },
+            " on the ground) with a 5-day revisit time (i.e., each location is nominally imaged every 5 days at the equator and more frequently at the poles). Sentinel-2 provides multispectral images with 13 bands spanning visible, near-infrared, and shortwave infrared wavelengths; in this study we only used the visible bands since these have the highest resolution of 10 m/pixel. PlanetScope images have approximately 3.7 m/pixel ground resolution and a daily revisit time. We used the PSScene4Band Analytic Surface Reflectance product which provides 4-band multispectral images with red, green, blue, and near-infrared channels. We used the 3 visible bands to construct the input images."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            405.8,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "We used the Google Earth Engine python API (Gorelick et al. 2017) to pre-process both satellite datasets into image examples with a shape and format amenable to machine learning pipelines. We used the Planet Orders API to deliver the relevant images to Google Earth Engine; the entire Sentinel-2 data archive is already hosted on Google Earth Engine. For each dataset, we created three “seasonal composite” images: the seasonal composite contains the median value in each pixel across all images available for a given date range. We used the date ranges January 1 to March 31, April 1 to June 30, and July 1 to September 30 (the year was chosen to be the same year as the label dataset year). It is important when creating satellite datasets to use satellite images with acquisition dates consistent with the label acqusition date because land cover and land use are not static in time—the exact boundary of a field may be different from year to year, or a location may contain a field in one year but another class (e.g., forest) in another year. For example, the France field labels are valid for 2019, so we used satellite images acquired during 2019. This pre-processing resulted in three seasonal composites that were generally cloud-free and showed broad changes in vegetation between each season (see Figure 3). Finally, we tiled the large-area composites into ",
+            {
+              "label": "formula",
+              "bbox": [
+                341.0,
+                683.6,
+                384.8,
+                693.0
+              ],
+              "text": "224×224",
+              "latex": "$224\\times224$"
+            },
+            "-pixel images and exported them from Google Earth Engine as TFRecords."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 5,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            54.0,
+            54.0,
+            292.5,
+            159.0
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            54.0,
+            168.7,
+            295.8,
+            204.8
+          ],
+          "content": [
+            "Figure 3: Example images and ground-truth masks from Sentinel-2 and PlanetScope images from France dataset."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            221.3,
+            295.8,
+            323.1
+          ],
+          "content": [
+            "We partitioned the Sentinel-2 and PlanetScope datasets for each region into training, validation, and test sets using a random sample of 80%, 10%, and 10% of the total images respectively. Table 1 summarizes the number of images in each partition and the average number of field instances per image for the France, South Africa, and Kenya datasets. These datasets are publicly accessible at (Zenodo link redacted for double-blind review)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            329.5,
+            143.6,
+            345.0
+          ],
+          "level": "subsection",
+          "content": [
+            "Evaluation metrics"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            345.6,
+            295.8,
+            425.4
+          ],
+          "content": [
+            "We selected four metrics for evaluating model performance on the test set for each region. These metrics were chosen to evaluate segmentation performance as well as the usefulness of the results to the down-stream user, based on how field boundary segmentation results would be used in a practical application. We describe these metrics below."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            429.3,
+            295.8,
+            498.2
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                54.0,
+                429.3,
+                236.6,
+                443.4
+              ],
+              "level": "paragraph",
+              "content": [
+                "Pixel-wise F1 score and overall accuracy"
+              ]
+            },
+            " The pixel-wise F1 score and overall accuracy provide a measure of how well the exact locations of the predicted field boundaries and interiors match the ground-truth masks. We computed these metrics for both the boundary and interior mask predictions."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            502.0,
+            295.8,
+            603.8
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                54.0,
+                502.0,
+                181.7,
+                516.2
+              ],
+              "level": "paragraph",
+              "content": [
+                "Mean intersection over union"
+              ]
+            },
+            " Intersection over union (IoU) is a commonly used metric for evaluating segmentation performance. The IoU averaged over all images in the test set describes how well the shapes predicted in the predicted segmentation masks overlap with the ground-truth masks. We refer to this as the mean IoU (we note this is different from how mIoU is often defined as the mean IoU score across all classes), which we compute as follows:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            98.6,
+            612.4,
+            292.5,
+            642.8
+          ],
+          "latex": "$$mIoU = \\frac{1}{N}\\sum_i^N\\frac{TP_i}{TP_i + FP_i + FN_i}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            646.9,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "where ",
+            {
+              "label": "formula",
+              "bbox": [
+                82.4,
+                651.2,
+                90.4,
+                660.1
+              ],
+              "text": "N",
+              "latex": "$N$"
+            },
+            " is the number of examples in the test set, TP",
+            {
+              "label": "formula",
+              "bbox": [
+                289.2,
+                654.8,
+                292.0,
+                661.0
+              ],
+              "text": "i",
+              "latex": "$_i$"
+            },
+            " is the number of true positive pixels in test example ",
+            {
+              "label": "formula",
+              "bbox": [
+                286.3,
+                662.2,
+                289.7,
+                671.1
+              ],
+              "text": "i",
+              "latex": "$i$"
+            },
+            ", FP",
+            {
+              "label": "formula",
+              "bbox": [
+                67.3,
+                676.7,
+                70.1,
+                682.9
+              ],
+              "text": "i",
+              "latex": "$_i$"
+            },
+            " is the number of false positive pixels, and FN",
+            {
+              "label": "formula",
+              "bbox": [
+                278.5,
+                676.7,
+                281.3,
+                682.9
+              ],
+              "text": "i",
+              "latex": "$_i$"
+            },
+            " is the number of false negative pixels. We computed mIoU for both the boundary and interior masks by comparing"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            52.7,
+            558.0,
+            77.8
+          ],
+          "content": [
+            "the predicted masks with the ground-truth mask pixel-wise."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            86.1,
+            561.3,
+            516.7
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                319.5,
+                86.1,
+                410.3,
+                100.3
+              ],
+              "level": "paragraph",
+              "content": [
+                "Precision at 0.95 IoU"
+              ]
+            },
+            " In downstream use cases of field boundary delineation models, a very close match of the predicted field instance to the ground-truth field instance is very important. A typical end-user may want to use satellite measurements available within the predicted field boundary to estimate the planting date, harvesting date, expected yield, nutrient deficiency, or another characteristic of the crop growing in the field (e.g., Sadeh et al. (2019)). Another common use case is to quantify the distribution of the number of fields and field sizes present in a region, perhaps over time to track consolidation or fragmentation of farming operations (Estes et al. 2021). For these use cases, only very accurate matches are acceptable. This can be expressed in terms of IoU. An IoU score over 0.5 may be considered good for generic objects in typical computer vision datasets, but to end-users of field boundary delineation models, an IoU of 0.7 is just as bad as 0.4. Thus, average precision (AP), which averages the precision at a range of IoU thresholds, is not an ideal metric for comparing the utility of multiple field boundary delineation models for end-users. Precision at only a very high IoU threshold, for example 0.95, would provide a more useful measure of model utility for end-users. For this reason, we chose to report the precision at 0.95 threshold on IoU (",
+            {
+              "label": "formula",
+              "bbox": [
+                478.9,
+                364.4,
+                520.0,
+                374.2
+              ],
+              "text": "PIoU≥0.95",
+              "latex": "$P_{IoU\\geq0.95}$"
+            },
+            ") for the experiments in this study. To compute precision of detection of individual field instances, each field instance in the masks need to be compared to the ground-truth instances individually. This requires converting the semantic segmentation masks into instance segmentation masks. We used the Rasterio python library to convert the predicted and ground-truth interior masks to a set of polygons, where each polygon corresponds to a closed shape in the mask and has a unique instance id. Using the rasterize() function in Rasterio, we then converted the polygon shapes back to a mask with the pixel value written for each instance corresponding to the instance id. The ",
+            {
+              "label": "formula",
+              "bbox": [
+                354.4,
+                506.9,
+                395.5,
+                516.6
+              ],
+              "text": "PIoU≥0.95",
+              "latex": "$P_{IoU\\geq0.95}$"
+            },
+            " was then computed as:"
+          ]
+        },
+        {
+          "label": "formula",
+          "bbox": [
+            375.4,
+            528.1,
+            558.0,
+            551.5
+          ],
+          "latex": "$$P_{IoU\\geq0.95} = \\frac{TP_{0.95}}{TP_{0.95} + FP_{0.95}}$$"
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            559.3,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "In the Kenya dataset, image examples are only partially labeled. For each image, we have a no-label mask which indicates the pixels for which a label is not available. The no-label mask has the same dimension as the label mask but its values are 1 if there is a valid label and 0 if there is no label for each pixel. For the boundary/border mask, this means that the positive labels are the field borders and the negative labels are the field interiors; all other pixels have no label and are masked out in the metrics computation using the no-label mask. For the interior mask, the positive labels are the field interiors, the negative labels are the field borders, and all other pixels have no label and are masked out."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 6,
+      "blocks": [
+        {
+          "label": "table",
+          "bbox": [
+            107.4,
+            50.8,
+            504.6,
+            111.6
+          ],
+          "latex": "\\begin{tabular}{|l|cccc|cccc|}\n\\hline\nDataset & \\multicolumn{4}{c|}{Sentinel-2} & \\multicolumn{4}{c|}{PlanetScope} \\\\\n & train & val & test & avg. fields/img & train & val & test & avg. fields/img \\\\\n\\hline\\hline\nFrance & 4000 & 500 & 500 & 51.87 & 56880 & 7110 & 7110 & 4.56\\\\\nSouth Africa & 143 & 18 & 18 & 41 & 9196 & 250 & 250 & 2.77 \\\\\nKenya & -- & -- & 18 & 18.82 & -- & -- & 48 & 6.65 \\\\\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th>Dataset</th><th colspan=\"4\">Sentinel-2</th><th colspan=\"4\">PlanetScope</th></tr><tr><th></th><th>train</th><th>val</th><th>test</th><th>avg. fields/img</th><th>train</th><th>val</th><th>test</th><th>avg. fields/img</th></tr><tr><td>France</td><td>4000</td><td>500</td><td>500</td><td>51.87</td><td>56880</td><td>7110</td><td>7110</td><td>4.56</td></tr><tr><td>South Africa</td><td>143</td><td>18</td><td>18</td><td>41</td><td>9196</td><td>250</td><td>250</td><td>2.77</td></tr><tr><td>Kenya</td><td>–</td><td>–</td><td>18</td><td>18.82</td><td>–</td><td>–</td><td>48</td><td>6.65</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            54.0,
+            124.1,
+            561.3,
+            149.2
+          ],
+          "content": [
+            "Table 1: Number of images and average number of field instances per image in the Sentinel-2 and PlanetScope versions of each dataset."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            164.0,
+            160.9,
+            179.5
+          ],
+          "level": "subsection",
+          "content": [
+            "Experimental protocol"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            179.2,
+            295.8,
+            302.9
+          ],
+          "content": [
+            "We conducted experiments to evaluate model performance on each of the France, South Africa, and Kenya test sets under multiple transfer learning scenarios. For each transfer learning experiment, we evaluated the Spatio-temporal U-net (ST-U-net) described in Methods as well as a spatial-only U-net, which uses only the July-September composite image as input (i.e., no temporal dimension). In all experiments, the validation set was used for evaluating performance during training and hyperparameter tuning. We describe the experiments for each dataset below."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            305.9,
+            295.8,
+            440.5
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                54.0,
+                305.9,
+                83.0,
+                320.0
+              ],
+              "level": "paragraph",
+              "content": [
+                "France"
+              ]
+            },
+            " We conducted two experiments for the France test set. In the first experiment, we trained a model using the France Sentinel-2 training set and evaluated it using the France Sentinel-2 test set. In the second experiment, we trained a model using the France Sentinel-2 training set, fine-tuned using the France PlanetScope dataset, and evaluated using the France PlanetScope test set. The goal of this experiment was to evaluate the effectiveness of model transfer to a different spatial resolution for the same region. For both experiments, we evaluated multiple backbone architectures to evaluate the sensitivity of the results to the choice of backbone."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            443.5,
+            295.8,
+            633.0
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                54.0,
+                443.5,
+                109.1,
+                457.6
+              ],
+              "level": "paragraph",
+              "content": [
+                "South Africa"
+              ]
+            },
+            " We conducted three experiments for the South Africa test set. To evaluate our proposed cross-region and cross-sensor approach, we pre-trained a model on the France Sentinel-2 training set, fine-tuned it using the South Africa PlanetScope training set, and evaluated it using the South Africa PlanetScope test set. To evaluate the performance gained by fine-tuning, we also evaluated the South Africa PlanetScope test set performance without the fine-tuning from the previous experiment. Finally, we evaluated the performance gained by pre-training with the France Sentinel-2 training set by conducting an experiment in which the model was trained and evaluated with the South Africa PlanetScope data. We used only the ResNet-50 backbone for these and the Kenya experiments since it had comparable performance to ResNet-101 in the France experiments but required significantly less time to train."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            636.0,
+            295.8,
+            704.9
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                54.0,
+                636.0,
+                81.4,
+                650.1
+              ],
+              "level": "paragraph",
+              "content": [
+                "Kenya"
+              ]
+            },
+            " The Kenya dataset contains only a test set, thus we did not conduct any experiments involving training using Kenya data. We conducted three experiments for the Kenya test set. To evaluate the baseline performance without multi-region transfer learning, we trained a model on the France Sentinel-2 train-"
+          ],
+          "cut_after": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            165.1,
+            561.3,
+            255.9
+          ],
+          "content": [
+            "ing set and evaluated its performance on both the Kenya Sentinel-2 and PlanetScope test sets without any fine-tuning. To evaluate the performance of our proposed multi-region, cross-sensor transfer learning approach, we pre-trained a model on the France Sentinel-2 training set, fine-tuned using the South Africa PlanetScope training set, and evaluated using the Kenya PlanetScope test set."
+          ],
+          "cut_before": true
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            260.7,
+            561.3,
+            461.1
+          ],
+          "content": [
+            {
+              "label": "section_header",
+              "bbox": [
+                319.5,
+                260.7,
+                359.3,
+                274.8
+              ],
+              "level": "paragraph",
+              "content": [
+                "Baselines"
+              ]
+            },
+            " For the experiments that did not use transfer learning (labeled “no fine-tune” in Table 2), we included the method from Aung et al. (2020) as a baseline comparison. The models used in Aung et al. (2020) have the same architecture as ours, except Aung et al. (2020) used a ResNet-34 backbone. For the France dataset, we also evaluated shallower and deeper ResNet backbones (ResNet-18 and ResNet-101). We also evaluated an unsupervised method from as a non-learning baseline for the test sets in all three regions. We implemented the best-performing method from Watkins and Van Niekerk (2019) which delineates field boundaries using a combination of Canny edge detection and watershed segmentation method followed by a rule-set to discard uncultivated areas and reduce noise. This method produces a segmentation mask for the field boundary (border) and does not produce an interior mask as in the other methods."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            420.1,
+            469.4,
+            457.4,
+            486.2
+          ],
+          "level": "section",
+          "content": [
+            "Results"
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            319.5,
+            487.5,
+            414.5,
+            502.9
+          ],
+          "level": "subsection",
+          "content": [
+            "Quantitative results"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            504.5,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "Table 2 summarizes the results from the experiments described in Experiments. Across all experiments in each location, ST-U-net models performed better than a U-net model with the same backbone in all metrics. Inputting images from three different times in the ST-U-net instead of one in the standard U-net significantly improved performance. The performance of models improved as the number of layers in the ResNet backbone increased for all datasets, but deeper models also required significantly more training time than shallower models. Across all experiments, performance was substantially higher for the interior prediction task compared to the border prediction task. The unsupervised Canny + watershed method (Watkins and Van Niekerk 2019) had the lowest performance for all experiments. The effect of fine-tuning is demonstrated in the South Africa and Kenya experiments. Models pre-trained with the France (Sentinel-2) training set and fine-tuned with"
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 7,
+      "blocks": [
+        {
+          "label": "picture",
+          "bbox": [
+            54.0,
+            54.0,
+            292.5,
+            248.4
+          ]
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            54.0,
+            263.0,
+            295.8,
+            299.1
+          ],
+          "content": [
+            "Figure 4: Qualitative field boundary segmentation results for example test images in selected experiments from Table 2."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            320.7,
+            295.8,
+            477.3
+          ],
+          "content": [
+            "the South Africa (PlanetScope) training set performed significantly better across all metrics compared to experiments without fine-tuning. Fine-tuning the model with examples from South Africa improved F1 score by 9% and 16% for the border and interior predictions respectively, accuracy by 6% and 13%, mIoU by 17% and 5%, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                137.6,
+                390.8,
+                178.7,
+                400.5
+              ],
+              "text": "PIoU≥0.95",
+              "latex": "$P_{IoU\\geq0.95}$"
+            },
+            " by 18% and 22% on the Kenya test set for the ST-U-net with ResNet-50 backbone. When the fine-tuning and test dataset were both from South Africa, fine-tuning improved F1 score by 18% and 30% for border and interior predictions respectively, accuracy by 18% and 26%, mIoU by 14% and 19%, and ",
+            {
+              "label": "formula",
+              "bbox": [
+                118.8,
+                456.5,
+                159.9,
+                466.3
+              ],
+              "text": "PIoU≥0.95",
+              "latex": "$P_{IoU\\geq0.95}$"
+            },
+            " by 17% and 29% for the ST-U-net with ResNet-50 backbone."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            491.8,
+            142.0,
+            507.2
+          ],
+          "level": "subsection",
+          "content": [
+            "Qualitative results"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            515.4,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "Figure 4 shows example qualitative results from selected experiments for each dataset. Consistent with the quantitative results, these examples show that the ST-U-net results more closely match the ground-truth masks in both the border and interior predictions. The ST-U-net appears to more accurately predict fully-closed field boundaries, as disconnected boundary lines can be seen more frequently in the standard U-net predictions which has the most negative effect on the ",
+            {
+              "label": "formula",
+              "bbox": [
+                250.9,
+                607.4,
+                292.0,
+                617.2
+              ],
+              "text": "PIoU≥0.95",
+              "latex": "$P_{IoU\\geq0.95}$"
+            },
+            " metric. The Kenya example illustrates the partially-labeled images in that dataset. Though only some fields in the center of the image are labeled, both models predict many more fields that can also be seen in the input images. The performance of the border prediction task is substantially lower for the Kenya dataset compared to the France and South Africa datasets for both models."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            412.1,
+            50.5,
+            465.4,
+            67.3
+          ],
+          "level": "section",
+          "content": [
+            "Discussion"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            68.5,
+            561.3,
+            290.8
+          ],
+          "content": [
+            "The experimental results summarized in Results show that multi-region transfer learning and multi-temporal image input sequences can significantly improve field boundary segmentation performance, particularly when the goal is to make predictions for a region lacking labeled datasets for training. In this study we incorporated temporal information by stacking images from three time periods in the input and reducing the dimension in the first layer of the ST-U-net. It is possible that these results could be further improved by using other recent models that more explicitly model the temporal patterns in the time series, such as Garnot and Landrieu (2021). In addition, differences in growing seasons between the regions used for multi-region transfer learning could negatively impact performance of our approach. Future studies may improve performance by considering the different growing seasons of crops in the regions captured in the datasets, for example by defining the input time periods by growth stage instead of specific months as in Kerner et al. (2022)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            288.3,
+            561.3,
+            401.0
+          ],
+          "content": [
+            "Even though all labels in the Kenya dataset were used for evaluating test set performance, the dataset is still very small (48 images for the PlanetScope dataset; see Table 1). It is not feasible or sustainable for future efforts to address this limited labeled data challenge by creating new labeled datasets alone; since abundant unlabeled data can be obtained from remote sensing data sources, future work could instead investigate methods for evaluating performance of models for segmentation and other tasks using unlabeled data."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            398.5,
+            561.3,
+            566.0
+          ],
+          "content": [
+            "Agriculture in Kenya is predominantly smallholder farming where fields are typically smaller than 5 hectares (Nakalembe and Kerner 2022), thus the size of field instances is substantially smaller in the Kenya dataset compared France and South Africa. The high 3 m/pixel resolution of commercial PlanetScope images is necessary for resolving these small field sizes for segmentation, while the coarser 10 m/pixel resolution of freely-available Sentinel-2 images is sufficient for France and South Africa. An important benefit of our multi-region transfer learning approach for end-users is that we make efficient use of commercial data by leveraging free data for pre-training, which is the majority of the total data used, and use paid data only for fine-tuning and/or inference."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            410.8,
+            574.1,
+            466.7,
+            590.9
+          ],
+          "level": "section",
+          "content": [
+            "Conclusion"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            592.1,
+            561.3,
+            704.9
+          ],
+          "content": [
+            "We introduced an approach for segmentation of crop field boundaries in satellite images in regions lacking labeled data that uses multi-region transfer learning to adapt model weights for the target region. Using three datasets from three countries (France, South Africa, and Kenya), we showed that multi-region transfer learning substantially boosts performance for multiple model architectures. Our implementation is available on Github: https://github.com/kerner-lab/transfer-field-delineation."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 8,
+      "blocks": [
+        {
+          "label": "table",
+          "bbox": [
+            52.3,
+            118.1,
+            571.1,
+            544.8
+          ],
+          "latex": "\\begin{tabular}{|ll|cccc|cccc|}\n\\hline\n& & \\multicolumn{4}{c|}{Border} & \\multicolumn{4}{c|}{Interior} \\\\\n & & F1 & acc & mIoU & $P_{IoU\\geq0.95}$ & F1 & acc & mIoU & $P_{IoU\\geq0.95}$ \\\\\n\\hline\\hline\n\\multirow{16}{*}{\\rotatebox[origin=c]{90}{France}} & France (S2) $\\rightarrow$ France (S2) (no finetune) &  &  &  &  &  &  &  &  \\\\\n& \\hspace{2mm} ST-U-net (Resnet-18)  & $0.56 \\pm 0.02$ & $0.72 \\pm 0.01$ & $0.71 \\pm 0.01$ & $0.42 \\pm 0.01$ & $0.71 \\pm 0.01$ & $0.73 \\pm 0.02$ & $0.80 \\pm 0.01$ & $0.72 \\pm 0.02$ \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-50)  & $0.71 \\pm 0.01$ & $0.87 \\pm 0.01$ & $0.81 \\pm 0.01$ & $0.59 \\pm 0.02$ & $\\bm{0.88 \\pm 0.01}$ & $\\bm{0.89 \\pm 0.01}$ & $\\bm{0.93 \\pm 0.01}$ & $0.87 \\pm 0.01$ \\\\ \n& \\hspace{2mm} ST-U-net (Resnet-101) & $\\bm{0.75 \\pm 0.01}$ & $\\bm{0.90 \\pm 0.02}$ & $\\bm{0.83 \\pm 0.01}$ & $\\bm{0.66 \\pm 0.01}$ & $\\bm{0.89 \\pm 0.01}$ & $\\bm{0.91 \\pm 0.01}$ & $\\bm{0.95 \\pm 0.01}$ & $\\bm{0.91 \\pm 0.02}$ \\\\  \n& \\hspace{2mm} ST-U-net (ResNet-34)$^1$ & $0.56 \\pm 0.02$ & $0.78 \\pm 0.01$ & $0.75 \\pm 0.01$ & $0.48 \\pm 0.01$ & $0.81 \\pm 0.01$ & $0.82 \\pm 0.01$ & $0.86 \\pm 0.01$ & $0.78 \\pm 0.01$ \\\\\n& \\hspace{2mm} U-net (Resnet-18) & $0.51 \\pm 0.01$ & $0.66 \\pm 0.01$ & $0.64 \\pm 0.01$ & $0.23 \\pm 0.02$ & $0.66 \\pm 0.02$ & $0.67 \\pm 0.02$ & $0.70 \\pm 0.01$ & $0.51 \\pm 0.01$ \\\\ \n& \\hspace{2mm} U-net (ResNet-50) & $0.69 \\pm 0.01$ & $0.83 \\pm 0.02$ & $0.76 \\pm 0.01$ & $0.47 \\pm 0.01$ & $0.82 \\pm 0.01$ & $0.83 \\pm 0.01$ & $0.87 \\pm 0.01$ & $0.78 \\pm 0.01$\\\\ \n& \\hspace{2mm} U-net (Resnet-101) & $0.72 \\pm 0.01$ & $\\bm{0.88 \\pm 0.01}$ & $0.80 \\pm 0.01$ & $0.54 \\pm 0.01$ & $0.85 \\pm 0.02$ & $0.88 \\pm 0.01$ & $0.89 \\pm 0.01$ & $0.82 \\pm 0.01$ \\\\ \n\n& France (S2) $\\rightarrow$ France (PS) (PS finetune) &  &  &  &  &  &  &  &  \\\\ \n& \\hspace{2mm} ST-U-net (Resnet-18) & $0.50 \\pm 0.03$ & $0.63 \\pm 0.02$ & $0.59 \\pm 0.01$ & $0.16 \\pm 0.01$ & $0.67 \\pm 0.02$ & $0.67 \\pm 0.01$ & $0.68 \\pm 0.01$  & $0.35 \\pm 0.02$\\\\ \n& \\hspace{2mm} ST-U-net (ResNet-50) & $0.69 \\pm 0.01$ & $0.81 \\pm 0.01$ & $0.72 \\pm 0.01$ & $0.42 \\pm 0.01$ & $0.82 \\pm 0.01$ & $0.85 \\pm 0.02$ & $0.83 \\pm 0.01$  & $0.69 \\pm 0.02$\\\\ \n& \\hspace{2mm} ST-U-net (Resnet-101) & $\\bm{0.73 \\pm 0.01}$ & $0.85 \\pm 0.01$ & $0.77 \\pm 0.01$ & $0.44 \\pm 0.01$ & $0.85 \\pm 0.01$ & $0.88 \\pm 0.01$ & $0.85 \\pm 0.01$ & $0.73 \\pm 0.01$\\\\ \n& \\hspace{2mm} U-net (Resnet-18) & $0.46 \\pm 0.02$ & $0.58 \\pm 0.01$ & $0.58 \\pm 0.02$ & $0.15 \\pm 0.02$ & $0.63 \\pm 0.02$ & $0.65 \\pm 0.01$ & $0.64 \\pm 0.01$  & $0.47 \\pm 0.02$\\\\ \n& \\hspace{2mm} U-net (ResNet-50) & $0.66 \\pm 0.01$ & $0.78 \\pm 0.01$ & $0.69 \\pm 0.02$ & $0.37 \\pm 0.02$ & $0.74 \\pm 0.02$ & $0.77 \\pm 0.02$ & $0.79 \\pm 0.01$  & $0.68 \\pm 0.01$\\\\ \n& \\hspace{2mm} U-net (Resnet-101) & $0.70 \\pm 0.01$ & $0.82 \\pm 0.02$ & $0.71 \\pm 0.01$ & $0.42 \\pm 0.01$ & $0.76 \\pm 0.01$ & $0.81 \\pm 0.01$ & $0.81 \\pm 0.01$  & $0.72 \\pm 0.02$\\\\ \n\n& France S2 (Canny + watershed$^2$) & $0.24$ & $0.04$ & $0.13$ & $0.00$ & --- & --- & --- & --- \\\\ \n\n\\hline \\hline\n\n\\multirow{12}{*}{\\rotatebox[origin=c]{90}{South Africa (SA)}} & SA (PS) $\\rightarrow$ SA (PS) (no finetune) &  &  &  &  &  &  &  &  \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-50) & $\\bm{0.74 \\pm 0.02}$  & $\\bm{0.87 \\pm 0.02}$ & $\\bm{0.79 \\pm 0.01}$ & $\\bm{0.57 \\pm 0.01}$ & $\\bm{0.86 \\pm 0.01}$ & $\\bm{0.92 \\pm 0.01}$ & $\\bm{0.91 \\pm 0.01}$ & $\\bm{0.86 \\pm 0.01}$ \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-34)$^1$ & $0.68 \\pm 0.02$  & $0.81 \\pm 0.01$ & $0.75 \\pm 0.01$ & $0.52 \\pm 0.02$ & $0.83 \\pm 0.02$ & $0.87 \\pm 0.02$ & $\\bm{0.89 \\pm 0.01}$ & $0.83 \\pm 0.01$\\\\ \n& \\hspace{2mm} U-net (ResNet-50) & $0.72 \\pm 0.01$ & $\\bm{0.84 \\pm 0.01}$ & $0.75 \\pm 0.02$ & $0.51 \\pm 0.01$ & $\\bm{0.84 \\pm 0.01}$ & $0.87 \\pm 0.02$ & $\\bm{0.89 \\pm 0.01}$ & $0.83 \\pm 0.02$\\\\ \n\n& France (S2) $\\rightarrow$ SA (PS) (no finetune) &  &  &  &  &  &  &  &   \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-50) & $0.52 \\pm 0.01$ & $0.65 \\pm 0.01$ & $0.65 \\pm 0.01$ & $0.38 \\pm 0.02$ & $0.55 \\pm 0.01$ & $0.58 \\pm 0.01$ & $0.67 \\pm 0.01$ & $0.54 \\pm 0.01$ \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-34)$^1$ & $0.44 \\pm 0.01$ & $0.54 \\pm 0.01$ & $0.56 \\pm 0.01$ & $0.32 \\pm 0.01$ & $0.48 \\pm 0.01$ & $0.51 \\pm 0.01$ & $0.62 \\pm 0.01$ & $0.50 \\pm 0.02$\\\\\n& \\hspace{2mm} U-net (ResNet-50) & $0.48 \\pm 0.01$ & $0.57 \\pm 0.02$ & $0.58 \\pm 0.02$ & $0.29 \\pm 0.01$ & $0.52 \\pm 0.01$ & $0.53 \\pm 0.01$ & $0.63 \\pm 0.01$ & $0.52 \\pm 0.02$\\\\ \n\n& France (S2) $\\rightarrow$ SA (PS) (SA finetune) &  &  &  &  &  &  &  &  \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-50) & $\\bm{0.71 \\pm 0.01}$ & $0.82 \\pm 0.01$ & $\\bm{0.79 \\pm 0.01}$ & $\\bm{0.57 \\pm 0.01}$ & $\\bm{0.85 \\pm 0.02}$ & $0.84 \\pm 0.02$ & $\\bm{0.89 \\pm 0.01}$ & $\\bm{0.84 \\pm 0.01}$\\\\ \n& \\hspace{2mm} U-net (ResNet-50) & $0.65 \\pm 0.02$ & $0.77 \\pm 0.01$  & $0.67 \\pm 0.01$ & $0.29 \\pm 0.01$ & $0.76 \\pm 0.02$ & $0.77 \\pm 0.02$ & $0.83 \\pm 0.01$ & $0.74 \\pm 0.02$ \\\\ \n\n& SA PS (Canny + watershed$^2$) & $0.24$ & $0.03$ & $0.12$ & $0.00$ & --- & --- & --- & --- \\\\ \n\n\\hline \\hline\n\n\\multirow{12}{*}{\\rotatebox[origin=c]{90}{Kenya}} & France (S2) $\\rightarrow$ Kenya (S2) (no fine-tune) &  &  &  &  &  &  &  & \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-50) & $0.18 \\pm 0.01$ & $0.27 \\pm 0.01$ & $0.36 \\pm 0.02$ & $0.08 \\pm 0.02$ & $0.32 \\pm 0.01$ & $0.43 \\pm 0.02$ & $0.45 \\pm 0.01$ & $0.14 \\pm 0.02$ \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-34)$^1$ & $0.13 \\pm 0.01$ & $0.21 \\pm 0.01$ & $0.31 \\pm 0.01$ & $0.04 \\pm 0.01$ & $0.26 \\pm 0.02$ & $0.35 \\pm 0.01$ & $0.41 \\pm 0.01$ & $0.11 \\pm 0.02$ \\\\\n& \\hspace{2mm} U-net (ResNet-50) & $0.18 \\pm 0.01$ & $0.24 \\pm 0.01$ & $0.32 \\pm 0.02$ & $0.02 \\pm 0.02$ & $0.28 \\pm 0.01$ & $0.38 \\pm 0.01$ & $0.41 \\pm 0.01$ & $0.11 \\pm 0.02$ \\\\ \n\n& France (S2) $\\rightarrow$ Kenya (PS) (no fine-tune) &  &  &  &  &  &  &  &  \\\\ \n& \\hspace{2mm} ST-U-net (ResNet-50) & $0.29 \\pm 0.02$ & $0.39 \\pm 0.02$ & $0.42 \\pm 0.02$ & $0.11 \\pm 0.02$ & $0.37 \\pm 0.02$ & $0.48 \\pm 0.02$ & $0.59 \\pm 0.01$ & $0.29 \\pm 0.01$\\\\ \n& \\hspace{2mm} ST-U-net (ResNet-34)$^1$ & $0.26 \\pm 0.01$ & $0.37 \\pm 0.02$ & $0.35 \\pm 0.02$  & $0.07 \\pm 0.02$ & $0.34 \\pm 0.02$ & $0.43 \\pm 0.01$ & $0.54 \\pm 0.02$ & $0.25 \\pm 0.02$ \\\\\n& \\hspace{2mm} U-net (ResNet-50) & $0.27 \\pm 0.02$ & $0.36 \\pm 0.02$ & $0.37 \\pm 0.01$ & $0.08 \\pm 0.01$ & $0.34 \\pm 0.02$ & $0.45 \\pm 0.02$ & $0.57 \\pm 0.01$ & $0.26 \\pm 0.01$ \\\\  \n\n% & SA (PS) $\\rightarrow$ Kenya (PS) (no fine-tune) &  &  &  &  &  &  &  &  \\\\ \n% & \\hspace{2mm} ST-U-net (ResNet-50) & $0.42 \\pm 0.01$ & $0.49 \\pm 0.02$ & $0.62 \\pm 0.02$ & $0.34 \\pm 0.02$ & $0.59 \\pm 0.01$ & $0.64 \\pm 0.01$ & $0.67 \\pm 0.01$ & $0.54 \\pm 0.01$ \\\\ \n% % & \\hspace{2mm} ST-U-net (ResNet-34) \\citep{aung2020farm} & SS & SS & SS & SS & SS & SS & SS & SS \\\\\n% & \\hspace{2mm} U-net (ResNet-50)  & $0.36 \\pm 0.01$ & $0.47 \\pm 0.01$ & $0.59 \\pm 0.01$ & $0.29 \\pm 0.01$ & $0.55 \\pm 0.01$ & $0.60 \\pm 0.02$ & $0.65 \\pm 0.01$ & $0.50 \\pm 0.01$ \\\\ \n\n\\rowcolor{gray!30}& France (S2) $\\rightarrow$ Kenya (PS) (SA fine-tune) &  &  &  &  &  &  &  &  \\\\ \n\\rowcolor{gray!30}& \\hspace{2mm} ST-U-net (ResNet-50) & $\\bm{0.37 \\pm 0.01}$ & $\\bm{0.45 \\pm 0.01}$ & $\\bm{0.58 \\pm 0.01}$ & $\\bm{0.30 \\pm 0.01}$ & $\\bm{0.53 \\pm 0.02}$ & $\\bm{0.61 \\pm 0.02}$ & $\\bm{0.64 \\pm 0.01}$ & $\\bm{0.51 \\pm 0.02}$ \\\\ \n\\rowcolor{gray!30}& \\hspace{2mm} U-net (ResNet-50) & $0.33 \\pm 0.01$ & $\\bm{0.43 \\pm 0.02}$ & $0.55 \\pm 0.01$ & $0.25 \\pm 0.01$ & $\\bm{0.52 \\pm 0.01}$ & $\\bm{0.58 \\pm 0.01}$ & $\\bm{0.63 \\pm 0.01}$ & $0.47 \\pm 0.01$ \\\\ \n\n& Kenya PS (Canny + watershed$^2$) & $0.25$ & $0.04$ & $0.13$ & $0.00$ & ---- & --- & --- & --- \\\\ \n\n\\hline\n\\end{tabular}",
+          "html": "<table><tr><th></th><th></th><th colspan=\"4\">Border</th><th colspan=\"4\">Interior</th></tr><tr><th></th><th></th><th>F1</th><th>acc</th><th>mIoU</th><th>$P_{IoU\\geq0.95}$</th><th>F1</th><th>acc</th><th>mIoU</th><th>$P_{IoU\\geq0.95}$</th></tr><tr><td rowspan=\"16\">France</td><td>France (S2) $\\rightarrow$ France (S2) (no finetune)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ST-U-net (Resnet-18)</td><td>$0.56\\pm0.02$</td><td>$0.72\\pm0.01$</td><td>$0.71\\pm0.01$</td><td>$0.42\\pm0.01$</td><td>$0.71\\pm0.01$</td><td>$0.73\\pm0.02$</td><td>$0.80\\pm0.01$</td><td>$0.72\\pm0.02$</td></tr><tr><td>ST-U-net (ResNet-50)</td><td>$0.71\\pm0.01$</td><td>$0.87\\pm0.01$</td><td>$0.81\\pm0.01$</td><td>$0.59\\pm0.02$</td><td>$\\bm{0.88 \\pm0.01}$</td><td>$\\bm{0.89 \\pm0.01}$</td><td>$\\bm{0.93 \\pm0.01}$</td><td>$0.87\\pm0.01$</td></tr><tr><td>ST-U-net (Resnet-101)</td><td>$\\bm{0.75 \\pm0.01}$</td><td>$\\bm{0.90 \\pm0.02}$</td><td>$\\bm{0.83 \\pm0.01}$</td><td>$\\bm{0.66 \\pm0.01}$</td><td>$\\bm{0.89 \\pm0.01}$</td><td>$\\bm{0.91 \\pm0.01}$</td><td>$\\bm{0.95 \\pm0.01}$</td><td>$\\bm{0.91 \\pm0.02}$</td></tr><tr><td>ST-U-net (ResNet-34)$^1$</td><td>$0.56\\pm0.02$</td><td>$0.78\\pm0.01$</td><td>$0.75\\pm0.01$</td><td>$0.48\\pm0.01$</td><td>$0.81\\pm0.01$</td><td>$0.82\\pm0.01$</td><td>$0.86\\pm0.01$</td><td>$0.78\\pm0.01$</td></tr><tr><td>U-net (Resnet-18)</td><td>$0.51\\pm0.01$</td><td>$0.66\\pm0.01$</td><td>$0.64\\pm0.01$</td><td>$0.23\\pm0.02$</td><td>$0.66\\pm0.02$</td><td>$0.67\\pm0.02$</td><td>$0.70\\pm0.01$</td><td>$0.51\\pm0.01$</td></tr><tr><td>U-net (ResNet-50)</td><td>$0.69\\pm0.01$</td><td>$0.83\\pm0.02$</td><td>$0.76\\pm0.01$</td><td>$0.47\\pm0.01$</td><td>$0.82\\pm0.01$</td><td>$0.83\\pm0.01$</td><td>$0.87\\pm0.01$</td><td>$0.78\\pm0.01$</td></tr><tr><td>U-net (Resnet-101)</td><td>$0.72\\pm0.01$</td><td>$\\bm{0.88 \\pm0.01}$</td><td>$0.80\\pm0.01$</td><td>$0.54\\pm0.01$</td><td>$0.85\\pm0.02$</td><td>$0.88\\pm0.01$</td><td>$0.89\\pm0.01$</td><td>$0.82\\pm0.01$</td></tr><tr><td>France (S2) $\\rightarrow$ France (PS) (PS finetune)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ST-U-net (Resnet-18)</td><td>$0.50\\pm0.03$</td><td>$0.63\\pm0.02$</td><td>$0.59\\pm0.01$</td><td>$0.16\\pm0.01$</td><td>$0.67\\pm0.02$</td><td>$0.67\\pm0.01$</td><td>$0.68\\pm0.01$</td><td>$0.35\\pm0.02$</td></tr><tr><td>ST-U-net (ResNet-50)</td><td>$0.69\\pm0.01$</td><td>$0.81\\pm0.01$</td><td>$0.72\\pm0.01$</td><td>$0.42\\pm0.01$</td><td>$0.82\\pm0.01$</td><td>$0.85\\pm0.02$</td><td>$0.83\\pm0.01$</td><td>$0.69\\pm0.02$</td></tr><tr><td>ST-U-net (Resnet-101)</td><td>$\\bm{0.73 \\pm0.01}$</td><td>$0.85\\pm0.01$</td><td>$0.77\\pm0.01$</td><td>$0.44\\pm0.01$</td><td>$0.85\\pm0.01$</td><td>$0.88\\pm0.01$</td><td>$0.85\\pm0.01$</td><td>$0.73\\pm0.01$</td></tr><tr><td>U-net (Resnet-18)</td><td>$0.46\\pm0.02$</td><td>$0.58\\pm0.01$</td><td>$0.58\\pm0.02$</td><td>$0.15\\pm0.02$</td><td>$0.63\\pm0.02$</td><td>$0.65\\pm0.01$</td><td>$0.64\\pm0.01$</td><td>$0.47\\pm0.02$</td></tr><tr><td>U-net (ResNet-50)</td><td>$0.66\\pm0.01$</td><td>$0.78\\pm0.01$</td><td>$0.69\\pm0.02$</td><td>$0.37\\pm0.02$</td><td>$0.74\\pm0.02$</td><td>$0.77\\pm0.02$</td><td>$0.79\\pm0.01$</td><td>$0.68\\pm0.01$</td></tr><tr><td>U-net (Resnet-101)</td><td>$0.70\\pm0.01$</td><td>$0.82\\pm0.02$</td><td>$0.71\\pm0.01$</td><td>$0.42\\pm0.01$</td><td>$0.76\\pm0.01$</td><td>$0.81\\pm0.01$</td><td>$0.81\\pm0.01$</td><td>$0.72\\pm0.02$</td></tr><tr><td>France S2 (Canny + watershed$^2$)</td><td>$0.24$</td><td>$0.04$</td><td>$0.13$</td><td>$0.00$</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td rowspan=\"12\">South Africa (SA)</td><td>SA (PS) $\\rightarrow$ SA (PS) (no finetune)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ST-U-net (ResNet-50)</td><td>$\\bm{0.74 \\pm0.02}$</td><td>$\\bm{0.87 \\pm0.02}$</td><td>$\\bm{0.79 \\pm0.01}$</td><td>$\\bm{0.57 \\pm0.01}$</td><td>$\\bm{0.86 \\pm0.01}$</td><td>$\\bm{0.92 \\pm0.01}$</td><td>$\\bm{0.91 \\pm0.01}$</td><td>$\\bm{0.86 \\pm0.01}$</td></tr><tr><td>ST-U-net (ResNet-34)$^1$</td><td>$0.68\\pm0.02$</td><td>$0.81\\pm0.01$</td><td>$0.75\\pm0.01$</td><td>$0.52\\pm0.02$</td><td>$0.83\\pm0.02$</td><td>$0.87\\pm0.02$</td><td>$\\bm{0.89 \\pm0.01}$</td><td>$0.83\\pm0.01$</td></tr><tr><td>U-net (ResNet-50)</td><td>$0.72\\pm0.01$</td><td>$\\bm{0.84 \\pm0.01}$</td><td>$0.75\\pm0.02$</td><td>$0.51\\pm0.01$</td><td>$\\bm{0.84 \\pm0.01}$</td><td>$0.87\\pm0.02$</td><td>$\\bm{0.89 \\pm0.01}$</td><td>$0.83\\pm0.02$</td></tr><tr><td>France (S2) $\\rightarrow$ SA (PS) (no finetune)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ST-U-net (ResNet-50)</td><td>$0.52\\pm0.01$</td><td>$0.65\\pm0.01$</td><td>$0.65\\pm0.01$</td><td>$0.38\\pm0.02$</td><td>$0.55\\pm0.01$</td><td>$0.58\\pm0.01$</td><td>$0.67\\pm0.01$</td><td>$0.54\\pm0.01$</td></tr><tr><td>ST-U-net (ResNet-34)$^1$</td><td>$0.44\\pm0.01$</td><td>$0.54\\pm0.01$</td><td>$0.56\\pm0.01$</td><td>$0.32\\pm0.01$</td><td>$0.48\\pm0.01$</td><td>$0.51\\pm0.01$</td><td>$0.62\\pm0.01$</td><td>$0.50\\pm0.02$</td></tr><tr><td>U-net (ResNet-50)</td><td>$0.48\\pm0.01$</td><td>$0.57\\pm0.02$</td><td>$0.58\\pm0.02$</td><td>$0.29\\pm0.01$</td><td>$0.52\\pm0.01$</td><td>$0.53\\pm0.01$</td><td>$0.63\\pm0.01$</td><td>$0.52\\pm0.02$</td></tr><tr><td>France (S2) $\\rightarrow$ SA (PS) (SA finetune)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ST-U-net (ResNet-50)</td><td>$\\bm{0.71 \\pm0.01}$</td><td>$0.82\\pm0.01$</td><td>$\\bm{0.79 \\pm0.01}$</td><td>$\\bm{0.57 \\pm0.01}$</td><td>$\\bm{0.85 \\pm0.02}$</td><td>$0.84\\pm0.02$</td><td>$\\bm{0.89 \\pm0.01}$</td><td>$\\bm{0.84 \\pm0.01}$</td></tr><tr><td>U-net (ResNet-50)</td><td>$0.65\\pm0.02$</td><td>$0.77\\pm0.01$</td><td>$0.67\\pm0.01$</td><td>$0.29\\pm0.01$</td><td>$0.76\\pm0.02$</td><td>$0.77\\pm0.02$</td><td>$0.83\\pm0.01$</td><td>$0.74\\pm0.02$</td></tr><tr><td>SA PS (Canny + watershed$^2$)</td><td>$0.24$</td><td>$0.03$</td><td>$0.12$</td><td>$0.00$</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td rowspan=\"12\">Kenya</td><td>France (S2) $\\rightarrow$ Kenya (S2) (no fine-tune)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ST-U-net (ResNet-50)</td><td>$0.18\\pm0.01$</td><td>$0.27\\pm0.01$</td><td>$0.36\\pm0.02$</td><td>$0.08\\pm0.02$</td><td>$0.32\\pm0.01$</td><td>$0.43\\pm0.02$</td><td>$0.45\\pm0.01$</td><td>$0.14\\pm0.02$</td></tr><tr><td>ST-U-net (ResNet-34)$^1$</td><td>$0.13\\pm0.01$</td><td>$0.21\\pm0.01$</td><td>$0.31\\pm0.01$</td><td>$0.04\\pm0.01$</td><td>$0.26\\pm0.02$</td><td>$0.35\\pm0.01$</td><td>$0.41\\pm0.01$</td><td>$0.11\\pm0.02$</td></tr><tr><td>U-net (ResNet-50)</td><td>$0.18\\pm0.01$</td><td>$0.24\\pm0.01$</td><td>$0.32\\pm0.02$</td><td>$0.02\\pm0.02$</td><td>$0.28\\pm0.01$</td><td>$0.38\\pm0.01$</td><td>$0.41\\pm0.01$</td><td>$0.11\\pm0.02$</td></tr><tr><td>France (S2) $\\rightarrow$ Kenya (PS) (no fine-tune)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ST-U-net (ResNet-50)</td><td>$0.29\\pm0.02$</td><td>$0.39\\pm0.02$</td><td>$0.42\\pm0.02$</td><td>$0.11\\pm0.02$</td><td>$0.37\\pm0.02$</td><td>$0.48\\pm0.02$</td><td>$0.59\\pm0.01$</td><td>$0.29\\pm0.01$</td></tr><tr><td>ST-U-net (ResNet-34)$^1$</td><td>$0.26\\pm0.01$</td><td>$0.37\\pm0.02$</td><td>$0.35\\pm0.02$</td><td>$0.07\\pm0.02$</td><td>$0.34\\pm0.02$</td><td>$0.43\\pm0.01$</td><td>$0.54\\pm0.02$</td><td>$0.25\\pm0.02$</td></tr><tr><td>U-net (ResNet-50)</td><td>$0.27\\pm0.02$</td><td>$0.36\\pm0.02$</td><td>$0.37\\pm0.01$</td><td>$0.08\\pm0.01$</td><td>$0.34\\pm0.02$</td><td>$0.45\\pm0.02$</td><td>$0.57\\pm0.01$</td><td>$0.26\\pm0.01$</td></tr><tr><td>France (S2) $\\rightarrow$ Kenya (PS) (SA fine-tune)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ST-U-net (ResNet-50)</td><td>$\\bm{0.37 \\pm0.01}$</td><td>$\\bm{0.45 \\pm0.01}$</td><td>$\\bm{0.58 \\pm0.01}$</td><td>$\\bm{0.30 \\pm0.01}$</td><td>$\\bm{0.53 \\pm0.02}$</td><td>$\\bm{0.61 \\pm0.02}$</td><td>$\\bm{0.64 \\pm0.01}$</td><td>$\\bm{0.51 \\pm0.02}$</td></tr><tr><td>U-net (ResNet-50)</td><td>$0.33\\pm0.01$</td><td>$\\bm{0.43 \\pm0.02}$</td><td>$0.55\\pm0.01$</td><td>$0.25\\pm0.01$</td><td>$\\bm{0.52 \\pm0.01}$</td><td>$\\bm{0.58 \\pm0.01}$</td><td>$\\bm{0.63 \\pm0.01}$</td><td>$0.47\\pm0.01$</td></tr><tr><td>Kenya PS (Canny + watershed$^2$)</td><td>$0.25$</td><td>$0.04$</td><td>$0.13$</td><td>$0.00$</td><td>—-</td><td>—</td><td>—</td><td>—</td></tr></table>"
+        },
+        {
+          "label": "caption",
+          "bbox": [
+            54.0,
+            558.0,
+            561.3,
+            637.9
+          ],
+          "content": [
+            "Table 2: Experiment results for the France, South Africa, and Kenya datasets. Results reported using mean and standard deviation from 10 runs with different random seeds (except for Canny + watershed (Watkins and Van Niekerk 2019), which does not use a random seed). Highest metric for each test region in bold. Our proposed multi-region transfer learning method is shaded in gray for the Kenya dataset. “SA fine-tune” indicates that the model was fine-tuned with South Africa training data. ",
+            {
+              "label": "formula",
+              "bbox": [
+                54.0,
+                615.6,
+                58.0,
+                621.7
+              ],
+              "text": "1",
+              "latex": "$^1$"
+            },
+            " indicates architecture proposed by (Aung et al. 2020). ",
+            {
+              "label": "formula",
+              "bbox": [
+                54.0,
+                626.5,
+                58.0,
+                632.7
+              ],
+              "text": "2",
+              "latex": "$^2$"
+            },
+            " indicates algorithm proposed by (Watkins and Van Niekerk 2019)."
+          ]
+        }
+      ]
+    },
+    {
+      "page_no": 9,
+      "blocks": [
+        {
+          "label": "section_header",
+          "bbox": [
+            54.0,
+            52.7,
+            134.3,
+            66.9
+          ],
+          "level": "subsubsection",
+          "content": [
+            "Acknowledgments."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            52.7,
+            295.8,
+            132.6
+          ],
+          "content": [
+            "This work was supported by the NASA Harvest Consortium (Award Number 80NSSC17K0625), the USDA-Foreign Agricultural Service, and USAID (Award Number FX22TA10960R004, project title Earth Observations for Field Level Agricultural Resource Mapping (EO-Farm): Pilot in Rwanda in Support of NISR)."
+          ]
+        },
+        {
+          "label": "section_header",
+          "bbox": [
+            146.3,
+            138.5,
+            200.2,
+            155.3
+          ],
+          "level": "section",
+          "content": [
+            "References"
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            154.3,
+            295.8,
+            212.3
+          ],
+          "content": [
+            "Aung, H. L.; Uzkent, B.; Burke, M.; Lobell, D.; and Ermon, S. 2020.  Farm parcel delineation using spatio-temporal convolutional networks.  In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops, 76–77."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            211.2,
+            295.8,
+            269.2
+          ],
+          "content": [
+            "Badrinarayanan, V.; Kendall, A.; and Cipolla, R. 2017. SegNet: A deep convolutional encoder-decoder architecture for image segmentation.  IEEE Transactions on Pattern Analysis and Machine Intelligence, 39(12): 2481–2495."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            268.2,
+            289.2,
+            304.2
+          ],
+          "content": [
+            "Bush, J.; and House, C. 1993.  The area frame: a sampling base of establishment surveys.  SRB research report (USA)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            303.2,
+            295.8,
+            339.2
+          ],
+          "content": [
+            "Chan, T. F.; and Vese, L. A. 2001.  Active contours without edges.  IEEE Transactions on Image Processing, 10(2): 266–277."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            338.2,
+            295.8,
+            374.2
+          ],
+          "content": [
+            "Cotter, J.; Davies, C.; Nealon, J.; and Roberts, R. 2010. Area frame design for agricultural surveys.  Agricultural Survey Methods, 169–192."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            373.2,
+            295.8,
+            431.2
+          ],
+          "content": [
+            "Estes, L. D.; Ye, S.; Song, L.; Luo, B.; Eastman, J. R.; Meng, Z.; Zhang, Q.; McRitchie, D.; Debats, S. R.; Muhando, J.; et al. 2021.  High resolution, annual maps of field boundaries for smallholder-dominated croplands at national scales.  Frontiers in Artificial Intelligence, 4."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            430.2,
+            295.8,
+            477.2
+          ],
+          "content": [
+            "France Services and Payment Agency (ASP). 2019. Registre Parcellaire Graphique: contours des îlots culturaux et leur groupe de cultures majoritaire des exploitations."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            476.1,
+            295.8,
+            534.1
+          ],
+          "content": [
+            "Garnot, V. S. F.; and Landrieu, L. 2021.  Panoptic segmentation of satellite image time series with convolutional temporal attention networks.  In Proceedings of the IEEE/CVF International Conference on Computer Vision, 4872–4881."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            533.1,
+            295.8,
+            580.1
+          ],
+          "content": [
+            "Gorelick, N.; Hancher, M.; Dixon, M.; Ilyushchenko, S.; Thau, D.; and Moore, R. 2017.  Google Earth Engine: Planetary-scale geospatial analysis for everyone.  Remote Sensing of Environment."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            579.0,
+            295.8,
+            648.0
+          ],
+          "content": [
+            "Kerner, H. R.; Sahajpal, R.; Pai, D. B.; Skakun, S.; Puricelli, E.; Hosseini, M.; Meyer, S.; and Becker-Reshef, I. 2022.  Phenological normalization can improve in-season classification of maize and soybean: A case study in the central US Corn Belt.  Science of Remote Sensing, 100059."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            54.0,
+            646.9,
+            295.8,
+            704.9
+          ],
+          "content": [
+            "Meyer, L.; Lemarchand, F.; and Sidiropoulos, P. 2020. A deep learning architecture for batch-mode fully automated field boundary detection.  The International Archives of Photogrammetry, Remote Sensing and Spatial Information Sciences, 43: 1009–1016."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            52.7,
+            561.3,
+            110.7
+          ],
+          "content": [
+            "Nakalembe, C.; and Kerner, H. 2022.  Applications and Considerations for AI-EO for Agriculture in Sub-Saharan Africa.  In AAAI Conference on Artificial Intelligence International Workshop on Social Impact of AI for Africa."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            110.0,
+            561.3,
+            168.0
+          ],
+          "content": [
+            "North, H. C.; Pairman, D.; and Belliss, S. E. 2018. Boundary delineation of agricultural fields in multitemporal satellite imagery.  IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 12(1): 237–251."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            167.3,
+            561.3,
+            225.3
+          ],
+          "content": [
+            "Persello, C.; Tolpekin, V.; Bergado, J. R.; and de By, R. A. 2019.  Delineation of agricultural fields in smallholder farms from satellite images using fully convolutional networks and combinatorial grouping.  Remote Sensing of Environment, 231: 111253."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            224.6,
+            561.3,
+            271.6
+          ],
+          "content": [
+            "Planet, Radiant Earth Foundation, Western Cape Department of Agriculture, and German Aerospace Center (DLR). 2021.  A Fusion Dataset for Crop Type Classification in Western Cape, South Africa (Version 1.0)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            270.9,
+            554.7,
+            296.0
+          ],
+          "content": [
+            "PlantVillage. 2019.  PlantVillage Kenya Ground Reference Crop Type Dataset (Version 1.0)."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            295.3,
+            561.3,
+            342.3
+          ],
+          "content": [
+            "Sadeh, Y.; Zhu, X.; Chenu, K.; and Dunkerley, D. 2019. Sowing date detection at the field scale using CubeSats remote sensing.  Computers and Electronics in Agriculture, 157: 568–580."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            341.7,
+            561.3,
+            399.6
+          ],
+          "content": [
+            "Thomas, N.; Neigh, C.; Carroll, M.; McCarty, J.; and Bunting, P. 2020.  Fusion approach for remotely-sensed mapping of agriculture (FARMA): A scalable open source method for land cover monitoring using data fusion.  Remote Sensing, 12(20): 3459."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            398.9,
+            561.3,
+            445.9
+          ],
+          "content": [
+            "Waldner, F.; and Diakogiannis, F. I. 2020.  Deep learning on edge: Extracting field boundaries from satellite images with a convolutional neural network.  Remote Sensing of Environment, 245: 111741."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            445.3,
+            561.3,
+            492.3
+          ],
+          "content": [
+            "Wang, S.; Waldner, F.; and Lobell, D. B. 2022.  Unlocking large-scale crop field delineation in smallholder farming systems with transfer learning and weak supervision.  arXiv preprint arXiv:2201.04771."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            491.6,
+            561.3,
+            549.5
+          ],
+          "content": [
+            "Watkins, B.; and Van Niekerk, A. 2019.  A comparison of object-based image analysis approaches for field boundary delineation using multi-temporal Sentinel-2 imagery.  Computers and Electronics in Agriculture, 158: 294–302."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            548.9,
+            561.3,
+            584.9
+          ],
+          "content": [
+            "Yan, L.; and Roy, D. 2014.  Automated crop field extraction from multi-temporal Web Enabled Landsat Data. Remote Sensing of Environment, 144: 42–64."
+          ]
+        },
+        {
+          "label": "text",
+          "bbox": [
+            319.5,
+            584.2,
+            561.3,
+            631.2
+          ],
+          "content": [
+            "Yosinski, J.; Clune, J.; Bengio, Y.; and Lipson, H. 2014. How transferable are features in deep neural networks? Advances in Neural Information Processing Systems, 27."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+\caption{\textbf{An example of automatic stage division by LLM.} We provide the \textcolor[RGB]{197,90,17}{task setup}, \textcolor[RGB]{84,130,53}{robot action space} and an \textcolor[RGB]{46,117,182}{example action sequence} to the LLM to obtain the \textcolor{red}{main stage division}. For ease of presentation, the action sequence in the figure has been abbreviated.}
+
+\section{Comparison of Attention Scores between MULSA and MS-Bot}
+
+In Sec.~\ref{sec:whydynamic} of the main paper, we illustrate the aggregated attention scores for each modality and the stage scores of MS-Bot in the pouring task, as shown in Fig.~\ref{fig:stage-pour}. We also record the changes in attention scores and stage scores in the peg insertion with keyway task, as shown in Fig.~\ref{fig:stage-peg}. The results in the figure demonstrate that our model accurately predicts the rapid changes in stages for both tasks. As a result, the attention scores across modalities guided by stage comprehension are also relatively stable, exhibiting clear inter-stage changes and minor intra-stage adjustment. 
+
+As a comparison, we also visualize the attention scores of another baseline MULSA~\cite{li2022see} with self-attention fusion, as shown in Fig.~\ref{fig:attn}. The range of the attention score axis in the figure is consistent with Fig.~\ref{fig:stage} ($0.0 \sim 1.0$). It is evident that the attention scores of the modalities in the MULSA model are close and exhibit a small variation along the time axis, lacking clear stage characteristics. This indicates that the MULSA model fails to fully leverage the advantages of dynamic fusion compared to the concat model. 
+
+\section{Combination with Diffusion Policy}
+
+To verify the applicability of our proposed stage-guided dynamic multi-sensory fusion to different policy networks, we replace the policy network with the Diffusion Policy~\cite{chi2023diffusionpolicy} and conduct experiments on the peg insertion with keyway task. Specifically, we replace the MLP policy network with an UNet-based Diffusion Policy in the Concat baseline and our MS-Bot model, and evaluate the performance of stage-guided dynamic fusion on models using different policy networks. 

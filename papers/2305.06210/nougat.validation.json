@@ -1,0 +1,67 @@
+{
+  "markdown": "out/papers/2305.06210/nougat.markdown",
+  "source_pdf": "nougat.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 1,
+    "spurious_content": 0,
+    "wrong_text": 1,
+    "wrong_structure": 0,
+    "reading_order": 1,
+    "other": 0
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The subsection heading 'Search for an additional Higgs boson in the low mass diphoton final state' is missing its number '2.1', which the page shows."
+        }
+      ],
+      "analysis": "The title, author, affiliation, abstract, Introduction and the start of Section 2.1 all match the page text. The photo is omitted, which is acceptable. Citations are written as bracketed numbers instead of superscripts, which is a fine rendering. The math is correct. One difference: the subsection heading on the page is numbered '2.1', but the extraction gives it as an unnumbered '###' heading. The number is dropped even though sections 1 and 2 keep theirs.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [],
+      "analysis": "The extraction matches the page text in the opening paragraph, the ALP search section, the long-lived particle section and the Figure 1 caption. The numeric ranges, symbols and citations all agree. The caption sits between the two body sections, which is acceptable for a float. The extraction drops the subsection numbers 2.2 and 3.1 from the headings. The heading text and level are otherwise correct, so I treated this as negligible. The figure content is omitted, which is allowed.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "The subsection headings drop their numbers. '3.2 Search for long-lived heavy neutral leptons...', '4.1 Search for W' bosons...' and '4.2 Search for Higgs boson pair production...' appear without the 3.2, 4.1 and 4.2 labels."
+        }
+      ],
+      "analysis": "The body text matches the page in content and order: the end of the inelastic dark matter paragraph, the 3.2 heavy neutral lepton section, section 4 with 4.1 (W' to tb) and 4.2 (bbWW), and section 5 Summary. The numbers, symbols and citations are all correct. The only difference is the subsection headings. The page numbers them 3.2, 4.1 and 4.2, while the extraction gives them as '###' headings with no numbers. Section headings 4 and 5 keep their numbers.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The Figure 2 caption is at the top of the page, before the 'there are many reasons...' paragraph. The extraction puts it after the reference list, which contradicts the page's reading order.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The body paragraph, acknowledgments and all 17 references match the page text. The Figure 2 caption matches the page wording. The figure appears at the top of the page, above the paragraph. The extraction places its caption at the very end, after the references. That is a large displacement and contradicts the page order.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 4,
+    "extracted": 4,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 3,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

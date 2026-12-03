@@ -1,0 +1,333 @@
+{
+  "markdown": "out/papers/2405.17704/docgenome.markdown",
+  "source_pdf": "docgenome.pdf",
+  "model": "claude-sonnet-5-5-cli",
+  "issue_counts": {
+    "missing_content": 26,
+    "spurious_content": 13,
+    "wrong_text": 2,
+    "wrong_structure": 1,
+    "reading_order": 5,
+    "other": 1
+  },
+  "schema_version": 3,
+  "pages": [
+    {
+      "page_no": 1,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "The title and the author block (Amir El-Ghoussani, Julia Hornauer, Gustavo Carneiro, Vasileios Belagiannis, with affiliations and emails) appear on the page but are missing from the extraction."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The extraction includes the continuation of the final paragraph after 'Existing domain adaptation approaches...' ('...mainly rely on self-supervised or unsupervised techniques... To our knowledge this represents the first application...'). The page ends at 'Existing domain adapta-', so this text is not on the page."
+        }
+      ],
+      "analysis": "The abstract matches the page. The extraction omits the title ('Consistency Regularisation for Unsupervised Domain Adaptation in Monocular Depth Estimation') and the whole author block (names, affiliations, emails). The page also shows a stray 'authoryear,round,...' line, which is optional. The introduction paragraphs are present, but the page's citations render as raw or garbled keys such as 'godard2017unsupervised,park2022unsupervised' and 'eigen_depth_2014...'. The extraction replaces these with clean \\citep{} commands, which is an acceptable normalisation. The page cuts off mid-paragraph at 'Existing domain adapta-'. The extraction continues well beyond that point, with the rest of that paragraph (consistency-based vs geometry-based losses, the contribution claims). None of that text is visible on this page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 2,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Layout commands that are not visible content appear in the output: \\setlength{\\topsep}{0pt}, \\setlength{\\itemsep}{0pt}, \\setlength{\\parskip}{0pt}."
+        },
+        {
+          "kind": "wrong_text",
+          "description": "Citations and macros are left as raw LaTeX source (\\citep{geiger_vision_2013_kitti}, \\etal, \\citet{...}, \\cite{yang2023revisiting}). The page does not show these as such. It shows garbled math-italic keys, or '[?]' for the unresolved UniMatch citation."
+        },
+        {
+          "kind": "wrong_structure",
+          "description": "Headings and bullet list are written as LaTeX (\\section, \\subsection, \\begin{itemize}) rather than plain text or Markdown. The headings are numbered '2', '2.1', '2.2' and '2.3' on the page and are not numbered in the extraction."
+        },
+        {
+          "kind": "other",
+          "description": "The extraction does not reproduce the page's garbled rendering, such as the math-mode run-together text for the third bullet and the citation lines. Where the page text runs past the right margin, the extraction gives full sentences that are not visible. The extraction does not match what is visible."
+        }
+      ],
+      "analysis": "The page is a rendered PDF in which some lines are garbled. Math-mode text runs together and overflows the right margin. The extraction is not a transcription of that page. It looks like the LaTeX source, with \\begin{itemize}, \\setlength{\\topsep}, \\citep{...}, \\etal and \\section commands. The page shows no setlength text. It shows citations as run-together math-italic keys, or as '[?]' for the missing UniMatch citation. The extraction also has complete sentences where the page text is cut off at the right edge, and it writes the UniMatch citation as \\cite{yang2023revisiting}. The prose is otherwise the same, in the same order. But the page layout markup is leaked, and the bullet and section structure is expressed as raw LaTeX rather than rendered text.",
+      "status": "judged"
+    },
+    {
+      "page_no": 3,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction includes the full paragraphs from 'There are two main methodologies in semi-supervised learning...' through 'design augmentations and consistency losses suitable for continuous outputs.' These are not on this page. Only the garbled tail of the last paragraph is visible, so the text is spurious here."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The run-in heading 'Preliminaries' is missing. The paragraph starting 'We derive inspiration by FixMatch...' appears without it."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The caption lacks the 'Figure 2:' label shown on the page."
+        }
+      ],
+      "analysis": "The page opens with two garbled lines, which are the tail of the previous paragraph rendered as broken math. It then has the Method heading, two paragraphs, Figure 2 with its caption, a 'Preliminaries' paragraph, Eq. 1 and the closing paragraphs. The extraction begins with several full paragraphs, from 'There are two main methodologies...' to 'design augmentations and consistency losses...', that are not on this page. They come from earlier in the paper, and only the two garbled lines of the last one are visible here. The extraction also drops the bold run-in heading 'Preliminaries', so the FixMatch paragraph runs on without it. The caption has no 'Figure 2:' label and is placed before the FixMatch paragraph, which is acceptable because it is a float. The extraction leaves raw LaTeX such as \\caption, \\section and \\includegraphics, which is markup rather than content. The remaining body text, equation and Method paragraphs match the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 4,
+      "issues": [],
+      "analysis": "The extraction matches the page's text, section structure (3.1 to 3.3), and equations (2) to (8) in reading order. The page itself has rendering errors: the citations in 3.1 and 3.2 show as raw keys, and the line after the RandAugment citation runs off the page margin in math italics. The extraction gives the intended text with proper \\citep commands and the full sentences. That is a cleaner representation of the same content, not an omission or addition. The equations and their content match, including the sum over i=1..N, the pairwise loss, and the total loss with |_{r=2}. I found no missing, spurious, reordered, or garbled content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 5,
+      "issues": [
+        {
+          "kind": "wrong_text",
+          "description": "Raw LaTeX commands (\\citep, \\cite, \\ref, \\subsection, \\section, \\begin{equation}, \\caption, \\includegraphics) appear unrendered, e.g. 'Eq.~\\ref{eq:pairlossbs}', 'Table~\\ref{tab:valuesr}', 'CutMix~\\citep{yun_cutmix_2019}'. The page shows rendered references such as 'Eq. 15' and 'Table 4'."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The run-in bold paragraph headings 'Outdoor', 'Indoor', 'Implementation details' and 'Evaluation metrics' are missing from the extraction."
+        },
+        {
+          "kind": "reading_order",
+          "description": "Figure 3 (the images x_cm,s and y_cm,s) and its caption sit at the top of the page. The extraction puts the caption in the middle of the text, before the equation, and the image reference at the very end."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section numbers (3.4, 4, 4.1) and the equation number (9) are not shown, and the figure's subpanel labels are missing."
+        }
+      ],
+      "analysis": "The extraction is raw LaTeX source, not the rendered page text. It contains unresolved \\ref, \\citep and \\cite commands, a \\caption command, a \\begin{equation} wrapper and a \\includegraphics line. The page shows rendered references such as 'Eq. 15', 'Table 4' and 'Fig. 3'. The page has run-in bold paragraph headings 'Outdoor', 'Indoor', 'Implementation details' and 'Evaluation metrics', and the extraction lacks all four. The page begins with Figure 3 (the images and the caption), but the extraction puts the caption in the middle of the text and the includegraphics at the very end. This is a reading-order problem. The extraction also omits a bibliography-style 'Sec.' reference (the page shows an empty 'Sec. ') and the equation number (9). The body text is otherwise present, apart from the evaluation metrics sentence that cites 'we assess'.",
+      "status": "judged"
+    },
+    {
+      "page_no": 6,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The first paragraph ('Given these datasets capture indoor room layouts... clip the maximum depth to 8 m... Eigen split of the NYU depth data') is not on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Limitations' paragraph at the bottom of the page ('A key limitation of our approach is its reliance on synthetic depth maps possessing well-defined edges in the source domain...') is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The run-in bold paragraph headings (Comparison to Related Work, Outdoor experiments, Indoor experiments, Qualitative results, Limitations) are dropped, so those paragraphs lose their labels."
+        }
+      ],
+      "analysis": "The extraction opens with two sentences about clipping depth to 8 m and the Eigen split of NYU. They are not on page 6 and presumably come from the previous page. The 'Comparison to Related Work' paragraph, both tables and the Results text are present, and the table numbers match the page. The run-in bold headings 'Comparison to Related Work', 'Outdoor experiments', 'Indoor experiments' and 'Qualitative results' are not preserved, and the extraction has no '4.2 Results' heading line other than \\subsection{Results}. The 'Limitations' paragraph at the bottom of the page ('A key limitation of our approach is its reliance on synthetic depth maps...') is missing. The page's own rendering of citations is garbled, but the extraction's text is a cleaner version of it. The extraction adds the sentences 'Remarkably, we achieve gains...' and 'We outperform ... except the Absolute Relative Error', and a cyclist sentence. The page rendering is cut off there, so these cannot be checked and are not flagged.",
+      "status": "judged"
+    },
+    {
+      "page_no": 7,
+      "issues": [
+        {
+          "kind": "missing_content",
+          "description": "Two paragraphs on the page are omitted: the one beginning 'from real-world captured depth maps which typically exhibit smoother transitions...' and 'Another key limitation of the proposed approach stems from its computational demands...'."
+        },
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph 'In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task and test it on the KITTI Eigen split...' does not appear on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The bold run-in paragraph headings 'Importance of the ratio r' and 'Comparison with different loss functions' are missing."
+        },
+        {
+          "kind": "reading_order",
+          "description": "The Figure 4 image is placed at the end of the extraction, after the ablation text. On the page it sits directly under the table, before the Figure 4 caption and the text, so the sequence contradicts the page."
+        }
+      ],
+      "analysis": "The extraction reproduces Table 3 and its caption correctly. It also covers the 4.3 ablation intro lines and the two ablation paragraphs. Problems: (1) The page has two paragraphs between Figure 4 and section 4.3, a limitations discussion. One begins 'from real-world captured depth maps...' and the other 'Another key limitation...'. Both are missing from the extraction. (2) The extraction has a paragraph, 'In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task...', that does not appear on this page. (3) The run-in bold headings 'Importance of the ratio r' and 'Comparison with different loss functions' are missing. (4) The subsection heading is rendered as '\\subsection{Ablation studies}', which is acceptable. (5) The figure image is placed at the very end instead of before the table-to-text flow. The figure sits above the text on the page, so this is a reading-order problem.",
+      "status": "judged"
+    },
+    {
+      "page_no": 8,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction opens with a paragraph about the vKITTI-KITTI comparison, the lamp post and the cyclist. This text is not on page 8."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph \"Significance of combining L_Σ^s and L_cons^t ... (see Tab. 6)\" is missing. It sits between Table 5 and Table 6."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph \"These results reveal that the primary driver...\" that follows Table 6 is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The \"5 Conclusion\" heading and its paragraph are missing."
+        }
+      ],
+      "analysis": "The extraction starts with a paragraph (\"In this setting, we compare our approach...\") that does not appear on page 8. It most likely comes from the previous page. The page has no figure caption or text about KITTI Eigen, lamp posts or cyclists. The extraction also omits several parts of the page. It leaves out the paragraph titled \"Significance of combining L_Σ^s and L_cons^t\". It leaves out the paragraph that begins \"These results reveal that the primary driver...\". It leaves out the whole \"5 Conclusion\" section. The table contents and the ablation paragraph match the page. Table 5's caption is rendered garbled on the page, so it is fine to leave it as is.",
+      "status": "judged"
+    },
+    {
+      "page_no": 9,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction contains a paragraph about vKITTI-KITTI domain adaptation, the KITTI Eigen split, a lamp post and a cyclist. None of this text is on the page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Acknowledgements' section heading is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The two acknowledgement paragraphs are missing. They cover DFG funding, project 458972748, and the NHR@FAU HPC resources."
+        }
+      ],
+      "analysis": "The page shows only a header, the heading '6 ACKNOWLEDGEMENTS', two acknowledgement paragraphs about DFG funding and NHR@FAU HPC resources, and the page number 9. The extraction is unrelated text about vKITTI-KITTI depth estimation, and none of it appears on the page. It also omits the heading and both acknowledgement paragraphs.",
+      "status": "judged"
+    },
+    {
+      "page_no": 10,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The opening paragraph about the vKITTI-KITTI domain adaptation comparison, the KITTI Eigen split and Fig. kittiresults does not appear on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'A Appendix' and 'A.1 Metrics' headings and the intro sentence 'We use the common evaluation metrics... These include:' are missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph after the equations ('Where d_i is the ground truth depth... A1 refers to δ<1.25, A2 to δ<1.25^2 and A3 to δ<1.25^3') is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The whole A.2 Pretraining section is missing. This covers the intro, the CutMix Hyperparameter paragraph, the Other augmentations paragraph and the Quantitative results paragraph."
+        }
+      ],
+      "analysis": "The page is the appendix (A, A.1 Metrics, A.2 Pretraining). The extraction opens with a paragraph about the vKITTI-KITTI comparison and Fig. kittiresults, which is not on this page, so it is spurious. It then gives only the metric bullets and equations. It leaves out the Appendix heading, the A.1 Metrics heading and its intro sentence, and the 'Where d_i is...' paragraph. It also leaves out the whole A.2 Pretraining section, including the CutMix Hyperparameter, Other augmentations and Quantitative results paragraphs. The equation numbers are omitted, which is acceptable. The equations themselves are fine.",
+      "status": "judged"
+    },
+    {
+      "page_no": 11,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The paragraph 'In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task... cyclist entirely, compared to 3D-PL.' is not on this page. It looks like text from another page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Qualitative results' paragraph is missing. It begins 'Further qualitative results in the pretraining stage...' and ends '...during refinement.'"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Training process' paragraph is missing. It begins 'During refinement, both the source (D_S) and target (D_T) datasets...' and ends '...computational resources required for the refinement process.'"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The reading order is wrong. The figures come after the captions and table at the end of the extraction, and the body paragraphs do not appear in their page positions between the figures and the table."
+        }
+      ],
+      "analysis": "The page has Figure 5 (CutMix images) with its caption, Figure 6 (qualitative depth maps) with its caption, a 'Qualitative results' paragraph, Table 7 with its caption, and a 'Training process' paragraph. The extraction opens with a paragraph ('In this setting, we compare our approach trained on the vKITTI-KITTI...') that does not appear on this page. It omits both the 'Qualitative results' paragraph and the 'Training process' paragraph. The captions and the Table 7 values match the page. The extraction orders the text and captions oddly, with all text first and the figures last, and it gives no Table 7 label. The figure column labels ('[?]', 'Input image', 'f(·) after refinement') are missing, but that is optional graphic content.",
+      "status": "judged"
+    },
+    {
+      "page_no": 12,
+      "issues": [
+        {
+          "kind": "reading_order",
+          "description": "The caption is placed before the figure image in the extraction, but on the page the image comes first and the caption below it."
+        }
+      ],
+      "analysis": "The page contains a figure (a grid of input images and depth maps) with the caption 'Figure 7: Comparison of depth predictions on KITTI eigen test samples x_u, after pretraining (middle column) and after refinement (right column).' The extraction gives the caption text and an image placeholder. It omits the 'Figure 7:' label, but the caption markup may account for that. The column labels ('Input image x_u', 'pretrained f(·)', 'f(·) after refinement') are part of the graphic, so they are optional. The header and page number are optional. The caption text is otherwise accurate. The caption comes before the image in the extraction, whereas on the page the image comes first. This is a minor ordering difference, though captions are often placed either way.",
+      "status": "judged"
+    },
+    {
+      "page_no": 13,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The opening paragraph ('In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task... cyclist entirely, compared to 3D-PL') is not on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The section heading 'A.3 Further ablation studies' and the 'Number of perturbations in L_cons^t' paragraph are missing, as is the following paragraph about how perturbations are counted."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Training time in comparison to other approaches' paragraph, which introduces Table 9, is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The paragraph after Table 9 about the unavailability of 3D-PL training code is missing."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The 'Significance of L_Σ^s' paragraphs and the 'Hyperparameter selection' paragraph are missing."
+        }
+      ],
+      "analysis": "The extraction contains only the two tables and their captions, which do match the page (Table 8 and Table 9 values are correct). It also opens with a paragraph about vKITTI-KITTI and the Eigen split that does not appear on this page. Most of the page text is missing: the A.3 heading, the 'Number of perturbations' paragraph and its follow-up, the 'Training time' paragraph, the 3D-PL paragraph, the 'Significance of L_Σ^s' paragraph, and the 'Hyperparameter selection' paragraph. The tables are also placed without the surrounding text, so the reading order is lost.",
+      "status": "judged"
+    },
+    {
+      "page_no": 14,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph ('In this setting, we compare our approach trained on the vKITTI-KITTI domain adaptation task... lamp post... cyclist... 3D-PL') that is not on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The five-line block between the table and the A.4 heading is missing. It covers uncertainty through perturbations and gradients, hyperparameters, reference depth predictions via horizontal flipping, and gradient-based uncertainty analysis on the KITTI Eigen validation split and the NYUv2 subset."
+        }
+      ],
+      "analysis": "The page has a Table 10, then a block of five lines about gradient-based uncertainty. That block is rendered as garbled italic math and runs off the page edge. Next come the A.4 heading, the RandAugment paragraph, the s_fm and s_geo code blocks, and a closing paragraph. The extraction opens with a paragraph about vKITTI-KITTI, the KITTI Eigen split and 3D-PL that does not appear on this page. It omits the uncertainty paragraphs entirely. The table, headings, code blocks and final paragraph match the page. The extraction also leaves raw LaTeX citation commands and Tab./Fig. references unresolved, but this is a minor point.",
+      "status": "judged"
+    },
+    {
+      "page_no": 15,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "Extraction begins with a paragraph about vKITTI-KITTI comparison, 3D-PL and the lamp post/cyclist examples. It is not on this page.",
+          "mark": "legit"
+        },
+        {
+          "kind": "missing_content",
+          "description": "The bold run-in heading 'Qualitative results' that starts the first text paragraph is missing.",
+          "mark": "legit"
+        },
+        {
+          "kind": "reading_order",
+          "description": "The figure and its caption are out of order. On the page they directly follow the table and come before the text paragraphs. In the extraction the caption comes after the first paragraph and the image is at the very end.",
+          "mark": "legit"
+        }
+      ],
+      "analysis": "The page has Table 11, then a figure (Figure 8) with its caption, then three paragraphs. The first paragraph starts with a bold run-in 'Qualitative results'. The extraction opens with a paragraph ('In this setting, we compare our approach trained on vKITTI-KITTI...') that does not appear on this page. The table matches the page. The Figure 8 caption is placed after the 'To further evaluate...' paragraph, and the image comes at the very end, but on the page the figure and caption sit directly after the table and before the text. The run-in heading 'Qualitative results' is missing. The last paragraph is rendered cleanly in the extraction. The page itself shows garbled math there, so the extraction reads better than the page.",
+      "status": "judged"
+    },
+    {
+      "page_no": 16,
+      "issues": [
+        {
+          "kind": "spurious_content",
+          "description": "The extraction begins with a paragraph (\"To further demonstrate the effectiveness of our approach in indoor scenes... prior methods often overlook.\") that does not appear on this page."
+        },
+        {
+          "kind": "missing_content",
+          "description": "The bold run-in heading \"Hardware requirements\" is missing before \"Empirically, we found a ratio parameter...\"."
+        }
+      ],
+      "analysis": "The page starts with the paragraph \"For example, as shown in the first row of Fig. 8...\". It then has a \"Hardware requirements\" paragraph, equation (15), and two closing paragraphs. The extraction adds a first paragraph that is not on the page: \"To further demonstrate the effectiveness... Fig.~\\ref{fig:qualnyu}. Similar to the outdoor KITTI results...\". It also omits the bold run-in heading \"Hardware requirements\" before \"Empirically\". The equation and the rest of the text match the page. The extraction keeps raw LaTeX cite and ref commands, which is a minor point.",
+      "status": "judged"
+    }
+  ],
+  "coverage": {
+    "total": 16,
+    "extracted": 16,
+    "not_extracted": 0
+  },
+  "judgment_counts": {
+    "clean": 1,
+    "flagged": 15,
+    "judge_error": 0,
+    "not_judged": 0
+  }
+}

@@ -1,0 +1,22 @@
+Table 5: Error metrics defined on Section 2.4 calculated on test dataset.
+
+\begin{tabular}{c c c c c}
+ & **FA-LR** & **ANN** & **KNN** & **RF** \\
+Sensitivity & 0.9845 & **0.9971** & 0.9852 & 0.9859 \\
+Specificity & 0.9167 & 0.9583 & **0.9792** & **0.9792** \\
+Accuracy & 0.9809 & **0.9946** & 0.9904 & 0.9918 \\
+TPV & 0.9941 & 0.9971 & **0.9985** & **0.9985** \\
+F1-Score & 0.9898 & **0.9971** & 0.9949 & 0.9956 \\
+\end{tabular}
+
+## 5 Discussion
+
+One significant limitation of our study is the inability to train a deep learning model for comparison with our custom statistical model. While deep learning models typically outperform ANN, they require substantial datasets to learn effectively (34). Unfortunately, our current dataset is insufficient in size to support the training of such a model. Additionally, the computational resources necessary for training deep learning models are beyond our current capabilities.
+
+An interesting avenue for future research could involve measuring the performance of FA-LR-IS against a deep learning model over time. We hypothesize that our statistical model will initially outperform deep learning models in scenarios where the system is new and data availability is limited, due to its lower dependency on large volumes of data. However, as the system matures and accumulates more data, the deep learning model may exhibit superior performance.
+
+We aim to explore several questions in future work: At what point does this shift occur? How does it differ from system to system? Is the improvement worth the cost of deploying a deep learning model?
+
+There are also models of ANNs that allow for feedback loops, known as recurrent neural networks (RNNs). While RNNs have been less influential than feedforward networks, partly because their learning algorithms are less powerful to date, they are still extremely interesting. RNNs more closely resemble the way our brains operate, and they may be capable of solving important problems that feedforward networks can only tackle with great difficulty.
+
+25

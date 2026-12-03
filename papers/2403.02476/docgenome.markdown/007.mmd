@@ -1,0 +1,72 @@
+
+Suppose $\alpha \leq 1/(8\tau).$ Define $B \triangleq 10 \max\{\Vert \theta_0 - \theta^* \Vert^2, \sigma^2\}.$ Then, we have:
+
+
+\begin{equation}
+\Vert \theta_k - \theta^* \Vert^2 \leq B, \forall k \in [\tau]. 
+\end{equation}
+
+
+From the update rule~\eqref{eqn:TD(0)update}, we have
+
+
+\begin{equation}
+\begin{aligned}
+\Vert \theta_{t+1} - \theta^*\Vert &\leq \Vert \theta_t - \theta^* \Vert + \alpha \Vert g_t(\theta_t) \Vert \\
+&\leq (1+2\alpha) \Vert \theta_t - \theta^* \Vert + 4 \alpha \sigma,
+\end{aligned}
+\end{equation}
+
+
+where we used~\eqref{eqn:nrmbnd} in the second step. Iterating the above inequality yields the following $\forall k \in [\tau]$:
+
+
+\begin{equation}
+\begin{aligned}
+\Vert \theta_{k} - \theta^*\Vert & \leq (1+2\alpha)^k \Vert \theta_0 - \theta^* \Vert + 4 \alpha \sigma \sum_{j=0}^{k-1} (1+2\alpha)^j\\
+&\leq (1+2\alpha)^\tau \Vert \theta_0 - \theta^* \Vert + 4 \alpha \tau (1+2\alpha)^\tau\sigma\\
+&\leq 2\Vert \theta_0 - \theta^* \Vert + 8 \alpha \tau \sigma\\
+&\leq 2\Vert \theta_0 - \theta^* \Vert + \sigma,
+\end{aligned}
+\nonumber
+\end{equation}
+
+
+where in the third step, we used $(1+x) \leq \exp(x), \forall x \in \mathbb{R}$ to deduce that $(1+2\alpha)^\tau \leq \exp(0.25) < 2$, for $\alpha \leq 1/(8\tau).$ Squaring both sides of the final inequality above leads to the desired claim. 
+
+
+Our next goal is to show that a bound akin to that in the above lemma applies to time-steps greater than $\tau$ as well. To that end, we need the following intermediate result. 
+
+
+Consider any $t \geq \tau.$ Suppose $d_k \leq B, \forall k \in [t].$ Then, the following is true:
+
+
+$$ \mathbb{E}[ \Vert \theta_t - \theta_{t-\tau} \Vert^2 ] \leq O(\alpha^2 \tau^2 B).$$
+
+ Observe:
+
+
+\begin{equation}
+\begin{aligned}
+\Vert \theta_t - \theta_{t-\tau} \Vert &\leq \sum_{k=t-\tau}^{t-1} \Vert \theta_{k+1}-\theta_k \Vert \\
+& \leq \alpha \sum_{k=t-\tau}^{t-1} \Vert g_k(\theta_k) \Vert\\
+& \leq O(\alpha) \sum_{k=t-\tau}^{t-1} \left( \Vert \theta_k-\theta^* \Vert + \sigma \right),
+\end{aligned}
+\end{equation}
+
+
+where in the last step, we used~\eqref{eqn:nrmbnd}. Squaring both sides of the above inequality, and taking expectations, we obtain
+
+
+\begin{equation}
+\begin{aligned}
+\mathbb{E}[ \Vert \theta_t - \theta_{t-\tau} \Vert^2 ] &\leq O(\alpha^2 \tau) \sum_{k=t-\tau}^{t-1} (d_k + \sigma^2)\\
+&\leq O(\alpha^2 \tau^2 B),
+\end{aligned}
+\end{equation}
+
+
+where we used $d_k \leq B, \, \forall k \in [t]$, and $\sigma^2 \leq B$. 
+
+
+The final piece we need to complete our main inductive argument is the following lemma. 

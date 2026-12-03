@@ -1,0 +1,45 @@
+where the matrices \(y_{t,\alpha_{k}}^{*}\)and \(\mathsf{Y}_{t,\alpha_{k}}^{*}\)are come from the matrices yT,αk∘=[yt,αk∘:yt,αk∗]and
+ 𝖸T,αk∘=[𝖸t,αk∘:𝖸t,αk∗], corresponding to the random vectors
+ \(\bar{y}_{t}\)\(\bar{y}_{t}\)and
+ \(\bar{y}_{t}^{c}\)\(\bar{y}_{t}^{c}\), and \(q_{t,\alpha_{k}}^{*}=q_{T,\alpha_{k}}-q_{t,\alpha_{k}}\). As a result, density function (77) is represented by a product of the conditional matrix variate student \(t\) density functions. Using the idea of proof of Proposition 2, one obtains conditional density function of the random vector \(y_{t}\) for given \(s_{t}\) and \(\mathcal{F}_{t}\)
+
+\[f(y_{t}|s_{t},\mathcal{F}_{t})=\frac{1}{\pi^{n/2}}\frac{|\Lambda _{0,s_{t}}|^{-n/2}\Gamma_{n}\big{(}(\nu_{0,s_{t}}+1)/2\big{)}|V_{0,s_{t}}|^{ \nu_{0,s_{t}}/2}}{\big{(}1+\mathsf{Y}_{t}^{\prime}\Lambda_{0,s_{t}}\mathsf{Y}_ {t}\big{)}^{n/2}\Gamma_{n}(\nu_{0,s_{t}}/2)\big{|}B_{t,s_{t}}+V_{0,s_{t}}\big{ |}^{(\nu_{0,s_{t}}+1)/2}},\] (81)  
+
+where 
+
+\[B_{t,s_{t}}:=\frac{1}{1+\mathsf{Y}_{t}^{\prime}\Lambda_{0,s_{t}} \mathsf{Y}_{t}}\big{(}y_{t}-\pi_{0,s_{t}}^{\circ}\mathsf{Y}_{t}\big{)}\big{(}y _{t}-\pi_{0,s_{t}}^{\circ}\mathsf{Y}_{t}\big{)}^{\prime}\] (82)  
+
+is a symmetric positive semi–definite
+ \((n\times n)\)matrix. Note that the conditional density function
+ only depends on the regime \(s_{t}\) and does not depend on the other regimes. To calculate smoothed probabilities, the conditional density function will be used, see below. 
+
+Let us assume that the prior density functions of each row of the transition probability matrix \(\mathsf{P}\) follow Dirichlet distribution and they are mutually independent. Under the assumption, a joint density function of them is given by 
+
+\[f(\mathsf{P}|\mathcal{F}_{0})=\prod_{i=0}^{N}\frac{\Gamma\big{(}\sum_{j=1}^{N} \alpha_{ij}\big{)}}{\prod_{j=1}^{N}\Gamma(\alpha_{ij})}\prod_{j=1}^{N}p_{ij}^{ \alpha_{ij}-1}\] (83)  
+
+where
+ \(\Gamma(\cdot)\)is the gamma function and the parameters of Dirichlet distribution satisfy
+ \(\alpha_{ij}>0\)for
+ \(i=0,\dots,N\) and \(j=1,\dots,N\). Let us denote \(i\)–th row of the random transition probability matrix \(\mathsf{P}\) by \(\mathsf{P}_{i}\), corresponding prior hyperparameter by \(\alpha_{i}:=(\alpha_{i1},\dots,\alpha_{iN})^{\prime}\), and Dirichlet distribution by \(\text{Dir}(\alpha_{i})\). Then, the following Lemma holds.
+ 
+
+Proposition
+ _ Let for_ \(i=0,\dots,N\)_,_ \(\mathsf{P}_{i}\sim\mathrm{Dir}(\alpha_{i})\)_ and they are mutually independent. Then, the_ _followings are hold_ 
+
+_(i) for_ \(t=1,\dots,T\)_, conditional on the information_ \(\mathcal{F}_{0}\)_, a density function of regime vector_ \(\bar{s}_{t}\)\(\bar{s}_{t}\)_ is_ _given by_ 
+
+\[f(\bar{s}_{t}|\mathcal{F}_{0})=\prod_{i=0}^{N}\frac{\Gamma\big{(}\sum_{j=1}^{N }\alpha_{ij}\big{)}}{\prod_{j=1}^{N}\Gamma(\alpha_{ij})}\frac{\prod_{j=1}^{N} \Gamma(\alpha_{ij}+n_{ij}(\bar{s}_{t}))}{\Gamma\big{(}\sum_{j=1}^{N}(\alpha_{ ij}+n_{ij}(\bar{s}_{t}))\big{)}}\] (84)  
+
+_(ii) and for_ \(t=2,\dots,T\)_, conditional on the regime vector_ \(\bar{s}_{t}\)\(\bar{s}_{t}\)_ and information_ \(\mathcal{F}_{0}\)_, a density function_ _of regime_ \(s_{t}\)_ is given by_ 
+
+\[f(s_{t}|\bar{s}_{t-1},\mathcal{F}_{0})=\frac{\alpha_{s_{t-1}s_{t}}+n_{s_{t-1}s _{t}}(\bar{s}_{t-1})}{\sum_{s_{t}=1}^{N}\big{(}\alpha_{s_{t-1}s_{t}}+n_{s_{t-1 }s_{t}}(\bar{s}_{t-1})\big{)}},\] (85)  
+
+_where the random variable_ \(n_{ij}(\bar{s}_{t})\)_ equals_ 
+
+\[n_{ij}(\bar{s}_{t}):=\#\big{\{}m\in\{0,1,\dots,t-1\}\big{|}s_{m-1}=i,s_{m}=j,~ {}m=2,\dots,t\big{\}}\] (86)  
+
+_for_ \(t=2,\dots,T\)_,_ \(i=1,\dots,N\)_, and_ \(j=1,\dots,N\)_ and_ 
+
+\[n_{ij}(s_{1}):=\begin{cases}1&\mathrm{if}~{}~{}~{}i=0,~{}s_{1}=j\\ 0&\mathrm{if}~{}~{}~{}\mathrm{otherwise}\end{cases}\] (87)  
+
+_for_ \(i=0,\dots,N\)_ and_ \(j=1,\dots,N\)_._ 

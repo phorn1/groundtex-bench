@@ -1,0 +1,35 @@
+Proposition 1(d). In particular, for every $m\in\mathbb{N} $ with $m\ge k$, we have $\mathop{\rm ES}\nolimits_\alpha(X_{m,n}+\varepsilon)\to\mathop{\rm ES}\nolimits_\alpha(X+\varepsilon)>0$ by cash invariance of $\mathop{\rm ES}\nolimits_\alpha$. Hence, we can take $m,n\in\mathbb{N} $ large enough to obtain both $\mathop{\rm ES}\nolimits_\alpha(X_{m,n}+\varepsilon)>0$ and $E _P (|X-X_{m,n}|)<\alpha\varepsilon$. By (b) in Step 2, we find $Q \in\mathcal{P} _\alpha$ such that $E _Q (X_{m,n}+\varepsilon)<0$. It remains to observe that
+
+$$E _Q (X) \le E _Q (|X-X_{m,n}|)+E _Q (X_{m,n}) \le\frac{1}{\alpha}E _P (|X-X_{m,n}|)-\varepsilon< 0.\qedhere$$
+
+The preceding result delivers at once the desired representation of Expected Shortfall.
+
+**Theorem 3**. *Let $\alpha\in(0,1)$. For every $X \in L^1$ the following representation holds*:
+
+$$\mathop{\rm ES}\nolimits_{\alpha} (X) = \sup_{Q \in\mathcal{P} _\alpha} E _Q \left(-X\right).$$
+
+*In particular, $\mathop{\rm ES}\nolimits_\alpha$ is subadditive, i.e., for all* $X,Y\in L^1$,
+
+$$\mathop{\rm ES}\nolimits_\alpha(X+Y) \le\mathop{\rm ES}\nolimits_\alpha(X)+\mathop{\rm ES}\nolimits_\alpha(Y).$$
+
+*Proof*. Let $X\in L^1$. For $m \in\mathbb{R} $, by cash invariance of $\mathop{\rm ES}\nolimits_\alpha$ and Proposition 2(a) and (b),
+
+$$\begin{aligned}\mathop{\rm ES}\nolimits_\alpha(X) \leq m&\;\; \Rightarrow\;\; \ \mathop{\rm ES}\nolimits_\alpha(X+m) \leq0 \;\; \Rightarrow\;\; \inf_{Q \in\mathcal{P} _\alpha}E _Q (X+m)\ge0 \;\; \Rightarrow\;\; \sup_{Q \in\mathcal{P} _\alpha}E _Q (-X )\leq m, \\ \mathop{\rm ES}\nolimits_\alpha(X) > m&\;\; \Rightarrow\;\; \ \mathop{\rm ES}\nolimits_\alpha(X+m) > 0 \;\; \Rightarrow\;\; \inf_{Q \in\mathcal{P} _\alpha}E _Q (X+m) < 0 \;\; \Rightarrow\;\; \sup_{Q \in\mathcal{P} _\alpha}E _Q (-X )>m.\end{aligned}$$
+
+Combining the inequalities above yields (2.3). Finally, subadditivity follows directly from the the right-hand side of (2.3) and subadditivity of the supremum.
+
+**Remark 4**. We have opted to divide the proof of Proposition 2 into three steps to enhance versatility. If the interest is only on the dual representation of Expected Shortfall on a finite probability space or on a general probability space for bounded random variables, then one has to read only up to the end of Step 1 or Step 2, respectively. The proof of Theorem 3 is identical in these cases.
+
+## A Some properties of quantile functions
+
+Fix a probability space $(\Omega,{\mathcal{F}} ,P )$. For a random variable $X\in L^1$ we define the cumulative probability at $x\in\mathbb{R} $ by $F_X(x):=P (X\le x)$ and the upper quantile at level $\alpha\in(0,1)$ by
+
+$$q^+_\alpha(X) := \inf\{x\in\mathbb{R} \,; \ F_X(x)>\alpha\}.$$
+
+For a sequence $(X_n)\subset L^1$ we write $X_n\downarrow X$ whenever $X_n\ge X_{n+1}$ for every $n\in\mathbb{N} $ and $X_n\to X$ $P $-a.s.. Moreover, we set $X^+:=\max\{X,0\}$ and $X^-:=\max\{-X,0\}$. The next lemma collects some basic properties of quantile functions. We include a proof for completeness.
+
+**Lemma 5**. *For all $X\in L^1$ and $\alpha\in(0,1)$ the following statements hold*:
+
+(a) $q^+_\alpha(X)\in\mathbb{R} $ *and* $\int_0^1 |q^+_\beta(X)| \,\mathrm{d} \beta< \infty$.
+
+(b) $q^+_\alpha(X)\ge q^+_\alpha(Y)$ *for all $X,Y\in L^1$ with $X\ge Y$ $P $-a.s*.

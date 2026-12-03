@@ -1,0 +1,17 @@
+# A Dual Process VLA: Efficient Robotic Manipulation Leveraging VLM
+
+ByungOk Han, Jaehong Kim, and Jinhyeok Jang <sup>∗</sup> ETRI Republic of Korea {byungok.han, jhkim504, jjh6297}@etri.re.kr
+
+Abstract: Vision-Language-Action (VLA) models are receiving increasing attention for their ability to enable robots to perform complex tasks by integrating visual context with linguistic commands. However, achieving efficient real-time performance remains challenging due to the high computational demands of existing models. To overcome this, we propose Dual Process VLA (DP-VLA), a hierarchical framework inspired by dual-process theory. DP-VLA utilizes a Large System 2 Model (L-Sys2) for complex reasoning and decision-making, while a Small System 1 Model (S-Sys1) handles real-time motor control and sensory processing. By leveraging Vision-Language Models (VLMs), the L-Sys2 operates at low frequencies, reducing computational overhead, while the S-Sys1 ensures fast and accurate task execution. Experimental results on the RoboCasa dataset demonstrate that DP-VLA achieves faster inference and higher task success rates, providing a scalable solution for advanced robotic applications.
+
+Keywords: Vision Language Action, Robot Manipulation, Dual Process
+
+## 1 Introduction
+
+Vision-Language-Action (VLA) models are designed to enable robots to generate actions based on a user’s task instruction by following three key steps: (1) interpreting the task instruction, (2) analyzing the current visual information in relation to the task, and (3) predicting the necessary actions for execution. By combining vision and language inputs, VLA models allow robots to perform complex tasks using both visual context and linguistic commands. Recently, Large Language Models (LLMs) [1, 2, 3] and Vision-Language Models (VLMs) [4, 5, 6] have reported high capabilities to general understanding. VLA models have leveraged VLMs to enhance a robot’s perception capabilities, showing promising results in their ability to interpret and execute complex tasks. By this, recent VLA have demonstrated accurate action generation across various tasks, utilizing diverse robot hardware in real-world environments such as RT-2 [7], RoboFlamingo [8], OpenVLA [9], LLaRA [10], and LLARVA [11].
+
+One of the key factors enabling this advancement is the availability of large robot datasets, which are essential for training VLAs with VLMs that require vast amounts of data to generate appropriate actions effectively. The Open-X-Embodiment (OXE) dataset [12], which features data collected from various robot platforms by multiple research groups in real-world environments and formatted in a standardized manner, has been fully released, making a significant contribution to advancements in the field. The OXE dataset was created using data from 22 different robots, collected in collaboration with 21 institutions, and demonstrates 527 distinct skills. Similarly, the DROID dataset [13], using the Franka Emika
+
+∗Corresponding author.
+
+8th Conference on Robot Learning (CoRL 2024), Munich, Germany.

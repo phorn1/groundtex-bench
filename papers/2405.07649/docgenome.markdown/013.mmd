@@ -1,0 +1,67 @@
+    For this value to always be defined, the term inside the square root must always
+    be non-negative. Thus,
+    
+
+\begin{align*}
+        (c_1-c_{s1})^2+(c_1-c_{s1})\left(\sum_{P_4}u_{1i} -
+        \sum_{P_2}u_{1i}\right)+\frac{\lvert P_2 \rvert + \lvert P_4 \rvert}{4} \geq 0 \ \forall \mathbf{u_1}
+    \end{align*}
+
+    Hence, the discriminant of the above quadratic must always be non-positive. Let's analyze the discriminant:
+    
+
+\begin{align*}
+        \Delta & = \left(\sum_{P_4}u_{1i} - \sum_{P_2}u_{1i}\right)^2 - 4\left(\frac{\lvert P_2 \rvert + \lvert P_4 \rvert}{4}\right) \\
+    \end{align*}
+
+
+    Or,
+    
+
+\begin{align*}
+        \Delta & = \left(\sum_{P_4}u_{1i} - \sum_{P_2}u_{1i}\right)^2 - \lvert P_2 \rvert - \lvert P_4 \rvert
+    \end{align*}
+
+
+    Since
+    
+
+\begin{align*}
+        \max \left(\sum_{P_4}u_{1i} - \sum_{P_2}u_{1i}\right) & = \sqrt{\lvert P_2 \rvert + \lvert P_4 \rvert}
+    \end{align*}
+
+\begin{align*}
+        \Delta & \leq 0 \ \forall \mathbf{u_1}
+    \end{align*}
+
+    Thus, when given a $\mathbf{u_1}$ vector, the corresponding possible $\mathbf{u_2}$ vector can be found.
+    Only 2 of these can exist for a given ($\mathbf{u_1}$ vector, column vector of $\mathbf{X_1}$) pair and only one can exist upto sign.
+    Now, with respect to the ground truth column vector $\mathbf{X_1}$, which contains say $k$ ones, we want
+    to find how many other $\mathbf{u_2}$, $\mathbf{X_2}$ pairs can give the same column vector in $\mathbf{Y}$, upto
+    sign. From $\ref{eq:15}$, we conclude that for a given $\mathbf{u_1}$ vector, the $\mathbf{u_2}$ vector depends on $\lvert P_4 \rvert$
+    (or equivalently $\lvert P_2 \rvert$) only. This number can vary from $0$ to at most $k$. $k$ must be less than
+    or equal to $\frac{n}{2}$, since at most half the entries can be of the same kind whilst still
+    ensuring $\lvert P_2 \rvert = \lvert P_4 \rvert$. Thus, the total number of
+    $\mathbf{H}, \mathbf{X}$ pairs that can give the same $\mathbf{Y}$ from the first column is at most $k=O(n)$
+    (subject to sign and permutation). However, we argue that this does not affect the number of columns
+    needed to recover the ground truth $\mathbf{u}$ vector. \\
+    To do so, we now consider the
+    second column. We need to check if the same $\mathbf{u_2}$ vector obtained from the first column can satisfy the equations
+    corresponding to the second column. Note that there is a conflict
+    iff a $\mathbf{u_2}$ vector generated from the second column is
+    exactly the same as that generated from the first column. This is because,
+    when we solve the equations to find the ground truth $\mathbf{u_1}$ vector, the result is exactly
+    the same from both columns, since this is how the matrix $\mathbf{Y}$ was generated.
+    There is no variation even in permutation or sign. Thus, we check if this is possible. Assume that the
+    $\mathbf{u_2}$ vector generated from the second column is the same as that generated from the first column. This implies that both
+    $c_1$ and $c_2$ are the same.
+
+    Consider the lemma $\ref{lem:2}$.
+
+    Using $\ref{eq:10} \ $ and $ \ \ref{eq:13}$, the equations in lemma $\ref{lem:2}$ are equal to:
+
+\begin{align*}
+        u_{1i} & = u_{2i}\frac{c_1}{c_2} \ \ \ i \in P_1 \cup P_3                 \\
+        u_{1i} & = \frac{1}{2(c_1-c_{s1})}+u_{2i}\frac{c_1}{c_2} \ \ \ i \in P_2  \\
+        u_{1i} & = -\frac{1}{2(c_1-c_{s1})}+u_{2i}\frac{c_1}{c_2} \ \ \ i \in P_4 \\
+    \end{align*}

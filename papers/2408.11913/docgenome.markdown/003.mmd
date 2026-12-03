@@ -1,0 +1,71 @@
+
+for each $\ell\in\{1,\ldots,n-1\}$. Moreover, for any $t\in[t_1,\infty)$, there is a unique $\ell\in\{1,\ldots,n-1\}$ such that $t_\ell \le t < t_{\ell+1}$ with the interpretation of $t_{n+1} = \infty$. Therefore,
+
+
+\begin{equation}
+B(t) = e^{-\alpha(t-t_\ell)}B(t_\ell),
+\label{eq:tie_decay_matrix_arbitrary_update}
+\end{equation}
+
+
+for all $t\in[t_{\ell}, t_{\ell+1})$. By combining Eqs.~\eqref{eq:tie_decay_matrix_update} and \eqref{eq:tie_decay_matrix_arbitrary_update}, one can conveniently compute $B(t)$ at any time $t$.
+
+\subsection{Spline tie-decay network and its mathematical properties}
+
+As we discussed in the introduction section, there are two problems in the exponential tie-decay network. First, the edge weight $b_{ij}(t)$ discontinuously changes in time upon an event. Second, related to the first problem, the exponential tie-decay network assumes that the response of the edge weight to a single event is fast. We say so because the exponential function, $e^{-\alpha t}$ ($t\ge 0$), which represents the effect of a single event on $b_{ij}(t)$, is peaked at $t=0$. Although one can implement a delayed response by making $\alpha$ $(>0)$ small, the exponential function is still peaked at $t=0$. In contrast, to model realistic situations, we may want to assume that the effect of a single event on the edge takes some time to build up, reflecting response times needed for human individuals or the time needed for chemical or electrical signals to diffuse, for example.
+
+A straightforward solution to these two problems is to introduce a general kernel function, $\phi(t)$ $(t\ge 0)$, which represents the contribution of the event occurring at time $0$ to the edge weight at time $t$. The exponential tie-decay network corresponds to $\phi(t) = e^{-\alpha t}$. We can resolve the two problems by imposing $\phi(0) = 0$ and using an arbitrary continuous unimodal function $\phi(t)$, for example. However, the use of a general function $\phi(t)$ disables a simple and efficient updating rule for $B(t)$ available in the case of the exponential tie-decay network. With a general $\phi(t)$, one needs to keep track of all the past event times, not just $B(t_{\ell})$ and $A_{\ell+1}$, to calculate $B(t_{\ell+1})$. The same trade-off between the analytical tractability with the use of the exponential kernel function and enhanced realism with the use of a more general $\phi(t)$ also exists for the Hawkes process~\cite{masuda2013self-exciting, masuda2020guide, kobayashi2016tideh, murayama2021modeling, nurek2023predicting}.
+
+Therefore, as a compromise, we propose to use the cubic spline interpolation to implement $\phi(t)$ at small $t$, respecting $\phi(0) = 0$ and a delayed response nature of $\phi(t)$, and an exponential kernel function to implement $\phi(t)$ at large $t$. We stitch these two functions together by imposing that $\phi(t)$ is $C^1$-continuous in $t$. We refer to this variant of tie-decay network the spline tie-decay network.
+
+We assume that an event occurs on edge $(i,j)$ at time $t=0$ and define $\phi(t)$ by
+
+
+\begin{equation}
+\phi(t) = \begin{cases}
+f(t) & \text{if } t\in[0,h], \\
+ke^{-\alpha(t-h)} & \text{if } t\in (h,\infty).
+\end{cases}
+\label{eq:spline_decay_one_kernel}
+\end{equation}
+
+
+In Eq.~\eqref{eq:spline_decay_one_kernel}, $f(t)$ denotes a cubic spline, and $h, k >0$ are parameters.
+For continuity, we impose $f(0) = 0$.
+
+There are variants of cubic spline depending on the choice of the boundary conditions and the number of panels. We use the clamped boundary spline interpolation with one panel. In other words, we use a single cubic polynomial to cover $t\in [0,h]$ and impose that $\phi(t)$ is $C^1$-continuous at $t=0$ and $t=h$, i.e., $f(0)=0$, which we already imposed, $\left. \frac{\text{d}f(t)}{\text{d}t} \right|_{t=0}=0$,
+$f(h)= k$, and $\left. \frac{\text{d}f(t)}{\text{d}t} \right|_{t=h}= -k\alpha$.
+
+Because $f(0)=0$ and $\left. \frac{\text{d}f(t)}{\text{d}t} \right|_{t=0}=0$, we can write
+
+
+\begin{equation}
+f(t) = rt^3+st^2,
+\end{equation}
+
+
+where $r,s\in\mathbb{R}$. Conditions $f(h)=k$ and $\left. \frac{\text{d}f(t)}{dt} \right|_{t=h}= -k\alpha$ yield
+
+
+\begin{equation}
+rh^3 + sh^2 = k
+\label{eq:first_poly_coeff}
+\end{equation}
+
+
+and
+
+
+\begin{equation}
+3rh^2+2sh = -\alpha k,
+\label{eq:second_poly_coeff}
+\end{equation}
+
+
+respectively. By solving Eqs.~\eqref{eq:first_poly_coeff} and \eqref{eq:second_poly_coeff}, we obtain
+
+
+\begin{equation}
+r = -\frac{\alpha k}{h^2} -\frac{2k}{h^3}
+\label{eq:first_poly_coeff_solv}
+\end{equation}
