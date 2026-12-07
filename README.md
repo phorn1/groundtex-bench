@@ -1,7 +1,8 @@
 # GroundTeX-Bench
 
-This repository accompanies the paper "GroundTeX: From Tagged PDF
-Compilation to Faithful Training Data for Document Parsing". It holds the
+This repository accompanies the paper
+[GroundTeX: From Tagged PDF Compilation to Faithful Training Data for Document Parsing](https://arxiv.org/abs/2612.07483).
+It holds the
 benchmark of the paper: the bench set, the outputs of all pipelines, the
 judge reports, and the scripts that produce them. The GroundTeX pipeline
 itself is in [groundtex](https://github.com/phorn1/groundtex), the dataset
@@ -102,7 +103,11 @@ own licenses.
 @misc{horn2026groundtex,
     title = {GroundTeX: From Tagged PDF Compilation to Faithful Training Data for Document Parsing},
     author = {Horn, Pius and Keuper, Janis},
-    year = {2026}
+    year = {2026},
+    eprint = {2612.07483},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.CV},
+    url = {https://arxiv.org/abs/2612.07483}
 }
 ```
 
